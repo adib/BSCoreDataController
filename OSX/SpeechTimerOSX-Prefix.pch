@@ -1,0 +1,7 @@
+//
+// Prefix header for all source files of the 'SpeechTimer' target in the 'SpeechTimer' project
+//
+
+#ifdef __OBJC__
+    #import <Cocoa/Cocoa.h>
+#endif

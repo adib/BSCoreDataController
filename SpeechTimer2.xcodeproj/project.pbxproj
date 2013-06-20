@@ -109,6 +109,8 @@
 		C0B903D21773349C002694E4 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				C0B90407177338FC002694E4 /* ViewControllers */,
+				C0B90408177338FC002694E4 /* Views */,
 				C0B903DB1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.h */,
 				C0B903DC1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m */,
 				C0B903D31773349C002694E4 /* Supporting Files */,
@@ -143,6 +145,9 @@
 		C0B903F2177335D6002694E4 /* OSX */ = {
 			isa = PBXGroup;
 			children = (
+				C0B904091773390C002694E4 /* WindowControllers */,
+				C0B9040A1773390C002694E4 /* ViewControllers */,
+				C0B9040B1773390C002694E4 /* Views */,
 				C0B903FE177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.h */,
 				C0B903FF177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m */,
 				C0B90401177335D6002694E4 /* MainMenu.xib */,
@@ -161,6 +166,41 @@
 				C0B903FB177335D6002694E4 /* Credits.rtf */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		C0B90407177338FC002694E4 /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewControllers;
+			sourceTree = "<group>";
+		};
+		C0B90408177338FC002694E4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C0B904091773390C002694E4 /* WindowControllers */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = WindowControllers;
+			sourceTree = "<group>";
+		};
+		C0B9040A1773390C002694E4 /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewControllers;
+			sourceTree = "<group>";
+		};
+		C0B9040B1773390C002694E4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Views;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -310,12 +350,16 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};

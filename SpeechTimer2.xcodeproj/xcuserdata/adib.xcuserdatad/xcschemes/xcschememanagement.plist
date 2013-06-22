@@ -14,6 +14,11 @@
 			<key>orderHint</key>
 			<integer>0</integer>
 		</dict>
+		<key>SpeechTimerScaffold.xcscheme</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>2</integer>
+		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
@@ -23,6 +28,11 @@
 			<true/>
 		</dict>
 		<key>C0B903EA177335D6002694E4</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>C0C06F451775617B004FF4B4</key>
 		<dict>
 			<key>primary</key>
 			<true/>

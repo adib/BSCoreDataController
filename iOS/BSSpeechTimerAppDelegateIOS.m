@@ -5,16 +5,35 @@
 //  Created by Sasmito Adibowo on 20-06-13.
 //
 //
-
+#import "BSHumanInterfaceParameter+SpeechTimer.h"
+#import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
+#import "BSSpeechTimerViewController_Phone.h"
 
 @implementation BSSpeechTimerAppDelegateIOS
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     // Override point for customization after application launch.
-    self.window.backgroundColor = [UIColor whiteColor];
+    self.window.backgroundColor = params[@"defaultBackgroundColor"];
+    //self.window.opaque = NO;
+    
+    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        // TODO: iPadUI
+    } else {
+        // iPhone UI
+        UITabBarController* tabBarController = [UITabBarController new];
+        tabBarController.viewControllers = @[
+            [BSSpeechTimerViewController_Phone new]
+        ];
+        self.window.rootViewController = tabBarController;
+    }
+    
+    
+    UIColor* tintColor = [BSHumanInterfaceParameter defaultInstance][@"tintColor"];
+    self.window.rootViewController.view.tintColor = tintColor;
     [self.window makeKeyAndVisible];
     return YES;
 }

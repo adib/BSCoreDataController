@@ -1,0 +1,173 @@
+//
+//  BSHumanInterfaceParameter.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 29-06-13.
+//
+//
+#import "FoundationAdditionsMacros.h"
+#import "FoundationAdditions.h"
+#import "BSHumanInterfaceParameter.h"
+
+
+// ---
+
+@interface BSHumanInterfaceParameter ()
+
+@property (nonatomic,strong) NSMutableDictionary* parameterValues;
+
+@end
+
+
+
+// ---
+
+@implementation BSHumanInterfaceParameter
+
+
+-(NSMutableDictionary *)layoutMetrics
+{
+    NSMutableDictionary* parameterValues = self.parameterValues;
+    NSMutableDictionary* metrics = [NSMutableDictionary dictionaryWithCapacity:parameterValues.count];
+    [parameterValues enumerateKeysAndObjectsUsingBlock:^(NSString* key, id value, BOOL *stop) {
+        if ([key hasSuffix:@"Metric"] || [key hasSuffix:@"Priority"]) {
+            metrics[key] = value;
+        }
+    }];
+    return parameterValues;
+}
+
+
+#pragma mark Property Access
+
+-(id) objectForKeyedSubscript:(NSString*) key
+{
+    NSMutableDictionary* parameterValues = self.parameterValues;
+    id value = parameterValues[key];
+    if (value) {
+        if ([key hasSuffix:@"Color"]) {
+            Class colorClass;
+#if TARGET_OS_IPHONE
+            colorClass = [UIColor class];
+#else
+            colorClass = [NSColor class];
+#endif
+            if (![value isKindOfClass:colorClass]) {
+                value = [colorClass colorWithParameterValue:value];
+                if (value) {
+                    parameterValues[key] = value;
+                } else {
+                    BSDebugLog(@"Unable to create color object for key %@ value %@",key,value);
+                }
+            }
+        }
+    } else {
+        return [super valueForKey:key];
+    }
+    return value;
+}
+
+-(NSMutableDictionary *)parameterValues
+{
+    if (!_parameterValues) {
+        _parameterValues = [NSMutableDictionary new];
+        
+        void (^loadEntriesFromResource)() = ^(NSString* resourceName){
+            NSBundle* mainBundle = [NSBundle mainBundle];
+            NSURL* path = [mainBundle URLForResource:resourceName withExtension:@"plist"];
+            NSDictionary* entries = [NSDictionary dictionaryWithContentsOfURL:path];
+            if (entries) {
+                [_parameterValues addEntriesFromDictionary:entries];
+            }
+        };
+        loadEntriesFromResource(@"BSHumanInterfaceParameters");
+#if TARGET_OS_IPHONE
+        loadEntriesFromResource(@"BSHumanInterfaceParameters-iOS");
+        if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+            loadEntriesFromResource(@"BSHumanInterfaceParameters-iPad");
+        }
+#else
+        loadEntriesFromResource(@"BSHumanInterfaceParameters-OSX");
+#endif
+    }
+    return _parameterValues;
+}
+
+#pragma mark NSObject
+
+-(id)init
+{
+    if((self = [super init])) {
+        
+    }
+    return self;
+}
+
+- (void)doesNotRecognizeSelector:(SEL)aSelector
+{
+    
+}
+
+@end
+
+SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSHumanInterfaceParameter)
+
+// ---
+
+int32_t BSScanRGBHexColorValue(NSString* colorString)
+{
+    int32_t rgbaValue = 0x000000FF; // set opaque black as default
+    unsigned hexInt = rgbaValue;
+    NSScanner* scanner = [NSScanner scannerWithString:colorString];
+    [scanner setScanLocation:1];
+    if ([scanner scanHexInt:&hexInt]) {
+        if (colorString.length == 7) {
+            // rgb value -- add opaque alpha
+            rgbaValue = (hexInt << 8) | 0xFF;
+        } else {
+            rgbaValue = (int32_t) hexInt;
+        }
+    }
+    return rgbaValue;
+    
+}
+
+#if TARGET_OS_IPHONE
+
+
+@implementation UIColor (BSHumanInterfaceParameter)
+
++(instancetype) colorWithParameterValue:(id) value
+{
+    // TODO
+    if ([value isKindOfClass:[NSString class]]) {
+        NSString* colorString = value;
+        if ([colorString hasPrefix:@"#"]) {
+            int32_t rgbaValue = BSScanRGBHexColorValue(colorString);
+            // #RRGGBBAA
+            CGFloat red = (float)((rgbaValue >> 24) & 0xFF) / 0xFF;
+            CGFloat green = (float)((rgbaValue >> 16) & 0xFF) / 0xFF;
+            CGFloat blue = (float)((rgbaValue >> 8) & 0xFF) / 0xFF;
+            CGFloat alpha = (float)(rgbaValue  & 0xFF) / 0xFF;
+            return [self colorWithRed:red green:green blue:blue alpha:alpha];
+        }
+    }
+    return nil;
+}
+
+@end
+
+#else // TARGET_OS_IPHONE
+
+@implementation NSColor (BSHumanInterfaceParameter)
+
++(instancetype) colorWithParameterValue:(id) value
+{
+    // TODO
+}
+
+@end
+
+#endif // TARGET_OS_IPHONE
+
+

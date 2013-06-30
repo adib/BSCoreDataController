@@ -1,0 +1,28 @@
+//
+//  BSSpeechTimerViewControllerIOS.h
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 29-06-13.
+//
+//
+
+#import <UIKit/UIKit.h>
+
+@interface BSSpeechTimerViewControllerIOS : UIViewController
+
+@property (nonatomic,weak) UILabel* timerIndicatorGreenLabel;
+@property (nonatomic,weak) UILabel* timerIndicatorYellowLabel;
+@property (nonatomic,weak) UILabel* timerIndicatorRedLabel;
+
+@property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
+
+@property (nonatomic,weak) UIProgressView* timerProgressView;
+@property (nonatomic,weak) UILabel* timerProgressStopLabel;
+
+@property (nonatomic,weak) UIButton* speechTypeSelectionButton;
+@property (nonatomic,weak) UIButton* startButton;
+@property (nonatomic,weak) UIButton* stopButton;
+
+@property (nonatomic,weak) UIButton* flagTriggerButton;
+
+@end

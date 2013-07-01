@@ -6,7 +6,9 @@
 //
 //
 #import "BSHumanInterfaceParameter.h"
+#import "BSSpeechTimerViewControllerIOS_Private.h"
 #import "BSSpeechTimerViewController_Phone.h"
+
 
 @interface BSSpeechTimerViewController_Phone ()
 
@@ -14,6 +16,8 @@
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
 
 @end
+
+
 @implementation BSSpeechTimerViewController_Phone
 
 
@@ -21,121 +25,23 @@
 
 -(void)loadView
 {
+    [super loadView];
+    
+    UIView* view = self.view;
+    UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+    UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+    UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+    UILabel* timerNumericDisplayLabel = self.timerNumericDisplayLabel;
+    UIProgressView* timerProgressView = self.timerProgressView;
+    UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
+    UIButton* speechTypeSelectionButton = self.speechTypeSelectionButton;
+    UIButton* startButton = self.startButton;
+    UIButton* stopButton = self.stopButton;
+    UIButton* flagTriggerButton = self.flagTriggerButton;
+
     BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
     NSMutableDictionary* layoutMetrics = [params layoutMetrics];
-    
-    // creation
-    UIView* view = [UIView new];
-    UILabel* timerIndicatorGreenLabel = [UILabel new];
-    UILabel* timerIndicatorYellowLabel = [UILabel new];
-    UILabel* timerIndicatorRedLabel = [UILabel new];
-    UILabel* timerNumericDisplayLabel = [UILabel new];
-    UIProgressView* timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-    UILabel* timerProgressStopLabel = [UILabel new];
-    UIButton* speechTypeSelectionButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* startButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* flagTriggerButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    
-    timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
-    timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
-    timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
-    timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
-    timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
-    timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
-    
-    timerNumericDisplayLabel.textColor = params[@"defaultTextColor"];
-    
-    UIColor* defaultButtonBackgroundColor = params[@"defaultButtonBackgroundColor"];
-    speechTypeSelectionButton.backgroundColor = defaultButtonBackgroundColor;
-    flagTriggerButton.backgroundColor = defaultButtonBackgroundColor;
-    
-    UIColor* defaultTextColor = params[@"defaultTextColor"];
-    [speechTypeSelectionButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
-    [flagTriggerButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
-    
-    startButton.backgroundColor = params[@"startButtonBackgroundColor"];
-    stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
-    
-    [startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
-    [stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
-    
 
-    [startButton setTitle:NSLocalizedString(@"Start",@"Timer Button") forState:UIControlStateNormal];
-    [stopButton setTitle:NSLocalizedString(@"Reset",@"Timer Button") forState:UIControlStateNormal];
-    [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type", @"Timer Button") forState:UIControlStateNormal];
-    
-    [flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
-    
-    CGFloat timerIndicatorRoundedRectRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
-    timerIndicatorGreenLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    timerIndicatorYellowLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    timerIndicatorRedLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    
-    timerIndicatorGreenLabel.textAlignment = NSTextAlignmentCenter;
-    timerIndicatorYellowLabel.textAlignment = NSTextAlignmentCenter;
-    timerIndicatorRedLabel.textAlignment = NSTextAlignmentCenter;
-
-    timerIndicatorGreenLabel.numberOfLines = 1;
-    timerIndicatorYellowLabel.numberOfLines = 1;
-    timerIndicatorRedLabel.numberOfLines = 1;
-    
-    timerIndicatorGreenLabel.adjustsFontSizeToFitWidth = YES;
-    timerIndicatorYellowLabel.adjustsFontSizeToFitWidth = YES;
-    timerIndicatorRedLabel.adjustsFontSizeToFitWidth = YES;
-    
-    UIFont* timerIndicatorFont = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline1] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
-    timerIndicatorGreenLabel.font = timerIndicatorFont;
-    timerIndicatorYellowLabel.font = timerIndicatorFont;
-    timerIndicatorRedLabel.font = timerIndicatorFont;
-    
-    timerNumericDisplayLabel.textAlignment  = NSTextAlignmentCenter;
-    
-    timerNumericDisplayLabel.adjustsFontSizeToFitWidth = YES;
-    timerNumericDisplayLabel.numberOfLines = 1;
-    timerNumericDisplayLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline1] fontWithSize:[params[@"timerNumericDisplayFontHeight"] floatValue]];
-    
-    timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
-    timerProgressStopLabel.numberOfLines = 1;
-    timerProgressStopLabel.adjustsLetterSpacingToFitWidth = YES;
-    timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
-    
-    UIFont* buttonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline2];
-    startButton.titleLabel.font = buttonFont;
-    stopButton.titleLabel.font = buttonFont;
-    speechTypeSelectionButton.titleLabel.font = buttonFont;
-    
-    timerNumericDisplayLabel.text = @"0:00";
-    timerIndicatorGreenLabel.text = @"1:00";
-    timerIndicatorYellowLabel.text = @"2:00";
-    timerIndicatorRedLabel.text = @"3:00";
-    timerProgressStopLabel.text = @"3:30";
-    
-    [view addSubview:timerIndicatorGreenLabel];
-    [view addSubview:timerIndicatorYellowLabel];
-    [view addSubview:timerIndicatorRedLabel];
-    [view addSubview:timerNumericDisplayLabel];
-    [view addSubview:timerProgressView];
-    [view addSubview:timerProgressStopLabel];
-    [view addSubview:speechTypeSelectionButton];
-    [view addSubview:startButton];
-    [view addSubview:stopButton];
-    [view addSubview:flagTriggerButton];
-    
-    self.view = view;
-    self.timerIndicatorGreenLabel = timerIndicatorGreenLabel;
-    self.timerIndicatorYellowLabel = timerIndicatorYellowLabel;
-    self.timerIndicatorRedLabel = timerIndicatorRedLabel;
-    self.timerNumericDisplayLabel = timerNumericDisplayLabel;
-    self.timerProgressView = timerProgressView;
-    self.timerProgressStopLabel = timerProgressStopLabel;
-    self.timerProgressStopLabel = timerProgressStopLabel;
-    self.speechTypeSelectionButton = speechTypeSelectionButton;
-    self.startButton = startButton;
-    self.stopButton = stopButton;
-    self.flagTriggerButton = flagTriggerButton;
-
-    
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
     NSMutableArray* landscapeSpecificLayoutConstraints = [NSMutableArray new];
     self.portraitSpecificLayoutConstraints = portraitSpecificLayoutConstraints;
@@ -198,11 +104,13 @@
     }
 }
 
+
 -(void)viewDidLoad
 {
     [super viewDidLoad];
     self.tabBarItem = [[UITabBarItem alloc] initWithTitle:NSLocalizedString(@"Timer",@"Tab Bar Item") image:nil selectedImage:nil];
 }
+
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {

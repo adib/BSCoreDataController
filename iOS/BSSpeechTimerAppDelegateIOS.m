@@ -9,6 +9,7 @@
 #import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
 #import "BSSpeechTimerViewController_Phone.h"
+#import "BSSpeechTimerViewController_Pad.h"
 
 @implementation BSSpeechTimerAppDelegateIOS
 
@@ -21,7 +22,8 @@
     //self.window.opaque = NO;
     
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-        // TODO: iPadUI
+        BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
+        self.window.rootViewController = ctrl;
     } else {
         // iPhone UI
         UITabBarController* tabBarController = [UITabBarController new];
@@ -31,12 +33,12 @@
         self.window.rootViewController = tabBarController;
     }
     
-    
     UIColor* tintColor = [BSHumanInterfaceParameter defaultInstance][@"tintColor"];
     self.window.rootViewController.view.tintColor = tintColor;
     [self.window makeKeyAndVisible];
     return YES;
 }
+
 
 - (void)applicationWillResignActive:(UIApplication *)application
 {

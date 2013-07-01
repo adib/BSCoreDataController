@@ -1,0 +1,221 @@
+//
+//  BSSpeechTimerViewController_Pad.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 01-07-13.
+//
+//
+
+#import "BSHumanInterfaceParameter.h"
+#import "BSSpeechTimerViewController_Pad.h"
+
+@interface BSSpeechTimerViewController_Pad ()
+
+@property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
+@property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
+
+@end
+
+@implementation BSSpeechTimerViewController_Pad
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+-(void)loadView
+{
+    [super loadView];
+    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+
+    UIView* view = self.view;
+    UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+    UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+    UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+    UILabel* timerNumericDisplayLabel = self.timerNumericDisplayLabel;
+    UIProgressView* timerProgressView = self.timerProgressView;
+    UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
+    UIButton* speechTypeSelectionButton = self.speechTypeSelectionButton;
+    UIButton* startButton = self.startButton;
+    UIButton* stopButton = self.stopButton;
+    UIButton* flagTriggerButton = self.flagTriggerButton;
+    
+    UIButton* speechTypeListButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    UIButton* speechHistoryListButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    UIButton* settingsButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    UIButton* oratorNameButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    
+    self.speechTypeListButton = speechTypeListButton;
+    self.speechHistoryListButton = speechHistoryListButton;
+    self.speechTypeSelectionButton = speechTypeSelectionButton;
+    self.oratorNameButton = oratorNameButton;
+    
+    UIColor* defaultTextColor = params[@"defaultTextColor"];
+    UIColor* defaultButtonBackgroundColor = params[@"defaultButtonBackgroundColor"];
+
+    speechHistoryListButton.backgroundColor = defaultButtonBackgroundColor;
+    speechTypeListButton.backgroundColor = defaultButtonBackgroundColor;
+    settingsButton.backgroundColor = defaultButtonBackgroundColor;
+    oratorNameButton.backgroundColor = defaultButtonBackgroundColor;
+    
+    [speechHistoryListButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
+    [speechTypeListButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
+    [settingsButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
+    [oratorNameButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
+    
+    [speechHistoryListButton setTitle:NSLocalizedString(@"History", @"Timer Control") forState:UIControlStateNormal];
+    [speechTypeListButton setTitle:NSLocalizedString(@"Speech Types", @"Timer Control") forState:UIControlStateNormal];
+    [settingsButton setTitle:NSLocalizedString(@"Settings",@"Timer Control") forState:UIControlStateNormal];
+    [oratorNameButton setTitle:NSLocalizedString(@"Orator", @"Timer Control") forState:UIControlStateNormal];
+
+    
+    [view addSubview:speechTypeListButton];
+    [view addSubview:speechHistoryListButton];
+    [view addSubview:settingsButton];
+    [view addSubview:oratorNameButton];
+    
+    self.edgesForExtendedLayout = UIExtendedEdgeNone;
+
+    NSMutableDictionary* layoutMetrics = [params layoutMetrics];
+    
+    NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
+    NSMutableArray* landscapeSpecificLayoutConstraints = [NSMutableArray new];
+    self.portraitSpecificLayoutConstraints = portraitSpecificLayoutConstraints;
+    self.landscapeSpecificLayoutConstraints = landscapeSpecificLayoutConstraints;
+    
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerNumericDisplayLabel,timerProgressView,timerProgressStopLabel,speechTypeSelectionButton,startButton,stopButton,flagTriggerButton,speechTypeListButton,speechHistoryListButton,settingsButton,oratorNameButton);
+    [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
+        if (obj != view && [obj isKindOfClass:[UIView class]]) {
+            obj.translatesAutoresizingMaskIntoConstraints = NO;
+        }
+    }];
+    
+    
+    // horizontal constraints
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorYellowLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    // width of the indicator lights
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerNumericDisplayLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"[timerProgressView]-[timerProgressStopLabel]" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:timerNumericDisplayLabel attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:timerNumericDisplayLabel attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
+    
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
+
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:speechHistoryListButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:speechHistoryListButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+
+    
+    // vertical constraints
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerProgressView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timerIndicatorGreenLabel]-0-[timerNumericDisplayLabel]-0-[timerProgressView(timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[oratorNameButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    
+    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel(timerIndicatorLandscapeHeightMetric@timerIndicatorLandscapeHeightPriority)]-0-[timerNumericDisplayLabel]-0-[timerProgressView(timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(0)]-0-[startButton(0)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+
+    
+    
+    if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
+        [view addConstraints:portraitSpecificLayoutConstraints];
+        self.edgesForExtendedLayout = UIExtendedEdgeNone;
+        [self.tabBarController.tabBar setHidden:NO];
+    } else {
+        // landscape
+        [view addConstraints:landscapeSpecificLayoutConstraints];
+        self.edgesForExtendedLayout = UIExtendedEdgeAll;
+        [self.tabBarController.tabBar setHidden:YES];
+    }
+
+    if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
+        [view addConstraints:portraitSpecificLayoutConstraints];
+    } else {
+        // landscape
+        [view addConstraints:landscapeSpecificLayoutConstraints];
+    }
+}
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+	// Do any additional setup after loading the view.
+}
+
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+
+
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+{
+    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+    UIInterfaceOrientation currentInterfaceOrientation = self.interfaceOrientation;
+    UIView* view = self.view;
+    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+        // from portrait to landscape
+        [view removeConstraints:self.portraitSpecificLayoutConstraints];
+        [view addConstraints:self.landscapeSpecificLayoutConstraints];
+    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
+        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
+        [view addConstraints:self.portraitSpecificLayoutConstraints];
+    }
+    
+}
+
+- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
+{
+    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
+    [self setNeedsStatusBarAppearanceUpdate];
+    if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
+        self.startButton.alpha = 0;
+        self.stopButton.alpha = 0;
+        self.speechTypeSelectionButton.alpha = 0;
+        self.flagTriggerButton.alpha = 0;
+    } else {
+        self.startButton.alpha = 1;
+        self.stopButton.alpha = 1;
+        self.speechTypeSelectionButton.alpha = 1;
+        self.flagTriggerButton.alpha = 1;
+    }
+}
+
+@end

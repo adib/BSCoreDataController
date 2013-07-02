@@ -64,11 +64,23 @@
 	<integer>1</integer>
 	<key>defaultVerticalGapPriority</key>
 	<integer>750</integer>
+	<key>defaultHorizontalGapMetric</key>
+	<integer>1</integer>
+	<key>defaultHorizontalGapPriority</key>
+	<integer>750</integer>
 	<key>defaultBackgroundColor</key>
 	<string>#FAFBFB</string>
 	<key>defaultTextColor</key>
 	<string>#050505</string>
 	<key>defaultButtonBackgroundColor</key>
 	<string>#F0F0F0</string>
+	<key>separatorHorizontalGapMetric</key>
+	<integer>4</integer>
+	<key>separatorHorizontalGapPriority</key>
+	<integer>750</integer>
+	<key>separatorVerticalGapMetric</key>
+	<integer>4</integer>
+	<key>separatorVerticalGapPriority</key>
+	<integer>750</integer>
 </dict>
 </plist>

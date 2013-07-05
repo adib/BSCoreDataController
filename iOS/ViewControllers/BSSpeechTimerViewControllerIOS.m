@@ -64,9 +64,9 @@
     [stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
     
     
-    [startButton setTitle:NSLocalizedString(@"Start",@"Timer Button") forState:UIControlStateNormal];
-    [stopButton setTitle:NSLocalizedString(@"Reset",@"Timer Button") forState:UIControlStateNormal];
-    [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type", @"Timer Button") forState:UIControlStateNormal];
+    [startButton setTitle:NSLocalizedString(@"Start",@"Start button label") forState:UIControlStateNormal];
+    [stopButton setTitle:NSLocalizedString(@"Reset",@"Reset button label") forState:UIControlStateNormal];
+    [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
     
     [flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
     

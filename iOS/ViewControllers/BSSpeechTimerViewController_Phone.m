@@ -108,7 +108,7 @@
 -(void)viewDidLoad
 {
     [super viewDidLoad];
-    self.tabBarItem = [[UITabBarItem alloc] initWithTitle:NSLocalizedString(@"Timer",@"Tab Bar Item") image:nil selectedImage:nil];
+    //self.tabBarItem = [[UITabBarItem alloc] initWithTitle:NSLocalizedString(@"Timer",@"Tab Bar Item") image:nil selectedImage:nil];
 }
 
 

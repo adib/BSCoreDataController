@@ -10,6 +10,9 @@
 #import "BSSpeechTimerAppDelegateIOS.h"
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechTimerViewController_Pad.h"
+#import "BSSpeechHistoryListViewController_Phone.h"
+#import "BSSpeechConfigViewController_Phone.h"
+#import "BSSettingsViewController_Phone.h"
 
 @implementation BSSpeechTimerAppDelegateIOS
 
@@ -26,9 +29,24 @@
         self.window.rootViewController = ctrl;
     } else {
         // iPhone UI
+        
+        UIViewController* (^newTab)() = ^(UIViewController* rootCtrl,NSString* tabBarTitle) {
+            UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootCtrl];
+            navCtrl.tabBarItem.title = tabBarTitle;
+            rootCtrl.title = tabBarTitle;
+            return navCtrl;
+        };
+        BSSpeechTimerViewController_Phone* timerCtrl = [BSSpeechTimerViewController_Phone new];
+        timerCtrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
+        
         UITabBarController* tabBarController = [UITabBarController new];
         tabBarController.viewControllers = @[
-            [BSSpeechTimerViewController_Phone new]
+            timerCtrl,
+            newTab([BSSpeechHistoryListViewController_Phone new],NSLocalizedString(@"Speech History",@"Tab Bar Item")),
+            newTab([BSSpeechConfigViewController_Phone new],NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
+            newTab([BSSettingsViewController_Phone new],NSLocalizedString(@"Settings",@"Tab Bar Item")),
+
+            //[[UINavigationController alloc] initWithRootViewController:[BSSpeechConfigViewController_Phone new]]
         ];
         self.window.rootViewController = tabBarController;
     }

@@ -1,5 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>timerControlButtonHeightMetric</key>
+	<integer>98</integer>
+	<key>timerControlButtonHeightPriority</key>
+	<integer>520</integer>
+	<key>timerIndicatorHorizontalGapMetric</key>
+	<integer>2</integer>
+	<key>timerIndicatorHorizontalGapPriority</key>
+	<integer>750</integer>
+	<key>timerIndicatorLandscapeHeightMetric</key>
+	<integer>100</integer>
+	<key>timerIndicatorLandscapeHeightPriority</key>
+	<integer>750</integer>
+	<key>timerControlFontHeight</key>
+	<integer>50</integer>
+	<key>timerProgressViewHeightMetric</key>
+	<integer>12</integer>
+	<key>speechTypeSelectionButtonHeightMetric</key>
+	<integer>58</integer>
+	<key>speechTypeSelectionButtonHeightPriority</key>
+	<integer>515</integer>
+	<key>defaultButtonHorizontalGapMetric</key>
+	<integer>1</integer>
+	<key>defaultButtonHorizontalGapPriority</key>
+	<integer>750</integer>
+	<key>defaultButtonVerticalGapMetric</key>
+	<integer>1</integer>
+	<key>defaultButtonVerticalGapPriority</key>
+	<integer>750</integer>
+	<key>defaultVerticalGapMetric</key>
+	<integer>1</integer>
+	<key>defaultVerticalGapPriority</key>
+	<integer>750</integer>
+	<key>defaultHorizontalGapMetric</key>
+	<integer>1</integer>
+	<key>defaultHorizontalGapPriority</key>
+	<integer>750</integer>
+	<key>separatorHorizontalGapMetric</key>
+	<integer>4</integer>
+	<key>separatorHorizontalGapPriority</key>
+	<integer>750</integer>
+	<key>separatorVerticalGapMetric</key>
+	<integer>4</integer>
+	<key>separatorVerticalGapPriority</key>
+	<integer>750</integer>
+</dict>
 </plist>

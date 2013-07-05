@@ -5,14 +5,25 @@
 //  Created by Sasmito Adibowo on 01-07-13.
 //
 //
-
+#import "UIExtras.h"
 #import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerViewController_Pad.h"
+
+#import "BSSpeechHistoryListViewController_Pad.h"
+#import "BSSpeechConfigViewController_Pad.h"
+#import "BSSettingsViewController_Pad.h"
 
 @interface BSSpeechTimerViewController_Pad ()
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
+
+@property (nonatomic,strong,readonly) UIViewController* speechHistoryListViewController;
+
+@property (nonatomic,strong,readonly) UIViewController* speechConfigViewController;
+@property (nonatomic,strong,readonly) UIViewController* settingsViewController;
+
+@property (nonatomic,strong) UIPopoverController* activePopoverController;
 
 @end
 
@@ -48,6 +59,10 @@
     UIButton* speechHistoryListButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* settingsButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* oratorNameButton = [UIButton buttonWithType:UIButtonTypeSystem];
+    
+    [speechHistoryListButton addTarget:self action:@selector(onSpeechHistoryButton:) forControlEvents:UIControlEventTouchUpInside];
+    [speechTypeListButton addTarget:self action:@selector(onSpeechTypeListButton:) forControlEvents:UIControlEventTouchUpInside];
+    [settingsButton addTarget:self action:@selector(onSettingsButton:) forControlEvents:UIControlEventTouchUpInside];
     
     self.speechTypeListButton = speechTypeListButton;
     self.speechHistoryListButton = speechHistoryListButton;
@@ -219,5 +234,69 @@
     } else {
     }
 }
+
+#pragma mark Properties
+
+@synthesize speechHistoryListViewController = _speechHistoryListViewController;
+
+-(UIViewController *)speechHistoryListViewController
+{
+    if (!_speechHistoryListViewController) {
+        UIViewController* ctrl = [BSSpeechHistoryListViewController_Pad new];
+        _speechHistoryListViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
+    }
+    return _speechHistoryListViewController;
+}
+
+@synthesize speechConfigViewController = _speechConfigViewController;
+
+-(UIViewController *)speechConfigViewController
+{
+    if (!_speechConfigViewController) {
+        UIViewController* ctrl = [BSSpeechConfigViewController_Pad new];
+        _speechConfigViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
+    }
+    return _speechConfigViewController;
+}
+
+@synthesize settingsViewController = _settingsViewController;
+
+-(UIViewController *)settingsViewController
+{
+    if (!_settingsViewController) {
+        UIViewController* ctrl = [BSSettingsViewController_Pad new];
+        _settingsViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
+    }
+    return _settingsViewController;
+}
+
+
+
+#pragma mark Action Handlers
+
+-(void) onSpeechHistoryButton:(id) sender
+{
+    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechHistoryListViewController];
+    self.activePopoverController = popover;
+    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+}
+
+
+
+-(void) onSpeechTypeListButton:(id) sender
+{
+    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechConfigViewController];
+    self.activePopoverController = popover;
+    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+}
+
+
+-(void) onSettingsButton:(id) sender
+{
+    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.settingsViewController];
+    self.activePopoverController = popover;
+    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+}
+
 
 @end

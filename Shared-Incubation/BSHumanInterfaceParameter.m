@@ -30,7 +30,7 @@
     NSMutableDictionary* parameterValues = self.parameterValues;
     NSMutableDictionary* metrics = [NSMutableDictionary dictionaryWithCapacity:parameterValues.count];
     [parameterValues enumerateKeysAndObjectsUsingBlock:^(NSString* key, id value, BOOL *stop) {
-        if ([key hasSuffix:@"Metric"] || [key hasSuffix:@"Priority"]) {
+        if ([key hasSuffix:@"Metric"] || [key hasSuffix:@"Priority"] || [key hasSuffix:@"Multiplier"]) {
             metrics[key] = value;
         }
     }];
@@ -67,6 +67,7 @@
     return value;
 }
 
+
 -(NSMutableDictionary *)parameterValues
 {
     if (!_parameterValues) {
@@ -92,6 +93,7 @@
     }
     return _parameterValues;
 }
+
 
 #pragma mark NSObject
 
@@ -139,7 +141,6 @@ int32_t BSScanRGBHexColorValue(NSString* colorString)
 
 +(instancetype) colorWithParameterValue:(id) value
 {
-    // TODO
     if ([value isKindOfClass:[NSString class]]) {
         NSString* colorString = value;
         if ([colorString hasPrefix:@"#"]) {
@@ -163,7 +164,19 @@ int32_t BSScanRGBHexColorValue(NSString* colorString)
 
 +(instancetype) colorWithParameterValue:(id) value
 {
-    // TODO
+    if ([value isKindOfClass:[NSString class]]) {
+        NSString* colorString = value;
+        if ([colorString hasPrefix:@"#"]) {
+            int32_t rgbaValue = BSScanRGBHexColorValue(colorString);
+            // #RRGGBBAA
+            CGFloat red = (float)((rgbaValue >> 24) & 0xFF) / 0xFF;
+            CGFloat green = (float)((rgbaValue >> 16) & 0xFF) / 0xFF;
+            CGFloat blue = (float)((rgbaValue >> 8) & 0xFF) / 0xFF;
+            CGFloat alpha = (float)(rgbaValue  & 0xFF) / 0xFF;
+            return [self colorWithDeviceRed:red green:green blue:blue alpha:alpha];
+        }
+    }
+    return nil;
 }
 
 @end

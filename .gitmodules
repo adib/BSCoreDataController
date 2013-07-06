@@ -1,0 +1,3 @@
+[submodule "Externals/KSExtensibleManagedObject"]
+	path = Externals/KSExtensibleManagedObject
+	url = https://github.com/adib/KSExtensibleManagedObject

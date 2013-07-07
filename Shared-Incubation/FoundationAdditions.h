@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "SynthesizeSingleton.h"
+#import "FoundationAdditionsMacros.h"
 
 // ---
 extern NSString* const BSErrorImageIconKey;

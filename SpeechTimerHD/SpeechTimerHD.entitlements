@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.ubiquity-container-identifiers</key>
 	<array>
-		<string>$(TeamIdentifierPrefix)com.basilsalad.SpeechTimerHD</string>
+		<string>$(TeamIdentifierPrefix)com.basilsalad.SpeechTimer</string>
 	</array>
 </dict>
 </plist>

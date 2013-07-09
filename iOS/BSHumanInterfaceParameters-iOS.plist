@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>timerControlButtonHeightMetric</key>
-	<integer>98</integer>
+	<integer>58</integer>
 	<key>timerControlButtonHeightPriority</key>
 	<integer>520</integer>
 	<key>timerIndicatorHorizontalGapMetric</key>
@@ -19,7 +19,7 @@
 	<key>timerProgressViewHeightMetric</key>
 	<integer>12</integer>
 	<key>speechTypeSelectionButtonHeightMetric</key>
-	<integer>58</integer>
+	<integer>44</integer>
 	<key>speechTypeSelectionButtonHeightPriority</key>
 	<integer>515</integer>
 	<key>defaultButtonHorizontalGapMetric</key>

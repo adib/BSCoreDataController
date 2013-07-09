@@ -24,7 +24,7 @@
 
 @interface UIPopoverController (UIExtras)
 
--(void) presentPopoverFromSender:(id)sender preferredPresentationDirections:(UIPopoverPreferredPresentationDirection)preferredPresentationDirections;
+-(void) presentPopoverFromSender:(id)sender  permittedArrowDirections:(UIPopoverArrowDirection)arrowDirections animated:(BOOL) animated;
 @end
 
 #endif //TARGET_OS_IPHONE

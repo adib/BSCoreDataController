@@ -278,7 +278,7 @@
 {
     UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechHistoryListViewController];
     self.activePopoverController = popover;
-    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
 
 
@@ -287,7 +287,7 @@
 {
     UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechConfigViewController];
     self.activePopoverController = popover;
-    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
 
 
@@ -295,7 +295,7 @@
 {
     UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.settingsViewController];
     self.activePopoverController = popover;
-    [popover presentPopoverFromSender:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
 
 

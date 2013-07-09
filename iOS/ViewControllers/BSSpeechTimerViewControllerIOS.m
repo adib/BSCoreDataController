@@ -87,7 +87,7 @@
     timerIndicatorYellowLabel.adjustsFontSizeToFitWidth = YES;
     timerIndicatorRedLabel.adjustsFontSizeToFitWidth = YES;
     
-    UIFont* timerIndicatorFont = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline1] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
+    UIFont* timerIndicatorFont = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
     timerIndicatorGreenLabel.font = timerIndicatorFont;
     timerIndicatorYellowLabel.font = timerIndicatorFont;
     timerIndicatorRedLabel.font = timerIndicatorFont;
@@ -96,7 +96,7 @@
     
     timerNumericDisplayLabel.adjustsFontSizeToFitWidth = YES;
     timerNumericDisplayLabel.numberOfLines = 1;
-    timerNumericDisplayLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline1] fontWithSize:[params[@"timerNumericDisplayFontHeight"] floatValue]];
+    timerNumericDisplayLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline] fontWithSize:[params[@"timerNumericDisplayFontHeight"] floatValue]];
     
     timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
     timerProgressStopLabel.numberOfLines = 1;
@@ -105,7 +105,7 @@
     
     //timerControlFontHeight
     
-    UIFont* buttonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline2];
+    UIFont* buttonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     speechTypeSelectionButton.titleLabel.font = buttonFont;
 
     UIFont* timerControlFont = [buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];

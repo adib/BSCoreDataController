@@ -28,7 +28,7 @@
 
 @implementation UIPopoverController (UIExtras)
 
--(void) presentPopoverFromSender:(id)sender preferredPresentationDirections:(UIPopoverPreferredPresentationDirection)preferredPresentationDirections;
+-(void) presentPopoverFromSender:(id)sender  permittedArrowDirections:(UIPopoverArrowDirection)arrowDirections animated:(BOOL) animated;
 {
     CGRect rect = CGRectZero;
     if ([sender isKindOfClass:[UIButton class]]) {
@@ -36,7 +36,7 @@
     } else if([sender isKindOfClass:[UIView class]]) {
         rect = [(UIView*) sender bounds];
     }
-    [self presentPopoverFromRect:rect inView:sender preferredPresentationDirections:UIPopoverPreferredPresentationDirectionAbove];
+    [self presentPopoverFromRect:rect inView:sender permittedArrowDirections:arrowDirections animated:animated];
 }
 
 @end

@@ -1,0 +1,352 @@
+#import "BSSpeechTimerModel.h"
+#import "FoundationAdditions.h"
+#import "TextUtilities.h"
+@interface BSSpeechTimerModel ()
+
+// Private interface goes here.
+
+@end
+
+
+@implementation BSSpeechTimerModel
+
+-(void) notifyTimeMarkChanged {
+	NSNotification* notification = [NSNotification notificationWithName:BSSpeechTimerModelTimeMarkChangedNotification object:self];
+	[[NSNotificationQueue defaultQueue] enqueueNotification:notification
+											   postingStyle:NSPostWhenIdle
+											   coalesceMask:NSNotificationCoalescingOnName|NSNotificationCoalescingOnSender
+												   forModes:nil];
+}
+
+
+
++(NSString*) timeComponentSeparator
+{
+    static NSString* separator;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        // http://stackoverflow.com/questions/4109587/how-to-localize-a-timer-on-iphone
+
+        NSDate *aDate = [NSDate dateWithTimeIntervalSinceReferenceDate:((24*60*60)+62)];
+        
+        // Get the localized time string
+        NSDateFormatter *aFormatter = [[NSDateFormatter alloc] init];
+        [aFormatter setDateStyle:NSDateFormatterNoStyle];
+        [aFormatter setTimeStyle:NSDateFormatterShortStyle];
+        NSString *aTimeString = [aFormatter stringFromDate:aDate]; // Not using +localizedStringFromDate... because it is iOS 4.0+
+        
+        // Get time component separator
+        NSCharacterSet *aCharacterSet = [NSCharacterSet characterSetWithCharactersInString:@":-."];
+        NSRange aRange = [aTimeString rangeOfCharacterFromSet:aCharacterSet];
+        NSString *aTimeComponentSeparator = [aTimeString substringWithRange:aRange];
+        
+        
+        // Failsafe
+        if ([aTimeComponentSeparator length] != 1) {
+            aTimeComponentSeparator = @":";
+        }
+        separator = [aTimeComponentSeparator copy];
+    });
+    return separator;
+}
+
+
++(NSString*) timeLabelFromTimeIntervalObject:(NSNumber*) timeInterval
+{
+	int hours,mins,secs;
+    NSString* separator = [self timeComponentSeparator];
+	BSSplitTimeInterval([timeInterval doubleValue], &hours, &mins, &secs);
+	if (hours == 0) {
+		return [NSString stringWithFormat:@"%02d%@%02d", mins,separator,secs];
+	} else {
+		return [NSString stringWithFormat:@"%02d%@%02d%@%02d",hours,separator,mins,separator,secs];
+	}
+}
+
+
+
+#pragma mark Interface Implementation
+
+
+-(BOOL) setTimeMark:(BSSpeechTimerProgress) mark atTime:(NSTimeInterval) time
+{
+	NSTimeInterval delta;
+	BOOL success = NO;
+	switch (mark) {
+		case BSSpeechTimerProgressGreen:
+			delta = time - self.timeMarkGreenValue;
+			self.timeMarkGreenValue = time;
+			success = YES;
+			break;
+		case BSSpeechTimerProgressYellow:
+			delta = time - self.timeMarkYellowValue;
+			self.timeMarkYellowValue = time;
+			success = YES;
+			break;
+		case BSSpeechTimerProgressRed:
+			delta = time - self.timeMarkRedValue;
+			self.timeMarkRedValue = time;
+			success = YES;
+			break;
+		case BSSpeechTimerProgressBlink:
+			delta = time - self.timeMarkBlinkValue;
+			self.timeMarkBlinkValue = time;
+			success = YES;
+			break;
+		case BSSpeechTimerProgressStop:
+			delta = time - self.timeMarkStopValue;
+			self.timeMarkStopValue = time;
+			success = YES;
+			break;
+		default:
+			break;
+	}
+	if (success) {
+		if (delta > 0) {
+			if (self.timeMarkYellowValue <= self.timeMarkGreenValue) {
+				self.timeMarkYellowValue = self.timeMarkGreenValue + delta;
+			}
+			if (self.timeMarkRedValue <= self.timeMarkYellowValue) {
+				self.timeMarkRedValue = self.timeMarkYellowValue + delta;
+			}
+			if (self.timeMarkBlinkValue <= self.timeMarkRedValue) {
+				self.timeMarkBlinkValue = self.timeMarkRedValue + delta;
+			}
+			if (self.timeMarkStopValue <= self.timeMarkBlinkValue) {
+				self.timeMarkStopValue = self.timeMarkBlinkValue + delta;
+			}
+		} else if (delta < 0) {
+			if (self.timeMarkBlinkValue > self.timeMarkStopValue) {
+				self.timeMarkBlinkValue = self.timeMarkStopValue + delta;
+			}
+			if (self.timeMarkRedValue > self.timeMarkBlinkValue) {
+				self.timeMarkRedValue = self.timeMarkBlinkValue + delta;
+			}
+			if (self.timeMarkYellowValue > self.timeMarkRedValue) {
+				self.timeMarkYellowValue = self.timeMarkRedValue + delta;
+			}
+			if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
+				self.timeMarkGreenValue = self.timeMarkYellowValue + delta;
+			}
+		}
+		
+		if (self.timeMarkGreenValue < 0) {
+			self.timeMarkGreenValue = 0;
+		}
+		if (self.timeMarkYellowValue < 0) {
+			self.timeMarkYellowValue = 0;
+		}
+		if (self.timeMarkRedValue < 0) {
+			self.timeMarkRedValue = 0;
+		}
+		if (self.timeMarkBlinkValue < 0) {
+			self.timeMarkBlinkValue = 0;
+		}
+		if (self.timeMarkStopValue < 0) {
+			self.timeMarkStopValue = 0;
+		}
+		
+        
+		[self notifyTimeMarkChanged];
+	}
+	return success;
+}
+
+/*
+-(NSTimeInterval) timeMark:(BSSpeechTimerProgress)mark
+{
+	switch (mark) {
+		case BSSpeechTimerProgressRed:
+			return self.timeMarkRedValue;
+			break;
+		case BSSpeechTimerProgressGreen:
+			return self.timeMarkGreenValue;
+			break;
+		case BSSpeechTimerProgressYellow:
+			return self.timeMarkYellowValue;
+			break;
+		case BSSpeechTimerProgressBlink:
+			return self.timeMarkBlinkValue;
+			break;
+		case BSSpeechTimerProgressStop:
+			return self.timeMarkStopValue;
+			break;
+		default:
+			return 0;
+			break;
+	}
+}
+ */
+
+// TODO: get a better name for this
+-(void) setTimeMarkFromSpeechTimerModel:(BSSpeechTimerModel*) src
+{
+	if (src != nil) {
+		self.speechTypeName = src.speechTypeName;
+		self.timeMarkGreen = src.timeMarkGreen;
+		self.timeMarkYellow = src.timeMarkYellow;
+		self.timeMarkRed = src.timeMarkRed;
+		self.timeMarkBlink = src.timeMarkBlink;
+		self.timeMarkStop = src.timeMarkStop;
+	}
+}
+
+
+-(void) startTimer
+{
+	if (self.stopTime == nil && self.startTime != nil ) {
+		// double start
+        BSDebugLog(@"Double start");
+		return;
+	}
+	
+	if (self.stopTime != nil && self.startTime != nil) {
+		self.accumulatorValue += [self.stopTime timeIntervalSinceDate:self.startTime];
+	}
+    self.startTime = [NSDate date];
+    self.stopTime = nil;
+}
+
+
+-(void) pauseTimer
+{
+	if(self.stopTime != nil) {
+		// double pause
+		BSDebugLog(@"double pause.");
+		return;
+	}
+	self.stopTime = [NSDate date];
+}
+
+
+-(void) resetTimer
+{
+    self.startTime = nil;
+    self.stopTime = nil;
+    self.accumulator = 0;
+}
+
+
+
+-(NSDate*) nextGreenTime
+{
+    NSTimeInterval elapsed = self.currentTime;
+    if (self.timerState != BSSpeechTimerStateRunning) {
+        return nil;
+    }
+    NSTimeInterval remaining = self.timeMarkGreenValue - elapsed;
+    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
+}
+
+
+-(NSDate*) nextYellowTime
+{
+    NSTimeInterval elapsed = self.currentTime;
+    if (self.timerState != BSSpeechTimerStateRunning) {
+        return nil;
+    }
+    NSTimeInterval remaining = self.timeMarkYellowValue - elapsed;
+    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
+}
+
+
+-(NSDate*) nextRedTime
+{
+    NSTimeInterval elapsed = self.currentTime;
+    if (self.timerState != BSSpeechTimerStateRunning) {
+        return nil;
+    }
+    NSTimeInterval remaining = self.timeMarkRedValue - elapsed;
+    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
+}
+
+
+-(NSDate*) nextBlinkTime
+{
+    NSTimeInterval elapsed = self.currentTime;
+    if (self.timerState != BSSpeechTimerStateRunning) {
+        return nil;
+    }
+    NSTimeInterval remaining = self.timeMarkBlinkValue - elapsed;
+    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
+}
+
+
+-(NSDate*) nextStopTime
+{
+    NSTimeInterval elapsed = self.currentTime;
+    if (self.timerState != BSSpeechTimerStateRunning) {
+        return nil;
+    }
+    NSTimeInterval remaining = self.timeMarkStopValue - elapsed;
+    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
+}
+
+#pragma mark Property Access
+
+
+-(BSSpeechTimerState) timerState
+{
+	if (self.startTime != nil && self.stopTime == nil) {
+		return BSSpeechTimerStateRunning;
+	} else if (self.startTime != nil && self.stopTime != nil) {
+		return BSSpeechTimerStatePaused;
+	} else {
+		return BSSpeechTimerStateStopped;
+	}
+}
+
+
+-(BSSpeechTimerProgress) timerProgress
+{
+	if (self.startTime != nil) {
+		NSTimeInterval elapsed = self.currentTime;
+		
+		if (elapsed >= self.timeMarkStopValue) {
+			return BSSpeechTimerProgressStop;
+		} else if (elapsed >= self.timeMarkBlinkValue) {
+			return BSSpeechTimerProgressBlink;
+		} else if (elapsed >= self.timeMarkRedValue) {
+			return BSSpeechTimerProgressRed;
+		} else if (elapsed >= self.timeMarkYellowValue) {
+			return BSSpeechTimerProgressYellow;
+		} else if(elapsed >= self.timeMarkGreenValue) {
+			return BSSpeechTimerProgressGreen;
+		}
+	}
+	return BSSpeechTimerProgressNone;
+}
+
+
+-(NSTimeInterval) currentTime
+{
+	NSDate* endDate = self.stopTime != nil ? self.stopTime : [NSDate date];
+	if (self.startTime != nil) {
+		return [endDate timeIntervalSinceDate:self.startTime] + self.accumulatorValue;
+	}
+	return 0;
+}
+
+-(NSString *)timeMarkGreenLabel
+{
+    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkGreen];
+}
+
+
+-(NSString *)timeMarkYellowLabel
+{
+    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkYellow];
+}
+
+
+-(NSString *)timeMarkRedLabel
+{
+    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkRed];
+}
+
+@end
+
+
+NSString* const BSSpeechTimerModelTimeMarkChangedNotification = @"SpeechTimerModel/TimeMarkChanged";
+
+NSString* const BSSpeechTimerModelTypeNameChangedNotification = @"SpeechTimerModel/TypeNameChanged";

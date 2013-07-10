@@ -7,12 +7,18 @@
 //
 
 #import "BSSpeechConfigViewControllerIOS.h"
-
+#import "BSSpeechType.h"
+#import "BSSpeechTypeCellViewIOS.h"
 @interface BSSpeechConfigViewControllerIOS ()
 
 @end
 
 @implementation BSSpeechConfigViewControllerIOS
+
++(NSString*) speechTypeCellIdentifier
+{
+    return @"speechTypeCell";
+}
 
 -(id) init
 {
@@ -22,12 +28,15 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    [self.tableView registerClass:[BSSpeechTypeCellViewIOS class] forCellReuseIdentifier:[[self class] speechTypeCellIdentifier]];
+    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
 
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    self.speechTypes = [BSSpeechType listInManagedObjectContext:self.managedObjectContext];
 }
 
 - (void)didReceiveMemoryWarning
@@ -40,25 +49,23 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-#warning Potentially incomplete method implementation.
     // Return the number of sections.
-    return 0;
+    return 1;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-#warning Incomplete method implementation.
     // Return the number of rows in the section.
-    return 0;
+    return self.speechTypes.count;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    static NSString *CellIdentifier = @"Cell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
-    
-    // Configure the cell...
-    
+    NSString *cellIdentifier = [[self class] speechTypeCellIdentifier];
+    NSUInteger row = [indexPath row];
+    BSSpeechTypeCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
+    BSSpeechType* item = self.speechTypes[row];
+    [cell populateFromTimerModel:item];
     return cell;
 }
 

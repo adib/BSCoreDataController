@@ -19,7 +19,7 @@
 #import "BSSpeechTimerAppDelegateLogic.h"
 
 @interface BSSpeechTimerAppDelegateIOS ()
-@property (nonatomic,strong) UIDocument* document;
+@property (nonatomic,strong) UIManagedDocument* document;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS
@@ -29,7 +29,7 @@
     NSFileManager* fileManager = [NSFileManager defaultManager];
     NSURL* documentsDir = [[fileManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
     NSURL* documentFileName = [documentsDir URLByAppendingPathComponent:[BSSpeechTimerAppDelegateLogic defaultDocumentFileName]];
-    UIManagedDocument* document = [[BSSpeechTimerDocumentIOS alloc] initWithFileURL:documentFileName];
+    BSSpeechTimerDocumentIOS* document = [[BSSpeechTimerDocumentIOS alloc] initWithFileURL:documentFileName];
     self.document = document;
     if ([fileManager fileExistsAtPath:[documentFileName path]]) {
         [document openWithCompletionHandler:^(BOOL success) {
@@ -39,7 +39,7 @@
             }
         }];
     } else {
-        // TODO: preload data
+        [document prepopulate];
         [document saveToURL:documentFileName forSaveOperation:UIDocumentSaveForCreating completionHandler:^(BOOL success) {
             BSDebugLog(@"Save success: %d",success);
             if (completionHandler) {
@@ -48,6 +48,7 @@
         }];
     }
 }
+
 
 #pragma mark UIApplicationDelegate
 
@@ -61,13 +62,14 @@
     self.window.tintColor = params[@"tintColor"];
     const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
     [self autoCreateDocumentWithCompletionHandler:^{
+        NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
         UIViewController* rootViewController = nil;
         if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
             BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
+            ctrl.managedObjectContext = managedObjectContext;
             rootViewController = ctrl;
         } else {
             // iPhone UI
-            
             UIViewController* (^newTab)() = ^(UIViewController* rootCtrl,NSString* tabBarTitle) {
                 UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootCtrl];
                 navCtrl.tabBarItem.title = tabBarTitle;
@@ -77,11 +79,15 @@
             BSSpeechTimerViewController_Phone* timerCtrl = [BSSpeechTimerViewController_Phone new];
             timerCtrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
             
+            BSSpeechHistoryListViewController_Phone* historyCtrl = [BSSpeechHistoryListViewController_Phone new];
+            BSSpeechConfigViewController_Phone* configCtrl = [BSSpeechConfigViewController_Phone new];
+            configCtrl.managedObjectContext = managedObjectContext;
+            
             UITabBarController* tabBarController = [UITabBarController new];
             tabBarController.viewControllers = @[
                                                  timerCtrl,
-                                                 newTab([BSSpeechHistoryListViewController_Phone new],NSLocalizedString(@"Speech History",@"Tab Bar Item")),
-                                                 newTab([BSSpeechConfigViewController_Phone new],NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
+                                                 newTab(historyCtrl,NSLocalizedString(@"Speech History",@"Tab Bar Item")),
+                                                 newTab(configCtrl,NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
                                                  newTab([BSSettingsViewController_Phone new],NSLocalizedString(@"Settings",@"Tab Bar Item")),
                                                  
                                                  //[[UINavigationController alloc] initWithRootViewController:[BSSpeechConfigViewController_Phone new]]
@@ -89,6 +95,7 @@
             rootViewController = tabBarController;
         }
         self.window.rootViewController = rootViewController;
+        [self.window makeKeyAndVisible];
     }];
     return YES;
 }
@@ -96,7 +103,6 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    [self.window makeKeyAndVisible];
     return YES;
 }
 

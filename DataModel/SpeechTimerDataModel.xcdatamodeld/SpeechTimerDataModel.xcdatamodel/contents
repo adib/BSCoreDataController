@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="3381.3" systemVersion="12E55" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="3383" systemVersion="12E55" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
     <entity name="ManagedObject" representedClassName="BSManagedObject" syncable="YES">
         <attribute name="extensiblePropertiesData" optional="YES" attributeType="Binary" syncable="YES"/>
         <attribute name="ticdsSyncID" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
@@ -7,22 +7,14 @@
             <fetchRequest name="fetchedPropertyFetchRequest" entity="ManagedObject"/>
         </fetchedProperty>
     </entity>
-    <entity name="SpeechLog" representedClassName="BSSpeechLog" parentEntity="ManagedObject" syncable="YES">
+    <entity name="SpeechLog" representedClassName="BSSpeechLog" parentEntity="SpeechTimerModel" syncable="YES">
         <attribute name="completed" attributeType="Boolean" defaultValueString="NO" syncable="YES"/>
-        <attribute name="endDate" optional="YES" attributeType="Binary" syncable="YES"/>
         <attribute name="endLocation" optional="YES" attributeType="Transformable" syncable="YES"/>
         <attribute name="oratorContactReference" optional="YES" attributeType="Transformable" syncable="YES"/>
         <attribute name="oratorMail" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="oratorName" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="recordedTime" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="speechTypeName" optional="YES" attributeType="String" syncable="YES"/>
-        <attribute name="startDate" optional="YES" attributeType="Binary" indexed="YES" syncable="YES"/>
         <attribute name="startLocation" optional="YES" attributeType="Transformable" syncable="YES"/>
-        <attribute name="timeMarkBlink" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkGreen" optional="YES" attributeType="Double" defaultValueString="0" syncable="YES"/>
-        <attribute name="timeMarkRed" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkStop" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkYellow" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
         <relationship name="memos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SpeechLogMemo" inverseName="speechLog" inverseEntity="SpeechLogMemo" syncable="YES"/>
         <relationship name="noiseWords" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SpeechLogNoiseWord" inverseName="speechLog" inverseEntity="SpeechLogNoiseWord" syncable="YES"/>
     </entity>
@@ -37,13 +29,19 @@
         <attribute name="occurrenceCount" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
         <relationship name="speechLog" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="SpeechLog" inverseName="noiseWords" inverseEntity="SpeechLog" syncable="YES"/>
     </entity>
-    <entity name="SpeechType" representedClassName="BSSpeechType" parentEntity="ManagedObject" syncable="YES">
-        <attribute name="speechTypeName" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
-        <attribute name="timeMarkBlink" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkGreen" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkRed" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkStop" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
-        <attribute name="timeMarkYellow" optional="YES" attributeType="Double" defaultValueString="0.0" syncable="YES"/>
+    <entity name="SpeechTimerModel" representedClassName="BSSpeechTimerModel" parentEntity="ManagedObject" syncable="YES">
+        <attribute name="accumulator" optional="YES" attributeType="Double" syncable="YES"/>
+        <attribute name="speechTypeName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="startTime" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="stopTime" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="timeMarkBlink" optional="YES" attributeType="Double" syncable="YES"/>
+        <attribute name="timeMarkGreen" optional="YES" attributeType="Double" syncable="YES"/>
+        <attribute name="timeMarkRed" optional="YES" attributeType="Double" syncable="YES"/>
+        <attribute name="timeMarkStop" optional="YES" attributeType="Double" syncable="YES"/>
+        <attribute name="timeMarkYellow" optional="YES" attributeType="Double" syncable="YES"/>
+    </entity>
+    <entity name="SpeechType" representedClassName="BSSpeechType" parentEntity="SpeechTimerModel" syncable="YES">
+        <attribute name="itemOrder" optional="YES" attributeType="Float" indexed="YES" syncable="YES"/>
     </entity>
     <elements>
         <element name="ManagedObject" positionX="0" positionY="0" width="0" height="0"/>
@@ -51,5 +49,6 @@
         <element name="SpeechLogMemo" positionX="0" positionY="0" width="0" height="0"/>
         <element name="SpeechLogNoiseWord" positionX="0" positionY="0" width="0" height="0"/>
         <element name="SpeechType" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="SpeechTimerModel" positionX="0" positionY="0" width="0" height="0"/>
     </elements>
 </model>

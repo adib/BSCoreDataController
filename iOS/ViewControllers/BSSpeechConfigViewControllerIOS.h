@@ -10,4 +10,8 @@
 
 @interface BSSpeechConfigViewControllerIOS : UITableViewController
 
+@property (nonatomic,strong) NSMutableArray* speechTypes;
+@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+
+
 @end

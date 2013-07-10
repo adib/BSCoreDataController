@@ -2,24 +2,16 @@
 // Make changes to BSSpeechLog.h instead.
 
 #import <CoreData/CoreData.h>
-#import "BSManagedObject.h"
+#import "BSSpeechTimerModel.h"
 
 extern const struct BSSpeechLogAttributes {
 	__unsafe_unretained NSString *completed;
-	__unsafe_unretained NSString *endDate;
 	__unsafe_unretained NSString *endLocation;
 	__unsafe_unretained NSString *oratorContactReference;
 	__unsafe_unretained NSString *oratorMail;
 	__unsafe_unretained NSString *oratorName;
 	__unsafe_unretained NSString *recordedTime;
-	__unsafe_unretained NSString *speechTypeName;
-	__unsafe_unretained NSString *startDate;
 	__unsafe_unretained NSString *startLocation;
-	__unsafe_unretained NSString *timeMarkBlink;
-	__unsafe_unretained NSString *timeMarkGreen;
-	__unsafe_unretained NSString *timeMarkRed;
-	__unsafe_unretained NSString *timeMarkStop;
-	__unsafe_unretained NSString *timeMarkYellow;
 } BSSpeechLogAttributes;
 
 extern const struct BSSpeechLogRelationships {
@@ -34,25 +26,17 @@ extern const struct BSSpeechLogFetchedProperties {
 @class BSSpeechLogNoiseWord;
 
 
-
 @class NSObject;
 @class NSObject;
 
 
 
-
-
 @class NSObject;
-
-
-
-
-
 
 @interface BSSpeechLogID : NSManagedObjectID {}
 @end
 
-@interface _BSSpeechLog : BSManagedObject {}
+@interface _BSSpeechLog : BSSpeechTimerModel {}
 + (id)insertInManagedObjectContext:(NSManagedObjectContext*)moc_;
 + (NSString*)entityName;
 + (NSEntityDescription*)entityInManagedObjectContext:(NSManagedObjectContext*)moc_;
@@ -71,16 +55,6 @@ extern const struct BSSpeechLogFetchedProperties {
 - (void)setCompletedValue:(BOOL)value_;
 
 //- (BOOL)validateCompleted:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSData* endDate;
-
-
-
-//- (BOOL)validateEndDate:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -140,101 +114,11 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 
-@property (nonatomic, strong) NSString* speechTypeName;
-
-
-
-//- (BOOL)validateSpeechTypeName:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSData* startDate;
-
-
-
-//- (BOOL)validateStartDate:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
 @property (nonatomic, strong) id startLocation;
 
 
 
 //- (BOOL)validateStartLocation:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkBlink;
-
-
-
-@property double timeMarkBlinkValue;
-- (double)timeMarkBlinkValue;
-- (void)setTimeMarkBlinkValue:(double)value_;
-
-//- (BOOL)validateTimeMarkBlink:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkGreen;
-
-
-
-@property double timeMarkGreenValue;
-- (double)timeMarkGreenValue;
-- (void)setTimeMarkGreenValue:(double)value_;
-
-//- (BOOL)validateTimeMarkGreen:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkRed;
-
-
-
-@property double timeMarkRedValue;
-- (double)timeMarkRedValue;
-- (void)setTimeMarkRedValue:(double)value_;
-
-//- (BOOL)validateTimeMarkRed:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkStop;
-
-
-
-@property double timeMarkStopValue;
-- (double)timeMarkStopValue;
-- (void)setTimeMarkStopValue:(double)value_;
-
-//- (BOOL)validateTimeMarkStop:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkYellow;
-
-
-
-@property double timeMarkYellowValue;
-- (double)timeMarkYellowValue;
-- (void)setTimeMarkYellowValue:(double)value_;
-
-//- (BOOL)validateTimeMarkYellow:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -283,12 +167,6 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 
-- (NSData*)primitiveEndDate;
-- (void)setPrimitiveEndDate:(NSData*)value;
-
-
-
-
 - (id)primitiveEndLocation;
 - (void)setPrimitiveEndLocation:(id)value;
 
@@ -322,65 +200,8 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 
-- (NSString*)primitiveSpeechTypeName;
-- (void)setPrimitiveSpeechTypeName:(NSString*)value;
-
-
-
-
-- (NSData*)primitiveStartDate;
-- (void)setPrimitiveStartDate:(NSData*)value;
-
-
-
-
 - (id)primitiveStartLocation;
 - (void)setPrimitiveStartLocation:(id)value;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkBlink;
-- (void)setPrimitiveTimeMarkBlink:(NSNumber*)value;
-
-- (double)primitiveTimeMarkBlinkValue;
-- (void)setPrimitiveTimeMarkBlinkValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkGreen;
-- (void)setPrimitiveTimeMarkGreen:(NSNumber*)value;
-
-- (double)primitiveTimeMarkGreenValue;
-- (void)setPrimitiveTimeMarkGreenValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkRed;
-- (void)setPrimitiveTimeMarkRed:(NSNumber*)value;
-
-- (double)primitiveTimeMarkRedValue;
-- (void)setPrimitiveTimeMarkRedValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkStop;
-- (void)setPrimitiveTimeMarkStop:(NSNumber*)value;
-
-- (double)primitiveTimeMarkStopValue;
-- (void)setPrimitiveTimeMarkStopValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkYellow;
-- (void)setPrimitiveTimeMarkYellow:(NSNumber*)value;
-
-- (double)primitiveTimeMarkYellowValue;
-- (void)setPrimitiveTimeMarkYellowValue:(double)value_;
 
 
 

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SpeechType</key>
+	<array>
+		<dict>
+			<key>itemOrder</key>
+			<integer>0</integer>
+			<key>speechTypeName</key>
+			<string>Meeting Address</string>
+			<key>timeMarkGreen</key>
+			<integer>120</integer>
+			<key>timeMarkYellow</key>
+			<integer>180</integer>
+			<key>timeMarkRed</key>
+			<integer>300</integer>
+			<key>timeMarkBlink</key>
+			<integer>330</integer>
+			<key>timeMarkStop</key>
+			<integer>1800</integer>
+		</dict>
+		<dict>
+			<key>itemOrder</key>
+			<integer>1</integer>
+			<key>speechTypeName</key>
+			<string>Table Topic</string>
+			<key>timeMarkGreen</key>
+			<integer>60</integer>
+			<key>timeMarkYellow</key>
+			<integer>90</integer>
+			<key>timeMarkRed</key>
+			<integer>120</integer>
+			<key>timeMarkBlink</key>
+			<integer>150</integer>
+			<key>timeMarkStop</key>
+			<real>1800</real>
+		</dict>
+		<dict>
+			<key>itemOrder</key>
+			<integer>2</integer>
+			<key>speechTypeName</key>
+			<string>Ice Breaker</string>
+			<key>timeMarkGreen</key>
+			<integer>240</integer>
+			<key>timeMarkYellow</key>
+			<integer>300</integer>
+			<key>timeMarkRed</key>
+			<integer>360</integer>
+			<key>timeMarkBlink</key>
+			<integer>390</integer>
+			<key>timeMarkStop</key>
+			<real>1800</real>
+		</dict>
+		<dict>
+			<key>itemOrder</key>
+			<integer>3</integer>
+			<key>speechTypeName</key>
+			<string>Project</string>
+			<key>timeMarkGreen</key>
+			<integer>300</integer>
+			<key>timeMarkYellow</key>
+			<integer>360</integer>
+			<key>timeMarkRed</key>
+			<integer>420</integer>
+			<key>timeMarkBlink</key>
+			<integer>450</integer>
+			<key>timeMarkStop</key>
+			<real>1800</real>
+		</dict>
+		<dict>
+			<key>itemOrder</key>
+			<integer>4</integer>
+			<key>speechTypeName</key>
+			<string>Evaluation</string>
+			<key>timeMarkGreen</key>
+			<integer>120</integer>
+			<key>timeMarkYellow</key>
+			<integer>150</integer>
+			<key>timeMarkRed</key>
+			<integer>180</integer>
+			<key>timeMarkBlink</key>
+			<integer>210</integer>
+			<key>timeMarkStop</key>
+			<real>1800</real>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -2,15 +2,10 @@
 // Make changes to BSSpeechType.h instead.
 
 #import <CoreData/CoreData.h>
-#import "BSManagedObject.h"
+#import "BSSpeechTimerModel.h"
 
 extern const struct BSSpeechTypeAttributes {
-	__unsafe_unretained NSString *speechTypeName;
-	__unsafe_unretained NSString *timeMarkBlink;
-	__unsafe_unretained NSString *timeMarkGreen;
-	__unsafe_unretained NSString *timeMarkRed;
-	__unsafe_unretained NSString *timeMarkStop;
-	__unsafe_unretained NSString *timeMarkYellow;
+	__unsafe_unretained NSString *itemOrder;
 } BSSpeechTypeAttributes;
 
 extern const struct BSSpeechTypeRelationships {
@@ -22,15 +17,10 @@ extern const struct BSSpeechTypeFetchedProperties {
 
 
 
-
-
-
-
-
 @interface BSSpeechTypeID : NSManagedObjectID {}
 @end
 
-@interface _BSSpeechType : BSManagedObject {}
+@interface _BSSpeechType : BSSpeechTimerModel {}
 + (id)insertInManagedObjectContext:(NSManagedObjectContext*)moc_;
 + (NSString*)entityName;
 + (NSEntityDescription*)entityInManagedObjectContext:(NSManagedObjectContext*)moc_;
@@ -40,81 +30,15 @@ extern const struct BSSpeechTypeFetchedProperties {
 
 
 
-@property (nonatomic, strong) NSString* speechTypeName;
+@property (nonatomic, strong) NSNumber* itemOrder;
 
 
 
-//- (BOOL)validateSpeechTypeName:(id*)value_ error:(NSError**)error_;
+@property float itemOrderValue;
+- (float)itemOrderValue;
+- (void)setItemOrderValue:(float)value_;
 
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkBlink;
-
-
-
-@property double timeMarkBlinkValue;
-- (double)timeMarkBlinkValue;
-- (void)setTimeMarkBlinkValue:(double)value_;
-
-//- (BOOL)validateTimeMarkBlink:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkGreen;
-
-
-
-@property double timeMarkGreenValue;
-- (double)timeMarkGreenValue;
-- (void)setTimeMarkGreenValue:(double)value_;
-
-//- (BOOL)validateTimeMarkGreen:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkRed;
-
-
-
-@property double timeMarkRedValue;
-- (double)timeMarkRedValue;
-- (void)setTimeMarkRedValue:(double)value_;
-
-//- (BOOL)validateTimeMarkRed:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkStop;
-
-
-
-@property double timeMarkStopValue;
-- (double)timeMarkStopValue;
-- (void)setTimeMarkStopValue:(double)value_;
-
-//- (BOOL)validateTimeMarkStop:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* timeMarkYellow;
-
-
-
-@property double timeMarkYellowValue;
-- (double)timeMarkYellowValue;
-- (void)setTimeMarkYellowValue:(double)value_;
-
-//- (BOOL)validateTimeMarkYellow:(id*)value_ error:(NSError**)error_;
+//- (BOOL)validateItemOrder:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -130,53 +54,11 @@ extern const struct BSSpeechTypeFetchedProperties {
 @interface _BSSpeechType (CoreDataGeneratedPrimitiveAccessors)
 
 
-- (NSString*)primitiveSpeechTypeName;
-- (void)setPrimitiveSpeechTypeName:(NSString*)value;
+- (NSNumber*)primitiveItemOrder;
+- (void)setPrimitiveItemOrder:(NSNumber*)value;
 
-
-
-
-- (NSNumber*)primitiveTimeMarkBlink;
-- (void)setPrimitiveTimeMarkBlink:(NSNumber*)value;
-
-- (double)primitiveTimeMarkBlinkValue;
-- (void)setPrimitiveTimeMarkBlinkValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkGreen;
-- (void)setPrimitiveTimeMarkGreen:(NSNumber*)value;
-
-- (double)primitiveTimeMarkGreenValue;
-- (void)setPrimitiveTimeMarkGreenValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkRed;
-- (void)setPrimitiveTimeMarkRed:(NSNumber*)value;
-
-- (double)primitiveTimeMarkRedValue;
-- (void)setPrimitiveTimeMarkRedValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkStop;
-- (void)setPrimitiveTimeMarkStop:(NSNumber*)value;
-
-- (double)primitiveTimeMarkStopValue;
-- (void)setPrimitiveTimeMarkStopValue:(double)value_;
-
-
-
-
-- (NSNumber*)primitiveTimeMarkYellow;
-- (void)setPrimitiveTimeMarkYellow:(NSNumber*)value;
-
-- (double)primitiveTimeMarkYellowValue;
-- (void)setPrimitiveTimeMarkYellowValue:(double)value_;
+- (float)primitiveItemOrderValue;
+- (void)setPrimitiveItemOrderValue:(float)value_;
 
 
 

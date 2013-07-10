@@ -24,4 +24,6 @@
 
 +(NSString *)defaultDocumentType;
 
+-(void) prepopulateInManagedObjectContext:(NSManagedObjectContext*) objectContext;
+
 @end

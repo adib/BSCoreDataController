@@ -9,5 +9,6 @@
 #import <UIKit/UIKit.h>
 
 @interface BSSpeechTimerDocumentIOS : UIManagedDocument
+-(void) prepopulate;
 
 @end

@@ -22,6 +22,12 @@
     return [BSSpeechTimerDocumentLogic persistentStoreName];
 }
 
+
+-(void) prepopulate
+{
+    [self.documentLogic prepopulateInManagedObjectContext:self.managedObjectContext];
+}
+
 #pragma mark Property Access
 
 @synthesize documentLogic = _documentLogic;

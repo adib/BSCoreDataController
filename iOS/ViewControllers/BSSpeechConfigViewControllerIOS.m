@@ -9,6 +9,8 @@
 #import "BSSpeechConfigViewControllerIOS.h"
 #import "BSSpeechType.h"
 #import "BSSpeechTypeCellViewIOS.h"
+#import "BSSpeechTypeEditViewControllerIOS.h"
+
 @interface BSSpeechConfigViewControllerIOS ()
 
 @end
@@ -20,6 +22,27 @@
     return @"speechTypeCell";
 }
 
++(NSString*) addItemCellIdentifier
+{
+    return @"addItemCell";
+}
+
+-(void) showShowSpeechTypeEditForModel:(BSSpeechType*) model animated:(BOOL) animated
+{
+    BSSpeechTypeEditViewControllerIOS* ctrl = [BSSpeechTypeEditViewControllerIOS new];
+    ctrl.speechType = model;
+    /*
+	speechTypeEditController.timerModel = model;
+	[speechTypeEditController viewWillAppear:animated];
+	[self.navigationController pushViewController:speechTypeEditController animated:animated];
+	[speechTypeEditController viewDidAppear:animated];
+     */
+    [self.navigationController pushViewController:ctrl animated:animated];
+}
+
+
+#pragma mark UITableViewController
+
 -(id) init
 {
     return [self initWithStyle:UITableViewStylePlain];
@@ -28,8 +51,14 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    [self.tableView registerClass:[BSSpeechTypeCellViewIOS class] forCellReuseIdentifier:[[self class] speechTypeCellIdentifier]];
-    self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    UITableView* const tableView = self.tableView;
+    
+    [tableView registerClass:[BSSpeechTypeCellViewIOS class] forCellReuseIdentifier:[[self class] speechTypeCellIdentifier]];
+    [tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:[[self class] addItemCellIdentifier]];
+
+    // tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
+    
+    
 
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
@@ -37,6 +66,8 @@
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     self.speechTypes = [BSSpeechType listInManagedObjectContext:self.managedObjectContext];
+    
+    self.navigationItem.rightBarButtonItem = self.editButtonItem;
 }
 
 - (void)didReceiveMemoryWarning
@@ -44,6 +75,53 @@
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
 }
+
+#pragma mark UIViewController
+
+-(void)setEditing:(BOOL)editing animated:(BOOL)animated
+{
+    [super setEditing:editing animated:animated];
+    UITableView* tableView = self.tableView;
+    NSArray* indexPaths = @[[NSIndexPath indexPathForRow:self.speechTypes.count inSection:0]];
+	[tableView setEditing:editing animated:animated];
+	if (editing) {
+		[tableView insertRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+	} else {
+		[tableView deleteRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+	}
+}
+
+#pragma mark - Table View Delegate
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    NSInteger row = [indexPath row];
+	if (self.editing) {
+		// Don't maintain the selection. We will navigate to a new view so there's no reason to keep the selection here.
+		BOOL animated = NO;
+
+        NSArray* speechTypes = self.speechTypes;
+        if (row < speechTypes.count) {
+            BSSpeechType* model = speechTypes[row];
+            [self showShowSpeechTypeEditForModel:model animated:YES];
+        } else {
+            // don't do anything.
+            animated = YES;
+        }
+        [tableView deselectRowAtIndexPath:indexPath animated:animated];
+        
+	} else {
+        // This will give the user visual feedback that the cell was selected but fade out to indicate that no
+        // action is taken.
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+	}
+}
+
+- (void)tableView:(UITableView *)tableView accessoryButtonTappedForRowWithIndexPath:(NSIndexPath *)indexPath
+{
+	[self tableView:tableView didSelectRowAtIndexPath:indexPath];
+}
+
 
 #pragma mark - Table view data source
 
@@ -55,42 +133,87 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
+    if (tableView.editing) {
+        // Return the number of rows in the section.
+        return self.speechTypes.count + 1;
+    }
     // Return the number of rows in the section.
     return self.speechTypes.count;
 }
 
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSString *cellIdentifier = [[self class] speechTypeCellIdentifier];
     NSUInteger row = [indexPath row];
-    BSSpeechTypeCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
-    BSSpeechType* item = self.speechTypes[row];
-    [cell populateFromTimerModel:item];
-    return cell;
+    NSArray* speechTypes = self.speechTypes;
+    NSUInteger speechTypesCount = speechTypes.count;
+    if (row < speechTypesCount) {
+        BSSpeechTypeCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechTypeCellIdentifier] forIndexPath:indexPath];
+        BSSpeechType* item = self.speechTypes[row];
+        [cell populateFromTimerModel:item];
+        cell.editingAccessoryType = UITableViewCellAccessoryDetailDisclosureButton;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+        return cell;
+    } else {
+        // the "Add" cell
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] addItemCellIdentifier] forIndexPath:indexPath];
+        cell.editingAccessoryType = UITableViewCellAccessoryDetailDisclosureButton;
+        cell.accessoryType = UITableViewCellAccessoryNone;
+        cell.textLabel.text = NSLocalizedString(@"New Speech Type",@"Speech Config new cell default title");
+        return cell;
+    }
 }
 
 /*
+- (UITableViewCellAccessoryType)tableView:(UITableView *)tableView accessoryTypeForRowWithIndexPath:(NSIndexPath *)indexPath
+{
+	return self.editing ? UITableViewCellAccessoryDetailDisclosureButton : UITableViewCellAccessoryNone;
+}
+ */
+
 // Override to support conditional editing of the table view.
 - (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath
 {
     // Return NO if you do not want the specified item to be editable.
     return YES;
 }
-*/
 
-/*
+
+
 // Override to support editing the table view.
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    NSMutableArray* speechTypes = self.speechTypes;
+    NSInteger row = [indexPath row];
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         // Delete the row from the data source
+        BSSpeechType* speechType = speechTypes[row];
+        [speechType.managedObjectContext deleteObject:speechType];
+        [speechTypes removeObjectAtIndex:row];
         [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
-    }   
+    }
     else if (editingStyle == UITableViewCellEditingStyleInsert) {
         // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-    }   
+        BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:self.managedObjectContext];
+        speechType.itemOrder = @(row);
+        [self showShowSpeechTypeEditForModel:speechType animated:YES];
+        [[NSOperationQueue mainQueue] performSelector:@selector(addOperationWithBlock:) withObject:^{
+            [speechTypes insertObject:speechType atIndex:row];
+            [tableView insertRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
+        } afterDelay:0.5f];
+    }
 }
-*/
+
+
+- (UITableViewCellEditingStyle)tableView:(UITableView *)tableView editingStyleForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    NSInteger row = [indexPath row];
+    NSMutableArray* speechTypes = self.speechTypes;
+    if (row >= speechTypes.count) {
+        return UITableViewCellEditingStyleInsert;
+    }
+    return UITableViewCellEditingStyleDelete;
+}
 
 /*
 // Override to support rearranging the table view.
@@ -99,14 +222,53 @@
 }
 */
 
-/*
+
 // Override to support conditional rearranging of the table view.
 - (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Return NO if you do not want the item to be re-orderable.
-    return YES;
+    NSInteger row = [indexPath row];
+    if (row < self.speechTypes.count) {
+        return YES;
+    }
+    return NO;
 }
-*/
+
+
+
+- (NSIndexPath *)tableView:(UITableView *)tableView targetIndexPathForMoveFromRowAtIndexPath:(NSIndexPath *)sourceIndexPath
+	   toProposedIndexPath:(NSIndexPath *)proposedDestinationIndexPath
+{
+	NSUInteger sectionCount = self.speechTypes.count;
+	// Check to see if the source and destination sections match. If not, retarget to either the top of the source
+	// section (if the destination is above the source) or the bottom of the source section if not.
+	if (sourceIndexPath.section != proposedDestinationIndexPath.section) {
+		NSUInteger rowInSourceSection = (sourceIndexPath.section > proposedDestinationIndexPath.section) ? 0 :
+		sectionCount - 1;
+		return [NSIndexPath indexPathForRow:rowInSourceSection inSection:sourceIndexPath.section];
+		// Check for moving to the placeholder row. If so, retarget to just above that row.
+	} else if (proposedDestinationIndexPath.row >= sectionCount) {
+		return [NSIndexPath indexPathForRow:sectionCount - 1 inSection:sourceIndexPath.section];
+	}
+	// Allow the proposed destination.
+	return proposedDestinationIndexPath;
+}
+
+- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)fromIndexPath
+	  toIndexPath:(NSIndexPath *)toIndexPath {
+	if (fromIndexPath.section == toIndexPath.section) {
+        NSMutableArray* speechTypes = self.speechTypes;
+        NSInteger fromRow = [fromIndexPath row];
+        NSInteger toRow = [toIndexPath row];
+        BSSpeechType* fromItem = speechTypes[fromRow];
+        BSSpeechType* toItem = speechTypes[toRow];
+        NSNumber* fromItemOrder = fromItem.itemOrder;
+        fromItem.itemOrder = toItem.itemOrder;
+        toItem.itemOrder = fromItemOrder;
+        [speechTypes exchangeObjectAtIndex:fromRow withObjectAtIndex:toRow];
+	}
+}
+
+
 
 /*
 #pragma mark - Navigation

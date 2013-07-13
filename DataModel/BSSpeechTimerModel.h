@@ -33,6 +33,8 @@ typedef enum  {
 @property (nonatomic,readonly) NSString* timeMarkGreenLabel;
 @property (nonatomic,readonly) NSString* timeMarkYellowLabel;
 @property (nonatomic,readonly) NSString* timeMarkRedLabel;
+@property (nonatomic,readonly) NSString* timeMarkBlinkLabel;
+@property (nonatomic,readonly) NSString* timeMarkStopLabel;
 
 -(BOOL) setTimeMark:(BSSpeechTimerProgress) mark atTime:(NSTimeInterval) time;
 

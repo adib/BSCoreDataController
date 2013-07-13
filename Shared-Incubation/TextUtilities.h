@@ -24,4 +24,3 @@
 @end
 
 
-void BSSplitTimeInterval(NSTimeInterval time,int* hours,int* minutes,int* seconds);

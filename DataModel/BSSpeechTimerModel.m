@@ -1,6 +1,7 @@
 #import "BSSpeechTimerModel.h"
 #import "FoundationAdditions.h"
-#import "TextUtilities.h"
+#import "TimeUtilities.h"
+
 @interface BSSpeechTimerModel ()
 
 // Private interface goes here.
@@ -53,13 +54,14 @@
 
 +(NSString*) timeLabelFromTimeIntervalObject:(NSNumber*) timeInterval
 {
-	int hours,mins,secs;
+	int hours,mins;
+    float secs;
     NSString* separator = [self timeComponentSeparator];
 	BSSplitTimeInterval([timeInterval doubleValue], &hours, &mins, &secs);
 	if (hours == 0) {
-		return [NSString stringWithFormat:@"%02d%@%02d", mins,separator,secs];
+		return [NSString stringWithFormat:@"%02d%@%02d", mins,separator,(int)floor(secs)];
 	} else {
-		return [NSString stringWithFormat:@"%02d%@%02d%@%02d",hours,separator,mins,separator,secs];
+		return [NSString stringWithFormat:@"%02d%@%02d%@%02d",hours,separator,mins,separator,(int)floor(secs)];
 	}
 }
 
@@ -342,6 +344,16 @@
 -(NSString *)timeMarkRedLabel
 {
     return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkRed];
+}
+
+-(NSString *)timeMarkBlinkLabel
+{
+    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkBlink];
+}
+
+-(NSString *)timeMarkStopLabel
+{
+    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkStop];
 }
 
 @end

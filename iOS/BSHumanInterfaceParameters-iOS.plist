@@ -50,5 +50,9 @@
 	<integer>4</integer>
 	<key>separatorVerticalGapPriority</key>
 	<integer>750</integer>
+	<key>timeLabelHeightRatio</key>
+	<real>0.35</real>
+	<key>timeMarkWidthRatio</key>
+	<real>0.22</real>
 </dict>
 </plist>

@@ -96,7 +96,7 @@
             }
         }];
 
-        CGFloat timeLabelHeightRatio = 0.35f;
+        const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
         
         // horizontal layout
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];

@@ -100,7 +100,7 @@
     
     timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
     timerProgressStopLabel.numberOfLines = 1;
-    timerProgressStopLabel.adjustsLetterSpacingToFitWidth = YES;
+    //timerProgressStopLabel.adjustsLetterSpacingToFitWidth = YES;
     timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
     
     //timerControlFontHeight

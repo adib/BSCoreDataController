@@ -11,19 +11,22 @@
 
 enum BSTimerPickerViewSection {
 	BSTimerPickerViewSectionHours,
+    BSTimerPickerViewSectionHoursLabel,
 	BSTimerPickerViewSectionMinutes,
+    BSTimerPickerViewSectionMinutesLabel,
 	BSTimerPickerViewSectionSeconds,
+    BSTimerPickerViewSectionSecondsLabel,
 	BSTimerPickerViewSectionEnd
 };
 
 @interface BSTimerPickerViewIOS () <UIPickerViewDataSource,UIPickerViewDelegate>
 
 @property (nonatomic,weak) UIPickerView* pickerView;
-/*
+
 @property (nonatomic,weak) UILabel* hoursLabel;
 @property (nonatomic,weak) UILabel* minutesLabel;
 @property (nonatomic,weak) UILabel* secondsLabel;
-*/
+
 
 @property (nonatomic,strong) NSArray* hoursSelect;
 @property (nonatomic,strong) NSArray* minutesSelect;
@@ -46,43 +49,70 @@ enum BSTimerPickerViewSection {
         
         UIView* view = self;
         UIPickerView* pickerView = [UIPickerView new];
-        pickerView.translatesAutoresizingMaskIntoConstraints = NO;
-        /*
         UILabel* hoursLabel = [UILabel new];
         UILabel* minutesLabel = [UILabel new];
         UILabel* secondsLabel = [UILabel new];
-         */
 
+        hoursLabel.text = NSLocalizedString(@"Hours", @"Timer Picker View Label");
+        minutesLabel.text = NSLocalizedString(@"Minutes", @"Timer Picker View Label");
+        secondsLabel.text = NSLocalizedString(@"Seconds", @"Timer Picker View Label");
+        
+        UIFont* labelFont = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+        hoursLabel.font = labelFont;
+        minutesLabel.font = labelFont;
+        secondsLabel.font = labelFont;
+        
         self.pickerView = pickerView;
-        /*
         self.hoursLabel = hoursLabel;
         self.minutesLabel = minutesLabel;
         self.secondsLabel = secondsLabel;
-         */
         
         pickerView.delegate = self;
         pickerView.dataSource = self;
         pickerView.showsSelectionIndicator = YES;
         
         [view addSubview:pickerView];
-        /*
+        
         [view addSubview:hoursLabel];
         [view addSubview:minutesLabel];
         [view addSubview:secondsLabel];
-         */
         
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,pickerView);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,pickerView,hoursLabel,minutesLabel,secondsLabel);
+        [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
+            if (obj != view && [obj isKindOfClass:[UIView class]]) {
+                obj.translatesAutoresizingMaskIntoConstraints = NO;
+            }
+        }];
+
+        // horizontal constraints
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[pickerView]" options:0 metrics:0 views:viewBindings]];
+        CGFloat labelWidthRatio =  1.1f / BSTimerPickerViewSectionEnd;
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:hoursLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeWidth multiplier:labelWidthRatio constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeWidth multiplier:labelWidthRatio constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeWidth multiplier:labelWidthRatio constant:0]];
+        
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:hoursLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterX multiplier:((float)BSTimerPickerViewSectionHoursLabel + 1 ) * 2 /BSTimerPickerViewSectionEnd  constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterX multiplier:((float)BSTimerPickerViewSectionMinutesLabel + 1) * 2 /BSTimerPickerViewSectionEnd  constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterX multiplier:((float)BSTimerPickerViewSectionSecondsLabel + 1) * 2 /BSTimerPickerViewSectionEnd  constant:0]];
+
+
+        
+        // vertical constraints
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[pickerView]" options:0 metrics:0 views:viewBindings]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:hoursLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     }
     return self;
 }
+
 
 -(id) init
 {
     // default to the size of the picker view
     return [self initWithFrame:CGRectMake(0, 0, 320, 216)];
 }
+
 
 #pragma mark Property Access
 
@@ -200,10 +230,8 @@ enum BSTimerPickerViewSection {
 		case BSTimerPickerViewSectionSeconds:
 			return [self.secondsSelect count];
 			break;
-		default:
-			return 0;
-			break;
 	}
+    return 0;
 }
 
 
@@ -241,6 +269,5 @@ enum BSTimerPickerViewSection {
 	}
     return @"";
 }
-
 
 @end

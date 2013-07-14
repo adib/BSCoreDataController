@@ -95,13 +95,12 @@ enum BSTimerPickerViewSection {
         [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterX multiplier:((float)BSTimerPickerViewSectionMinutesLabel + 1) * 2 /BSTimerPickerViewSectionEnd  constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterX multiplier:((float)BSTimerPickerViewSectionSecondsLabel + 1) * 2 /BSTimerPickerViewSectionEnd  constant:0]];
 
-
         
         // vertical constraints
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[pickerView]" options:0 metrics:0 views:viewBindings]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:hoursLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[pickerView]|" options:0 metrics:0 views:viewBindings]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:hoursLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:pickerView attribute:NSLayoutAttributeCenterY multiplier:0.84f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:minutesLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:hoursLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:secondsLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:hoursLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
     }
     return self;
 }

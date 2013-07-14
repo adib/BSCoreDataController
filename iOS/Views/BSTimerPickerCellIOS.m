@@ -21,8 +21,6 @@
         
         timerPickerView.translatesAutoresizingMaskIntoConstraints = NO;
         [view addSubview:timerPickerView];
-        //view.backgroundColor = [UIColor blueColor];
-        //timerPickerView.backgroundColor = [UIColor greenColor];
         self.timerPickerView = timerPickerView;
         
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerPickerView);

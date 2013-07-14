@@ -36,14 +36,21 @@
         [view addSubview:timerNumericDisplayLabel];
         const CGFloat timeLabelRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
         
+        UIFont* labelFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
         void(^setupLabel)() = ^(UILabel* label) {
             label.adjustsFontSizeToFitWidth = YES;
             label.textAlignment = NSTextAlignmentCenter;
             label.layer.cornerRadius = timeLabelRadius;
+            label.font = labelFont;
         };
         setupLabel(timerIndicatorGreenLabel);
         setupLabel(timerIndicatorYellowLabel);
         setupLabel(timerIndicatorRedLabel);
+        
+        timerNumericDisplayLabel.adjustsFontSizeToFitWidth = YES;
+        timerNumericDisplayLabel.font = labelFont;
+        timerNumericDisplayLabel.textAlignment = NSTextAlignmentCenter;
+        [timerNumericDisplayLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
         
         // layout
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerNumericDisplayLabel);
@@ -65,7 +72,6 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:timeMarkWidthRatio constant:0]];
         
         // vertical layout
-        //[view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[timerIndicatorGreenLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerNumericDisplayLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
@@ -74,8 +80,7 @@
 
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerNumericDisplayLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-        
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerNumericDisplayLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
 
         [self reset];
     }

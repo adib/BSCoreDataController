@@ -104,34 +104,38 @@
 			break;
 	}
 	if (success) {
-		if (delta > 0) {
-			if (self.timeMarkYellowValue <= self.timeMarkGreenValue) {
-				self.timeMarkYellowValue = self.timeMarkGreenValue + delta;
-			}
-			if (self.timeMarkRedValue <= self.timeMarkYellowValue) {
-				self.timeMarkRedValue = self.timeMarkYellowValue + delta;
-			}
-			if (self.timeMarkBlinkValue <= self.timeMarkRedValue) {
-				self.timeMarkBlinkValue = self.timeMarkRedValue + delta;
-			}
-			if (self.timeMarkStopValue <= self.timeMarkBlinkValue) {
-				self.timeMarkStopValue = self.timeMarkBlinkValue + delta;
-			}
-		} else if (delta < 0) {
-			if (self.timeMarkBlinkValue > self.timeMarkStopValue) {
-				self.timeMarkBlinkValue = self.timeMarkStopValue + delta;
-			}
-			if (self.timeMarkRedValue > self.timeMarkBlinkValue) {
-				self.timeMarkRedValue = self.timeMarkBlinkValue + delta;
-			}
-			if (self.timeMarkYellowValue > self.timeMarkRedValue) {
-				self.timeMarkYellowValue = self.timeMarkRedValue + delta;
-			}
-			if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
-				self.timeMarkGreenValue = self.timeMarkYellowValue + delta;
-			}
-		}
-		
+        
+        if (delta > 0) {
+            // increase in time
+            if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
+                self.timeMarkYellow = self.timeMarkGreen;
+            }
+            if (self.timeMarkYellowValue > self.timeMarkRedValue) {
+                self.timeMarkRed = self.timeMarkYellow;
+            }
+            if (self.timeMarkRedValue > self.timeMarkBlinkValue) {
+                self.timeMarkBlink = self.timeMarkRed;
+            }
+            if (self.timeMarkBlinkValue > self.timeMarkStopValue) {
+                self.timeMarkStop = self.timeMarkBlink;
+            }
+        } else if (delta < 0) {
+            // decrease in time
+            if (self.timeMarkStopValue < self.timeMarkBlinkValue) {
+                self.timeMarkBlink = self.timeMarkStop;
+            }
+            if (self.timeMarkBlinkValue < self.timeMarkRedValue) {
+                self.timeMarkRed = self.timeMarkBlink;
+            }
+            if (self.timeMarkRedValue < self.timeMarkYellowValue) {
+                self.timeMarkYellow = self.timeMarkRed;
+            }
+            
+            if (self.timeMarkYellowValue < self.timeMarkGreenValue) {
+                self.timeMarkGreen = self.timeMarkYellow;
+            }
+        }
+
 		if (self.timeMarkGreenValue < 0) {
 			self.timeMarkGreenValue = 0;
 		}

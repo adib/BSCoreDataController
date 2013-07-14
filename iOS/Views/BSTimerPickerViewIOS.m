@@ -251,6 +251,7 @@ enum BSTimerPickerViewSection {
 			_secondsSelectIndex = row;
 			break;
 	}
+    [self.delegate timerPickerViewSelectedTimeDidChange:self];
 }
 
 

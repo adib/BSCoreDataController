@@ -2,17 +2,17 @@
 
 // ---
 typedef enum {
-	BSSpeechTimerProgressNone,
-	BSSpeechTimerProgressStarted,
-	BSSpeechTimerProgressGreen,
-	BSSpeechTimerProgressYellow,
-	BSSpeechTimerProgressRed,
-	BSSpeechTimerProgressBlink,
+	BSSpeechTimeMarkNone,
+	BSSpeechTimeMarkStarted,
+	BSSpeechTimeMarkGreen,
+	BSSpeechTimeMarkYellow,
+	BSSpeechTimeMarkRed,
+	BSSpeechTimeMarkBlink,
 	// The "stop" time mark is primarily set to prevent the device from
 	// running out of batteries due to a runaway timer since we keep the
 	// device turned on while the timer is running.
-	BSSpeechTimerProgressStop
-} BSSpeechTimerProgress;
+	BSSpeechTimeMarkStop
+} BSSpeechTimeMark;
 
 typedef enum  {
 	BSSpeechTimerStateStopped,
@@ -24,7 +24,7 @@ typedef enum  {
 
 @interface BSSpeechTimerModel : _BSSpeechTimerModel {}
 
-@property (nonatomic,readonly) BSSpeechTimerProgress timerProgress;
+@property (nonatomic,readonly) BSSpeechTimeMark currentTimeMark;
 
 @property (nonatomic,readonly) NSTimeInterval currentTime;
 
@@ -36,7 +36,7 @@ typedef enum  {
 @property (nonatomic,readonly) NSString* timeMarkBlinkLabel;
 @property (nonatomic,readonly) NSString* timeMarkStopLabel;
 
--(BOOL) setTimeMark:(BSSpeechTimerProgress) mark atTime:(NSTimeInterval) time;
+-(BOOL) setTimeMark:(BSSpeechTimeMark) mark atTime:(NSTimeInterval) time;
 
 -(void) setTimeMarkFromSpeechTimerModel:(BSSpeechTimerModel*) src;
 

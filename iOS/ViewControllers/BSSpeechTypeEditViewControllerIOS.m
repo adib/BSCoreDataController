@@ -7,7 +7,6 @@
 //
 #import "FoundationAdditions.h"
 #import "BSHumanInterfaceParameter.h"
-
 #import "BSSpeechType.h"
 
 #import "BSSpeechTypeEditViewControllerIOS.h"
@@ -18,7 +17,7 @@
 #import "BSTimerPickerCellIOS.h"
 #import "BSTimerPickerViewIOS.h"
 
-@interface BSSpeechTypeEditViewControllerIOS () <UITextFieldDelegate>
+@interface BSSpeechTypeEditViewControllerIOS () <UITextFieldDelegate,BSTimerPickerViewIOSDelegate>
 
 @property (nonatomic,strong) NSIndexPath* timerPickerCellIndexPath;
 
@@ -47,7 +46,10 @@ enum BSSpeechTypeEditSpeechTimingOvertime {
 enum BSSpeechTypeEditViewTag {
     BSSpeechTypeEditViewTagSpeechTypeTextField = 1
 };
-@implementation BSSpeechTypeEditViewControllerIOS
+
+@implementation BSSpeechTypeEditViewControllerIOS {
+    BSSpeechTimeMark _editingTimeMark;
+}
 
 +(NSString*) speechTypeNameCell
 {
@@ -168,7 +170,7 @@ enum BSSpeechTypeEditViewTag {
 
     if (timerPickerCellIndexPath && [timerPickerCellIndexPath section] == section && [timerPickerCellIndexPath row] == [indexPath row]) {
         BSTimerPickerCellIOS* timerPickerCell = [tableView dequeueReusableCellWithIdentifier:[[self class] timerPickerCell] forIndexPath:indexPath];
-        // TODO: setup cell.
+        timerPickerCell.timerPickerView.delegate = self;
         return timerPickerCell;
     } else {
         switch (section) {
@@ -194,16 +196,19 @@ enum BSSpeechTypeEditViewTag {
                             timeMarkCell.timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
                             timeMarkCell.timerIndicatorGreenLabel.text = NSLocalizedString(@"Green", @"Time Mark");
                             timeMarkCell.timerNumericDisplayLabel.text = self.speechType.timeMarkGreenLabel;
+                            //timeMarkCell.tag = BSSpeechTimeMarkGreen;
                             break;
                         case BSSpeechTypeEditSpeechTimingNormalYellow:
                             timeMarkCell.timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
                             timeMarkCell.timerIndicatorYellowLabel.text = NSLocalizedString(@"Yellow", @"Time Mark");
                             timeMarkCell.timerNumericDisplayLabel.text = self.speechType.timeMarkYellowLabel;
+                            //timeMarkCell.tag = BSSpeechTimeMarkYellow;
                             break;
                         case BSSpeechTypeEditSpeechTimingNormalRed:
                             timeMarkCell.timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
                             timeMarkCell.timerIndicatorRedLabel.text = NSLocalizedString(@"Red", @"Time Mark");
                             timeMarkCell.timerNumericDisplayLabel.text = self.speechType.timeMarkRedLabel;
+                            //timeMarkCell.tag = BSSpeechTimeMarkRed;
                             break;
                     }
                     return timeMarkCell;
@@ -219,12 +224,14 @@ enum BSSpeechTypeEditViewTag {
                             timeMarkCell.timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
                             timeMarkCell.timerIndicatorRedLabel.text = NSLocalizedString(@"Blink", @"Time Mark");
                             timeMarkCell.timerNumericDisplayLabel.text = self.speechType.timeMarkBlinkLabel;
+                            //timeMarkCell.tag = BSSpeechTimeMarkBlink;
                             break;
                         case BSSpeechTypeEditSpeechTimingOvertimeStop: {
                             timeMarkCell.timerIndicatorGreenLabel.text = NSLocalizedString(@"Stop", @"Time Mark");
                             timeMarkCell.timerIndicatorYellowLabel.text = NSLocalizedString(@"Stop", @"Time Mark");
                             timeMarkCell.timerIndicatorRedLabel.text = NSLocalizedString(@"Stop", @"Time Mark");
                             timeMarkCell.timerNumericDisplayLabel.text = self.speechType.timeMarkStopLabel;
+                            //timeMarkCell.tag = BSSpeechTimeMarkStop;
                             break;
                         }
                     }
@@ -315,6 +322,7 @@ enum BSSpeechTypeEditViewTag {
 {
     BSDebugLog(@"indexPath: %@",indexPath);
     const NSInteger section = [indexPath section];
+    UITableViewCell* selectedCell = [tableView cellForRowAtIndexPath:indexPath];
     switch (section) {
         case BSSpeechTypeEditSectionSpeechTimingNormal:
         case BSSpeechTypeEditSectionSpeechTimingOvertime: {
@@ -342,6 +350,13 @@ enum BSSpeechTypeEditViewTag {
             [tableView endUpdates];
             if (insertTimerPicker) {
                 [tableView scrollToRowAtIndexPath:timerPickerCellIndexPath atScrollPosition:UITableViewScrollPositionNone animated:YES];
+                /*
+                UITableViewCell* timerPickerCell = [tableView cellForRowAtIndexPath:timerPickerCellIndexPath];
+                
+                if ([timerPickerCell isKindOfClass:[BSTimerPickerCellIOS class]]) {
+                    BSTimerPickerCellIOS* cell = (BSTimerPickerCellIOS*) timerPickerCell;
+                    cell.timerPickerView.tag = selectedCell.tag;
+                }*/
             }
         } break;
     }
@@ -386,5 +401,75 @@ enum BSSpeechTypeEditViewTag {
     }
 }
 
+#pragma mark BSTimerPickerViewIOSDelegate
 
+/*
+-(void) timerPickerViewSelectedTimeDidChange:(BSTimerPickerViewIOS*) timerPickerView;
+{
+    UIView* cell = timerPickerView;
+    UITableViewCell* parentCell = nil;
+    for (;;) {
+        UIView* parent = cell.superview;
+        if (!parent) {
+            break;
+        } else if ([parent isKindOfClass:[UITableViewCell class]]) {
+            parentCell = (UITableViewCell*)parent;
+            break;
+        }
+        cell = parent;
+    }
+    if (parentCell) {
+        NSIndexPath
+    }
+    switch (timerPickerView.tag) {
+        case BSSpeechTimeMarkGreen:
+            self.speechType.timeMarkGreenValue = timerPickerView.selectedTime;
+            break;
+    }
+}
+*/
+-(void) timerPickerViewSelectedTimeDidChange:(BSTimerPickerViewIOS*) timerPickerView;
+{
+    NSIndexPath* timerPickerCellIndexPath = self.timerPickerCellIndexPath;
+    if (!timerPickerCellIndexPath) {
+        return;
+    }
+    const NSInteger section = [timerPickerCellIndexPath section];
+    const NSInteger contentRow = [timerPickerCellIndexPath row] - 1;
+    BOOL reload = NO;
+    switch (section) {
+        case BSSpeechTypeEditSectionSpeechTimingNormal:
+            switch (contentRow) {
+                case BSSpeechTypeEditSpeechTimingNormalGreen:
+                    self.speechType.timeMarkGreenValue = timerPickerView.selectedTime;
+                    reload = YES;
+                    break;
+                case BSSpeechTypeEditSpeechTimingNormalYellow:
+                    self.speechType.timeMarkYellowValue = timerPickerView.selectedTime;
+                    reload = YES;
+                    break;
+                case BSSpeechTypeEditSpeechTimingNormalRed:
+                    self.speechType.timeMarkRedValue = timerPickerView.selectedTime;
+                    reload = YES;
+                    break;
+            }
+            break;
+        case BSSpeechTypeEditSectionSpeechTimingOvertime:
+            switch (contentRow) {
+                case BSSpeechTypeEditSpeechTimingOvertimeBlink:
+                    self.speechType.timeMarkBlinkValue = timerPickerView.selectedTime;
+                    reload = YES;
+                    break;
+                case BSSpeechTypeEditSpeechTimingOvertimeStop:
+                    self.speechType.timeMarkStopValue = timerPickerView.selectedTime;
+                    reload = YES;
+                    break;
+            }
+            break;
+    }
+    if (reload) {
+        NSIndexPath* reloadIndexPath = [NSIndexPath indexPathForRow:contentRow inSection:section];
+        [self.tableView reloadRowsAtIndexPaths:@[reloadIndexPath] withRowAnimation:UITableViewRowAnimationNone];
+    }
+}
 @end

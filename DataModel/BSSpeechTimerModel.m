@@ -70,32 +70,32 @@
 #pragma mark Interface Implementation
 
 
--(BOOL) setTimeMark:(BSSpeechTimerProgress) mark atTime:(NSTimeInterval) time
+-(BOOL) setTimeMark:(BSSpeechTimeMark) mark atTime:(NSTimeInterval) time
 {
 	NSTimeInterval delta;
 	BOOL success = NO;
 	switch (mark) {
-		case BSSpeechTimerProgressGreen:
+		case BSSpeechTimeMarkGreen:
 			delta = time - self.timeMarkGreenValue;
 			self.timeMarkGreenValue = time;
 			success = YES;
 			break;
-		case BSSpeechTimerProgressYellow:
+		case BSSpeechTimeMarkYellow:
 			delta = time - self.timeMarkYellowValue;
 			self.timeMarkYellowValue = time;
 			success = YES;
 			break;
-		case BSSpeechTimerProgressRed:
+		case BSSpeechTimeMarkRed:
 			delta = time - self.timeMarkRedValue;
 			self.timeMarkRedValue = time;
 			success = YES;
 			break;
-		case BSSpeechTimerProgressBlink:
+		case BSSpeechTimeMarkBlink:
 			delta = time - self.timeMarkBlinkValue;
 			self.timeMarkBlinkValue = time;
 			success = YES;
 			break;
-		case BSSpeechTimerProgressStop:
+		case BSSpeechTimeMarkStop:
 			delta = time - self.timeMarkStopValue;
 			self.timeMarkStopValue = time;
 			success = YES;
@@ -299,24 +299,26 @@
 }
 
 
--(BSSpeechTimerProgress) timerProgress
+-(BSSpeechTimeMark) currentTimeMark
 {
 	if (self.startTime != nil) {
 		NSTimeInterval elapsed = self.currentTime;
 		
 		if (elapsed >= self.timeMarkStopValue) {
-			return BSSpeechTimerProgressStop;
+			return BSSpeechTimeMarkStop;
 		} else if (elapsed >= self.timeMarkBlinkValue) {
-			return BSSpeechTimerProgressBlink;
+			return BSSpeechTimeMarkBlink;
 		} else if (elapsed >= self.timeMarkRedValue) {
-			return BSSpeechTimerProgressRed;
+			return BSSpeechTimeMarkRed;
 		} else if (elapsed >= self.timeMarkYellowValue) {
-			return BSSpeechTimerProgressYellow;
+			return BSSpeechTimeMarkYellow;
 		} else if(elapsed >= self.timeMarkGreenValue) {
-			return BSSpeechTimerProgressGreen;
-		}
+			return BSSpeechTimeMarkGreen;
+		} else {
+            return BSSpeechTimeMarkStarted;
+        }
 	}
-	return BSSpeechTimerProgressNone;
+	return BSSpeechTimeMarkNone;
 }
 
 

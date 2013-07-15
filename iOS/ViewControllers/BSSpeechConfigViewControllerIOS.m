@@ -5,13 +5,15 @@
 //  Created by Sasmito Adibowo on 05-07-13.
 //
 //
-
+#import "FoundationAdditions.h"
 #import "BSSpeechConfigViewControllerIOS.h"
 #import "BSSpeechType.h"
 #import "BSSpeechTypeCellViewIOS.h"
 #import "BSSpeechTypeEditViewControllerIOS.h"
 
 @interface BSSpeechConfigViewControllerIOS ()
+
+    @property (nonatomic,strong) NSIndexPath* editingIndexPath;
 
 @end
 
@@ -31,12 +33,6 @@
 {
     BSSpeechTypeEditViewControllerIOS* ctrl = [BSSpeechTypeEditViewControllerIOS new];
     ctrl.speechType = model;
-    /*
-	speechTypeEditController.timerModel = model;
-	[speechTypeEditController viewWillAppear:animated];
-	[self.navigationController pushViewController:speechTypeEditController animated:animated];
-	[speechTypeEditController viewDidAppear:animated];
-     */
     [self.navigationController pushViewController:ctrl animated:animated];
 }
 
@@ -91,6 +87,18 @@
 	}
 }
 
+
+-(void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    BSDebugLog(@"animated: %d",animated);
+    NSIndexPath* editingIndexPath = self.editingIndexPath;
+    if (editingIndexPath) {
+        [self.tableView reloadRowsAtIndexPaths:@[editingIndexPath] withRowAnimation:UITableViewRowAnimationNone];
+        self.editingIndexPath = nil;
+    }
+}
+
 #pragma mark - Table View Delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -103,6 +111,7 @@
         NSArray* speechTypes = self.speechTypes;
         if (row < speechTypes.count) {
             BSSpeechType* model = speechTypes[row];
+            self.editingIndexPath = indexPath;
             [self showShowSpeechTypeEditForModel:model animated:YES];
         } else {
             // don't do anything.
@@ -200,6 +209,7 @@
         [[NSOperationQueue mainQueue] performSelector:@selector(addOperationWithBlock:) withObject:^{
             [speechTypes insertObject:speechType atIndex:row];
             [tableView insertRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
+            self.editingIndexPath = indexPath;
         } afterDelay:0.5f];
     }
 }

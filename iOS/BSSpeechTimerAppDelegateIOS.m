@@ -14,6 +14,7 @@
 #import "BSSpeechHistoryListViewController_Phone.h"
 #import "BSSpeechConfigViewController_Phone.h"
 #import "BSSettingsViewController_Phone.h"
+#import "BSSpeechHistoryLogic.h"
 
 #import "BSSpeechTimerDocumentIOS.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
@@ -64,6 +65,7 @@
     [self autoCreateDocumentWithCompletionHandler:^{
         NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
         UIViewController* rootViewController = nil;
+        [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
         if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
             BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
             ctrl.managedObjectContext = managedObjectContext;

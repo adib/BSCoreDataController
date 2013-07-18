@@ -190,12 +190,6 @@
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
     selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
     
-    UIView* selectionCtrlView = selectionCtrl.view;
-    UIColor* backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.5f];
-    [selectionCtrlView vi]
-    selectionCtrlView.backgroundColor = ;
-    selectionCtrlView.opaque = NO;
-    //[navCtrl]
     [self presentViewController:navCtrl animated:YES completion:^{
         self.speechTypeSelectionViewController = selectionCtrl;
     }];

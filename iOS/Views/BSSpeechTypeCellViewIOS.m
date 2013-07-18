@@ -86,36 +86,7 @@
 		[view addSubview:yellowTimeLabel];
 		[view addSubview:redTimeLabel];
         
-        NSDictionary* layoutMetrics = [params layoutMetrics];
-        
-        // layout subviews
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,speechTypeLabel,greenTimeLabel,yellowTimeLabel,redTimeLabel);
-        [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
-            if (obj != view && [obj isKindOfClass:[UIView class]]) {
-                obj.translatesAutoresizingMaskIntoConstraints = NO;
-            }
-        }];
-
-        const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
-        
-        // horizontal layout
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-        
-        
-        // vertical layout
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[greenTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:greenTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:timeLabelHeightRatio constant:0]];
-
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+        [self setupConstraints];
     }
     return self;
 }
@@ -134,6 +105,49 @@
     self.greenTimeLabel.text = timerModel.timeMarkGreenLabel;
     self.yellowTimeLabel.text = timerModel.timeMarkYellowLabel;
     self.redTimeLabel.text = timerModel.timeMarkRedLabel;
+}
+
+-(void) setupConstraints
+{
+    UIView* view = self.contentView;
+    UILabel* speechTypeLabel = self.speechTypeLabel;
+    
+    UILabel* greenTimeLabel = self.greenTimeLabel;
+    UILabel* yellowTimeLabel = self.yellowTimeLabel;
+    UILabel* redTimeLabel = self.redTimeLabel;
+    
+    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
+    
+    // layout subviews
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,speechTypeLabel,greenTimeLabel,yellowTimeLabel,redTimeLabel);
+    [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
+        if (obj != view && [obj isKindOfClass:[UIView class]]) {
+            obj.translatesAutoresizingMaskIntoConstraints = NO;
+        }
+    }];
+    
+    const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
+    
+    // horizontal layout
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    
+    
+    // vertical layout
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[greenTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:greenTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:timeLabelHeightRatio constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+
 }
 
 @end

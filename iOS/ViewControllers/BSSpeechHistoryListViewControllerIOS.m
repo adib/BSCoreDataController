@@ -7,6 +7,8 @@
 //
 
 #import "BSSpeechHistoryListViewControllerIOS.h"
+#import "BSSpeechHistoryLogic.h"
+#import "BSSpeechHistoryCellViewIOS.h"
 
 @interface BSSpeechHistoryListViewControllerIOS ()
 
@@ -20,6 +22,10 @@
     return [self initWithStyle:UITableViewStyleGrouped];
 }
 
++(NSString*) speechHistoryItemCellName
+{
+    return @"speechHistoryItemCellName";
+}
 
 - (void)viewDidLoad
 {
@@ -32,6 +38,9 @@
 
     navigationItem.leftBarButtonItem = clearButton;
     navigationItem.rightBarButtonItem = composeButton;
+    
+    UITableView* tableView = self.tableView;
+    [tableView registerClass:[BSSpeechHistoryCellViewIOS class] forCellReuseIdentifier:[[self class] speechHistoryItemCellName]];
     
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
@@ -50,24 +59,30 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-#warning Potentially incomplete method implementation.
-    // Return the number of sections.
-    return 0;
+    return [BSSpeechHistoryLogic defaultInstance].countOfHistoryLabels;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-#warning Incomplete method implementation.
-    // Return the number of rows in the section.
-    return 0;
+    return [[BSSpeechHistoryLogic defaultInstance] countOfSpeechTimersAtHistoryIndex:section];
 }
+
+-(NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
+{
+    BSSpeechHistoryLogic* historyLogic;
+ 	NSUInteger count = [historyLogic countOfHistoryLabels];
+	if (section < count) {
+        return [historyLogic formattedHistoryLabelAtIndex:section];
+    }
+    return NSLocalizedString(@"(empty)",@"Empty list");
+}
+
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    static NSString *CellIdentifier = @"Cell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
-    
-    // Configure the cell...
+    BSSpeechHistoryCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechHistoryItemCellName] forIndexPath:indexPath];
+    BSSpeechTimerModel* model = [[BSSpeechHistoryLogic defaultInstance] speechTimerAtHindex:indexPath.row atHistoryIndex:indexPath.section];
+    [cell populateFromTimerModel:model];
     
     return cell;
 }
@@ -122,6 +137,7 @@
      // Pass the selected object to the new view controller.
      [self.navigationController pushViewController:detailViewController animated:YES];
      */
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 #pragma mark Action Handlers

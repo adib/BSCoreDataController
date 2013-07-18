@@ -5,14 +5,35 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
+#import "FoundationAdditions.h"
+#import "UIKitAdditions.h"
 #import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerViewControllerIOS.h"
+#import "BSSpeechTypeSelectionViewControllerIOS.h"
 
 @interface BSSpeechTimerViewControllerIOS ()
+
+@property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 
 @end
 
 @implementation BSSpeechTimerViewControllerIOS
+
+-(void) showSelectSpeechTypeAlert
+{
+	UIAlertView* alert = [[UIAlertView alloc]
+						   initWithTitle:nil
+						   message:NSLocalizedString(@"Please configure the timer by tapping the Speech Type button.",@"Speech Type button")
+						   delegate:nil
+						   cancelButtonTitle:@"OK"
+						   otherButtonTitles:nil];
+	[alert show];
+}
+
+
+
+#pragma mark UIViewController
+
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -66,9 +87,12 @@
     
     [startButton setTitle:NSLocalizedString(@"Start",@"Start button label") forState:UIControlStateNormal];
     [stopButton setTitle:NSLocalizedString(@"Reset",@"Reset button label") forState:UIControlStateNormal];
+    
     [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
+    [speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
     
     [flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
+    
     
     CGFloat timerIndicatorRoundedRectRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
     timerIndicatorGreenLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
@@ -156,4 +180,33 @@
     // Dispose of any resources that can be recreated.
 }
 
+#pragma mark Action Handlers
+
+-(void) selectSpeechType:(id) sender
+{
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
+    selectionCtrl.managedObjectContext = self.managedObjectContext;
+    selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
+    selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
+    
+    UIView* selectionCtrlView = selectionCtrl.view;
+    UIColor* backgroundColor = [[UIColor whiteColor] colorWithAlphaComponent:0.5f];
+    [selectionCtrlView vi]
+    selectionCtrlView.backgroundColor = ;
+    selectionCtrlView.opaque = NO;
+    //[navCtrl]
+    [self presentViewController:navCtrl animated:YES completion:^{
+        self.speechTypeSelectionViewController = selectionCtrl;
+    }];
+}
+
+-(void) selectSpeechTypeDone:(id) sender
+{
+    BSDebugLog(@"sender: %@",sender);
+    // TODO: get data from speechTypeSelectionViewController
+    [self dismissViewControllerAnimated:YES completion:^{
+        self.speechTypeSelectionViewController = nil;
+    }];
+}
 @end

@@ -139,13 +139,20 @@ enum BSSpeechTypeEditViewTag {
     // Dispose of any resources that can be recreated.
 }
 
+#pragma mark NSObject
+
+
 +(instancetype)new
 {
+    BSSpeechTypeEditViewControllerIOS* ctrl;
     if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-        return [[BSSpeechTypeEditViewController_Pad alloc] init];
+        ctrl =  [[BSSpeechTypeEditViewController_Pad alloc] init];
     } else {
-        return [[BSSpeechTypeEditViewController_Phone alloc] init];
+        ctrl = [[BSSpeechTypeEditViewController_Phone alloc] init];
     }
+    ctrl.restorationClass = [ctrl class];
+    ctrl.restorationIdentifier = NSStringFromClass([ctrl class]);
+    return ctrl;
 }
 
 #pragma mark - Table view data source
@@ -483,4 +490,17 @@ enum BSSpeechTypeEditViewTag {
             break;
     }
 }
+
+#pragma mark UIViewControllerRestoration
+
++ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    NSString* identifier = [identifierComponents lastObject];
+    Class cls = NSClassFromString(identifier);
+    if (cls) {
+        return [cls new];
+    }
+    return nil;
+}
+
 @end

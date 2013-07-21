@@ -91,10 +91,17 @@
     // Dispose of any resources that can be recreated.
 }
 
+#pragma mark NSObject
+
+
 +(instancetype) new
 {
-    return [[self alloc] initWithNibName:@"BSSpeechTypeSelectionViewControllerIOS" bundle:nil];
+    BSSpeechTypeSelectionViewControllerIOS* ctrl = [[self alloc] initWithNibName:@"BSSpeechTypeSelectionViewControllerIOS" bundle:nil];
+    ctrl.restorationClass = self;
+    ctrl.restorationIdentifier = NSStringFromClass(self);
+    return ctrl;
 }
+
 
 #pragma mark UIPickerViewDataSource
 
@@ -130,6 +137,18 @@
 }
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    return nil;
+}
+
+#pragma mark UIViewControllerRestoration
+
++ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    NSString* identifier = [identifierComponents lastObject];
+    Class cls = NSClassFromString(identifier);
+    if (cls) {
+        return [cls new];
+    }
     return nil;
 }
 

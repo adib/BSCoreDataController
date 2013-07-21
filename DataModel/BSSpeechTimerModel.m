@@ -104,7 +104,6 @@
 			break;
 	}
 	if (success) {
-        
         if (delta > 0) {
             // increase in time
             if (self.timeMarkGreenValue > self.timeMarkYellowValue) {

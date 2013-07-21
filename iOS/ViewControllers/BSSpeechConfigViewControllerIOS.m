@@ -99,6 +99,16 @@
     }
 }
 
+#pragma mark NSObject
+
++(instancetype) new
+{
+    BSSpeechConfigViewControllerIOS* ctrl = [[self alloc] init];
+    ctrl.restorationClass = self;
+    ctrl.restorationIdentifier = NSStringFromClass(self);
+    return ctrl;
+}
+
 #pragma mark - Table View Delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -291,5 +301,18 @@
 }
 
  */
+
+#pragma mark UIViewControllerRestoration
+
++ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    NSString* identifier = [identifierComponents lastObject];
+    Class cls = NSClassFromString(identifier);
+    if (cls) {
+        return [cls new];
+    }
+    return nil;
+}
+
 
 @end

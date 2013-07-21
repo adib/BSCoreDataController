@@ -5,19 +5,27 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
+
+#import <AudioToolbox/AudioToolbox.h>
+#import "BSSpeechTimerLogic.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
 #import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerViewControllerIOS.h"
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
+#import "BSSpeechLog.h"
 
-@interface BSSpeechTimerViewControllerIOS ()
+
+@interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate,UIViewControllerRestoration>
 
 @property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 
 @end
 
-@implementation BSSpeechTimerViewControllerIOS
+@implementation BSSpeechTimerViewControllerIOS {
+    SystemSoundID _alarmSoundID;
+	SystemSoundID _warningSoundID;
+}
 
 -(void) showSelectSpeechTypeAlert
 {
@@ -31,6 +39,50 @@
 }
 
 
+
+#pragma mark Notification Handlers
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    //BSSpeechTimerLogicUpdateButtonTextsNotification
+    NSDictionary* userInfo = notification.userInfo;
+    NSString* greenButtonText = userInfo[BSSpeechTimerLogicGreenButtonTextKey];
+    if (greenButtonText) {
+        [self.startButton setTitle:greenButtonText forState:UIControlStateNormal];
+    }
+    NSString* redButtonText = userInfo[BSSpeechTimerLogicRedButtonTextKey];
+    if (redButtonText) {
+        [self.stopButton setTitle:redButtonText forState:UIControlStateNormal];
+    }
+}
+
+
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    NSString* greenText = userInfo[BSSpeechTimerLogicGreenLightTextKey];
+    if (greenText) {
+        self.timerIndicatorGreenLabel.text = greenText;
+    }
+    NSString* yellowText = userInfo[BSSpeechTimerLogicYellowLightTextKey];
+    if (yellowText) {
+        self.timerIndicatorYellowLabel.text = yellowText;
+    }
+    NSString* redText = userInfo[BSSpeechTimerLogicRedLightTextKey];
+    if (redText) {
+        self.timerIndicatorRedLabel.text = redText;
+    }
+}
+
+
+-(void) updateTimerDisplayText:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    NSString* timerDisplayText = userInfo[BSSpeechTimerLogicUpdateTimerDisplayTextNotification];
+    if (timerDisplayText) {
+        self.timerNumericDisplayLabel.text = timerDisplayText;
+    }
+}
 
 #pragma mark UIViewController
 
@@ -46,6 +98,7 @@
 
 -(void)loadView
 {
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
     BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
 
     // creation
@@ -87,6 +140,9 @@
     
     [startButton setTitle:NSLocalizedString(@"Start",@"Start button label") forState:UIControlStateNormal];
     [stopButton setTitle:NSLocalizedString(@"Reset",@"Reset button label") forState:UIControlStateNormal];
+    
+    [startButton addTarget:timerLogic action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+    [stopButton addTarget:timerLogic action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
     
     [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
     [speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
@@ -168,16 +224,65 @@
     self.flagTriggerButton = flagTriggerButton;
 }
 
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+    
+    CFBundleRef mainBundle = CFBundleGetMainBundle ();
+    
+    OSStatus result;
+	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("Doorbell"),
+                                                                      CFSTR ("aif"),
+                                                                      NULL
+                                                                      ), &_warningSoundID);
+	if (result != kAudioServicesNoError) {
+        BSDebugLog(@"Could not register warning sound: %ld",result);
+	}
+    
+	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("Alarm"),
+																	  CFSTR ("aif"),
+																	  NULL
+																	  ), &_alarmSoundID);
+	if (result != kAudioServicesNoError) {
+        BSDebugLog(@"Could not register alarm sound: %ld",result);
+	}
+    
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerDisplayTextNotification object:timerLogic];
 }
+
 
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+#pragma mark NSObject
+
++(instancetype) new
+{
+    BSSpeechTimerViewControllerIOS* ctrl = [[self alloc] init];
+    ctrl.restorationClass = self;
+    ctrl.restorationIdentifier = NSStringFromClass(self);
+    return ctrl;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    if (_alarmSoundID) {
+        AudioServicesDisposeSystemSoundID(_alarmSoundID);
+    }
+    if (_warningSoundID) {
+        AudioServicesDisposeSystemSoundID(_warningSoundID);
+    }
 }
 
 #pragma mark Action Handlers
@@ -203,4 +308,28 @@
         self.speechTypeSelectionViewController = nil;
     }];
 }
+
+
+#pragma mark UIAccelerometerDelegate
+
+-(void)accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration
+{
+    const float threshold = 0.9f;
+	if(fabsf(acceleration.y) > threshold) {
+        // TODO: display flag?
+    }
+}
+
+#pragma mark UIViewControllerRestoration
+
++ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    NSString* identifier = [identifierComponents lastObject];
+    Class cls = NSClassFromString(identifier);
+    if (cls) {
+        return [cls new];
+    }
+    return nil;
+}
+
 @end

@@ -55,6 +55,22 @@
     // Dispose of any resources that can be recreated.
 }
 
+#pragma mark NSObject
+
++(instancetype) new
+{
+    BSSpeechHistoryListViewControllerIOS* ctrl = [[self alloc] init];
+    ctrl.restorationClass = self;
+    ctrl.restorationIdentifier = NSStringFromClass(self);
+    return ctrl;
+}
+
+
+-(void)dealloc
+{
+    
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
@@ -150,6 +166,20 @@
 -(void) onExportButtonTapped:(id) sender
 {
     // TODO
+}
+
+
+
+#pragma mark UIViewControllerRestoration
+
++ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    NSString* identifier = [identifierComponents lastObject];
+    Class cls = NSClassFromString(identifier);
+    if (cls) {
+        return [cls new];
+    }
+    return nil;
 }
 
 @end

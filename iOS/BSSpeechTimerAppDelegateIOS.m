@@ -15,11 +15,16 @@
 #import "BSSpeechConfigViewController_Phone.h"
 #import "BSSettingsViewController_Phone.h"
 #import "BSSpeechHistoryLogic.h"
-
+#import "BSSpeechTimerLogic.h"
+#import "BSSpeechTimerMemento.h"
 #import "BSSpeechTimerDocumentIOS.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 
+
+NSString* const BSMainTabBarController = @"BSMainTabBarController";
+
 @interface BSSpeechTimerAppDelegateIOS ()
+@property (nonatomic) BOOL willRestoreApplicationState;
 @property (nonatomic,strong) UIManagedDocument* document;
 @end
 
@@ -50,6 +55,46 @@
     }
 }
 
+-(void) setupUserInterface
+{    
+    const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
+    NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
+    UIViewController* rootViewController = nil;
+    if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
+        ctrl.managedObjectContext = managedObjectContext;
+        rootViewController = ctrl;
+    } else {
+        // iPhone UI
+        UIViewController* (^newTab)() = ^(UIViewController* rootCtrl,NSString* tabBarTitle) {
+            UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootCtrl];
+            navCtrl.tabBarItem.title = tabBarTitle;
+            rootCtrl.title = tabBarTitle;
+            return navCtrl;
+        };
+        BSSpeechTimerViewController_Phone* timerCtrl = [BSSpeechTimerViewController_Phone new];
+        timerCtrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
+        
+        BSSpeechHistoryListViewController_Phone* historyCtrl = [BSSpeechHistoryListViewController_Phone new];
+        BSSpeechConfigViewController_Phone* configCtrl = [BSSpeechConfigViewController_Phone new];
+        configCtrl.managedObjectContext = managedObjectContext;
+        
+        UITabBarController* tabBarController = [UITabBarController new];
+        tabBarController.restorationIdentifier = BSMainTabBarController;
+        tabBarController.viewControllers = @[
+                                             timerCtrl,
+                                             newTab(historyCtrl,NSLocalizedString(@"Speech History",@"Tab Bar Item")),
+                                             newTab(configCtrl,NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
+                                             newTab([BSSettingsViewController_Phone new],NSLocalizedString(@"Settings",@"Tab Bar Item")),
+                                             
+                                             //[[UINavigationController alloc] initWithRootViewController:[BSSpeechConfigViewController_Phone new]]
+                                             ];
+        rootViewController = tabBarController;
+    }
+    self.window.rootViewController = rootViewController;
+    [self.window makeKeyAndVisible];
+}
+
 
 #pragma mark UIApplicationDelegate
 
@@ -61,43 +106,11 @@
     self.window.backgroundColor = params[@"defaultBackgroundColor"];
     //self.window.opaque = NO;
     self.window.tintColor = params[@"tintColor"];
-    const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
     [self autoCreateDocumentWithCompletionHandler:^{
         NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
-        UIViewController* rootViewController = nil;
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
-        if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-            BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
-            ctrl.managedObjectContext = managedObjectContext;
-            rootViewController = ctrl;
-        } else {
-            // iPhone UI
-            UIViewController* (^newTab)() = ^(UIViewController* rootCtrl,NSString* tabBarTitle) {
-                UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootCtrl];
-                navCtrl.tabBarItem.title = tabBarTitle;
-                rootCtrl.title = tabBarTitle;
-                return navCtrl;
-            };
-            BSSpeechTimerViewController_Phone* timerCtrl = [BSSpeechTimerViewController_Phone new];
-            timerCtrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
-            
-            BSSpeechHistoryListViewController_Phone* historyCtrl = [BSSpeechHistoryListViewController_Phone new];
-            BSSpeechConfigViewController_Phone* configCtrl = [BSSpeechConfigViewController_Phone new];
-            configCtrl.managedObjectContext = managedObjectContext;
-            
-            UITabBarController* tabBarController = [UITabBarController new];
-            tabBarController.viewControllers = @[
-                                                 timerCtrl,
-                                                 newTab(historyCtrl,NSLocalizedString(@"Speech History",@"Tab Bar Item")),
-                                                 newTab(configCtrl,NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
-                                                 newTab([BSSettingsViewController_Phone new],NSLocalizedString(@"Settings",@"Tab Bar Item")),
-                                                 
-                                                 //[[UINavigationController alloc] initWithRootViewController:[BSSpeechConfigViewController_Phone new]]
-                                                 ];
-            rootViewController = tabBarController;
-        }
-        self.window.rootViewController = rootViewController;
-        [self.window makeKeyAndVisible];
+        [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
+        [self setupUserInterface];
     }];
     return YES;
 }
@@ -105,6 +118,12 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    if (!timerLogic.memento) {
+        //setup a default one
+        timerLogic.memento = [BSSpeechTimerMemento new];
+    }
+    [timerLogic refreshDisplays];
     return YES;
 }
 
@@ -136,4 +155,47 @@
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
 }
 
+- (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
+{
+    BSSpeechTimerMemento* defaultSpeechTimerMemento = [BSSpeechTimerLogic defaultInstance].memento;
+    if (defaultSpeechTimerMemento) {
+        [coder encodeObject:defaultSpeechTimerMemento forKey:@"defaultSpeechTimerMemento"];
+    }
+    return YES;
+}
+
+- (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
+{
+    BSSpeechTimerMemento* defaultSpeechTimerMemento = [coder decodeObjectForKey:@"defaultSpeechTimerMemento"];
+    if (defaultSpeechTimerMemento) {
+        [BSSpeechTimerLogic defaultInstance].memento = defaultSpeechTimerMemento;
+        self.willRestoreApplicationState = YES;
+    }
+    return self.willRestoreApplicationState;
+}
+
+- (void)application:(UIApplication *)application willEncodeRestorableStateWithCoder:(NSCoder *)coder
+{
+
+}
+
+- (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    
+}
+
+- (UIViewController *)application:(UIApplication *)application viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+{
+    const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
+    BSDebugLog(@"restorationIdentifierPath: %@",identifierComponents);
+    /*
+    NSString* restorationIdentifier = [identifierComponents lastObject];
+    if ([BSMainTabBarController isEqualToString:restorationIdentifier]) {
+        UITabBarController* ctrl = [UITabBarController new];
+        ctrl.restorationIdentifier = BSMainTabBarController;
+        self.window.rootViewController = ctrl;
+        return ctrl;
+    }*/
+    return nil;
+}
 @end

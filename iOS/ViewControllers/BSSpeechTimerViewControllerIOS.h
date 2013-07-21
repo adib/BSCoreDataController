@@ -7,6 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+// ---
+@class BSSpeechLog;
+// ---
 
 @interface BSSpeechTimerViewControllerIOS : UIViewController
 
@@ -26,4 +29,6 @@
 @property (nonatomic,weak) UIButton* flagTriggerButton;
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+
+
 @end

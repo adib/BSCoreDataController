@@ -9,11 +9,18 @@
 #import <Foundation/Foundation.h>
 #import "BSSpeechTimerModel.h"
 
+@class BSSpeechLog;
+@class BSSpeechType;
 
 @interface BSSpeechTimerMemento : NSObject<NSCoding>
 
-@property (nonatomic,strong) NSURL* timerModelObjectURI;
 @property (nonatomic) BSSpeechTimeMark lastTimeMark;
 @property (nonatomic) BOOL timerStarted;
+
+@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+
+@property (nonatomic,strong) BSSpeechLog* speechLog;
+
+@property (nonatomic,strong) BSSpeechType* speechType;
 
 @end

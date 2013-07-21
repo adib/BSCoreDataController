@@ -6,9 +6,12 @@
 //
 //
 #import "FoundationAdditions.h"
-#import "BSSpeechLog.h"
-#import "BSSpeechTimerLogic.h"
+#import "BSSpeechTimerMemento.h"
 
+#import "BSSpeechLog.h"
+#import "BSSpeechType.h"
+
+#import "BSSpeechTimerLogic.h"
 
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 
@@ -137,6 +140,40 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) redButtonPressed:(id) sender;
 {
     // TODO
+}
+
+
+-(void)selectSpeechType:(BSSpeechType *)speechType
+{
+    self.memento.speechType = speechType;
+    if (speechType) {
+        NSDictionary* userInfo = @{
+            BSSpeechTimerLogicSpeechTypeTextKey: BSNotNilString(speechType.speechTypeName)
+        };
+        [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:self userInfo:userInfo];
+    }
+}
+
+-(BSSpeechType *)selectedSpeechType
+{
+    return self.memento.speechType;
+}
+
+#pragma mark Property Access
+
+@synthesize memento = _memento;
+
+-(BSSpeechTimerMemento *)memento
+{
+    if (!_memento) {
+        _memento = [BSSpeechTimerMemento new];
+    }
+    return _memento;
+}
+
+-(NSManagedObjectContext *)managedObjectContext
+{
+    return self.memento.managedObjectContext;
 }
 @end
 

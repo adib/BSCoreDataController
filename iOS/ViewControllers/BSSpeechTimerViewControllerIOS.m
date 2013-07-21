@@ -15,6 +15,7 @@
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechLog.h"
 
+NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
 @interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate,UIViewControllerRestoration>
 
@@ -81,6 +82,16 @@
     NSString* timerDisplayText = userInfo[BSSpeechTimerLogicUpdateTimerDisplayTextNotification];
     if (timerDisplayText) {
         self.timerNumericDisplayLabel.text = timerDisplayText;
+    }
+}
+
+
+-(void) updateSpeechTypeText:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    NSString* speechTypeText = userInfo[BSSpeechTimerLogicSpeechTypeTextKey];
+    if (speechTypeText) {
+        [self.speechTypeSelectionButton setTitle:speechTypeText forState:UIControlStateNormal];
     }
 }
 
@@ -233,7 +244,7 @@
     CFBundleRef mainBundle = CFBundleGetMainBundle ();
     
     OSStatus result;
-	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("Doorbell"),
+	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("doorbell"),
                                                                       CFSTR ("aif"),
                                                                       NULL
                                                                       ), &_warningSoundID);
@@ -241,7 +252,7 @@
         BSDebugLog(@"Could not register warning sound: %ld",result);
 	}
     
-	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("Alarm"),
+	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("alarm"),
 																	  CFSTR ("aif"),
 																	  NULL
 																	  ), &_alarmSoundID);
@@ -255,6 +266,7 @@
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerDisplayTextNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
 }
 
 
@@ -289,11 +301,15 @@
 
 -(void) selectSpeechType:(id) sender
 {
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
-    selectionCtrl.managedObjectContext = self.managedObjectContext;
+    selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
+    selectionCtrl.selectedSpeechType = timerLogic.selectedSpeechType;
+    
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
     selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
+    navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
     
     [self presentViewController:navCtrl animated:YES completion:^{
         self.speechTypeSelectionViewController = selectionCtrl;
@@ -302,9 +318,15 @@
 
 -(void) selectSpeechTypeDone:(id) sender
 {
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+
     BSDebugLog(@"sender: %@",sender);
     // TODO: get data from speechTypeSelectionViewController
     [self dismissViewControllerAnimated:YES completion:^{
+        BSSpeechType* selectedSpeechType = self.speechTypeSelectionViewController.selectedSpeechType;
+        if (selectedSpeechType) {
+            [timerLogic selectSpeechType:selectedSpeechType];
+        }
         self.speechTypeSelectionViewController = nil;
     }];
 }

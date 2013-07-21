@@ -99,7 +99,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)());
 
 @interface NSString (FoundationAdditions)
 
-+ (NSString*)stringWithMachineSerialNumber;
+//+(NSString*)stringWithMachineSerialNumber;
 
 -(NSString*) stringByDeletingIllegalFileNameCharacters;
 
@@ -128,8 +128,10 @@ id BSLowestCommonAncestor(id node1, id node2, id (^parentOf)(id node));
 NSAttributedString* BSNotNilAttributedString(NSAttributedString* str);
 
 // ---
+#if !TARGET_OS_IPHONE
 
 NSData* BSGetMACAddress(void);
+#endif
 
 
 

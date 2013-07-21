@@ -10,7 +10,7 @@
 
 #import "FoundationAdditionsMacros.h"
 #import "FoundationAdditions.h"
-#import "OAuth+Additions.h"
+//#import "OAuth+Additions.h"
 
 #if !__has_feature(objc_arc)
 #error Need automatic reference counting to compile this.
@@ -215,7 +215,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)())
 
 
 @implementation NSDictionary (FoundationAdditions)
-
+/*
 -(NSString*) asURLEncodedString {
     const Class STRING_CLASS = [NSString class];
     
@@ -241,7 +241,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)())
 		[result appendFormat:@"%@=%@",[keyAsString ab_RFC3986EncodedString],[valueAsString ab_RFC3986EncodedString]];
 	}
 	return result;
-}
+}*/
 
 
 -(id) deepMutableCopy
@@ -297,6 +297,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)())
  
  http://discussions.apple.com/thread.jspa?threadID=1906402
  */
+/*
 + (NSString*)stringWithMachineSerialNumber
 {
 	NSString* result = nil;
@@ -313,6 +314,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)())
 	
 	return result;
 }
+ */
 
 
 -(NSString*) stringByDeletingIllegalFileNameCharacters
@@ -446,6 +448,8 @@ NSAttributedString* BSNotNilAttributedString(NSAttributedString* str)
 }
 
 
+#if !TARGET_OS_IPHONE
+
 NSData* BSGetMACAddress(void)
 {
     kern_return_t             kernResult;
@@ -495,5 +499,6 @@ NSData* BSGetMACAddress(void)
     return CFBridgingRelease(macAddress);
 }
 
+#endif
 
 

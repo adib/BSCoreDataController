@@ -33,7 +33,7 @@
 #ifndef NDEBUG
 #define BSDebugLog(string,...)  NSLog(@"[DEBUG]\t%s:%d %s\t" string,__FILE__,__LINE__,__FUNCTION__,##__VA_ARGS__)
 #else
-#define DebugLog(string,...)  ((void)0)
+#define BSDebugLog(string,...)  ((void)0)
 #endif
 
 #ifndef NDEBUG
@@ -43,7 +43,7 @@
 #endif
 
 
-#define ErrorLog(string,...)  NSLog(@"[ERROR]\t%s:%d\t" string,__FILE__,__LINE__,##__VA_ARGS__)
+#define BSErrorLog(string,...)  NSLog(@"[ERROR]\t%s:%d\t" string,__FILE__,__LINE__,##__VA_ARGS__)
 
 
 

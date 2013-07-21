@@ -9,9 +9,11 @@
 #import <Foundation/Foundation.h>
 #import "SynthesizeSingleton.h"
 #import "BSSpeechTimerModel.h"
-#import "BSSpeechTimerMemento.h"
+
 // ---
 @class BSSpeechTimerLogic;
+@class BSSpeechTimerMemento;
+@class BSSpeechType;
 // ---
 
 /*
@@ -30,14 +32,18 @@
 @interface BSSpeechTimerLogic : NSObject
 
 //@property (nonatomic,weak) id<BSSpeechTimerLogicDelegate> delegate;
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+//@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 -(void) greenButtonPressed:(id) sender;
 -(void) redButtonPressed:(id) sender;
 
 -(void) refreshDisplays;
 
+-(void) selectSpeechType:(BSSpeechType*) speechType;
+-(BSSpeechType*) selectedSpeechType;
+
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
+@property (nonatomic,readonly) NSManagedObjectContext* managedObjectContext;
 
 @end
 

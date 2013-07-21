@@ -28,7 +28,5 @@
 
 @property (nonatomic,weak) UIButton* flagTriggerButton;
 
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
-
 
 @end

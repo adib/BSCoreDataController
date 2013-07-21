@@ -5,19 +5,86 @@
 //  Created by Sasmito Adibowo on 18-07-13.
 //
 //
+
 #import "FoundationAdditions.h"
 #import "BSHumanInterfaceParameter.h"
 
+#import "BSSpeechType.h"
+
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 
-@interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate>
+@interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate,UITextFieldDelegate>
 @property (weak, nonatomic) UIPickerView *speechTypePicker;
 @property (weak, nonatomic) UITableView *oratorNameSelectionTableView;
 @property (weak, nonatomic) UITextField* oratorNameTextField;
 
+@property (nonatomic,readonly) NSArray* speechTypeList;
+@property (nonatomic,strong) NSArray* oratorNameLookup;
+@property (nonatomic,readonly) ABAddressBookRef addressBook;
+
 @end
 
-@implementation BSSpeechTypeSelectionViewControllerIOS
+@implementation BSSpeechTypeSelectionViewControllerIOS {
+    NSString* _previousOratorText;
+}
+
+-(void) updateLookup
+{
+	//NSString* searchString = [NSString stringWithFormat:@"*%@*",self.oratorNameTextField.text];
+    // looks like this doesn't work in the Simulator for iOS 7
+    NSString* searchString = [self.oratorNameTextField.text copy];
+    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+        BSDebugLog(@"Searching for: %@",searchString);
+       	CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,NULL);
+        if (addressBook) {
+            CFArrayRef people = ABAddressBookCopyPeopleWithName(addressBook,(__bridge CFStringRef) searchString);
+            BSDebugLog(@"Searched for: '%@' found %d records",searchString,(int) CFArrayGetCount(people));
+            NSMutableArray* result = [NSMutableArray arrayWithCapacity:CFArrayGetCount(people)];
+            for (id person in (__bridge NSArray*) people) {
+                ABRecordID recordID = ABRecordGetRecordID((__bridge CFTypeRef)person);
+                if (recordID != kABRecordInvalidID) {
+                    [result addObject:@(recordID)];
+                }
+            }
+            if (people) {
+                CFRelease(people);
+            }
+            CFRelease(addressBook);
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                if (result.count > 0) {
+                    self.oratorNameLookup = result;
+                    [self.oratorNameSelectionTableView reloadData];
+                }
+            }];
+        }
+    }];
+}
+
+
+-(void) updateOratorSuggestions:(NSTimer*) timer
+{
+    UITextField* oratorTextField = self.oratorNameTextField;
+	NSString* newText = oratorTextField.text;
+	if (![_previousOratorText isEqualToString:newText]) {
+        self.selectedOratorRecordID = (ABRecordID) kABRecordInvalidID;
+        self.selectedOratorName = nil;
+        /*
+		currentTimerModel.oratorPersonRecordID = kABRecordInvalidID;
+		currentTimerModel.oratorEmailAddresses = nil;
+         */
+        
+		if (newText.length >= 2) {
+			[self updateLookup];
+		}
+        _previousOratorText = newText;
+	}
+	if (!oratorTextField.editing) {
+		// no longer editing, invalidate timer
+		[timer invalidate];
+	}
+}
+
+#pragma mark UIViewController
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -39,13 +106,13 @@
     oratorNameTextField.keyboardType = UIKeyboardTypeNamePhonePad;
     oratorNameTextField.returnKeyType = UIReturnKeyDone;
     oratorNameTextField.clearButtonMode = UITextFieldViewModeWhileEditing;
+    oratorNameTextField.delegate = self;
     
     oratorNameSelectionTableView.delegate = self;
     oratorNameSelectionTableView.dataSource = self;
     
     speechTypePicker.delegate = self;
     speechTypePicker.dataSource = self;
-    
     
     [view addSubview:speechTypePicker];
     [view addSubview:oratorNameTextField];
@@ -75,7 +142,7 @@
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     // vertical
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-0-[oratorNameTextField]-0-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[oratorNameTextField]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
 }
 
@@ -91,6 +158,19 @@
     // Dispose of any resources that can be recreated.
 }
 
+-(void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    [self.speechTypePicker reloadAllComponents];
+    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+    if (selectedSpeechType) {
+        NSUInteger index = [self.speechTypeList indexOfObject:selectedSpeechType];
+        if (index != NSNotFound) {
+            [self.speechTypePicker selectRow:index inComponent:0 animated:animated];
+        }
+    }
+}
+
 #pragma mark NSObject
 
 
@@ -102,6 +182,37 @@
     return ctrl;
 }
 
+-(void)dealloc
+{
+    if (_addressBook) {
+        CFRelease(_addressBook); _addressBook = NULL;
+    }
+}
+
+#pragma mark Property Access
+
+@synthesize speechTypeList = _speechTypeList;
+
+-(NSArray *)speechTypeList
+{
+    if (!_speechTypeList) {
+        NSArray* lst = [BSSpeechType listInManagedObjectContext:self.managedObjectContext];
+        if (lst.count > 0) {
+            _speechTypeList = lst;
+        }
+    }
+    return _speechTypeList;
+}
+
+@synthesize addressBook = _addressBook;
+
+-(ABAddressBookRef)addressBook
+{
+    if (!_addressBook) {
+        _addressBook = ABAddressBookCreateWithOptions(NULL, NULL);
+    }
+    return _addressBook;
+}
 
 #pragma mark UIPickerViewDataSource
 
@@ -112,33 +223,71 @@
 
 - (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component
 {
-    // TODO
-    return 0;
+    return self.speechTypeList.count;
 }
 
 #pragma mark UIPickerViewDelegate
 
 - (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component
 {
-    return @"";
+    BSSpeechType* type = self.speechTypeList[row];
+    return type.speechTypeName;
 }
 
 - (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component
 {
-    
+    BSSpeechType* type = self.speechTypeList[row];
+    self.selectedSpeechType = type;
 }
 
 #pragma mark UITableViewDataSource
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    // TODO
-    return 0;
+    return self.oratorNameLookup.count;
 }
+
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    NSString* const nameLookupCellID = @"nameLookupCell";
+    NSNumber* recordID = self.oratorNameLookup[indexPath.row];
+    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID intValue]);
+    if (person) {
+        NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:nameLookupCellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nameLookupCellID];
+        }
+        cell.textLabel.text = displayName;
+        return cell;
+    }
     return nil;
 }
+
+#pragma mark UITableViewDelegate
+
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    NSNumber* recordID = self.oratorNameLookup[indexPath.row];
+    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
+    
+    if (person) {
+        NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
+        self.oratorNameTextField.text = displayName;
+        // we're selecting a phonebook record.
+        self.selectedOratorRecordID = [recordID integerValue];
+
+        // make sure the phonebook record is not cleared by [self updateOratorSuggestions:]
+        _previousOratorText = displayName;
+        
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        [self.oratorNameTextField resignFirstResponder];
+    }
+}
+
+
 
 #pragma mark UIViewControllerRestoration
 
@@ -150,6 +299,34 @@
         return [cls new];
     }
     return nil;
+}
+
+
+#pragma mark UITextFieldDelegate
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField
+{
+	if (textField == self.oratorNameTextField) {
+		[NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
+	}
+}
+
+
+- (void)textFieldDidEndEditing:(UITextField *)textField
+{
+	if (textField == self.oratorNameTextField) {
+        self.selectedOratorName = textField.text;
+		//currentTimerModel.oratorDisplayName = self.oratorNameTextField.text;
+	}
+}
+
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+	if (textField == self.oratorNameTextField) {
+		[textField resignFirstResponder];
+	}
+	return YES;
 }
 
 @end

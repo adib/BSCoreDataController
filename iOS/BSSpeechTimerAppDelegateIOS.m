@@ -62,7 +62,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     UIViewController* rootViewController = nil;
     if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         BSSpeechTimerViewController_Pad* ctrl = [BSSpeechTimerViewController_Pad new];
-        ctrl.managedObjectContext = managedObjectContext;
         rootViewController = ctrl;
     } else {
         // iPhone UI
@@ -109,7 +108,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [self autoCreateDocumentWithCompletionHandler:^{
         NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
+        [BSSpeechTimerLogic defaultInstance].memento.managedObjectContext = managedObjectContext;
         [self setupUserInterface];
     }];
     return YES;

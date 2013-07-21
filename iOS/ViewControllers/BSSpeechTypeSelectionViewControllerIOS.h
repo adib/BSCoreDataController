@@ -7,6 +7,8 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <AddressBook/AddressBook.h>
+
 
 @class BSSpeechType;
 
@@ -15,6 +17,7 @@
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
-
+@property (nonatomic) ABRecordID selectedOratorRecordID;
+@property (nonatomic,strong) NSString* selectedOratorName;
 
 @end

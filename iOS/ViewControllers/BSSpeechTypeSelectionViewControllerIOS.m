@@ -30,25 +30,34 @@
 
 -(void) updateLookup
 {
-	//NSString* searchString = [NSString stringWithFormat:@"*%@*",self.oratorNameTextField.text];
+    // looks like this doesn't work yet for iOS 7. Even getting a list of all people doesn't return anything
+	NSString* searchString = [NSString stringWithFormat:@"*%@*",self.oratorNameTextField.text];
+    //NSString* searchString = [self.oratorNameTextField.text copy];
+
+    BSDebugLog(@"Searching for: %@",searchString);
+
     // looks like this doesn't work in the Simulator for iOS 7
-    NSString* searchString = [self.oratorNameTextField.text copy];
     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
-        BSDebugLog(@"Searching for: %@",searchString);
-       	CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,NULL);
+        CFErrorRef addressBookError = NULL;
+        //CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
+        CFTypeRef addressBook = ABAddressBookCreate();
+        
+        if (addressBookError) {
+            BSDebugLog(@"Address book error: %@",(__bridge id) addressBookError);
+        }
         if (addressBook) {
-            CFArrayRef people = ABAddressBookCopyPeopleWithName(addressBook,(__bridge CFStringRef) searchString);
-            BSDebugLog(@"Searched for: '%@' found %d records",searchString,(int) CFArrayGetCount(people));
-            NSMutableArray* result = [NSMutableArray arrayWithCapacity:CFArrayGetCount(people)];
-            for (id person in (__bridge NSArray*) people) {
+
+            //NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook,(__bridge CFStringRef) searchString));
+            NSArray* people = CFBridgingRelease(ABAddressBookCopyArrayOfAllPeople(addressBook));
+            BSDebugLog(@"Searched for: '%@' found %d records",searchString,people.count);
+            NSMutableArray* result = [NSMutableArray arrayWithCapacity:people.count];
+            for (id person in people) {
                 ABRecordID recordID = ABRecordGetRecordID((__bridge CFTypeRef)person);
                 if (recordID != kABRecordInvalidID) {
                     [result addObject:@(recordID)];
                 }
             }
-            if (people) {
-                CFRelease(people);
-            }
+            
             CFRelease(addressBook);
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                 if (result.count > 0) {

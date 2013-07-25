@@ -5,7 +5,11 @@
 //  Created by Sasmito Adibowo on 01-07-13.
 //
 //
+#import "FoundationAdditions.h"
+
 #import "UIExtras.h"
+#import "BSSpeechTypeSelectionViewControllerIOS.h"
+#import "BSSpeechTimerLogic.h"
 #import "BSHumanInterfaceParameter.h"
 #import "BSSpeechTimerViewController_Pad.h"
 
@@ -13,7 +17,8 @@
 #import "BSSpeechConfigViewController_Pad.h"
 #import "BSSettingsViewController_Pad.h"
 
-@interface BSSpeechTimerViewController_Pad ()
+
+@interface BSSpeechTimerViewController_Pad ()<UIPopoverControllerDelegate>
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
@@ -25,9 +30,20 @@
 
 @property (nonatomic,strong) UIPopoverController* activePopoverController;
 
+@property (nonatomic,strong) UIPopoverController* selectSpeechTypePopover;
 @end
 
 @implementation BSSpeechTimerViewController_Pad
+
+
+-(UIPopoverController*) newPopoverControllerWithContentViewController:(UIViewController*) contentCtrl
+{
+    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:contentCtrl];
+    popover.delegate = self;
+    return popover;
+}
+
+#pragma mark UIViewController
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -271,12 +287,22 @@
 }
 
 
+#pragma mark UIPopoverControllerDelegate
+
+
+- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
+{
+    if (popoverController == self.selectSpeechTypePopover) {
+        [self selectSpeechTypeDone:nil];
+        self.selectSpeechTypePopover = nil;
+    }
+}
 
 #pragma mark Action Handlers
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechHistoryListViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.speechHistoryListViewController];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -285,7 +311,7 @@
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.speechConfigViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.speechConfigViewController];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -293,9 +319,30 @@
 
 -(void) onSettingsButton:(id) sender
 {
-    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:self.settingsViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.settingsViewController];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+}
+
+
+-(void) selectSpeechType:(id) sender
+{
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:selectionCtrl];
+    self.selectSpeechTypePopover = popover;
+    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    self.speechTypeSelectionViewController = selectionCtrl;
+
+}
+
+-(void) selectSpeechTypeDone:(id) sender
+{
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechType* selectedSpeechType = self.speechTypeSelectionViewController.selectedSpeechType;
+    if (selectedSpeechType) {
+        [timerLogic selectSpeechType:selectedSpeechType];
+    }
+    self.speechTypeSelectionViewController = nil;
 }
 
 

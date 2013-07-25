@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 // ---
 @class BSSpeechLog;
+@class BSSpeechTypeSelectionViewControllerIOS;
 // ---
 
 @interface BSSpeechTimerViewControllerIOS : UIViewController
@@ -28,5 +29,11 @@
 
 @property (nonatomic,weak) UIButton* flagTriggerButton;
 
+@property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
+
+-(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController;
+
+-(void) selectSpeechType:(id) sender;
+-(void) selectSpeechTypeDone:(id) sender;
 
 @end

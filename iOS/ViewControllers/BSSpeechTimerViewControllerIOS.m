@@ -19,7 +19,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate,UIViewControllerRestoration>
 
-@property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 
 @end
 
@@ -37,6 +36,18 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 						   cancelButtonTitle:@"OK"
 						   otherButtonTitles:nil];
 	[alert show];
+}
+
+#pragma mark Factories
+
+-(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController
+{
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
+    selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
+    selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
+    selectionCtrl.selectedSpeechType = timerLogic.selectedSpeechType;
+    return selectionCtrl;
 }
 
 
@@ -301,12 +312,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) selectSpeechType:(id) sender
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
-    selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
-    selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
-    selectionCtrl.selectedSpeechType = timerLogic.selectedSpeechType;
-    
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
     selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
     navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;

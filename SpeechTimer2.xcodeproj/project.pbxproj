@@ -31,6 +31,7 @@
 		C03BB23E178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
 		C03BB23F178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
 		C03BB240178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
+		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
 		C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6963178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m */; };
 		C06C6967178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6966178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m */; };
@@ -190,6 +191,8 @@
 		C03BB235178C525D0032FD6B /* _BSSpeechTimerModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSSpeechTimerModel.h; sourceTree = "<group>"; };
 		C03BB23C178D8D870032FD6B /* TextUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextUtilities.m; sourceTree = "<group>"; };
 		C03BB23D178D8D870032FD6B /* TextUtilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextUtilities.h; sourceTree = "<group>"; };
+		C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSTimeIntervalView.m; sourceTree = "<group>"; };
+		C04BF6D617A40483000712F8 /* BSTimeIntervalView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSTimeIntervalView.h; sourceTree = "<group>"; };
 		C04E72661781A7D900381D0C /* BSSpeechTimerViewController_Pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Pad.h; sourceTree = "<group>"; };
 		C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Pad.m; sourceTree = "<group>"; };
 		C04E72691781A83800381D0C /* BSSpeechTimerViewControllerIOS_Private.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerIOS_Private.h; sourceTree = "<group>"; };
@@ -368,6 +371,8 @@
 		C0A677B8177E86D100A5AB68 /* Shared-Incubation */ = {
 			isa = PBXGroup;
 			children = (
+				C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */,
+				C04BF6D617A40483000712F8 /* BSTimeIntervalView.h */,
 				C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */,
 				C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */,
 				C03BB23C178D8D870032FD6B /* TextUtilities.m */,
@@ -936,6 +941,7 @@
 				C01C1BD1179138A400B17495 /* BSTimerPickerViewIOS.m in Sources */,
 				C0C7B44A1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C01C1BC81790E81800B17495 /* BSSpeechTimeMarkCellIOS.m in Sources */,
+				C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */,
 				C0FE9C5F1788055300834A15 /* BSManagedObject.m in Sources */,
 				C078656F17973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */,
 			);

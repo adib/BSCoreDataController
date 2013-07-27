@@ -1,0 +1,32 @@
+//
+//  TimeIntervalView.h
+//  Sandbox
+//
+//  Created by Sasmito Adibowo on 11/01/2009.
+//  Copyright 2009 Arcle Technologies. All rights reserved.
+//
+
+#if TARGET_OS_IPHONE
+#import <UIKit/UIKit.h>
+#else
+#import <Cocoa/Cocoa.h>
+#endif
+
+
+@interface BSTimeIntervalView :
+#if TARGET_OS_IPHONE
+    UIView
+#else
+    NSView
+#endif
+
+
+@property (nonatomic) NSTimeInterval displayedTime;
+@property (nonatomic,strong) NSString* timeSeparator;
+@property (nonatomic) BOOL displaySeparator;
+#if TARGET_OS_IPHONE
+@property (nonatomic,strong) UIFont* displayFont;
+#else
+@property (nonatomic,strong) NSFont* displayFont;
+#endif
+@end

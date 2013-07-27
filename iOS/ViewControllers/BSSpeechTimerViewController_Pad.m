@@ -327,6 +327,7 @@
 
 -(void) selectSpeechType:(id) sender
 {
+    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
     UIPopoverController* popover = [self newPopoverControllerWithContentViewController:selectionCtrl];
     self.selectSpeechTypePopover = popover;

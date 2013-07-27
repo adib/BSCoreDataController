@@ -157,23 +157,23 @@
 	return success;
 }
 
-/*
--(NSTimeInterval) timeMark:(BSSpeechTimerProgress)mark
+
+-(NSTimeInterval) timeMark:(BSSpeechTimeMark)mark
 {
 	switch (mark) {
-		case BSSpeechTimerProgressRed:
+		case BSSpeechTimeMarkRed:
 			return self.timeMarkRedValue;
 			break;
-		case BSSpeechTimerProgressGreen:
+		case BSSpeechTimeMarkGreen:
 			return self.timeMarkGreenValue;
 			break;
-		case BSSpeechTimerProgressYellow:
+		case BSSpeechTimeMarkYellow:
 			return self.timeMarkYellowValue;
 			break;
-		case BSSpeechTimerProgressBlink:
+		case BSSpeechTimeMarkBlink:
 			return self.timeMarkBlinkValue;
 			break;
-		case BSSpeechTimerProgressStop:
+		case BSSpeechTimeMarkStop:
 			return self.timeMarkStopValue;
 			break;
 		default:
@@ -181,7 +181,7 @@
 			break;
 	}
 }
- */
+
 
 // TODO: get a better name for this
 -(void) setTimeMarkFromSpeechTimerModel:(BSSpeechTimerModel*) src
@@ -192,7 +192,8 @@
 		self.timeMarkYellow = src.timeMarkYellow;
 		self.timeMarkRed = src.timeMarkRed;
 		self.timeMarkBlink = src.timeMarkBlink;
-		self.timeMarkStop = src.timeMarkStop;
+        // set to the bigger stop time so that the timer doesn't stop whie re-selecting time.
+		self.timeMarkStopValue = MAX(self.timeMarkStopValue,src.timeMarkStopValue);
 	}
 }
 

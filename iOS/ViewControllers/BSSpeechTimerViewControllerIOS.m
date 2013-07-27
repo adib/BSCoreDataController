@@ -66,6 +66,16 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (redButtonText) {
         [self.stopButton setTitle:redButtonText forState:UIControlStateNormal];
     }
+    
+    NSString* speechTypeText = userInfo[BSSpeechTimerLogicSpeechTypeTextKey];
+    if (speechTypeText) {
+        [self.speechTypeSelectionButton setTitle:speechTypeText forState:UIControlStateNormal];
+    }
+    
+    NSString* oratorNameText = userInfo[BSSpeechTimerLogicOratorNameTextKey];
+    if (oratorNameText) {
+        // TODO: update orator name
+    }
 }
 
 
@@ -90,13 +100,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void) updateTimerDisplayText:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
-    NSString* timerDisplayText = userInfo[BSSpeechTimerLogicUpdateTimerDisplayTextNotification];
+    NSString* timerDisplayText = userInfo[BSSpeechTimerLogicUpdateTimerDisplayNotification];
     if (timerDisplayText) {
         self.timerNumericDisplayLabel.text = timerDisplayText;
     }
 }
 
 
+/*
 -(void) updateSpeechTypeText:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
@@ -105,6 +116,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [self.speechTypeSelectionButton setTitle:speechTypeText forState:UIControlStateNormal];
     }
 }
+ */
 
 #pragma mark UIViewController
 
@@ -275,9 +287,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerDisplayTextNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
+    //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
 }
 
 

@@ -48,11 +48,11 @@
 @end
 
 
-extern NSString* const BSSpeechTimerLogicUpdateTimerDisplayTextNotification;
+extern NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification;
 extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
-extern NSString* const BSSpeechTimerLogicUpdateSpeechTypeTextNotification;
+//extern NSString* const BSSpeechTimerLogicUpdateSpeechTypeTextNotification;
 
 extern NSString* const BSSpeechTimerLogicRedButtonTextKey;
 extern NSString* const BSSpeechTimerLogicGreenButtonTextKey;
@@ -66,5 +66,9 @@ extern NSString* const BSSpeechTimerLogicRedLightTextKey;
 
 extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
+
+extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
+extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
+extern NSString* const BSSpeechTimerLogicProgressValueKey;
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)

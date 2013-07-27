@@ -93,6 +93,17 @@
 	}
 }
 
+-(void) updateSpeechTypePickerSelectionAnimated:(BOOL) animated
+{
+    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+    if (selectedSpeechType) {
+        NSUInteger index = [self.speechTypeList indexOfObject:selectedSpeechType];
+        if (index != NSNotFound) {
+            [self.speechTypePicker selectRow:index inComponent:0 animated:NO];
+        }
+    }
+}
+
 #pragma mark UIViewController
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -158,6 +169,7 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    [self updateSpeechTypePickerSelectionAnimated:NO];
 	// Do any additional setup after loading the view.
 }
 
@@ -171,13 +183,7 @@
 {
     [super viewWillAppear:animated];
     [self.speechTypePicker reloadAllComponents];
-    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
-    if (selectedSpeechType) {
-        NSUInteger index = [self.speechTypeList indexOfObject:selectedSpeechType];
-        if (index != NSNotFound) {
-            [self.speechTypePicker selectRow:index inComponent:0 animated:animated];
-        }
-    }
+    [self updateSpeechTypePickerSelectionAnimated:animated];
 }
 
 #pragma mark NSObject

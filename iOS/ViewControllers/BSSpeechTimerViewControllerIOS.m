@@ -56,6 +56,19 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
+-(UILabel*) newTimerIndicatorLabel
+{
+    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    UILabel* label = [UILabel new];
+    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
+    label.textAlignment = NSTextAlignmentCenter;
+    label.numberOfLines = 1;
+    label.adjustsFontSizeToFitWidth = YES;
+    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
+    return label;
+}
+
+
 
 #pragma mark Notification Handlers
 
@@ -82,20 +95,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     BSSpeechTimerLogic* timerLogic = notification.object;
+    BSSpeechType* speechType = timerLogic.memento.speechType;
     
-    NSDictionary* userInfo = notification.userInfo;
-    NSString* greenText = userInfo[BSSpeechTimerLogicGreenLightTextKey];
-    if (greenText) {
-        self.timerIndicatorGreenLabel.text = greenText;
-    }
-    NSString* yellowText = userInfo[BSSpeechTimerLogicYellowLightTextKey];
-    if (yellowText) {
-        self.timerIndicatorYellowLabel.text = yellowText;
-    }
-    NSString* redText = userInfo[BSSpeechTimerLogicRedLightTextKey];
-    if (redText) {
-        self.timerIndicatorRedLabel.text = redText;
-    }
+    self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
+    self.timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
+    self.timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
     
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = BSNotNilString(timerLogic.memento.speechType.timeMarkBlinkLabel);
@@ -111,6 +115,16 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     timeIntervalView.displayedTime = timerLogic.memento.displayedTime;
     
     _timerProgressView.progress  = timerLogic.memento.currentProgress;
+}
+
+
+-(void) updateTimeMark:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = notification.object;
+    NSDictionary* userInfo = notification.userInfo;
+    BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+    BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+
 }
 
 
@@ -144,9 +158,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
     // creation
     UIView* view = [UIView new];
-    UILabel* timerIndicatorGreenLabel = [UILabel new];
-    UILabel* timerIndicatorYellowLabel = [UILabel new];
-    UILabel* timerIndicatorRedLabel = [UILabel new];
     //UILabel* timerNumericDisplayLabel = [UILabel new];
     UIProgressView* timerProgressView = self.timerProgressView;
     UIButton* speechTypeSelectionButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -155,12 +166,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UIColor* defaultTextColor = params[@"defaultTextColor"];
     UIColor* defaultButtonBackgroundColor = params[@"defaultButtonBackgroundColor"];
 
-    timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
-    timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
-    timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
-    timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
-    timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
-    timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
     
     speechTypeSelectionButton.backgroundColor = defaultButtonBackgroundColor;
     flagTriggerButton.backgroundColor = defaultButtonBackgroundColor;
@@ -176,45 +181,15 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
     
     
-    CGFloat timerIndicatorRoundedRectRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
-    timerIndicatorGreenLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    timerIndicatorYellowLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    timerIndicatorRedLabel.layer.cornerRadius = timerIndicatorRoundedRectRadius;
-    
-    timerIndicatorGreenLabel.textAlignment = NSTextAlignmentCenter;
-    timerIndicatorYellowLabel.textAlignment = NSTextAlignmentCenter;
-    timerIndicatorRedLabel.textAlignment = NSTextAlignmentCenter;
-    
-    timerIndicatorGreenLabel.numberOfLines = 1;
-    timerIndicatorYellowLabel.numberOfLines = 1;
-    timerIndicatorRedLabel.numberOfLines = 1;
-    
-    timerIndicatorGreenLabel.adjustsFontSizeToFitWidth = YES;
-    timerIndicatorYellowLabel.adjustsFontSizeToFitWidth = YES;
-    timerIndicatorRedLabel.adjustsFontSizeToFitWidth = YES;
-    
-    UIFont* timerIndicatorFont = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
-    timerIndicatorGreenLabel.font = timerIndicatorFont;
-    timerIndicatorYellowLabel.font = timerIndicatorFont;
-    timerIndicatorRedLabel.font = timerIndicatorFont;
-    
-    
     //timerControlFontHeight
     
     UIFont* buttonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     speechTypeSelectionButton.titleLabel.font = buttonFont;
 
-    UIFont* timerControlFont = [buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
-
     
-    timerIndicatorGreenLabel.text = @"1:00";
-    timerIndicatorYellowLabel.text = @"2:00";
-    timerIndicatorRedLabel.text = @"3:00";
-    //timerProgressStopLabel.text = @"3:30";
-    
-    [view addSubview:timerIndicatorGreenLabel];
-    [view addSubview:timerIndicatorYellowLabel];
-    [view addSubview:timerIndicatorRedLabel];
+    [view addSubview:self.timerIndicatorGreenLabel];
+    [view addSubview:self.timerIndicatorYellowLabel];
+    [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
     [view addSubview:timerProgressView];
     [view addSubview:self.timerProgressStopLabel];
@@ -224,9 +199,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [view addSubview:flagTriggerButton];
     
     self.view = view;
-    self.timerIndicatorGreenLabel = timerIndicatorGreenLabel;
-    self.timerIndicatorYellowLabel = timerIndicatorYellowLabel;
-    self.timerIndicatorRedLabel = timerIndicatorRedLabel;
     self.timerProgressView = timerProgressView;
     self.speechTypeSelectionButton = speechTypeSelectionButton;
     self.flagTriggerButton = flagTriggerButton;
@@ -263,6 +235,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
 }
 
@@ -420,6 +393,45 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
     }
     return _timerProgressStopLabel;
+}
+
+
+-(UILabel*) timerIndicatorGreenLabel
+{
+    if (!_timerIndicatorGreenLabel) {
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        
+        _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
+        _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+    
+    }
+    return _timerIndicatorGreenLabel;
+}
+
+
+-(UILabel *)timerIndicatorYellowLabel
+{
+    if (!_timerIndicatorYellowLabel) {
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+
+        _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
+        _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+    }
+    return _timerIndicatorYellowLabel;
+}
+
+
+-(UILabel *)timerIndicatorRedLabel
+{
+    if (!_timerIndicatorRedLabel) {
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+        _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
+    }
+    return _timerIndicatorRedLabel;
 }
 
 #pragma mark Action Handlers

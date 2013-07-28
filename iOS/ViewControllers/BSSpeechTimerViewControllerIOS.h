@@ -15,9 +15,9 @@
 
 @interface BSSpeechTimerViewControllerIOS : UIViewController
 
-@property (nonatomic,weak) UILabel* timerIndicatorGreenLabel;
-@property (nonatomic,weak) UILabel* timerIndicatorYellowLabel;
-@property (nonatomic,weak) UILabel* timerIndicatorRedLabel;
+@property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
+@property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
+@property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
 
 //@property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
 @property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;

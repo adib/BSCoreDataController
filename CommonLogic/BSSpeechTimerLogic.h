@@ -50,9 +50,6 @@ extern NSString* const BSSpeechTimerLogicGreenButtonTextKey;
 extern NSString* const BSSpeechTimerLogicCurrentTimeMarkKey;
 extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
 
-extern NSString* const BSSpeechTimerLogicGreenLightTextKey;
-extern NSString* const BSSpeechTimerLogicYellowLightTextKey;
-extern NSString* const BSSpeechTimerLogicRedLightTextKey;
 
 extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;

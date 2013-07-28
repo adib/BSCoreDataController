@@ -374,10 +374,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             userInfo[BSSpeechTimerLogicSpeechTypeTextKey] = speechType.speechTypeName;
         }
         
-        userInfo[BSSpeechTimerLogicGreenLightTextKey] = speechType.timeMarkGreenLabel;
-        userInfo[BSSpeechTimerLogicYellowLightTextKey] = speechType.timeMarkYellowLabel;
-        userInfo[BSSpeechTimerLogicRedLightTextKey] = speechType.timeMarkRedLabel;
-        
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc postNotificationName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self userInfo:userInfo];
         [nc postNotificationName:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:self userInfo:userInfo];
@@ -446,9 +442,6 @@ NSString* const BSSpeechTimerLogicGreenButtonTextKey = @"BSSpeechTimerLogicGreen
 NSString* const BSSpeechTimerLogicCurrentTimeMarkKey = @"BSSpeechTimerLogicCurrentTimeMarkKey";
 NSString* const BSSpeechTimerLogicPreviousTimeMarkKey = @"BSSpeechTimerLogicPreviousTimeMarkKey";
 
-NSString* const BSSpeechTimerLogicGreenLightTextKey = @"BSSpeechTimerLogicGreenLightTextKey";
-NSString* const BSSpeechTimerLogicYellowLightTextKey = @"BSSpeechTimerLogicYellowLightTextKey";
-NSString* const BSSpeechTimerLogicRedLightTextKey = @"BSSpeechTimerLogicRedLightTextKey";
 
 NSString* const BSSpeechTimerLogicOratorNameTextKey = @"BSSpeechTimerLogicOratorNameTextKey";
 NSString* const BSSpeechTimerLogicSpeechTypeTextKey = @"BSSpeechTimerLogicSpeechTypeTextKey";

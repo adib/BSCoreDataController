@@ -25,11 +25,11 @@
 @property (nonatomic,strong) UIProgressView* timerProgressView;
 @property (nonatomic,strong) UILabel* timerProgressStopLabel;
 
-@property (nonatomic,weak) UIButton* speechTypeSelectionButton;
+@property (nonatomic,strong) UIButton* speechTypeSelectionButton;
 @property (nonatomic,strong) UIButton* startButton;
 @property (nonatomic,strong) UIButton* stopButton;
 
-@property (nonatomic,weak) UIButton* flagTriggerButton;
+@property (nonatomic,strong) UIButton* flagTriggerButton;
 
 @property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 

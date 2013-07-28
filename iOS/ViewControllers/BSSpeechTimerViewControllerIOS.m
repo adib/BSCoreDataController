@@ -69,6 +69,15 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
+-(UIButton*) newButton
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UIButton* button = [UIButton buttonWithType:UIButtonTypeSystem];
+    button.backgroundColor = params[@"defaultButtonBackgroundColor"];
+    button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    return button;
+}
+
 
 #pragma mark Notification Handlers
 
@@ -153,55 +162,22 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void)loadView
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
     // creation
     UIView* view = [UIView new];
     //UILabel* timerNumericDisplayLabel = [UILabel new];
-    UIProgressView* timerProgressView = self.timerProgressView;
-    UIButton* speechTypeSelectionButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* flagTriggerButton = [UIButton buttonWithType:UIButtonTypeSystem];
-
-    UIColor* defaultTextColor = params[@"defaultTextColor"];
-    UIColor* defaultButtonBackgroundColor = params[@"defaultButtonBackgroundColor"];
-
-    
-    speechTypeSelectionButton.backgroundColor = defaultButtonBackgroundColor;
-    flagTriggerButton.backgroundColor = defaultButtonBackgroundColor;
-    
-    //[speechTypeSelectionButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
-    [flagTriggerButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
-    
-    
-    
-    [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
-    [speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
-    
-    [flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
-    
-    
-    //timerControlFontHeight
-    
-    UIFont* buttonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
-    speechTypeSelectionButton.titleLabel.font = buttonFont;
-
     
     [view addSubview:self.timerIndicatorGreenLabel];
     [view addSubview:self.timerIndicatorYellowLabel];
     [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
-    [view addSubview:timerProgressView];
+    [view addSubview:self.timerProgressView];
     [view addSubview:self.timerProgressStopLabel];
-    [view addSubview:speechTypeSelectionButton];
-    [view addSubview:self.startButton];
-    [view addSubview:self.stopButton];
-    [view addSubview:flagTriggerButton];
-    
+
+    // The TV-Out view controller doesn't have these buttons.
+
     self.view = view;
-    self.timerProgressView = timerProgressView;
-    self.speechTypeSelectionButton = speechTypeSelectionButton;
-    self.flagTriggerButton = flagTriggerButton;
 }
 
 
@@ -400,10 +376,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorGreenLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechType* speechType = timerLogic.memento.speechType;
         
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
         _timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
         _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+        _timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
     
     }
     return _timerIndicatorGreenLabel;
@@ -414,10 +393,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorYellowLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechType* speechType = timerLogic.memento.speechType;
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
         _timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
         _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+        _timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
+
     }
     return _timerIndicatorYellowLabel;
 }
@@ -427,12 +410,44 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorRedLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechType* speechType = timerLogic.memento.speechType;
+
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
         _timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
+        _timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
+
     }
     return _timerIndicatorRedLabel;
 }
+
+
+-(UIButton *)speechTypeSelectionButton
+{
+    if (!_speechTypeSelectionButton) {
+
+        _speechTypeSelectionButton = [self newButton];
+        // TODO: add orator name and load from the memento.
+        [_speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
+        [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
+
+    }
+    return _speechTypeSelectionButton;
+}
+
+
+-(UIButton *)flagTriggerButton
+{
+    if (!_flagTriggerButton) {
+        _flagTriggerButton = [self newButton];
+        [_flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
+        // TODO: add action / target.
+
+    }
+    return _flagTriggerButton;
+}
+
 
 #pragma mark Action Handlers
 

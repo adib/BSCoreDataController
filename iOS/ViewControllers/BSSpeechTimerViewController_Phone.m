@@ -39,6 +39,12 @@
     UIButton* startButton = self.startButton;
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
+    
+    // The TV-Out view controller doesn't have these buttons.
+    [view addSubview:speechTypeSelectionButton];
+    [view addSubview:startButton];
+    [view addSubview:stopButton];
+    [view addSubview:flagTriggerButton];
 
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSMutableDictionary* layoutMetrics = [params layoutMetrics];

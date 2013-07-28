@@ -23,7 +23,7 @@
 @property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;
 
 @property (nonatomic,strong) UIProgressView* timerProgressView;
-@property (nonatomic,weak) UILabel* timerProgressStopLabel;
+@property (nonatomic,strong) UILabel* timerProgressStopLabel;
 
 @property (nonatomic,weak) UIButton* speechTypeSelectionButton;
 @property (nonatomic,strong) UIButton* startButton;

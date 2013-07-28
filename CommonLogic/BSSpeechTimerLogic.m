@@ -114,7 +114,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* model = memento.speechLog;
     model.completed = @YES;
-    memento.speechLog = nil;
     [[BSSpeechHistoryLogic defaultInstance] addSpeechTimer:model];
 }
 
@@ -122,13 +121,8 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) resetTimer
 {
     BSSpeechTimerMemento* memento = self.memento;
-    BSSpeechLog* log = memento.speechLog;
-    if (!log) {
-        log = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
-        memento.speechLog = log;
-    }
+    BSSpeechLog* log = memento.speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
     [log setTimeMarkFromSpeechTimerModel:memento.speechType];
-    [log resetTimer];
     memento.speechLog = log;
 }
 
@@ -293,8 +287,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         memento.lastTimeMark = BSSpeechTimeMarkNone;
         [self scheduleTimer];
     } else {
-        BSSpeechLog* timerModel = memento.speechLog;
-        switch (timerModel.timerState) {
+        switch (memento.speechLog.timerState) {
             case BSSpeechTimerStateRunning:
                 // pause
                 [self pauseTimer];
@@ -311,7 +304,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
                 
                 memento.timerStarted = YES;
                 memento.lastTimeMark = BSSpeechTimeMarkNone;
-                [timerModel startTimer];
+                [memento.speechLog startTimer];
                 break;
             default:
                 break;

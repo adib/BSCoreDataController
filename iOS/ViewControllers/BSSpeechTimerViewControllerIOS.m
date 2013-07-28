@@ -7,7 +7,9 @@
 //
 
 #import <AudioToolbox/AudioToolbox.h>
+
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
@@ -20,6 +22,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate,UIViewControllerRestoration>
 
+@property (nonatomic,strong) UIFont* timerControlFont;
 
 @end
 
@@ -59,14 +62,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     NSDictionary* userInfo = notification.userInfo;
-    NSString* greenButtonText = userInfo[BSSpeechTimerLogicGreenButtonTextKey];
-    if (greenButtonText) {
-        [self.startButton setTitle:greenButtonText forState:UIControlStateNormal];
-    }
-    NSString* redButtonText = userInfo[BSSpeechTimerLogicRedButtonTextKey];
-    if (redButtonText) {
-        [self.stopButton setTitle:redButtonText forState:UIControlStateNormal];
-    }
+    BSSpeechTimerLogic* logic = notification.object;
+    [self.startButton setTitle:logic.memento.greenButtonText forState:UIControlStateNormal];
+    [self.stopButton setTitle:logic.memento.redButtonText forState:UIControlStateNormal];
     
     NSString* speechTypeText = userInfo[BSSpeechTimerLogicSpeechTypeTextKey];
     if (speechTypeText) {
@@ -100,18 +98,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) updateTimerDisplay:(NSNotification*) notification
 {
-    NSDictionary* userInfo = notification.userInfo;
-    BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
-    NSNumber* showTimeSeparator = userInfo[BSSpeechTimerLogicShowTimeSeparatorKey];
-    if (showTimeSeparator) {
-        timeIntervalView.separatorDisplayed = [showTimeSeparator boolValue];
-    }
-    NSNumber* curTime = userInfo[BSSpeechTimerLogicDisplayTimeKey];
-    if (curTime) {
-        timeIntervalView.displayedTime = [curTime doubleValue];
-    }
+    BSSpeechTimerLogic* timerLogic = notification.object;
+    BSTimeIntervalView* timeIntervalView = _timeIntervalView;
+    timeIntervalView.separatorDisplayed = timerLogic.memento.showTimeSeparator;
+    timeIntervalView.displayedTime = timerLogic.memento.displayedTime;
     
-    
+    _timerProgressView.progress  = timerLogic.memento.currentProgress;
 }
 
 
@@ -152,8 +144,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UIProgressView* timerProgressView = self.timerProgressView;
     UILabel* timerProgressStopLabel = [UILabel new];
     UIButton* speechTypeSelectionButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* startButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* flagTriggerButton = [UIButton buttonWithType:UIButtonTypeSystem];
 
     UIColor* defaultTextColor = params[@"defaultTextColor"];
@@ -172,18 +162,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [speechTypeSelectionButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     [flagTriggerButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     
-    startButton.backgroundColor = params[@"startButtonBackgroundColor"];
-    stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
     
-    [startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
-    [stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
-    
-    
-    [startButton setTitle:NSLocalizedString(@"Start",@"Start button label") forState:UIControlStateNormal];
-    [stopButton setTitle:NSLocalizedString(@"Reset",@"Reset button label") forState:UIControlStateNormal];
-    
-    [startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    [stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
     
     [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
     [speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
@@ -224,8 +203,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     speechTypeSelectionButton.titleLabel.font = buttonFont;
 
     UIFont* timerControlFont = [buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
-    startButton.titleLabel.font = timerControlFont;
-    stopButton.titleLabel.font = timerControlFont;
 
     
     timerIndicatorGreenLabel.text = @"1:00";
@@ -240,8 +217,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [view addSubview:timerProgressView];
     [view addSubview:timerProgressStopLabel];
     [view addSubview:speechTypeSelectionButton];
-    [view addSubview:startButton];
-    [view addSubview:stopButton];
+    [view addSubview:self.startButton];
+    [view addSubview:self.stopButton];
     [view addSubview:flagTriggerButton];
     
     self.view = view;
@@ -252,8 +229,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     self.timerProgressStopLabel = timerProgressStopLabel;
     self.timerProgressStopLabel = timerProgressStopLabel;
     self.speechTypeSelectionButton = speechTypeSelectionButton;
-    self.startButton = startButton;
-    self.stopButton = stopButton;
     self.flagTriggerButton = flagTriggerButton;
 }
 
@@ -298,6 +273,43 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     // Dispose of any resources that can be recreated.
 }
 
+-(void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super encodeRestorableStateWithCoder:coder];
+    /*
+    if (_timerIndicatorGreenLabel) {
+        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
+    }
+    if (_timerIndicatorYellowLabel) {
+        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorYellowLabelText"];
+    }
+    if (_timerIndicatorRedLabel) {
+        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorRedLabelText"];
+    }
+    if (_timeIntervalView) {
+        [coder encodeDouble:_timeIntervalView.displayedTime forKey:@"timeIntervalViewDisplayedTime"];
+        [coder encodeBool:_timeIntervalView.separatorDisplayed forKey:@"timeIntervalViewSeparatorDisplayed"];
+    }
+    if (_startButton) {
+        [coder encodeObject:_startButton.titleLabel.text forKey:@"startButtonTitle"];
+    }
+    if (_stopButton) {
+        [coder encodeObject:_stopButton.titleLabel.text forKey:@"stopButtonTitle"];
+    }
+    if (_timerProgressView) {
+        [coder encodeFloat:_timerProgressView.progress forKey:@"timerProgressViewProgress"];
+    }
+    if (_timerProgressStopLabel) {
+        [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
+    }
+     */
+}
+
+-(void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super decodeRestorableStateWithCoder:coder];
+}
+
 #pragma mark NSObject
 
 +(instancetype) new
@@ -321,10 +333,25 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 #pragma mark Property Access
 
+-(UIFont*) buttonFont
+{
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+}
+
+-(UIFont*) timerControlFont
+{
+    if (!_timerControlFont) {
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        _timerControlFont = [self.buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
+    }
+    return _timerControlFont;
+}
+
 -(UIProgressView *)timerProgressView
 {
     if (!_timerProgressView) {
         _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+        _timerProgressView.progress = [BSSpeechTimerLogic defaultInstance].memento.currentProgress;
     }
     return _timerProgressView;
 }
@@ -333,15 +360,52 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(BSTimeIntervalView *)timeIntervalView
 {
     if (!_timeIntervalView) {
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
         _timeIntervalView = [BSTimeIntervalView new];
         _timeIntervalView.timeSeparator = [BSSpeechTimerModel timeComponentSeparator];
         _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
         BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
         _timeIntervalView.backgroundColor = params[@"defaultBackgroundColor"];
         _timeIntervalView.textColor = params[@"defaultTextColor"];
+        _timeIntervalView.displayedTime = timerLogic.memento.displayedTime;
+        _timeIntervalView.separatorDisplayed = timerLogic.memento.showTimeSeparator;
     }
     return _timeIntervalView;
 }
+
+
+-(UIButton *)startButton
+{
+    if (!_startButton) {
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+
+        _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
+        _startButton.backgroundColor = params[@"startButtonBackgroundColor"];
+        [_startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
+        [_startButton setTitle:timerLogic.memento.greenButtonText forState:UIControlStateNormal];
+        [_startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+        _startButton.titleLabel.font = self.timerControlFont;
+    }
+    return _startButton;
+}
+
+-(UIButton *)stopButton
+{
+    if (!_stopButton) {
+        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+
+        _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
+        _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
+        [_stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
+        [_stopButton setTitle:timerLogic.memento.redButtonText forState:UIControlStateNormal];
+        [_stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+        _stopButton.titleLabel.font = self.timerControlFont;
+    }
+    return _stopButton;
+}
+
 #pragma mark Action Handlers
 
 -(void) selectSpeechType:(id) sender

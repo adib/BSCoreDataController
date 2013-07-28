@@ -34,6 +34,7 @@
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
 @property (nonatomic,readonly) NSManagedObjectContext* managedObjectContext;
 
+
 @end
 
 
@@ -42,10 +43,10 @@ extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
 
-
+/*
 extern NSString* const BSSpeechTimerLogicRedButtonTextKey;
 extern NSString* const BSSpeechTimerLogicGreenButtonTextKey;
-
+*/
 extern NSString* const BSSpeechTimerLogicCurrentTimeMarkKey;
 extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
 
@@ -56,9 +57,9 @@ extern NSString* const BSSpeechTimerLogicRedLightTextKey;
 extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
 
-extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
-extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
-extern NSString* const BSSpeechTimerLogicProgressValueKey;
+//extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
+//extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
+//extern NSString* const BSSpeechTimerLogicProgressValueKey;
 
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)

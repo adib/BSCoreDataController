@@ -28,6 +28,12 @@
         _speechTypeObjectURI = [decoder decodeObjectForKey:@"speechTypeObjectURI"];
 		self.timerStarted = [decoder decodeBoolForKey:@"timerStarted"];
 		self.lastTimeMark = [decoder decodeIntForKey:@"lastTimeMark"];
+        
+        _greenButtonText = [decoder decodeObjectForKey:@"greenButtonText"];
+        _redButtonText = [decoder decodeObjectForKey:@"redButtonText"];
+        self.displayedTime = [decoder decodeDoubleForKey:@"displayedTime"];
+        self.currentProgress = [decoder decodeFloatForKey:@"currentProgress"];
+        self.showTimeSeparator = [decoder decodeBoolForKey:@"showTimeSeparator"];
     }
     return self;
 }
@@ -62,6 +68,16 @@
     }
 	[encoder encodeBool:self.timerStarted forKey:@"timerStarted"];
 	[encoder encodeInt:self.lastTimeMark forKey:@"lastTimeMark"];
+    
+    if (_greenButtonText) {
+        [encoder encodeObject:_greenButtonText forKey:@"greenButtonText"];
+    }
+    if (_redButtonText) {
+        [encoder encodeObject:_redButtonText forKey:@"redButtonText"];
+    }
+    [encoder encodeDouble:self.displayedTime forKey:@"displayedTime"];
+    [encoder encodeFloat:self.currentProgress forKey:@"currentProgress"];
+    [encoder encodeBool:self.showTimeSeparator forKey:@"showTimeSeparator"];
 }
 
 
@@ -84,7 +100,7 @@
         _speechLogObjectURI = nil;
     }
 }
-
+//
 
 @synthesize speechType = _speechType;
 
@@ -103,6 +119,16 @@
         _speechType = speechType;
         _speechTypeObjectURI = nil;
     }
+}
+
+-(NSString *)greenButtonText
+{
+    return _greenButtonText ? _greenButtonText : NSLocalizedString(@"Start",@"Start button label");
+}
+
+-(NSString *)redButtonText
+{
+    return _redButtonText ? _redButtonText : NSLocalizedString(@"Reset",@"Reset button label");
 }
 
 @end

@@ -51,21 +51,19 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         }
 	}
 	
-    float maxTime = [model timeMark:BSSpeechTimeMarkBlink];
-	float curTime = model.currentTime;
+    NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
+	NSTimeInterval curTime = model.currentTime;
 	
 	CFAbsoluteTime now = CFAbsoluteTimeGetCurrent ();
 	double intTime;
 	double fracTime;
     fracTime = modf(now,&intTime);
     
-    NSDictionary* updateDisplayInfo = @{
-                                        BSSpeechTimerLogicShowTimeSeparatorKey : @(memento.timerStarted &&  fracTime <= 0.5f),
-                                        BSSpeechTimerLogicDisplayTimeKey : @(curTime),
-                                        BSSpeechTimerLogicProgressValueKey : @(curTime / maxTime)
-                                        };
+    memento.currentProgress = (float) (curTime / maxTime);
+    memento.displayedTime = curTime;
+    memento.showTimeSeparator = (memento.timerStarted &&  fracTime <= 0.5f);
     
-    [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self userInfo:updateDisplayInfo];
+    [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self userInfo:nil];
     
     if (stateChanged) {
         memento.lastTimeMark = currentProgress;
@@ -178,10 +176,10 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 	}
     
     if (startButtonLabel) {
-        notificationInfo[BSSpeechTimerLogicGreenButtonTextKey] = startButtonLabel;
+        self.memento.greenButtonText = startButtonLabel;
     }
     if (resetButtonLabel) {
-        notificationInfo[BSSpeechTimerLogicRedButtonTextKey] = resetButtonLabel;
+        self.memento.redButtonText = resetButtonLabel;
     }
 	
     [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self userInfo:notificationInfo];
@@ -447,8 +445,10 @@ NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification = @"BSSpeechTimerLo
 NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification = @"BSSpeechTimerLogicUpdateTimerLightsTextNotification";
 NSString* const BSSpeechTimerLogicSpeechTypeRequiredNotification = @"BSSpeechTimerLogicSpeechTypeRequiredNotification";
 
+/*
 NSString* const BSSpeechTimerLogicRedButtonTextKey = @"BSSpeechTimerLogicRedButtonTextKey";
 NSString* const BSSpeechTimerLogicGreenButtonTextKey = @"BSSpeechTimerLogicGreenButtonTextKey";
+ */
 
 NSString* const BSSpeechTimerLogicCurrentTimeMarkKey = @"BSSpeechTimerLogicCurrentTimeMarkKey";
 NSString* const BSSpeechTimerLogicPreviousTimeMarkKey = @"BSSpeechTimerLogicPreviousTimeMarkKey";
@@ -460,8 +460,8 @@ NSString* const BSSpeechTimerLogicRedLightTextKey = @"BSSpeechTimerLogicRedLight
 NSString* const BSSpeechTimerLogicOratorNameTextKey = @"BSSpeechTimerLogicOratorNameTextKey";
 NSString* const BSSpeechTimerLogicSpeechTypeTextKey = @"BSSpeechTimerLogicSpeechTypeTextKey";
 
-NSString* const BSSpeechTimerLogicDisplayTimeKey = @"BSSpeechTimerLogicDisplayTimeKey";
-NSString* const BSSpeechTimerLogicShowTimeSeparatorKey = @"BSSpeechTimerLogicShowTimeSeparatorKey";
+//NSString* const BSSpeechTimerLogicDisplayTimeKey = @"BSSpeechTimerLogicDisplayTimeKey";
+//NSString* const BSSpeechTimerLogicShowTimeSeparatorKey = @"BSSpeechTimerLogicShowTimeSeparatorKey";
 
-NSString* const BSSpeechTimerLogicProgressValueKey = @"BSSpeechTimerLogicProgressValueKey";
+//NSString* const BSSpeechTimerLogicProgressValueKey = @"BSSpeechTimerLogicProgressValueKey";
 

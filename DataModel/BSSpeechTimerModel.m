@@ -11,7 +11,8 @@
 
 @implementation BSSpeechTimerModel
 
--(void) notifyTimeMarkChanged {
+-(void) notifyTimeMarkChanged
+{
 	NSNotification* notification = [NSNotification notificationWithName:BSSpeechTimerModelTimeMarkChangedNotification object:self];
 	[[NSNotificationQueue defaultQueue] enqueueNotification:notification
 											   postingStyle:NSPostWhenIdle

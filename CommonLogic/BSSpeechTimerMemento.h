@@ -23,4 +23,11 @@
 
 @property (nonatomic,strong) BSSpeechType* speechType;
 
+@property (nonatomic,strong) NSString* greenButtonText;
+@property (nonatomic,strong) NSString* redButtonText;
+
+@property (nonatomic) NSTimeInterval displayedTime;
+@property (nonatomic) float currentProgress;
+@property (nonatomic) BOOL showTimeSeparator;
+
 @end

@@ -26,8 +26,8 @@
 @property (nonatomic,weak) UILabel* timerProgressStopLabel;
 
 @property (nonatomic,weak) UIButton* speechTypeSelectionButton;
-@property (nonatomic,weak) UIButton* startButton;
-@property (nonatomic,weak) UIButton* stopButton;
+@property (nonatomic,strong) UIButton* startButton;
+@property (nonatomic,strong) UIButton* stopButton;
 
 @property (nonatomic,weak) UIButton* flagTriggerButton;
 

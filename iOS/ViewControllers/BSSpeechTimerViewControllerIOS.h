@@ -37,5 +37,6 @@
 
 -(void) selectSpeechType:(id) sender;
 -(void) selectSpeechTypeDone:(id) sender;
-
+-(void) greenButtonPressed:(id) sender;
+-(void) redButtonPressed:(id) sender;
 @end

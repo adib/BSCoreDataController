@@ -7,6 +7,7 @@
 //
 #import "FoundationAdditions.h"
 #import "BSSpeechTimerMemento.h"
+#import "BSSpeechHistoryLogic.h"
 
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
@@ -116,6 +117,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSSpeechLog* model = memento.speechLog;
     model.completed = @YES;
     memento.speechLog = nil;
+    [[BSSpeechHistoryLogic defaultInstance] addSpeechTimer:model];
 }
 
 
@@ -275,14 +277,14 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 #endif // TARGET_OS_IPHONE
 
 
--(void) greenButtonPressed:(id) sender;
+-(BOOL) greenButtonPressed:(id) sender;
 {
     BSSpeechTimerMemento* memento = self.memento;
     
     if (memento.speechType == nil) {
         // TODO: select speech type.
         BSDebugLog(@"Selecting speech type");
-        return;
+        return NO;
     }
     if (!memento.speechLog) {
         // start timer.
@@ -321,18 +323,17 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 	[self updateTimerControlButtonLabels];
     
     [self clearTimerNotifications];
+    return YES;
 }
 
 
--(void) redButtonPressed:(id) sender;
+-(BOOL) redButtonPressed:(id) sender;
 {
     // TODO
     BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* timerModel = memento.speechLog;
 	if (memento.speechType == nil) {
-		//[self showSpeechTypePicker:YES animated:YES];
-        // TODO: select speech type
-		return;
+		return NO;
 	}
 	switch (timerModel.timerState) {
 		case BSSpeechTimerStateRunning:
@@ -369,6 +370,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 	[self updateDisplay:nil];
 	[self updateTimerControlButtonLabels];
     [self clearTimerNotifications];
+    return YES;
 }
 
 
@@ -443,7 +445,7 @@ NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification = @"BSSpeechTim
 NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification = @"BSSpeechTimerLogicUpdateButtonTextsNotification";
 NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification = @"BSSpeechTimerLogicUpdateTimeMarkNotification";
 NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification = @"BSSpeechTimerLogicUpdateTimerLightsTextNotification";
-//NSString* const BSSpeechTimerLogicUpdateSpeechTypeTextNotification = @"BSSpeechTimerLogicUpdateSpeechTypeTextNotification";
+NSString* const BSSpeechTimerLogicSpeechTypeRequiredNotification = @"BSSpeechTimerLogicSpeechTypeRequiredNotification";
 
 NSString* const BSSpeechTimerLogicRedButtonTextKey = @"BSSpeechTimerLogicRedButtonTextKey";
 NSString* const BSSpeechTimerLogicGreenButtonTextKey = @"BSSpeechTimerLogicGreenButtonTextKey";
@@ -462,3 +464,4 @@ NSString* const BSSpeechTimerLogicDisplayTimeKey = @"BSSpeechTimerLogicDisplayTi
 NSString* const BSSpeechTimerLogicShowTimeSeparatorKey = @"BSSpeechTimerLogicShowTimeSeparatorKey";
 
 NSString* const BSSpeechTimerLogicProgressValueKey = @"BSSpeechTimerLogicProgressValueKey";
+

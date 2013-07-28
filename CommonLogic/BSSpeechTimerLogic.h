@@ -16,17 +16,6 @@
 @class BSSpeechType;
 // ---
 
-/*
-@protocol BSSpeechTimerLogicDelegate <NSObject>
-
--(void) speechTimerLogic:(BSSpeechTimerLogic*) logic updateTimerDisplayText:(NSString*) timerDisplayText;
-
--(void) speechTimerLogic:(BSSpeechTimerLogic*) logic setGreenButtonText:(NSString*) greenButtonText setRedButtonText:(NSString*) redButtonText;
-
--(void) speechTimerLogic:(BSSpeechTimerLogic*) logic updateTimeMark:(BSSpeechTimeMark) currentTimeMark fromTimeMark:(BSSpeechTimeMark) oldTimeMark;
-@end
- */
-
 // ---
 
 @interface BSSpeechTimerLogic : NSObject
@@ -34,8 +23,8 @@
 //@property (nonatomic,weak) id<BSSpeechTimerLogicDelegate> delegate;
 //@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
--(void) greenButtonPressed:(id) sender;
--(void) redButtonPressed:(id) sender;
+-(BOOL) greenButtonPressed:(id) sender;
+-(BOOL) redButtonPressed:(id) sender;
 
 -(void) refreshDisplays;
 
@@ -52,7 +41,7 @@ extern NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification;
 extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
-//extern NSString* const BSSpeechTimerLogicUpdateSpeechTypeTextNotification;
+
 
 extern NSString* const BSSpeechTimerLogicRedButtonTextKey;
 extern NSString* const BSSpeechTimerLogicGreenButtonTextKey;
@@ -70,5 +59,6 @@ extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
 extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
 extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
 extern NSString* const BSSpeechTimerLogicProgressValueKey;
+
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)

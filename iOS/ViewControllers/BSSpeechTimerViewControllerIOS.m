@@ -111,6 +111,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         timeIntervalView.displayedTime = [curTime doubleValue];
     }
     
+    
 }
 
 
@@ -181,8 +182,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [startButton setTitle:NSLocalizedString(@"Start",@"Start button label") forState:UIControlStateNormal];
     [stopButton setTitle:NSLocalizedString(@"Reset",@"Reset button label") forState:UIControlStateNormal];
     
-    [startButton addTarget:timerLogic action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
-    [stopButton addTarget:timerLogic action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+    [startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+    [stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
     
     [speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
     [speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
@@ -353,6 +354,22 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [self presentViewController:navCtrl animated:YES completion:^{
         self.speechTypeSelectionViewController = selectionCtrl;
     }];
+}
+
+
+-(void) greenButtonPressed:(id) sender
+{
+    if (![[BSSpeechTimerLogic defaultInstance] greenButtonPressed:sender]) {
+        [self selectSpeechType:sender];
+    }
+}
+
+
+-(void) redButtonPressed:(id) sender
+{
+    if (![[BSSpeechTimerLogic defaultInstance] redButtonPressed:sender]) {
+        [self selectSpeechType:sender];
+    }
 }
 
 -(void) selectSpeechTypeDone:(id) sender

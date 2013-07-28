@@ -16,11 +16,12 @@
 
 @implementation BSSpeechHistoryListViewControllerIOS
 
-
--(id) init
+-(void) timerAdded:(NSNotification*) notification
 {
-    return [self initWithStyle:UITableViewStyleGrouped];
+    [self.tableView reloadData];
 }
+
+#pragma NSObject
 
 +(NSString*) speechHistoryItemCellName
 {
@@ -47,6 +48,8 @@
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicTimerAddedNotification object:[BSSpeechHistoryLogic defaultInstance]];
 }
 
 - (void)didReceiveMemoryWarning
@@ -65,10 +68,15 @@
     return ctrl;
 }
 
+-(id) init
+{
+    return [self initWithStyle:UITableViewStyleGrouped];
+}
+
 
 -(void)dealloc
 {
-    
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 #pragma mark - Table view data source
@@ -85,7 +93,7 @@
 
 -(NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    BSSpeechHistoryLogic* historyLogic;
+    BSSpeechHistoryLogic* historyLogic = [BSSpeechHistoryLogic defaultInstance];
  	NSUInteger count = [historyLogic countOfHistoryLabels];
 	if (section < count) {
         return [historyLogic formattedHistoryLabelAtIndex:section];

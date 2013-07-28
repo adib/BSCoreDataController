@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 // ---
+@class BSTimeIntervalView;
 @class BSSpeechLog;
 @class BSSpeechTypeSelectionViewControllerIOS;
 // ---
@@ -18,9 +19,10 @@
 @property (nonatomic,weak) UILabel* timerIndicatorYellowLabel;
 @property (nonatomic,weak) UILabel* timerIndicatorRedLabel;
 
-@property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
+//@property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
+@property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;
 
-@property (nonatomic,weak) UIProgressView* timerProgressView;
+@property (nonatomic,strong) UIProgressView* timerProgressView;
 @property (nonatomic,weak) UILabel* timerProgressStopLabel;
 
 @property (nonatomic,weak) UIButton* speechTypeSelectionButton;

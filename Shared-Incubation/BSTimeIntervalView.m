@@ -18,11 +18,9 @@
 
 @implementation BSTimeIntervalView
 {
-    NSString* timeSeparator;
-	UIFont* displayFont;
 	CGSize	digitSize;
-	NSTimeInterval displayedTime;
-	BOOL displaySeparator;
+    CGRect _lastMeasuredBounds;
+    UIFont* _measuredFont;
 }
 
 
@@ -37,7 +35,7 @@
 	digitSize = CGSizeZero;
 	for (int i=0; i<=9; i++) {
 		NSString* digit = [NSString stringWithFormat:@"%d",i];
-		CGSize fontSize = [digit sizeWithFont:displayFont];
+		CGSize fontSize = [digit sizeWithFont:_measuredFont];
 		if (digitSize.width < fontSize.width) {
 			digitSize.width = fontSize.width;
 		}
@@ -50,22 +48,44 @@
 
 - (void)drawRect:(CGRect)rect
 {
+    const CGContextRef context = UIGraphicsGetCurrentContext();
+    
 	CGRect myBounds = self.bounds;
-    // Drawing code
-	if (self.displayFont == nil) {
-		self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
-		self.timeSeparator =@":";
-		self.displaySeparator = YES;
-	}
+    
+    if (!_measuredFont || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+        if (!self.displayFont) {
+            self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
+        }
+        UIFont* baseFont = self.displayFont;
+		CGFloat fontSize = myBounds.size.height;
+        UIFont* f = [baseFont fontWithSize:fontSize];
+		//CGSize standardSize = [@"00:00xx" sizeWithFont:f forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
+		//displayFont = [[newFont fontWithSize:standardSize.height] retain];
+		[@"00:00 xx" sizeWithFont:f minFontSize:10 actualFontSize:&fontSize forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
+		_measuredFont = [baseFont fontWithSize:fontSize];
+		[self calculateDigitSize];
+        _lastMeasuredBounds = myBounds;
+    }
 	
-	CGSize separatorSize = [timeSeparator sizeWithFont:displayFont];
+    UIColor* backgroundColor = self.backgroundColor;
+    UIColor* textColor = self.textColor;
+
+    if (backgroundColor) {
+        [backgroundColor setFill];
+        CGContextFillRect(context, myBounds);
+    }
+    
+    
+	CGSize separatorSize = [timeSeparator sizeWithFont:_measuredFont];
 	
 	
 	int hrs=0,mins=0;
     float secs=0;
-	BSSplitTimeInterval(displayedTime, &hrs, &mins, &secs);
+	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
 	
 	
+    [textColor setFill];
+    
 	if (hrs == 0) {
 		NSString* minutes = [NSString stringWithFormat:@"%02d",mins];
 		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];
@@ -76,19 +96,17 @@
 		curRect.origin.y = (myBounds.size.height - partSize.height) / 2;
 		curRect.size = partSize;
 		
-		[minutes drawInRect:curRect withFont:displayFont];
+		[minutes drawInRect:curRect withFont:_measuredFont];
 		
 		curRect.origin.x += curRect.size.width;
 		curRect.size.width = separatorSize.width;
-		if (displaySeparator) {
-			[timeSeparator drawInRect:curRect withFont:displayFont];
+		if (self.separatorDisplayed) {
+			[self.timeSeparator drawInRect:curRect withFont:_measuredFont];
 		}
 		
 		curRect.origin.x += curRect.size.width;
 		curRect.size = partSize;
-		[seconds drawInRect:curRect withFont:displayFont];
-		
-		
+		[seconds drawInRect:curRect withFont:_measuredFont];
 	} else {
 		[[UIColor blueColor] setStroke];
 		//CGContextRef context = UIGraphicsGetCurrentContext();
@@ -101,33 +119,33 @@
 		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];
 		CGSize partSize = CGSizeMake(digitSize.width * 2,digitSize.height);
 		CGSize smallPartSize = CGSizeMake(digitSize.width * 2 * smallDigitsFactor,digitSize.height * smallDigitsFactor);
-		UIFont* smallPartFont = [displayFont fontWithSize:displayFont.pointSize * smallDigitsFactor];
+		UIFont* smallPartFont = [_measuredFont fontWithSize:_measuredFont.pointSize * smallDigitsFactor];
 		
 		CGRect curRect;
 		curRect.origin.x = (myBounds.size.width - partSize.width * 2 - separatorSize.width - smallPartSize.width) / 2;
 		curRect.origin.y = (myBounds.size.height - partSize.height) / 2;
 		curRect.size = partSize;
 		
-		//[hours drawInRect:curRect withFont:displayFont];
+		//[hours drawInRect:curRect withFont:_measuredFont];
 		[hours drawAtPoint:curRect.origin 
 				  forWidth:curRect.size.width 
-				  withFont:displayFont
+				  withFont:_measuredFont
 			   minFontSize:minFontSize
 			actualFontSize:nil
 			 lineBreakMode:UILineBreakModeWordWrap 
 		baselineAdjustment:UIBaselineAdjustmentNone];
 		curRect.origin.x += curRect.size.width;
 		curRect.size.width = separatorSize.width;
-		if (displaySeparator) {
-			[timeSeparator drawInRect:curRect withFont:displayFont];
+		if (self.separatorDisplayed) {
+			[self.timeSeparator drawInRect:curRect withFont:_measuredFont];
 		}
 		
 		curRect.origin.x += curRect.size.width;
 		curRect.size = partSize;
-		//[minutes drawInRect:curRect withFont:displayFont];
+		//[minutes drawInRect:curRect withFont:_measuredFont];
 		CGSize minutesSize = [minutes drawAtPoint:curRect.origin 
 					forWidth:curRect.size.width
-					withFont:displayFont
+					withFont:_measuredFont
 				 minFontSize:minFontSize
 			  actualFontSize:nil
 			   lineBreakMode:UILineBreakModeWordWrap 
@@ -154,7 +172,7 @@
 		curRect.origin.y += minutesSize.height - secondsSize.height*1.05f;
 		curRect.size = secondsSize;
 		
-		//[seconds drawInRect:curRect withFont:[displayFont fontWithSize:displayFont.pointSize * smallDigitsFactor]];
+		//[seconds drawInRect:curRect withFont:[_measuredFont fontWithSize:_measuredFont.pointSize * smallDigitsFactor]];
 		[seconds drawAtPoint:curRect.origin 
 				  forWidth:secondsSize.width
 				  withFont:smallPartFont
@@ -171,24 +189,29 @@
 {
 }
 
-@synthesize displayedTime;
-@synthesize timeSeparator;
-@synthesize displaySeparator;
-@synthesize displayFont;
 
--(void) setDisplayFont:(UIFont*) newFont
+-(void)setSeparatorDisplayed:(BOOL)separatorDisplayed
 {
-	if (newFont) {
-		CGRect myBounds = self.bounds;
-		CGFloat fontSize = myBounds.size.height;
-		UIFont* f = [newFont fontWithSize:fontSize];
-		//CGSize standardSize = [@"00:00xx" sizeWithFont:f forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
-		//displayFont = [[newFont fontWithSize:standardSize.height] retain];
-		[@"00:00 xx" sizeWithFont:f minFontSize:10 actualFontSize:&fontSize forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
-		displayFont = [newFont fontWithSize:fontSize];
-		[self calculateDigitSize];
-	}
+    if (_separatorDisplayed != separatorDisplayed) {
+        _separatorDisplayed = separatorDisplayed;
+        [self setNeedsDisplay];
+    }
 }
+
+
+@synthesize displayedTime = _displayedTime;
+
+-(void)setDisplayedTime:(NSTimeInterval)displayedTime
+{
+    if (_displayedTime != displayedTime) {
+        _displayedTime = displayedTime;
+        [self setNeedsDisplay];
+    }
+}
+
+@synthesize timeSeparator;
+
+
 
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
 

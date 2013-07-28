@@ -19,7 +19,7 @@
 	<key>timerIndicatorCellRoundedRectRadius</key>
 	<integer>2</integer>
 	<key>timerControlFontHeight</key>
-	<integer>50</integer>
+	<integer>36</integer>
 	<key>timerProgressViewHeightMetric</key>
 	<integer>12</integer>
 	<key>speechTypeSelectionButtonHeightMetric</key>

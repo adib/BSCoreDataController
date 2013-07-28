@@ -23,10 +23,14 @@
 
 @property (nonatomic) NSTimeInterval displayedTime;
 @property (nonatomic,strong) NSString* timeSeparator;
-@property (nonatomic) BOOL displaySeparator;
+@property (nonatomic) BOOL separatorDisplayed;
 #if TARGET_OS_IPHONE
 @property (nonatomic,strong) UIFont* displayFont;
 #else
 @property (nonatomic,strong) NSFont* displayFont;
 #endif
+
+@property (nonatomic, retain) UIColor *backgroundColor;
+@property (nonatomic, retain) UIColor *textColor;
+
 @end

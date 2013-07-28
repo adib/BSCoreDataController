@@ -8,6 +8,7 @@
 
 #import <AudioToolbox/AudioToolbox.h>
 #import "BSSpeechTimerLogic.h"
+#import "BSTimeIntervalView.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
 #import "BSHumanInterfaceParameter.h"
@@ -97,13 +98,19 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
--(void) updateTimerDisplayText:(NSNotification*) notification
+-(void) updateTimerDisplay:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
-    NSString* timerDisplayText = userInfo[BSSpeechTimerLogicUpdateTimerDisplayNotification];
-    if (timerDisplayText) {
-        self.timerNumericDisplayLabel.text = timerDisplayText;
+    BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
+    NSNumber* showTimeSeparator = userInfo[BSSpeechTimerLogicShowTimeSeparatorKey];
+    if (showTimeSeparator) {
+        timeIntervalView.separatorDisplayed = [showTimeSeparator boolValue];
     }
+    NSNumber* curTime = userInfo[BSSpeechTimerLogicDisplayTimeKey];
+    if (curTime) {
+        timeIntervalView.displayedTime = [curTime doubleValue];
+    }
+    
 }
 
 
@@ -140,8 +147,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UILabel* timerIndicatorGreenLabel = [UILabel new];
     UILabel* timerIndicatorYellowLabel = [UILabel new];
     UILabel* timerIndicatorRedLabel = [UILabel new];
-    UILabel* timerNumericDisplayLabel = [UILabel new];
-    UIProgressView* timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+    //UILabel* timerNumericDisplayLabel = [UILabel new];
+    UIProgressView* timerProgressView = self.timerProgressView;
     UILabel* timerProgressStopLabel = [UILabel new];
     UIButton* speechTypeSelectionButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* startButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -158,7 +165,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
     timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
     
-    timerNumericDisplayLabel.textColor = defaultTextColor;
     speechTypeSelectionButton.backgroundColor = defaultButtonBackgroundColor;
     flagTriggerButton.backgroundColor = defaultButtonBackgroundColor;
     
@@ -206,12 +212,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     timerIndicatorYellowLabel.font = timerIndicatorFont;
     timerIndicatorRedLabel.font = timerIndicatorFont;
     
-    timerNumericDisplayLabel.textAlignment  = NSTextAlignmentCenter;
-    
-    timerNumericDisplayLabel.adjustsFontSizeToFitWidth = YES;
-    timerNumericDisplayLabel.numberOfLines = 1;
-    timerNumericDisplayLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline] fontWithSize:[params[@"timerNumericDisplayFontHeight"] floatValue]];
-    
     timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
     timerProgressStopLabel.numberOfLines = 1;
     //timerProgressStopLabel.adjustsLetterSpacingToFitWidth = YES;
@@ -227,7 +227,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     stopButton.titleLabel.font = timerControlFont;
 
     
-    timerNumericDisplayLabel.text = @"0:00";
     timerIndicatorGreenLabel.text = @"1:00";
     timerIndicatorYellowLabel.text = @"2:00";
     timerIndicatorRedLabel.text = @"3:00";
@@ -236,7 +235,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [view addSubview:timerIndicatorGreenLabel];
     [view addSubview:timerIndicatorYellowLabel];
     [view addSubview:timerIndicatorRedLabel];
-    [view addSubview:timerNumericDisplayLabel];
+    [view addSubview:self.timeIntervalView];
     [view addSubview:timerProgressView];
     [view addSubview:timerProgressStopLabel];
     [view addSubview:speechTypeSelectionButton];
@@ -248,7 +247,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     self.timerIndicatorGreenLabel = timerIndicatorGreenLabel;
     self.timerIndicatorYellowLabel = timerIndicatorYellowLabel;
     self.timerIndicatorRedLabel = timerIndicatorRedLabel;
-    self.timerNumericDisplayLabel = timerNumericDisplayLabel;
     self.timerProgressView = timerProgressView;
     self.timerProgressStopLabel = timerProgressStopLabel;
     self.timerProgressStopLabel = timerProgressStopLabel;
@@ -288,7 +286,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimerDisplayText:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
 }
 
@@ -320,6 +318,29 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
+#pragma mark Property Access
+
+-(UIProgressView *)timerProgressView
+{
+    if (!_timerProgressView) {
+        _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+    }
+    return _timerProgressView;
+}
+
+
+-(BSTimeIntervalView *)timeIntervalView
+{
+    if (!_timeIntervalView) {
+        _timeIntervalView = [BSTimeIntervalView new];
+        _timeIntervalView.timeSeparator = [BSSpeechTimerModel timeComponentSeparator];
+        _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        _timeIntervalView.backgroundColor = params[@"defaultBackgroundColor"];
+        _timeIntervalView.textColor = params[@"defaultTextColor"];
+    }
+    return _timeIntervalView;
+}
 #pragma mark Action Handlers
 
 -(void) selectSpeechType:(id) sender

@@ -32,15 +32,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
     BSSpeechTimerMemento* memento = self.memento;
 	BSSpeechLog* model = memento.speechLog;
-	/*if (model == nil) {
-     return;
-     }*/
-	// TODO: adding these transitions made the time display blink when the animations are in effect.
-	
-	
-#ifndef NDEBUG
-	//NSLog(@"%s:%d %s timerProgress: %d timerState: %d intTime: %f fracTime: %f",__FILE__,__LINE__,__FUNCTION__,model.timerProgress,model.timerState,intTime,fracTime);
-#endif
 	BSSpeechTimeMark currentProgress = model.currentTimeMark;
 	BOOL stateChanged = currentProgress != memento.lastTimeMark;
     
@@ -55,6 +46,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             memento.timerStarted = NO;
             [self saveTimerHistory];
             [self updateTimerControlButtonLabels];
+            [timer invalidate];
         }
 	}
 	
@@ -112,7 +104,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) pauseTimer
 {
 	[self.memento.speechLog pauseTimer];
-    
     [self keepAwake:NO];
 }
 
@@ -131,8 +122,13 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) resetTimer
 {
     BSSpeechTimerMemento* memento = self.memento;
-    BSSpeechLog* log = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
+    BSSpeechLog* log = memento.speechLog;
+    if (!log) {
+        log = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
+        memento.speechLog = log;
+    }
     [log setTimeMarkFromSpeechTimerModel:memento.speechType];
+    [log resetTimer];
     memento.speechLog = log;
 }
 
@@ -289,32 +285,38 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         return;
     }
     if (!memento.speechLog) {
-        // no ready entry – reset
+        // start timer.
         [self resetTimer];
+        BSSpeechLog* timerModel = memento.speechLog;
+        [timerModel startTimer];
+        memento.timerStarted = YES;
+        memento.lastTimeMark = BSSpeechTimeMarkNone;
+        [self scheduleTimer];
+    } else {
+        BSSpeechLog* timerModel = memento.speechLog;
+        switch (timerModel.timerState) {
+            case BSSpeechTimerStateRunning:
+                // pause
+                [self pauseTimer];
+                break;
+            case BSSpeechTimerStateStopped:
+            case BSSpeechTimerStatePaused:
+                if (!memento.timerStarted) {
+                    // re-start
+                    [self resetTimer];
+                    [self scheduleTimer];
+                    //[self showSpeechFlagButton:YES animated:NO];
+                }
+                // start or resume
+                
+                memento.timerStarted = YES;
+                memento.lastTimeMark = BSSpeechTimeMarkNone;
+                [timerModel startTimer];
+                break;
+            default:
+                break;
+        }
     }
-    BSSpeechLog* timerModel = memento.speechLog;
-    switch (timerModel.timerState) {
-		case BSSpeechTimerStateRunning:
-			// pause
-			[self pauseTimer];
-			break;
-		case BSSpeechTimerStateStopped:
-		case BSSpeechTimerStatePaused:
-			if (!memento.timerStarted) {
-                // re-start
-				[self resetTimer];
-				[self scheduleTimer];
-				//[self showSpeechFlagButton:YES animated:NO];
-			}
-            // start or resume
-
-			memento.timerStarted = YES;
-			memento.lastTimeMark = BSSpeechTimeMarkNone;
-			[timerModel startTimer];
-			break;
-		default:
-			break;
-	}
 	[self updateDisplay:nil];
 	[self updateTimerControlButtonLabels];
     

@@ -5,7 +5,7 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
 #import "BSSpeechTimerViewController_Phone.h"
@@ -40,7 +40,7 @@
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
 
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSMutableDictionary* layoutMetrics = [params layoutMetrics];
 
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];

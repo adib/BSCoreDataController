@@ -9,14 +9,14 @@
 #import <Foundation/Foundation.h>
 #import "SynthesizeSingleton.h"
 
-@interface BSHumanInterfaceParameter : NSObject
+@interface BSUserInterfaceDefaults : NSObject
 -(id) objectForKeyedSubscript:(NSString*) key;
 -(NSMutableDictionary*) layoutMetrics;
 
 @end
 
 
-DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSHumanInterfaceParameter)
+DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSUserInterfaceDefaults)
 
 
 #if TARGET_OS_IPHONE

@@ -13,7 +13,7 @@
 #import "BSTimeIntervalView.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewControllerIOS.h"
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechLog.h"
@@ -58,7 +58,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(UILabel*) newTimerIndicatorLabel
 {
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     UILabel* label = [UILabel new];
     label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
     label.textAlignment = NSTextAlignmentCenter;
@@ -154,7 +154,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)loadView
 {
     BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
     // creation
     UIView* view = [UIView new];
@@ -314,7 +314,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIFont*) timerControlFont
 {
     if (!_timerControlFont) {
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timerControlFont = [self.buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
     }
     return _timerControlFont;
@@ -337,7 +337,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _timeIntervalView = [BSTimeIntervalView new];
         _timeIntervalView.timeSeparator = [BSSpeechTimerModel timeComponentSeparator];
         _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timeIntervalView.backgroundColor = params[@"defaultBackgroundColor"];
         _timeIntervalView.textColor = params[@"defaultTextColor"];
         _timeIntervalView.displayedTime = timerLogic.memento.displayedTime;
@@ -351,7 +351,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_startButton) {
         BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _startButton.backgroundColor = params[@"startButtonBackgroundColor"];
@@ -367,7 +367,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_stopButton) {
         BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
@@ -383,7 +383,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerProgressStopLabel) {
         BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _timerProgressStopLabel = [UILabel new];
         _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
@@ -399,7 +399,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UILabel*) timerIndicatorGreenLabel
 {
     if (!_timerIndicatorGreenLabel) {
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
         _timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
@@ -413,7 +413,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UILabel *)timerIndicatorYellowLabel
 {
     if (!_timerIndicatorYellowLabel) {
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
         _timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
@@ -426,7 +426,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UILabel *)timerIndicatorRedLabel
 {
     if (!_timerIndicatorRedLabel) {
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
         _timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];

@@ -7,7 +7,7 @@
 //
 
 #import "FoundationAdditions.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 #import "BSSpeechType.h"
 
@@ -153,7 +153,7 @@
     [oratorNameSelectionTableView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
     [oratorNameTextField setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
 
     // horizontal constraints

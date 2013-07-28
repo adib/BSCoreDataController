@@ -7,7 +7,7 @@
 //
 
 #import "BSSpeechTypeCellViewIOS.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 #import "BSSpeechTimerModel.h"
 
@@ -19,7 +19,7 @@
 {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
-		BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+		BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         UIView* view = self.contentView;
         
 		// Create subviews
@@ -116,7 +116,7 @@
     UILabel* yellowTimeLabel = self.yellowTimeLabel;
     UILabel* redTimeLabel = self.redTimeLabel;
     
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
     
     // layout subviews

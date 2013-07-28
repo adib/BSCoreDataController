@@ -9,7 +9,7 @@
 #import "UIExtras.h"
 #import "FoundationAdditions.h"
 
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 #import "BSSpeechTimerViewControllerOSX.h"
 
@@ -32,7 +32,7 @@
 
 -(void)loadView
 {
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     NSView* view = [NSView new];
     NSTextField* timerIndicatorGreenLabel = [NSTextField new];

@@ -11,7 +11,7 @@
 #import "UIExtras.h"
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechTimerLogic.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewController_Pad.h"
 
 #import "BSSpeechHistoryListViewController_Pad.h"
@@ -58,7 +58,7 @@
 -(void)loadView
 {
     [super loadView];
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
     UIView* view = self.view;
     UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;

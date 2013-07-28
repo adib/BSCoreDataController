@@ -6,7 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechType.h"
 
 #import "BSSpeechTypeEditViewControllerIOS.h"
@@ -204,7 +204,7 @@ enum BSSpeechTypeEditViewTag {
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSHumanInterfaceParameter* const params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* const params = [BSUserInterfaceDefaults defaultInstance];
     NSIndexPath* const timerPickerCellIndexPath = self.timerPickerCellIndexPath;
 
     if (timerPickerCellIndexPath && [timerPickerCellIndexPath section] == indexPath.section && [timerPickerCellIndexPath row] == [indexPath row]) {

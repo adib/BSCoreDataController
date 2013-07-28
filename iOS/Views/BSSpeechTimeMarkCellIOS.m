@@ -7,7 +7,7 @@
 //
 
 #import "BSSpeechTimeMarkCellIOS.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 @implementation BSSpeechTimeMarkCellIOS
 
@@ -16,7 +16,7 @@
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
         self.selectionStyle = UITableViewCellSelectionStyleBlue;
-        BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         
         // Initialization code
         UILabel* timerIndicatorGreenLabel = [UILabel new];
@@ -109,7 +109,7 @@
     UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
     UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     UILabel* timerNumericDisplayLabel = self.timerNumericDisplayLabel;
-    BSHumanInterfaceParameter* params = [BSHumanInterfaceParameter defaultInstance];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorDarkGreenBackgroundColor"];
     timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorDarkYellowBackgroundColor"];

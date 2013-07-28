@@ -7,12 +7,12 @@
 //
 #import "FoundationAdditionsMacros.h"
 #import "FoundationAdditions.h"
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 
 // ---
 
-@interface BSHumanInterfaceParameter ()
+@interface BSUserInterfaceDefaults ()
 
 @property (nonatomic,strong) NSMutableDictionary* parameterValues;
 
@@ -22,7 +22,7 @@
 
 // ---
 
-@implementation BSHumanInterfaceParameter
+@implementation BSUserInterfaceDefaults
 
 
 -(NSMutableDictionary *)layoutMetrics
@@ -112,7 +112,7 @@
 
 @end
 
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSHumanInterfaceParameter)
+SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSUserInterfaceDefaults)
 
 // ---
 

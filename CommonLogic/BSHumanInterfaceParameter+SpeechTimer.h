@@ -6,7 +6,7 @@
 //
 //
 
-#import "BSHumanInterfaceParameter.h"
+#import "BSUserInterfaceDefaults.h"
 
 /*
 @interface BSHumanInterfaceParameter (SpeechTimer)

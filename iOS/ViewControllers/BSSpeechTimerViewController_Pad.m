@@ -73,7 +73,9 @@
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
 
-    // The TV-Out view controller doesn't have these buttons.
+    // The TV-Out view controller doesn't have these subviews.
+    [view addSubview:timerProgressView];
+    [view addSubview:timerProgressStopLabel];
     [view addSubview:speechTypeSelectionButton];
     [view addSubview:startButton];
     [view addSubview:stopButton];

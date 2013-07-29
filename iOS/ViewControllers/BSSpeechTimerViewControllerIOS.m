@@ -172,8 +172,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [view addSubview:self.timerIndicatorYellowLabel];
     [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
-    [view addSubview:self.timerProgressView];
-    [view addSubview:self.timerProgressStopLabel];
 
     // The TV-Out view controller doesn't have these buttons.
 

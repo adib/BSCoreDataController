@@ -15,11 +15,13 @@
 
 @interface BSSpeechTimerViewControllerIOS : UIViewController
 
+-(UIButton*) newButton;
+
+// ---
 @property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
 @property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
 @property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
 
-//@property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
 @property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;
 
 @property (nonatomic,strong) UIProgressView* timerProgressView;

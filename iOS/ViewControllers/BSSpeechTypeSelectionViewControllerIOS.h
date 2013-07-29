@@ -11,9 +11,13 @@
 
 
 @class BSSpeechType;
+// ---
 
 @interface BSSpeechTypeSelectionViewControllerIOS : UIViewController
 
+// -- Factories
+
+// -- properties
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;

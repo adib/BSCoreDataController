@@ -166,6 +166,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
     // creation
     UIView* view = [UIView new];
+    view.backgroundColor = params[@"defaultBackgroundColor"];
+
     //UILabel* timerNumericDisplayLabel = [UILabel new];
     
     [view addSubview:self.timerIndicatorGreenLabel];

@@ -19,6 +19,7 @@
 #import "BSSpeechTimerMemento.h"
 #import "BSSpeechTimerDocumentIOS.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
+#import "BSSpeechTimerViewController_Ext.h"
 
 
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
@@ -26,9 +27,13 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @interface BSSpeechTimerAppDelegateIOS ()
 @property (nonatomic) BOOL willRestoreApplicationState;
 @property (nonatomic,strong) UIManagedDocument* document;
+// hosts windows that are not in the primary screen.
+@property (nonatomic,strong) NSMutableArray* externalWindows;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS
+
+
 
 -(void) autoCreateDocumentWithCompletionHandler:(void(^)()) completionHandler
 {
@@ -91,20 +96,101 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         rootViewController = tabBarController;
     }
     self.window.rootViewController = rootViewController;
+    [self setupScreenConnectionNotificationHandlers];
+    
+    [[UIScreen screens] enumerateObjectsUsingBlock:^(UIScreen* screen, NSUInteger idx, BOOL *stop) {
+        if (idx > 0) {
+            // skip the main screen at index 0
+            [self setupExternalWindowForScreen:screen];
+        }
+    }];
+
     [self.window makeKeyAndVisible];
 }
 
+- (void)setupScreenConnectionNotificationHandlers
+{
+    NSNotificationCenter* center = [NSNotificationCenter defaultCenter];
+    
+    [center addObserver:self selector:@selector(handleScreenConnectNotification:)
+                   name:UIScreenDidConnectNotification object:nil];
+    [center addObserver:self selector:@selector(handleScreenDisconnectNotification:)
+                   name:UIScreenDidDisconnectNotification object:nil];
+}
+
+
+-(BOOL) setupExternalWindowForScreen:(UIScreen*) newScreen
+{
+    NSMutableArray* externalWindows = self.externalWindows;
+    for (UIWindow* existingWindow in externalWindows) {
+        if (existingWindow.screen == newScreen) {
+            existingWindow.hidden = NO;
+            return NO;
+        }
+    }
+    
+    UIWindow* secondWindow = [self newWindowForScreen:newScreen];
+    UIViewController* ctrl = [BSSpeechTimerViewController_Ext new];
+    secondWindow.rootViewController = ctrl;
+    
+    [externalWindows addObject:secondWindow];
+    secondWindow.hidden = NO;
+    return YES;
+}
+
+#pragma mark Factories
+
+-(UIWindow*) newWindowForScreen:(UIScreen*) screen
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    
+    UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
+    window.screen = screen;
+    // Override point for customization after application launch.
+    window.tintColor = params[@"tintColor"];
+    return window;
+}
+
+
+#pragma mark Notification Handlers
+
+- (void)handleScreenConnectNotification:(NSNotification*)aNotification
+{
+    UIScreen*    newScreen = [aNotification object];
+    [self setupExternalWindowForScreen:newScreen];
+}
+
+
+- (void)handleScreenDisconnectNotification:(NSNotification*)aNotification
+{
+    UIScreen* disconnectedScreen = [aNotification object];
+    NSMutableArray* externalWindows = self.externalWindows;
+    NSMutableArray* removingWindows = [NSMutableArray arrayWithCapacity:externalWindows.count];
+    for (UIWindow* window in externalWindows) {
+        if (window.screen == disconnectedScreen) {
+            window.hidden = YES;
+            [removingWindows addObject:window];
+        }
+    }
+    
+    [externalWindows removeObjectsInArray:removingWindows];
+}
+
+#pragma mark Property Access
+
+-(NSMutableArray *)externalWindows
+{
+    if (!_externalWindows) {
+        _externalWindows = [NSMutableArray new];
+    }
+    return _externalWindows;
+}
 
 #pragma mark UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-    // Override point for customization after application launch.
-    self.window.backgroundColor = params[@"defaultBackgroundColor"];
-    //self.window.opaque = NO;
-    self.window.tintColor = params[@"tintColor"];
+    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self autoCreateDocumentWithCompletionHandler:^{
         NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;

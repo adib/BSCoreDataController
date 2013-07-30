@@ -16,6 +16,7 @@
 @interface BSSpeechTimerViewControllerIOS : UIViewController
 
 -(UIButton*) newButton;
+-(UILabel*) newTimerIndicatorLabel;
 
 // ---
 @property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;

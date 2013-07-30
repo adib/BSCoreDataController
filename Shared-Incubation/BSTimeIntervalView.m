@@ -61,7 +61,7 @@
         UIFont* f = [baseFont fontWithSize:fontSize];
 		//CGSize standardSize = [@"00:00xx" sizeWithFont:f forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
 		//displayFont = [[newFont fontWithSize:standardSize.height] retain];
-		[@"00:00 xx" sizeWithFont:f minFontSize:10 actualFontSize:&fontSize forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
+		[@"00:0000" sizeWithFont:f minFontSize:10 actualFontSize:&fontSize forWidth:myBounds.size.width lineBreakMode:UILineBreakModeWordWrap];
 		_measuredFont = [baseFont fontWithSize:fontSize];
 		[self calculateDigitSize];
         _lastMeasuredBounds = myBounds;
@@ -83,9 +83,7 @@
     float secs=0;
 	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
 	
-	
     [textColor setFill];
-    
 	if (hrs == 0) {
 		NSString* minutes = [NSString stringWithFormat:@"%02d",mins];
 		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];
@@ -108,7 +106,6 @@
 		curRect.size = partSize;
 		[seconds drawInRect:curRect withFont:_measuredFont];
 	} else {
-		[[UIColor blueColor] setStroke];
 		//CGContextRef context = UIGraphicsGetCurrentContext();
 		
 		// TODO

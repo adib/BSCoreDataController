@@ -120,7 +120,7 @@
     [view addSubview:settingsButton];
     [view addSubview:oratorNameButton];
     
-    self.edgesForExtendedLayout = UIExtendedEdgeNone;
+    self.edgesForExtendedLayout = UIRectEdgeNone;
 
     NSMutableDictionary* layoutMetrics = [params layoutMetrics];
     
@@ -207,12 +207,12 @@
     
     if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
         [view addConstraints:portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeNone;
+        self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:NO];
     } else {
         // landscape
         [view addConstraints:landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeAll;
+        self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:YES];
     }
 

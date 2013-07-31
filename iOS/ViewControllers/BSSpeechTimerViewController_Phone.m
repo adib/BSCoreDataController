@@ -104,12 +104,12 @@
     
     if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
         [view addConstraints:portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeNone;
+        self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:NO];
     } else {
         // landscape
         [view addConstraints:landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeAll;
+        self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:YES];
     }
 }
@@ -131,12 +131,12 @@
         // from portrait to landscape
         [view removeConstraints:self.portraitSpecificLayoutConstraints];
         [view addConstraints:self.landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeAll;
+        self.edgesForExtendedLayout = UIRectEdgeAll;
         [self.tabBarController.tabBar setHidden:YES];
     } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
         [view removeConstraints:self.landscapeSpecificLayoutConstraints];
         [view addConstraints:self.portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIExtendedEdgeNone;
+        self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:NO];
     }
     

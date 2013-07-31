@@ -60,6 +60,8 @@
     [view addSubview:oratorNameLabel];
     [view addSubview:speechTypeLabel];
     
+
+    
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,oratorNameLabel,speechTypeLabel);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
         if ([obj isKindOfClass:[UIView class]]) {

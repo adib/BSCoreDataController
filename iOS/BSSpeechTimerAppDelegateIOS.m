@@ -146,6 +146,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     
     UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
     window.screen = screen;
+    window.backgroundColor = params[@"defaultBackgroundColor"];
+    window.opaque = YES;
+
     // Override point for customization after application launch.
     window.tintColor = params[@"tintColor"];
     return window;

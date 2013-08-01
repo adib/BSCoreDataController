@@ -49,7 +49,7 @@
         [managedObjects addObject:_speechType];
     }
     NSError* permanentIDError = nil;
-    [self.managedObjectContext obtainPermanentIDsForObjects:managedObjects error:&permanentIDError];
+    [self.delegate.managedObjectContext obtainPermanentIDsForObjects:managedObjects error:&permanentIDError];
     if (permanentIDError) {
         BSErrorLog(@"Error obtaining permanent ID: %@",permanentIDError);
     }
@@ -88,7 +88,7 @@
 -(BSSpeechLog *)speechLog
 {
     if (!_speechLog && _speechLogObjectURI) {
-        _speechLog = (BSSpeechLog*) [self.managedObjectContext managedObjectForURIRepresentation:_speechLogObjectURI error:nil];
+        _speechLog = (BSSpeechLog*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechLogObjectURI error:nil];
     }
     return _speechLog;
 }
@@ -107,7 +107,7 @@
 -(BSSpeechType *)speechType
 {
     if (!_speechType && _speechTypeObjectURI) {
-        _speechType = (BSSpeechType*) [self.managedObjectContext managedObjectForURIRepresentation:_speechTypeObjectURI error:nil];
+        _speechType = (BSSpeechType*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechTypeObjectURI error:nil];
     }
     return _speechType;
 }

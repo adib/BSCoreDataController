@@ -304,7 +304,7 @@
 - (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
 {
     if (popoverController == self.selectSpeechTypePopover) {
-        [self selectSpeechTypeDone:nil];
+        [self updateSpeechTypeSelection];
         self.selectSpeechTypePopover = nil;
     }
 }
@@ -347,15 +347,6 @@
 
 }
 
--(void) selectSpeechTypeDone:(id) sender
-{
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-    BSSpeechType* selectedSpeechType = self.speechTypeSelectionViewController.selectedSpeechType;
-    if (selectedSpeechType) {
-        [timerLogic selectSpeechType:selectedSpeechType];
-    }
-    self.speechTypeSelectionViewController = nil;
-}
 
 
 @end

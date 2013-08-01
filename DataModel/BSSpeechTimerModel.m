@@ -189,12 +189,13 @@
 {
 	if (src != nil) {
 		self.speechTypeName = src.speechTypeName;
+        
 		self.timeMarkGreen = src.timeMarkGreen;
 		self.timeMarkYellow = src.timeMarkYellow;
 		self.timeMarkRed = src.timeMarkRed;
 		self.timeMarkBlink = src.timeMarkBlink;
         // set to the bigger stop time so that the timer doesn't stop whie re-selecting time.
-		self.timeMarkStopValue = MAX(self.timeMarkStopValue,src.timeMarkStopValue);
+		self.timeMarkStopValue = MAX(self.timeMarkStopValue,src.timeMarkStopValue);        
 	}
 }
 

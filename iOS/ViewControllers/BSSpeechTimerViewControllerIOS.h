@@ -42,4 +42,9 @@
 -(void) selectSpeechTypeDone:(id) sender;
 -(void) greenButtonPressed:(id) sender;
 -(void) redButtonPressed:(id) sender;
+
+-(void) updateSpeechTypeSelection;
+
+-(void) updateButtonTexts:(NSNotification*) notification;
+
 @end

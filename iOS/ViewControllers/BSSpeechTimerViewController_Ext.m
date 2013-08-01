@@ -6,15 +6,33 @@
 //
 //
 #import "FoundationAdditions.h"
+
+#import "BSSpeechLog.h"
+
+#import "BSSpeechTimerLogic.h"
 #import "BSUserInterfaceDefaults.h"
-#import "BSSpeechTimerViewController_Ext.h"
+
 #import "BSTimeIntervalView.h"
+#import "BSSpeechTimerViewController_Ext.h"
 
 @interface BSSpeechTimerViewController_Ext ()
 
 @end
 
 @implementation BSSpeechTimerViewController_Ext
+
+#pragma mark Notification Handlers
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    [super updateButtonTexts:notification];
+    BSSpeechTimerLogic* logic = [BSSpeechTimerLogic defaultInstance];
+    
+    BSSpeechLog* speechLog = logic.speechLog;
+    self.speechTypeLabel.text = speechLog.speechTypeName;
+    self.oratorNameLabel.text = speechLog.oratorName;
+    
+}
 
 #pragma mark Factories
 

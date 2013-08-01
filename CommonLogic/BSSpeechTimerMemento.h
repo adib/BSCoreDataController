@@ -12,12 +12,17 @@
 @class BSSpeechLog;
 @class BSSpeechType;
 
+@protocol BSSpeechTimerMementoDelegate <NSObject>
+
+-(NSManagedObjectContext*) managedObjectContext;
+
+@end
+// ---
+
 @interface BSSpeechTimerMemento : NSObject<NSCoding>
 
 @property (nonatomic) BSSpeechTimeMark lastTimeMark;
 @property (nonatomic) BOOL timerStarted;
-
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechLog* speechLog;
 
@@ -29,5 +34,7 @@
 @property (nonatomic) NSTimeInterval displayedTime;
 @property (nonatomic) float currentProgress;
 @property (nonatomic) BOOL showTimeSeparator;
+
+@property (nonatomic,weak) id<BSSpeechTimerMementoDelegate> delegate;
 
 @end

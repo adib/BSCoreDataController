@@ -197,7 +197,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [self autoCreateDocumentWithCompletionHandler:^{
         NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [BSSpeechTimerLogic defaultInstance].memento.managedObjectContext = managedObjectContext;
+        [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
         [self setupUserInterface];
     }];
     return YES;
@@ -207,10 +207,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-    if (!timerLogic.memento) {
-        //setup a default one
-        timerLogic.memento = [BSSpeechTimerMemento new];
-    }
     [timerLogic refreshDisplays];
     return YES;
 }
@@ -245,20 +241,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
 {
-    BSSpeechTimerMemento* defaultSpeechTimerMemento = [BSSpeechTimerLogic defaultInstance].memento;
-    if (defaultSpeechTimerMemento) {
-        [coder encodeObject:defaultSpeechTimerMemento forKey:@"defaultSpeechTimerMemento"];
-    }
+    [[BSSpeechTimerLogic defaultInstance] encodeRestorableStateWithCoder:coder];
     return YES;
 }
 
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
-    BSSpeechTimerMemento* defaultSpeechTimerMemento = [coder decodeObjectForKey:@"defaultSpeechTimerMemento"];
-    if (defaultSpeechTimerMemento) {
-        [BSSpeechTimerLogic defaultInstance].memento = defaultSpeechTimerMemento;
-        self.willRestoreApplicationState = YES;
-    }
+    [[BSSpeechTimerLogic defaultInstance] decodeRestorableStateWithCoder:coder];
+    self.willRestoreApplicationState = YES;
     return self.willRestoreApplicationState;
 }
 

@@ -21,7 +21,8 @@
     if (self) {
 		BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         UIView* view = self.contentView;
-        
+        //view.backgroundColor = params[@"defaultBackgroundColor"];
+
 		// Create subviews
 		UILabel* speechTypeLabel = [UILabel new];
 		

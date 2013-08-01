@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <AddressBook/AddressBook.h>
 #import "SynthesizeSingleton.h"
 #import "BSSpeechTimerModel.h"
 
@@ -14,6 +15,7 @@
 @class BSSpeechTimerLogic;
 @class BSSpeechTimerMemento;
 @class BSSpeechType;
+@class BSSpeechLog;
 // ---
 
 // ---
@@ -28,13 +30,25 @@
 
 -(void) refreshDisplays;
 
--(void) selectSpeechType:(BSSpeechType*) speechType;
--(BSSpeechType*) selectedSpeechType;
 
-@property (nonatomic,strong) BSSpeechTimerMemento* memento;
-@property (nonatomic,readonly) NSManagedObjectContext* managedObjectContext;
+- (void)encodeRestorableStateWithCoder:(NSCoder *)coder;
+- (void)decodeRestorableStateWithCoder:(NSCoder *)coder;
+
+@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+
+@property (nonatomic,strong) BSSpeechType* speechType;
+
+@property (nonatomic,readonly) NSString* redButtonText;
+@property (nonatomic,readonly) NSString* greenButtonText;
+@property (nonatomic,readonly) NSString* oratorName;
+@property (nonatomic,strong,readonly) BSSpeechLog* speechLog;
+
+@property (nonatomic,readonly) BOOL showTimeSeparator;
+@property (nonatomic,readonly) NSTimeInterval displayedTime;
+@property (nonatomic,readonly) float currentProgress;
 
 
+-(void) setOratorName:(NSString *)oratorName addressBookRecordID:(ABRecordID) recordID;
 @end
 
 
@@ -52,7 +66,7 @@ extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
 
 
 extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
-extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
+//extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
 
 //extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
 //extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;

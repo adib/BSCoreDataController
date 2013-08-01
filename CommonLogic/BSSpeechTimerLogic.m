@@ -16,13 +16,15 @@
 
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 
-@interface BSSpeechTimerLogic ()
+@interface BSSpeechTimerLogic () <BSSpeechTimerMementoDelegate>
 
 @property (nonatomic,strong) BSSpeechLog* currentTimerModel;
 
 @property (nonatomic,weak) NSTimer* updateTimer;
 
 @property (nonatomic) BOOL timeNotificationsScheduled;
+
+@property (nonatomic,strong) BSSpeechTimerMemento* memento;
 
 @end
 
@@ -121,9 +123,13 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) resetTimer
 {
     BSSpeechTimerMemento* memento = self.memento;
+    memento.speechLog = nil;
+    /*
     BSSpeechLog* log = memento.speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
     [log setTimeMarkFromSpeechTimerModel:memento.speechType];
     memento.speechLog = log;
+     */
+    
 }
 
 
@@ -154,7 +160,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 			default:
 				break;
 		}
-		
+		/*
 		NSString* orator = model.oratorName;
         if (orator) {
             notificationInfo[BSSpeechTimerLogicOratorNameTextKey] = orator;
@@ -163,6 +169,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         if (speechType) {
             notificationInfo[BSSpeechTimerLogicSpeechTypeTextKey] = speechType;
         }
+         */
 	} else {
 		startButtonLabel = NSLocalizedString(@"Start",@"Start button label");
 		resetButtonLabel = NSLocalizedString(@"Reset",@"Reset button label");
@@ -178,9 +185,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 	
     [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self userInfo:notificationInfo];
 }
-
-
-
 
 
 -(void) clearTimerNotifications
@@ -207,6 +211,17 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 #else
     // TODO: clear notifications for OS X NSUserNotification
 #endif
+}
+
+-(void)setOratorName:(NSString *)oratorName addressBookRecordID:(ABRecordID)recordID
+{
+    BSDebugLog(@"orator name: %@ address book ID: %d",oratorName,recordID);
+    BSSpeechLog* speechLog = self.speechLog;
+    speechLog.oratorName = oratorName;
+    
+    // TODO: do something on the address book record ID
+    NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
+    [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 #if TARGET_OS_IPHONE
@@ -239,7 +254,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             if (yellowTime) {
                 scheduleLocalNotification(yellowTime,NSLocalizedString(@"Yellow time elapsed", @"Speech time flag notification"));
             }
-            
             
             NSDate* redTime = [model nextRedTime];
             if (redTime) {
@@ -365,25 +379,17 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 }
 
 
--(void)selectSpeechType:(BSSpeechType *)speechType
+
+#pragma mark State Restoration
+
+- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    self.memento.speechType = speechType;
-    if (speechType) {
-        NSMutableDictionary* userInfo = [NSMutableDictionary new];
-        if (speechType.speechTypeName) {
-            userInfo[BSSpeechTimerLogicSpeechTypeTextKey] = speechType.speechTypeName;
-        }
-        
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc postNotificationName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self userInfo:userInfo];
-        [nc postNotificationName:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:self userInfo:userInfo];
-    }
+    [coder encodeObject:self.memento forKey:@"speechTimerLogicMemento"];
 }
 
-
--(BSSpeechType *)selectedSpeechType
+- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    return self.memento.speechType;
+    self.memento = [coder decodeObjectForKey:@"speechTimerLogicMemento"];
 }
 
 #pragma mark NSObject
@@ -415,14 +421,74 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
     if (!_memento) {
         _memento = [BSSpeechTimerMemento new];
+        _memento.delegate = self;
     }
     return _memento;
 }
 
--(NSManagedObjectContext *)managedObjectContext
+
+-(void)setMemento:(BSSpeechTimerMemento *)memento
 {
-    return self.memento.managedObjectContext;
+    _memento = memento;
+    _memento.delegate = self;
 }
+
+-(NSString *)redButtonText
+{
+    return self.memento.redButtonText;
+}
+
+-(NSString *)greenButtonText
+{
+    return self.memento.greenButtonText;
+}
+
+-(BSSpeechLog *)speechLog
+{
+    BSSpeechTimerMemento* memento = self.memento;
+    BSSpeechLog* speechLog = memento.speechLog;
+    if (!speechLog) {
+        speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
+        BSSpeechType* selectedSpeechType = memento.speechType;
+        if (selectedSpeechType) {
+            [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
+        }
+        memento.speechLog = speechLog;
+    }
+    return speechLog;
+}
+
+-(BOOL)showTimeSeparator
+{
+    return self.memento.showTimeSeparator;
+}
+
+-(NSTimeInterval)displayedTime
+{
+    return self.memento.displayedTime;
+}
+
+-(float)currentProgress
+{
+    return self.memento.currentProgress;
+}
+
+
+
+-(void)setSpeechType:(BSSpeechType *)speechType
+{
+    self.memento.speechType = speechType;
+    [self.memento.speechLog setTimeMarkFromSpeechTimerModel:speechType];
+    NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
+    [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
+    [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:self] postingStyle:NSPostWhenIdle];
+}
+
+-(BSSpeechType *)speechType
+{
+    return self.memento.speechType;
+}
+
 @end
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)
@@ -443,8 +509,8 @@ NSString* const BSSpeechTimerLogicCurrentTimeMarkKey = @"BSSpeechTimerLogicCurre
 NSString* const BSSpeechTimerLogicPreviousTimeMarkKey = @"BSSpeechTimerLogicPreviousTimeMarkKey";
 
 
-NSString* const BSSpeechTimerLogicOratorNameTextKey = @"BSSpeechTimerLogicOratorNameTextKey";
-NSString* const BSSpeechTimerLogicSpeechTypeTextKey = @"BSSpeechTimerLogicSpeechTypeTextKey";
+//NSString* const BSSpeechTimerLogicOratorNameTextKey = @"BSSpeechTimerLogicOratorNameTextKey";
+//NSString* const BSSpeechTimerLogicSpeechTypeTextKey = @"BSSpeechTimerLogicSpeechTypeTextKey";
 
 //NSString* const BSSpeechTimerLogicDisplayTimeKey = @"BSSpeechTimerLogicDisplayTimeKey";
 //NSString* const BSSpeechTimerLogicShowTimeSeparatorKey = @"BSSpeechTimerLogicShowTimeSeparatorKey";

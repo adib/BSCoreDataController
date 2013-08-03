@@ -39,8 +39,8 @@
     // looks like this doesn't work in the Simulator for iOS 7
     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
         CFErrorRef addressBookError = NULL;
-        //CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
-        CFTypeRef addressBook = ABAddressBookCreate();
+        CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
+        //CFTypeRef addressBook = ABAddressBookCreate();
         
         if (addressBookError) {
             BSDebugLog(@"Address book error: %@",(__bridge id) addressBookError);

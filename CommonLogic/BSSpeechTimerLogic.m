@@ -429,17 +429,22 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(BSSpeechLog *)speechLog
 {
-    BSSpeechTimerMemento* memento = self.memento;
-    BSSpeechLog* speechLog = memento.speechLog;
-    if (!speechLog) {
-        speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
-        BSSpeechType* selectedSpeechType = memento.speechType;
-        if (selectedSpeechType) {
-            [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    // during state restoration, the object context may not exist yet
+    if (objectContext) {
+        BSSpeechTimerMemento* memento = self.memento;
+        BSSpeechLog* speechLog = memento.speechLog;
+        if (!speechLog) {
+            speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
+            BSSpeechType* selectedSpeechType = memento.speechType;
+            if (selectedSpeechType) {
+                [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
+            }
+            memento.speechLog = speechLog;
         }
-        memento.speechLog = speechLog;
+        return speechLog;
     }
-    return speechLog;
+    return nil;
 }
 
 -(BOOL)showTimeSeparator

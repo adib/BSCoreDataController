@@ -262,6 +262,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
+    
+    // TODO: load data from data source.
 }
 
 
@@ -274,7 +276,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
-    /*
+    
     if (_timerIndicatorGreenLabel) {
         [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
     }
@@ -300,12 +302,38 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (_timerProgressStopLabel) {
         [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
     }
-     */
+    
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
+    
+    if (_timerIndicatorGreenLabel) {
+        _timerIndicatorGreenLabel.text = [coder decodeObjectForKey:@"timerIndicatorGreenLabelText"];
+    }
+    if (_timerIndicatorYellowLabel) {
+        _timerIndicatorYellowLabel.text = [coder decodeObjectForKey:@"timerIndicatorYellowLabelText"];
+    }
+    if (_timerIndicatorRedLabel) {
+        _timerIndicatorRedLabel.text = [coder decodeObjectForKey:@"timerIndicatorRedLabelText"];
+    }
+    if (_timeIntervalView) {
+        _timeIntervalView.displayedTime = [coder decodeDoubleForKey:@"timeIntervalViewDisplayedTime"];
+        _timeIntervalView.separatorDisplayed = [coder decodeBoolForKey:@"timeIntervalViewSeparatorDisplayed"];
+    }
+    if (_startButton) {
+        _startButton.titleLabel.text = [coder decodeObjectForKey:@"startButtonTitle"];
+    }
+    if (_stopButton) {
+        _stopButton.titleLabel.text = [coder decodeObjectForKey:@"stopButtonTitle"];
+    }
+    if (_timerProgressView) {
+        _timerProgressView.progress = [coder decodeFloatForKey:@"timerProgressViewProgress"];
+    }
+    if (_timerProgressStopLabel) {
+        _timerProgressStopLabel.text = [coder decodeObjectForKey:@"timerProgressStopLabelText"];
+    }
 }
 
 #pragma mark NSObject
@@ -349,7 +377,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerProgressView) {
         _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-        _timerProgressView.progress = [BSSpeechTimerLogic defaultInstance].currentProgress;
     }
     return _timerProgressView;
 }
@@ -365,8 +392,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timeIntervalView.backgroundColor = params[@"defaultBackgroundColor"];
         _timeIntervalView.textColor = params[@"defaultTextColor"];
-        _timeIntervalView.displayedTime = timerLogic.displayedTime;
-        _timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
     }
     return _timeIntervalView;
 }
@@ -407,15 +432,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UILabel *)timerProgressStopLabel
 {
     if (!_timerProgressStopLabel) {
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-
         _timerProgressStopLabel = [UILabel new];
         _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
         _timerProgressStopLabel.numberOfLines = 1;
         _timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
-        _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
-
     }
     return _timerProgressStopLabel;
 }
@@ -425,14 +445,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorGreenLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSSpeechType* speechType = timerLogic.speechType;
         
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
         _timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
         _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
-        _timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
-    
     }
     return _timerIndicatorGreenLabel;
 }
@@ -442,14 +458,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorYellowLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSSpeechType* speechType = timerLogic.speechType;
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
         _timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
         _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
-        _timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
-
     }
     return _timerIndicatorYellowLabel;
 }
@@ -459,14 +471,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerIndicatorRedLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
-        BSSpeechType* speechType = timerLogic.speechType;
 
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
         _timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
-        _timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
-
     }
     return _timerIndicatorRedLabel;
 }

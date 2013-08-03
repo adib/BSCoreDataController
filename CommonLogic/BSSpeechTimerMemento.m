@@ -31,9 +31,6 @@
         
         _greenButtonText = [decoder decodeObjectForKey:@"greenButtonText"];
         _redButtonText = [decoder decodeObjectForKey:@"redButtonText"];
-        self.displayedTime = [decoder decodeDoubleForKey:@"displayedTime"];
-        self.currentProgress = [decoder decodeFloatForKey:@"currentProgress"];
-        self.showTimeSeparator = [decoder decodeBoolForKey:@"showTimeSeparator"];
     }
     return self;
 }
@@ -54,13 +51,13 @@
         BSErrorLog(@"Error obtaining permanent ID: %@",permanentIDError);
     }
     
-    if (!_speechLogObjectURI && _speechLog) {
+    if (_speechLog) {
         _speechLogObjectURI = _speechLog.objectID.URIRepresentation;
     }
     if (_speechLogObjectURI) {
         [encoder encodeObject:_speechLogObjectURI forKey:@"speechLogObjectURI"];
     }
-    if (!_speechTypeObjectURI && _speechType) {
+    if (_speechType) {
         _speechTypeObjectURI = _speechType.objectID.URIRepresentation;
     }
     if (_speechTypeObjectURI) {
@@ -75,9 +72,6 @@
     if (_redButtonText) {
         [encoder encodeObject:_redButtonText forKey:@"redButtonText"];
     }
-    [encoder encodeDouble:self.displayedTime forKey:@"displayedTime"];
-    [encoder encodeFloat:self.currentProgress forKey:@"currentProgress"];
-    [encoder encodeBool:self.showTimeSeparator forKey:@"showTimeSeparator"];
 }
 
 

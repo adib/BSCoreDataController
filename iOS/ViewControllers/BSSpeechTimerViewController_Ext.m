@@ -131,6 +131,30 @@
     // Dispose of any resources that can be recreated.
 }
 
+
+-(void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super encodeRestorableStateWithCoder:coder];
+    if (_oratorNameLabel) {
+        [coder encodeObject:_oratorNameLabel.text forKey:@"oratorNameLabelText"];
+    }
+    if (_speechTypeLabel) {
+        [coder encodeObject:_speechTypeLabel.text forKey:@"speechTypeLabelText"];
+    }
+}
+
+
+-(void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super decodeRestorableStateWithCoder:coder];
+    if (_oratorNameLabel) {
+        _oratorNameLabel.text = [coder decodeObjectForKey:@"oratorNameLabelText"];
+    }
+    if (_speechTypeLabel) {
+        _speechTypeLabel.text = [coder decodeObjectForKey:@"speechTypeLabelText"];
+    }
+}
+
 #pragma mark Property Access
 
 -(UILabel *)oratorNameLabel
@@ -145,8 +169,6 @@
         _oratorNameLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"defaultExternalDisplayFontHeight"] floatValue]];
         _oratorNameLabel.textAlignment = NSTextAlignmentRight;
         _oratorNameLabel.lineBreakMode = NSLineBreakByTruncatingMiddle;
-
-        _oratorNameLabel.text = @"Orator Name"; // TODO: remove placeholder
     }
     return _oratorNameLabel;
 }
@@ -164,7 +186,6 @@
 
         _speechTypeLabel.textAlignment = NSTextAlignmentLeft;
         _speechTypeLabel.lineBreakMode = NSLineBreakByTruncatingMiddle;
-        _speechTypeLabel.text = @"Speech Type";
     }
     return _speechTypeLabel;
 }

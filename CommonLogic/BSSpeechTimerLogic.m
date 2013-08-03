@@ -28,7 +28,9 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 @end
 
-@implementation BSSpeechTimerLogic
+@implementation BSSpeechTimerLogic {
+    float _currentProgress;
+}
 
 
 -(void) updateDisplay:(NSTimer*) timer
@@ -52,20 +54,9 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             [timer invalidate];
         }
 	}
-	
-    NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
-	NSTimeInterval curTime = model.currentTime;
-	
-	CFAbsoluteTime now = CFAbsoluteTimeGetCurrent ();
-	double intTime;
-	double fracTime;
-    fracTime = modf(now,&intTime);
+    _currentProgress = -1;
     
-    memento.currentProgress = (float) (curTime / maxTime);
-    memento.displayedTime = curTime;
-    memento.showTimeSeparator = (memento.timerStarted &&  fracTime <= 0.5f);
-    
-    [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self userInfo:nil];
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
     
     if (stateChanged) {
         memento.lastTimeMark = currentProgress;
@@ -292,37 +283,29 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         BSDebugLog(@"Selecting speech type");
         return NO;
     }
-    if (!memento.speechLog) {
-        // start timer.
-        [self resetTimer];
-        BSSpeechLog* timerModel = memento.speechLog;
-        [timerModel startTimer];
-        memento.timerStarted = YES;
-        memento.lastTimeMark = BSSpeechTimeMarkNone;
-        [self scheduleTimer];
-    } else {
-        switch (memento.speechLog.timerState) {
-            case BSSpeechTimerStateRunning:
-                // pause
-                [self pauseTimer];
-                break;
-            case BSSpeechTimerStateStopped:
-            case BSSpeechTimerStatePaused:
-                if (!memento.timerStarted) {
-                    // re-start
-                    [self resetTimer];
-                    [self scheduleTimer];
-                    //[self showSpeechFlagButton:YES animated:NO];
-                }
-                // start or resume
-                
-                memento.timerStarted = YES;
-                memento.lastTimeMark = BSSpeechTimeMarkNone;
-                [memento.speechLog startTimer];
-                break;
-            default:
-                break;
-        }
+    switch (self.speechLog.timerState) {
+        case BSSpeechTimerStateStopped:
+            [self.speechLog startTimer];
+            [self scheduleTimer];
+            memento.timerStarted = YES;
+            memento.lastTimeMark = BSSpeechTimeMarkNone;
+            break;
+        case BSSpeechTimerStateRunning:
+            // pause
+            [self pauseTimer];
+            break;
+        case BSSpeechTimerStatePaused:
+            if (!memento.timerStarted) {
+                // re-set
+                [self resetTimer];
+            }
+            // resume
+            [self.speechLog startTimer];
+            [self scheduleTimer];
+            memento.timerStarted = YES;
+            break;
+        default:
+            break;
     }
 	[self updateDisplay:nil];
 	[self updateTimerControlButtonLabels];
@@ -397,6 +380,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(id)init
 {
     if (self = [super init]) {
+        _currentProgress = -1;
         NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
         
 #if TARGET_OS_IPHONE
@@ -460,17 +444,31 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(BOOL)showTimeSeparator
 {
-    return self.memento.showTimeSeparator;
+    if (!self.memento.timerStarted) {
+        return NO;
+    } else {
+        // use the current time so that it keeps blinking
+        NSTimeInterval currentTime = [NSDate timeIntervalSinceReferenceDate];
+        NSTimeInterval intTime;
+        NSTimeInterval fracTime = modf(currentTime,&intTime);
+        return fracTime <= 0.5;
+    }
 }
 
 -(NSTimeInterval)displayedTime
 {
-    return self.memento.displayedTime;
+    return self.speechLog.currentTime;
 }
 
 -(float)currentProgress
 {
-    return self.memento.currentProgress;
+    if (_currentProgress == -1) {
+        BSSpeechLog* model = self.memento.speechLog;
+        NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
+        NSTimeInterval curTime = model.currentTime;
+        _currentProgress = (float) (curTime / maxTime);
+    }
+    return _currentProgress;
 }
 
 

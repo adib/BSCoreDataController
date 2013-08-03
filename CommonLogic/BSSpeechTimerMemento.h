@@ -31,7 +31,9 @@
 @property (nonatomic,strong) NSString* greenButtonText;
 @property (nonatomic,strong) NSString* redButtonText;
 
+// deprecated
 @property (nonatomic) NSTimeInterval displayedTime;
+// deprecated
 @property (nonatomic) float currentProgress;
 @property (nonatomic) BOOL showTimeSeparator;
 

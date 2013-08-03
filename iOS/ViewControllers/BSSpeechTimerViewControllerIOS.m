@@ -166,7 +166,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
     timeIntervalView.displayedTime = timerLogic.displayedTime;
     
-    _timerProgressView.progress  = timerLogic.currentProgress;
+    
+    // don't animate because we're already changing it rapidly
+    if (_timerProgressView) {
+        float currentProgress = timerLogic.currentProgress;
+        //BSDebugLog(@"currentProgress: %f",currentProgress);
+        [_timerProgressView setProgress:currentProgress animated:NO];
+    }
 }
 
 

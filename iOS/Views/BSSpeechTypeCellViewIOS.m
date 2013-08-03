@@ -12,93 +12,18 @@
 #import "BSSpeechTimerModel.h"
 
 @implementation BSSpeechTypeCellViewIOS {
-
 }
 
-- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
+
+-(UIFont *)speechTypeFont
 {
-    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
-    if (self) {
-		BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        UIView* view = self.contentView;
-        //view.backgroundColor = params[@"defaultBackgroundColor"];
-
-		// Create subviews
-		UILabel* speechTypeLabel = [UILabel new];
-		
-		UILabel* greenTimeLabel = [UILabel new];
-		UILabel* yellowTimeLabel = [UILabel new];
-		UILabel* redTimeLabel = [UILabel new];
-        
-        self.speechTypeLabel = speechTypeLabel;
-        self.greenTimeLabel = greenTimeLabel;
-        self.yellowTimeLabel = yellowTimeLabel;
-        self.redTimeLabel = redTimeLabel;
-		
-		// Configure subviews
-		speechTypeLabel.contentMode = UIViewContentModeScaleAspectFit;
-		greenTimeLabel.contentMode = UIViewContentModeScaleAspectFit;
-		yellowTimeLabel.contentMode = UIViewContentModeScaleAspectFit;
-		redTimeLabel.contentMode = UIViewContentModeScaleAspectFit;
-        
-        greenTimeLabel.textAlignment = NSTextAlignmentCenter;
-        yellowTimeLabel.textAlignment = NSTextAlignmentCenter;
-        redTimeLabel.textAlignment = NSTextAlignmentCenter;
-        
-        greenTimeLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
-        yellowTimeLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
-        redTimeLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
-        
-        greenTimeLabel.textColor = params[@"timerIndicatorGreenTextColor"];
-        yellowTimeLabel.textColor = params[@"timerIndicatorYellowTextColor"];
-        redTimeLabel.textColor = params[@"timerIndicatorRedTextColor"];
-		
-		speechTypeLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
-        UIFont* timeFont = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
-        greenTimeLabel.font = timeFont;
-        yellowTimeLabel.font = timeFont;
-        redTimeLabel.font = timeFont;
-		//speechTypeLabel.backgroundColor = [UIColor blueColor];
-        
-        CGFloat timeLabelRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
-        greenTimeLabel.layer.cornerRadius = timeLabelRadius;
-        yellowTimeLabel.layer.cornerRadius = timeLabelRadius;
-        redTimeLabel.layer.cornerRadius = timeLabelRadius;
-        
-		speechTypeLabel.baselineAdjustment = UIBaselineAdjustmentAlignBaselines;
-		greenTimeLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-		yellowTimeLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-		redTimeLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-        
-		speechTypeLabel.adjustsFontSizeToFitWidth = YES;
-		greenTimeLabel.adjustsFontSizeToFitWidth = YES;
-		yellowTimeLabel.adjustsFontSizeToFitWidth = YES;
-		redTimeLabel.adjustsFontSizeToFitWidth = YES;
-		
-		speechTypeLabel.text = NSLocalizedString(@"Speech Type",@"Speech Type label default text");
-        
-		greenTimeLabel.text = @"00:00 mins";
-		yellowTimeLabel.text = @"00:00 mins";
-		redTimeLabel.text = @"00:00 mins";
-		
-		// populate subviews
-		[view addSubview:speechTypeLabel];
-		[view addSubview:greenTimeLabel];
-		[view addSubview:yellowTimeLabel];
-		[view addSubview:redTimeLabel];
-        
-        [self setupConstraints];
-    }
-    return self;
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
 }
 
-- (void)setSelected:(BOOL)selected animated:(BOOL)animated
+-(UIFont *)timerLabelFont
 {
-    [super setSelected:selected animated:animated];
-
-    // Configure the view for the selected state
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
 }
-
 
 -(void) populateFromTimerModel:(BSSpeechTimerModel*) timerModel
 {
@@ -108,11 +33,16 @@
     self.redTimeLabel.text = timerModel.timeMarkRedLabel;
 }
 
--(void) setupConstraints
+
+-(void) setupContentView
 {
     UIView* view = self.contentView;
-    UILabel* speechTypeLabel = self.speechTypeLabel;
+    [view addSubview:self.greenTimeLabel];
+    [view addSubview:self.yellowTimeLabel];
+    [view addSubview:self.redTimeLabel];
+    [view addSubview:self.speechTypeLabel];
     
+    UILabel* speechTypeLabel = self.speechTypeLabel;
     UILabel* greenTimeLabel = self.greenTimeLabel;
     UILabel* yellowTimeLabel = self.yellowTimeLabel;
     UILabel* redTimeLabel = self.redTimeLabel;
@@ -148,7 +78,98 @@
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
-
+    
 }
 
+
+
+#pragma mark Factories
+
+-(UILabel*) newTimerLabel
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UILabel* label = [UILabel new];
+    label.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
+    label.font = [self timerLabelFont];
+    label.minimumScaleFactor = 0.4f;
+    label.textAlignment = NSTextAlignmentCenter;
+    label.layer.cornerRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
+    return label;
+}
+
+-(UILabel *)newLabel
+{
+    UILabel* label = [UILabel new];
+    label.contentMode = UIViewContentModeScaleAspectFit;
+    label.baselineAdjustment = UIBaselineAdjustmentAlignBaselines;
+    label.contentMode = UIViewContentModeScaleAspectFit;
+    return label;
+}
+
+#pragma mark UITableViewCell
+
+
+- (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
+{
+    self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
+    if (self) {
+        [self setupContentView];
+    }
+    return self;
+}
+
+- (void)setSelected:(BOOL)selected animated:(BOOL)animated
+{
+    [super setSelected:selected animated:animated];
+
+    // Configure the view for the selected state
+}
+
+
+
+#pragma mark Property Access
+
+-(UILabel *)greenTimeLabel
+{
+    if (!_greenTimeLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
+        _greenTimeLabel = [self newTimerLabel];
+        _greenTimeLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
+        _greenTimeLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+    }
+    return _greenTimeLabel;
+}
+
+
+-(UILabel *)yellowTimeLabel
+{
+    if (!_yellowTimeLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        _yellowTimeLabel = [self newTimerLabel];
+        _yellowTimeLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
+        _yellowTimeLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+    }
+    return _yellowTimeLabel;
+}
+
+-(UILabel *)redTimeLabel
+{
+    if (!_redTimeLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        _redTimeLabel = [self newTimerLabel];
+        _redTimeLabel.textColor = params[@"timerIndicatorRedTextColor"];
+        _redTimeLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+    }
+    return _redTimeLabel;
+}
+
+-(UILabel *)speechTypeLabel
+{
+    if (!_speechTypeLabel) {
+        _speechTypeLabel = [self newLabel];
+        _speechTypeLabel.font = [self speechTypeFont];
+    }
+    return _speechTypeLabel;
+}
 @end

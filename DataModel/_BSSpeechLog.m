@@ -9,7 +9,6 @@ const struct BSSpeechLogAttributes BSSpeechLogAttributes = {
 	.oratorContactReference = @"oratorContactReference",
 	.oratorMail = @"oratorMail",
 	.oratorName = @"oratorName",
-	.recordedTime = @"recordedTime",
 	.startLocation = @"startLocation",
 };
 
@@ -49,11 +48,6 @@ const struct BSSpeechLogFetchedProperties BSSpeechLogFetchedProperties = {
 	
 	if ([key isEqualToString:@"completedValue"]) {
 		NSSet *affectingKey = [NSSet setWithObject:@"completed"];
-		keyPaths = [keyPaths setByAddingObjectsFromSet:affectingKey];
-		return keyPaths;
-	}
-	if ([key isEqualToString:@"recordedTimeValue"]) {
-		NSSet *affectingKey = [NSSet setWithObject:@"recordedTime"];
 		keyPaths = [keyPaths setByAddingObjectsFromSet:affectingKey];
 		return keyPaths;
 	}
@@ -113,32 +107,6 @@ const struct BSSpeechLogFetchedProperties BSSpeechLogFetchedProperties = {
 
 @dynamic oratorName;
 
-
-
-
-
-
-@dynamic recordedTime;
-
-
-
-- (double)recordedTimeValue {
-	NSNumber *result = [self recordedTime];
-	return [result doubleValue];
-}
-
-- (void)setRecordedTimeValue:(double)value_ {
-	[self setRecordedTime:[NSNumber numberWithDouble:value_]];
-}
-
-- (double)primitiveRecordedTimeValue {
-	NSNumber *result = [self primitiveRecordedTime];
-	return [result doubleValue];
-}
-
-- (void)setPrimitiveRecordedTimeValue:(double)value_ {
-	[self setPrimitiveRecordedTime:[NSNumber numberWithDouble:value_]];
-}
 
 
 

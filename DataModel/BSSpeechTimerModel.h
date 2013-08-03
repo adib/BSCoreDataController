@@ -27,6 +27,7 @@ typedef enum  {
 @property (nonatomic,readonly) BSSpeechTimeMark currentTimeMark;
 
 @property (nonatomic,readonly) NSTimeInterval currentTime;
+@property (nonatomic,readonly) NSString* currentTimeLabel;
 
 @property (nonatomic,readonly) BSSpeechTimerState timerState;
 

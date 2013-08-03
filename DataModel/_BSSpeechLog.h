@@ -10,7 +10,6 @@ extern const struct BSSpeechLogAttributes {
 	__unsafe_unretained NSString *oratorContactReference;
 	__unsafe_unretained NSString *oratorMail;
 	__unsafe_unretained NSString *oratorName;
-	__unsafe_unretained NSString *recordedTime;
 	__unsafe_unretained NSString *startLocation;
 } BSSpeechLogAttributes;
 
@@ -28,7 +27,6 @@ extern const struct BSSpeechLogFetchedProperties {
 
 @class NSObject;
 @class NSObject;
-
 
 
 @class NSObject;
@@ -95,20 +93,6 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 //- (BOOL)validateOratorName:(id*)value_ error:(NSError**)error_;
-
-
-
-
-
-@property (nonatomic, strong) NSNumber* recordedTime;
-
-
-
-@property double recordedTimeValue;
-- (double)recordedTimeValue;
-- (void)setRecordedTimeValue:(double)value_;
-
-//- (BOOL)validateRecordedTime:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -187,15 +171,6 @@ extern const struct BSSpeechLogFetchedProperties {
 
 - (NSString*)primitiveOratorName;
 - (void)setPrimitiveOratorName:(NSString*)value;
-
-
-
-
-- (NSNumber*)primitiveRecordedTime;
-- (void)setPrimitiveRecordedTime:(NSNumber*)value;
-
-- (double)primitiveRecordedTimeValue;
-- (void)setPrimitiveRecordedTimeValue:(double)value_;
 
 
 

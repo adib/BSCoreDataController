@@ -15,13 +15,21 @@
 
 @interface BSSpeechTypeCellViewIOS : UITableViewCell
 
-@property (nonatomic,weak) UILabel* speechTypeLabel;
+@property (nonatomic,strong) UILabel* speechTypeLabel;
 ;
-@property (nonatomic,weak) UILabel* greenTimeLabel;
-@property (nonatomic,weak) UILabel* yellowTimeLabel;
-@property (nonatomic,weak) UILabel* redTimeLabel;
+@property (nonatomic,strong) UILabel* greenTimeLabel;
+@property (nonatomic,strong) UILabel* yellowTimeLabel;
+@property (nonatomic,strong) UILabel* redTimeLabel;
 
 
 -(void) populateFromTimerModel:(BSSpeechTimerModel*) timerModel;
+
+-(void) setupContentView;
+
+-(UILabel*) newLabel;
+-(UILabel*) newTimerLabel;
+
+-(UIFont*) speechTypeFont;
+-(UIFont*) timerLabelFont;
 
 @end

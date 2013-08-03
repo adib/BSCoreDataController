@@ -53,12 +53,12 @@
 }
 
 
-+(NSString*) timeLabelFromTimeIntervalObject:(NSNumber*) timeInterval
++(NSString*) timeLabelFromTimeInterval:(NSTimeInterval) timeInterval
 {
 	int hours,mins;
     float secs;
     NSString* separator = [self timeComponentSeparator];
-	BSSplitTimeInterval([timeInterval doubleValue], &hours, &mins, &secs);
+	BSSplitTimeInterval(timeInterval, &hours, &mins, &secs);
 	if (hours == 0) {
 		return [NSString stringWithFormat:@"%02d%@%02d", mins,separator,(int)floor(secs)];
 	} else {
@@ -337,31 +337,36 @@
 	return 0;
 }
 
+-(NSString *)currentTimeLabel
+{
+    return [[self class] timeLabelFromTimeInterval:self.currentTime];
+}
+
 -(NSString *)timeMarkGreenLabel
 {
-    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkGreen];
+    return [[self class] timeLabelFromTimeInterval:self.timeMarkGreenValue];
 }
 
 
 -(NSString *)timeMarkYellowLabel
 {
-    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkYellow];
+    return [[self class] timeLabelFromTimeInterval:self.timeMarkYellowValue];
 }
 
 
 -(NSString *)timeMarkRedLabel
 {
-    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkRed];
+    return [[self class] timeLabelFromTimeInterval:self.timeMarkRedValue];
 }
 
 -(NSString *)timeMarkBlinkLabel
 {
-    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkBlink];
+    return [[self class] timeLabelFromTimeInterval:self.timeMarkBlinkValue];
 }
 
 -(NSString *)timeMarkStopLabel
 {
-    return [[self class] timeLabelFromTimeIntervalObject:self.timeMarkStop];
+    return [[self class] timeLabelFromTimeInterval:self.timeMarkStopValue];
 }
 
 @end

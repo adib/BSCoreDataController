@@ -10,4 +10,8 @@
 
 @interface BSSpeechHistoryCellViewIOS : BSSpeechTypeCellViewIOS
 
+@property (nonatomic,strong) UILabel* oratorNameLabel;
+@property (nonatomic,strong) UILabel* speechStartTimeLabel;
+@property (nonatomic,strong) UILabel* speechDurationLabel;
+
 @end

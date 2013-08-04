@@ -16,6 +16,10 @@
 
 
 @interface BSSpeechHistoryLogic : NSObject
+#if TARGET_OS_IPHONE
+<UIStateRestoring>
+#endif
+
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
@@ -35,6 +39,9 @@
 
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex;
 
+#if TARGET_OS_IPHONE
+@property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
+#endif // TARGET_OS_IPHONE
 
 @end
 

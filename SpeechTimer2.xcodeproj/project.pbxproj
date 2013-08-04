@@ -39,6 +39,9 @@
 		C078656F17973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657017973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657117973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
+		C078EFF517AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
+		C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
+		C078EFF717AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C08958A4178990B500724256 /* BSSpeechTimerDocumentIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A3178990B500724256 /* BSSpeechTimerDocumentIOS.m */; };
 		C08958A7178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A6178995C700724256 /* BSSpeechTimerDocumentLogic.m */; };
 		C08958A8178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A6178995C700724256 /* BSSpeechTimerDocumentLogic.m */; };
@@ -206,6 +209,8 @@
 		C06C6969178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeEditViewController_Pad.m; sourceTree = "<group>"; };
 		C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic.h; sourceTree = "<group>"; };
 		C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryLogic.m; sourceTree = "<group>"; };
+		C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigLogic.h; sourceTree = "<group>"; };
+		C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechConfigLogic.m; sourceTree = "<group>"; };
 		C08958A2178990B500724256 /* BSSpeechTimerDocumentIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDocumentIOS.h; sourceTree = "<group>"; };
 		C08958A3178990B500724256 /* BSSpeechTimerDocumentIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDocumentIOS.m; sourceTree = "<group>"; };
 		C08958A5178995C700724256 /* BSSpeechTimerDocumentLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDocumentLogic.h; sourceTree = "<group>"; };
@@ -709,6 +714,8 @@
 				C09D6359179ACB9800823647 /* BSSpeechTimerMemento.m */,
 				C09D635C179AD02000823647 /* BSSpeechTimerLogic.h */,
 				C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */,
+				C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */,
+				C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */,
 			);
 			path = CommonLogic;
 			sourceTree = "<group>";
@@ -905,6 +912,7 @@
 				C06C696A178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m in Sources */,
 				C0FE9C681788055300834A15 /* _BSSpeechLogMemo.m in Sources */,
 				C09D635A179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
+				C078EFF517AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
 				C03BB239178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C0FE9C651788055300834A15 /* _BSSpeechLogNoiseWord.m in Sources */,
 				C06C6967178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m in Sources */,
@@ -969,6 +977,7 @@
 				C0FE9C661788055300834A15 /* _BSSpeechLogNoiseWord.m in Sources */,
 				C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C08958A8178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */,
+				C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
 				C09D635B179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
@@ -995,6 +1004,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C078EFF717AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
 				C03BB240178D8D870032FD6B /* TextUtilities.m in Sources */,
 				C0C06F4F1775617B004FF4B4 /* main.m in Sources */,
 				C0FE9C5B1788055300834A15 /* BSSpeechLogMemo.m in Sources */,

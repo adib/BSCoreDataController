@@ -135,24 +135,28 @@
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
+    /*
     if (_oratorNameLabel) {
         [coder encodeObject:_oratorNameLabel.text forKey:@"oratorNameLabelText"];
     }
     if (_speechTypeLabel) {
         [coder encodeObject:_speechTypeLabel.text forKey:@"speechTypeLabelText"];
     }
+     */
 }
 
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
+    /*
     if (_oratorNameLabel) {
         _oratorNameLabel.text = [coder decodeObjectForKey:@"oratorNameLabelText"];
     }
     if (_speechTypeLabel) {
         _speechTypeLabel.text = [coder decodeObjectForKey:@"speechTypeLabelText"];
     }
+     */
 }
 
 #pragma mark Property Access

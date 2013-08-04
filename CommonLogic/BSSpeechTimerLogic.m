@@ -363,18 +363,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 
 
-#pragma mark State Restoration
-
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
-{
-    [coder encodeObject:self.memento forKey:@"speechTimerLogicMemento"];
-}
-
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
-{
-    self.memento = [coder decodeObjectForKey:@"speechTimerLogicMemento"];
-}
-
 #pragma mark NSObject
 
 -(id)init
@@ -492,7 +480,26 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     return self.memento.speechType;
 }
 
+
+#if TARGET_OS_IPHONE
+
+
+- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [coder encodeObject:self.memento forKey:@"speechTimerLogicMemento"];
+}
+
+- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    self.memento = [coder decodeObjectForKey:@"speechTimerLogicMemento"];
+}
+
+#endif // TARGET_OS_IPHONE
+
+
 @end
+
+
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)
 

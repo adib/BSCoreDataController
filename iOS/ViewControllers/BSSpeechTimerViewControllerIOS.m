@@ -60,7 +60,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     BSSpeechTypeSelectionViewControllerIOS* ctrl = self.speechTypeSelectionViewController;
     if (ctrl) {
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSSpeechType* selectedSpeechType = ctrl.selectedSpeechType;
         if (selectedSpeechType) {
             timerLogic.speechType = selectedSpeechType;
@@ -74,7 +74,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
     selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
@@ -112,7 +112,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    BSSpeechTimerLogic* logic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* logic = self.speechTimerLogic;
     [self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
     [self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
 
@@ -146,7 +146,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechType* speechType = timerLogic.speechType;
     
     self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
@@ -254,7 +254,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSDebugLog(@"Could not register alarm sound: %ld",result);
 	}
     
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
@@ -263,7 +263,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
     
-    // TODO: load data from data source.
+    // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
+    BSDebugLog(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 
@@ -276,6 +277,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
+    [coder encodeObject:self.speechTimerLogic forKey:@"speechTimerLogic"];
     
     if (_timerIndicatorGreenLabel) {
         [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
@@ -302,13 +304,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (_timerProgressStopLabel) {
         [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
     }
-    
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    
+    self.speechTimerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
     if (_timerIndicatorGreenLabel) {
         _timerIndicatorGreenLabel.text = [coder decodeObjectForKey:@"timerIndicatorGreenLabelText"];
     }
@@ -341,8 +342,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 +(instancetype) new
 {
     BSSpeechTimerViewControllerIOS* ctrl = [[self alloc] init];
-    ctrl.restorationClass = self;
-    ctrl.restorationIdentifier = NSStringFromClass(self);
+    //ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
+    //ctrl.restorationClass = self;
+    //ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
 }
 
@@ -385,7 +387,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(BSTimeIntervalView *)timeIntervalView
 {
     if (!_timeIntervalView) {
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         _timeIntervalView = [BSTimeIntervalView new];
         _timeIntervalView.timeSeparator = [BSSpeechTimerModel timeComponentSeparator];
         _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
@@ -400,7 +402,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIButton *)startButton
 {
     if (!_startButton) {
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -416,7 +418,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIButton *)stopButton
 {
     if (!_stopButton) {
-        BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
@@ -523,7 +525,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) greenButtonPressed:(id) sender
 {
-    if (![[BSSpeechTimerLogic defaultInstance] greenButtonPressed:sender]) {
+    if (![self.speechTimerLogic greenButtonPressed:sender]) {
         [self selectSpeechType:sender];
     }
 }
@@ -531,7 +533,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) redButtonPressed:(id) sender
 {
-    if (![[BSSpeechTimerLogic defaultInstance] redButtonPressed:sender]) {
+    if (![self.speechTimerLogic redButtonPressed:sender]) {
         [self selectSpeechType:sender];
     }
 }

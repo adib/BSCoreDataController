@@ -8,8 +8,14 @@
 
 #import <UIKit/UIKit.h>
 
+// ---
+@class BSSpeechHistoryLogic;
+// ---
+
 @interface BSSpeechHistoryListViewControllerIOS : UITableViewController
 
 
+@property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;
 
 @end
+

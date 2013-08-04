@@ -49,7 +49,7 @@
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicTimerAddedNotification object:[BSSpeechHistoryLogic defaultInstance]];
+    [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicTimerAddedNotification object:self.speechHistoryLogic];
 }
 
 - (void)didReceiveMemoryWarning
@@ -59,14 +59,14 @@
 }
 
 #pragma mark NSObject
-
+/*
 +(instancetype) new
 {
     BSSpeechHistoryListViewControllerIOS* ctrl = [[self alloc] init];
-    ctrl.restorationClass = self;
-    ctrl.restorationIdentifier = NSStringFromClass(self);
+    //ctrl.restorationClass = self;
+    //ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
-}
+}*/
 
 -(id) init
 {
@@ -79,21 +79,35 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
+#pragma mark UIViewController
+
+-(void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super encodeRestorableStateWithCoder:coder];
+    [coder encodeObject:self.speechHistoryLogic forKey:@"speechHistoryLogic"];
+}
+
+-(void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super decodeRestorableStateWithCoder:coder];
+    self.speechHistoryLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
+}
+
 #pragma mark - Table view data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return [BSSpeechHistoryLogic defaultInstance].countOfHistoryLabels;
+    return self.speechHistoryLogic.countOfHistoryLabels;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return [[BSSpeechHistoryLogic defaultInstance] countOfSpeechTimersAtHistoryIndex:section];
+    return [self.speechHistoryLogic countOfSpeechTimersAtHistoryIndex:section];
 }
 
 -(NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    BSSpeechHistoryLogic* historyLogic = [BSSpeechHistoryLogic defaultInstance];
+    BSSpeechHistoryLogic* historyLogic = self.speechHistoryLogic;
  	NSUInteger count = [historyLogic countOfHistoryLabels];
 	if (section < count) {
         return [historyLogic formattedHistoryLabelAtIndex:section];
@@ -105,7 +119,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     BSSpeechHistoryCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechHistoryItemCellName] forIndexPath:indexPath];
-    BSSpeechTimerModel* model = [[BSSpeechHistoryLogic defaultInstance] speechTimerAtHindex:indexPath.row atHistoryIndex:indexPath.section];
+    BSSpeechTimerModel* model = [self.speechHistoryLogic speechTimerAtHindex:indexPath.row atHistoryIndex:indexPath.section];
     [cell populateFromTimerModel:model];
     
     return cell;

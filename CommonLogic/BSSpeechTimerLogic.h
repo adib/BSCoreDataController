@@ -21,6 +21,9 @@
 // ---
 
 @interface BSSpeechTimerLogic : NSObject
+#if TARGET_OS_IPHONE
+<UIStateRestoring>
+#endif
 
 //@property (nonatomic,weak) id<BSSpeechTimerLogicDelegate> delegate;
 //@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
@@ -30,9 +33,6 @@
 
 -(void) refreshDisplays;
 
-
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder;
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder;
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
@@ -49,7 +49,25 @@
 
 
 -(void) setOratorName:(NSString *)oratorName addressBookRecordID:(ABRecordID) recordID;
+
+#if TARGET_OS_IPHONE
+@property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
+#endif // TARGET_OS_IPHONE
+
 @end
+
+
+// ---
+
+// state restoration
+#if TARGET_OS_IPHONE
+
+@interface BSSpeechTimerLogic (StateRestoration)
+
+
+@end
+
+#endif // TARGET_OS_IPHONE
 
 
 extern NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification;
@@ -74,3 +92,4 @@ extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)
+

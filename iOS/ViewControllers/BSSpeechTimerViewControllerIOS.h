@@ -11,6 +11,22 @@
 @class BSTimeIntervalView;
 @class BSSpeechLog;
 @class BSSpeechTypeSelectionViewControllerIOS;
+@class BSSpeechTimerViewControllerIOS;
+@class BSSpeechHistoryListViewControllerIOS;
+@class BSSpeechConfigViewControllerIOS;
+@class BSSettingsViewControllerIOS;
+@class BSSpeechTimerLogic;
+// ---
+
+@protocol BSSpeechTimerViewControllerDelegate <NSObject>
+
+
+-(BSSpeechHistoryListViewControllerIOS*) speechHistoryListViewController;
+-(BSSpeechConfigViewControllerIOS*) speechConfigViewController;
+-(BSSettingsViewControllerIOS*) settingsViewController;
+
+@end
+
 // ---
 
 @interface BSSpeechTimerViewControllerIOS : UIViewController
@@ -36,6 +52,8 @@
 
 @property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 
+@property (nonatomic,weak) id<BSSpeechTimerViewControllerDelegate> delegate;
+
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController;
 
 -(void) selectSpeechType:(id) sender;
@@ -47,4 +65,5 @@
 
 -(void) updateButtonTexts:(NSNotification*) notification;
 
+@property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 @end

@@ -23,12 +23,12 @@
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
-
+/*
 @property (nonatomic,strong,readonly) UIViewController* speechHistoryListViewController;
 
 @property (nonatomic,strong,readonly) UIViewController* speechConfigViewController;
 @property (nonatomic,strong,readonly) UIViewController* settingsViewController;
-
+*/
 @property (nonatomic,strong) UIPopoverController* activePopoverController;
 
 @property (nonatomic,strong) UIPopoverController* selectSpeechTypePopover;
@@ -264,6 +264,7 @@
 
 #pragma mark Properties
 
+/*
 @synthesize speechHistoryListViewController = _speechHistoryListViewController;
 
 -(UIViewController *)speechHistoryListViewController
@@ -297,6 +298,7 @@
     return _settingsViewController;
 }
 
+ */
 
 #pragma mark UIPopoverControllerDelegate
 
@@ -313,7 +315,7 @@
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.speechHistoryListViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate speechHistoryListViewController]];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -322,7 +324,7 @@
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.speechConfigViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate speechConfigViewController]];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -330,7 +332,7 @@
 
 -(void) onSettingsButton:(id) sender
 {
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:self.settingsViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate settingsViewController]];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -338,7 +340,6 @@
 
 -(void) selectSpeechType:(id) sender
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
     UIPopoverController* popover = [self newPopoverControllerWithContentViewController:selectionCtrl];
     self.selectSpeechTypePopover = popover;

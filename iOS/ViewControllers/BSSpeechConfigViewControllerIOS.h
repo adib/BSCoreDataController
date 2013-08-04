@@ -7,11 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
-
+// ---
+@class BSSpeechConfigLogic;
+//---
 @interface BSSpeechConfigViewControllerIOS : UITableViewController
 
 @property (nonatomic,strong) NSMutableArray* speechTypes;
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
+@property (nonatomic,weak) BSSpeechConfigLogic* speechConfigLogic;
 
 @end

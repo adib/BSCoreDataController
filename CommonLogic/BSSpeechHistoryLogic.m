@@ -170,7 +170,24 @@
     return _historyLabelDateFormatter;
 }
 
+#pragma mark State Restoration
+
+#if TARGET_OS_IPHONE
+
+- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    // TODO
+}
+
+- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    // TODO
+}
+
+#endif // TARGET_OS_IPHONE
+
 @end
+
 
 //
 NSString* const BSSpeechHistoryLogicTimerAddedNotification = @"BSSpeechHistoryLogicTimerAddedNotification";

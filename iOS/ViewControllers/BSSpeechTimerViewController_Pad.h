@@ -15,4 +15,5 @@
 @property (nonatomic,weak) UIButton* settingsButton;
 @property (nonatomic,weak) UIButton* oratorNameButton;
 
+
 @end

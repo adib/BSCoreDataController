@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "BSSpeechConfigLogic.h"
 #import "BSSpeechConfigViewControllerIOS.h"
 #import "BSSpeechType.h"
 #import "BSSpeechTypeCellViewIOS.h"
@@ -61,7 +62,9 @@
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
-    self.speechTypes = [BSSpeechType listInManagedObjectContext:self.managedObjectContext];
+    NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
+    BSDebugLog(@"managed object context: %@",objectContext);
+    self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
     
     self.navigationItem.rightBarButtonItem = self.editButtonItem;
 }
@@ -99,15 +102,28 @@
     }
 }
 
+-(void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super encodeRestorableStateWithCoder:coder];
+    [coder encodeObject:self.speechConfigLogic forKey:@"speechConfigLogic"];
+}
+
+-(void)decodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super decodeRestorableStateWithCoder:coder];
+    self.speechConfigLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
+}
+
 #pragma mark NSObject
 
+/*
 +(instancetype) new
 {
     BSSpeechConfigViewControllerIOS* ctrl = [[self alloc] init];
     ctrl.restorationClass = self;
     ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
-}
+}*/
 
 #pragma mark - Table View Delegate
 
@@ -213,7 +229,8 @@
     }
     else if (editingStyle == UITableViewCellEditingStyleInsert) {
         // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-        BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:self.managedObjectContext];
+        NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
+        BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:objectContext];
         speechType.itemOrder = @(row);
         [self showShowSpeechTypeEditForModel:speechType animated:YES];
         [[NSOperationQueue mainQueue] performSelector:@selector(addOperationWithBlock:) withObject:^{

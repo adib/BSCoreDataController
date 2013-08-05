@@ -7,7 +7,7 @@
 //
 
 #import <AudioToolbox/AudioToolbox.h>
-
+#import "SpeechTimerConstants.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
@@ -18,10 +18,11 @@
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
+#import "UIExtras.h"
 
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
-@interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate,UIViewControllerRestoration>
+@interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate>
 
 @property (nonatomic,strong) UIFont* timerControlFont;
 
@@ -197,6 +198,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
  */
 
+-(void) documentAvailable:(NSNotification*) notification
+{
+    // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
+}
+
 #pragma mark UIViewController
 
 
@@ -261,6 +267,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
+    [nc addObserver:self
+           selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
     
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
@@ -283,20 +291,20 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
     }
     if (_timerIndicatorYellowLabel) {
-        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorYellowLabelText"];
+        [coder encodeObject:_timerIndicatorYellowLabel.text forKey:@"timerIndicatorYellowLabelText"];
     }
     if (_timerIndicatorRedLabel) {
-        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorRedLabelText"];
+        [coder encodeObject:_timerIndicatorRedLabel.text forKey:@"timerIndicatorRedLabelText"];
     }
     if (_timeIntervalView) {
         [coder encodeDouble:_timeIntervalView.displayedTime forKey:@"timeIntervalViewDisplayedTime"];
         [coder encodeBool:_timeIntervalView.separatorDisplayed forKey:@"timeIntervalViewSeparatorDisplayed"];
     }
     if (_startButton) {
-        [coder encodeObject:_startButton.titleLabel.text forKey:@"startButtonTitle"];
+        [coder encodeButtonTitle:_startButton forKey:@"startButtonTitle"];
     }
     if (_stopButton) {
-        [coder encodeObject:_stopButton.titleLabel.text forKey:@"stopButtonTitle"];
+        [coder encodeButtonTitle:_stopButton  forKey:@"stopButtonTitle"];
     }
     if (_timerProgressView) {
         [coder encodeFloat:_timerProgressView.progress forKey:@"timerProgressViewProgress"];
@@ -304,6 +312,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (_timerProgressStopLabel) {
         [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
     }
+    
+    [coder encodeButtonTitle:_speechTypeSelectionButton forKey:@"speechTypeSelectionButtonTitle"];
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
@@ -324,10 +334,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _timeIntervalView.separatorDisplayed = [coder decodeBoolForKey:@"timeIntervalViewSeparatorDisplayed"];
     }
     if (_startButton) {
-        _startButton.titleLabel.text = [coder decodeObjectForKey:@"startButtonTitle"];
+        [coder decodeButtonTitle:_startButton forKey:@"startButtonTitle"];
     }
     if (_stopButton) {
-        _stopButton.titleLabel.text = [coder decodeObjectForKey:@"stopButtonTitle"];
+        [coder decodeButtonTitle:_stopButton forKey:@"stopButtonTitle"];
     }
     if (_timerProgressView) {
         _timerProgressView.progress = [coder decodeFloatForKey:@"timerProgressViewProgress"];
@@ -335,6 +345,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = [coder decodeObjectForKey:@"timerProgressStopLabelText"];
     }
+    [coder decodeButtonTitle:_speechTypeSelectionButton forKey:@"speechTypeSelectionButtonTitle"];
+}
+
+-(void)applicationFinishedRestoringState
+{
+    [super applicationFinishedRestoringState];
+    BSDebugLog(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 #pragma mark NSObject
@@ -559,15 +576,5 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 #pragma mark UIViewControllerRestoration
-
-+ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
-{
-    NSString* identifier = [identifierComponents lastObject];
-    Class cls = NSClassFromString(identifier);
-    if (cls) {
-        return [cls new];
-    }
-    return nil;
-}
 
 @end

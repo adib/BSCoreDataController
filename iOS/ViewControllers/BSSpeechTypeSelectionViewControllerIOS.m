@@ -186,6 +186,15 @@
     [self updateSpeechTypePickerSelectionAnimated:animated];
 }
 
+-(void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    NSString* oratorName = self.oratorNameTextField.text;
+    if (oratorName) {
+        self.selectedOratorName = oratorName;
+    }
+}
+
 #pragma mark NSObject
 
 

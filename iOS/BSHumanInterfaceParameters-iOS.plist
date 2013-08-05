@@ -29,7 +29,7 @@
 	<key>defaultExternalDisplayFontHeight</key>
 	<integer>60</integer>
 	<key>speechTypeSelectionButtonHeightMetric</key>
-	<integer>44</integer>
+	<integer>52</integer>
 	<key>speechTypeSelectionButtonHeightPriority</key>
 	<integer>515</integer>
 	<key>defaultButtonHorizontalGapMetric</key>

@@ -42,3 +42,69 @@
 @end
 
 #endif //TARGET_OS_IPHONE
+
+
+@implementation NSCoder (UIExtras)
+
+#if TARGET_OS_IPHONE
+
+-(void) encodeButtonTitle:(UIButton*) button forKey:(NSString*) key
+{
+    if(!button) {
+        return;
+    }
+    NSMutableDictionary* titles = [NSMutableDictionary new];
+    void(^encodeState)() = ^(UIControlState state) {
+        NSAttributedString* attributedString = [button attributedTitleForState:state];
+        if (attributedString) {
+            titles[@(state)] = attributedString;
+        } else {
+            NSString* str = [button titleForState:state];
+            if (str) {
+                titles[@(state)] = str;
+            }
+        }
+    };
+    
+    encodeState(UIControlStateNormal);
+    encodeState(UIControlStateHighlighted);
+    encodeState(UIControlStateDisabled);
+    encodeState(UIControlStateSelected);
+    NSDictionary* dict = @{
+                           @"titles":titles,
+                           @"numberOfLines" : @(button.titleLabel.numberOfLines)
+                           };
+    [self encodeObject:dict forKey:key];
+}
+
+
+-(void) decodeButtonTitle:(UIButton*) button forKey:(NSString*) key
+{
+    if(!button) {
+        return;
+    }
+    NSDictionary* dict = [self decodeObjectForKey:key];
+    if ([dict isKindOfClass:[NSDictionary class]]) {
+        button.titleLabel.numberOfLines = [dict[@"numberOfLines"] integerValue];
+
+        NSDictionary* titles = dict[@"titles"];
+        if ([titles isKindOfClass:[NSDictionary class]]) {
+            void(^decodeState)() = ^(UIControlState state) {
+                id obj = titles[@(state)];
+                if ([obj isKindOfClass:[NSAttributedString class]]) {
+                    [button setAttributedTitle:obj forState:state];
+                } else if([obj isKindOfClass:[NSString class]]) {
+                    [button setTitle:obj forState:state];
+                }
+            };
+            decodeState(UIControlStateSelected);
+            decodeState(UIControlStateHighlighted);
+            decodeState(UIControlStateDisabled);
+            decodeState(UIControlStateNormal);
+        }
+    }
+}
+#endif
+
+
+@end

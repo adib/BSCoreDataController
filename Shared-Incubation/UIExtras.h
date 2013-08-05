@@ -27,4 +27,14 @@
 -(void) presentPopoverFromSender:(id)sender  permittedArrowDirections:(UIPopoverArrowDirection)arrowDirections animated:(BOOL) animated;
 @end
 
+
 #endif //TARGET_OS_IPHONE
+
+@interface NSCoder (UIExtras)
+
+#if TARGET_OS_IPHONE
+-(void) encodeButtonTitle:(UIButton*) button forKey:(NSString*) key;
+-(void) decodeButtonTitle:(UIButton*) button forKey:(NSString*) key;
+#endif
+
+@end

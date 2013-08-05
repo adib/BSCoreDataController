@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "SpeechTimerConstants.h"
 #import "BSHumanInterfaceParameter+SpeechTimer.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
@@ -38,7 +39,7 @@ NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsView
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 @interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
-@property (nonatomic) BOOL willRestoreApplicationState;
+@property (nonatomic) BOOL restoringApplicationState;
 @property (nonatomic,strong) UIManagedDocument* document;
 // hosts windows that are not in the primary screen.
 @property (nonatomic,strong) NSMutableArray* externalWindows;
@@ -265,6 +266,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 break;
         }
         _speechConfigViewController.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
+        _speechConfigViewController.speechConfigLogic = [BSSpeechConfigLogic defaultInstance];
     }
     return _speechConfigViewController;
 }
@@ -284,7 +286,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 break;
         }
 
-        _settingsViewController.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
+        //_settingsViewController.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
+        _settingsViewController.restorationIdentifier = NSStringFromClass([_settingsViewController class]);
     }
     return _settingsViewController;
 }
@@ -298,11 +301,13 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [UIApplication registerObjectForStateRestoration:[BSSpeechConfigLogic defaultInstance] restorationIdentifier:@"defaultSpeechConfigLogic"];
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self autoCreateDocumentWithCompletionHandler:^{
-        NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
+        UIManagedDocument* document = self.document;
+        NSManagedObjectContext* managedObjectContext = document.managedObjectContext;
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
         [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
         [BSSpeechConfigLogic defaultInstance].managedObjectContext = managedObjectContext;
         [self setupUserInterface];
+        [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:document];
     }];
     return YES;
 }
@@ -352,8 +357,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
     // [[BSSpeechTimerLogic defaultInstance] decodeRestorableStateWithCoder:coder];
-    self.willRestoreApplicationState = YES;
-    return self.willRestoreApplicationState;
+    self.restoringApplicationState = YES;
+    return self.restoringApplicationState;
 }
 
 - (void)application:(UIApplication *)application willEncodeRestorableStateWithCoder:(NSCoder *)coder
@@ -379,6 +384,11 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         return self.speechConfigViewController;
     } else if([BSSettingsViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
         return self.settingsViewController;
+    }
+    
+    Class cls = NSClassFromString(restorationIdentifier);
+    if ([cls isSubclassOfClass:[UIViewController class]]) {
+        return [cls new];
     }
         
     

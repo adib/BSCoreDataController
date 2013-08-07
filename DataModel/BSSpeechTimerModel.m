@@ -369,6 +369,15 @@
     return [[self class] timeLabelFromTimeInterval:self.timeMarkStopValue];
 }
 
+
+#pragma mark NSManagedObject
+
+-(void)awakeFromInsert
+{
+    [super awakeFromInsert];
+    // default to 30 minutes hard stop time.
+    self.primitiveTimeMarkStopValue = 30 * 60;
+}
 @end
 
 

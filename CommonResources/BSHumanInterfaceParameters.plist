@@ -15,15 +15,15 @@
 	<key>timerIndicatorGreenBackgroundColor</key>
 	<string>#2ECC71</string>
 	<key>timerIndicatorDarkGreenBackgroundColor</key>
-	<string>#155d33</string>
+	<string>#155d3319</string>
 	<key>timerIndicatorYellowBackgroundColor</key>
 	<string>#F1C40F</string>
 	<key>timerIndicatorDarkYellowBackgroundColor</key>
-	<string>#584705</string>
+	<string>#58470519</string>
 	<key>timerIndicatorRedBackgroundColor</key>
 	<string>#E74C3C</string>
 	<key>timerIndicatorDarkRedBackgroundColor</key>
-	<string>#69231B</string>
+	<string>#69231B19</string>
 	<key>timerIndicatorGreenTextColor</key>
 	<string>#0D3A20</string>
 	<key>timerIndicatorYellowTextColor</key>

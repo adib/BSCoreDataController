@@ -37,9 +37,8 @@
 
 -(void)populateFromTimerModel:(BSSpeechTimerModel *)timerModel
 {
-    [super populateFromTimerModel:timerModel];
+    self.speechTypeLabel.text = timerModel.speechTypeName;
     self.speechStartTimeLabel.text = [[[self class] startTimeFormatter] stringFromDate:timerModel.startTime];
-    self.speechDurationLabel.text = timerModel.currentTimeLabel;
     if ([timerModel isKindOfClass:[BSSpeechLog class]]) {
         UIView* view = self.contentView;
         BSSpeechLog* log = (BSSpeechLog*) timerModel;
@@ -55,6 +54,54 @@
         }
         [self setNeedsUpdateConstraints];
         self.oratorNameLabel.text = oratorName.length > 0 ? oratorName : nil;
+    }
+    
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    switch (timerModel.currentTimeMark) {
+        case BSSpeechTimeMarkGreen:
+            self.speechDurationLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+            self.speechDurationLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
+            self.speechDurationLabel.text = timerModel.currentTimeLabel;
+            self.speechDurationLabel.numberOfLines = 1;
+            break;
+        case BSSpeechTimeMarkYellow:
+            self.speechDurationLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+            self.speechDurationLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
+            self.speechDurationLabel.text = timerModel.currentTimeLabel;
+            self.speechDurationLabel.numberOfLines = 1;
+            break;
+        case BSSpeechTimeMarkRed:
+            self.speechDurationLabel.textColor = params[@"timerIndicatorRedTextColor"];
+            self.speechDurationLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+            self.speechDurationLabel.text = timerModel.currentTimeLabel;
+            self.speechDurationLabel.numberOfLines = 1;
+            break;
+        case BSSpeechTimeMarkBlink:
+        case BSSpeechTimeMarkStop:
+            // set as red with an "overtimed" notice
+            self.speechDurationLabel.textColor = params[@"timerIndicatorRedTextColor"];
+            self.speechDurationLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+            {
+                NSDictionary* speechDurationLabelAttributes = @{
+                                                       NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline]
+                                                       };
+                NSMutableAttributedString* speechDurationText = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(timerModel.currentTimeLabel) attributes:speechDurationLabelAttributes];
+                NSDictionary* speechDurationSubtitleAttributes = @{
+                                                                NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline]
+                                                                };
+                NSAttributedString* speechDurationSubtitleText  = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",NSLocalizedString(@"overtimed", @"Time Duration Indicator")] attributes:speechDurationSubtitleAttributes];
+                [speechDurationText appendAttributedString:speechDurationSubtitleText];
+                self.speechDurationLabel.attributedText = speechDurationText;
+                self.speechDurationLabel.numberOfLines = 2;
+            }
+            break;
+        default:
+            // not green, set background as transparent
+            self.speechDurationLabel.textColor = params[@"defaultTextColor"];
+            self.speechDurationLabel.backgroundColor = [UIColor clearColor];
+            self.speechDurationLabel.text = timerModel.currentTimeLabel;
+            self.speechDurationLabel.numberOfLines = 1;
+            break;
     }
 }
 
@@ -123,8 +170,8 @@
 
     //
     // vertical layout
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechStartTimeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechStartTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechDurationLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
     NSMutableArray* oratorNamePresentConstraints = [NSMutableArray new];
     [oratorNamePresentConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameLabel]-0-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -136,8 +183,6 @@
     
     NSArray* oratorNameMissingConstraints = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings];
     self.oratorNameMissingConstraints = oratorNameMissingConstraints;
-    
-
 }
 
 
@@ -155,12 +200,15 @@
 -(UILabel *)speechDurationLabel
 {
     if (!_speechDurationLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
         _speechDurationLabel = [self newLabel];
         _speechDurationLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
         _speechDurationLabel.textAlignment = NSTextAlignmentCenter;
         _speechDurationLabel.numberOfLines = 1;
         _speechDurationLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
         _speechDurationLabel.adjustsFontSizeToFitWidth = YES;
+        _speechDurationLabel.layer.cornerRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
     }
     return _speechDurationLabel;
 }
@@ -170,7 +218,7 @@
     if (!_speechStartTimeLabel) {
         _speechStartTimeLabel = [self newLabel];
         _speechStartTimeLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
-        _speechDurationLabel.textAlignment = NSTextAlignmentCenter;
+        _speechStartTimeLabel.textAlignment = NSTextAlignmentCenter;
     }
     return _speechStartTimeLabel;
 }

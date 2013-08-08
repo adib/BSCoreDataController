@@ -67,7 +67,6 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     
-    
     // vertical layout
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[greenTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
     
@@ -78,7 +77,6 @@
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
-    
 }
 
 

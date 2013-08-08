@@ -15,7 +15,7 @@
 	<key>timerIndicatorLandscapeHeightPriority</key>
 	<integer>750</integer>
 	<key>timerIndicatorRoundedRectRadius</key>
-	<integer>32</integer>
+	<integer>8</integer>
 	<key>timerIndicatorCellRoundedRectRadius</key>
 	<integer>2</integer>
 	<key>timerControlFontHeight</key>

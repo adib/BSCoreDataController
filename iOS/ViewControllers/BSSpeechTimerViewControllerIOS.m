@@ -5,7 +5,7 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
-
+#import <QuartzCore/QuartzCore.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerLogic.h"
@@ -20,7 +20,8 @@
 #import "BSSpeechType.h"
 #import "UIExtras.h"
 
-const NSTimeInterval BSSpeechTimerTimeMarkBlinkInterval = 0.2;
+//const NSTimeInterval BSSpeechTimeMarkColorChangeAnimationInterval = 0.3;
+//const NSTimeInterval BSSpeechTimerTimeMarkBlinkInterval = 0.8;
 
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
@@ -31,6 +32,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 @property (nonatomic,weak) NSTimer* blinkTimer;
 
 @property (nonatomic) BOOL blinkActive;
+
 @end
 
 @implementation BSSpeechTimerViewControllerIOS {
@@ -186,43 +188,48 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     NSDictionary* userInfo = notification.userInfo;
     BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
     BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
-    switch (lastTimeMark) {
-        case BSSpeechTimeMarkGreen:
-            self.timerIndicatorGreenLabel.backgroundColor =  params[@"timerIndicatorDarkGreenBackgroundColor"];
-            break;
-        case BSSpeechTimeMarkYellow:
-            self.timerIndicatorYellowLabel.backgroundColor =  params[@"timerIndicatorDarkYellowBackgroundColor"];
-            break;
-
-        case BSSpeechTimeMarkRed:
-            self.timerIndicatorRedLabel.backgroundColor =  params[@"timerIndicatorDarkRedBackgroundColor"];
-            break;
-        case BSSpeechTimeMarkBlink:
-            [self.blinkTimer  invalidate];
-            self.blinkTimer = nil;
-            break;
-        default:
-            break;
-    }
-
-    switch (currentTimeMark) {
-        case BSSpeechTimeMarkGreen:
-            self.timerIndicatorGreenLabel.backgroundColor =  params[@"timerIndicatorGreenBackgroundColor"];
-            break;
-        case BSSpeechTimeMarkYellow:
-            self.timerIndicatorYellowLabel.backgroundColor =  params[@"timerIndicatorYellowBackgroundColor"];
-            break;
-            
-        case BSSpeechTimeMarkRed:
-            self.timerIndicatorRedLabel.backgroundColor =  params[@"timerIndicatorRedBackgroundColor"];
-            break;
-        case BSSpeechTimeMarkBlink:
-            self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:BSSpeechTimerTimeMarkBlinkInterval target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
-            break;
-        default:
-            break;
-    }
-
+    
+    //CIFiltera
+    [UIView animateWithDuration:[params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue] animations:^{
+        // update the background color of the layers and not the labels to make animations work.
+        // http://stackoverflow.com/questions/3762561/how-to-animate-the-background-color-of-a-uilabel
+        switch (lastTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink:
+                [self.blinkTimer  invalidate];
+                self.blinkTimer = nil;
+                break;
+            default:
+                break;
+        }
+        
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
+                break;
+                
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink:
+                self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+                break;
+            default:
+                break;
+        }
+    } completion:nil];
+    
 }
 
 
@@ -248,18 +255,20 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
-    if (self.blinkActive) {
-        self.timerIndicatorGreenLabel.backgroundColor =  params[@"timerIndicatorGreenBackgroundColor"];
-        self.timerIndicatorYellowLabel.backgroundColor =  params[@"timerIndicatorYellowBackgroundColor"];
-        self.timerIndicatorRedLabel.backgroundColor =  params[@"timerIndicatorRedBackgroundColor"];
-    } else {
-        // make it dark
-        self.timerIndicatorGreenLabel.backgroundColor =  params[@"timerIndicatorDarkGreenBackgroundColor"];
-        self.timerIndicatorYellowLabel.backgroundColor =  params[@"timerIndicatorDarkYellowBackgroundColor"];
-        self.timerIndicatorRedLabel.backgroundColor =  params[@"timerIndicatorDarkRedBackgroundColor"];
-
-    }
-    self.blinkActive = !self.blinkActive;
+    [UIView animateWithDuration:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 animations:^{
+        if (self.blinkActive) {
+            self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
+            self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
+            self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+        } else {
+            // make it dark
+            self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+            self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+            self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+        }
+    } completion:^(BOOL finished) {
+        self.blinkActive = !self.blinkActive;
+    }];
 }
 
 #pragma mark UIViewController
@@ -415,7 +424,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [coder decodeButtonTitle:_speechTypeSelectionButton forKey:@"speechTypeSelectionButtonTitle"];
     
     if ([coder decodeBoolForKey:@"blinkTimerActive"]) {
-        self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:BSSpeechTimerTimeMarkBlinkInterval target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue] target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
     }
     self.timerIndicatorGreenLabel.backgroundColor = [coder decodeObjectForKey:@"timerIndicatorGreenBackgroundColor"];
     self.timerIndicatorYellowLabel.backgroundColor = [coder decodeObjectForKey:@"timerIndicatorYellowBackgroundColor"];
@@ -541,7 +551,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorGreenLabel.backgroundColor = params[@"timerIndicatorDarkGreenBackgroundColor"];
+        _timerIndicatorGreenLabel.layer.backgroundColor = [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
         _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
     }
     return _timerIndicatorGreenLabel;
@@ -554,7 +564,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorYellowLabel.backgroundColor = params[@"timerIndicatorDarkYellowBackgroundColor"];
+        _timerIndicatorYellowLabel.layer.backgroundColor = [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
         _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
     }
     return _timerIndicatorYellowLabel;
@@ -567,7 +577,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorRedLabel.backgroundColor = params[@"timerIndicatorDarkRedBackgroundColor"];
+        _timerIndicatorRedLabel.layer.backgroundColor = [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
     }
     return _timerIndicatorRedLabel;

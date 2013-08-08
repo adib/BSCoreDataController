@@ -9,6 +9,7 @@
 #import "BSSpeechHistoryListViewControllerIOS.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechHistoryCellViewIOS.h"
+#import "SpeechTimerConstants.h"
 
 @interface BSSpeechHistoryListViewControllerIOS ()
 
@@ -17,6 +18,11 @@
 @implementation BSSpeechHistoryListViewControllerIOS
 
 -(void) timerAdded:(NSNotification*) notification
+{
+    [self.tableView reloadData];
+}
+
+-(void) documentAvailable:(NSNotification*) notification
 {
     [self.tableView reloadData];
 }
@@ -50,6 +56,7 @@
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicTimerAddedNotification object:self.speechHistoryLogic];
+    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning

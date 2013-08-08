@@ -517,6 +517,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     return _startButton;
 }
 
+
 -(UIButton *)stopButton
 {
     if (!_stopButton) {

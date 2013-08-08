@@ -7,6 +7,7 @@
 //
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic.h"
+#import "SpeechTimerConstants.h"
 
 @interface BSSpeechHistoryLogic ()
 
@@ -132,6 +133,13 @@
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
 }
 
+#pragma mark Notification Handlers
+
+-(void) documentAvailable:(NSNotification*) notification
+{
+    _historyLabels = nil;
+    _dailySpeechHistory = nil;
+}
 
 #pragma mark Property Access
 
@@ -186,6 +194,22 @@
 
 #endif // TARGET_OS_IPHONE
 
+#pragma mark NSObject
+
+-(id)init
+{
+    if((self = [super init])) {
+        
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+    }
+    return self;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
 @end
 
 

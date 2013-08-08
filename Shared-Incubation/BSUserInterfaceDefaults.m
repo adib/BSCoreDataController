@@ -105,11 +105,6 @@
     return self;
 }
 
-- (void)doesNotRecognizeSelector:(SEL)aSelector
-{
-    
-}
-
 @end
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSUserInterfaceDefaults)

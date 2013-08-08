@@ -116,8 +116,8 @@
             if (self.timeMarkRedValue > self.timeMarkBlinkValue) {
                 self.timeMarkBlink = self.timeMarkRed;
             }
-            if (self.timeMarkBlinkValue > self.timeMarkStopValue) {
-                self.timeMarkStop = self.timeMarkBlink;
+            if (self.timeMarkBlinkValue >= self.timeMarkStopValue) {
+                self.timeMarkStopValue = self.timeMarkBlinkValue + 5;
             }
         } else if (delta < 0) {
             // decrease in time

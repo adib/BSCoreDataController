@@ -10,6 +10,16 @@
 #import "BSSpeechHistoryCellViewIOS.h"
 #import "BSSpeechLog.h"
 
+@interface BSSpeechHistoryCellViewIOS ()
+
+@property (nonatomic,strong) NSLayoutConstraint* oratorNameConstraint;
+
+@property (nonatomic,strong) NSArray* oratorNamePresentConstraints;
+@property (nonatomic,strong) NSArray* oratorNameMissingConstraints;
+
+
+@end
+
 @implementation BSSpeechHistoryCellViewIOS
 
 +(NSDateFormatter*) startTimeFormatter
@@ -31,8 +41,20 @@
     self.speechStartTimeLabel.text = [[[self class] startTimeFormatter] stringFromDate:timerModel.startTime];
     self.speechDurationLabel.text = timerModel.currentTimeLabel;
     if ([timerModel isKindOfClass:[BSSpeechLog class]]) {
+        UIView* view = self.contentView;
         BSSpeechLog* log = (BSSpeechLog*) timerModel;
-        self.oratorNameLabel.text = log.oratorName;
+        NSString* oratorName = log.oratorName;
+        if (oratorName.length == 0) {
+            [view removeConstraints:self.oratorNamePresentConstraints];
+            [self.oratorNameLabel removeFromSuperview];
+            [view addConstraints:self.oratorNameMissingConstraints];
+        } else {
+            [view addSubview:self.oratorNameLabel];
+            [view removeConstraints:self.oratorNameMissingConstraints];
+            [view addConstraints:self.oratorNamePresentConstraints];
+        }
+        [self setNeedsUpdateConstraints];
+        self.oratorNameLabel.text = oratorName.length > 0 ? oratorName : nil;
     }
 }
 
@@ -73,17 +95,11 @@
 {
     UIView* view = self.contentView;
     UILabel* speechTypeLabel = self.speechTypeLabel;
-    UILabel* greenTimeLabel = self.greenTimeLabel;
-    UILabel* yellowTimeLabel = self.yellowTimeLabel;
-    UILabel* redTimeLabel = self.redTimeLabel;
     UILabel* oratorNameLabel = self.oratorNameLabel;
     UILabel* speechStartTimeLabel = self.speechStartTimeLabel;
     UILabel* speechDurationLabel = self.speechDurationLabel;
 
     [view addSubview:speechTypeLabel];
-    [view addSubview:greenTimeLabel];
-    [view addSubview:yellowTimeLabel];
-    [view addSubview:redTimeLabel];
     [view addSubview:oratorNameLabel];
     [view addSubview:speechStartTimeLabel];
     [view addSubview:speechDurationLabel];
@@ -93,7 +109,7 @@
     NSDictionary* layoutMetrics = [params layoutMetrics];
     
     // layout subviews
-    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(speechTypeLabel,greenTimeLabel,yellowTimeLabel,redTimeLabel,oratorNameLabel,speechStartTimeLabel,speechDurationLabel);
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(speechTypeLabel,oratorNameLabel,speechStartTimeLabel,speechDurationLabel);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
         if ([obj isKindOfClass:[UIView class]]) {
             obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -103,36 +119,24 @@
     //const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
     //
     // horizontal layout
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameLabel]->=defaultHorizontalGapMetric@defaultHorizontalGapPriority-[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]->=defaultHorizontalGapMetric@defaultHorizontalGapPriority-[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]-defaultHorizontalGapMetric@defaultHorizontalGapPriority-[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechStartTimeLabel]-[speechTypeLabel]->=defaultHorizontalGapMetric@defaultHorizontalGapPriority-[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
-    // speech start time label
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechStartTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:speechDurationLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechStartTimeLabel attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:speechDurationLabel attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
-
-    
+    //
     // vertical layout
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[greenTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
-    
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechDurationLabel]-[speechStartTimeLabel]" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechStartTimeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechDurationLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:greenTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.3f constant:0]];
+    NSMutableArray* oratorNamePresentConstraints = [NSMutableArray new];
+    [oratorNamePresentConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameLabel]-0-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:[params[@"speechHistoryOratorNameHeightMultiplier"] floatValue] constant:0]];
+    [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
+    [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
+    self.oratorNamePresentConstraints = oratorNamePresentConstraints;
+    [view addConstraints:oratorNamePresentConstraints];
     
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    NSArray* oratorNameMissingConstraints = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings];
+    self.oratorNameMissingConstraints = oratorNameMissingConstraints;
     
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
-
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechStartTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechStartTimeLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
-
-    //[view addConstraint:[NSLayoutConstraint constraintWithItem:speechStartTimeLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
-    //[view addConstraint:[NSLayoutConstraint constraintWithItem:speechDurationLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
 
 }
 

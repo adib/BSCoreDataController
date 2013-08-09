@@ -20,7 +20,10 @@
 
 @property (nonatomic,readonly) NSArray* speechTypeList;
 @property (nonatomic,strong) NSArray* oratorNameLookup;
-@property (nonatomic,readonly) ABAddressBookRef addressBook;
+@property (nonatomic) ABAddressBookRef addressBook;
+
+
+@property (nonatomic) BOOL requestingAddressBookAuth;
 
 @end
 
@@ -30,43 +33,57 @@
 
 -(void) updateLookup
 {
-    // looks like this doesn't work yet for iOS 7. Even getting a list of all people doesn't return anything
-	NSString* searchString = [NSString stringWithFormat:@"*%@*",self.oratorNameTextField.text];
-    //NSString* searchString = [self.oratorNameTextField.text copy];
-
-    BSDebugLog(@"Searching for: %@",searchString);
-
-    // looks like this doesn't work in the Simulator for iOS 7
-    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
-        CFErrorRef addressBookError = NULL;
-        CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
-        //CFTypeRef addressBook = ABAddressBookCreate();
+    if (self.requestingAddressBookAuth) {
+        return;
+    }
+    NSString* searchString = [self.oratorNameTextField.text copy];
+    CFErrorRef addressBookError = NULL;
+    CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
+    
+    void (^performLookup)() = ^{
+        BSDebugLog(@"Searching for: %@",searchString);
         
         if (addressBookError) {
             BSDebugLog(@"Address book error: %@",(__bridge id) addressBookError);
         }
         if (addressBook) {
-
-            //NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook,(__bridge CFStringRef) searchString));
-            NSArray* people = CFBridgingRelease(ABAddressBookCopyArrayOfAllPeople(addressBook));
-            BSDebugLog(@"Searched for: '%@' found %d records",searchString,people.count);
-            NSMutableArray* result = [NSMutableArray arrayWithCapacity:people.count];
-            for (id person in people) {
-                ABRecordID recordID = ABRecordGetRecordID((__bridge CFTypeRef)person);
-                if (recordID != kABRecordInvalidID) {
-                    [result addObject:@(recordID)];
-                }
-            }
-            
-            CFRelease(addressBook);
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                if (result.count > 0) {
-                    self.oratorNameLookup = result;
-                    [self.oratorNameSelectionTableView reloadData];
-                }
+            [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+                NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook, (__bridge  CFStringRef)searchString));
+                BSDebugLog(@"Searched for: '%@' found %d records",searchString,people.count);
+                
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    if (people.count > 0) {
+                        self.addressBook = addressBook;
+                        self.oratorNameLookup = people;
+                        [self.oratorNameSelectionTableView reloadData];
+                    }
+                    CFRelease(addressBook);
+                }];
             }];
         }
-    }];
+    };
+    ABAuthorizationStatus status = ABAddressBookGetAuthorizationStatus();
+    if (status == kABAuthorizationStatusNotDetermined) {
+        self.requestingAddressBookAuth = YES;
+        ABAddressBookRequestAccessWithCompletion(addressBook,^(bool granted,CFErrorRef addressBookError) {
+            if (addressBookError) {
+                BSErrorLog(@"error requesting address book: %@",(__bridge id)addressBookError);
+            }
+            if (granted) {
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    self.requestingAddressBookAuth = NO;
+                    performLookup();
+                }];
+            } else {
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    self.requestingAddressBookAuth = NO;
+                }];
+                CFRelease(addressBook);
+            }
+        });
+    } else {
+        performLookup();
+    }
 }
 
 
@@ -208,9 +225,7 @@
 
 -(void)dealloc
 {
-    if (_addressBook) {
-        CFRelease(_addressBook); _addressBook = NULL;
-    }
+    self.addressBook = NULL;
 }
 
 #pragma mark Property Access
@@ -228,14 +243,16 @@
     return _speechTypeList;
 }
 
-@synthesize addressBook = _addressBook;
+#pragma mark PropertyAccess
 
--(ABAddressBookRef)addressBook
+-(void)setAddressBook:(ABAddressBookRef)addressBook
 {
-    if (!_addressBook) {
-        _addressBook = ABAddressBookCreateWithOptions(NULL, NULL);
+    if (_addressBook != addressBook) {
+        if (_addressBook) {
+            CFRelease(_addressBook);
+        }
+        _addressBook = addressBook ? CFRetain(addressBook) : NULL;
     }
-    return _addressBook;
 }
 
 #pragma mark UIPickerViewDataSource
@@ -275,8 +292,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     NSString* const nameLookupCellID = @"nameLookupCell";
-    NSNumber* recordID = self.oratorNameLookup[indexPath.row];
-    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID intValue]);
+    ABRecordRef person = (__bridge CFTypeRef) self.oratorNameLookup[indexPath.row];
     if (person) {
         NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:nameLookupCellID];
@@ -294,14 +310,13 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSNumber* recordID = self.oratorNameLookup[indexPath.row];
-    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
-    
+    ABRecordRef person = (__bridge CFTypeRef) self.oratorNameLookup[indexPath.row];
     if (person) {
         NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
         self.oratorNameTextField.text = displayName;
+        self.selectedOratorName = displayName;
         // we're selecting a phonebook record.
-        self.selectedOratorRecordID = [recordID integerValue];
+        self.selectedOratorRecordID = ABRecordGetRecordID(person);
 
         // make sure the phonebook record is not cleared by [self updateOratorSuggestions:]
         _previousOratorText = displayName;

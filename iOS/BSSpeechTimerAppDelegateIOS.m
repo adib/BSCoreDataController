@@ -36,6 +36,10 @@ NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpe
 NSString* const BSSpeechConfigViewControllerRestorationIdentifier = @"BSSpeechConfigViewControllerRestorationIdentifier";
 NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsViewControllerRestorationIdentifier";
 
+NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier = @"BSSpeechHistoryNavigationControllerRestorationIdentifier";
+NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier = @"BSSpeechConfigNavigationControllerRestorationIdentifier";
+NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettingsNavigationControllerRestorationIdentifier";
+
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 @interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
@@ -48,6 +52,11 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @property (nonatomic,strong,readonly) BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController;
 @property (nonatomic,strong,readonly) BSSpeechConfigViewControllerIOS* speechConfigViewController;
 @property (nonatomic,strong,readonly) BSSettingsViewControllerIOS* settingsViewController;
+
+@property (nonatomic,strong,readonly) UITabBarController* mainTabBarController;
+@property (nonatomic,strong,readonly) UINavigationController* speechHistoryNavigationController;
+@property (nonatomic,strong,readonly) UINavigationController* speechConfigNavigationController;
+@property (nonatomic,strong,readonly) UINavigationController* settingsNavigationController;
 
 @end
 
@@ -84,36 +93,12 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 -(void) setupUserInterface
 {    
     const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
-    NSManagedObjectContext* managedObjectContext = self.document.managedObjectContext;
     UIViewController* rootViewController = nil;
     if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
         BSSpeechTimerViewControllerIOS* ctrl = self.speechTimerViewController;
         rootViewController = ctrl;
     } else {
-        // iPhone UI
-        UIViewController* (^newTab)() = ^(UIViewController* rootCtrl,NSString* tabBarTitle) {
-            UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootCtrl];
-            navCtrl.tabBarItem.title = tabBarTitle;
-            rootCtrl.title = tabBarTitle;
-            return navCtrl;
-        };
-        BSSpeechTimerViewControllerIOS* timerCtrl = self.speechTimerViewController;
-        
-        BSSpeechHistoryListViewControllerIOS* historyCtrl = self.speechHistoryListViewController;
-        BSSpeechConfigViewControllerIOS* configCtrl = self.speechConfigViewController;
-        // configCtrl.managedObjectContext = managedObjectContext;
-        
-        UITabBarController* tabBarController = [UITabBarController new];
-        tabBarController.restorationIdentifier = BSMainTabBarController;
-        tabBarController.viewControllers = @[
-                                             timerCtrl,
-                                             newTab(historyCtrl,NSLocalizedString(@"Speech History",@"Tab Bar Item")),
-                                             newTab(configCtrl,NSLocalizedString(@"Speech Types",@"Tab Bar Item")),
-                                             newTab([BSSettingsViewController_Phone new],NSLocalizedString(@"Settings",@"Tab Bar Item")),
-                                             
-                                             //[[UINavigationController alloc] initWithRootViewController:[BSSpeechConfigViewController_Phone new]]
-                                             ];
-        rootViewController = tabBarController;
+        rootViewController = self.mainTabBarController;
     }
     self.window.rootViewController = rootViewController;
     [self setupScreenConnectionNotificationHandlers];
@@ -245,6 +230,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 _speechHistoryListViewController = [BSSpeechHistoryListViewController_Phone new];
                 break;
         }
+        _speechHistoryListViewController.title = NSLocalizedString(@"Speech History",@"Tab Bar Item");
         _speechHistoryListViewController.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
         _speechHistoryListViewController.speechHistoryLogic = [BSSpeechHistoryLogic defaultInstance];
     }
@@ -265,6 +251,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 _speechConfigViewController = [BSSpeechConfigViewController_Phone new];
                 break;
         }
+        _speechConfigViewController.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
         _speechConfigViewController.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
         _speechConfigViewController.speechConfigLogic = [BSSpeechConfigLogic defaultInstance];
     }
@@ -285,13 +272,66 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 _settingsViewController = [BSSettingsViewController_Phone new];
                 break;
         }
-
-        //_settingsViewController.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
-        _settingsViewController.restorationIdentifier = NSStringFromClass([_settingsViewController class]);
+        _settingsViewController.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
+        _settingsViewController.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
     }
     return _settingsViewController;
 }
 
+
+@synthesize mainTabBarController = _mainTabBarController;
+
+-(UITabBarController *)mainTabBarController
+{
+    if (!_mainTabBarController) {
+        UITabBarController* tabBarController = [UITabBarController new];
+        tabBarController.restorationIdentifier = BSMainTabBarController;
+        tabBarController.viewControllers = @[
+                                             self.speechTimerViewController,
+                                             self.speechHistoryNavigationController,
+                                             self.speechConfigNavigationController,
+                                             self.settingsNavigationController
+                                             ];
+        _mainTabBarController = tabBarController;
+    }
+    return _mainTabBarController;
+}
+
+@synthesize speechHistoryNavigationController = _speechHistoryNavigationController;
+
+-(UINavigationController *)speechHistoryNavigationController
+{
+    if (!_speechHistoryNavigationController) {
+        _speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:self.speechHistoryListViewController];
+        _speechHistoryNavigationController.tabBarItem.title = self.speechHistoryListViewController.title;
+        _speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
+    }
+    return _speechHistoryNavigationController;
+}
+
+@synthesize speechConfigNavigationController = _speechConfigNavigationController;
+
+-(UINavigationController *)speechConfigNavigationController
+{
+    if (!_speechConfigNavigationController) {
+        _speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:self.speechConfigViewController];
+        _speechConfigNavigationController.tabBarItem.title = self.speechConfigViewController.title;
+        _speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
+    }
+    return _speechConfigNavigationController;
+}
+
+@synthesize settingsNavigationController = _settingsNavigationController;
+
+-(UINavigationController *)settingsNavigationController
+{
+    if (!_settingsNavigationController) {
+        _settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:self.settingsViewController];
+        _settingsNavigationController.tabBarItem.title = self.settingsViewController.title;
+        _settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
+    }
+    return _settingsNavigationController;
+}
 #pragma mark UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -306,9 +346,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
         [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
         [BSSpeechConfigLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [self setupUserInterface];
         [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:document];
     }];
+    [self setupUserInterface];
     return YES;
 }
 
@@ -371,6 +411,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     
 }
 
+
 - (UIViewController *)application:(UIApplication *)application viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
 {
     BSDebugLog(@"restorationIdentifierPath: %@",identifierComponents);
@@ -384,6 +425,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         return self.speechConfigViewController;
     } else if([BSSettingsViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
         return self.settingsViewController;
+    } else if([BSMainTabBarController isEqualToString:restorationIdentifier]) {
+        return self.mainTabBarController;
+    } else if([BSSpeechHistoryNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
+        return self.speechHistoryNavigationController;
+    } else if([BSSpeechConfigNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
+        return self.speechConfigNavigationController;
+    } else if([BSSettingsNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
+        return self.settingsNavigationController;
     }
     
     Class cls = NSClassFromString(restorationIdentifier);

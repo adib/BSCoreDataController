@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "SpeechTimerConstants.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechConfigViewControllerIOS.h"
 #import "BSSpeechType.h"
@@ -37,6 +38,16 @@
     [self.navigationController pushViewController:ctrl animated:animated];
 }
 
+#pragma mark Notification Handlers
+
+-(void) documentAvailable:(NSNotification*) notification
+{
+    NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
+    if (objectContext) {
+        self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
+        [self.tableView reloadData];
+    }
+}
 
 #pragma mark UITableViewController
 
@@ -64,9 +75,13 @@
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
     BSDebugLog(@"managed object context: %@",objectContext);
-    self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
+    if (objectContext) {
+        self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
+    }
     
     self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -320,16 +335,5 @@
  */
 
 #pragma mark UIViewControllerRestoration
-
-+ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
-{
-    NSString* identifier = [identifierComponents lastObject];
-    Class cls = NSClassFromString(identifier);
-    if (cls) {
-        return [cls new];
-    }
-    return nil;
-}
-
 
 @end

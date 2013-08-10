@@ -7,10 +7,50 @@
 //
 
 #import "BSSettingsViewControllerIOS.h"
+#import "SpeechTimerConstants.h"
+enum {
+    BSSettingsViewControllerSectionAlert,
+    BSSettingsViewControllerSectionPurchases,
+    BSSettingsViewControllerSectionInfo,
+    BSSettingsViewControllerSectionEnd
+};
+
+enum {
+    BSSettingsViewControllerSectionAlertTimeMarkVibrate,
+    BSSettingsViewControllerSectionAlertRedLightSound,
+    BSSettingsViewControllerSectionAlertBlinkSound,
+    BSSettingsViewControllerSectionAlertLiftToFlag,
+    BSSettingsViewControllerSectionAlertEnd
+};
+
+enum {
+    BSSettingsViewControllerSectionPurchasesRestore,
+    BSSettingsViewControllerSectionPurchasesUpgradePro,
+    BSSettingsViewControllerSectionPurchasesEnd
+};
+
+enum {
+    BSSettingsViewControllerSectionInfoTips,
+    BSSettingsViewControllerSectionInfoAbout,
+    BSSettingsViewControllerSectionInfoMoreApplications,
+    BSSettingsViewControllerSectionInfoEnd
+};
+
+
+enum {
+    BSSettingsViewControllerViewTagNone,
+    BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch,
+    BSSettingsViewControllerViewTagRedLightSound,
+    BSSettingsViewControllerViewTagBlinkSound,
+    BSSettingsViewControllerViewTagLiftToFlag
+};
+
+
 
 @interface BSSettingsViewControllerIOS ()
 
 @end
+
 
 @implementation BSSettingsViewControllerIOS
 
@@ -40,25 +80,133 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-#warning Potentially incomplete method implementation.
-    // Return the number of sections.
-    return 0;
+    return BSSettingsViewControllerSectionEnd;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-#warning Incomplete method implementation.
-    // Return the number of rows in the section.
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert:
+            return BSSettingsViewControllerSectionAlertEnd;
+            break;
+        case BSSettingsViewControllerSectionPurchases:
+            return BSSettingsViewControllerSectionPurchasesEnd;
+            break;
+        case BSSettingsViewControllerSectionInfo:
+            return BSSettingsViewControllerSectionInfoEnd;
+            break;
+            
+    }
     return 0;
 }
 
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
+{
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert:
+            return NSLocalizedString(@"Alerts", @"Cell Header");
+            break;
+        case BSSettingsViewControllerSectionPurchases:
+            return NSLocalizedString(@"Purchases",@"Cell Header");
+            break;
+        case BSSettingsViewControllerSectionInfo:
+            return NSLocalizedString(@"Info",@"Cell Header");
+            break;
+    }
+    return nil;
+}
+
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    static NSString *CellIdentifier = @"Cell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
-    
-    // Configure the cell...
-    
+    UITableViewCell *cell;
+    const NSInteger section = [indexPath section];
+    const NSInteger row = [indexPath row];
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert: {
+            cell = [tableView dequeueReusableCellWithIdentifier:@"switchCell"];
+            UISwitch* switchView;
+            if (!cell) {
+                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"switchCell"];
+                //
+                switchView = [[UISwitch alloc] initWithFrame:CGRectZero];
+                [switchView addTarget:self
+                               action:@selector(switchValueChanged:) forControlEvents:UIControlEventValueChanged];
+                cell.accessoryView = switchView;
+                cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+                cell.detailTextLabel.numberOfLines = 0;
+                cell.detailTextLabel.minimumScaleFactor = 0.6f;
+            } else {
+                switchView =  (UISwitch*) cell.accessoryView;
+            }
+            
+            switch (row) {
+                case BSSettingsViewControllerSectionAlertTimeMarkVibrate:
+                    switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
+                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate]];
+                    cell.textLabel.text = NSLocalizedString(@"Time Mark Sound/Vibrate", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Plays an alert sound (or vibrate) when the time mark changes into green or from green to yellow.", @"Cell Text");
+                    break;
+                case BSSettingsViewControllerSectionAlertRedLightSound:
+                    switchView.tag = BSSettingsViewControllerViewTagRedLightSound;
+                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertRedLightSound]];
+                    cell.textLabel.text = NSLocalizedString(@"Alert on Red", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Plays a louder alert sound (or vibrate) when the red time mark activates.", @"Cell Text");
+                    break;
+                case BSSettingsViewControllerSectionAlertBlinkSound:
+                    switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
+                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertBlinkSound]];
+                    cell.textLabel.text = NSLocalizedString(@"Alert on Blink", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Plays a warning sound (or vibrate) when the speech lasts longer than the allowed time.", @"Cell Text");
+                    break;
+                case BSSettingsViewControllerSectionAlertLiftToFlag:
+                    switchView.tag = BSSettingsViewControllerViewTagLiftToFlag;
+                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag]];
+                    cell.textLabel.text = NSLocalizedString(@"Lift to Flag", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Colors the entire screen as according to the current time mark when the device is raised upright.", @"Cell Text");
+                    break;
+            }
+        }   break;
+        case BSSettingsViewControllerSectionPurchases: {
+            cell = [tableView dequeueReusableCellWithIdentifier:@"detailActionCell"];
+            if (!cell) {
+                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"detailActionCell"];
+                cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+                cell.detailTextLabel.numberOfLines = 0;
+                cell.detailTextLabel.minimumScaleFactor = 0.6f;
+            }
+            switch (row) {
+                case BSSettingsViewControllerSectionPurchasesRestore:
+                    cell.textLabel.text = NSLocalizedString(@"Restore Purchases", @"Action");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Validates your current in-app purchases and re-activates features that you have purchased.", @"Action Detail");
+                    break;
+                case BSSettingsViewControllerSectionPurchasesUpgradePro:
+                    cell.textLabel.text = NSLocalizedString(@"Upgrade to Pro", @"Action");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values.", @"Action Detail");
+                    break;
+            }
+            
+        }   break;
+        case BSSettingsViewControllerSectionInfo:
+            cell = [tableView dequeueReusableCellWithIdentifier:@"actionCell"];
+            if (!cell) {
+                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"actionCell"];
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            }
+            switch (row) {
+                case BSSettingsViewControllerSectionInfoTips:
+                    cell.textLabel.text = NSLocalizedString(@"Tips",@"Action");
+                    break;
+                case BSSettingsViewControllerSectionInfoAbout:
+                    cell.textLabel.text = NSLocalizedString(@"About Speech Timer",@"Action");
+                    break;
+                case BSSettingsViewControllerSectionInfoMoreApplications:
+                    cell.textLabel.text = NSLocalizedString(@"More Applications",@"Action");
+                    break;
+            }
+            break;
+    }
     return cell;
 }
 
@@ -100,7 +248,65 @@
     return YES;
 }
 */
+#pragma mark Table View Delegate
 
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    const NSInteger section = [indexPath section];
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert:
+        case BSSettingsViewControllerSectionPurchases:
+            return 68;
+            
+        default:
+            break;
+    }
+    return 44;
+}
+
+
+- (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    const NSInteger section = [indexPath section];
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert:
+            return nil;
+            break;
+    }
+    return indexPath;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    const NSInteger section = [indexPath section];
+    const NSInteger row = [indexPath row];
+    switch (section) {
+        case BSSettingsViewControllerSectionPurchases:
+        // todo: show purchases
+            switch (row) {
+                case BSSettingsViewControllerSectionPurchasesRestore:
+                    
+                    break;
+                case BSSettingsViewControllerSectionPurchasesUpgradePro:
+                    
+                    break;
+            }
+            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        break;
+        case BSSettingsViewControllerSectionInfo:
+            // todo: show view controllers
+            switch (row) {
+                case BSSettingsViewControllerSectionInfoTips:
+                    break;
+                case BSSettingsViewControllerSectionInfoAbout:
+                    break;
+                case BSSettingsViewControllerSectionInfoMoreApplications:
+                    break;
+            }
+            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        break;
+    }
+}
 /*
 #pragma mark - Navigation
 
@@ -112,5 +318,30 @@
 }
 
  */
+
+#pragma mark Action Handlers
+
+-(void) switchValueChanged:(id) sender
+{
+    if ([sender isKindOfClass:[UISwitch class]]) {
+        NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+
+        UISwitch* switchView = sender;
+        switch (switchView.tag) {
+            case BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch:
+                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate];
+                break;
+            case BSSettingsViewControllerViewTagRedLightSound:
+                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertRedLightSound];
+                break;
+            case BSSettingsViewControllerViewTagBlinkSound:
+                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertBlinkSound];
+                break;
+            case BSSettingsViewControllerViewTagLiftToFlag:
+                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
+                break;
+        }
+    }
+}
 
 @end

@@ -14,3 +14,5 @@ NSString* const BSSpeechTimerPrefKeyAlertTimeMarkVibrate = @"BSSpeechTimerPrefKe
 NSString* const BSSpeechTimerPrefKeyAlertRedLightSound = @"BSSpeechTimerPrefKeyAlertRedLightSound";
 NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";
 NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"BSSpeechTimerPrefKeyAlertLiftToFlag";
+
+NSString* const BSAppDisplayName = @"BSAppDisplayName";

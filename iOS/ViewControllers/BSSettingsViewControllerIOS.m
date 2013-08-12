@@ -31,8 +31,8 @@ enum {
 
 enum {
     BSSettingsViewControllerSectionInfoTips,
-    BSSettingsViewControllerSectionInfoAbout,
     BSSettingsViewControllerSectionInfoMoreApplications,
+    BSSettingsViewControllerSectionInfoAbout,
     BSSettingsViewControllerSectionInfoEnd
 };
 
@@ -119,27 +119,72 @@ enum {
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    UITableViewCell *cell;
     const NSInteger section = [indexPath section];
     const NSInteger row = [indexPath row];
     NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    
+    UITableViewCell* (^switchCell)() = ^{
+        NSString* const cellID = @"switchCell";
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
+            //
+            UISwitch* switchView = [[UISwitch alloc] initWithFrame:CGRectZero];
+            [switchView addTarget:self
+                           action:@selector(switchValueChanged:) forControlEvents:UIControlEventValueChanged];
+            cell.accessoryView = switchView;
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.detailTextLabel.numberOfLines = 0;
+            cell.detailTextLabel.minimumScaleFactor = 0.6f;
+        }
+        return cell;
+    };
+    
+    // Cell with subtitle text that takes action when tapped, no disclosure indicator
+    UITableViewCell* (^detailActionCell)() = ^{
+        NSString* const cellID = @"detailActionCell";
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
+            cell.textLabel.textColor = tableView.tintColor;
+            cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.detailTextLabel.numberOfLines = 0;
+            cell.detailTextLabel.minimumScaleFactor = 0.6f;
+        }
+        return cell;
+    };
+    
+    // Cell with single-line text and disclosure indicator
+    UITableViewCell* (^simpleDisclosureCell)() = ^{
+        NSString* const cellID = @"simpleDisclosureCell";
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellID];
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        }
+        return cell;
+    };
+    
+    // Cell with subtitle and no disclosure indicator and does not respond to taps.
+    UITableViewCell* (^detailInfoCell)() = ^{
+        NSString* const cellID = @"detailInfoCell";
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.detailTextLabel.numberOfLines = 0;
+            cell.detailTextLabel.minimumScaleFactor = 0.6f;
+        }
+        return cell;
+    };
+
+    UITableViewCell *cell;
     switch (section) {
         case BSSettingsViewControllerSectionAlert: {
-            cell = [tableView dequeueReusableCellWithIdentifier:@"switchCell"];
-            UISwitch* switchView;
-            if (!cell) {
-                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"switchCell"];
-                //
-                switchView = [[UISwitch alloc] initWithFrame:CGRectZero];
-                [switchView addTarget:self
-                               action:@selector(switchValueChanged:) forControlEvents:UIControlEventValueChanged];
-                cell.accessoryView = switchView;
-                cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
-                cell.detailTextLabel.numberOfLines = 0;
-                cell.detailTextLabel.minimumScaleFactor = 0.6f;
-            } else {
-                switchView =  (UISwitch*) cell.accessoryView;
-            }
+            cell = switchCell();
+            UISwitch* switchView = (UISwitch*) cell.accessoryView;
             
             switch (row) {
                 case BSSettingsViewControllerSectionAlertTimeMarkVibrate:
@@ -169,13 +214,7 @@ enum {
             }
         }   break;
         case BSSettingsViewControllerSectionPurchases: {
-            cell = [tableView dequeueReusableCellWithIdentifier:@"detailActionCell"];
-            if (!cell) {
-                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:@"detailActionCell"];
-                cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
-                cell.detailTextLabel.numberOfLines = 0;
-                cell.detailTextLabel.minimumScaleFactor = 0.6f;
-            }
+            cell = detailActionCell();
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
                     cell.textLabel.text = NSLocalizedString(@"Restore Purchases", @"Action");
@@ -189,19 +228,25 @@ enum {
             
         }   break;
         case BSSettingsViewControllerSectionInfo:
-            cell = [tableView dequeueReusableCellWithIdentifier:@"actionCell"];
-            if (!cell) {
-                cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"actionCell"];
-                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-            }
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
+                    cell = simpleDisclosureCell();
                     cell.textLabel.text = NSLocalizedString(@"Tips",@"Action");
                     break;
-                case BSSettingsViewControllerSectionInfoAbout:
-                    cell.textLabel.text = NSLocalizedString(@"About Speech Timer",@"Action");
-                    break;
+                case BSSettingsViewControllerSectionInfoAbout: {
+                    cell = detailInfoCell();
+
+                    
+                    NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
+                    // TODO: choose a smaller image instead of the primary icon.
+                    cell.imageView.image = [UIImage imageNamed:[infoDictionary[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconFiles"] firstObject]];
+                    // setting corner radius here has no effect.
+                    //cell.imageView.layer.cornerRadius = 2;
+                    cell.textLabel.text = infoDictionary[BSAppDisplayName];
+                    cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Version %@ (%@)", @"Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
+                }   break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
+                    cell = simpleDisclosureCell();
                     cell.textLabel.text = NSLocalizedString(@"More Applications",@"Action");
                     break;
             }

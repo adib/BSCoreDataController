@@ -13,3 +13,4 @@ extern NSString* const BSSpeechTimerPrefKeyAlertTimeMarkVibrate;
 extern NSString* const BSSpeechTimerPrefKeyAlertRedLightSound;
 extern NSString* const BSSpeechTimerPrefKeyAlertBlinkSound;
 extern NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag;
+extern NSString* const BSAppDisplayName;

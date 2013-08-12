@@ -156,12 +156,12 @@ enum {
     };
     
     // Cell with single-line text and disclosure indicator
-    UITableViewCell* (^simpleDisclosureCell)() = ^{
-        NSString* const cellID = @"simpleDisclosureCell";
+    UITableViewCell* (^simpleActionCell)() = ^{
+        NSString* const cellID = @"simpleActionCell";
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellID];
-            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            cell.textLabel.textColor = tableView.tintColor;
         }
         return cell;
     };
@@ -230,7 +230,7 @@ enum {
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
-                    cell = simpleDisclosureCell();
+                    cell = simpleActionCell();
                     cell.textLabel.text = NSLocalizedString(@"Tips",@"Action");
                     break;
                 case BSSettingsViewControllerSectionInfoAbout: {
@@ -246,7 +246,7 @@ enum {
                     cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Version %@ (%@)", @"Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
                 }   break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
-                    cell = simpleDisclosureCell();
+                    cell = simpleActionCell();
                     cell.textLabel.text = NSLocalizedString(@"More Applications",@"Action");
                     break;
             }
@@ -321,8 +321,16 @@ enum {
     return indexPath;
 }
 
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    void(^openWeb)() = ^(NSString* baseString) {
+        NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
+        NSString* appNameEscaped=[infoDictionary[BSAppDisplayName] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
+        NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
+        NSString* url = [NSString stringWithFormat:@"%@?utm_campaign=Application&utm_source=%@&utm_medium=Application&utm_content=%@-%@&utm_term=MoreApplications",baseString,appNameEscaped,appNameEscaped,appVersionEscaped];
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:url]];
+    };
     const NSInteger section = [indexPath section];
     const NSInteger row = [indexPath row];
     switch (section) {
@@ -330,28 +338,26 @@ enum {
         // todo: show purchases
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
-                    
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];
         break;
         case BSSettingsViewControllerSectionInfo:
-            // todo: show view controllers
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
-                    break;
-                case BSSettingsViewControllerSectionInfoAbout:
+                    openWeb(@"http://basilsalad.com/ios/speech-timer/tips/");
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
+                    openWeb(@"http://basilsalad.com/mobile/");
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];
         break;
     }
 }
+
 /*
 #pragma mark - Navigation
 
@@ -361,7 +367,6 @@ enum {
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
 }
-
  */
 
 #pragma mark Action Handlers

@@ -225,6 +225,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             case BSSpeechTimeMarkBlink:
                 self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
                 break;
+            case BSSpeechTimeMarkNone:
+            case BSSpeechTimeMarkStarted:
+                // reset
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
             default:
                 break;
         }

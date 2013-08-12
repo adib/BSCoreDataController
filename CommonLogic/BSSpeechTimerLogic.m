@@ -5,6 +5,8 @@
 //  Created by Sasmito Adibowo on 20-07-13.
 //
 //
+#import <AudioToolbox/AudioToolbox.h>
+#import "SpeechTimerConstants.h"
 #import "FoundationAdditions.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSSpeechHistoryLogic.h"
@@ -25,6 +27,11 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 @property (nonatomic) BOOL timeNotificationsScheduled;
 
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
+
+@property (nonatomic,readonly) SystemSoundID markGreenSound;
+@property (nonatomic,readonly) SystemSoundID markYellowSound;
+@property (nonatomic,readonly) SystemSoundID markRedSound;
+@property (nonatomic,readonly) SystemSoundID markBlinkSound;
 
 @end
 
@@ -52,6 +59,26 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             [self saveTimerHistory];
             [self updateTimerControlButtonLabels];
             [timer invalidate];
+        }
+        
+        NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+        if ([userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]) {
+            switch (currentProgress) {
+                case BSSpeechTimeMarkGreen:
+                    AudioServicesPlayAlertSound(self.markGreenSound);
+                    break;
+                case BSSpeechTimeMarkYellow:
+                    AudioServicesPlayAlertSound(self.markYellowSound);
+                    break;
+                case BSSpeechTimeMarkRed:
+                    AudioServicesPlayAlertSound(self.markRedSound);
+                    break;
+                case BSSpeechTimeMarkBlink:
+                    AudioServicesPlayAlertSound(self.markBlinkSound);
+                    break;
+                default: // nothing here
+                    break;
+            }
         }
 	}
     _currentProgress = -1;
@@ -382,6 +409,20 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(void)dealloc
 {
+    if (_markGreenSound) {
+        AudioServicesDisposeSystemSoundID(_markGreenSound);
+    }
+    if (_markYellowSound) {
+        AudioServicesDisposeSystemSoundID(_markYellowSound);
+    }
+    if (_markRedSound) {
+        AudioServicesDisposeSystemSoundID(_markRedSound);
+    }
+    if (_markBlinkSound) {
+        AudioServicesDisposeSystemSoundID(_markBlinkSound);
+    }
+
+
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
@@ -480,6 +521,70 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     return self.memento.speechType;
 }
 
+
+@synthesize markGreenSound = _markGreenSound;
+
+-(SystemSoundID)markGreenSound
+{
+    if (!_markGreenSound) {
+        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-green" withExtension:@"wav"];
+        SystemSoundID snd = 0;
+        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
+        if (status == 0) {
+            _markGreenSound = snd;
+        }
+    }
+    return _markGreenSound;
+}
+
+@synthesize markYellowSound = _markYellowSound;
+
+-(SystemSoundID)markYellowSound
+{
+    if (!_markYellowSound) {
+        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-yellow" withExtension:@"wav"];
+        SystemSoundID snd = 0;
+        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
+        if (status == 0) {
+            _markYellowSound = snd;
+        }
+    }
+    return _markYellowSound;
+}
+
+@synthesize markRedSound = _markRedSound;
+
+-(SystemSoundID)markRedSound
+{
+    if (!_markRedSound) {
+        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-red" withExtension:@"wav"];
+        SystemSoundID snd = 0;
+        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
+        if (status == 0) {
+            _markRedSound = snd;
+        }
+    }
+    return _markRedSound;
+}
+
+
+@synthesize markBlinkSound = _markBlinkSound;
+
+-(SystemSoundID)markBlinkSound
+{
+    if (!_markBlinkSound) {
+        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"alarm" withExtension:@"aif"];
+        SystemSoundID snd = 0;
+        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
+        if (status == 0) {
+            _markBlinkSound = snd;
+        }
+    }
+    return _markBlinkSound;
+}
+
+
+#pragma mark State Restoration
 
 #if TARGET_OS_IPHONE
 

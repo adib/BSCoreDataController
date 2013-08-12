@@ -17,7 +17,7 @@ enum {
 
 enum {
     BSSettingsViewControllerSectionAlertTimeMarkVibrate,
-    BSSettingsViewControllerSectionAlertRedLightSound,
+    BSSettingsViewControllerSectionTimeMarkSound,
     BSSettingsViewControllerSectionAlertBlinkSound,
     BSSettingsViewControllerSectionAlertLiftToFlag,
     BSSettingsViewControllerSectionAlertEnd
@@ -190,14 +190,14 @@ enum {
                 case BSSettingsViewControllerSectionAlertTimeMarkVibrate:
                     switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
                     [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate]];
-                    cell.textLabel.text = NSLocalizedString(@"Time Mark Sound/Vibrate", @"Cell Text");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Plays an alert sound (or vibrate) when the time mark changes into green or from green to yellow.", @"Cell Text");
+                    cell.textLabel.text = NSLocalizedString(@"Time Mark Vibrate", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Vibrates when the time mark changes.", @"Cell Text");
                     break;
-                case BSSettingsViewControllerSectionAlertRedLightSound:
+                case BSSettingsViewControllerSectionTimeMarkSound:
                     switchView.tag = BSSettingsViewControllerViewTagRedLightSound;
-                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertRedLightSound]];
-                    cell.textLabel.text = NSLocalizedString(@"Alert on Red", @"Cell Text");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Plays a louder alert sound (or vibrate) when the red time mark activates.", @"Cell Text");
+                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]];
+                    cell.textLabel.text = NSLocalizedString(@"Alert on Change", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Plays sound (or vibrates) when the time mark changes.", @"Cell Text");
                     break;
                 case BSSettingsViewControllerSectionAlertBlinkSound:
                     switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
@@ -382,7 +382,7 @@ enum {
                 [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate];
                 break;
             case BSSettingsViewControllerViewTagRedLightSound:
-                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertRedLightSound];
+                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
                 break;
             case BSSettingsViewControllerViewTagBlinkSound:
                 [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertBlinkSound];

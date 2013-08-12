@@ -132,6 +132,12 @@
 		C0D3EE85178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */; };
 		C0D3EE86178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */; };
 		C0D3EE8B178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */; };
+		C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
+		C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
+		C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
+		C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
+		C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CF17B8BADC004AE113 /* mark-green.wav */; };
+		C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CF17B8BADC004AE113 /* mark-green.wav */; };
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CF17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
@@ -311,6 +317,9 @@
 		C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechLogNoiseWord.m; sourceTree = "<group>"; };
 		C0D3EE89178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeCellViewIOS.h; sourceTree = "<group>"; };
 		C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeCellViewIOS.m; sourceTree = "<group>"; };
+		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
+		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
+		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
 		C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeechTimerConstants.m; sourceTree = "<group>"; };
 		C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerIOS.h; sourceTree = "<group>"; };
@@ -408,6 +417,9 @@
 		C0A677CF177EB0BB00A5AB68 /* CommonResources */ = {
 			isa = PBXGroup;
 			children = (
+				C0F269CD17B8BADC004AE113 /* mark-yellow.wav */,
+				C0F269CE17B8BADC004AE113 /* mark-red.wav */,
+				C0F269CF17B8BADC004AE113 /* mark-green.wav */,
 				C09D634C179ABF8C00823647 /* pop.aif */,
 				C09D634D179ABF8C00823647 /* doorbell.aif */,
 				C09D634E179ABF8C00823647 /* alarm.aif */,
@@ -860,6 +872,7 @@
 				C0A677BF177E897500A5AB68 /* Media.xcassets in Resources */,
 				C0BF5A451786FB5F00E66199 /* BSHumanInterfaceParameters-iOS.plist in Resources */,
 				C0B903D71773349D002694E4 /* InfoPlist.strings in Resources */,
+				C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0A677D1177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */,
 				C0A677CE177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist in Resources */,
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
@@ -867,6 +880,8 @@
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
+				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
+				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -879,9 +894,12 @@
 				C09D6356179ABF8C00823647 /* alarm.aif in Resources */,
 				C0B903F7177335D6002694E4 /* InfoPlist.strings in Resources */,
 				C0A677D5177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist in Resources */,
+				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
 				C0B903FD177335D6002694E4 /* Credits.rtf in Resources */,
+				C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0A677D2177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */,
+				C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

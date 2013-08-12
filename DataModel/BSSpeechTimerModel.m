@@ -105,6 +105,8 @@
 			break;
 	}
 	if (success) {
+        const NSTimeInterval redBlinkDelta = 5;
+        const NSTimeInterval stopBlinkDelta = 5;
         if (delta > 0) {
             // increase in time
             if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
@@ -113,11 +115,11 @@
             if (self.timeMarkYellowValue > self.timeMarkRedValue) {
                 self.timeMarkRed = self.timeMarkYellow;
             }
-            if (self.timeMarkRedValue > self.timeMarkBlinkValue) {
-                self.timeMarkBlink = self.timeMarkRed;
+            if (self.timeMarkRedValue > self.timeMarkBlinkValue + redBlinkDelta) {
+                self.timeMarkBlinkValue = self.timeMarkRedValue + redBlinkDelta;
             }
-            if (self.timeMarkBlinkValue >= self.timeMarkStopValue) {
-                self.timeMarkStopValue = self.timeMarkBlinkValue + 5;
+            if (self.timeMarkBlinkValue > self.timeMarkStopValue + stopBlinkDelta) {
+                self.timeMarkStopValue = self.timeMarkBlinkValue + stopBlinkDelta;
             }
         } else if (delta < 0) {
             // decrease in time

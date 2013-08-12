@@ -9,7 +9,6 @@
 #import <Foundation/Foundation.h>
 
 extern NSString* const BSSpeechTimerDocumentAvailableNotification;
-extern NSString* const BSSpeechTimerPrefKeyAlertTimeMarkVibrate;
 extern NSString* const BSSpeechTimerPrefKeyTimeMarkAlert;
 extern NSString* const BSSpeechTimerPrefKeyAlertBlinkSound;
 extern NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag;

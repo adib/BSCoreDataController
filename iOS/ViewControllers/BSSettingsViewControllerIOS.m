@@ -16,9 +16,7 @@ enum {
 };
 
 enum {
-    BSSettingsViewControllerSectionAlertTimeMarkVibrate,
     BSSettingsViewControllerSectionTimeMarkSound,
-    BSSettingsViewControllerSectionAlertBlinkSound,
     BSSettingsViewControllerSectionAlertLiftToFlag,
     BSSettingsViewControllerSectionAlertEnd
 };
@@ -39,9 +37,7 @@ enum {
 
 enum {
     BSSettingsViewControllerViewTagNone,
-    BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch,
-    BSSettingsViewControllerViewTagRedLightSound,
-    BSSettingsViewControllerViewTagBlinkSound,
+    BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch,
     BSSettingsViewControllerViewTagLiftToFlag
 };
 
@@ -187,23 +183,11 @@ enum {
             UISwitch* switchView = (UISwitch*) cell.accessoryView;
             
             switch (row) {
-                case BSSettingsViewControllerSectionAlertTimeMarkVibrate:
-                    switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
-                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate]];
-                    cell.textLabel.text = NSLocalizedString(@"Time Mark Vibrate", @"Cell Text");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Vibrates when the time mark changes.", @"Cell Text");
-                    break;
                 case BSSettingsViewControllerSectionTimeMarkSound:
-                    switchView.tag = BSSettingsViewControllerViewTagRedLightSound;
+                    switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch;
                     [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]];
                     cell.textLabel.text = NSLocalizedString(@"Alert on Change", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Plays sound (or vibrates) when the time mark changes.", @"Cell Text");
-                    break;
-                case BSSettingsViewControllerSectionAlertBlinkSound:
-                    switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch;
-                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertBlinkSound]];
-                    cell.textLabel.text = NSLocalizedString(@"Alert on Blink", @"Cell Text");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Plays a warning sound (or vibrate) when the speech lasts longer than the allowed time.", @"Cell Text");
                     break;
                 case BSSettingsViewControllerSectionAlertLiftToFlag:
                     switchView.tag = BSSettingsViewControllerViewTagLiftToFlag;
@@ -302,7 +286,6 @@ enum {
         case BSSettingsViewControllerSectionAlert:
         case BSSettingsViewControllerSectionPurchases:
             return 68;
-            
         default:
             break;
     }
@@ -378,14 +361,8 @@ enum {
 
         UISwitch* switchView = sender;
         switch (switchView.tag) {
-            case BSSettingsViewControllerViewTagAlertTimeMarkVibrateSwitch:
-                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertTimeMarkVibrate];
-                break;
-            case BSSettingsViewControllerViewTagRedLightSound:
+            case BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch:
                 [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
-                break;
-            case BSSettingsViewControllerViewTagBlinkSound:
-                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertBlinkSound];
                 break;
             case BSSettingsViewControllerViewTagLiftToFlag:
                 [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];

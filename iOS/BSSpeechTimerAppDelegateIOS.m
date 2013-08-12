@@ -7,7 +7,6 @@
 //
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
-#import "BSHumanInterfaceParameter+SpeechTimer.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
 
@@ -440,14 +439,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         return [cls new];
     }
         
-    
-    /*
-    if ([BSMainTabBarController isEqualToString:restorationIdentifier]) {
-        UITabBarController* ctrl = [UITabBarController new];
-        ctrl.restorationIdentifier = BSMainTabBarController;
-        self.window.rootViewController = ctrl;
-        return ctrl;
-    }*/
     return nil;
 }
 @end

@@ -1,3 +1,6 @@
 [submodule "Externals/KSExtensibleManagedObject"]
 	path = Externals/KSExtensibleManagedObject
 	url = https://github.com/adib/KSExtensibleManagedObject
+[submodule "Externals/MGTemplateEngine"]
+	path = Externals/MGTemplateEngine
+	url = https://github.com/adib/MGTemplateEngine.git

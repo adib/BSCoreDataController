@@ -11,7 +11,12 @@
 #import "BSSpeechHistoryCellViewIOS.h"
 #import "SpeechTimerConstants.h"
 
-@interface BSSpeechHistoryListViewControllerIOS ()
+enum {
+    BSSpeechHistoryListViewControllerViewTagNone,
+    BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt
+};
+
+@interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate>
 
 @end
 
@@ -190,6 +195,14 @@
 -(void) onClearButtonTapped:(id) sender
 {
     // TODO
+    UIActionSheet* sheet = [[UIActionSheet alloc]
+                             initWithTitle:NSLocalizedString(@"Clear speech history?",@"Speech History clear prompt")
+                             delegate:self
+                             cancelButtonTitle:NSLocalizedString(@"No, don't clear.",@"Speech History clear prompt")
+                             destructiveButtonTitle:NSLocalizedString(@"Remove all records.",@"Speech History clear prompt")
+                             otherButtonTitles:nil];
+    sheet.tag = BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt;
+    [sheet showInView:self.view];
 }
 
 -(void) onExportButtonTapped:(id) sender
@@ -199,16 +212,21 @@
 
 
 
-#pragma mark UIViewControllerRestoration
 
-+ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
-{
-    NSString* identifier = [identifierComponents lastObject];
-    Class cls = NSClassFromString(identifier);
-    if (cls) {
-        return [cls new];
+#pragma mark UIActionSheetDelegate
+
+- (void)actionSheet:(UIActionSheet *)actionSheet didDismissWithButtonIndex:(NSInteger)buttonIndex {
+	switch (actionSheet.tag) {
+		case BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt:
+			if (buttonIndex == 0) {
+                UITableView* tableView = self.tableView;
+                id<UITableViewDataSource> dataSource = tableView.dataSource;
+                NSInteger sections = [dataSource numberOfSectionsInTableView:tableView];
+                [self.speechHistoryLogic deleteAllHistoryItems];
+                [tableView deleteSections:[NSIndexSet indexSetWithIndexesInRange:NSMakeRange(0, sections)] withRowAnimation:UITableViewRowAnimationAutomatic];
+                
+            }
+            break;
     }
-    return nil;
 }
-
 @end

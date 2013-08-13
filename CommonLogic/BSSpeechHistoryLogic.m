@@ -117,21 +117,29 @@
 }
 
 
-- (NSUInteger) countOfHistoryLabels {
+- (NSUInteger) countOfHistoryLabels
+{
 	return self.historyLabels.count;
 }
 
-- (NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index {
+
+- (NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index
+{
 	return [self.historyLabels objectAtIndex:index];
 }
 
-- (NSUInteger) countOfSpeechTimersAtHistoryIndex:(NSUInteger) historyLabelIndex {
+
+- (NSUInteger) countOfSpeechTimersAtHistoryIndex:(NSUInteger) historyLabelIndex
+{
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] count];
 }
 
--(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex{
+
+-(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex
+{
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
 }
+
 
 #pragma mark Notification Handlers
 

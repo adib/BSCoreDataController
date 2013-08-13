@@ -25,11 +25,11 @@
 
 -(void) reloadData;
 
-//-(void) clearHistory;
 
 -(void) addSpeechTimer:(BSSpeechTimerModel*) model;
 
 -(NSUInteger) countOfHistoryLabels;
+-(void) deleteAllHistoryItems;
 
 -(NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index;
 

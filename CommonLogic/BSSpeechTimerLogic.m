@@ -372,7 +372,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 			// animation still flickers with iphone OS 2.2
 			//[self showSpeechFlagButton:NO animated:NO];
 			
-			
 			// put the persist call here since it's OK to take a longer time to stop.
 			//[speechHistory persist];
 			[self resetTimer];

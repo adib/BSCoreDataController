@@ -8,7 +8,7 @@ extern const struct BSSpeechLogAttributes {
 	__unsafe_unretained NSString *completed;
 	__unsafe_unretained NSString *endLocation;
 	__unsafe_unretained NSString *oratorContactReference;
-	__unsafe_unretained NSString *oratorMail;
+	__unsafe_unretained NSString *oratorEmailAddresses;
 	__unsafe_unretained NSString *oratorName;
 	__unsafe_unretained NSString *startLocation;
 } BSSpeechLogAttributes;
@@ -27,7 +27,7 @@ extern const struct BSSpeechLogFetchedProperties {
 
 @class NSObject;
 @class NSObject;
-
+@class NSObject;
 
 @class NSObject;
 
@@ -78,11 +78,11 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 
-@property (nonatomic, strong) NSString* oratorMail;
+@property (nonatomic, strong) id oratorEmailAddresses;
 
 
 
-//- (BOOL)validateOratorMail:(id*)value_ error:(NSError**)error_;
+//- (BOOL)validateOratorEmailAddresses:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -163,8 +163,8 @@ extern const struct BSSpeechLogFetchedProperties {
 
 
 
-- (NSString*)primitiveOratorMail;
-- (void)setPrimitiveOratorMail:(NSString*)value;
+- (id)primitiveOratorEmailAddresses;
+- (void)setPrimitiveOratorEmailAddresses:(id)value;
 
 
 

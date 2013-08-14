@@ -7,7 +7,7 @@ const struct BSSpeechLogAttributes BSSpeechLogAttributes = {
 	.completed = @"completed",
 	.endLocation = @"endLocation",
 	.oratorContactReference = @"oratorContactReference",
-	.oratorMail = @"oratorMail",
+	.oratorEmailAddresses = @"oratorEmailAddresses",
 	.oratorName = @"oratorName",
 	.startLocation = @"startLocation",
 };
@@ -98,7 +98,7 @@ const struct BSSpeechLogFetchedProperties BSSpeechLogFetchedProperties = {
 
 
 
-@dynamic oratorMail;
+@dynamic oratorEmailAddresses;
 
 
 

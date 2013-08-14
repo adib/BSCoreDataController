@@ -19,7 +19,7 @@ enum {
     BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt
 };
 
-@interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate>
+@interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate,MFMailComposeViewControllerDelegate>
     @property (nonatomic,weak) UIBarButtonItem* clearButton;
     @property (nonatomic,weak) UIBarButtonItem* composeButton;
 @end
@@ -233,9 +233,7 @@ enum {
         [mailComposer setSubject:NSLocalizedString(@"Speech History",@"speech history e-mail subject")];
         [mailComposer setMessageBody:report.reportHTML  isHTML:YES];
         [mailComposer addAttachmentData:report.reportCSV mimeType:@"text/csv" fileName:@"speech_history.csv"];
-        
-        //[mailComposer setToRecipients:[mailRecipients allObjects]];
-        
+        [mailComposer setToRecipients:report.mailRecipients];
         [self presentViewController:mailComposer animated:YES completion:nil];
 
     }];

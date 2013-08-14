@@ -19,4 +19,6 @@
 
 @property (nonatomic,readonly) NSData* reportCSV;
 
+@property (nonatomic,readonly) NSArray* mailRecipients;
+
 @end

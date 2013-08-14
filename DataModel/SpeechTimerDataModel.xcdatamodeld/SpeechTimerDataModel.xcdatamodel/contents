@@ -11,7 +11,7 @@
         <attribute name="completed" attributeType="Boolean" defaultValueString="NO" syncable="YES"/>
         <attribute name="endLocation" optional="YES" attributeType="Transformable" syncable="YES"/>
         <attribute name="oratorContactReference" optional="YES" attributeType="Transformable" syncable="YES"/>
-        <attribute name="oratorMail" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="oratorEmailAddresses" optional="YES" attributeType="Transformable" syncable="YES"/>
         <attribute name="oratorName" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="startLocation" optional="YES" attributeType="Transformable" syncable="YES"/>
         <relationship name="memos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="SpeechLogMemo" inverseName="speechLog" inverseEntity="SpeechLogMemo" syncable="YES"/>

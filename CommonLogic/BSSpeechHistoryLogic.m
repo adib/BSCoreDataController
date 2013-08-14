@@ -161,7 +161,7 @@
         [childContext setParentContext:parentContext];
         NSMutableArray* items = [NSMutableArray arrayWithCapacity:itemsID.count];
         for (NSManagedObjectID* objID in itemsID) {
-            NSManagedObject* obj = [childContext existingObjectWithID:objID error:nil];
+            NSManagedObject* obj = [childContext objectWithID:objID];
             if(obj) {
                 [items addObject:obj];
             }

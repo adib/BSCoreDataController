@@ -25,6 +25,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 @property (nonatomic,weak) NSTimer* updateTimer;
 
 @property (nonatomic) BOOL timeNotificationsScheduled;
+@property (nonatomic) ABAddressBookRef addressBook;
 
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
 
@@ -237,7 +238,21 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     
-    // TODO: do something on the address book record ID
+    // TODO: do something on the address book record ID - get email address
+    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,recordID);
+    
+    if (person) {
+        // we're selecting a phonebook record.
+        
+        ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, kABPersonEmailProperty);
+        if (personEmailAddresses) {
+            NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
+            // TODO: store email addresses
+            BSDebugLog(@"emailAddresses: %@",emailAddresses);
+            speechLog.oratorEmailAddresses = emailAddresses;
+            CFRelease(personEmailAddresses);
+        }
+    }
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
 }
@@ -410,17 +425,25 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
     if (_markGreenSound) {
         AudioServicesDisposeSystemSoundID(_markGreenSound);
+        _markGreenSound = 0;
     }
     if (_markYellowSound) {
         AudioServicesDisposeSystemSoundID(_markYellowSound);
+        _markYellowSound = 0;
     }
     if (_markRedSound) {
         AudioServicesDisposeSystemSoundID(_markRedSound);
+        _markRedSound = 0;
     }
     if (_markBlinkSound) {
         AudioServicesDisposeSystemSoundID(_markBlinkSound);
+        _markBlinkSound = 0;
     }
 
+    if (_addressBook) {
+        CFRelease(_addressBook);
+        _addressBook = NULL;
+    }
 
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
@@ -582,6 +605,15 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     return _markBlinkSound;
 }
 
+@synthesize addressBook = _addressBook;
+
+-(ABAddressBookRef)addressBook
+{
+    if (!_addressBook) {
+        _addressBook = ABAddressBookCreateWithOptions(NULL, NULL);
+    }
+    return _addressBook;
+}
 
 #pragma mark State Restoration
 

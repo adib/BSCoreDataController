@@ -7,12 +7,15 @@
 //
 
 #import <CoreData/CoreData.h>
+#import <AddressBook/AddressBook.h>
+
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerModel.h"
 #import "BSSpeechHistoryReport.h"
 #import "MGTemplateEngine.h"
 #import "BSTemplateExportFilters.h"
 #import "ICUTemplateMatcher.h"
+#import "BSSpeechLog.h"
 
 @interface BSSpeechHistoryReport()
 @property (nonatomic,readonly) NSArray* timerModels;
@@ -49,6 +52,16 @@
     
     NSString* csvString = [templateEngine processTemplateInFileAtPath:[bundle pathForResource:@"HistoryMailTemplate" ofType:@"csv"] withVariables:templateVariables];
     _reportCSV = [csvString dataUsingEncoding:NSUTF8StringEncoding];
+    
+    // generate orator mail
+    NSMutableSet* oratorMail = [NSMutableSet setWithCapacity:sortedTimerModels.count];
+    for (BSSpeechLog* item in sortedTimerModels) {
+        NSSet* mails = item.oratorEmailAddresses;
+        if ([mails isKindOfClass:[NSSet class]]) {
+            [oratorMail unionSet:mails];
+        }
+    }
+    _mailRecipients = [oratorMail allObjects];
 }
 
 
@@ -59,5 +72,7 @@
 @synthesize reportHTML = _reportHTML;
 
 @synthesize reportCSV = _reportCSV;
+
+@synthesize mailRecipients = _mailRecipients;
 
 @end

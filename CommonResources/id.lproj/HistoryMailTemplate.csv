@@ -1,0 +1,3 @@
+StempelWaktu,Pembicara,JenisPidato,WaktuTerlampaui,Keadaan,WaktuHijau,WaktuKuning,WaktuMerah,WaktuKedip,WaktuStop
+{% for item in timerLogs %}"{{ item.startTime | date_format: "dd-MMM-yyyy HH:mm:ss"}}","{{item.oratorName | escape_for_csv}}","{{item.speechTypeName | escape_for_csv}}","{{item.currentTimeLabel | escape_for_csv}}","{{ item.currentTimeMarkLabel | escape_for_csv }}","{{ item.timeMarkGreenLabel | escape_for_csv }}","{{ item.timeMarkYellowLabel | escape_for_csv }}","{{ item.timeMarkRedLabel | escape_for_csv }}","{{ item.timeMarkBlinkLabel | escape_for_csv }}","{{ item.timeMarkStopLabel | escape_for_csv }}"
+{% /for %}

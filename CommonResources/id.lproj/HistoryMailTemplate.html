@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+	<title>{{ email_subject }}</title>
+</head>
+<body>
+    <br />
+    <br />
+	<table border="1">
+	<tr>
+		<th>Tanggal</th>
+		<th>Waktu</th>
+		<th>Pembicara</th>
+		<th>Jenis Pidato</th>
+		<th>Waktu Terlewatkan</th>
+		<th>Keadaan</th>
+		<th>Waktu Hijau</th>
+		<th>Waktu Kuning</th>
+		<th>Waktu Merah</th>
+		<th>Waktu Kedip</th>
+		<th>Waktu Stop</th>
+	</tr>
+    {% for item in timerLogs %}
+    <tr>
+		<td>{{ item.startTimeShortDateLabel | escape_for_html }}</td>
+		<td>{{ item.startTimeShortTimeLabel | escape_for_html }}</td>
+		<td>{{ item.oratorName | escape_for_html }}</td>
+		<td>{{ item.speechTypeName | escape_for_html }}</td>
+		<td>{{ item.currentTimeLabel | escape_for_html }}</td>
+		<td>{{ item.currentTimeMarkLabel | escape_for_html }}</td>
+		<td>{{ item.timeMarkGreenLabel | escape_for_html }}</td>
+		<td>{{ item.timeMarkYellowLabel | escape_for_html }}</td>
+		<td>{{ item.timeMarkRedLabel | escape_for_html }}</td>
+		<td>{{ item.timeMarkBlinkLabel | escape_for_html }}</td>
+		<td>{{ item.timeMarkStopLabel | escape_for_html }}</td>
+    </tr>
+    {% /for %}
+	</table>
+	<br />
+	<p>Anda dapat menggunakan berkas terlampir dengan aplikasi spreadsheet seperti Excel atau Numbers.</p>
+	
+	<p><font size="-1">Surat-e ini dibuat oleh <a href="{{ app_link }}">Speech Timer</a> untuk iPhone dan iPod touch.</font></p>
+</body>
+</html>

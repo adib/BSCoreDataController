@@ -66,8 +66,29 @@
 	}
 }
 
++(NSDateFormatter*) shortDateFormatter
+{
+    static NSDateFormatter* fmt;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        fmt = [NSDateFormatter new];
+        fmt.dateStyle = NSDateFormatterShortStyle;
+        fmt.timeStyle = NSDateFormatterNoStyle;
+    });
+    return fmt;
+}
 
-
++(NSDateFormatter*) shortTimeFormatter
+{
+    static NSDateFormatter* fmt;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        fmt = [NSDateFormatter new];
+        fmt.dateStyle = NSDateFormatterNoStyle;
+        fmt.timeStyle = NSDateFormatterShortStyle;
+    });
+    return fmt;
+}
 #pragma mark Interface Implementation
 
 
@@ -369,6 +390,40 @@
 -(NSString *)timeMarkStopLabel
 {
     return [[self class] timeLabelFromTimeInterval:self.timeMarkStopValue];
+}
+
+
+-(NSString *)currentTimeMarkLabel
+{
+    // TODO: return time mark label
+    switch ([self currentTimeMark]) {
+        case BSSpeechTimeMarkNone:
+        case BSSpeechTimeMarkStarted:
+            return NSLocalizedString(@"Undertimed",@"Time Mark");
+        case BSSpeechTimeMarkGreen:
+            return NSLocalizedString(@"Green",@"Time Mark");
+        case BSSpeechTimeMarkYellow:
+            return NSLocalizedString(@"Yellow", @"Time Mark");
+        case BSSpeechTimeMarkRed:
+            return NSLocalizedString(@"Red",@"Time Mark");
+        case BSSpeechTimeMarkBlink:
+            return NSLocalizedString(@"Overtimed/Blink", @"Time Mark");
+        case BSSpeechTimeMarkStop:
+            return NSLocalizedString(@"Overtimed/Stop", @"Time Mark");
+    }
+    return @"(time mark)";
+}
+
+-(NSString *)startTimeShortDateLabel
+{
+    // TODO: return short date label
+    return [[[self class] shortDateFormatter] stringFromDate:self.startTime];
+}
+
+-(NSString *)startTimeShortTimeLabel
+{
+    // TODO
+    return [[[self class] shortTimeFormatter] stringFromDate:self.startTime];
 }
 
 

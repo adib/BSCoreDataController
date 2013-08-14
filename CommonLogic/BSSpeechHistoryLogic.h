@@ -11,6 +11,7 @@
 #import "SynthesizeSingleton.h"
 // ---
 @class BSSpeechTimerModel;
+@class BSSpeechHistoryReport;
 // ---
 
 
@@ -38,6 +39,8 @@
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex;
 
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex;
+
+-(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler;
 
 #if TARGET_OS_IPHONE
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;

@@ -8,6 +8,9 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic.h"
 #import "SpeechTimerConstants.h"
+#import "BSSpeechHistoryReport.h"
+
+#import "MGTemplateEngine.h"
 
 @interface BSSpeechHistoryLogic ()
 
@@ -138,6 +141,37 @@
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex
 {
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
+}
+
+
+-(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler
+{
+    NSMutableArray* itemsID = [NSMutableArray new];
+    for (NSArray* buckets in self.dailySpeechHistory) {
+        for (NSManagedObject* obj in buckets) {
+            [itemsID addObject:obj.objectID];
+        }
+    }
+    NSOperationQueue* callbackQueue = [NSOperationQueue currentQueue];
+
+    NSManagedObjectContext* parentContext = self.managedObjectContext;
+    NSManagedObjectContext* childContext = [[NSManagedObjectContext alloc] initWithConcurrencyType:NSPrivateQueueConcurrencyType];
+
+    [childContext performBlock:^{
+        [childContext setParentContext:parentContext];
+        NSMutableArray* items = [NSMutableArray arrayWithCapacity:itemsID.count];
+        for (NSManagedObjectID* objID in itemsID) {
+            NSManagedObject* obj = [childContext existingObjectWithID:objID error:nil];
+            if(obj) {
+                [items addObject:obj];
+            }
+        }
+        BSSpeechHistoryReport* report = [[BSSpeechHistoryReport alloc] initWithTimerModels:items];
+        [report generate];
+        [callbackQueue addOperationWithBlock:^{
+            completionHandler(report,nil);
+        }];
+    }];
 }
 
 

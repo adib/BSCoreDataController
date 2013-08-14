@@ -99,30 +99,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)())
 }
 
 
--(id) deepMutableCopy
-{
-    NSMutableArray* copy = [NSMutableArray arrayWithCapacity:self.count];
-    for (id obj in self) {
-        id objCopy = nil;
-        if ([obj respondsToSelector:@selector(deepMutableCopy)]) {
-            objCopy = [obj deepMutableCopy];
-        } else if([obj conformsToProtocol:@protocol(NSMutableCopying)]) {
-            objCopy = [obj mutableCopyWithZone:nil];
-        } else if([obj conformsToProtocol:@protocol(NSCopying)]) {
-            objCopy = [obj copyWithZone:nil];
-        }
-        // last resort
-        if (!objCopy) {
-            objCopy = obj;
-        }
-        
-        [copy addObject:objCopy];
-    }
-    return copy;
-}
-
 @end
-
 
 @implementation NSMutableArray (FoundationAdditions)
 

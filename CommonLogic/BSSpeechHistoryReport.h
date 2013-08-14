@@ -1,0 +1,22 @@
+//
+//  BSSpeechHistoryReport.h
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 13-08-13.
+//
+//
+
+#import <Foundation/Foundation.h>
+
+@interface BSSpeechHistoryReport : NSObject
+
+
+-(id) initWithTimerModels:(NSArray*) timerModels;
+
+-(void) generate;
+
+@property (nonatomic,readonly) NSString* reportHTML;
+
+@property (nonatomic,readonly) NSData* reportCSV;
+
+@end

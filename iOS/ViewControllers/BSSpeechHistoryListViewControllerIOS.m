@@ -5,11 +5,14 @@
 //  Created by Sasmito Adibowo on 05-07-13.
 //
 //
+#import <MessageUI/MessageUI.h>
 
 #import "BSSpeechHistoryListViewControllerIOS.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechHistoryCellViewIOS.h"
 #import "SpeechTimerConstants.h"
+#import "BSSpeechHistoryReport.h"
+
 
 enum {
     BSSpeechHistoryListViewControllerViewTagNone,
@@ -17,7 +20,8 @@ enum {
 };
 
 @interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate>
-
+    @property (nonatomic,weak) UIBarButtonItem* clearButton;
+    @property (nonatomic,weak) UIBarButtonItem* composeButton;
 @end
 
 @implementation BSSpeechHistoryListViewControllerIOS
@@ -50,6 +54,8 @@ enum {
 
     navigationItem.leftBarButtonItem = clearButton;
     navigationItem.rightBarButtonItem = composeButton;
+    self.clearButton = clearButton;
+    self.composeButton = composeButton;
     
     UITableView* tableView = self.tableView;
     [tableView registerClass:[BSSpeechHistoryCellViewIOS class] forCellReuseIdentifier:[[self class] speechHistoryItemCellName]];
@@ -207,7 +213,32 @@ enum {
 
 -(void) onExportButtonTapped:(id) sender
 {
-    // TODO
+    if (![MFMailComposeViewController canSendMail]) {
+        UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Cannot send e-mail",@"Speech history export") message:NSLocalizedString(@"You will need to configure e-mail in your device.",@"Speech history export") delegate:nil cancelButtonTitle:NSLocalizedString(@"OK",@"Speech history export") otherButtonTitles:nil];
+        [alert show];
+        return;
+    }
+
+    UIBarButtonItem* clearButton = self.clearButton;
+    UIBarButtonItem* composeButton = self.composeButton;
+    clearButton.enabled = NO;
+    composeButton.enabled = NO;
+    // TODO: disable report / clear buttons on start and re-enable on end.
+    [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+        clearButton.enabled = YES;
+        composeButton.enabled = YES;
+        
+        MFMailComposeViewController* mailComposer = [MFMailComposeViewController new];
+        mailComposer.mailComposeDelegate = self;
+        [mailComposer setSubject:NSLocalizedString(@"Speech History",@"speech history e-mail subject")];
+        [mailComposer setMessageBody:report.reportHTML  isHTML:YES];
+        [mailComposer addAttachmentData:report.reportCSV mimeType:@"text/csv" fileName:@"speech_history.csv"];
+        
+        //[mailComposer setToRecipients:[mailRecipients allObjects]];
+        
+        [self presentViewController:mailComposer animated:YES completion:nil];
+
+    }];
 }
 
 
@@ -229,4 +260,12 @@ enum {
             break;
     }
 }
+
+#pragma mark MFMailComposeViewControllerDelegate
+
+- (void)mailComposeController:(MFMailComposeViewController*)controller didFinishWithResult:(MFMailComposeResult)result error:(NSError*)error
+{
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
+
 @end

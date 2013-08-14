@@ -34,6 +34,16 @@
 		C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
 		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
+		C05843DC17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */ = {isa = PBXBuildFile; fileRef = C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */; };
+		C05843DD17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */ = {isa = PBXBuildFile; fileRef = C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */; };
+		C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
+		C05843E417BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
+		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
+		C06BD6BE17B9E933004CB1F8 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */; };
+		C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
+		C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
+		C06BD6D017B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */ = {isa = PBXBuildFile; fileRef = C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */; };
+		C06BD6D117B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */ = {isa = PBXBuildFile; fileRef = C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */; };
 		C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6963178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m */; };
 		C06C6967178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6966178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m */; };
 		C06C696A178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6969178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m */; };
@@ -67,6 +77,7 @@
 		C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6360179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
+		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BD177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
@@ -132,6 +143,7 @@
 		C0D3EE85178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */; };
 		C0D3EE86178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */; };
 		C0D3EE8B178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */; };
+		C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */; };
 		C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
@@ -172,6 +184,30 @@
 		C0FE9C7A17880A6400834A15 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7917880A6400834A15 /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8D1107320486CEB800E47090;
+			remoteInfo = MGTemplateEngine;
+		};
+		C06BD6BA17B9E919004CB1F8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C06BD68717B9E7DA004CB1F8;
+			remoteInfo = iTemplateEngine;
+		};
+		C06BD6BC17B9E919004CB1F8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C06BD69517B9E7DA004CB1F8;
+			remoteInfo = iTemplateEngineTests;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		C01C1BC61790E81800B17495 /* BSSpeechTimeMarkCellIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimeMarkCellIOS.h; sourceTree = "<group>"; };
 		C01C1BC71790E81800B17495 /* BSSpeechTimeMarkCellIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimeMarkCellIOS.m; sourceTree = "<group>"; };
@@ -209,6 +245,15 @@
 		C04E72661781A7D900381D0C /* BSSpeechTimerViewController_Pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Pad.h; sourceTree = "<group>"; };
 		C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Pad.m; sourceTree = "<group>"; };
 		C04E72691781A83800381D0C /* BSSpeechTimerViewControllerIOS_Private.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerIOS_Private.h; sourceTree = "<group>"; };
+		C05843DA17BBC24900931FA1 /* BSTemplateExportFilters.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTemplateExportFilters.h; sourceTree = "<group>"; };
+		C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTemplateExportFilters.m; sourceTree = "<group>"; };
+		C05843E217BBC5A800931FA1 /* id */ = {isa = PBXFileReference; lastKnownFileType = text; name = id; path = id.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
+		C05843E617BBC5B400931FA1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = en.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
+		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
+		C06BD6CA17B9EA6C004CB1F8 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = id; path = id.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
+		C06BD6CD17B9EA75004CB1F8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = en; path = en.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
+		C06BD6CE17B9FDF3004CB1F8 /* BSSpeechHistoryReport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryReport.h; sourceTree = "<group>"; };
+		C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryReport.m; sourceTree = "<group>"; };
 		C06C6962178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeEditViewControllerIOS.h; sourceTree = "<group>"; };
 		C06C6963178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeEditViewControllerIOS.m; sourceTree = "<group>"; };
 		C06C6965178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeEditViewController_Phone.h; sourceTree = "<group>"; };
@@ -237,6 +282,7 @@
 		C09D635C179AD02000823647 /* BSSpeechTimerLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerLogic.h; sourceTree = "<group>"; };
 		C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerLogic.m; sourceTree = "<group>"; };
 		C09D6361179AE64500823647 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AudioToolbox.framework; sourceTree = DEVELOPER_DIR; };
+		C0A5537817BA40D700C6326E /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MessageUI.framework; sourceTree = DEVELOPER_DIR; };
 		C0A677B9177E884600A5AB68 /* BSUserInterfaceDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSUserInterfaceDefaults.h; sourceTree = "<group>"; };
 		C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSUserInterfaceDefaults.m; sourceTree = "<group>"; };
 		C0A677BE177E897500A5AB68 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Media.xcassets; path = SpeechTimerHD/Media.xcassets; sourceTree = "<group>"; };
@@ -317,6 +363,7 @@
 		C0D3EE80178AE69E00F591F6 /* BSSpeechLogNoiseWord.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechLogNoiseWord.m; sourceTree = "<group>"; };
 		C0D3EE89178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeCellViewIOS.h; sourceTree = "<group>"; };
 		C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeCellViewIOS.m; sourceTree = "<group>"; };
+		C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/usr/lib/libicucore.dylib; sourceTree = DEVELOPER_DIR; };
 		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
 		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
 		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
@@ -354,6 +401,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
+				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
+				C06BD6BE17B9E933004CB1F8 /* libiTemplateEngine.a in Frameworks */,
 				C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */,
 				C0A89C2A179C1C0D006EC71F /* AddressBook.framework in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
@@ -389,6 +439,24 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */ = {
+			isa = PBXGroup;
+			children = (
+				C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */,
+			);
+			path = MGTemplateEngine;
+			sourceTree = "<group>";
+		};
+		C06BD6B317B9E919004CB1F8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C06BD6B917B9E919004CB1F8 /* MGTemplateEngine.app */,
+				C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */,
+				C06BD6BD17B9E919004CB1F8 /* iTemplateEngineTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		C0A677B8177E86D100A5AB68 /* Shared-Incubation */ = {
 			isa = PBXGroup;
 			children = (
@@ -417,6 +485,8 @@
 		C0A677CF177EB0BB00A5AB68 /* CommonResources */ = {
 			isa = PBXGroup;
 			children = (
+				C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */,
+				C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */,
 				C0F269CD17B8BADC004AE113 /* mark-yellow.wav */,
 				C0F269CE17B8BADC004AE113 /* mark-red.wav */,
 				C0F269CF17B8BADC004AE113 /* mark-green.wav */,
@@ -462,6 +532,8 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */,
+				C0A5537817BA40D700C6326E /* MessageUI.framework */,
 				C045619717B2545700E39CBC /* QuartzCore.framework */,
 				C0A89C29179C1C0D006EC71F /* AddressBook.framework */,
 				C09D6361179AE64500823647 /* AudioToolbox.framework */,
@@ -691,6 +763,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */,
 				C0C7B44E1787B2300077043B /* KSExtensibleManagedObject */,
 			);
 			path = Externals;
@@ -732,6 +805,10 @@
 				C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */,
 				C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */,
 				C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */,
+				C06BD6CE17B9FDF3004CB1F8 /* BSSpeechHistoryReport.h */,
+				C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */,
+				C05843DA17BBC24900931FA1 /* BSTemplateExportFilters.h */,
+				C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */,
 			);
 			path = CommonLogic;
 			sourceTree = "<group>";
@@ -849,10 +926,17 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				id,
 			);
 			mainGroup = C0B903BE1773347F002694E4;
 			productRefGroup = C0B903CA1773349C002694E4 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = C06BD6B317B9E919004CB1F8 /* Products */;
+					ProjectRef = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				C0B903C81773349C002694E4 /* SpeechTimerHD */,
@@ -861,6 +945,30 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		C06BD6B917B9E919004CB1F8 /* MGTemplateEngine.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = MGTemplateEngine.app;
+			remoteRef = C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libiTemplateEngine.a;
+			remoteRef = C06BD6BA17B9E919004CB1F8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C06BD6BD17B9E919004CB1F8 /* iTemplateEngineTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = iTemplateEngineTests.xctest;
+			remoteRef = C06BD6BC17B9E919004CB1F8 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C0B903C71773349C002694E4 /* Resources */ = {
@@ -878,7 +986,9 @@
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
+				C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
+				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
@@ -889,9 +999,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6350179ABF8C00823647 /* pop.aif in Resources */,
 				C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */,
 				C09D6356179ABF8C00823647 /* alarm.aif in Resources */,
+				C05843E417BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C0B903F7177335D6002694E4 /* InfoPlist.strings in Resources */,
 				C0A677D5177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist in Resources */,
 				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
@@ -910,6 +1022,7 @@
 			files = (
 				C09D6351179ABF8C00823647 /* pop.aif in Resources */,
 				C09D6354179ABF8C00823647 /* doorbell.aif in Resources */,
+				C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C0C06F4D1775617B004FF4B4 /* InfoPlist.strings in Resources */,
 				C0C06F531775617B004FF4B4 /* Credits.rtf in Resources */,
 				C09D6357179ABF8C00823647 /* alarm.aif in Resources */,
@@ -962,10 +1075,12 @@
 				C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */,
 				C0BF5A51178706B300E66199 /* BSSpeechConfigViewController_Pad.m in Sources */,
 				C01C1BCE1791368900B17495 /* BSPickerViewCellIOS.m in Sources */,
+				C06BD6D017B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C0A89C26179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C0BF5A481786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m in Sources */,
 				C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */,
 				C03A1A3E1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m in Sources */,
+				C05843DC17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */,
 				C0BF5A4E1787069900E66199 /* BSSpeechConfigViewController_Phone.m in Sources */,
 				C0D3EE84178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */,
 				C03BB236178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
@@ -1001,7 +1116,9 @@
 				C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C08958A8178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */,
 				C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
+				C06BD6D117B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C09D635B179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
+				C05843DD17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */,
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
@@ -1059,6 +1176,24 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
+		C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C05843E217BBC5A800931FA1 /* id */,
+				C05843E617BBC5B400931FA1 /* en */,
+			);
+			name = HistoryMailTemplate.csv;
+			sourceTree = "<group>";
+		};
+		C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C06BD6CA17B9EA6C004CB1F8 /* id */,
+				C06BD6CD17B9EA75004CB1F8 /* en */,
+			);
+			name = HistoryMailTemplate.html;
+			sourceTree = "<group>";
+		};
 		C0B903D51773349C002694E4 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -1122,6 +1257,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 1;
+				OTHER_LDFLAGS = "-ObjC";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -1130,6 +1266,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 1;
+				OTHER_LDFLAGS = "-ObjC";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -1176,6 +1313,7 @@
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -1215,6 +1353,7 @@
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				VALIDATE_PRODUCT = YES;
 				WRAPPER_EXTENSION = app;
 			};

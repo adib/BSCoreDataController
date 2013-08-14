@@ -307,13 +307,6 @@ enum {
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    void(^openWeb)() = ^(NSString* baseString) {
-        NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
-        NSString* appNameEscaped=[infoDictionary[BSAppDisplayName] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-        NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-        NSString* url = [NSString stringWithFormat:@"%@?utm_campaign=Application&utm_source=%@&utm_medium=Application&utm_content=%@-%@&utm_term=MoreApplications",baseString,appNameEscaped,appNameEscaped,appVersionEscaped];
-        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:url]];
-    };
     const NSInteger section = [indexPath section];
     const NSInteger row = [indexPath row];
     switch (section) {
@@ -330,10 +323,10 @@ enum {
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
-                    openWeb(@"http://basilsalad.com/ios/speech-timer/tips/");
+                    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
-                    openWeb(@"http://basilsalad.com/mobile/");
+                    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];

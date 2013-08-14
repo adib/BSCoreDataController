@@ -1,0 +1,63 @@
+//
+//  BSSpeechHistoryReport.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 13-08-13.
+//
+//
+
+#import <CoreData/CoreData.h>
+#import "SpeechTimerConstants.h"
+#import "BSSpeechTimerModel.h"
+#import "BSSpeechHistoryReport.h"
+#import "MGTemplateEngine.h"
+#import "BSTemplateExportFilters.h"
+#import "ICUTemplateMatcher.h"
+
+@interface BSSpeechHistoryReport()
+@property (nonatomic,readonly) NSArray* timerModels;
+@end
+
+@implementation BSSpeechHistoryReport
+
+
+-(id) initWithTimerModels:(NSArray*) timerModels
+{
+    if ((self = [super init])) {
+        _timerModels = timerModels;
+    }
+    return self;
+}
+
+-(void)generate
+{
+    NSArray* sortedTimerModels = [self.timerModels sortedArrayUsingDescriptors:@[[NSSortDescriptor sortDescriptorWithKey:BSSpeechTimerModelAttributes.startTime ascending:YES]]];
+    _timerModels = sortedTimerModels;
+    
+    MGTemplateEngine* templateEngine = [MGTemplateEngine templateEngine];
+    [templateEngine setMatcher:[ICUTemplateMatcher matcherWithTemplateEngine:templateEngine]];
+    [templateEngine loadFilter:[BSTemplateExportFilters new]];
+    
+    NSMutableDictionary* templateVariables = [NSMutableDictionary dictionaryWithCapacity:7];
+    [templateVariables setValue:NSLocalizedString(@"Speech History",@"speech history e-mail subject") forKey:@"email_subject"];
+    [templateVariables setValue:BSAppMailReferralURLString() forKey:@"app_link"];
+    [templateVariables setValue:self.timerModels forKey:@"timerLogs"];
+
+    NSBundle* bundle = [NSBundle mainBundle];
+    
+    _reportHTML = [templateEngine processTemplateInFileAtPath:[bundle pathForResource:@"HistoryMailTemplate" ofType:@"html"] withVariables:templateVariables];
+    
+    NSString* csvString = [templateEngine processTemplateInFileAtPath:[bundle pathForResource:@"HistoryMailTemplate" ofType:@"csv"] withVariables:templateVariables];
+    _reportCSV = [csvString dataUsingEncoding:NSUTF8StringEncoding];
+}
+
+
+#pragma mark Properties
+
+@synthesize timerModels = _timerModels;
+
+@synthesize reportHTML = _reportHTML;
+
+@synthesize reportCSV = _reportCSV;
+
+@end

@@ -40,7 +40,6 @@ void BSRunBlockInMainThreadAndWait(void (^block)());
 
 @interface  NSArray (FoundationAdditions)
 -(id) objectAtCheckedIndex:(NSUInteger) index;
--(id) deepMutableCopy;
 
 @end
 

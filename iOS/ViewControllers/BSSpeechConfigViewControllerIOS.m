@@ -38,6 +38,25 @@
     [self.navigationController pushViewController:ctrl animated:animated];
 }
 
+
+-(void) addSpeechTypeAtRow:(NSInteger) row
+{
+    UITableView* tableView = self.tableView;
+    NSMutableArray* speechTypes = self.speechTypes;
+    NSIndexPath* indexPath = [NSIndexPath indexPathForRow:row inSection:0];
+    // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
+    NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
+    BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:objectContext];
+    speechType.itemOrder = @(row);
+    [self showShowSpeechTypeEditForModel:speechType animated:YES];
+    [[NSOperationQueue mainQueue] performSelector:@selector(addOperationWithBlock:) withObject:^{
+        [speechTypes insertObject:speechType atIndex:row];
+        [tableView insertRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
+        self.editingIndexPath = indexPath;
+    } afterDelay:0.5f];
+
+}
+
 #pragma mark Notification Handlers
 
 -(void) documentAvailable:(NSNotification*) notification
@@ -79,7 +98,10 @@
         self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
     }
     
-    self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    UIBarButtonItem* addButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(handleAddSpeechType:)];
+    self.navigationItem.leftBarButtonItem = self.editButtonItem;
+    self.navigationItem.rightBarButtonItem = addButton;
+    
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
 }
@@ -243,16 +265,7 @@
         [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
     }
     else if (editingStyle == UITableViewCellEditingStyleInsert) {
-        // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-        NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
-        BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:objectContext];
-        speechType.itemOrder = @(row);
-        [self showShowSpeechTypeEditForModel:speechType animated:YES];
-        [[NSOperationQueue mainQueue] performSelector:@selector(addOperationWithBlock:) withObject:^{
-            [speechTypes insertObject:speechType atIndex:row];
-            [tableView insertRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
-            self.editingIndexPath = indexPath;
-        } afterDelay:0.5f];
+        [self addSpeechTypeAtRow:row];
     }
 }
 
@@ -334,6 +347,11 @@
 
  */
 
-#pragma mark UIViewControllerRestoration
+#pragma mark Action Handlers
+
+-(void) handleAddSpeechType:(id) sender
+{
+    [self addSpeechTypeAtRow:self.speechTypes.count];
+}
 
 @end

@@ -315,7 +315,8 @@
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate speechHistoryListViewController]];
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:[self.delegate speechHistoryListViewController]];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:navCtrl];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -324,7 +325,8 @@
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate speechConfigViewController]];
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:self.delegate.speechConfigViewController];
+    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:navCtrl];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
 }
@@ -332,6 +334,7 @@
 
 -(void) onSettingsButton:(id) sender
 {
+    
     UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate settingsViewController]];
     self.activePopoverController = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];

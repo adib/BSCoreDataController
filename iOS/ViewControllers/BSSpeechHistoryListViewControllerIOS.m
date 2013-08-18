@@ -38,10 +38,6 @@ enum {
 
 #pragma NSObject
 
-+(NSString*) speechHistoryItemCellName
-{
-    return @"speechHistoryItemCellName";
-}
 
 - (void)viewDidLoad
 {
@@ -57,8 +53,6 @@ enum {
     self.clearButton = clearButton;
     self.composeButton = composeButton;
     
-    UITableView* tableView = self.tableView;
-    [tableView registerClass:[BSSpeechHistoryCellViewIOS class] forCellReuseIdentifier:[[self class] speechHistoryItemCellName]];
     
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
@@ -136,7 +130,14 @@ enum {
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSSpeechHistoryCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechHistoryItemCellName] forIndexPath:indexPath];
+    //BSSpeechHistoryCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechHistoryItemCellName] forIndexPath:indexPath];
+    static NSString* const historyCellID = @"speechHistoryCellID";
+    BSSpeechHistoryCellViewIOS* cell = [tableView dequeueReusableCellWithIdentifier:historyCellID];
+    if (!cell) {
+        cell  = [[BSSpeechHistoryCellViewIOS alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:historyCellID];
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    }
+
     BSSpeechTimerModel* model = [self.speechHistoryLogic speechTimerAtHindex:indexPath.row atHistoryIndex:indexPath.section];
     [cell populateFromTimerModel:model];
     

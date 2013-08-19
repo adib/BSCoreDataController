@@ -14,6 +14,10 @@
 	<integer>100</integer>
 	<key>timerIndicatorLandscapeHeightPriority</key>
 	<integer>750</integer>
+	<key>timerIndicatorVerticalGapMetric</key>
+	<integer>1</integer>
+	<key>timerIndicatorVerticalGapPriority</key>
+	<integer>750</integer>
 	<key>timerIndicatorRoundedRectRadius</key>
 	<integer>8</integer>
 	<key>timerIndicatorCellRoundedRectRadius</key>

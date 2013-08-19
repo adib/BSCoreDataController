@@ -83,11 +83,11 @@
 		C0A677BD177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BF177E897500A5AB68 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0A677BE177E897500A5AB68 /* Media.xcassets */; };
 		C0A677C2177E89C600A5AB68 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A677C1177E89C600A5AB68 /* StoreKit.framework */; };
-		C0A677CE177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CD177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist */; };
-		C0A677D1177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist */; };
-		C0A677D2177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist */; };
-		C0A677D3177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist */; };
-		C0A677D5177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D4177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist */; };
+		C0A677CE177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */; };
+		C0A677D1177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
+		C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
+		C0A677D3177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
+		C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D4177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist */; };
 		C0A89C26179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
 		C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
 		C0A89C28179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
@@ -110,7 +110,7 @@
 		C0B903FD177335D6002694E4 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0B903FB177335D6002694E4 /* Credits.rtf */; };
 		C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */ = {isa = PBXBuildFile; fileRef = C0B903FF177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m */; };
 		C0B90403177335D6002694E4 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0B90401177335D6002694E4 /* MainMenu.xib */; };
-		C0BF5A451786FB5F00E66199 /* BSHumanInterfaceParameters-iOS.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CC177E8FDB00A5AB68 /* BSHumanInterfaceParameters-iOS.plist */; };
+		C0BF5A451786FB5F00E66199 /* BSUserInterfaceDefaults-iOS.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */; };
 		C0BF5A481786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A471786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m */; };
 		C0BF5A4B1787059800E66199 /* BSSpeechConfigViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A4A1787059800E66199 /* BSSpeechConfigViewControllerIOS.m */; };
 		C0BF5A4E1787069900E66199 /* BSSpeechConfigViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A4D1787069900E66199 /* BSSpeechConfigViewController_Phone.m */; };
@@ -298,10 +298,10 @@
 		C0A677C9177E8D9C00A5AB68 /* FoundationAdditionsMacros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FoundationAdditionsMacros.h; sourceTree = "<group>"; };
 		C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FoundationAdditions.m; sourceTree = "<group>"; };
 		C0A677CB177E8D9C00A5AB68 /* FoundationAdditions.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FoundationAdditions.h; sourceTree = "<group>"; };
-		C0A677CC177E8FDB00A5AB68 /* BSHumanInterfaceParameters-iOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "BSHumanInterfaceParameters-iOS.plist"; sourceTree = "<group>"; };
-		C0A677CD177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSHumanInterfaceParameters-iPad.plist"; sourceTree = "<group>"; };
-		C0A677D0177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = BSHumanInterfaceParameters.plist; sourceTree = "<group>"; };
-		C0A677D4177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSHumanInterfaceParameters-OSX.plist"; sourceTree = "<group>"; };
+		C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "BSUserInterfaceDefaults-iOS.plist"; sourceTree = "<group>"; };
+		C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSUserInterfaceDefaults-iPad.plist"; sourceTree = "<group>"; };
+		C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = BSUserInterfaceDefaults.plist; sourceTree = "<group>"; };
+		C0A677D4177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSUserInterfaceDefaults-OSX.plist"; sourceTree = "<group>"; };
 		C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CoreDataAdditions.m; sourceTree = "<group>"; };
 		C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreDataAdditions.h; sourceTree = "<group>"; };
 		C0A89C29179C1C0D006EC71F /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AddressBook.framework; sourceTree = DEVELOPER_DIR; };
@@ -505,7 +505,7 @@
 				C09D634C179ABF8C00823647 /* pop.aif */,
 				C09D634D179ABF8C00823647 /* doorbell.aif */,
 				C09D634E179ABF8C00823647 /* alarm.aif */,
-				C0A677D0177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist */,
+				C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */,
 				C0D3EE7A178ADDFD00F591F6 /* Preload.plist */,
 			);
 			path = CommonResources;
@@ -589,8 +589,8 @@
 				C0B903DE1773349D002694E4 /* Default.png */,
 				C0B903E01773349D002694E4 /* Default@2x.png */,
 				C0B903E21773349D002694E4 /* Default-568h@2x.png */,
-				C0A677CC177E8FDB00A5AB68 /* BSHumanInterfaceParameters-iOS.plist */,
-				C0A677CD177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist */,
+				C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */,
+				C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -627,7 +627,7 @@
 				C0B903F8177335D6002694E4 /* main-osx.m */,
 				C0B903FA177335D6002694E4 /* SpeechTimerOSX-Prefix.pch */,
 				C0B903FB177335D6002694E4 /* Credits.rtf */,
-				C0A677D4177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist */,
+				C0A677D4177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -1008,11 +1008,11 @@
 				C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */,
 				C0C0187C17BFB69C0068DB03 /* BSSettingsTabBarIcon.png in Resources */,
 				C0A677BF177E897500A5AB68 /* Media.xcassets in Resources */,
-				C0BF5A451786FB5F00E66199 /* BSHumanInterfaceParameters-iOS.plist in Resources */,
+				C0BF5A451786FB5F00E66199 /* BSUserInterfaceDefaults-iOS.plist in Resources */,
 				C0B903D71773349D002694E4 /* InfoPlist.strings in Resources */,
 				C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */,
-				C0A677D1177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */,
-				C0A677CE177EB07D00A5AB68 /* BSHumanInterfaceParameters-iPad.plist in Resources */,
+				C0A677D1177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
+				C0A677CE177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
 				C0C0187B17BFB69C0068DB03 /* BSSettingsTabBarIcon@2x.png in Resources */,
@@ -1037,12 +1037,12 @@
 				C09D6356179ABF8C00823647 /* alarm.aif in Resources */,
 				C05843E417BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C0B903F7177335D6002694E4 /* InfoPlist.strings in Resources */,
-				C0A677D5177EB0FC00A5AB68 /* BSHumanInterfaceParameters-OSX.plist in Resources */,
+				C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
 				C0B903FD177335D6002694E4 /* Credits.rtf in Resources */,
 				C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
-				C0A677D2177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */,
+				C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
 			);
@@ -1058,7 +1058,7 @@
 				C0C06F4D1775617B004FF4B4 /* InfoPlist.strings in Resources */,
 				C0C06F531775617B004FF4B4 /* Credits.rtf in Resources */,
 				C09D6357179ABF8C00823647 /* alarm.aif in Resources */,
-				C0A677D3177EB0DA00A5AB68 /* BSHumanInterfaceParameters.plist in Resources */,
+				C0A677D3177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0C06F591775617C004FF4B4 /* MainMenu.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -81,14 +81,14 @@
                 [_parameterValues addEntriesFromDictionary:entries];
             }
         };
-        loadEntriesFromResource(@"BSHumanInterfaceParameters");
+        loadEntriesFromResource(@"BSUserInterfaceDefaults");
 #if TARGET_OS_IPHONE
-        loadEntriesFromResource(@"BSHumanInterfaceParameters-iOS");
+        loadEntriesFromResource(@"BSUserInterfaceDefaults-iOS");
         if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-            loadEntriesFromResource(@"BSHumanInterfaceParameters-iPad");
+            loadEntriesFromResource(@"BSUserInterfaceDefaults-iPad");
         }
 #else
-        loadEntriesFromResource(@"BSHumanInterfaceParameters-OSX");
+        loadEntriesFromResource(@"BSUserInterfaceDefaults-OSX");
 #endif
     }
     return _parameterValues;

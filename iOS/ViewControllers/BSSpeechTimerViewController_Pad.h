@@ -13,7 +13,5 @@
 @property (nonatomic,weak) UIButton* speechTypeListButton;
 @property (nonatomic,weak) UIButton* speechHistoryListButton;
 @property (nonatomic,weak) UIButton* settingsButton;
-@property (nonatomic,weak) UIButton* oratorNameButton;
-
 
 @end

@@ -85,7 +85,6 @@
     UIButton* speechTypeListButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* speechHistoryListButton = [UIButton buttonWithType:UIButtonTypeSystem];
     UIButton* settingsButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    UIButton* oratorNameButton = [UIButton buttonWithType:UIButtonTypeSystem];
     
     [speechHistoryListButton addTarget:self action:@selector(onSpeechHistoryButton:) forControlEvents:UIControlEventTouchUpInside];
     [speechTypeListButton addTarget:self action:@selector(onSpeechTypeListButton:) forControlEvents:UIControlEventTouchUpInside];
@@ -94,7 +93,6 @@
     self.speechTypeListButton = speechTypeListButton;
     self.speechHistoryListButton = speechHistoryListButton;
     self.speechTypeSelectionButton = speechTypeSelectionButton;
-    self.oratorNameButton = oratorNameButton;
     
     UIColor* defaultTextColor = params[@"defaultTextColor"];
     UIColor* defaultButtonBackgroundColor = params[@"defaultButtonBackgroundColor"];
@@ -102,23 +100,18 @@
     speechHistoryListButton.backgroundColor = defaultButtonBackgroundColor;
     speechTypeListButton.backgroundColor = defaultButtonBackgroundColor;
     settingsButton.backgroundColor = defaultButtonBackgroundColor;
-    oratorNameButton.backgroundColor = defaultButtonBackgroundColor;
     
     [speechHistoryListButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     [speechTypeListButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     [settingsButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
-    [oratorNameButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     
     [speechHistoryListButton setTitle:NSLocalizedString(@"History", @"Timer Control") forState:UIControlStateNormal];
     [speechTypeListButton setTitle:NSLocalizedString(@"Speech Types", @"Timer Control") forState:UIControlStateNormal];
     [settingsButton setTitle:NSLocalizedString(@"Settings",@"Timer Control") forState:UIControlStateNormal];
-    [oratorNameButton setTitle:NSLocalizedString(@"Orator", @"Timer Control") forState:UIControlStateNormal];
-
     
     [view addSubview:speechTypeListButton];
     [view addSubview:speechHistoryListButton];
     [view addSubview:settingsButton];
-    [view addSubview:oratorNameButton];
     
     self.edgesForExtendedLayout = UIRectEdgeNone;
 
@@ -129,7 +122,7 @@
     self.portraitSpecificLayoutConstraints = portraitSpecificLayoutConstraints;
     self.landscapeSpecificLayoutConstraints = landscapeSpecificLayoutConstraints;
     
-    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,timerProgressView,timerProgressStopLabel,speechTypeSelectionButton,startButton,stopButton,flagTriggerButton,speechTypeListButton,speechHistoryListButton,settingsButton,oratorNameButton);
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,timerProgressView,timerProgressStopLabel,speechTypeSelectionButton,startButton,stopButton,flagTriggerButton,speechTypeListButton,speechHistoryListButton,settingsButton);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
         if (obj != view && [obj isKindOfClass:[UIView class]]) {
             obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -157,9 +150,7 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
     
     [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[oratorNameButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-0-[startButton]-0-[stopButton]-0-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -185,10 +176,10 @@
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timerIndicatorGreenLabel]-0-[timeIntervalView]-0-[timerProgressView(timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[oratorNameButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timerIndicatorGreenLabel]-0-[timeIntervalView]-0-[timerProgressView(timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timerIndicatorRedLabel]-0-[timerIndicatorYellowLabel]-0-[timerIndicatorGreenLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timeIntervalView]-0-[timerProgressView(timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[oratorNameButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-[timeIntervalView]-0-[timerProgressView(timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];

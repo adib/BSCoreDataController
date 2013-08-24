@@ -438,19 +438,19 @@ NSData* BSGetMACAddress(void)
 	
     kernResult = IOMasterPort(MACH_PORT_NULL, &master_port);
     if (kernResult != KERN_SUCCESS) {
-        DebugLog("IOMasterPort returned %d\n", kernResult);
+        BSDebugLog("IOMasterPort returned %d\n", kernResult);
         return nil;
     }
 	
     matchingDict = IOBSDNameMatching(master_port, 0, "en0");
     if(!matchingDict) {
-        DebugLog("IOBSDNameMatching returned empty dictionary\n");
+        BSDebugLog("IOBSDNameMatching returned empty dictionary\n");
         return nil;
     }
 	
     kernResult = IOServiceGetMatchingServices(master_port, matchingDict, &iterator);
     if (kernResult != KERN_SUCCESS) {
-        DebugLog("IOServiceGetMatchingServices returned %d\n", kernResult);
+        BSDebugLog("IOServiceGetMatchingServices returned %d\n", kernResult);
         return nil;
     }
 	
@@ -467,7 +467,7 @@ NSData* BSGetMACAddress(void)
             IOObjectRelease(parentService);
             }
         else {
-            DebugLog("IORegistryEntryGetParentEntry returned %d\n", kernResult);
+            BSDebugLog("IORegistryEntryGetParentEntry returned %d\n", kernResult);
         }
 		
         IOObjectRelease(service);

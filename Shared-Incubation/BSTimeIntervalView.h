@@ -26,11 +26,14 @@
 @property (nonatomic) BOOL separatorDisplayed;
 #if TARGET_OS_IPHONE
 @property (nonatomic,strong) UIFont* displayFont;
+@property (nonatomic, strong) UIColor *backgroundColor;
+@property (nonatomic, strong) UIColor *textColor;
 #else
 @property (nonatomic,strong) NSFont* displayFont;
+@property (nonatomic, strong) NSColor *backgroundColor;
+@property (nonatomic, strong) NSColor *textColor;
+
 #endif
 
-@property (nonatomic, retain) UIColor *backgroundColor;
-@property (nonatomic, retain) UIColor *textColor;
 
 @end

@@ -210,7 +210,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
 #if TARGET_OS_IPHONE
     UIApplication* app = [UIApplication sharedApplication];
-    
     NSArray* scheduled = [app scheduledLocalNotifications];
     NSMutableArray* toBeRemoved = [NSMutableArray arrayWithCapacity:scheduled.count];
     
@@ -226,38 +225,66 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         [app cancelLocalNotification:obj];
     }
     
-    self.timeNotificationsScheduled = NO;
 #else
-    // TODO: clear notifications for OS X NSUserNotification
+    NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
+    NSMutableArray* scheduledNotifications = [userNotificationCenter.scheduledNotifications mutableCopy];
+    NSMutableIndexSet* toBeRemoved = [NSMutableIndexSet new];
+    [scheduledNotifications enumerateObjectsUsingBlock:^(NSUserNotification*  notification, NSUInteger idx, BOOL *stop) {
+        if ([notification.userInfo[BSSpeechTimeFlagLocalNotificationKey] boolValue]) {
+            [toBeRemoved addIndex:idx];
+        }
+    }];
+    [scheduledNotifications removeObjectsAtIndexes:toBeRemoved];
+    userNotificationCenter.scheduledNotifications = scheduledNotifications;
 #endif
+    self.timeNotificationsScheduled = NO;
 }
 
--(void)setOratorName:(NSString *)oratorName addressBookRecordID:(ABRecordID)recordID
+
+-(void)setOratorName:(NSString *)oratorName addressBookRecordID:(id)recordID
 {
-    BSDebugLog(@"orator name: %@ address book ID: %d",oratorName,recordID);
+    BSDebugLog(@"orator name: %@ address book ID: %@",oratorName,recordID);
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     
     // TODO: do something on the address book record ID - get email address
-    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,recordID);
+#if TARGET_OS_IPHONE
+    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
+#else
+    ABRecordRef person = (ABRecordRef) ABCopyRecordForUniqueId(self.addressBook,(__bridge CFTypeRef)recordID);
+#endif
     
     if (person) {
         // we're selecting a phonebook record.
         
+#if TARGET_OS_IPHONE
         ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, kABPersonEmailProperty);
+#else
+        ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, (__bridge CFTypeRef) kABEmailProperty);
+#endif
         if (personEmailAddresses) {
+#if TARGET_OS_IPHONE
             NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
-            // TODO: store email addresses
+#else
+            const CFIndex emailAddressesCount = ABMultiValueCount(personEmailAddresses);
+            NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:emailAddressesCount];
+            for (CFIndex i =0; i<emailAddressesCount; i++) {
+                [emailAddresses addObject:CFBridgingRelease(ABMultiValueCopyValueAtIndex(personEmailAddresses, i))];
+            }
+#endif
             BSDebugLog(@"emailAddresses: %@",emailAddresses);
             speechLog.oratorEmailAddresses = emailAddresses;
             CFRelease(personEmailAddresses);
         }
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+        // on OS X, the person record is copied.
+        CFRelease(person);
+#endif
     }
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
-#if TARGET_OS_IPHONE
 
 
 -(void) applicationDidEnterBackground:(NSNotification*) notification
@@ -265,15 +292,32 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSDebugLog(@"Enter background");
     BSSpeechTimerModel* model = self.currentTimerModel;
     if (model.timerState == BSSpeechTimerStateRunning) {
-        UIApplication* app = [UIApplication sharedApplication];
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+        NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
+        NSMutableArray __block* localNotifications = nil;
+#endif
         void (^scheduleLocalNotification)() = ^(NSDate* fireDate,NSString* alertBody){
+#if TARGET_OS_IPHONE
             UILocalNotification* alarm = [UILocalNotification new];
             alarm.soundName = @"pop.aif";
             alarm.applicationIconBadgeNumber = 1;
             alarm.fireDate = fireDate;
             alarm.alertBody = alertBody;
             alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
-            [app scheduleLocalNotification:alarm];
+            [[UIApplication sharedApplication] scheduleLocalNotification:alarm];
+#else
+            NSUserNotification* alarm = [NSUserNotification new];
+            alarm.soundName = @"pop.aif";
+            alarm.deliveryDate = fireDate;
+            alarm.title = alertBody;
+            // TODO: display speech info in subtitle?
+            alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
+
+            if (!localNotifications) {
+                localNotifications = [NSMutableArray arrayWithArray:userNotificationCenter.scheduledNotifications];
+            }
+            [localNotifications addObject:alarm];
+#endif
             self.timeNotificationsScheduled = YES;
         };
         if (!self.timeNotificationsScheduled) {
@@ -302,6 +346,12 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             if (stopTime) {
                 scheduleLocalNotification(stopTime,NSLocalizedString(@"Maximum timer value exceeded", @"Speech time flag notification"));
             }
+            
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+            if (localNotifications) {
+                userNotificationCenter.scheduledNotifications = localNotifications;
+            }
+#endif
         }
     }
 }
@@ -313,7 +363,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     [self clearTimerNotifications];
 }
 
-#endif // TARGET_OS_IPHONE
 
 
 -(BOOL) greenButtonPressed:(id) sender;
@@ -415,6 +464,9 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 #if TARGET_OS_IPHONE
         [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
         [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:nil];
+#else
+        [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
+        [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:NSApplicationWillBecomeActiveNotification object:nil];
 #endif // TARGET_OS_IPHONE
         
     }
@@ -610,7 +662,11 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(ABAddressBookRef)addressBook
 {
     if (!_addressBook) {
+#if TARGET_OS_IPHONE
         _addressBook = ABAddressBookCreateWithOptions(NULL, NULL);
+#else
+        _addressBook = (ABAddressBookRef) CFBridgingRetain([ABAddressBook addressBook]);
+#endif
     }
     return _addressBook;
 }

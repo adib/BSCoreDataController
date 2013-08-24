@@ -81,7 +81,7 @@
 	NSUInteger count = [historyLabels count];
 	NSMutableArray* bucket = nil;
 	if (count > 0) {
-		for (int i=count-1; i>=0; i--) {
+		for (NSInteger i=count-1; i>=0; i--) {
 			NSDate* cur = [historyLabels objectAtIndex:i];
 			NSDate* lower = i > 0 ? [historyLabels objectAtIndex:i-1] : nil;
 			NSDateComponents* comps = [cal components:unitFlags fromDate:cur];

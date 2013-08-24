@@ -86,7 +86,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)());
 
 @interface NSDictionary (FoundationAdditions)
 
--(NSString*) asURLEncodedString;
+//-(NSString*) asURLEncodedString;
 -(id) deepMutableCopy;
 
 

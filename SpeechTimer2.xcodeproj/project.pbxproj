@@ -15,6 +15,12 @@
 		C01C1BD51791407600B17495 /* TimeUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD31791407600B17495 /* TimeUtilities.m */; };
 		C01C1BD61791407600B17495 /* TimeUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD31791407600B17495 /* TimeUtilities.m */; };
 		C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */; };
+		C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */; };
+		C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */; };
+		C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */; };
+		C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
+		C01D85AD17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */; };
+		C01D85AE17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */; };
 		C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC217758634001F3F23 /* QuartzCore.framework */; };
 		C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC41775863D001F3F23 /* CoreGraphics.framework */; };
 		C0379B4A17973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */; };
@@ -227,6 +233,12 @@
 		C01C1BD31791407600B17495 /* TimeUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TimeUtilities.m; sourceTree = "<group>"; };
 		C01C1BD71791448100B17495 /* BSTimerPickerCellIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimerPickerCellIOS.h; sourceTree = "<group>"; };
 		C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimerPickerCellIOS.m; sourceTree = "<group>"; };
+		C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
+		C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerSelectedTabBarIcon.png; sourceTree = "<group>"; };
+		C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSpeechTypesSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
+		C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSpeechTypesSelectedTabBarIcon.png; sourceTree = "<group>"; };
+		C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSettingsSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
+		C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSettingsSelectedTabBarIcon.png; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 		C0379B4817973D42004F15B3 /* BSSpeechHistoryCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryCellViewIOS.h; sourceTree = "<group>"; };
@@ -721,6 +733,12 @@
 		C0C0187117BF93B70068DB03 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */,
+				C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */,
+				C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */,
+				C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */,
+				C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */,
+				C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */,
 				C0C0187D17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png */,
 				C0C0187E17BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png */,
 				C0C0187917BFB69C0068DB03 /* BSSettingsTabBarIcon@2x.png */,
@@ -1002,8 +1020,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0C0187F17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png in Resources */,
+				C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */,
 				C09D634F179ABF8C00823647 /* pop.aif in Resources */,
 				C0C0187417BF93B70068DB03 /* BSTimerTabBarIcon.png in Resources */,
+				C01D85AE17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png in Resources */,
+				C01D85AD17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png in Resources */,
 				C0C0188017BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png in Resources */,
 				C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */,
 				C0C0187C17BFB69C0068DB03 /* BSSettingsTabBarIcon.png in Resources */,
@@ -1019,10 +1040,13 @@
 				C0C0187517BF93B70068DB03 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
 				C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
+				C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */,
+				C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */,
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
 				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
+				C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

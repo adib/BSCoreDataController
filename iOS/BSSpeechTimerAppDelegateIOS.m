@@ -206,6 +206,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 _speechTimerViewController = [BSSpeechTimerViewController_Phone new];
                 _speechTimerViewController.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
                 _speechTimerViewController.tabBarItem.image = [UIImage imageNamed:@"BSTimerTabBarIcon"];
+                _speechTimerViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
                 break;
         }
         
@@ -251,6 +252,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             default:
                 _speechConfigViewController = [BSSpeechConfigViewController_Phone new];
                 _speechConfigViewController.tabBarItem.image = [UIImage imageNamed:@"BSSpeechTypesTabBarIcon"];
+                _speechConfigViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSSpeechTypesSelectedTabBarIcon"];
                 break;
         }
         _speechConfigViewController.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
@@ -273,6 +275,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             default:
                 _settingsViewController = [BSSettingsViewController_Phone new];
                 _settingsViewController.tabBarItem.image = [UIImage imageNamed:@"BSSettingsTabBarIcon"];
+                _settingsViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSSettingsSelectedTabBarIcon"];
                 break;
         }
         _settingsViewController.title = NSLocalizedString(@"Settings",@"Tab Bar Item");

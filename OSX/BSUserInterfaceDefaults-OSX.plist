@@ -6,5 +6,9 @@
 	<real>0.33</real>
 	<key>timerNumericDisplayHeightMultiplier</key>
 	<real>0.66</real>
+	<key>timerWindowBackgroundColor</key>
+	<string>#F8F8F8F0</string>
+	<key>defaultWindowShadowRadius</key>
+	<integer>4</integer>
 </dict>
 </plist>

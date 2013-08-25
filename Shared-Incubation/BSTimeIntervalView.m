@@ -20,7 +20,12 @@
 {
 	CGSize	digitSize;
     CGRect _lastMeasuredBounds;
+#if TARGET_OS_IPHONE
     UIFont* _measuredFont;
+#else
+    NSFont* _measuredFont;
+#endif
+    NSDictionary* _measuredAttributes;
 }
 
 

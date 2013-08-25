@@ -60,7 +60,7 @@
                     BSDebugLog(@"Unable to create color object for key %@ value %@",key,value);
                 }
             }
-        }
+        } // TODO: rect & size.
     } else {
         return [super valueForKey:key];
     }

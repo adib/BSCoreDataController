@@ -478,4 +478,39 @@ NSData* BSGetMACAddress(void)
 
 #endif
 
+@implementation NSLocale (FoundationAdditions)
+
+
++(NSString*) timeComponentSeparator
+{
+    static NSString* separator;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        // http://stackoverflow.com/questions/4109587/how-to-localize-a-timer-on-iphone
+        
+        NSDate *aDate = [NSDate dateWithTimeIntervalSinceReferenceDate:((24*60*60)+62)];
+        
+        // Get the localized time string
+        NSDateFormatter *aFormatter = [[NSDateFormatter alloc] init];
+        [aFormatter setDateStyle:NSDateFormatterNoStyle];
+        [aFormatter setTimeStyle:NSDateFormatterShortStyle];
+        NSString *aTimeString = [aFormatter stringFromDate:aDate]; // Not using +localizedStringFromDate... because it is iOS 4.0+
+        
+        // Get time component separator
+        NSCharacterSet *aCharacterSet = [NSCharacterSet characterSetWithCharactersInString:@":-."];
+        NSRange aRange = [aTimeString rangeOfCharacterFromSet:aCharacterSet];
+        NSString *aTimeComponentSeparator = [aTimeString substringWithRange:aRange];
+        
+        
+        // Failsafe
+        if ([aTimeComponentSeparator length] != 1) {
+            aTimeComponentSeparator = @":";
+        }
+        separator = [aTimeComponentSeparator copy];
+    });
+    return separator;
+}
+
+
+@end
 

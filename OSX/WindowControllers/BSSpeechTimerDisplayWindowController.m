@@ -22,24 +22,41 @@
 @end
 
 @implementation BSSpeechTimerDisplayWindowController
-/*
+
 - (id)initWithWindow:(NSWindow *)window
 {
     self = [super initWithWindow:window];
     if (self) {
-        // Initialization code here.
+        
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSDictionary* layoutMetrics = [params layoutMetrics];
+        
+        NSView* view = window.contentView;
+        NSView* currentTimeView = self.currentTimeView;
+        
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView);
+        [view addSubview:currentTimeView];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+         
+
     }
     return self;
-}*/
+}
+
 
 - (void)windowDidLoad
 {
     [super windowDidLoad];
     
+    /*
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
+    
+     */
 }
 
 #pragma mark NSObject
+
 
 +(instancetype) new
 {
@@ -74,6 +91,7 @@
     return [[self alloc] initWithWindow:window];
 }
 
+
 #pragma mark Property Access
 
 @synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
@@ -93,7 +111,8 @@
 -(BSTimeIntervalView *)currentTimeView
 {
     if (!_currentTimeView) {
-        _currentTimeView = [BSTimeIntervalView new];
+        _currentTimeView = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+        _currentTimeView.translatesAutoresizingMaskIntoConstraints = NO;
     }
     return _currentTimeView;
 }

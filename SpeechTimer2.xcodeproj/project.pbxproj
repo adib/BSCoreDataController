@@ -453,6 +453,8 @@
 		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
 		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
 		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
+		C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppKitAdditions.m; sourceTree = "<group>"; };
+		C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppKitAdditions.h; sourceTree = "<group>"; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
 		C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeechTimerConstants.m; sourceTree = "<group>"; };
 		C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerIOS.h; sourceTree = "<group>"; };
@@ -558,6 +560,8 @@
 		C0A677B8177E86D100A5AB68 /* Shared-Incubation */ = {
 			isa = PBXGroup;
 			children = (
+				C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */,
+				C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */,
 				C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */,
 				C04BF6D617A40483000712F8 /* BSTimeIntervalView.h */,
 				C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */,

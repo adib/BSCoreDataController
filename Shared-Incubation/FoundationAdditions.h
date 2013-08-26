@@ -133,4 +133,8 @@ NSData* BSGetMACAddress(void);
 #endif
 
 
+@interface NSLocale (FoundationAdditions)
 
++(NSString*) timeComponentSeparator;
+
+@end

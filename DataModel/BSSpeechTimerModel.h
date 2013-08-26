@@ -62,7 +62,6 @@ typedef enum  {
 -(NSDate*) nextBlinkTime;
 -(NSDate*) nextStopTime;
 
-+(NSString*) timeComponentSeparator;
 
 
 @end

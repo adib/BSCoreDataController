@@ -15,13 +15,36 @@
 
 @interface BSSpeechTimerDisplayWindowController ()
 
-@property (nonatomic,readonly) NSTextField* timerIndicatorGreenLabel;
-
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorGreenLabel;
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorYellowLabel;
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorRedLabel;
+@property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
+@property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
 @property (nonatomic,readonly,strong) BSTimeIntervalView* currentTimeView;
 
 @end
 
 @implementation BSSpeechTimerDisplayWindowController
+
+-(BSTimeIntervalView*) newTimerIndicatorLabel
+{
+    BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+    // TODO: initialize?
+    return label;
+}
+
+-(NSTextField*) newDisplayLabel
+{
+    NSTextField* label = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    [label setEditable:NO];
+    [label setBezeled:NO];
+    [label setBordered:NO];
+    label.stringValue = @"Blah Blah";
+    // TODO: initialize
+    return label;
+}
+
+#pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
 {
@@ -33,12 +56,65 @@
         
         NSView* view = window.contentView;
         NSView* currentTimeView = self.currentTimeView;
-        
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView);
+        BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+        BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+        BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+        NSTextField* oratorNameLabel = self.oratorNameLabel;
+        NSTextField* speechTypeLabel = self.speechTypeLabel;
+
         [view addSubview:currentTimeView];
+        [view addSubview:timerIndicatorGreenLabel];
+        [view addSubview:timerIndicatorYellowLabel];
+        [view addSubview:timerIndicatorRedLabel];
+        [view addSubview:oratorNameLabel];
+        [view addSubview:speechTypeLabel];
+
+
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,oratorNameLabel,speechTypeLabel);
+        [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
+            if (obj != view && [obj isKindOfClass:[NSView class]]) {
+                obj.translatesAutoresizingMaskIntoConstraints = NO;
+            }
+        }];
+        
+        // horizontal layout
+        
+        // timer indicator widths
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-[timerIndicatorYellowLabel]-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+
+        // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+
+        // vertical layout
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-[currentTimeView]-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+
+        // timer indicator heights
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.3 constant:0]];
+
+        // timer indicator tops
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+        
+        // timer indicator heights
+
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:currentTimeView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.5 constant:0]];
+
+
+		// other stuff
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
          
+
+        [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
+        [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
+        [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
+        [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
 
     }
     return self;
@@ -96,14 +172,52 @@
 
 @synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
 
--(NSTextField *)timerIndicatorGreenLabel
+-(BSTimeIntervalView *)timerIndicatorGreenLabel
 {
     if (!_timerIndicatorGreenLabel) {
-        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        _timerIndicatorGreenLabel = [[NSTextField alloc] initWithFrame:NSZeroRect];
-    
+        _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];    
     }
     return _timerIndicatorGreenLabel;
+}
+
+@synthesize timerIndicatorYellowLabel = _timerIndicatorYellowLabel;
+
+-(BSTimeIntervalView *)timerIndicatorYellowLabel
+{
+    if (!_timerIndicatorYellowLabel) {
+        _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
+    }
+    return _timerIndicatorYellowLabel;
+}
+
+@synthesize timerIndicatorRedLabel = _timerIndicatorRedLabel;
+
+-(BSTimeIntervalView *)timerIndicatorRedLabel
+{
+    if (!_timerIndicatorRedLabel) {
+        _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
+    }
+    return _timerIndicatorRedLabel;
+}
+
+@synthesize oratorNameLabel = _oratorNameLabel;
+
+-(NSTextField *)oratorNameLabel
+{
+    if (!_oratorNameLabel) {
+        _oratorNameLabel = [self newDisplayLabel];
+    }
+    return _oratorNameLabel;
+}
+
+@synthesize speechTypeLabel = _speechTypeLabel;
+
+-(NSTextField *)speechTypeLabel
+{
+    if (!_speechTypeLabel) {
+        _speechTypeLabel = [self newDisplayLabel];
+    }
+    return _speechTypeLabel;
 }
 
 @synthesize currentTimeView = _currentTimeView;

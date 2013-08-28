@@ -131,7 +131,6 @@
     setupLabel(timerNumericDisplayLabel);
     setupLabel(timerProgressStopLabel);
     
-    
     timerNumericDisplayLabel.stringValue = @"0:00";
     timerIndicatorGreenLabel.stringValue = @"1:00";
     timerIndicatorYellowLabel.stringValue = @"2:00";
@@ -151,7 +150,6 @@
     [timerIndicatorYellowLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
     [timerIndicatorRedLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
     [timerNumericDisplayLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
-
     
     // horizontal constraints
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-[timerNumericDisplayLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -159,8 +157,6 @@
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-[oratorNameButton]-[startButton]-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-
-
     
     // width of the indicator lights
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
@@ -171,7 +167,6 @@
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorRedLabel]-[timerIndicatorYellowLabel]-[timerIndicatorGreenLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerNumericDisplayLabel]-[timerProgressView]-[speechTypeSelectionButton]-[startButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressView attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-    
     
     // height of the indicator lights
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
@@ -184,8 +179,8 @@
 
 
     [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-
 }
+
 
 #pragma mark Action Handlers
 

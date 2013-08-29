@@ -8,10 +8,12 @@
 #import <QuartzCore/QuartzCore.h>
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
+#import "BSDisplayTextField.h"
 
 #import "BSTimeIntervalView.h"
 
 #import "BSSpeechTimerDisplayWindowController.h"
+#import "RSVerticallyCenteredTextFieldCell.h"
 
 @interface BSSpeechTimerDisplayWindowController ()
 
@@ -35,12 +37,14 @@
 
 -(NSTextField*) newDisplayLabel
 {
-    NSTextField* label = [[NSTextField alloc] initWithFrame:NSZeroRect];
+    BSDisplayTextField* label = [[BSDisplayTextField alloc] initWithFrame:NSZeroRect];
+    label.adjustsFontSizeToFitWidth = YES;
     [label setEditable:NO];
     [label setBezeled:NO];
     [label setBordered:NO];
+    //[label setCell:[RSVerticallyCenteredTextFieldCell new]];
+    [label.cell setUsesSingleLineMode:YES];
     label.stringValue = @"Blah Blah";
-    // TODO: initialize
     return label;
 }
 
@@ -87,6 +91,9 @@
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        NSLayoutConstraint* speechTypeLabelWidthConstraint = [NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.55f constant:0];
+        speechTypeLabelWidthConstraint.priority = NSLayoutPriorityDefaultLow-5;
+        [view addConstraint:speechTypeLabelWidthConstraint];
 
         // vertical layout
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-[currentTimeView]-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -109,12 +116,19 @@
 		// other stuff
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-         
 
         [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
-        [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
-        [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationVertical];
+        
+        [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
+        [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
+        
+        //NSLayoutPriorityFittingSizeCompression
+        [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationVertical];
+        [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
+
+        [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationHorizontal];
+        [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationHorizontal];
 
     }
     return self;

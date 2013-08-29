@@ -88,6 +88,7 @@
 		C08D9B071784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C08D9B081784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C08D9B091784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
+		C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */; };
 		C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */ = {isa = PBXBuildFile; fileRef = C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */; };
 		C09D634F179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
 		C09D6350179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
@@ -184,6 +185,7 @@
 		C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
 		C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CF17B8BADC004AE113 /* mark-green.wav */; };
 		C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CF17B8BADC004AE113 /* mark-green.wav */; };
+		C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */; };
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CF17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
@@ -352,6 +354,8 @@
 		C08D9B0317844313003F6276 /* BSSpeechTimerViewControllerOSX.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewControllerOSX.m; sourceTree = "<group>"; };
 		C08D9B051784689B003F6276 /* UIExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UIExtras.h; sourceTree = "<group>"; };
 		C08D9B061784689B003F6276 /* UIExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UIExtras.m; sourceTree = "<group>"; };
+		C091227A17CE3DA100D4BE75 /* BSDisplayTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSDisplayTextField.h; sourceTree = "<group>"; };
+		C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSDisplayTextField.m; sourceTree = "<group>"; };
 		C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Ext.h; sourceTree = "<group>"; };
 		C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Ext.m; sourceTree = "<group>"; };
 		C09D634C179ABF8C00823647 /* pop.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = pop.aif; sourceTree = "<group>"; };
@@ -453,6 +457,10 @@
 		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
 		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
 		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
+		C0F3DADD17CF93BB00A141AE /* MIT-License.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = "MIT-License.rtf"; sourceTree = "<group>"; };
+		C0F3DADE17CF93BB00A141AE /* Red Sweater Blog – What a Difference a Cell Makes.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "Red Sweater Blog – What a Difference a Cell Makes.pdf"; sourceTree = "<group>"; };
+		C0F3DADF17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RSVerticallyCenteredTextFieldCell.h; sourceTree = "<group>"; };
+		C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RSVerticallyCenteredTextFieldCell.m; sourceTree = "<group>"; };
 		C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppKitAdditions.m; sourceTree = "<group>"; };
 		C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppKitAdditions.h; sourceTree = "<group>"; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
@@ -824,6 +832,8 @@
 		C0B9040B1773390C002694E4 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C091227A17CE3DA100D4BE75 /* BSDisplayTextField.h */,
+				C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -905,6 +915,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */,
 				C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */,
 				C0C7B44E1787B2300077043B /* KSExtensibleManagedObject */,
 			);
@@ -928,6 +939,17 @@
 				C0D3EE7D178ADE9700F591F6 /* update_mo.command */,
 			);
 			path = BuildScripts;
+			sourceTree = "<group>";
+		};
+		C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */ = {
+			isa = PBXGroup;
+			children = (
+				C0F3DADD17CF93BB00A141AE /* MIT-License.rtf */,
+				C0F3DADE17CF93BB00A141AE /* Red Sweater Blog – What a Difference a Cell Makes.pdf */,
+				C0F3DADF17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.h */,
+				C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */,
+			);
+			path = RSVerticallyCenteredTextFieldCell;
 			sourceTree = "<group>";
 		};
 		C0FB689F177EC88900E1A217 /* CommonLogic */ = {
@@ -1288,6 +1310,7 @@
 				C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */,
 				C01C1BD51791407600B17495 /* TimeUtilities.m in Sources */,
 				C026974E17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.m in Sources */,
+				C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */,
 				C026974517C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m in Sources */,
 				C0FE9C661788055300834A15 /* _BSSpeechLogNoiseWord.m in Sources */,
 				C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
@@ -1299,6 +1322,7 @@
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
+				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C08D9B0417844313003F6276 /* BSSpeechTimerViewControllerOSX.m in Sources */,

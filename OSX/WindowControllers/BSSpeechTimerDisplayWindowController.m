@@ -11,7 +11,7 @@
 #import "BSDisplayTextField.h"
 
 #import "BSTimeIntervalView.h"
-
+#import "BSSpeechTimerDisplayWindow.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "RSVerticallyCenteredTextFieldCell.h"
 
@@ -58,8 +58,31 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSDictionary* layoutMetrics = [params layoutMetrics];
         
-        NSView* view = window.contentView;
+        NSView* contentView = window.contentView;
+        NSRect contentViewBounds = contentView.frame;
+        
+        NSBox* (^createContainerBox)() = ^{
+            NSBox* box = [[NSBox alloc] initWithFrame:contentViewBounds];
+            box.boxType = NSBoxCustom;
+            box.borderType = NSNoBorder;
+            box.cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+            box.borderColor = [NSColor clearColor];
+            box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            return box;
+        };
+        NSBox* view1 = createContainerBox();
+        view1.fillColor = params[@"timerWindowBackgroundColor"];
+        [contentView addSubview:view1];
+        
+        NSBox* view2 = createContainerBox();
+        view2.wantsLayer = YES;
+        view2.fillColor = [NSColor clearColor];
+        [view1 addSubview:view2];
+        
+        NSView* view = view2;
+        
         NSView* currentTimeView = self.currentTimeView;
+        currentTimeView.wantsLayer = YES;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
         BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
@@ -123,35 +146,24 @@
         [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
         [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
         
-        //NSLayoutPriorityFittingSizeCompression
         [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationVertical];
         [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
 
         [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationHorizontal];
-
     }
     return self;
 }
 
 
-- (void)windowDidLoad
-{
-    [super windowDidLoad];
-    
-    /*
-    // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
-    
-     */
-}
-
 #pragma mark NSObject
+
 
 
 +(instancetype) new
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
+ 
     CIFilter* contentLayerBackgroundColorFilter = [CIFilter filterWithName:@"CIConstantColorGenerator"];
     [contentLayerBackgroundColorFilter setDefaults];
     [contentLayerBackgroundColorFilter setValue:[[CIColor alloc] initWithColor:params[@"timerWindowBackgroundColor"]] forKey:@"inputColor"];
@@ -160,27 +172,27 @@
     
     NSRect contentViewRect = contentRect;
     contentViewRect.origin = NSZeroPoint; // NSFullScreenWindowMask
-    NSWindow* window = [[NSWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask backing:NSBackingStoreBuffered defer:YES];
-    window.backgroundColor = [NSColor clearColor];
+    
+    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask backing:NSBackingStoreBuffered defer:YES];
+    
     window.opaque = NO;
+    window.acceptsMouseMovedEvents = YES;
+    window.backgroundColor = [NSColor clearColor];
     
     window.movableByWindowBackground = YES;
     window.releasedWhenClosed = NO;
     
-    NSBox* contentView = [NSBox new];
-    contentView.wantsLayer = YES;
-    contentView.boxType = NSBoxCustom;
-    contentView.borderType = NSLineBorder;
-    contentView.fillColor = params[@"timerWindowBackgroundColor"];
-    contentView.cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
-    contentView.borderColor = params[@"timerWindowBackgroundColor"];
-    
-    CALayer* contentViewLayer = contentView.layer;
-    contentViewLayer.masksToBounds = NO;
-    window.contentView = contentView;
-    return [[self alloc] initWithWindow:window];
+    BSSpeechTimerDisplayWindowController* ctrl = [[self alloc] initWithWindow:window];
+    //window.delegate = ctrl;
+
+    return ctrl;
 }
 
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
 
 #pragma mark Property Access
 

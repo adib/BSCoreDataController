@@ -8,6 +8,7 @@
 #import <QuartzCore/QuartzCore.h>
 
 #import "BSSpeechTimerScaffoldAppDelegate.h"
+#import "BSSpeechTimerDisplayWindow.h"
 
 @interface BSSpeechTimerScaffoldAppDelegate ()
 
@@ -28,10 +29,12 @@
 
 -(IBAction) showTransparentWindow:(id) sender
 {
-    NSWindow* window = [[NSWindow alloc] initWithContentRect:NSMakeRect(30,30,300,200) styleMask:NSBorderlessWindowMask|NSResizableWindowMask backing:NSBackingStoreBuffered defer:YES];
+    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:NSMakeRect(30,30,300,200) styleMask:NSBorderlessWindowMask|NSResizableWindowMask backing:NSBackingStoreBuffered defer:YES];
     //[window setBackgroundColor:[[NSColor blackColor] colorWithAlphaComponent:0.6]];
     //window.backgroundColor = [[NSColor whiteColor] colorWithAlphaComponent:0.8];
-    window.backgroundColor = [NSColor clearColor];
+    // window.backgroundColor = [NSColor clearColor];
+    [window setAlphaValue:1.0];
+
     //window.al
     [window setOpaque:NO];
     [window setMovableByWindowBackground:YES];

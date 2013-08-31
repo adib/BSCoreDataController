@@ -178,6 +178,7 @@
     window.opaque = NO;
     window.acceptsMouseMovedEvents = YES;
     window.backgroundColor = [NSColor clearColor];
+    window.collectionBehavior = NSWindowCollectionBehaviorFullScreenPrimary;
     
     window.movableByWindowBackground = YES;
     window.releasedWhenClosed = NO;

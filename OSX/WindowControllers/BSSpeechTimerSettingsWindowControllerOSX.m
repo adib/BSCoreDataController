@@ -30,4 +30,12 @@
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
 }
 
+#pragma mark NSObject
+
++(id)new
+{
+    BSSpeechTimerSettingsWindowControllerOSX* ctrl = [[self alloc] initWithWindowNibName:@"BSSpeechTimerSettingsWindowControllerOSX"];
+    return ctrl;
+}
+
 @end

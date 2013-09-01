@@ -11,6 +11,7 @@
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechConfigWindowControllerOSX.h"
+#import "BSSpeechTimerSettingsWindowControllerOSX.h"
 @interface BSSpeechTimerAppDelegateOSX()
 
 
@@ -18,6 +19,7 @@
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
+@property (nonatomic,strong,readonly)BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
 @end
 
@@ -73,6 +75,23 @@
         _speechConfigViewController = [BSSpeechConfigWindowControllerOSX new];
     }
     return _speechConfigViewController;
+}
+
+@synthesize speechTimerSettingsWindowController = _speechTimerSettingsWindowController;
+
+-(BSSpeechTimerSettingsWindowControllerOSX *)speechTimerSettingsWindowController
+{
+    if (!_speechTimerSettingsWindowController) {
+        _speechTimerSettingsWindowController = [BSSpeechTimerSettingsWindowControllerOSX new];
+    }
+    return _speechTimerSettingsWindowController;
+}
+#pragma mark Action Handlers
+
+
+- (IBAction)showPreferencesWindow:(id)sender
+{
+    [self.speechTimerSettingsWindowController showWindow:sender];
 }
 
 @end

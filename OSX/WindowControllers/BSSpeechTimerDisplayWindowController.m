@@ -15,7 +15,7 @@
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "RSVerticallyCenteredTextFieldCell.h"
 
-@interface BSSpeechTimerDisplayWindowController ()
+@interface BSSpeechTimerDisplayWindowController ()<NSWindowDelegate>
 
 @property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorGreenLabel;
 @property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorYellowLabel;
@@ -65,6 +65,7 @@
             NSBox* box = [[NSBox alloc] initWithFrame:contentViewBounds];
             box.boxType = NSBoxCustom;
             box.borderType = NSNoBorder;
+            box.borderWidth = 0;
             box.cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
             box.borderColor = [NSColor clearColor];
             box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
@@ -82,7 +83,6 @@
         NSView* view = view2;
         
         NSView* currentTimeView = self.currentTimeView;
-        currentTimeView.wantsLayer = YES;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
         BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
@@ -163,17 +163,12 @@
 +(instancetype) new
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
- 
-    CIFilter* contentLayerBackgroundColorFilter = [CIFilter filterWithName:@"CIConstantColorGenerator"];
-    [contentLayerBackgroundColorFilter setDefaults];
-    [contentLayerBackgroundColorFilter setValue:[[CIColor alloc] initWithColor:params[@"timerWindowBackgroundColor"]] forKey:@"inputColor"];
-
     NSRect contentRect = NSMakeRect(30,30,300,200);
     
     NSRect contentViewRect = contentRect;
     contentViewRect.origin = NSZeroPoint; // NSFullScreenWindowMask
     
-    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask backing:NSBackingStoreBuffered defer:YES];
+    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask|NSClosableWindowMask|NSMiniaturizableWindowMask backing:NSBackingStoreBuffered defer:YES];
     
     window.opaque = NO;
     window.acceptsMouseMovedEvents = YES;
@@ -184,7 +179,7 @@
     window.releasedWhenClosed = NO;
     
     BSSpeechTimerDisplayWindowController* ctrl = [[self alloc] initWithWindow:window];
-    //window.delegate = ctrl;
+    window.delegate = ctrl;
 
     return ctrl;
 }
@@ -257,4 +252,14 @@
     }
     return _currentTimeView;
 }
+
+#pragma mark Command Handlers
+
+/*
+- (void)performZoom:(id)sender
+{
+    [self.window zoom:sender];
+}
+ */
+
 @end

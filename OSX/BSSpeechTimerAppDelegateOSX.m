@@ -9,11 +9,15 @@
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerViewControllerOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
+#import "BSSpeechTimerControlWindowController.h"
 
 @interface BSSpeechTimerAppDelegateOSX()
     @property (nonatomic,strong) BSSpeechTimerViewControllerOSX* speechTimerViewController;
 
+
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
+@property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
+
 @end
 
 @implementation BSSpeechTimerAppDelegateOSX
@@ -27,6 +31,7 @@
     [self.window setContentView:self.speechTimerViewController.view];
      */
     [self.speechTimerDisplayWindowController showWindow:nil];
+    [self.speechTimerControlWindowController showWindow:nil];
 }
 
 #pragma mark Property Access
@@ -39,6 +44,17 @@
         _speechTimerDisplayWindowController = [BSSpeechTimerDisplayWindowController new];
     }
     return _speechTimerDisplayWindowController;
+}
+
+
+@synthesize speechTimerControlWindowController = _speechTimerControlWindowController;
+
+-(BSSpeechTimerControlWindowController *)speechTimerControlWindowController
+{
+    if (!_speechTimerControlWindowController) {
+        _speechTimerControlWindowController = [BSSpeechTimerControlWindowController new];
+    }
+    return _speechTimerControlWindowController;
 }
 
 @end

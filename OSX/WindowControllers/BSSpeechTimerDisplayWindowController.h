@@ -7,10 +7,11 @@
 //
 
 #import <Cocoa/Cocoa.h>
+#import "BSSpeechTimerWindowControllerOSX.h"
 
 /**
  Displays timer indicators in a large window.
  */
-@interface BSSpeechTimerDisplayWindowController : NSWindowController
+@interface BSSpeechTimerDisplayWindowController : BSSpeechTimerWindowControllerOSX
 
 @end

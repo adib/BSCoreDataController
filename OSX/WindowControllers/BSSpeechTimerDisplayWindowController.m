@@ -13,40 +13,18 @@
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerDisplayWindow.h"
 #import "BSSpeechTimerDisplayWindowController.h"
+#import "BSSpeechTimerWindowControllerOSX_Private.h"
 #import "RSVerticallyCenteredTextFieldCell.h"
 
 @interface BSSpeechTimerDisplayWindowController ()<NSWindowDelegate>
 
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorGreenLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorYellowLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorRedLabel;
 @property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* currentTimeView;
 
 @end
 
 @implementation BSSpeechTimerDisplayWindowController
 
--(BSTimeIntervalView*) newTimerIndicatorLabel
-{
-    BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
-    // TODO: initialize?
-    return label;
-}
-
--(NSTextField*) newDisplayLabel
-{
-    BSDisplayTextField* label = [[BSDisplayTextField alloc] initWithFrame:NSZeroRect];
-    label.adjustsFontSizeToFitWidth = YES;
-    [label setEditable:NO];
-    [label setBezeled:NO];
-    [label setBordered:NO];
-    //[label setCell:[RSVerticallyCenteredTextFieldCell new]];
-    [label.cell setUsesSingleLineMode:YES];
-    label.stringValue = @"Blah Blah";
-    return label;
-}
 
 #pragma mark NSWindowController
 
@@ -170,35 +148,6 @@
 
 #pragma mark Property Access
 
-@synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
-
--(BSTimeIntervalView *)timerIndicatorGreenLabel
-{
-    if (!_timerIndicatorGreenLabel) {
-        _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];    
-    }
-    return _timerIndicatorGreenLabel;
-}
-
-@synthesize timerIndicatorYellowLabel = _timerIndicatorYellowLabel;
-
--(BSTimeIntervalView *)timerIndicatorYellowLabel
-{
-    if (!_timerIndicatorYellowLabel) {
-        _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
-    }
-    return _timerIndicatorYellowLabel;
-}
-
-@synthesize timerIndicatorRedLabel = _timerIndicatorRedLabel;
-
--(BSTimeIntervalView *)timerIndicatorRedLabel
-{
-    if (!_timerIndicatorRedLabel) {
-        _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
-    }
-    return _timerIndicatorRedLabel;
-}
 
 @synthesize oratorNameLabel = _oratorNameLabel;
 
@@ -220,16 +169,6 @@
     return _speechTypeLabel;
 }
 
-@synthesize currentTimeView = _currentTimeView;
-
--(BSTimeIntervalView *)currentTimeView
-{
-    if (!_currentTimeView) {
-        _currentTimeView = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
-        _currentTimeView.translatesAutoresizingMaskIntoConstraints = NO;
-    }
-    return _currentTimeView;
-}
 
 #pragma mark Command Handlers
 

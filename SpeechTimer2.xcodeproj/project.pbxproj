@@ -140,6 +140,7 @@
 		C0B903FD177335D6002694E4 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0B903FB177335D6002694E4 /* Credits.rtf */; };
 		C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */ = {isa = PBXBuildFile; fileRef = C0B903FF177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m */; };
 		C0B90403177335D6002694E4 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0B90401177335D6002694E4 /* MainMenu.xib */; };
+		C0BE2E8617D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BE2E8517D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.m */; };
 		C0BF5A451786FB5F00E66199 /* BSUserInterfaceDefaults-iOS.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */; };
 		C0BF5A481786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A471786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m */; };
 		C0BF5A4B1787059800E66199 /* BSSpeechConfigViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A4A1787059800E66199 /* BSSpeechConfigViewControllerIOS.m */; };
@@ -413,6 +414,9 @@
 		C0B903FE177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerAppDelegateOSX.h; sourceTree = "<group>"; };
 		C0B903FF177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerAppDelegateOSX.m; sourceTree = "<group>"; };
 		C0B90402177335D6002694E4 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		C0BE2E8417D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerWindowControllerOSX.h; sourceTree = "<group>"; };
+		C0BE2E8517D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerWindowControllerOSX.m; sourceTree = "<group>"; };
+		C0BE2E8C17D2FEBC00C1FA62 /* BSSpeechTimerWindowControllerOSX_Private.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerWindowControllerOSX_Private.h; sourceTree = "<group>"; };
 		C0BF5A461786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryListViewController_Pad.h; sourceTree = "<group>"; };
 		C0BF5A471786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryListViewController_Pad.m; sourceTree = "<group>"; };
 		C0BF5A491787059800E66199 /* BSSpeechConfigViewControllerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigViewControllerIOS.h; sourceTree = "<group>"; };
@@ -817,6 +821,7 @@
 		C0B904091773390C002694E4 /* WindowControllers */ = {
 			isa = PBXGroup;
 			children = (
+				C0BE2E8C17D2FEBC00C1FA62 /* BSSpeechTimerWindowControllerOSX_Private.h */,
 				C026974017C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.h */,
 				C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */,
 				C026974317C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.h */,
@@ -830,6 +835,8 @@
 				C026975017C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.h */,
 				C026975117C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m */,
 				C026975217C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib */,
+				C0BE2E8417D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.h */,
+				C0BE2E8517D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.m */,
 			);
 			path = WindowControllers;
 			sourceTree = "<group>";
@@ -1350,6 +1357,7 @@
 				C026975317C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m in Sources */,
 				C0D3EE85178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */,
 				C0FE9C601788055300834A15 /* BSManagedObject.m in Sources */,
+				C0BE2E8617D2FE4600C1FA62 /* BSSpeechTimerWindowControllerOSX.m in Sources */,
 				C03BB237178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
 				C078657017973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */,
 			);

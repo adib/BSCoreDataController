@@ -9,17 +9,13 @@
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
-
+#import "BSSpeechTimerLogic.h"
 #import "BSTimeIntervalView.h"
-
 #import "BSSpeechTimerControlWindowController.h"
+#import "BSSpeechTimerWindowControllerOSX_Private.h"
 
 @interface BSSpeechTimerControlWindowController ()<NSWindowDelegate>
 
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorGreenLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorYellowLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorRedLabel;
-@property (nonatomic,readonly,strong) BSTimeIntervalView* currentTimeView;
 
 @property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
 @property (nonatomic,readonly,strong) NSComboBox* oratorNameComboBox;
@@ -34,27 +30,11 @@
 @property (nonatomic,readonly,strong) NSButton* flagButton;
 @end
 
+
 @implementation BSSpeechTimerControlWindowController
 
--(BSTimeIntervalView*) newTimerIndicatorLabel
-{
-    BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
-    // TODO: initialize?
-    return label;
-}
 
--(NSTextField*) newDisplayLabel
-{
-    BSDisplayTextField* label = [[BSDisplayTextField alloc] initWithFrame:NSZeroRect];
-    label.adjustsFontSizeToFitWidth = YES;
-    [label setEditable:NO];
-    [label setBezeled:NO];
-    [label setBordered:NO];
-    //[label setCell:[RSVerticallyCenteredTextFieldCell new]];
-    [label.cell setUsesSingleLineMode:YES];
-    label.stringValue = @"Blah Blah";
-    return label;
-}
+#pragma mark Factory Methods
 
 -(NSComboBox*) newComboBox
 {
@@ -68,6 +48,52 @@
     btn.buttonType = NSMomentaryLightButton;
     return btn;
 }
+
+#pragma mark Notification Handlers
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    //BSSpeechTimerLogicUpdateButtonTextsNotification
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    BSSpeechTimerLogic* logic = self.speechTimerLogic;
+    /*
+     [self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
+     [self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
+     
+     // prevent auto-create
+     if (_speechTypeSelectionButton) {
+     BSSpeechLog* speechLog = logic.speechLog;
+     
+     // construct speech type
+     NSDictionary* speechTypeAttributes = @{
+     NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
+     NSForegroundColorAttributeName : self.view.window.tintColor,
+     };
+     NSMutableAttributedString* speechTypeString = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(speechLog.speechTypeName) attributes:speechTypeAttributes];
+     
+     NSString* oratorName = logic.speechLog.oratorName;
+     if (oratorName.length > 0) {
+     NSDictionary* oratorNameAttributes = @{
+     NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
+     NSForegroundColorAttributeName : params[@"defaultTextColor"],
+     };
+     NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",oratorName] attributes:oratorNameAttributes];
+     [speechTypeString appendAttributedString:oratorNameString];
+     _speechTypeSelectionButton.titleLabel.numberOfLines = 2;
+     } else {
+     _speechTypeSelectionButton.titleLabel.numberOfLines = 1;
+     }
+     [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
+     }
+     */
+}
+
+-(void) updateTimerDisplay:(NSNotification*) notification
+{
+    [super updateTimerDisplay:notification];
+    // TODO: update progress view.
+}
+
 #pragma mark NSWindowController
 
 
@@ -164,6 +190,11 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-[currentTimeView]-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypeComboBox]-[startButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         
+        // ---
+        
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
 
     }
     return self;
@@ -182,52 +213,6 @@
 
 #pragma mark Property Access
 
-
-@synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
-
--(BSTimeIntervalView *)timerIndicatorGreenLabel
-{
-    if (!_timerIndicatorGreenLabel) {
-        _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorGreenLabel.displayedTime = 60;
-    }
-    return _timerIndicatorGreenLabel;
-}
-
-@synthesize timerIndicatorYellowLabel = _timerIndicatorYellowLabel;
-
--(BSTimeIntervalView *)timerIndicatorYellowLabel
-{
-    if (!_timerIndicatorYellowLabel) {
-        _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorYellowLabel.displayedTime = 90;
-
-    }
-    return _timerIndicatorYellowLabel;
-}
-
-@synthesize timerIndicatorRedLabel = _timerIndicatorRedLabel;
-
--(BSTimeIntervalView *)timerIndicatorRedLabel
-{
-    if (!_timerIndicatorRedLabel) {
-        _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
-        _timerIndicatorRedLabel.displayedTime = 120;
-
-    }
-    return _timerIndicatorRedLabel;
-}
-
-@synthesize currentTimeView = _currentTimeView;
-
--(BSTimeIntervalView *)currentTimeView
-{
-    if (!_currentTimeView) {
-        _currentTimeView = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
-        _currentTimeView.displayedTime = 150;
-    }
-    return _currentTimeView;
-}
 
 @synthesize oratorNameLabel = _oratorNameLabel;
 

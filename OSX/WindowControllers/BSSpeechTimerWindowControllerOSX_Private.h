@@ -1,0 +1,32 @@
+//
+//  BSSpeechTimerWindowControllerOSX_Private.h
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 01-09-13.
+//
+//
+
+@class BSTimeIntervalView;
+@class BSSpeechTimerLogic;
+
+#import "BSSpeechTimerWindowControllerOSX.h"
+
+@interface BSSpeechTimerWindowControllerOSX ()
+
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorGreenLabel;
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorYellowLabel;
+@property (nonatomic,readonly,strong) BSTimeIntervalView* timerIndicatorRedLabel;
+
+@property (nonatomic,readonly,strong) BSTimeIntervalView* currentTimeView;
+
+-(NSTextField*) newDisplayLabel;
+-(BSTimeIntervalView*) newTimerIndicatorLabel;
+
+@property (nonatomic,readonly) BSSpeechTimerLogic* speechTimerLogic;
+
+-(void) updateTimerLightsText:(NSNotification*) notification;
+-(void) updateTimerDisplay:(NSNotification*) notification;
+-(void) updateTimeMark:(NSNotification*) notification;
+-(void) documentAvailable:(NSNotification*) notification;
+
+@end

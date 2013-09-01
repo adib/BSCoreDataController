@@ -7,6 +7,7 @@
 //
 
 #import "BSSpeechHistoryListWindowControllerOSX.h"
+#import "BSSpeechTimerWindowControllerOSX_Private.h"
 
 @interface BSSpeechHistoryListWindowControllerOSX ()
 

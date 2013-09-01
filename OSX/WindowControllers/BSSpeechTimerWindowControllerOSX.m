@@ -1,0 +1,217 @@
+//
+//  BSSpeechTimerWindowControllerOSX.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 01-09-13.
+//
+//
+#import "FoundationAdditions.h"
+#import "BSTimeIntervalView.h"
+#import "BSDisplayTextField.h"
+#import "BSSpeechTimerWindowControllerOSX.h"
+#import "BSSpeechTimerWindowControllerOSX_Private.h"
+#import "BSSpeechTimerLogic.h"
+#import "BSUserInterfaceDefaults.h"
+#import "BSSpeechTimerModel.h"
+#import "SpeechTimerConstants.h"
+
+@implementation BSSpeechTimerWindowControllerOSX
+
+#pragma mark Factories
+
+-(BSTimeIntervalView*) newTimerIndicatorLabel
+{
+    BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+    // TODO: initialize?
+    return label;
+}
+
+-(NSTextField*) newDisplayLabel
+{
+    BSDisplayTextField* label = [[BSDisplayTextField alloc] initWithFrame:NSZeroRect];
+    label.adjustsFontSizeToFitWidth = YES;
+    [label setEditable:NO];
+    [label setBezeled:NO];
+    [label setBordered:NO];
+    //[label setCell:[RSVerticallyCenteredTextFieldCell new]];
+    [label.cell setUsesSingleLineMode:YES];
+    label.stringValue = @"Blah Blah";
+    return label;
+}
+
+#pragma mark Notification Handlers
+
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    BSSpeechType* speechType = timerLogic.speechType;
+    
+    /*
+    self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
+    self.timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
+    self.timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
+    
+    if (_timerProgressStopLabel) {
+        _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
+    }
+     */
+}
+
+
+-(void) updateTimerDisplay:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = notification.object;
+    BSTimeIntervalView* timeIntervalView = _currentTimeView;
+    timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
+    timeIntervalView.displayedTime = timerLogic.displayedTime;
+    
+    /*
+    if (_timerProgressView) {
+        float currentProgress = timerLogic.currentProgress;
+        // don't animate because we're already changing it rapidly
+        [_timerProgressView setProgress:currentProgress animated:NO];
+    }
+     */
+    
+}
+
+
+-(void) updateTimeMark:(NSNotification*) notification
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSDictionary* userInfo = notification.userInfo;
+    BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+    BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+    /*
+    //CIFiltera
+    [UIView animateWithDuration:[params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue] animations:^{
+        // update the background color of the layers and not the labels to make animations work.
+        // http://stackoverflow.com/questions/3762561/how-to-animate-the-background-color-of-a-uilabel
+        switch (lastTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink:
+                [self.blinkTimer  invalidate];
+                self.blinkTimer = nil;
+                break;
+            default:
+                break;
+        }
+        
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
+                break;
+                
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink:
+                self.blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+                break;
+            case BSSpeechTimeMarkNone:
+            case BSSpeechTimeMarkStarted:
+                // reset
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
+            default:
+                break;
+        }
+    } completion:nil];
+     */
+    
+}
+
+-(void) documentAvailable:(NSNotification*) notification
+{
+    
+}
+
+#pragma mark NSObject
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+#pragma mark NSWindowController
+
+- (id)initWithWindow:(NSWindow *)window
+{
+    self = [super initWithWindow:window];
+    if (self) {
+        // Initialization code here.
+        
+        
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+        
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
+        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
+        [nc addObserver:self
+               selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+        
+    }
+    return self;
+}
+
+#pragma mark Property Access
+
+@synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
+
+-(BSTimeIntervalView *)timerIndicatorGreenLabel
+{
+    if (!_timerIndicatorGreenLabel) {
+        _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
+    }
+    return _timerIndicatorGreenLabel;
+}
+
+@synthesize timerIndicatorYellowLabel = _timerIndicatorYellowLabel;
+
+-(BSTimeIntervalView *)timerIndicatorYellowLabel
+{
+    if (!_timerIndicatorYellowLabel) {
+        _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
+    }
+    return _timerIndicatorYellowLabel;
+}
+
+@synthesize timerIndicatorRedLabel = _timerIndicatorRedLabel;
+
+-(BSTimeIntervalView *)timerIndicatorRedLabel
+{
+    if (!_timerIndicatorRedLabel) {
+        _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
+    }
+    return _timerIndicatorRedLabel;
+}
+
+@synthesize currentTimeView = _currentTimeView;
+
+-(BSTimeIntervalView *)currentTimeView
+{
+    if (!_currentTimeView) {
+        _currentTimeView = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+    }
+    return _currentTimeView;
+}
+
+-(BSSpeechTimerLogic *)speechTimerLogic
+{
+    return [BSSpeechTimerLogic defaultInstance];
+}
+@end

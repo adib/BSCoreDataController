@@ -7,7 +7,7 @@
 //
 
 #import <Cocoa/Cocoa.h>
-
-@interface BSSpeechTimerControlWindowController : NSWindowController
+#import "BSSpeechTimerWindowControllerOSX.h"
+@interface BSSpeechTimerControlWindowController : BSSpeechTimerWindowControllerOSX
 
 @end

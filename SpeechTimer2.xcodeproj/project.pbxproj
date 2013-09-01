@@ -106,6 +106,8 @@
 		C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6360179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
+		C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
+		C09FE32B17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
@@ -368,6 +370,8 @@
 		C09D635C179AD02000823647 /* BSSpeechTimerLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerLogic.h; sourceTree = "<group>"; };
 		C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerLogic.m; sourceTree = "<group>"; };
 		C09D6361179AE64500823647 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AudioToolbox.framework; sourceTree = DEVELOPER_DIR; };
+		C09FE32817D37319009CFC9E /* BSManagedDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSManagedDocument.h; sourceTree = "<group>"; };
+		C09FE32917D37319009CFC9E /* BSManagedDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSManagedDocument.m; sourceTree = "<group>"; };
 		C0A5537817BA40D700C6326E /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MessageUI.framework; sourceTree = DEVELOPER_DIR; };
 		C0A677B9177E884600A5AB68 /* BSUserInterfaceDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSUserInterfaceDefaults.h; sourceTree = "<group>"; };
 		C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSUserInterfaceDefaults.m; sourceTree = "<group>"; };
@@ -577,6 +581,15 @@
 				C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */,
 			);
 			path = Windows;
+			sourceTree = "<group>";
+		};
+		C09FE32317D372D9009CFC9E /* BSManagedDocument */ = {
+			isa = PBXGroup;
+			children = (
+				C09FE32817D37319009CFC9E /* BSManagedDocument.h */,
+				C09FE32917D37319009CFC9E /* BSManagedDocument.m */,
+			);
+			path = BSManagedDocument;
 			sourceTree = "<group>";
 		};
 		C0A677B8177E86D100A5AB68 /* Shared-Incubation */ = {
@@ -931,6 +944,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C09FE32317D372D9009CFC9E /* BSManagedDocument */,
 				C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */,
 				C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */,
 				C0C7B44E1787B2300077043B /* KSExtensibleManagedObject */,
@@ -1316,6 +1330,7 @@
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C03BB23F178D8D870032FD6B /* TextUtilities.m in Sources */,
+				C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */,
 				C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */,
 				C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */,
 				C0FE9C631788055300834A15 /* _BSSpeechType.m in Sources */,
@@ -1376,6 +1391,7 @@
 				C026975E17C9EA5B00DE36B7 /* BSTemplateExportFilters.m in Sources */,
 				C08D9B091784689B003F6276 /* UIExtras.m in Sources */,
 				C0810C7617D1D67200C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */,
+				C09FE32B17D37319009CFC9E /* BSManagedDocument.m in Sources */,
 				C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */,
 				C03BB23B178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C0FE9C6A1788055300834A15 /* _BSSpeechLogMemo.m in Sources */,

@@ -4,3 +4,6 @@
 [submodule "Externals/MGTemplateEngine"]
 	path = Externals/MGTemplateEngine
 	url = https://github.com/adib/MGTemplateEngine.git
+[submodule "Externals/BSManagedDocument"]
+	path = Externals/BSManagedDocument
+	url = https://github.com/adib/BSManagedDocument

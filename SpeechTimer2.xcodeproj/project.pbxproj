@@ -86,7 +86,6 @@
 		C08958A4178990B500724256 /* BSSpeechTimerDocumentIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A3178990B500724256 /* BSSpeechTimerDocumentIOS.m */; };
 		C08958A7178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A6178995C700724256 /* BSSpeechTimerDocumentLogic.m */; };
 		C08958A8178995C700724256 /* BSSpeechTimerDocumentLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C08958A6178995C700724256 /* BSSpeechTimerDocumentLogic.m */; };
-		C08D9B0417844313003F6276 /* BSSpeechTimerViewControllerOSX.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B0317844313003F6276 /* BSSpeechTimerViewControllerOSX.m */; };
 		C08D9B071784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C08D9B081784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C08D9B091784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
@@ -355,8 +354,6 @@
 		C08958A3178990B500724256 /* BSSpeechTimerDocumentIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDocumentIOS.m; sourceTree = "<group>"; };
 		C08958A5178995C700724256 /* BSSpeechTimerDocumentLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDocumentLogic.h; sourceTree = "<group>"; };
 		C08958A6178995C700724256 /* BSSpeechTimerDocumentLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDocumentLogic.m; sourceTree = "<group>"; };
-		C08D9B0217844313003F6276 /* BSSpeechTimerViewControllerOSX.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerOSX.h; sourceTree = "<group>"; };
-		C08D9B0317844313003F6276 /* BSSpeechTimerViewControllerOSX.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewControllerOSX.m; sourceTree = "<group>"; };
 		C08D9B051784689B003F6276 /* UIExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UIExtras.h; sourceTree = "<group>"; };
 		C08D9B061784689B003F6276 /* UIExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UIExtras.m; sourceTree = "<group>"; };
 		C091227A17CE3DA100D4BE75 /* BSDisplayTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSDisplayTextField.h; sourceTree = "<group>"; };
@@ -844,8 +841,6 @@
 		C0B9040A1773390C002694E4 /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
-				C08D9B0217844313003F6276 /* BSSpeechTimerViewControllerOSX.h */,
-				C08D9B0317844313003F6276 /* BSSpeechTimerViewControllerOSX.m */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -1347,7 +1342,6 @@
 				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
-				C08D9B0417844313003F6276 /* BSSpeechTimerViewControllerOSX.m in Sources */,
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,
 				C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C0C7B44B1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,

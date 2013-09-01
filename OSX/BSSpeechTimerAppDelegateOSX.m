@@ -7,16 +7,16 @@
 //
 
 #import "BSSpeechTimerAppDelegateOSX.h"
-#import "BSSpeechTimerViewControllerOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
+#import "BSSpeechHistoryListWindowControllerOSX.h"
 
 @interface BSSpeechTimerAppDelegateOSX()
-    @property (nonatomic,strong) BSSpeechTimerViewControllerOSX* speechTimerViewController;
 
 
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
+@property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 
 @end
 
@@ -25,13 +25,9 @@
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
     // Insert code here to initialize your application
-    /*
-    self.speechTimerViewController = [BSSpeechTimerViewControllerOSX new];
-    [self.window setMovableByWindowBackground:YES];
-    [self.window setContentView:self.speechTimerViewController.view];
-     */
-    [self.speechTimerDisplayWindowController showWindow:nil];
-    [self.speechTimerControlWindowController showWindow:nil];
+    // [self.speechTimerDisplayWindowController showWindow:nil];
+    //[self.speechTimerControlWindowController showWindow:nil];
+    [self.speechHistoryListWindowController showWindow:nil];
 }
 
 #pragma mark Property Access
@@ -55,6 +51,16 @@
         _speechTimerControlWindowController = [BSSpeechTimerControlWindowController new];
     }
     return _speechTimerControlWindowController;
+}
+
+@synthesize speechHistoryListWindowController = _speechHistoryListWindowController;
+
+-(BSSpeechHistoryListWindowControllerOSX *)speechHistoryListWindowController
+{
+    if (!_speechHistoryListWindowController) {
+        _speechHistoryListWindowController = [BSSpeechHistoryListWindowControllerOSX new];
+    }
+    return _speechHistoryListWindowController;
 }
 
 @end

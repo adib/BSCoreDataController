@@ -33,25 +33,23 @@
 	NSRect bounds = [self frame];
 	bounds.origin = NSZeroPoint;
     
-    NSBox* frameView = [super contentView];
-    if (!frameView) {
+    NSBox* box = [super contentView];
+    if (!box) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        NSBox* (^createContainerBox)() = ^{
-            NSBox* box = [[NSBox alloc] initWithFrame:bounds];
-            box.boxType = NSBoxCustom;
-            box.borderType = NSNoBorder;
-            box.borderWidth = 0;
-            box.cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
-            box.borderColor = [NSColor clearColor];
-            box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-            return box;
-        };
-
-        frameView = createContainerBox();
-        frameView.fillColor = params[@"timerWindowBackgroundColor"];
+        CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+        box = [[NSBox alloc] initWithFrame:bounds];
+        box.boxType = NSBoxCustom;
+        box.borderType = NSNoBorder;
+        box.borderWidth = 0;
+        box.cornerRadius = cornerRadius;
+        box.borderColor = [NSColor clearColor];
+        box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        box.fillColor = params[@"timerWindowBackgroundColor"];
+        box.contentViewMargins = NSMakeSize(cornerRadius/2, cornerRadius/2);
         
-        [super setContentView:frameView];
+        [super setContentView:box];
     }
+    NSView* contentView = box.contentView;
     
     if(_childContentView) {
         [_childContentView removeFromSuperview];
@@ -59,7 +57,7 @@
 	_childContentView = aView;
 	[_childContentView setFrame:[self contentRectForFrameRect:bounds]];
 	[_childContentView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
-	[frameView addSubview:_childContentView];
+	[contentView addSubview:_childContentView];
 }
 
 //

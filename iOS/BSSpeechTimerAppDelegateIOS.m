@@ -26,7 +26,7 @@
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechTimerMemento.h"
-#import "BSSpeechTimerDocumentIOS.h"
+#import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 
@@ -67,8 +67,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     NSFileManager* fileManager = [NSFileManager defaultManager];
     NSURL* documentsDir = [[fileManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
-    NSURL* documentFileName = [documentsDir URLByAppendingPathComponent:[BSSpeechTimerAppDelegateLogic defaultDocumentFileName]];
-    BSSpeechTimerDocumentIOS* document = [[BSSpeechTimerDocumentIOS alloc] initWithFileURL:documentFileName];
+    NSURL* documentFileName = [documentsDir URLByAppendingPathComponent:[BSSpeechTimerDocument defaultFileName]];
+    BSSpeechTimerDocument* document = [[BSSpeechTimerDocument alloc] initWithFileURL:documentFileName];
     self.document = document;
     if ([fileManager fileExistsAtPath:[documentFileName path]]) {
         [document openWithCompletionHandler:^(BOOL success) {

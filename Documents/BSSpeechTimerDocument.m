@@ -1,44 +1,31 @@
 //
-//  BSSpeechTimerDocumentLogic.m
+//  BSSpeechTimerDocumentIOS.m
 //  SpeechTimer2
 //
 //  Created by Sasmito Adibowo on 07-07-13.
 //
 //
+
 #import <CoreData/CoreData.h>
-#import "BSSpeechTimerDocumentLogic.h"
 
-@implementation BSSpeechTimerDocumentLogic
+#import "BSSpeechTimerDocument.h"
 
-+(NSString*) storeContentName
+@interface BSSpeechTimerDocument ()
+
+
+@end
+
+@implementation BSSpeechTimerDocument
+
++(NSString*) defaultFileName
 {
-    return @"StoreContent";
+    return @"Default.speechTimer";
 }
 
-
-+(NSString*) persistentStoreName
+-(void) prepopulate
 {
-    return @"persistentStore";
-}
-
-+(NSString*) additionalContentName
-{
-    return @"additionalContent.plist";
-}
-
-+(NSString *)defaultPathExtension
-{
-    return @"speechTimer";
-}
-
-+(NSString *)defaultDocumentType
-{
-    return @"SpeechTimerDocument";
-}
-
-
--(void) prepopulateInManagedObjectContext:(NSManagedObjectContext*) objectContext
-{
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    
     NSURL* filePath = [[NSBundle mainBundle] URLForResource:@"Preload" withExtension:@"plist"];
     NSDictionary* preloadDict = [NSDictionary dictionaryWithContentsOfURL:filePath];
     [preloadDict enumerateKeysAndObjectsUsingBlock:^(NSString* entityName, NSArray* recordArray, BOOL *stop) {
@@ -49,6 +36,10 @@
             }];
         }
     }];
+
 }
+
+#pragma mark Property Access
+
 
 @end

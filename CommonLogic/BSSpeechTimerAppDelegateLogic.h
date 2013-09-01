@@ -15,6 +15,5 @@
 @interface BSSpeechTimerAppDelegateLogic : NSObject
 
 
-+(NSString*) defaultDocumentFileName;
 
 @end

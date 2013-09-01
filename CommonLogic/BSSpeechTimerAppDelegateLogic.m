@@ -10,9 +10,5 @@
 
 @implementation BSSpeechTimerAppDelegateLogic
 
-+(NSString *)defaultDocumentFileName
-{
-    return @"Default.speechTimer";
-}
 
 @end

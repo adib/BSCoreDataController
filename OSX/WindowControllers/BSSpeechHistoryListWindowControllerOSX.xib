@@ -22,15 +22,15 @@
                 <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <scrollView misplaced="YES" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1q3-zh-cWD">
-                        <rect key="frame" x="0.0" y="-1" width="481" height="273"/>
+                    <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1q3-zh-cWD">
+                        <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <clipView key="contentView" misplaced="YES" id="Aqa-c7-p3b">
-                            <rect key="frame" x="1" y="17" width="479" height="255"/>
+                        <clipView key="contentView" id="Aqa-c7-p3b">
+                            <rect key="frame" x="1" y="17" width="478" height="252"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
                                 <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="sequential" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="aOc-3G-5qk" viewBased="YES" id="l5Z-wE-wNf">
-                                    <rect key="frame" x="0.0" y="0.0" width="710" height="255"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="478" height="252"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <size key="intercellSpacing" width="3" height="2"/>
                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
@@ -135,7 +135,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="23Y-j4-rrj">
+                                        <tableColumn width="42" minWidth="10" maxWidth="64" id="23Y-j4-rrj">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Elapsed">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -149,11 +149,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="NIH-O1-jp3">
-                                                    <rect key="frame" x="369" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="369" y="1" width="42" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="42" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="WL5-Nd-T21">
                                                                 <font key="font" metaFont="system"/>
@@ -168,7 +168,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="2n5-V9-dZi">
+                                        <tableColumn width="10" minWidth="10" maxWidth="64" id="2n5-V9-dZi">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Green">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -182,11 +182,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="MAc-70-Zeu">
-                                                    <rect key="frame" x="426" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="414" y="1" width="10" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="P6L-qQ-Qcl">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="10" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="vmj-oP-HPj">
                                                                 <font key="font" metaFont="system"/>
@@ -201,7 +201,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="hwI-5r-i74">
+                                        <tableColumn width="10" minWidth="10" maxWidth="64" id="hwI-5r-i74">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Yellow">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -215,11 +215,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="cIT-Tm-6z9">
-                                                    <rect key="frame" x="483" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="427" y="1" width="10" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aqw-Gh-XJk">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="10" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="CDe-hw-DEf">
                                                                 <font key="font" metaFont="system"/>
@@ -234,7 +234,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="3jr-ry-Fqh">
+                                        <tableColumn width="10" minWidth="10" maxWidth="64" id="3jr-ry-Fqh">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Red">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -248,11 +248,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="hXd-N2-KqC">
-                                                    <rect key="frame" x="540" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="440" y="1" width="10" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="10" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="qOC-vs-L6X">
                                                                 <font key="font" metaFont="system"/>
@@ -267,7 +267,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="OKU-9N-qNK">
+                                        <tableColumn width="10" minWidth="10" maxWidth="64" id="OKU-9N-qNK">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Blink">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -281,11 +281,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="9Nh-Hi-XNp">
-                                                    <rect key="frame" x="597" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="453" y="1" width="10" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="10" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Vp9-2J-b4o">
                                                                 <font key="font" metaFont="system"/>
@@ -300,7 +300,7 @@
                                                 </tableCellView>
                                             </prototypeCellViews>
                                         </tableColumn>
-                                        <tableColumn width="54" minWidth="10" maxWidth="64" id="guy-sV-6BG">
+                                        <tableColumn width="10" minWidth="10" maxWidth="64" id="guy-sV-6BG">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Stop">
                                                 <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
@@ -314,11 +314,11 @@
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="gYT-VF-4Tu">
-                                                    <rect key="frame" x="654" y="1" width="54" height="17"/>
+                                                    <rect key="frame" x="466" y="1" width="10" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
-                                                            <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="10" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="MFm-mp-p24">
                                                                 <font key="font" metaFont="system"/>
@@ -338,7 +338,7 @@
                             </subviews>
                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                         </clipView>
-                        <scroller key="horizontalScroller" verticalHuggingPriority="750" id="2fr-2R-qEN">
+                        <scroller key="horizontalScroller" hidden="YES" verticalHuggingPriority="750" id="2fr-2R-qEN">
                             <rect key="frame" x="1" y="256" width="479" height="16"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
@@ -347,7 +347,7 @@
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                         <tableHeaderView key="headerView" id="aOc-3G-5qk">
-                            <rect key="frame" x="0.0" y="0.0" width="710" height="17"/>
+                            <rect key="frame" x="0.0" y="0.0" width="478" height="17"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </tableHeaderView>
                     </scrollView>
@@ -364,7 +364,6 @@
                     <toolbarItem implicitItemIdentifier="228150EE-16AD-4123-8E46-4213AE7C7B5C" label="Mail" paletteLabel="Mail" tag="-1" id="MZa-0x-VA8"/>
                     <toolbarItem implicitItemIdentifier="EBA7D0C9-0275-4272-B0E3-DA2BBEA96412" label="Export" paletteLabel="Export" tag="-1" id="D1L-rX-Bbn"/>
                     <toolbarItem implicitItemIdentifier="67AEE928-D1EE-470C-B90D-C77242C156F9" label="Clear" paletteLabel="Clear" tag="-1" id="LxD-PM-cgq"/>
-                    <toolbarItem implicitItemIdentifier="NSToolbarPrintItem" id="P6t-QG-vIc"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="jfN-XQ-zE9"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="uJD-HK-fHR"/>
                 </allowedToolbarItems>

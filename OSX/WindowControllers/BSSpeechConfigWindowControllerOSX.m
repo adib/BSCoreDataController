@@ -14,6 +14,14 @@
 
 @implementation BSSpeechConfigWindowControllerOSX
 
++(id)new
+{
+    BSSpeechConfigWindowControllerOSX* ctrl = [[self alloc] initWithWindowNibName:@"BSSpeechConfigWindowControllerOSX"];
+    return ctrl;
+}
+
+#pragma mark NSWindowController
+
 - (id)initWithWindow:(NSWindow *)window
 {
     self = [super initWithWindow:window];

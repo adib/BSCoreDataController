@@ -7,11 +7,13 @@
 //
 
 #import "BSSpeechTimerAppDelegateOSX.h"
+#import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
+
 @interface BSSpeechTimerAppDelegateOSX()
 
 

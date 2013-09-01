@@ -13,8 +13,6 @@
 #endif
 
 
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-#endif
 
 @interface BSSpeechTimerDocument :
 #if TARGET_OS_IPHONE

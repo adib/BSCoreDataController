@@ -58,29 +58,7 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSDictionary* layoutMetrics = [params layoutMetrics];
         
-        NSView* contentView = window.contentView;
-        NSRect contentViewBounds = contentView.frame;
-        
-        NSBox* (^createContainerBox)() = ^{
-            NSBox* box = [[NSBox alloc] initWithFrame:contentViewBounds];
-            box.boxType = NSBoxCustom;
-            box.borderType = NSNoBorder;
-            box.borderWidth = 0;
-            box.cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
-            box.borderColor = [NSColor clearColor];
-            box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-            return box;
-        };
-        NSBox* view1 = createContainerBox();
-        view1.fillColor = params[@"timerWindowBackgroundColor"];
-        [contentView addSubview:view1];
-        
-        NSBox* view2 = createContainerBox();
-        view2.wantsLayer = YES;
-        view2.fillColor = [NSColor clearColor];
-        [view1 addSubview:view2];
-        
-        NSView* view = view2;
+        NSView* view = window.contentView;
         
         NSView* currentTimeView = self.currentTimeView;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;

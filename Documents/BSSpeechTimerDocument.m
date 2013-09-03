@@ -20,14 +20,6 @@
 @interface BSSpeechTimerDocument ()
 
 
-#if !TARGET_OS_IPHONE
-
-@property (nonatomic,weak) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
-@property (nonatomic,weak) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
-@property (nonatomic,weak) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
-@property (nonatomic,weak) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
-
-#endif //!TARGET_OS_IPHONE
 
 @end
 

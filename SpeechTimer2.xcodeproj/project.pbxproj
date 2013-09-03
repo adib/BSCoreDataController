@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
+		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
+		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
+		C01B546F17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B9DCB17C924FE00F16CA7 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */; };
 		C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCC17C9251000F16CA7 /* libicucore.dylib */; };
 		C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DD017C925B400F16CA7 /* AudioToolbox.framework */; };
@@ -269,6 +273,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSError+BasilSaladCommons.h"; sourceTree = "<group>"; };
+		C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSError+BasilSaladCommons.m"; sourceTree = "<group>"; };
 		C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
 		C01B9DCC17C9251000F16CA7 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = usr/lib/libicucore.dylib; sourceTree = SDKROOT; };
 		C01B9DCE17C9258000F16CA7 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
@@ -602,6 +608,8 @@
 		C0A677B8177E86D100A5AB68 /* Shared-Incubation */ = {
 			isa = PBXGroup;
 			children = (
+				C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */,
+				C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */,
 				C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */,
 				C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */,
 				C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */,
@@ -1284,6 +1292,7 @@
 				C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */,
 				C0FE9C5C1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C0FE9C621788055300834A15 /* _BSSpeechType.m in Sources */,
+				C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */,
 				C0FB68B3177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m in Sources */,
 				C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */,
 				C0FE9C591788055300834A15 /* BSSpeechLogMemo.m in Sources */,
@@ -1328,6 +1337,7 @@
 				C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */,
 				C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */,
 				C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */,
+				C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */,
 				C0FE9C631788055300834A15 /* _BSSpeechType.m in Sources */,
 				C026974917C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m in Sources */,
 				C0FE9C691788055300834A15 /* _BSSpeechLogMemo.m in Sources */,
@@ -1341,6 +1351,7 @@
 				C0FE9C661788055300834A15 /* _BSSpeechLogNoiseWord.m in Sources */,
 				C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
+				C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */,
 				C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */,
 				C06BD6D117B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C09D635B179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
@@ -1397,6 +1408,7 @@
 				C0C7B44C1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C01C1BD61791407600B17495 /* TimeUtilities.m in Sources */,
 				C0FE9C5E1788055300834A15 /* BSSpeechLog.m in Sources */,
+				C01B546F17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */,
 				C0FE9C611788055300834A15 /* BSManagedObject.m in Sources */,
 				C0FE9C641788055300834A15 /* _BSSpeechType.m in Sources */,
 				C0FE9C701788055300834A15 /* _BSManagedObject.m in Sources */,

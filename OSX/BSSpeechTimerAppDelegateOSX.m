@@ -5,7 +5,8 @@
 //  Created by Sasmito Adibowo on 20-06-13.
 //
 //
-
+#import "FoundationAdditions.h"
+#import "AppKitAdditions.h"
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -21,19 +22,78 @@
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
-@property (nonatomic,strong,readonly)BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
+@property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
+@property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
+
+@property (nonatomic,weak) BSSpeechTimerDocument* document;
+
+@property (nonatomic,copy) NSDictionary* launchInfo;
 @end
 
 @implementation BSSpeechTimerAppDelegateOSX
+
+// hockeyApp wants this
+- (void)showMainApplicationWindow
+{
+    [self openDocumentsWithCompletionHandler:^(NSArray *openDocuments) {
+        BSSpeechTimerDocument* document = [openDocuments firstObject];
+        self.document = document;
+        [document.speechTimerControlWindowController showWindow:nil];
+    }];
+}
+
+-(void) openDocumentsWithCompletionHandler:(void (^)(NSArray* openDocuments)) completionHandler
+{
+    NSFileManager* fileManager = [NSFileManager defaultManager];
+
+    NSString* dataFileFolder = self.applicationSupportFolderName;
+    NSString* documentFileName = [dataFileFolder stringByAppendingPathComponent:[BSSpeechTimerDocument defaultFileName]];
+    BOOL itemExists = [fileManager fileExistsAtPath:documentFileName];
+    NSURL* documentFileURL = [NSURL fileURLWithPath:documentFileName];
+    NSDocumentController* docCtrl = [NSDocumentController sharedDocumentController];
+    if (itemExists) {
+        [docCtrl openDocumentWithContentsOfURL:documentFileURL display:NO completionHandler:^(NSDocument *document, BOOL documentWasAlreadyOpen, NSError *error) {
+            if (error) {
+                BSErrorLog(@"Error opening document: %@",error);
+                if (completionHandler) {
+                    completionHandler(nil);
+                }
+            } else {
+                if (completionHandler) {
+                    completionHandler(@[document]);
+                }
+            }
+        }];
+    } else {
+        BSSpeechTimerDocument* document = [BSSpeechTimerDocument new];
+        [document setFileURL:documentFileURL];
+        [docCtrl addDocument:document];
+        [document prepopulate];
+        [document saveToURL:documentFileURL ofType:nil forSaveOperation:NSSaveAsOperation completionHandler:^(NSError *errorOrNil) {
+            BSErrorLog(@"Error saving document: %@",errorOrNil);
+            if (completionHandler) {
+                completionHandler(@[document]);
+            }
+        }];
+    }
+}
+
+#pragma mark NSApplicationDelegate
+
+
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
     // Insert code here to initialize your application
     // [self.speechTimerDisplayWindowController showWindow:nil];
     //[self.speechTimerControlWindowController showWindow:nil];
+    /*
     [self.speechHistoryListWindowController showWindow:nil];
     [self.speechConfigViewController showWindow:nil];
+     */
+    self.launchInfo = aNotification.userInfo;
+    [self showMainApplicationWindow];
 }
 
 #pragma mark Property Access
@@ -88,6 +148,20 @@
     }
     return _speechTimerSettingsWindowController;
 }
+
+@synthesize applicationSupportFolderName = _applicationSupportFolderName;
+
+-(NSString*) applicationSupportFolderName {
+	if (!_applicationSupportFolderName) {
+        NSError* setupError = nil;
+        _applicationSupportFolderName = BSSetupApplicationSupportFolder(&setupError);
+        if (setupError) {
+            BSErrorLog(@"Error creating application support folder: %@",setupError);
+        }
+	}
+	return _applicationSupportFolderName;
+}
+
 #pragma mark Action Handlers
 
 

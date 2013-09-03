@@ -78,7 +78,7 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 	NSDictionary* const infoDictionary = [mainBundle infoDictionary];
 	NSString* const appName = [infoDictionary objectForKey:@"CFBundleName"];
 	if (!appName) {
-		ErrorLog(@"No application bundle");
+		BSErrorLog(@"No application bundle");
 		return nil;
 	}
 	NSFileManager* const fileManager = [NSFileManager defaultManager];
@@ -104,13 +104,13 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 				break;
 			}
 			if (lastError) {
-				ErrorLog(@"Error creating folder \"%@\" %@",supportFolder,lastError);
+				BSErrorLog(@"Error creating folder \"%@\" %@",supportFolder,lastError);
 			}
 		}
 	}
 	
 	if (!applicationSupportFolderName) {
-		ErrorLog(@"Could not find application support folder: %@",supportFolder);
+		BSErrorLog(@"Could not find application support folder: %@",supportFolder);
 		if (errorReturn) {
 			NSMutableDictionary* userInfo = [NSMutableDictionary dictionaryWithCapacity:7];
 			[userInfo setObject:[NSString localizedStringWithFormat:@"Could not find application support folder."] forKey:NSLocalizedDescriptionKey];
@@ -168,7 +168,7 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 - (void) errorModalAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo
 {
-    DebugLog(@"Error modal alert did end");
+    BSDebugLog(@"Error modal alert did end");
 }
 
 
@@ -281,13 +281,3 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 @end
 
-/*
-@implementation NSFont (AppKitAdditions)
-
--(instancetype) fontWithSize:(CGFloat)fontSize
-{
-    return [[self class] fontWithDescriptor:self.fontDescriptor size:fontSize];
-}
- */
-
-@end

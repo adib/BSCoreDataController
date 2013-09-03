@@ -75,12 +75,5 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType);
 
 
 @end
-/*
-@interface NSFont (AppKitAdditions)
-
--(instancetype) fontWithSize:(CGFloat) fontSize;
-
-@end
- */
 
 void BSRectSnapWithin(NSRect *myFrame_p,NSRect constraintsFrame);

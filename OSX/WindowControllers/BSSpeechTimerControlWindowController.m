@@ -45,7 +45,8 @@
 -(NSButton*) newActionButton
 {
     NSButton* btn = [[NSButton alloc] initWithFrame:NSZeroRect];
-    btn.buttonType = NSMomentaryLightButton;
+    //btn.buttonType = NSMomentaryChangeButton;
+    btn.bezelStyle = NSTexturedRoundedBezelStyle;
     return btn;
 }
 
@@ -94,8 +95,8 @@
     // TODO: update progress view.
 }
 
-#pragma mark NSWindowController
 
+#pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
 {
@@ -155,18 +156,20 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-[timerIndicatorYellowLabel]-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        
+
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
         
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerProgressIndicator]-[timerBlinkTimeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[timerProgressIndicator]-[timerBlinkTimeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameComboBox]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeComboBox]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[startButton]-[stopButton]-[flagButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[startButton]-[stopButton]-[flagButton]-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         // vertical layout
         
@@ -187,15 +190,13 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-[currentTimeView]-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypeComboBox]-[startButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypeComboBox]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
         
         BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
-
     }
     return self;
 }
@@ -285,7 +286,12 @@
 -(NSButton *)startButton
 {
     if (!_startButton) {
+    
         _startButton = [self newActionButton];
+        _startButton.target = self;
+        _startButton.action = @selector(greenButtonPressed:);
+        
+        // coloring the button using CIMonochromeFilter doesn't work well with gray buttons – only shows tint color when clicked
         _startButton.title = NSLocalizedString(@"Start", @"Start Button");
     }
     return _startButton;
@@ -299,6 +305,8 @@
     if (!_stopButton) {
         _stopButton = [self newActionButton];
         _stopButton.title = NSLocalizedString(@"Stop", @"Stop Button");
+        _stopButton.target = self;
+        _stopButton.action = @selector(redButtonPressed:);
     }
     return _stopButton;
 }
@@ -314,5 +322,19 @@
     }
     return _flagButton;
 }
+
+#pragma mark Action Handlers
+
+-(void) greenButtonPressed:(id) sender
+{
+    BSDebugLog(@"Green button: %@",sender);
+}
+
+
+-(void) redButtonPressed:(id) sender
+{
+    BSDebugLog(@"Red Button: %@",sender);
+}
+
 
 @end

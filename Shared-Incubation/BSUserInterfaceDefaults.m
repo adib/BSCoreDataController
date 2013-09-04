@@ -15,6 +15,7 @@
 @interface BSUserInterfaceDefaults ()
 
 @property (nonatomic,strong) NSMutableDictionary* parameterValues;
+@property (nonatomic,strong,readonly) NSDictionary* layoutMetrics;
 
 @end
 
@@ -23,19 +24,6 @@
 // ---
 
 @implementation BSUserInterfaceDefaults
-
-
--(NSMutableDictionary *)layoutMetrics
-{
-    NSMutableDictionary* parameterValues = self.parameterValues;
-    NSMutableDictionary* metrics = [NSMutableDictionary dictionaryWithCapacity:parameterValues.count];
-    [parameterValues enumerateKeysAndObjectsUsingBlock:^(NSString* key, id value, BOOL *stop) {
-        if ([key hasSuffix:@"Metric"] || [key hasSuffix:@"Priority"] || [key hasSuffix:@"Multiplier"]) {
-            metrics[key] = value;
-        }
-    }];
-    return parameterValues;
-}
 
 
 #pragma mark Property Access
@@ -93,6 +81,24 @@
     }
     return _parameterValues;
 }
+
+@synthesize layoutMetrics = _layoutMetrics;
+
+-(NSDictionary *)layoutMetrics
+{
+    if (!_layoutMetrics) {
+        NSMutableDictionary* parameterValues = self.parameterValues;
+        NSMutableDictionary* metrics = [NSMutableDictionary dictionaryWithCapacity:parameterValues.count];
+        [parameterValues enumerateKeysAndObjectsUsingBlock:^(NSString* key, id value, BOOL *stop) {
+            if ([key hasSuffix:@"Metric"] || [key hasSuffix:@"Priority"] || [key hasSuffix:@"Multiplier"]) {
+                metrics[key] = value;
+            }
+        }];
+        _layoutMetrics = [metrics copy];
+    }
+    return _layoutMetrics;
+}
+
 
 
 #pragma mark NSObject

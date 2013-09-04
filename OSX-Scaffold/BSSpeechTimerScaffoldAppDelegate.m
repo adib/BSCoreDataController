@@ -58,7 +58,6 @@
     [contentView setWantsLayer:YES];
     [contentView addSubview:colorView];
     
-    
     CIFilter* constantColorFilter = [CIFilter filterWithName:@"CIConstantColorGenerator"];
     [constantColorFilter setDefaults];
     CIColor* whiteOverlayColor = [CIColor colorWithRed:1 green:1 blue:1 alpha:0.9f];
@@ -85,7 +84,6 @@
     [colorControlsFilter setValue:@(0.1f) forKey:@"inputBrightness"];
 
     colorView.backgroundFilters = @[constantColorFilter,hatchedScreenFilter,blurFilter,bloomFilter,gloomFilter,colorControlsFilter];
-    
     
     [window makeKeyAndOrderFront:nil];
     self.transparentWindow = window;

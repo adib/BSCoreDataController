@@ -11,7 +11,7 @@
 
 @interface BSUserInterfaceDefaults : NSObject
 -(id) objectForKeyedSubscript:(NSString*) key;
--(NSMutableDictionary*) layoutMetrics;
+-(NSDictionary*) layoutMetrics;
 
 @end
 

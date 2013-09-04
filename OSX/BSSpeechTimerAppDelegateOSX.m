@@ -29,7 +29,10 @@
 @property (nonatomic,weak) BSSpeechTimerDocument* document;
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
+
 @end
+
+
 
 @implementation BSSpeechTimerAppDelegateOSX
 

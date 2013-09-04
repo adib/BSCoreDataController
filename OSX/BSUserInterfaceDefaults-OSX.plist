@@ -10,5 +10,9 @@
 	<string>#F8F8F8F0</string>
 	<key>defaultWindowShadowRadius</key>
 	<integer>4</integer>
+	<key>defaultHorizontalMarginMetric</key>
+	<integer>4</integer>
+	<key>defaultVerticalMarginMetric</key>
+	<integer>5</integer>
 </dict>
 </plist>

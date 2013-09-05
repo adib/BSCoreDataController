@@ -45,7 +45,8 @@
         box.borderColor = [NSColor clearColor];
         box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
         box.fillColor = params[@"timerWindowBackgroundColor"];
-        box.contentViewMargins = NSMakeSize(cornerRadius/2, cornerRadius/2);
+        //box.contentViewMargins = NSMakeSize(cornerRadius/2, cornerRadius/2);
+        box.contentViewMargins = NSZeroSize;
         
         [super setContentView:box];
     }

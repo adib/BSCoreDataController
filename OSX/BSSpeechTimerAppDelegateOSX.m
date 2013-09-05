@@ -43,6 +43,7 @@
         BSSpeechTimerDocument* document = [openDocuments firstObject];
         self.document = document;
         [document.speechTimerControlWindowController showWindow:nil];
+        [document.speechTimerDisplayWindowController showWindow:nil];
     }];
 }
 

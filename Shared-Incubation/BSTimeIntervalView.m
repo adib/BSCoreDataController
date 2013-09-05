@@ -92,7 +92,14 @@
                 _digitSize.height = fontSize.height;
             }
         }
-
+#if TARGET_OS_IPHONE
+        UIColor* textColor = self.textColor;
+#else
+        NSColor* textColor = self.textColor;
+#endif
+        if (textColor) {
+            measuredAttributes[NSForegroundColorAttributeName] = textColor;
+        }
         // record measured bounds
         _lastMeasuredBounds = myBounds;
     }
@@ -102,10 +109,8 @@
     
 #if TARGET_OS_IPHONE
     UIColor* backgroundColor = self.backgroundColor;
-    UIColor* textColor = self.textColor;
 #else
     NSColor* backgroundColor = self.backgroundColor;
-    NSColor* textColor = self.textColor;
 #endif
 
     if (backgroundColor) {
@@ -118,7 +123,7 @@
 	int hrs=0,mins=0;
     float secs=0;
 	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
-    [textColor setFill];
+    // [textColor setFill];
 	if (hrs == 0) {
 		NSString* minutes = [NSString stringWithFormat:@"%02d",mins];
 		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];

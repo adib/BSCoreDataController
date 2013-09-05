@@ -21,7 +21,12 @@
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel
 {
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
     BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+    
+    label.wantsLayer = YES;
+    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
     // TODO: initialize?
     return label;
 }
@@ -175,7 +180,15 @@
 -(BSTimeIntervalView *)timerIndicatorGreenLabel
 {
     if (!_timerIndicatorGreenLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+        
+        CALayer* layer = _timerIndicatorGreenLabel.layer;
+        layer.backgroundColor = [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+        layer.borderColor = [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
+        layer.borderWidth = [params[@"timerIndicatorBorderWidth"] floatValue];
+        
     }
     return _timerIndicatorGreenLabel;
 }
@@ -185,7 +198,15 @@
 -(BSTimeIntervalView *)timerIndicatorYellowLabel
 {
     if (!_timerIndicatorYellowLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+
+        CALayer* layer = _timerIndicatorYellowLabel.layer;
+        layer.backgroundColor = [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+        layer.borderColor = [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
+        layer.borderWidth = [params[@"timerIndicatorBorderWidth"] floatValue];
     }
     return _timerIndicatorYellowLabel;
 }
@@ -195,7 +216,16 @@
 -(BSTimeIntervalView *)timerIndicatorRedLabel
 {
     if (!_timerIndicatorRedLabel) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
+        _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
+        
+        CALayer* layer = _timerIndicatorRedLabel.layer;
+        layer.backgroundColor = [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+        layer.borderColor = [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+        layer.borderWidth = [params[@"timerIndicatorBorderWidth"] floatValue];
+
     }
     return _timerIndicatorRedLabel;
 }

@@ -8,6 +8,10 @@
 	<real>0.66</real>
 	<key>timerWindowBackgroundColor</key>
 	<string>#F8F8F8F0</string>
+	<key>timerIndicatorRoundedRectRadius</key>
+	<integer>4</integer>
+	<key>timerIndicatorBorderWidth</key>
+	<integer>1</integer>
 	<key>defaultWindowShadowRadius</key>
 	<integer>4</integer>
 	<key>defaultHorizontalMarginMetric</key>

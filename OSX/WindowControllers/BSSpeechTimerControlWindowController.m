@@ -6,6 +6,7 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
+#import <AddressBook/AddressBook.h>
 
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
@@ -19,11 +20,11 @@
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
-@interface BSSpeechTimerControlWindowController ()<NSWindowDelegate>
+@interface BSSpeechTimerControlWindowController ()<NSWindowDelegate,NSControlTextEditingDelegate,NSTextFieldDelegate>
 
 
 @property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
-@property (nonatomic,readonly,strong) NSComboBox* oratorNameComboBox;
+@property (nonatomic,readonly,strong) NSTextField* oratorNameTextField;
 
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
 @property (nonatomic,readonly,strong) NSPopUpButton* speechTypePopUpButton;
@@ -36,11 +37,37 @@
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
 
+//@property (nonatomic) BOOL oratorNameDoingCompletion;
+@property (nonatomic,strong) NSArray* oratorNamesCompletion;
+@property (nonatomic,strong) NSMutableDictionary* oratorNamesCompletionToAddressBookID;
+
+@property (nonatomic,copy) NSString* selectedOratorName;
+@property (nonatomic,copy) NSString* previousOratorText;
+@property (nonatomic,copy) NSString* selectedOratorRecordID;
+@property (nonatomic) BOOL oratorNameLookupInProgress;
+
+// this may point to NSTextView which doesn't support weak references
+@property (nonatomic,strong) NSControl* oratorNameFieldEditor;
+
 @end
 
 
 @implementation BSSpeechTimerControlWindowController
 
++(NSCharacterSet*) nameSeparatorCharacterSet
+{
+    static NSCharacterSet* charSet;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSCharacterSet* whitespace = [NSCharacterSet whitespaceAndNewlineCharacterSet];
+        NSCharacterSet* punctuation = [NSCharacterSet punctuationCharacterSet];
+        NSMutableCharacterSet* cs = [NSMutableCharacterSet new];
+        [cs formUnionWithCharacterSet:whitespace];
+        [cs formUnionWithCharacterSet:punctuation];
+        charSet = [cs copy];
+    });
+    return charSet;
+}
 
 -(void) loadSpeechTypesSelection
 {
@@ -70,7 +97,118 @@
     }
 }
 
+-(void) updateLookup
+{
+    if (self.oratorNameLookupInProgress) {
+        return;
+    }
+    self.oratorNameLookupInProgress = YES;
+    NSString* searchString = [self.oratorNameTextField.stringValue copy];
+    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+        ABSearchElement* (^searchElementForToken)() = ^(NSString* token){
+            ABSearchElement* firstNameLookup = [ABPerson searchElementForProperty:kABFirstNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
+            ABSearchElement* lastNameLookup = [ABPerson searchElementForProperty:kABLastNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
+            ABSearchElement* nickNameLookup = [ABPerson searchElementForProperty:kABNicknameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
 
+            ABSearchElement* firstNamePhoneticLookup = [ABPerson searchElementForProperty:kABFirstNamePhoneticProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
+            ABSearchElement* lastNamePhoneticLookup = [ABPerson searchElementForProperty:kABLastNamePhoneticProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
+            
+            ABSearchElement* elem = [ABSearchElement searchElementForConjunction:kABSearchOr children:@[firstNameLookup,lastNameLookup,nickNameLookup,firstNamePhoneticLookup,lastNamePhoneticLookup]];
+            return elem;
+        };
+        ABSearchElement* search;
+        NSArray* tokens = [searchString componentsSeparatedByCharactersInSet:[[self class] nameSeparatorCharacterSet]];
+        if(tokens.count > 1) {
+            NSMutableArray* childSearchElements = [NSMutableArray arrayWithCapacity:tokens.count];
+            for(NSString* token in tokens) {
+                if (token.length == 0) {
+                    continue;
+                }
+                [childSearchElements addObject:searchElementForToken(token)];
+            }
+            search = [ABSearchElement searchElementForConjunction:kABSearchAnd children:childSearchElements];
+        }  else {
+            search = searchElementForToken(searchString);
+        }
+        
+        ABAddressBook* addressBook = [ABAddressBook addressBook];
+        NSArray* records = [addressBook recordsMatchingSearchElement:search];
+        NSUInteger recordsCount = records.count;
+        if (recordsCount > 0) {
+            NSMutableArray* names = [NSMutableArray arrayWithCapacity:recordsCount];
+            NSMutableDictionary* namesMapping = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
+            for (ABPerson* person in records) {
+                if (![person isKindOfClass:[ABPerson class]]) {
+                    continue;
+                }
+                UInt32 flags = (UInt32) [[person valueForProperty:kABPersonFlags] integerValue];
+                if (flags & kABShowAsMask) {
+                    // not really a person
+                    continue;
+                }
+                NSMutableString* personName = [NSMutableString new];
+                NSString* name1 = [person valueForProperty:kABFirstNameProperty];
+                NSString* name2 = [person valueForProperty:kABLastNameProperty];
+                if (flags & kABLastNameFirst) {
+                    // swap names
+                    id tmp = name2;
+                    name2 = name1;
+                    name1 = tmp;
+                }
+                if (name1.length > 0) {
+                    [personName appendString:name1];
+                }
+                if (name2.length > 0) {
+                    if (personName.length > 0) {
+                        [personName appendString:@" "];
+                    }
+                    [personName appendString:name2];
+                }
+                NSString* recordID = person.uniqueId;
+                if (recordID.length > 0) {
+                    // make into one object
+                    NSString* name = [personName copy];
+                    [names addObject:name];
+                    namesMapping[name] = recordID;
+                }
+            }
+            //[names sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                self.oratorNameLookupInProgress = NO;
+                if (names.count > 0) {
+                    self.oratorNamesCompletion = names;
+                    [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];
+                    [self.oratorNameFieldEditor complete:nil];
+                }
+            }];
+        } else {
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                self.oratorNameLookupInProgress = NO;
+            }];
+        }
+        
+    }];
+}
+
+
+-(void) updateOratorSuggestions:(NSTimer*) timer
+{
+    NSTextField* oratorNameTextField = self.oratorNameTextField;
+    NSString* newText = oratorNameTextField.stringValue;
+    if (![self.previousOratorText isEqualToString:newText]) {
+        self.selectedOratorRecordID = nil;
+        self.selectedOratorName = nil;
+        if (newText.length >= 2) {
+            [self updateLookup];
+        }
+        self.previousOratorText = newText;
+    }
+    
+    if (!self.oratorNameFieldEditor) {
+        // no longer editing
+        [timer invalidate];
+    }
+}
 
 #pragma mark Factory Methods
 
@@ -154,7 +292,7 @@
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         NSProgressIndicator* timerProgressIndicator = self.timerProgressIndicator;
         NSTextField* oratorNameLabel = self.oratorNameLabel;
-        NSComboBox* oratorNameComboBox = self.oratorNameComboBox;
+        NSComboBox* oratorNameTextField = self.oratorNameTextField;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
         NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
         NSTextField* timerBlinkTimeLabel = self.timerBlinkTimeLabel;
@@ -162,6 +300,8 @@
         NSButton* startButton = self.startButton;
         NSButton* stopButton = self.stopButton;
         NSButton* flagButton = self.flagButton;
+        
+        [oratorNameTextField setFocusRingType:NSFocusRingTypeExterior];
 
         [view addSubview:timerIndicatorGreenLabel];
         [view addSubview:timerIndicatorYellowLabel];
@@ -172,7 +312,7 @@
         [view addSubview:timerBlinkTimeLabel];
         
         [view addSubview:oratorNameLabel];
-        [view addSubview:oratorNameComboBox];
+        [view addSubview:oratorNameTextField];
         
         [view addSubview:speechTypeLabel];
         [view addSubview:speechTypePopUpButton];
@@ -181,13 +321,17 @@
         [view addSubview:stopButton];
         [view addSubview:flagButton];
         
-        oratorNameComboBox.nextKeyView = speechTypePopUpButton;
+        // TODO: check why keyboard navigation doesn't work with this even when next key view outlets are set.
+        // maybe because it's a panel window and panels doesn't usually becomes key.
+        /*
+        oratorNameTextField.nextKeyView = speechTypePopUpButton;
         speechTypePopUpButton.nextKeyView = startButton;
         startButton.nextKeyView = stopButton;
         stopButton.nextKeyView = flagButton;
+         */
         
         
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypePopUpButton,oratorNameLabel,oratorNameComboBox,startButton,stopButton,flagButton);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypePopUpButton,oratorNameLabel,oratorNameTextField,startButton,stopButton,flagButton);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
             if (obj != view && [obj isKindOfClass:[NSView class]]) {
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -209,7 +353,7 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[timerProgressIndicator]-[timerBlinkTimeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameTextField]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypePopUpButton]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -232,12 +376,15 @@
 
         // progress bar
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerBlinkTimeLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressIndicator attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameTextField attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:20]];
+        
+        
 
         // button rows at bottom
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
         
@@ -283,14 +430,16 @@
     return _oratorNameLabel;
 }
 
-@synthesize oratorNameComboBox = _oratorNameComboBox;
+@synthesize oratorNameTextField = _oratorNameTextField;
 
--(NSComboBox *)oratorNameComboBox
+-(NSTextField *)oratorNameTextField
 {
-    if (!_oratorNameComboBox) {
-        _oratorNameComboBox = [self newComboBox];
+    if (!_oratorNameTextField) {
+        //_oratorNameTextView = [self newComboBox];
+        _oratorNameTextField = [[NSTextField alloc] initWithFrame:NSZeroRect];
+        _oratorNameTextField.delegate = self;
     }
-    return _oratorNameComboBox;
+    return _oratorNameTextField;
 }
 
 @synthesize speechTypeLabel = _speechTypeLabel;
@@ -381,7 +530,54 @@
     return _flagButton;
 }
 
-#pragma mark NSComboBoxDataSource
+
+-(NSMutableDictionary *)oratorNamesCompletionToAddressBookID
+{
+    if (!_oratorNamesCompletionToAddressBookID) {
+        _oratorNamesCompletionToAddressBookID = [NSMutableDictionary new];
+    }
+    return _oratorNamesCompletionToAddressBookID;
+}
+
+#pragma mark NSControl Delegate
+
+- (void)controlTextDidBeginEditing:(NSNotification *)aNotification
+{
+    id sender = aNotification.object;
+    if (sender == self.oratorNameTextField) {
+        [NSTimer scheduledTimerWithTimeInterval:[[BSUserInterfaceDefaults defaultInstance][@"oratorNameCompletionDelayInterval"] doubleValue] target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
+        self.oratorNameFieldEditor = aNotification.userInfo[@"NSFieldEditor"];
+    }
+}
+
+- (void)controlTextDidChange:(NSNotification *)aNotification
+{
+    BSDebugLog(@"%@",aNotification);
+}
+
+
+- (void)controlTextDidEndEditing:(NSNotification *)aNotification
+{
+    id sender = aNotification.object;
+    if (sender == self.oratorNameTextField) {
+        self.selectedOratorName = self.oratorNameTextField.stringValue;
+        self.oratorNameFieldEditor = nil;
+    }
+}
+
+#pragma mark NSControlTextEditingDelegate
+
+- (NSArray *)control:(NSControl *)control textView:(NSTextView *)textView completions:(NSArray *)words forPartialWordRange:(NSRange)charRange indexOfSelectedItem:(NSInteger *)index
+{
+    if (control == self.oratorNameTextField) {
+        BSDebugLog(@"words: %@",words);
+        if (index) {
+            *index = -1;
+        }
+        return self.oratorNamesCompletion;
+    }
+    return nil;
+}
 
 #pragma mark NSWindowDelegate
 

@@ -336,7 +336,7 @@
 - (void)textFieldDidBeginEditing:(UITextField *)textField
 {
 	if (textField == self.oratorNameTextField) {
-		[NSTimer scheduledTimerWithTimeInterval:2 target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
+		[NSTimer scheduledTimerWithTimeInterval:[[BSUserInterfaceDefaults defaultInstance][@"oratorNameCompletionDelayInterval"] doubleValue] target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
 	}
 }
 

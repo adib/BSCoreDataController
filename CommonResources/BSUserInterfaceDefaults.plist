@@ -48,5 +48,7 @@
 	<string>#050505</string>
 	<key>defaultButtonBackgroundColor</key>
 	<string>#F0F0F0</string>
+	<key>oratorNameCompletionDelayInterval</key>
+	<real>0.3</real>
 </dict>
 </plist>

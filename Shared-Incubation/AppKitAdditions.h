@@ -76,4 +76,10 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType);
 
 @end
 
+@interface NSWindowController (AppKitAdditions)
+
+-(NSManagedObjectContext*) managedObjectContext;
+
+@end
+
 void BSRectSnapWithin(NSRect *myFrame_p,NSRect constraintsFrame);

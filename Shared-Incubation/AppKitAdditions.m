@@ -229,6 +229,7 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 @end
 
+
 @implementation NSWindow (AppKitAdditions)
 
 - (BOOL)endEditing
@@ -280,4 +281,19 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 }
 
 @end
+
+
+@implementation NSWindowController (AppKitAdditions)
+
+-(NSManagedObjectContext*) managedObjectContext
+{
+    id doc = self.document;
+    if ([doc respondsToSelector:@selector(managedObjectContext)]) {
+        return [doc managedObjectContext];
+    }
+    return nil;
+}
+
+@end
+
 

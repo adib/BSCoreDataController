@@ -6,7 +6,12 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
+
 #import "FoundationAdditions.h"
+#import "AppKitAdditions.h"
+
+#import "BSSpeechType.h"
+
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
 #import "BSSpeechTimerLogic.h"
@@ -21,17 +26,50 @@
 @property (nonatomic,readonly,strong) NSComboBox* oratorNameComboBox;
 
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
-@property (nonatomic,readonly,strong) NSComboBox* speechTypeComboBox;
+@property (nonatomic,readonly,strong) NSPopUpButton* speechTypePopUpButton;
 
 @property (nonatomic,readonly,strong) NSTextField* timerBlinkTimeLabel;
 @property (nonatomic,readonly,strong) NSProgressIndicator* timerProgressIndicator;
 @property (nonatomic,readonly,strong) NSButton* startButton;
 @property (nonatomic,readonly,strong) NSButton* stopButton;
 @property (nonatomic,readonly,strong) NSButton* flagButton;
+
+@property (nonatomic,strong) BSSpeechType* selectedSpeechType;
+
 @end
 
 
 @implementation BSSpeechTimerControlWindowController
+
+
+-(void) loadSpeechTypesSelection
+{
+    BSDebugLog(@"load speech types");
+    NSManagedObjectContext* objectContext = [self managedObjectContext];
+    if (!objectContext) {
+        BSDebugLog(@"Nil object context");
+        return;
+    }
+    NSPopUpButton* speechTypePopupButton = self.speechTypePopUpButton;
+    NSMenu* speechTypeMenu = speechTypePopupButton.menu;
+    [speechTypeMenu removeAllItems];
+    NSMenuItem* selectedItem = nil;
+    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+    NSArray* lst = [BSSpeechType listInManagedObjectContext:objectContext];
+    for (BSSpeechType* speechType in lst) {
+        NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:BSNotNilString(speechType.speechTypeName) action:@selector(selectSpeechType:) keyEquivalent:@""];
+        menuItem.target = self;
+        menuItem.representedObject = speechType;
+        [speechTypeMenu addItem:menuItem];
+        if (speechType == selectedSpeechType) {
+            selectedItem = menuItem;
+        }
+    }
+    if (selectedItem) {
+        [speechTypePopupButton selectItem:selectedItem];
+    }
+}
+
 
 
 #pragma mark Factory Methods
@@ -118,7 +156,7 @@
         NSTextField* oratorNameLabel = self.oratorNameLabel;
         NSComboBox* oratorNameComboBox = self.oratorNameComboBox;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
-        NSComboBox* speechTypeComboBox = self.speechTypeComboBox;
+        NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
         NSTextField* timerBlinkTimeLabel = self.timerBlinkTimeLabel;
         
         NSButton* startButton = self.startButton;
@@ -137,13 +175,19 @@
         [view addSubview:oratorNameComboBox];
         
         [view addSubview:speechTypeLabel];
-        [view addSubview:speechTypeComboBox];
+        [view addSubview:speechTypePopUpButton];
         
         [view addSubview:startButton];
         [view addSubview:stopButton];
         [view addSubview:flagButton];
         
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypeComboBox,oratorNameLabel,oratorNameComboBox,startButton,stopButton,flagButton);
+        oratorNameComboBox.nextKeyView = speechTypePopUpButton;
+        speechTypePopUpButton.nextKeyView = startButton;
+        startButton.nextKeyView = stopButton;
+        stopButton.nextKeyView = flagButton;
+        
+        
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypePopUpButton,oratorNameLabel,oratorNameComboBox,startButton,stopButton,flagButton);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
             if (obj != view && [obj isKindOfClass:[NSView class]]) {
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -167,7 +211,7 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypePopUpButton]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[startButton]-[stopButton]-[flagButton]-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -193,7 +237,7 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypeComboBox]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
         
@@ -213,6 +257,16 @@
     BSSpeechTimerControlWindowController* ctrl = [[self alloc] initWithWindow:window];
     window.delegate = ctrl;
     return ctrl;
+}
+
+#pragma mark NSWindowController
+
+-(void)setDocument:(NSDocument *)document
+{
+    [super setDocument:document];
+    if (document) {
+        [self loadSpeechTypesSelection];
+    }
 }
 
 #pragma mark Property Access
@@ -250,14 +304,15 @@
     return _speechTypeLabel;
 }
 
-@synthesize speechTypeComboBox = _speechTypeComboBox;
+@synthesize speechTypePopUpButton = _speechTypePopUpButton;
 
--(NSComboBox *)speechTypeComboBox
+-(NSPopUpButton *)speechTypePopUpButton
 {
-    if (!_speechTypeComboBox) {
-        _speechTypeComboBox = [self newComboBox];
+    if (!_speechTypePopUpButton) {
+        _speechTypePopUpButton = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:NO];
+        
     }
-    return _speechTypeComboBox;
+    return _speechTypePopUpButton;
 }
 
 @synthesize timerBlinkTimeLabel = _timerBlinkTimeLabel;
@@ -326,6 +381,11 @@
     return _flagButton;
 }
 
+#pragma mark NSComboBoxDataSource
+
+#pragma mark NSWindowDelegate
+
+
 #pragma mark Action Handlers
 
 -(void) greenButtonPressed:(id) sender
@@ -339,5 +399,11 @@
     BSDebugLog(@"Red Button: %@",sender);
 }
 
+
+-(void) selectSpeechType:(id) sender
+{
+    BSSpeechType* selected = BSDiveRepresentedObject(sender, [BSSpeechType class]);
+    BSDebugLog(@"%@ %@ %@",NSStringFromSelector(_cmd),sender,selected);
+}
 
 @end

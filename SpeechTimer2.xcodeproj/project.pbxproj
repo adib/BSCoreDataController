@@ -130,6 +130,7 @@
 		C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2C179C1C55006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
+		C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */; };
 		C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
 		C0B903CF1773349C002694E4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CE1773349C002694E4 /* Foundation.framework */; };
 		C0B903D11773349C002694E4 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903D01773349C002694E4 /* CoreGraphics.framework */; };
@@ -393,6 +394,8 @@
 		C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CoreDataAdditions.m; sourceTree = "<group>"; };
 		C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreDataAdditions.h; sourceTree = "<group>"; };
 		C0A89C29179C1C0D006EC71F /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AddressBook.framework; sourceTree = DEVELOPER_DIR; };
+		C0AEEF3617DB664B00A9FB31 /* BSLookupTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLookupTextField.h; sourceTree = "<group>"; };
+		C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLookupTextField.m; sourceTree = "<group>"; };
 		C0B903C91773349C002694E4 /* SpeechTimerHD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerHD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0B903CC1773349C002694E4 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = Library/Frameworks/UIKit.framework; sourceTree = DEVELOPER_DIR; };
 		C0B903CE1773349C002694E4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
@@ -630,6 +633,8 @@
 				C01C1BD31791407600B17495 /* TimeUtilities.m */,
 				C0379B5017983563004F15B3 /* UIKitAdditions.h */,
 				C0379B5117983563004F15B3 /* UIKitAdditions.m */,
+				C0AEEF3617DB664B00A9FB31 /* BSLookupTextField.h */,
+				C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */,
 			);
 			path = "Shared-Incubation";
 			sourceTree = "<group>";
@@ -1365,6 +1370,7 @@
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,
 				C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C0C7B44B1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
+				C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */,
 				C09FE33017D37789009CFC9E /* BSSpeechTimerDocument.m in Sources */,
 				C0FE9C6C1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0C631171789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,

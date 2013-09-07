@@ -11,6 +11,7 @@
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
 
+#import "BSLookupTextField.h"
 #import "BSSpeechType.h"
 
 #import "BSUserInterfaceDefaults.h"
@@ -97,6 +98,17 @@
     }
 }
 
+/*
+ http://stackoverflow.com/questions/18674992/nstextfield-with-auto-suggestions-like-safaris-address-bar
+ NSTextField solution candidates:
+  * Only provide whole-word completion that is filtered from the suggestions text box
+     - Filter the orator name suggestions to only partial names.
+     - Create an NSTextField subclass that shows a popup window with an NSTableView showing the suggestions.
+ 
+ Safari-like search field control
+ http://bluerope.org/?p=74
+ */
+
 -(void) updateLookup
 {
     if (self.oratorNameLookupInProgress) {
@@ -179,6 +191,7 @@
                     self.oratorNamesCompletion = names;
                     [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];
                     [self.oratorNameFieldEditor complete:nil];
+                    //[self.oratorNameTextField complete:nil];
                 }
             }];
         } else {
@@ -436,8 +449,11 @@
 {
     if (!_oratorNameTextField) {
         //_oratorNameTextView = [self newComboBox];
+        //_oratorNameTextField = [[NSSearchField alloc] initWithFrame:NSZeroRect];
+        //_oratorNameTextField = [[BSLookupTextField alloc] initWithFrame:NSZeroRect];
         _oratorNameTextField = [[NSTextField alloc] initWithFrame:NSZeroRect];
         _oratorNameTextField.delegate = self;
+        //_oratorNameTextField.recentSearches = @[@"Recent",@"Searches"];
     }
     return _oratorNameTextField;
 }

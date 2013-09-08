@@ -159,13 +159,9 @@
     if (self) {
         // Initialization code here.
         
-        
         BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
-        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
-        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
         [nc addObserver:self
                selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
         
@@ -240,8 +236,19 @@
     return _currentTimeView;
 }
 
--(BSSpeechTimerLogic *)speechTimerLogic
+-(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
 {
-    return [BSSpeechTimerLogic defaultInstance];
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    if (_speechTimerLogic) {
+        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
+        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+    }
+    _speechTimerLogic = speechTimerLogic;
+    if (speechTimerLogic) {
+        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
+        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
+    }
 }
 @end

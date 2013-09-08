@@ -22,6 +22,9 @@
 @interface BSSpeechTimerDocument ()
 
 
+#if !TARGET_OS_IPHONE
+@property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
+#endif //!TARGET_OS_IPHONE
 
 @end
 
@@ -73,7 +76,7 @@
 {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
-        ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
+        ctrl.speechTimerLogic = self.speechTimerLogic;
         _speechTimerDisplayWindowController  = ctrl;
         [self addWindowController:ctrl];
     }
@@ -87,12 +90,13 @@
 {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
-        ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
+        ctrl.speechTimerLogic = self.speechTimerLogic;
         _speechTimerControlWindowController = ctrl;
         [self addWindowController:ctrl];
     }
     return _speechTimerControlWindowController;
 }
+
 
 @synthesize speechHistoryListWindowController = _speechHistoryListWindowController;
 
@@ -116,6 +120,17 @@
         [self addWindowController:ctrl];
     }
     return _speechConfigViewController;
+}
+
+@synthesize speechTimerLogic = _speechTimerLogic;
+
+-(BSSpeechTimerLogic *)speechTimerLogic
+{
+    if (!_speechTimerLogic) {
+        _speechTimerLogic = [BSSpeechTimerLogic new];
+        _speechTimerLogic.managedObjectContext = self.managedObjectContext;
+    }
+    return _speechTimerLogic;
 }
 
 #endif //!TARGET_OS_IPHONE

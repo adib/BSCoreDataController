@@ -33,10 +33,10 @@ BSManagedDocument
 
 #if !TARGET_OS_IPHONE
 
-@property (nonatomic,weak) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
-@property (nonatomic,weak) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
-@property (nonatomic,weak) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
-@property (nonatomic,weak) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
+@property (nonatomic,weak,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
+@property (nonatomic,weak,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
+@property (nonatomic,weak,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
+@property (nonatomic,weak,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
 
 #endif //!TARGET_OS_IPHONE
 

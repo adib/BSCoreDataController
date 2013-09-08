@@ -224,6 +224,47 @@
     }
 }
 
+
+-(void) button:(NSButton*) button setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
+{
+    // TODO: set the button images/glyph icons.
+    switch (state) {
+        case BSSpeechTimerControlButtonStateStart:
+            [button setTitle:NSLocalizedString(@"Start",@"Button Label")];
+            break;
+        case BSSpeechTimerControlButtonStateStop:
+            [button setTitle:NSLocalizedString(@"Stop",@"Button Label")];
+            break;
+        case BSSpeechTimerControlButtonStatePause:
+            [button setTitle:NSLocalizedString(@"Pause",@"Button Label")];
+            break;
+        case BSSpeechTimerControlButtonStateResume:
+            [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
+            break;
+        case BSSpeechTimerControlButtonStateReset:
+            [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];
+            break;
+        default:
+            [button setTitle:@""];
+            break;
+    }
+}
+
+
+-(BOOL) ensureSelectedSpeechType
+{
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (!timerLogic.speechType) {
+        BSSpeechType* selected = BSDiveRepresentedObject(self.speechTypePopUpButton.selectedItem, [BSSpeechType class]);
+        if (selected) {
+            timerLogic.speechType = selected;
+            return YES;
+        }
+    }
+    return NO;
+
+}
+
 #pragma mark Factory Methods
 
 -(NSComboBox*) newComboBox
@@ -245,38 +286,9 @@
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     //BSSpeechTimerLogicUpdateButtonTextsNotification
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    /*
-     [self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
-     [self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
-     
-     // prevent auto-create
-     if (_speechTypeSelectionButton) {
-     BSSpeechLog* speechLog = logic.speechLog;
-     
-     // construct speech type
-     NSDictionary* speechTypeAttributes = @{
-     NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
-     NSForegroundColorAttributeName : self.view.window.tintColor,
-     };
-     NSMutableAttributedString* speechTypeString = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(speechLog.speechTypeName) attributes:speechTypeAttributes];
-     
-     NSString* oratorName = logic.speechLog.oratorName;
-     if (oratorName.length > 0) {
-     NSDictionary* oratorNameAttributes = @{
-     NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
-     NSForegroundColorAttributeName : params[@"defaultTextColor"],
-     };
-     NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",oratorName] attributes:oratorNameAttributes];
-     [speechTypeString appendAttributedString:oratorNameString];
-     _speechTypeSelectionButton.titleLabel.numberOfLines = 2;
-     } else {
-     _speechTypeSelectionButton.titleLabel.numberOfLines = 1;
-     }
-     [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
-     }
-     */
+    [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
+    [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
 }
 
 -(void) updateTimerDisplay:(NSNotification*) notification
@@ -306,7 +318,7 @@
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         NSProgressIndicator* timerProgressIndicator = self.timerProgressIndicator;
         NSTextField* oratorNameLabel = self.oratorNameLabel;
-        NSComboBox* oratorNameTextField = self.oratorNameTextField;
+        NSTextField* oratorNameTextField = self.oratorNameTextField;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
         NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
         NSTextField* timerBlinkTimeLabel = self.timerBlinkTimeLabel;
@@ -401,10 +413,6 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
-        
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
     }
     return self;
 }
@@ -548,6 +556,22 @@
 }
 
 
+-(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
+{
+    BSSpeechTimerLogic* curLogic = self.speechTimerLogic;
+    if (curLogic != speechTimerLogic) {
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        if (curLogic) {
+            [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:curLogic];
+        }
+        [super setSpeechTimerLogic:speechTimerLogic];
+        if (speechTimerLogic) {
+            [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
+        }
+    }
+}
+
+
 -(NSMutableDictionary *)oratorNamesCompletionToAddressBookID
 {
     if (!_oratorNamesCompletionToAddressBookID) {
@@ -604,19 +628,31 @@
 -(void) greenButtonPressed:(id) sender
 {
     BSDebugLog(@"Green button: %@",sender);
+    [self ensureSelectedSpeechType];
+    if (![self.speechTimerLogic greenButtonPressed:sender]) {
+        BSDebugLog(@"Speech Type Unselected");
+    }
 }
 
 
 -(void) redButtonPressed:(id) sender
 {
     BSDebugLog(@"Red Button: %@",sender);
+    [self ensureSelectedSpeechType];
+    if (![self.speechTimerLogic redButtonPressed:sender]) {
+        BSDebugLog(@"Speech Type Unselected");
+    }
 }
 
 
 -(void) selectSpeechType:(id) sender
 {
     BSSpeechType* selected = BSDiveRepresentedObject(sender, [BSSpeechType class]);
-    BSDebugLog(@"%@ %@ %@",NSStringFromSelector(_cmd),sender,selected);
+    //BSDebugLog(@"%@ %@ %@",NSStringFromSelector(_cmd),sender,selected);
+    if (selected) {
+        self.speechTimerLogic.speechType = selected;
+    }
+    
 }
 
 @end

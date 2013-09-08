@@ -338,6 +338,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }
     return _settingsNavigationController;
 }
+
+
 #pragma mark UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions

@@ -582,6 +582,8 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
             memento.speechLog = speechLog;
         }
         return speechLog;
+    } else {
+        BSDebugLog(@"Empty object context");
     }
     return nil;
 }

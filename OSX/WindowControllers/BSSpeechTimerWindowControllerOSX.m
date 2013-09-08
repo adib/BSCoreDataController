@@ -7,6 +7,9 @@
 //
 #import "FoundationAdditions.h"
 #import "BSTimeIntervalView.h"
+
+#import "BSSpeechType.h"
+
 #import "BSDisplayTextField.h"
 #import "BSSpeechTimerWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
@@ -26,6 +29,7 @@
     BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
     
     label.wantsLayer = YES;
+    label.separatorDisplayed = YES;
     label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
     // TODO: initialize?
     return label;
@@ -35,10 +39,10 @@
 {
     BSDisplayTextField* label = [[BSDisplayTextField alloc] initWithFrame:NSZeroRect];
     label.adjustsFontSizeToFitWidth = YES;
-    [label setEditable:NO];
-    [label setBezeled:NO];
-    [label setBordered:NO];
-    //[label setCell:[RSVerticallyCenteredTextFieldCell new]];
+    label.bezeled = NO;
+    label.drawsBackground = NO;
+    label.editable = NO;
+    label.selectable = NO;
     [label.cell setUsesSingleLineMode:YES];
     label.stringValue = @"Blah Blah";
     return label;
@@ -50,16 +54,18 @@
 {
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechType* speechType = timerLogic.speechType;
-    
     /*
     self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
     self.timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
     self.timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
-    
+    */
+    self.timerIndicatorGreenLabel.displayedTime = speechType.timeMarkGreenValue;
+    self.timerIndicatorYellowLabel.displayedTime = speechType.timeMarkYellowValue;
+    self.timerIndicatorRedLabel.displayedTime = speechType.timeMarkRedValue;
+    /*
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
-    }
-     */
+    }*/
 }
 
 
@@ -137,6 +143,11 @@
     } completion:nil];
      */
     
+}
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    // no-op
 }
 
 -(void) documentAvailable:(NSNotification*) notification
@@ -243,12 +254,14 @@
         [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
         [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
         [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+        [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:_speechTimerLogic];
     }
     _speechTimerLogic = speechTimerLogic;
     if (speechTimerLogic) {
         [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
         [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
         [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
     }
 }
 @end

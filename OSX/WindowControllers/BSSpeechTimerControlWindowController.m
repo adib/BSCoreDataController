@@ -56,6 +56,7 @@
 
 @implementation BSSpeechTimerControlWindowController
 
+
 +(NSCharacterSet*) nameSeparatorCharacterSet
 {
     static NSCharacterSet* charSet;
@@ -216,11 +217,21 @@
             [self updateLookup];
         }
         self.previousOratorText = newText;
+        [self updateOratorName];
     }
     
     if (!self.oratorNameFieldEditor) {
         // no longer editing
         [timer invalidate];
+    }
+}
+
+
+-(void) updateOratorName
+{
+    NSString* oratorName = self.oratorNameTextField.stringValue;
+    if (oratorName) {
+        [self.speechTimerLogic setOratorName:oratorName addressBookRecordID:self.oratorNamesCompletionToAddressBookID[oratorName]];
     }
 }
 
@@ -285,6 +296,7 @@
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
+    // superclass implenetation is empty.
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
     [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
@@ -556,21 +568,6 @@
 }
 
 
--(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
-{
-    BSSpeechTimerLogic* curLogic = self.speechTimerLogic;
-    if (curLogic != speechTimerLogic) {
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        if (curLogic) {
-            [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:curLogic];
-        }
-        [super setSpeechTimerLogic:speechTimerLogic];
-        if (speechTimerLogic) {
-            [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
-        }
-    }
-}
-
 
 -(NSMutableDictionary *)oratorNamesCompletionToAddressBookID
 {
@@ -607,6 +604,7 @@
     if (sender == self.oratorNameTextField) {
         self.selectedOratorName = self.oratorNameTextField.stringValue;
         self.oratorNameFieldEditor = nil;
+        [self updateOratorName];
     }
 }
 

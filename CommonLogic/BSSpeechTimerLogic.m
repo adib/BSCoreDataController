@@ -248,40 +248,42 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     
-    // TODO: do something on the address book record ID - get email address
+    if (recordID) {
 #if TARGET_OS_IPHONE
-    ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
+        ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
 #else
-    ABRecordRef person = (ABRecordRef) ABCopyRecordForUniqueId(self.addressBook,(__bridge CFTypeRef)recordID);
+        ABRecordRef person = (ABRecordRef) ABCopyRecordForUniqueId(self.addressBook,(__bridge CFTypeRef)recordID);
 #endif
-    
-    if (person) {
-        // we're selecting a phonebook record.
         
+        if (person) {
+            // we're selecting a phonebook record.
+            
 #if TARGET_OS_IPHONE
-        ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, kABPersonEmailProperty);
+            ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, kABPersonEmailProperty);
 #else
-        ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, (__bridge CFTypeRef) kABEmailProperty);
+            ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, (__bridge CFTypeRef) kABEmailProperty);
 #endif
-        if (personEmailAddresses) {
+            if (personEmailAddresses) {
 #if TARGET_OS_IPHONE
-            NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
+                NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
 #else
-            const CFIndex emailAddressesCount = ABMultiValueCount(personEmailAddresses);
-            NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:emailAddressesCount];
-            for (CFIndex i =0; i<emailAddressesCount; i++) {
-                [emailAddresses addObject:CFBridgingRelease(ABMultiValueCopyValueAtIndex(personEmailAddresses, i))];
+                const CFIndex emailAddressesCount = ABMultiValueCount(personEmailAddresses);
+                NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:emailAddressesCount];
+                for (CFIndex i =0; i<emailAddressesCount; i++) {
+                    [emailAddresses addObject:CFBridgingRelease(ABMultiValueCopyValueAtIndex(personEmailAddresses, i))];
+                }
+#endif
+                BSDebugLog(@"emailAddresses: %@",emailAddresses);
+                speechLog.oratorEmailAddresses = emailAddresses;
+                CFRelease(personEmailAddresses);
             }
-#endif
-            BSDebugLog(@"emailAddresses: %@",emailAddresses);
-            speechLog.oratorEmailAddresses = emailAddresses;
-            CFRelease(personEmailAddresses);
-        }
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
-        // on OS X, the person record is copied.
-        CFRelease(person);
+            // on OS X, the person record is copied.
+            CFRelease(person);
 #endif
+        }
     }
+    
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
 }

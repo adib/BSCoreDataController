@@ -10,6 +10,10 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
 
+#import "BSSpeechTimerLogic.h"
+#import "BSSpeechType.h"
+#import "BSSpeechLog.h"
+
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerDisplayWindow.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -24,6 +28,25 @@
 @end
 
 @implementation BSSpeechTimerDisplayWindowController
+
+#pragma mark Notification Handlers
+
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    [super updateTimerLightsText:notification];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    BSSpeechType* speechType = timerLogic.speechType;
+    self.speechTypeLabel.stringValue = BSNotNilString(speechType.speechTypeName);
+}
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    // superclass implenetation is empty.
+    BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
+    if (speechLog) {
+        self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+    }
+}
 
 
 #pragma mark NSWindowController
@@ -65,17 +88,21 @@
         // timer indicator widths
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-0-[timerIndicatorGreenLabel]-[timerIndicatorYellowLabel]-[timerIndicatorRedLabel]-0-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-1-[timerIndicatorGreenLabel]-[timerIndicatorYellowLabel]-[timerIndicatorRedLabel]-1-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]->=8-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        /*
         NSLayoutConstraint* speechTypeLabelWidthConstraint = [NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.55f constant:0];
         speechTypeLabelWidthConstraint.priority = NSLayoutPriorityDefaultLow-5;
         [view addConstraint:speechTypeLabelWidthConstraint];
+         */
+        //[view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
 
         // vertical layout
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-[currentTimeView]-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-1-[timerIndicatorGreenLabel]-[currentTimeView]-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         // timer indicator heights
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
@@ -155,6 +182,7 @@
 {
     if (!_oratorNameLabel) {
         _oratorNameLabel = [self newDisplayLabel];
+        _oratorNameLabel.alignment = NSRightTextAlignment;
     }
     return _oratorNameLabel;
 }

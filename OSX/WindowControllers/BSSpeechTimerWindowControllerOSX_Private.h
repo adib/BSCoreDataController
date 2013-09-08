@@ -27,4 +27,6 @@
 -(void) updateTimeMark:(NSNotification*) notification;
 -(void) documentAvailable:(NSNotification*) notification;
 
+-(void) updateButtonTexts:(NSNotification*) notification;
+
 @end

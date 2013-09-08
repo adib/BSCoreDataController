@@ -51,6 +51,31 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 	[alert show];
 }
 
+
+-(void) button:(UIButton*) button setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
+{
+    switch (state) {
+        case BSSpeechTimerControlButtonStateStart:
+            [button setTitle:NSLocalizedString(@"Start",@"Button Label") forState:UIControlStateNormal];
+            break;
+        case BSSpeechTimerControlButtonStateStop:
+            [button setTitle:NSLocalizedString(@"Stop",@"Button Label") forState:UIControlStateNormal];
+            break;
+        case BSSpeechTimerControlButtonStatePause:
+            [button setTitle:NSLocalizedString(@"Pause",@"Button Label") forState:UIControlStateNormal];
+            break;
+        case BSSpeechTimerControlButtonStateResume:
+            [button setTitle:NSLocalizedString(@"Resume",@"Button Label") forState:UIControlStateNormal];
+            break;
+        case BSSpeechTimerControlButtonStateReset:
+            [button setTitle:NSLocalizedString(@"Reset",@"Button Label") forState:UIControlStateNormal];
+            break;
+        default:
+            [button setTitle:@"" forState:UIControlStateNormal];
+            break;
+    }
+}
+
 /*
 +(NSDictionary*) oratorNameStringAttributes
 {
@@ -121,8 +146,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    [self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
-    [self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
+    //[self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
+    //[self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
+    [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
+    [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
 
     // prevent auto-create
     if (_speechTypeSelectionButton) {
@@ -517,7 +544,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _startButton.backgroundColor = params[@"startButtonBackgroundColor"];
         [_startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
-        [_startButton setTitle:timerLogic.greenButtonText forState:UIControlStateNormal];
+        //[_startButton setTitle:timerLogic.greenButtonText forState:UIControlStateNormal];
+        [self button:_startButton setSpeechTimerControlState:timerLogic.greenButtonState];
+
         [_startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
         _startButton.titleLabel.font = self.timerControlFont;
     }
@@ -534,7 +563,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
         [_stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
-        [_stopButton setTitle:timerLogic.redButtonText forState:UIControlStateNormal];
+        //[_stopButton setTitle:timerLogic.redButtonText forState:UIControlStateNormal];
+        [self button:_stopButton setSpeechTimerControlState:timerLogic.redButtonState];
+
         [_stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
         _stopButton.titleLabel.font = self.timerControlFont;
     }

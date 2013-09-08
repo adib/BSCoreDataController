@@ -29,8 +29,13 @@
 		self.timerStarted = [decoder decodeBoolForKey:@"timerStarted"];
 		self.lastTimeMark = [decoder decodeIntForKey:@"lastTimeMark"];
         
+        /*
         _greenButtonText = [decoder decodeObjectForKey:@"greenButtonText"];
         _redButtonText = [decoder decodeObjectForKey:@"redButtonText"];
+         */
+        _greenButtonState = [decoder decodeIntForKey:@"greenButtonState"];
+        _redButtonState = [decoder decodeIntForKey:@"redButtonState"];
+
     }
     return self;
 }
@@ -65,13 +70,17 @@
     }
 	[encoder encodeBool:self.timerStarted forKey:@"timerStarted"];
 	[encoder encodeInt:self.lastTimeMark forKey:@"lastTimeMark"];
-    
+    /*
     if (_greenButtonText) {
         [encoder encodeObject:_greenButtonText forKey:@"greenButtonText"];
     }
     if (_redButtonText) {
         [encoder encodeObject:_redButtonText forKey:@"redButtonText"];
     }
+     */
+    [encoder encodeInt:self.greenButtonState forKey:@"greenButtonState"];
+    [encoder encodeInt:self.redButtonState forKey:@"redButtonState"];
+    
 }
 
 
@@ -114,7 +123,7 @@
         _speechTypeObjectURI = nil;
     }
 }
-
+/*
 -(NSString *)greenButtonText
 {
     return _greenButtonText ? _greenButtonText : NSLocalizedString(@"Start",@"Start button label");
@@ -123,6 +132,17 @@
 -(NSString *)redButtonText
 {
     return _redButtonText ? _redButtonText : NSLocalizedString(@"Reset",@"Reset button label");
+}
+ */
+
+-(BSSpeechTimerControlButtonState)greenButtonState
+{
+    return _greenButtonState ==  BSSpeechTimerControlButtonStateNone ? BSSpeechTimerControlButtonStateStart : _greenButtonState;
+}
+
+-(BSSpeechTimerControlButtonState)redButtonState
+{
+    return _redButtonState  ==  BSSpeechTimerControlButtonStateNone ? BSSpeechTimerControlButtonStateStop : _redButtonState;
 }
 
 @end

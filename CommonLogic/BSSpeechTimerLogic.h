@@ -23,6 +23,15 @@
 @class BSSpeechLog;
 // ---
 
+typedef enum {
+    BSSpeechTimerControlButtonStateNone,
+    BSSpeechTimerControlButtonStateStart,
+    BSSpeechTimerControlButtonStatePause,
+    BSSpeechTimerControlButtonStateResume,
+    BSSpeechTimerControlButtonStateStop,
+    BSSpeechTimerControlButtonStateReset
+} BSSpeechTimerControlButtonState;
+
 // ---
 
 @interface BSSpeechTimerLogic : NSObject
@@ -42,9 +51,13 @@
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* speechType;
-
+/*
 @property (nonatomic,readonly) NSString* redButtonText;
 @property (nonatomic,readonly) NSString* greenButtonText;
+*/
+@property (nonatomic,readonly) BSSpeechTimerControlButtonState greenButtonState;
+@property (nonatomic,readonly) BSSpeechTimerControlButtonState redButtonState;
+
 @property (nonatomic,readonly) NSString* oratorName;
 @property (nonatomic,strong,readonly) BSSpeechLog* speechLog;
 
@@ -73,6 +86,7 @@
 @end
 
 #endif // TARGET_OS_IPHONE
+
 
 
 extern NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification;

@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "BSSpeechTimerModel.h"
+#import "BSSpeechTimerLogic.h"
 
 @class BSSpeechLog;
 @class BSSpeechType;
@@ -28,8 +29,13 @@
 
 @property (nonatomic,strong) BSSpeechType* speechType;
 
+/*
 @property (nonatomic,strong) NSString* greenButtonText;
 @property (nonatomic,strong) NSString* redButtonText;
+*/
+
+@property (nonatomic) BSSpeechTimerControlButtonState greenButtonState;
+@property (nonatomic) BSSpeechTimerControlButtonState redButtonState;
 
 @property (nonatomic,weak) id<BSSpeechTimerMementoDelegate> delegate;
 

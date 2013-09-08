@@ -586,7 +586,11 @@
 {
     id sender = aNotification.object;
     if (sender == self.oratorNameTextField) {
-        [NSTimer scheduledTimerWithTimeInterval:[[BSUserInterfaceDefaults defaultInstance][@"oratorNameCompletionDelayInterval"] doubleValue] target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSTimer* updateTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"oratorNameCompletionDelayInterval"] doubleValue] target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
+        if ([updateTimer respondsToSelector:@selector(setTolerance:)]) {
+            [updateTimer setTolerance:[params[@"oratorNameCompletionDelayToleranceInterval"] doubleValue]];
+        }
         self.oratorNameFieldEditor = aNotification.userInfo[@"NSFieldEditor"];
     }
 }

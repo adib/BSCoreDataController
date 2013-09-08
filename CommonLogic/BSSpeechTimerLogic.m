@@ -10,6 +10,7 @@
 #import "FoundationAdditions.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSSpeechHistoryLogic.h"
+#import "BSUserInterfaceDefaults.h"
 
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
@@ -110,14 +111,19 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(void) scheduleTimer
 {
+    BSUserInterfaceDefaults* params  = [BSUserInterfaceDefaults defaultInstance];
     [self keepAwake:YES];
     [self.updateTimer invalidate];
-	self.updateTimer = [NSTimer
-						scheduledTimerWithTimeInterval:0.1
+    NSTimer* updateTimer = [NSTimer
+						scheduledTimerWithTimeInterval:[params[@"timerIndicatorRefreshInterval"] doubleValue]
 						target:self
 						selector:@selector(updateDisplay:)
 						userInfo:nil
 						repeats:YES];
+    if ([updateTimer respondsToSelector:@selector(setTolerance:)]) {
+        [updateTimer setTolerance:[params[@"timerIndicatorRefreshToleranceInterval"] doubleValue]];
+    }
+    self.updateTimer = updateTimer;
 }
 
 

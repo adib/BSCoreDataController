@@ -50,5 +50,11 @@
 	<string>#F0F0F0</string>
 	<key>oratorNameCompletionDelayInterval</key>
 	<real>0.3</real>
+	<key>oratorNameCompletionDelayToleranceInterval</key>
+	<real>1.5</real>
+	<key>timerIndicatorRefreshInterval</key>
+	<real>0.03</real>
+	<key>timerIndicatorRefreshToleranceInterval</key>
+	<real>0.004</real>
 </dict>
 </plist>

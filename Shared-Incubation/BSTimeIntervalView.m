@@ -41,7 +41,6 @@
 
 - (void)drawRect:(CGRect)rect
 {
-    self.separatorDisplayed = YES;
 
 #if TARGET_OS_IPHONE
     const CGContextRef context = UIGraphicsGetCurrentContext();
@@ -55,7 +54,6 @@
 #if TARGET_OS_IPHONE
             self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
 #else
-            // TODO: OS X font.
             self.displayFont = [NSFont boldSystemFontOfSize:myBounds.size.height];
 #endif
         }
@@ -140,7 +138,9 @@
 		curRect.size.width = separatorSize.width;
 		if (self.separatorDisplayed) {
             [self.timeSeparator drawInRect:curRect withAttributes:measuredAttributes];
-		}
+		} else {
+            BSDebugLog(@"Separator not displayed");
+        }
 		
 		curRect.origin.x += curRect.size.width;
 		curRect.size = partSize;

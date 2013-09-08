@@ -29,10 +29,6 @@
 
 @property (nonatomic,strong) BSSpeechType* speechType;
 
-/*
-@property (nonatomic,strong) NSString* greenButtonText;
-@property (nonatomic,strong) NSString* redButtonText;
-*/
 
 @property (nonatomic) BSSpeechTimerControlButtonState greenButtonState;
 @property (nonatomic) BSSpeechTimerControlButtonState redButtonState;

@@ -146,8 +146,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    //[self.startButton setTitle:logic.greenButtonText forState:UIControlStateNormal];
-    //[self.stopButton setTitle:logic.redButtonText forState:UIControlStateNormal];
     [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
 
@@ -562,7 +560,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
         [_stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
-        //[_stopButton setTitle:timerLogic.redButtonText forState:UIControlStateNormal];
         [self button:_stopButton setSpeechTimerControlState:timerLogic.redButtonState];
 
         [_stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];

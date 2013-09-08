@@ -51,10 +51,6 @@ typedef enum {
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* speechType;
-/*
-@property (nonatomic,readonly) NSString* redButtonText;
-@property (nonatomic,readonly) NSString* greenButtonText;
-*/
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState greenButtonState;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState redButtonState;
 
@@ -94,10 +90,6 @@ extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
 
-/*
-extern NSString* const BSSpeechTimerLogicRedButtonTextKey;
-extern NSString* const BSSpeechTimerLogicGreenButtonTextKey;
-*/
 extern NSString* const BSSpeechTimerLogicCurrentTimeMarkKey;
 extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
 

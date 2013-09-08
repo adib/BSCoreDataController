@@ -156,10 +156,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
     BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* model = memento.speechLog;
-    /*
-	NSString* startButtonLabel = nil;
-	NSString* resetButtonLabel = nil;
-     */
     BSSpeechTimerControlButtonState greenButtonState = self.greenButtonState;
     BSSpeechTimerControlButtonState redButtonState = self.redButtonState;
     // NSMutableDictionary* notificationInfo = [NSMutableDictionary new];
@@ -167,27 +163,15 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 	if (model != nil) {
 		switch (model.timerState) {
 			case BSSpeechTimerStateRunning:
-                /*
-				startButtonLabel = NSLocalizedString(@"Pause",@"Start button label");
-				resetButtonLabel = NSLocalizedString(@"Stop",@"Reset button label");
-                 */
                 greenButtonState = BSSpeechTimerControlButtonStatePause;
                 redButtonState = BSSpeechTimerControlButtonStateStop;
 				break;
 			case BSSpeechTimerStateStopped:
 			case BSSpeechTimerStatePaused:
 				if(!memento.timerStarted) {
-                    /*
-					startButtonLabel = NSLocalizedString(@"Start",@"Start button label");
-					resetButtonLabel = NSLocalizedString(@"Reset",@"Reset button label");
-                     */
                     greenButtonState = BSSpeechTimerControlButtonStateStart;
                     redButtonState = BSSpeechTimerControlButtonStateReset;
 				} else {
-                    /*
-					startButtonLabel = NSLocalizedString(@"Resume",@"Start button label");
-					resetButtonLabel = NSLocalizedString(@"Reset",@"Reset button label");
-                     */
                     greenButtonState = BSSpeechTimerControlButtonStateResume;
                     redButtonState = BSSpeechTimerControlButtonStateReset;
 				}
@@ -206,23 +190,10 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
         }
          */
 	} else {
-        /*
-		startButtonLabel = NSLocalizedString(@"Start",@"Start button label");
-		resetButtonLabel = NSLocalizedString(@"Reset",@"Reset button label");
-         */
         greenButtonState = BSSpeechTimerControlButtonStateStart;
         redButtonState = BSSpeechTimerControlButtonStateReset;
-		//NSString* speechTypeLabel = NSLocalizedString(@"Speech Type",@"Speech type button label");
 	}
     
-    /*
-    if (startButtonLabel) {
-        self.memento.greenButtonText = startButtonLabel;
-    }
-    if (resetButtonLabel) {
-        self.memento.redButtonText = resetButtonLabel;
-    }
-     */
     self.memento.greenButtonState = greenButtonState;
     self.memento.redButtonState = redButtonState;
 	
@@ -544,17 +515,6 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     _memento.delegate = self;
 }
 
-/*
--(NSString *)redButtonText
-{
-    return self.memento.redButtonText;
-}
-
--(NSString *)greenButtonText
-{
-    return self.memento.greenButtonText;
-}
- */
 
 -(BSSpeechTimerControlButtonState)greenButtonState
 {
@@ -739,11 +699,6 @@ NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification = @"BSSpeechTime
 NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification = @"BSSpeechTimerLogicUpdateTimeMarkNotification";
 NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification = @"BSSpeechTimerLogicUpdateTimerLightsTextNotification";
 NSString* const BSSpeechTimerLogicSpeechTypeRequiredNotification = @"BSSpeechTimerLogicSpeechTypeRequiredNotification";
-
-/*
-NSString* const BSSpeechTimerLogicRedButtonTextKey = @"BSSpeechTimerLogicRedButtonTextKey";
-NSString* const BSSpeechTimerLogicGreenButtonTextKey = @"BSSpeechTimerLogicGreenButtonTextKey";
- */
 
 NSString* const BSSpeechTimerLogicCurrentTimeMarkKey = @"BSSpeechTimerLogicCurrentTimeMarkKey";
 NSString* const BSSpeechTimerLogicPreviousTimeMarkKey = @"BSSpeechTimerLogicPreviousTimeMarkKey";

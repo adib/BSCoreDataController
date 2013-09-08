@@ -10,6 +10,8 @@
 
 #import "BSSpeechTimerDocument.h"
 
+#import "BSSpeechTimerLogic.h"
+
 #if !TARGET_OS_IPHONE
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
@@ -71,6 +73,7 @@
 {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
+        ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
         _speechTimerDisplayWindowController  = ctrl;
         [self addWindowController:ctrl];
     }
@@ -84,6 +87,7 @@
 {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
+        ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
         _speechTimerControlWindowController = ctrl;
         [self addWindowController:ctrl];
     }

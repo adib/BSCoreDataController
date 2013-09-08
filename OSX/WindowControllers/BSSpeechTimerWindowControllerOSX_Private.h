@@ -22,8 +22,6 @@
 -(NSTextField*) newDisplayLabel;
 -(BSTimeIntervalView*) newTimerIndicatorLabel;
 
-@property (nonatomic,readonly) BSSpeechTimerLogic* speechTimerLogic;
-
 -(void) updateTimerLightsText:(NSNotification*) notification;
 -(void) updateTimerDisplay:(NSNotification*) notification;
 -(void) updateTimeMark:(NSNotification*) notification;

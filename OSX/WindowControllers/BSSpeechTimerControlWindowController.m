@@ -11,6 +11,7 @@
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
 
+#import "BSSpeechTimerLogic.h"
 #import "BSLookupTextField.h"
 #import "BSSpeechType.h"
 

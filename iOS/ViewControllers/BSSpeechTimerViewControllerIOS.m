@@ -523,7 +523,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(BSTimeIntervalView *)timeIntervalView
 {
     if (!_timeIntervalView) {
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         _timeIntervalView = [BSTimeIntervalView new];
         _timeIntervalView.timeSeparator = [NSLocale timeComponentSeparator];
         _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];

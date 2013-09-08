@@ -8,6 +8,10 @@
 
 #import <Cocoa/Cocoa.h>
 
+@class BSSpeechTimerLogic;
+// ---
 @interface BSSpeechTimerWindowControllerOSX : NSWindowController
+
+@property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
 @end

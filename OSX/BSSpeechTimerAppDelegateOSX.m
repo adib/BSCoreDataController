@@ -44,6 +44,7 @@
         self.document = document;
         [document.speechTimerControlWindowController showWindow:nil];
         [document.speechTimerDisplayWindowController showWindow:nil];
+        [document.speechConfigViewController showWindow:nil];
     }];
 }
 

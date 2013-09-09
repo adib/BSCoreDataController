@@ -69,6 +69,8 @@
 
 #pragma mark - Property Access
 
+#pragma mark OS X only properties
+
 #if !TARGET_OS_IPHONE
 @synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
 

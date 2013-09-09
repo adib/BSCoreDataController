@@ -7,6 +7,7 @@
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechConfigWindowControllerOSX">
             <connections>
+                <outlet property="speechTypeListArrayController" destination="Q8t-XQ-qK8" id="XS7-w5-DdM"/>
                 <outlet property="window" destination="1" id="3"/>
             </connections>
         </customObject>
@@ -17,7 +18,7 @@
             <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="480" height="270"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="900"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="878"/>
             <view key="contentView" id="2">
                 <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                 <autoresizingMask key="autoresizingMask"/>
@@ -29,7 +30,7 @@
                             <rect key="frame" x="1" y="17" width="478" height="252"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
-                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="M6n-Nf-2za" viewBased="YES" id="hRE-Ep-a7J">
+                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="M6n-Nf-2za" viewBased="YES" id="hRE-Ep-a7J" userLabel="Speech Type List Table View">
                                     <rect key="frame" x="0.0" y="0.0" width="478" height="252"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <size key="intercellSpacing" width="3" height="2"/>
@@ -61,6 +62,9 @@
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="X19-Zp-wsp" name="value" keyPath="objectValue.speechTypeName" id="exW-Vs-tfw"/>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -94,6 +98,9 @@
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="eUp-Ic-YFz" name="value" keyPath="objectValue.timeMarkGreenLabel" id="82v-Yp-r7z"/>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -235,6 +242,9 @@
                                             </prototypeCellViews>
                                         </tableColumn>
                                     </tableColumns>
+                                    <connections>
+                                        <binding destination="Q8t-XQ-qK8" name="content" keyPath="arrangedObjects" id="IRN-vh-b7y"/>
+                                    </connections>
                                 </tableView>
                             </subviews>
                             <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
@@ -243,7 +253,7 @@
                             <rect key="frame" x="1" y="255" width="480" height="16"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
-                        <scroller key="verticalScroller" hidden="YES" verticalHuggingPriority="750" doubleValue="37" id="pmx-Oc-ww1">
+                        <scroller key="verticalScroller" hidden="YES" verticalHuggingPriority="750" doubleValue="1" id="pmx-Oc-ww1">
                             <rect key="frame" x="-15" y="17" width="16" height="0.0"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
@@ -263,12 +273,14 @@
             <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconAndLabel" sizeMode="small" id="tQb-nf-ite">
                 <allowedToolbarItems>
                     <toolbarItem implicitItemIdentifier="724AE872-665C-4072-A261-85200EB009B1" label="Add Speech Type" paletteLabel="Add Speech Type" tag="-1" image="NSAddTemplate" id="ZQG-kL-jJc"/>
+                    <toolbarItem implicitItemIdentifier="D7E8810C-A1E1-4246-805C-554B7DE313FE" label="Edit Speech Type" paletteLabel="Edit Speech Type" tag="-1" image="NSActionTemplate" id="rWK-4q-A1I"/>
                     <toolbarItem implicitItemIdentifier="9C140ED4-5556-4014-B9EF-E7AFB6C02AE1" label="Delete Speech Type" paletteLabel="Delete Speech Type" tag="-1" image="NSRemoveTemplate" id="M3v-QK-9Oq"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="92I-uX-pPu"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="C6k-u9-Yox"/>
                 </allowedToolbarItems>
                 <defaultToolbarItems>
                     <toolbarItem reference="ZQG-kL-jJc"/>
+                    <toolbarItem reference="rWK-4q-A1I"/>
                     <toolbarItem reference="M3v-QK-9Oq"/>
                     <toolbarItem reference="C6k-u9-Yox"/>
                 </defaultToolbarItems>
@@ -277,8 +289,15 @@
                 <outlet property="delegate" destination="-2" id="4"/>
             </connections>
         </window>
+        <arrayController mode="entity" entityName="SpeechType" fetchPredicateFormat="TRUEPREDICATE" automaticallyPreparesContent="YES" id="Q8t-XQ-qK8">
+            <connections>
+                <binding destination="-2" name="managedObjectContext" keyPath="managedObjectContext" id="cay-LG-sAU"/>
+            </connections>
+        </arrayController>
+        <userDefaultsController id="Gsj-AP-Wna"/>
     </objects>
     <resources>
+        <image name="NSActionTemplate" width="15" height="15"/>
         <image name="NSAddTemplate" width="8" height="8"/>
         <image name="NSRemoveTemplate" width="8" height="8"/>
     </resources>

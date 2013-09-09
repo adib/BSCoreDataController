@@ -361,6 +361,56 @@
     return [[self class] timeLabelFromTimeInterval:self.timeMarkStopValue];
 }
 
++(NSSet *)keyPathsForValuesAffectingTimeMarkGreenLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen, nil];
+    });
+    return set;
+}
+
++(NSSet *)keyPathsForValuesAffectingTimeMarkYellowLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkYellow, nil];
+    });
+    return set;
+}
+
++(NSSet *)keyPathsForValuesAffectingTimeMarkRedLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkRed, nil];
+    });
+    return set;
+}
+
++(NSSet *)keyPathsForValuesAffectingTimeMarkBlinkLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkBlink, nil];
+    });
+    return set;
+}
+
++(NSSet *)keyPathsForValuesAffectingTimeMarkStopLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkStop, nil];
+    });
+    return set;
+}
+
 
 -(NSString *)currentTimeMarkLabel
 {
@@ -382,6 +432,27 @@
     }
     return @"(time mark)";
 }
+/*
++(NSSet *)keyPathsForValuesAffectingCurrentTimeMarkLabel
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:@"currentTimeMark", nil];
+    });
+    return set;
+}
+
++(NSSet *)keyPathsForValuesAffectingCurrentTimeMark
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:@"currentTime", BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkBlink,BSSpeechTimerModelAttributes.timeMarkStop, nil];
+    });
+    return set;
+}
+ */
 
 -(NSString *)startTimeShortDateLabel
 {

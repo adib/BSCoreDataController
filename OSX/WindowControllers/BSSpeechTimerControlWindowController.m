@@ -294,6 +294,13 @@
 
 #pragma mark Notification Handlers
 
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    [super updateTimerLightsText:notification];
+    self.timerBlinkTimeLabel.stringValue = BSNotNilString(self.speechTimerLogic.speechType.timeMarkBlinkLabel);
+    self.timerProgressIndicator.indeterminate = NO;
+}
+
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     // superclass implenetation is empty.
@@ -307,6 +314,7 @@
 {
     [super updateTimerDisplay:notification];
     // TODO: update progress view.
+    self.timerProgressIndicator.doubleValue = self.speechTimerLogic.currentProgress;
 }
 
 
@@ -507,7 +515,7 @@
 {
     if (!_timerBlinkTimeLabel) {
         _timerBlinkTimeLabel = [self newDisplayLabel];
-        _timerBlinkTimeLabel.stringValue = @"3:50"; // TODO: remove this
+        _timerBlinkTimeLabel.stringValue = @"";
     }
     return _timerBlinkTimeLabel;
 }
@@ -521,6 +529,8 @@
         _timerProgressIndicator.style = NSProgressIndicatorBarStyle;
         _timerProgressIndicator.displayedWhenStopped = YES;
         _timerProgressIndicator.usesThreadedAnimation = NO;
+        _timerProgressIndicator.minValue = 0;
+        _timerProgressIndicator.maxValue = 1;
     }
     return _timerProgressIndicator;
 }

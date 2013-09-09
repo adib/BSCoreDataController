@@ -100,6 +100,7 @@
          */
         //[view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
 
         // vertical layout
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-1-[timerIndicatorGreenLabel]-[currentTimeView]-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];

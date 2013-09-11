@@ -249,19 +249,23 @@
 
 -(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
 {
-    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    if (_speechTimerLogic) {
-        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
-        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
-        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
-        [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:_speechTimerLogic];
-    }
-    _speechTimerLogic = speechTimerLogic;
-    if (speechTimerLogic) {
-        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
-        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
-        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
-        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
+    if (speechTimerLogic != _speechTimerLogic) {
+        [self willChangeValueForKey:@"speechTimerLogic"];
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        if (_speechTimerLogic) {
+            [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+            [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:_speechTimerLogic];
+        }
+        _speechTimerLogic = speechTimerLogic;
+        if (speechTimerLogic) {
+            [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
+        }
+        [self didChangeValueForKey:@"speechTimerLogic"];
     }
 }
 @end

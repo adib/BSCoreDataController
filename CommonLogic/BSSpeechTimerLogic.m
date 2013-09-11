@@ -45,7 +45,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(void) updateDisplay:(NSTimer*) timer
 {
     BSSpeechTimerMemento* memento = self.memento;
-	BSSpeechLog* model = memento.speechLog;
+	BSSpeechLog* model = self.speechLog;
 	BSSpeechTimeMark currentProgress = model.currentTimeMark;
 	BOOL stateChanged = currentProgress != memento.lastTimeMark;
     
@@ -129,7 +129,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(void) pauseTimer
 {
-	[self.memento.speechLog pauseTimer];
+	[self.speechLog pauseTimer];
     [self keepAwake:NO];
 }
 
@@ -139,7 +139,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     // TODO
 	//[speechHistory addSpeechTimer:memento.timerModel];
     BSSpeechTimerMemento* memento = self.memento;
-    BSSpeechLog* model = memento.speechLog;
+    BSSpeechLog* model = self.speechLog;
     model.completed = @YES;
     [[BSSpeechHistoryLogic defaultInstance] addSpeechTimer:model];
 }
@@ -577,7 +577,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 -(float)currentProgress
 {
     if (_currentProgress == -1) {
-        BSSpeechLog* model = self.memento.speechLog;
+        BSSpeechLog* model = self.speechLog;
         NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
         NSTimeInterval curTime = model.currentTime;
         _currentProgress = (float) (curTime / maxTime);
@@ -589,8 +589,10 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
 -(void)setSpeechType:(BSSpeechType *)speechType
 {
+    [self willChangeValueForKey:@"speechType"];
     self.memento.speechType = speechType;
-    [self.memento.speechLog setTimeMarkFromSpeechTimerModel:speechType];
+    [self didChangeValueForKey:@"speechType"];
+    [self.speechLog setTimeMarkFromSpeechTimerModel:speechType];
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:self] postingStyle:NSPostWhenIdle];

@@ -36,7 +36,7 @@
     [super updateTimerLightsText:notification];
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechType* speechType = timerLogic.speechType;
-    self.speechTypeLabel.stringValue = BSNotNilString(speechType.speechTypeName);
+    //self.speechTypeLabel.stringValue = BSNotNilString(speechType.speechTypeName);
 }
 
 -(void) updateButtonTexts:(NSNotification*) notification
@@ -44,7 +44,7 @@
     // superclass implenetation is empty.
     BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
     if (speechLog) {
-        self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+        //self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
     }
 }
 
@@ -67,6 +67,12 @@
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         NSTextField* oratorNameLabel = self.oratorNameLabel;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
+        
+        NSDictionary* labelBindingOptions =@{NSAllowsNullArgumentBindingOption: @YES,NSValidatesImmediatelyBindingOption:@YES};
+        
+        [speechTypeLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechType.speechTypeName" options:labelBindingOptions];
+        [oratorNameLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.oratorName" options:labelBindingOptions];
+        
 
         [view addSubview:currentTimeView];
         [view addSubview:timerIndicatorGreenLabel];

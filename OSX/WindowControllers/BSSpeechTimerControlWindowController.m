@@ -86,10 +86,16 @@
     NSMenuItem* selectedItem = nil;
     BSSpeechType* selectedSpeechType = self.selectedSpeechType;
     NSArray* lst = [BSSpeechType listInManagedObjectContext:objectContext];
+    NSDictionary* menuBindingOptions = @{
+        NSAllowsNullArgumentBindingOption: @YES
+    };
     for (BSSpeechType* speechType in lst) {
-        NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:BSNotNilString(speechType.speechTypeName) action:@selector(selectSpeechType:) keyEquivalent:@""];
+        NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
+        //NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:BSNotNilString(speechType.speechTypeName) action:@selector(selectSpeechType:) keyEquivalent:@""];
+
         menuItem.target = self;
         menuItem.representedObject = speechType;
+        [menuItem bind:@"title" toObject:speechType withKeyPath:@"speechTypeName" options:menuBindingOptions];
         [speechTypeMenu addItem:menuItem];
         if (speechType == selectedSpeechType) {
             selectedItem = menuItem;

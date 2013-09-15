@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4504" systemVersion="12E55" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4504" systemVersion="12F37" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment defaultVersion="1080" identifier="macosx"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4504"/>
@@ -8,6 +8,7 @@
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechConfigWindowControllerOSX">
             <connections>
                 <outlet property="speechTypeListArrayController" destination="Q8t-XQ-qK8" id="XS7-w5-DdM"/>
+                <outlet property="speechTypeTableView" destination="hRE-Ep-a7J" id="vOI-f1-OTc"/>
                 <outlet property="window" destination="1" id="3"/>
             </connections>
         </customObject>
@@ -18,7 +19,7 @@
             <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="480" height="270"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="878"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="900"/>
             <view key="contentView" id="2">
                 <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
                 <autoresizingMask key="autoresizingMask"/>
@@ -48,6 +49,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="speechTypeName"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="X19-Zp-wsp">
@@ -57,7 +59,7 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="arp-cY-ymj">
                                                             <rect key="frame" x="0.0" y="0.0" width="190" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" title="Table View Cell" id="LcA-GH-Dys">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" title="Table View Cell" placeholderString="Speech Type Name" id="LcA-GH-Dys">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
@@ -84,6 +86,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkGreen"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="eUp-Ic-YFz">
@@ -93,14 +96,15 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="zNY-aP-ecZ">
                                                             <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="25Q-B1-fr1">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" id="25Q-B1-fr1">
+                                                                <customFormatter key="formatter" id="feS-iU-r6T" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                                <connections>
+                                                                    <binding destination="eUp-Ic-YFz" name="value" keyPath="objectValue.timeMarkGreen" id="qKg-cl-G0N"/>
+                                                                </connections>
                                                             </textFieldCell>
-                                                            <connections>
-                                                                <binding destination="eUp-Ic-YFz" name="value" keyPath="objectValue.timeMarkGreenLabel" id="82v-Yp-r7z"/>
-                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -120,6 +124,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkYellow"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="lQX-zu-T4U">
@@ -129,11 +134,19 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZZA-cu-Jil">
                                                             <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Zk4-y6-lBB">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" id="Zk4-y6-lBB">
+                                                                <customFormatter key="formatter" id="un6-0O-yZM" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="lQX-zu-T4U" name="value" keyPath="objectValue.timeMarkYellow" id="Sz1-aW-3E0">
+                                                                    <dictionary key="options">
+                                                                        <bool key="NSConditionallySetsEditable" value="YES"/>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -153,6 +166,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkRed"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="Eah-3d-b4d">
@@ -162,11 +176,19 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="nGo-zS-Rvf">
                                                             <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="tm9-JN-tLG">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" id="tm9-JN-tLG">
+                                                                <customFormatter key="formatter" id="wFd-Er-wh9" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="Eah-3d-b4d" name="value" keyPath="objectValue.timeMarkRed" id="rHA-ic-nVW">
+                                                                    <dictionary key="options">
+                                                                        <bool key="NSConditionallySetsEditable" value="YES"/>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -186,6 +208,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkBlink"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="4ci-Xm-Pk0">
@@ -195,11 +218,19 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YNr-B7-uhO">
                                                             <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="8g2-QN-up9">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" id="8g2-QN-up9">
+                                                                <customFormatter key="formatter" id="g3y-yJ-X6q" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="4ci-Xm-Pk0" name="value" keyPath="objectValue.timeMarkBlink" id="m48-8G-OPB">
+                                                                    <dictionary key="options">
+                                                                        <bool key="NSConditionallySetsEditable" value="YES"/>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -219,6 +250,7 @@
                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
+                                            <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkStop"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
                                                 <tableCellView id="Yg5-vm-jbb">
@@ -228,11 +260,19 @@
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lzT-BE-LTV">
                                                             <rect key="frame" x="0.0" y="0.0" width="54" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="fV2-SB-lAI">
+                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" id="fV2-SB-lAI">
+                                                                <customFormatter key="formatter" id="RPw-VS-O9c" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
                                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                                             </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="Yg5-vm-jbb" name="value" keyPath="objectValue.timeMarkStop" id="f2U-nX-FKf">
+                                                                    <dictionary key="options">
+                                                                        <bool key="NSConditionallySetsEditable" value="YES"/>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
                                                         </textField>
                                                     </subviews>
                                                     <connections>
@@ -244,6 +284,8 @@
                                     </tableColumns>
                                     <connections>
                                         <binding destination="Q8t-XQ-qK8" name="content" keyPath="arrangedObjects" id="IRN-vh-b7y"/>
+                                        <binding destination="Q8t-XQ-qK8" name="selectionIndexes" keyPath="selectionIndexes" previousBinding="IRN-vh-b7y" id="d0t-h0-viv"/>
+                                        <binding destination="Q8t-XQ-qK8" name="sortDescriptors" keyPath="sortDescriptors" previousBinding="d0t-h0-viv" id="Qa2-BY-dwo"/>
                                     </connections>
                                 </tableView>
                             </subviews>
@@ -272,9 +314,21 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconAndLabel" sizeMode="small" id="tQb-nf-ite">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="724AE872-665C-4072-A261-85200EB009B1" label="Add Speech Type" paletteLabel="Add Speech Type" tag="-1" image="NSAddTemplate" id="ZQG-kL-jJc"/>
-                    <toolbarItem implicitItemIdentifier="D7E8810C-A1E1-4246-805C-554B7DE313FE" label="Edit Speech Type" paletteLabel="Edit Speech Type" tag="-1" image="NSActionTemplate" id="rWK-4q-A1I"/>
-                    <toolbarItem implicitItemIdentifier="9C140ED4-5556-4014-B9EF-E7AFB6C02AE1" label="Delete Speech Type" paletteLabel="Delete Speech Type" tag="-1" image="NSRemoveTemplate" id="M3v-QK-9Oq"/>
+                    <toolbarItem implicitItemIdentifier="724AE872-665C-4072-A261-85200EB009B1" label="Add Speech Type" paletteLabel="Add Speech Type" tag="-1" image="NSAddTemplate" id="ZQG-kL-jJc">
+                        <connections>
+                            <action selector="addSpeechType:" target="-2" id="yHC-oD-THV"/>
+                        </connections>
+                    </toolbarItem>
+                    <toolbarItem implicitItemIdentifier="D7E8810C-A1E1-4246-805C-554B7DE313FE" label="Edit Speech Type" paletteLabel="Edit Speech Type" tag="-1" image="NSActionTemplate" id="rWK-4q-A1I">
+                        <connections>
+                            <action selector="editSelectedSpeechType:" target="-2" id="20R-fs-rNJ"/>
+                        </connections>
+                    </toolbarItem>
+                    <toolbarItem implicitItemIdentifier="9C140ED4-5556-4014-B9EF-E7AFB6C02AE1" label="Delete Speech Type" paletteLabel="Delete Speech Type" tag="-1" image="NSRemoveTemplate" id="M3v-QK-9Oq">
+                        <connections>
+                            <action selector="removeSelectedSpeechType:" target="-2" id="PyE-MU-0vD"/>
+                        </connections>
+                    </toolbarItem>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="92I-uX-pPu"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="C6k-u9-Yox"/>
                 </allowedToolbarItems>
@@ -289,7 +343,7 @@
                 <outlet property="delegate" destination="-2" id="4"/>
             </connections>
         </window>
-        <arrayController mode="entity" entityName="SpeechType" fetchPredicateFormat="TRUEPREDICATE" automaticallyPreparesContent="YES" id="Q8t-XQ-qK8">
+        <arrayController mode="entity" entityName="SpeechType" fetchPredicateFormat="TRUEPREDICATE" automaticallyPreparesContent="YES" automaticallyRearrangesObjects="YES" id="Q8t-XQ-qK8">
             <connections>
                 <binding destination="-2" name="managedObjectContext" keyPath="managedObjectContext" id="cay-LG-sAU"/>
             </connections>

@@ -7,6 +7,8 @@
 //
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
+
+
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -81,6 +83,15 @@
                 completionHandler(@[document]);
             }
         }];
+    }
+}
+
+#pragma mark NSObject
+
++(void)initialize
+{
+    if (self == [BSSpeechTimerAppDelegateOSX class]) {
+        
     }
 }
 

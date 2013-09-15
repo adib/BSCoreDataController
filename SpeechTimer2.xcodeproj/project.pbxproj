@@ -63,6 +63,8 @@
 		C03BB23E178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
 		C03BB23F178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
 		C03BB240178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
+		C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
+		C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
 		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
@@ -332,6 +334,8 @@
 		C03BB235178C525D0032FD6B /* _BSSpeechTimerModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSSpeechTimerModel.h; sourceTree = "<group>"; };
 		C03BB23C178D8D870032FD6B /* TextUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TextUtilities.m; sourceTree = "<group>"; };
 		C03BB23D178D8D870032FD6B /* TextUtilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextUtilities.h; sourceTree = "<group>"; };
+		C03E7D9517E573D400D55C8B /* BSTimeIntervalFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimeIntervalFormatter.h; sourceTree = "<group>"; };
+		C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimeIntervalFormatter.m; sourceTree = "<group>"; };
 		C045619717B2545700E39CBC /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSTimeIntervalView.m; sourceTree = "<group>"; };
 		C04BF6D617A40483000712F8 /* BSTimeIntervalView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSTimeIntervalView.h; sourceTree = "<group>"; };
@@ -1021,6 +1025,8 @@
 				C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */,
 				C05843DA17BBC24900931FA1 /* BSTemplateExportFilters.h */,
 				C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */,
+				C03E7D9517E573D400D55C8B /* BSTimeIntervalFormatter.h */,
+				C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */,
 			);
 			path = CommonLogic;
 			sourceTree = "<group>";
@@ -1303,6 +1309,7 @@
 				C0FE9C591788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C0C631161789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
 				C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */,
+				C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
 				C0FB68B4177ED45900E1A217 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */,
@@ -1362,6 +1369,7 @@
 				C09D635B179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
 				C05843DD17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */,
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
+				C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,

@@ -20,6 +20,16 @@
 
 @implementation BSSpeechTimerWindowControllerOSX
 
++(NSDictionary*) labelBindingOptions
+{
+    static NSDictionary* dict;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        dict = @{NSAllowsNullArgumentBindingOption: @YES};
+    });
+    return dict;
+}
+
 #pragma mark Factories
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel
@@ -44,7 +54,6 @@
     label.editable = NO;
     label.selectable = NO;
     [label.cell setUsesSingleLineMode:YES];
-    label.stringValue = @"Blah Blah";
     return label;
 }
 
@@ -52,16 +61,13 @@
 
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
+    /*
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechType* speechType = timerLogic.speechType;
-    /*
-    self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
-    self.timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
-    self.timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
-    */
     self.timerIndicatorGreenLabel.displayedTime = speechType.timeMarkGreenValue;
     self.timerIndicatorYellowLabel.displayedTime = speechType.timeMarkYellowValue;
     self.timerIndicatorRedLabel.displayedTime = speechType.timeMarkRedValue;
+     */
     /*
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
@@ -190,6 +196,7 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
         _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
+        [_timerIndicatorGreenLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkGreen" options:[[self class]labelBindingOptions]];
         
         CALayer* layer = _timerIndicatorGreenLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
@@ -209,6 +216,7 @@
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
         _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
+        [_timerIndicatorYellowLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkYellow" options:[[self class]labelBindingOptions]];
 
         CALayer* layer = _timerIndicatorYellowLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
@@ -227,7 +235,8 @@
 
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
-        
+        [_timerIndicatorRedLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkRed" options:[[self class]labelBindingOptions]];
+
         CALayer* layer = _timerIndicatorRedLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
         layer.borderColor = [params[@"timerIndicatorRedBackgroundColor"] CGColor];
@@ -249,23 +258,44 @@
 
 -(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
 {
+    
     if (speechTimerLogic != _speechTimerLogic) {
-        [self willChangeValueForKey:@"speechTimerLogic"];
+        
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         if (_speechTimerLogic) {
+            /*
+            [self.timerIndicatorGreenLabel unbind:@"displayedTime"];
+            [self.timerIndicatorYellowLabel unbind:@"displayedTime"];
+            [self.timerIndicatorRedLabel unbind:@"displayedTime"];
+            */
             [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
             [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:_speechTimerLogic];
         }
+        
+        [self willChangeValueForKey:@"speechTimerLogic"];
         _speechTimerLogic = speechTimerLogic;
+        [self didChangeValueForKey:@"speechTimerLogic"];
+
         if (speechTimerLogic) {
+            /*
+            static NSDictionary* labelBindingOptions;
+            static dispatch_once_t onceToken;
+            dispatch_once(&onceToken, ^{
+                labelBindingOptions = @{NSAllowsNullArgumentBindingOption: @YES};
+            });
+
+            [self.timerIndicatorGreenLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkGreen" options:labelBindingOptions];
+            [self.timerIndicatorYellowLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkYellow" options:labelBindingOptions];
+            [self.timerIndicatorRedLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkRed" options:labelBindingOptions];
+             */
+
             [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
             [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
         }
-        [self didChangeValueForKey:@"speechTimerLogic"];
     }
 }
 @end

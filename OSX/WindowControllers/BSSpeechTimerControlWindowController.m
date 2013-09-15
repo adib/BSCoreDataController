@@ -21,6 +21,7 @@
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
+#import "BSTimeIntervalFormatter.h"
 
 @interface BSSpeechTimerControlWindowController ()<NSWindowDelegate,NSControlTextEditingDelegate,NSTextFieldDelegate>
 
@@ -303,7 +304,7 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     [super updateTimerLightsText:notification];
-    self.timerBlinkTimeLabel.stringValue = BSNotNilString(self.speechTimerLogic.speechType.timeMarkBlinkLabel);
+    //self.timerBlinkTimeLabel.stringValue = BSNotNilString(self.speechTimerLogic.speechType.timeMarkBlinkLabel);
     self.timerProgressIndicator.indeterminate = NO;
 }
 
@@ -522,6 +523,8 @@
     if (!_timerBlinkTimeLabel) {
         _timerBlinkTimeLabel = [self newDisplayLabel];
         _timerBlinkTimeLabel.stringValue = @"";
+        [_timerBlinkTimeLabel bind:@"value" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkBlink" options:[[self class]labelBindingOptions]];
+        [_timerBlinkTimeLabel.cell setFormatter:[BSTimeIntervalFormatter new]];
     }
     return _timerBlinkTimeLabel;
 }

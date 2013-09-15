@@ -214,7 +214,10 @@
 -(void)setDisplayedTime:(NSTimeInterval)displayedTime
 {
     if (_displayedTime != displayedTime) {
+        [self willChangeValueForKey:@"displayedTime"];
         _displayedTime = displayedTime;
+        [self didChangeValueForKey:@"displayedTime"];
+        
 #if TARGET_OS_IPHONE
         [self setNeedsDisplay];
 #else

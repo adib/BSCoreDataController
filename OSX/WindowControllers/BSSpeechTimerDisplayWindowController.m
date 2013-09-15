@@ -58,7 +58,6 @@
         
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSDictionary* layoutMetrics = [params layoutMetrics];
-        
         NSView* view = window.contentView;
         
         NSView* currentTimeView = self.currentTimeView;
@@ -72,7 +71,8 @@
         
         [speechTypeLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechType.speechTypeName" options:labelBindingOptions];
         [oratorNameLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.oratorName" options:labelBindingOptions];
-        
+        // maybe binding the speech log isn't needed since the speech type definition in the log is copied from the speech type list.
+        //[timerIndicatorGreenLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechLog.timeMarkGreen" options:labelBindingOptions];
 
         [view addSubview:currentTimeView];
         [view addSubview:timerIndicatorGreenLabel];
@@ -80,7 +80,6 @@
         [view addSubview:timerIndicatorRedLabel];
         [view addSubview:oratorNameLabel];
         [view addSubview:speechTypeLabel];
-
 
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,oratorNameLabel,speechTypeLabel);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {

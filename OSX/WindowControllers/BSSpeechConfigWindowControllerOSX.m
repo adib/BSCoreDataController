@@ -12,6 +12,8 @@
 
 #import "BSSpeechConfigWindowControllerOSX.h"
 
+// TODO: use NSFormatter to convert time interval to string values.
+
 @interface BSSpeechConfigWindowControllerOSX ()
 @property (strong) IBOutlet NSArrayController *speechTypeListArrayController;
 
@@ -55,4 +57,19 @@
 }
  */
 
+- (IBAction)addSpeechType:(id)sender
+{
+    [self.speechTypeListArrayController add:sender];
+}
+
+- (IBAction)removeSelectedSpeechType:(id)sender
+{
+    [self.speechTypeListArrayController remove:sender];
+}
+
+- (IBAction)editSelectedSpeechType:(id)sender
+{
+    NSTableView* tableView = self.speechTypeTableView;
+    [tableView editColumn:[tableView selectedColumn] row:[tableView selectedRow] withEvent:nil select:YES];
+}
 @end

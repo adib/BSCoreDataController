@@ -29,4 +29,6 @@
 
 -(void) updateButtonTexts:(NSNotification*) notification;
 
++(NSDictionary*) labelBindingOptions;
+
 @end

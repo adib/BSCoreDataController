@@ -1,7 +1,8 @@
 #import "BSSpeechTimerModel.h"
 #import "FoundationAdditions.h"
 #import "TimeUtilities.h"
-
+//#import "BSTimeIntervalToTimeStringValueTransformer.h"
+#import "BSTimeIntervalFormatter.h"
 
 @interface BSSpeechTimerModel ()
 
@@ -24,6 +25,8 @@
 
 +(NSString*) timeLabelFromTimeInterval:(NSTimeInterval) timeInterval
 {
+    /*
+    // TODO: remove this and use the from BSTimeIntervalToTimeStringValueTransformer instance
 	int hours,mins;
     float secs;
     NSString* separator = [NSLocale timeComponentSeparator];
@@ -33,6 +36,9 @@
 	} else {
 		return [NSString stringWithFormat:@"%02d%@%02d%@%02d",hours,separator,mins,separator,(int)floor(secs)];
 	}
+     */
+    //return [[BSTimeIntervalToTimeStringValueTransformer defaultInstance] transformedValue:@(timeInterval)];
+    return [[BSTimeIntervalFormatter defaultInstance] stringForObjectValue:@(timeInterval)];
 }
 
 +(NSDateFormatter*) shortDateFormatter
@@ -67,28 +73,28 @@
 	BOOL success = NO;
 	switch (mark) {
 		case BSSpeechTimeMarkGreen:
-			delta = time - self.timeMarkGreenValue;
-			self.timeMarkGreenValue = time;
+			delta = time - self.primitiveTimeMarkGreenValue;
+			self.primitiveTimeMarkGreenValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkYellow:
-			delta = time - self.timeMarkYellowValue;
-			self.timeMarkYellowValue = time;
+			delta = time - self.primitiveTimeMarkYellowValue;
+			self.primitiveTimeMarkYellowValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkRed:
-			delta = time - self.timeMarkRedValue;
-			self.timeMarkRedValue = time;
+			delta = time - self.primitiveTimeMarkRedValue;
+			self.primitiveTimeMarkRedValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkBlink:
-			delta = time - self.timeMarkBlinkValue;
-			self.timeMarkBlinkValue = time;
+			delta = time - self.primitiveTimeMarkBlinkValue;
+			self.primitiveTimeMarkBlinkValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkStop:
-			delta = time - self.timeMarkStopValue;
-			self.timeMarkStopValue = time;
+			delta = time - self.primitiveTimeMarkStopValue;
+			self.primitiveTimeMarkStopValue = time;
 			success = YES;
 			break;
 		default:
@@ -99,49 +105,49 @@
         const NSTimeInterval stopBlinkDelta = 5;
         if (delta > 0) {
             // increase in time
-            if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
+            if (self.primitiveTimeMarkGreenValue > self.primitiveTimeMarkYellowValue) {
                 self.timeMarkYellow = self.timeMarkGreen;
             }
-            if (self.timeMarkYellowValue > self.timeMarkRedValue) {
+            if (self.primitiveTimeMarkYellowValue > self.primitiveTimeMarkRedValue) {
                 self.timeMarkRed = self.timeMarkYellow;
             }
-            if (self.timeMarkRedValue > self.timeMarkBlinkValue + redBlinkDelta) {
-                self.timeMarkBlinkValue = self.timeMarkRedValue + redBlinkDelta;
+            if (self.primitiveTimeMarkRedValue > self.primitiveTimeMarkBlinkValue + redBlinkDelta) {
+                self.primitiveTimeMarkBlinkValue = self.primitiveTimeMarkRedValue + redBlinkDelta;
             }
-            if (self.timeMarkBlinkValue > self.timeMarkStopValue + stopBlinkDelta) {
-                self.timeMarkStopValue = self.timeMarkBlinkValue + stopBlinkDelta;
+            if (self.primitiveTimeMarkBlinkValue > self.primitiveTimeMarkStopValue + stopBlinkDelta) {
+                self.primitiveTimeMarkStopValue = self.primitiveTimeMarkBlinkValue + stopBlinkDelta;
             }
         } else if (delta < 0) {
             // decrease in time
-            if (self.timeMarkStopValue < self.timeMarkBlinkValue) {
+            if (self.primitiveTimeMarkStopValue < self.primitiveTimeMarkBlinkValue) {
                 self.timeMarkBlink = self.timeMarkStop;
             }
-            if (self.timeMarkBlinkValue < self.timeMarkRedValue) {
+            if (self.primitiveTimeMarkBlinkValue < self.primitiveTimeMarkRedValue) {
                 self.timeMarkRed = self.timeMarkBlink;
             }
-            if (self.timeMarkRedValue < self.timeMarkYellowValue) {
+            if (self.primitiveTimeMarkRedValue < self.primitiveTimeMarkYellowValue) {
                 self.timeMarkYellow = self.timeMarkRed;
             }
             
-            if (self.timeMarkYellowValue < self.timeMarkGreenValue) {
+            if (self.primitiveTimeMarkYellowValue < self.primitiveTimeMarkGreenValue) {
                 self.timeMarkGreen = self.timeMarkYellow;
             }
         }
 
-		if (self.timeMarkGreenValue < 0) {
-			self.timeMarkGreenValue = 0;
+		if (self.primitiveTimeMarkGreenValue < 0) {
+			self.primitiveTimeMarkGreenValue = 0;
 		}
-		if (self.timeMarkYellowValue < 0) {
-			self.timeMarkYellowValue = 0;
+		if (self.primitiveTimeMarkYellowValue < 0) {
+			self.primitiveTimeMarkYellowValue = 0;
 		}
-		if (self.timeMarkRedValue < 0) {
-			self.timeMarkRedValue = 0;
+		if (self.primitiveTimeMarkRedValue < 0) {
+			self.primitiveTimeMarkRedValue = 0;
 		}
-		if (self.timeMarkBlinkValue < 0) {
-			self.timeMarkBlinkValue = 0;
+		if (self.primitiveTimeMarkBlinkValue < 0) {
+			self.primitiveTimeMarkBlinkValue = 0;
 		}
-		if (self.timeMarkStopValue < 0) {
-			self.timeMarkStopValue = 0;
+		if (self.primitiveTimeMarkStopValue < 0) {
+			self.primitiveTimeMarkStopValue = 0;
 		}
 		
         
@@ -361,6 +367,25 @@
     return [[self class] timeLabelFromTimeInterval:self.timeMarkStopValue];
 }
 
+
+/*
+-(void)setTimeMarkGreenLabel:(NSString *)timeMarkGreenLabel
+{
+    NSString* timeMarkLabel = timeMarkGreenLabel;
+    NSString* separator = [NSLocale timeComponentSeparator];
+    NSArray* components = [timeMarkLabel componentsSeparatedByString:separator];
+    NSUInteger componentsCount = components.count;
+    int hours = 0;
+    int minutes;
+    float seconds;
+    if (componentsCount == 3) {
+        hours = [components[0] intValue];
+        minutes = [components[1] intValue];
+        seconds  = [components[]]
+    }
+}
+ */
+
 +(NSSet *)keyPathsForValuesAffectingTimeMarkGreenLabel
 {
     static NSSet* set;
@@ -409,6 +434,121 @@
         set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkStop, nil];
     });
     return set;
+}
+
++(NSSet*) keyPathsForValuesAffectingTimeMarkGreen
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkBlink,BSSpeechTimerModelAttributes.timeMarkStop,nil];
+    });
+    return set;
+}
+
++(NSSet*) keyPathsForValuesAffectingTimeMarkYellow
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkBlink,BSSpeechTimerModelAttributes.timeMarkStop,nil];
+    });
+    return set;
+}
+
++(NSSet*) keyPathsForValuesAffectingTimeMarkRed
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkBlink,BSSpeechTimerModelAttributes.timeMarkStop,nil];
+    });
+    return set;
+}
+
++(NSSet*) keyPathsForValuesAffectingTimeMarkBlink
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkStop,nil];
+    });
+    return set;
+}
+
++(NSSet*) keyPathsForValuesAffectingTimeMarkStop
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkBlink,nil];
+    });
+    return set;
+}
+
+
+-(void)setTimeMarkGreen:(NSNumber *)timeMarkGreen
+{
+    if (!timeMarkGreen) {
+        return;
+    }
+    if (![self.timeMarkGreen isEqualToNumber:timeMarkGreen]) {
+        [self willChangeValueForKey:@"timeMarkGreen"];
+        [self setTimeMark:BSSpeechTimeMarkGreen atTime:[timeMarkGreen doubleValue]];
+        [self didChangeValueForKey:@"timeMarkGreen"];
+    }
+}
+
+
+-(void)setTimeMarkYellow:(NSNumber *)timeMarkYellow
+{
+    if (!timeMarkYellow) {
+        return;
+    }
+
+    if (![self.timeMarkYellow isEqualToNumber:timeMarkYellow]) {
+        [self willChangeValueForKey:@"timeMarkYellow"];
+        [self setTimeMark:BSSpeechTimeMarkYellow atTime:[timeMarkYellow doubleValue]];
+        [self didChangeValueForKey:@"timeMarkYellow"];
+    }
+}
+
+
+-(void)setTimeMarkRed:(NSNumber *)timeMarkRed
+{
+    if (!timeMarkRed) {
+        return;
+    }
+
+    if (![self.timeMarkRed isEqualToNumber:timeMarkRed]) {
+        [self willChangeValueForKey:@"timeMarkRed"];
+        [self setTimeMark:BSSpeechTimeMarkRed atTime:[timeMarkRed doubleValue]];
+        [self didChangeValueForKey:@"timeMarkRed"];
+    }
+}
+
+
+-(void)setTimeMarkBlink:(NSNumber *)timeMarkBlink
+{
+    if (![self.timeMarkBlink isEqualToNumber:timeMarkBlink]) {
+        [self willChangeValueForKey:@"timeMarkBlink"];
+        [self setTimeMark:BSSpeechTimeMarkBlink atTime:[timeMarkBlink doubleValue]];
+        [self didChangeValueForKey:@"timeMarkBlink"];
+    }
+}
+
+
+-(void)setTimeMarkStop:(NSNumber *)timeMarkStop
+{
+    if (!timeMarkStop) {
+        return;
+    }
+
+    if (![self.timeMarkStop isEqualToNumber:timeMarkStop]) {
+        [self willChangeValueForKey:@"timeMarkStop"];
+        [self setTimeMark:BSSpeechTimeMarkStop atTime:[timeMarkStop doubleValue]];
+        [self didChangeValueForKey:@"timeMarkStop"];
+    }
 }
 
 

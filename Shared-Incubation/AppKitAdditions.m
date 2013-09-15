@@ -39,6 +39,12 @@ void BSRectSnapWithin(NSRect *myFrame_p,NSRect constraintsFrame)
 	if (offscreenY > 0) {
 		myFrame_p->origin.y -= offscreenY;
 	}
+    if (myFrame_p->size.width > constraintsFrame.size.width) {
+        myFrame_p->size.width = constraintsFrame.size.width;
+    }
+    if (myFrame_p->size.height > constraintsFrame.size.height) {
+        myFrame_p->size.height = constraintsFrame.size.height;
+    }
 }
 
 @implementation NSColor (AppKitAdditions)

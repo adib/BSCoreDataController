@@ -9,6 +9,7 @@
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
+#import "AppKitAdditions.h"
 
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechType.h"
@@ -46,6 +47,28 @@
     if (speechLog) {
         //self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
     }
+}
+
+
+-(void)magnifyWithEvent:(NSEvent *)event
+{
+    NSWindow* window = self.window;
+    NSRect windowFrame = window.frame;
+    
+    CGFloat newArea = windowFrame.size.width * windowFrame.size.height * (1+event.magnification);
+    CGSize newSize;
+    newSize.width = newArea / windowFrame.size.height;
+    newSize.height = newArea / windowFrame.size.width;
+    
+    windowFrame.origin.x -= roundf((newSize.width - window.frame.size.width) / 2);
+    windowFrame.origin.y -= roundf((newSize.height - window.frame.size.height) / 2);
+    windowFrame.size.width = roundf(newSize.width);
+    windowFrame.size.height = roundf(newSize.height);
+    
+    NSRect screeenFrame = window.screen.visibleFrame;
+    BSRectSnapWithin(&windowFrame, screeenFrame);
+    
+    [window setFrame:windowFrame display:YES];
 }
 
 

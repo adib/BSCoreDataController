@@ -139,7 +139,7 @@
 		if (self.separatorDisplayed) {
             [self.timeSeparator drawInRect:curRect withAttributes:measuredAttributes];
 		} else {
-            BSDebugLog(@"Separator not displayed");
+            // BSDebugLog(@"Separator not displayed");
         }
 		
 		curRect.origin.x += curRect.size.width;

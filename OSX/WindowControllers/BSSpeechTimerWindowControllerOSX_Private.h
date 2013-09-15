@@ -19,6 +19,10 @@
 
 @property (nonatomic,readonly,strong) BSTimeIntervalView* currentTimeView;
 
+@property (nonatomic,weak) NSTimer* blinkTimer;
+
+@property (nonatomic) BOOL blinkActive;
+
 -(NSTextField*) newDisplayLabel;
 -(BSTimeIntervalView*) newTimerIndicatorLabel;
 

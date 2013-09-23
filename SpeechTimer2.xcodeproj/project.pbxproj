@@ -28,6 +28,7 @@
 		C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
 		C01D85AD17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */; };
 		C01D85AE17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */; };
+		C024D9B817F069590090E664 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C026975717C9E9FF00DE36B7 /* IOKit.framework */; };
 		C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */; };
 		C026974517C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974417C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m */; };
 		C026974917C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974717C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m */; };
@@ -536,6 +537,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
 				C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */,
 				C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */,
 				C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */,

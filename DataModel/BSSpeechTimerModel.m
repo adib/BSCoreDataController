@@ -622,6 +622,11 @@
 -(void)awakeFromInsert
 {
     [super awakeFromInsert];
+    //self.primitiveSpeechTypeName = NSLocalizedString(, <#comment#>)
+    self.primitiveTimeMarkGreenValue = 60;
+    self.primitiveTimeMarkYellowValue = 90;
+    self.primitiveTimeMarkRedValue = 120;
+    self.primitiveTimeMarkBlinkValue = 150;
     // default to 30 minutes hard stop time.
     self.primitiveTimeMarkStopValue = 30 * 60;
 }

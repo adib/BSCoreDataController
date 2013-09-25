@@ -60,7 +60,7 @@
 {
     // TODO
     //BSSpeechTimerControlWindowController* controlCtrl =
-    [self speechTimerControlWindowController];
+    //[self speechTimerControlWindowController];
 }
 
 #endif // !TARGET_OS_IPHONE

@@ -20,10 +20,12 @@
 @interface BSSpeechTimerAppDelegateOSX()
 
 
+/*
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
+ */
 @property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
@@ -44,8 +46,10 @@
     [self openDocumentsWithCompletionHandler:^(NSArray *openDocuments) {
         BSSpeechTimerDocument* document = [openDocuments firstObject];
         self.document = document;
+        // TODO: remove these inits and use the menu options
         [document.speechTimerControlWindowController showWindow:nil];
         [document.speechTimerDisplayWindowController showWindow:nil];
+        [document.speechHistoryListWindowController showWindow:nil];
         [document.speechConfigViewController showWindow:nil];
     }];
 }
@@ -113,7 +117,7 @@
 }
 
 #pragma mark Property Access
-
+/*
 @synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
 
 -(BSSpeechTimerDisplayWindowController *)speechTimerDisplayWindowController
@@ -154,6 +158,7 @@
     }
     return _speechConfigViewController;
 }
+ */
 
 @synthesize speechTimerSettingsWindowController = _speechTimerSettingsWindowController;
 

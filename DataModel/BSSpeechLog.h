@@ -5,4 +5,13 @@
 +(NSArray*) defaultSortDescriptors;
 +(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 
+#if !TARGET_OS_IPHONE
+// these are used only on the Mac
+@property (nonatomic,readonly) BOOL isTimeMarkGreen;
+@property (nonatomic,readonly) BOOL isTimeMarkYellow;
+@property (nonatomic,readonly) BOOL isTimeMarkRed;
+@property (nonatomic,readonly) BOOL isTimeMarkBlink;
+@property (nonatomic,readonly) BOOL isTimeMarkStop;
+
+#endif
 @end

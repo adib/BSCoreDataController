@@ -6,10 +6,12 @@
 //
 //
 
+#import "BSSpeechLog.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
 @interface BSSpeechHistoryListWindowControllerOSX ()
+@property (strong) IBOutlet NSArrayController *speechHistoryListArrayController;
 
 @end
 
@@ -21,6 +23,12 @@
 {
     BSSpeechHistoryListWindowControllerOSX* ctrl = [[self alloc] initWithWindowNibName:@"BSSpeechHistoryListWindowControllerOSX"];
     return ctrl;
+}
+
+-(void)awakeFromNib
+{
+    [super awakeFromNib];
+    self.speechHistoryListArrayController.sortDescriptors = [BSSpeechLog defaultSortDescriptors];
 }
 
 #pragma mark NSWindowController

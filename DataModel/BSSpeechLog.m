@@ -1,5 +1,8 @@
 #import "BSSpeechLog.h"
 
+#if !TARGET_OS_IPHONE
+#include "BSUserInterfaceDefaults.h"
+#endif
 
 @interface BSSpeechLog ()
 
@@ -33,6 +36,93 @@
     NSArray* objects = [objectContext executeFetchRequest:fetch error:nil];
     return objects;
 }
+
+
+#pragma mark Property Implementation
+
+#if !TARGET_OS_IPHONE
+// these are used only on the Mac
+
+-(BOOL)isTimeMarkGreen
+{
+    return [self currentTimeMark] == BSSpeechTimeMarkGreen;
+}
+
++(NSSet *)keyPathsForValuesAffectingIsTimeMarkGreen
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkGreen,@"currentTime", nil];
+    });
+    return set;
+}
+
+
+-(BOOL)isTimeMarkYellow
+{
+    return [self currentTimeMark] == BSSpeechTimeMarkYellow;
+}
+
++(NSSet *)keyPathsForValuesAffectingIsTimeMarkYellow
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkYellow,@"currentTime", nil];
+    });
+    return set;
+}
+
+
+-(BOOL)isTimeMarkRed
+{
+    return [self currentTimeMark] == BSSpeechTimeMarkRed;
+}
+
++(NSSet *)keyPathsForValuesAffectingIsTimeMarkRed
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkRed,@"currentTime", nil];
+    });
+    return set;
+}
+
+
+-(BOOL)isTimeMarkBlink
+{
+    return [self currentTimeMark] == BSSpeechTimeMarkBlink;
+}
+
++(NSSet *)keyPathsForValuesAffectingIsTimeMarkBlink
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkBlink,@"currentTime", nil];
+    });
+    return set;
+}
+
+
+-(BOOL)isTimeMarkStop
+{
+    return [self currentTimeMark] == BSSpeechTimeMarkStop;
+}
+
++(NSSet *)keyPathsForValuesAffectingIsTimeMarkStop
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.timeMarkStop,@"currentTime", nil];
+    });
+    return set;
+}
+
+#endif // !TARGET_OS_IPHONE
 
 
 

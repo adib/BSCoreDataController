@@ -335,6 +335,16 @@
 	return 0;
 }
 
++(NSSet *)keyPathsForValuesAffectingCurrentTime
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:BSSpeechTimerModelAttributes.startTime,BSSpeechTimerModelAttributes.stopTime,BSSpeechTimerModelAttributes.accumulator, nil];
+    });
+    return set;
+}
+
 -(NSString *)currentTimeLabel
 {
     return [[self class] timeLabelFromTimeInterval:self.currentTime];

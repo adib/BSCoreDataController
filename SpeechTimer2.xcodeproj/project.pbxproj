@@ -116,6 +116,7 @@
 		C09FE32F17D37445009CFC9E /* BSSpeechTimerDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */; };
 		C09FE33017D37789009CFC9E /* BSSpeechTimerDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */; };
 		C09FE33117D37790009CFC9E /* BSSpeechTimerDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */; };
+		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
@@ -385,6 +386,7 @@
 		C09FE32917D37319009CFC9E /* BSManagedDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSManagedDocument.m; sourceTree = "<group>"; };
 		C09FE32D17D37444009CFC9E /* BSSpeechTimerDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDocument.h; sourceTree = "<group>"; };
 		C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDocument.m; sourceTree = "<group>"; };
+		C0A13694181036DD001DB402 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		C0A5537817BA40D700C6326E /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MessageUI.framework; sourceTree = DEVELOPER_DIR; };
 		C0A677B9177E884600A5AB68 /* BSUserInterfaceDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSUserInterfaceDefaults.h; sourceTree = "<group>"; };
 		C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSUserInterfaceDefaults.m; sourceTree = "<group>"; };
@@ -540,6 +542,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
 				C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */,
 				C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */,
@@ -708,6 +711,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C0A13694181036DD001DB402 /* WebKit.framework */,
 				C026976117C9ED6100DE36B7 /* CoreGraphics.framework */,
 				C026975F17C9ED5800DE36B7 /* QuartzCore.framework */,
 				C026975717C9E9FF00DE36B7 /* IOKit.framework */,

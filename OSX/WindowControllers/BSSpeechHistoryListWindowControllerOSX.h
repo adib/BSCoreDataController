@@ -8,6 +8,13 @@
 
 #import <Cocoa/Cocoa.h>
 
+// ---
+@class BSSpeechHistoryLogic;
+// ---
+
 @interface BSSpeechHistoryListWindowControllerOSX : NSWindowController
+-(IBAction)mailSpeechHistory:(id)sender;
+
+@property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;
 
 @end

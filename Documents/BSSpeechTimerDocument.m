@@ -11,6 +11,7 @@
 #import "BSSpeechTimerDocument.h"
 
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechHistoryLogic.h"
 
 #if !TARGET_OS_IPHONE
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -24,6 +25,8 @@
 
 #if !TARGET_OS_IPHONE
 @property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
+@property (nonatomic,strong,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
+
 #endif //!TARGET_OS_IPHONE
 
 @end
@@ -106,6 +109,7 @@
 {
     if (!_speechHistoryListWindowController) {
     	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
+        ctrl.speechHistoryLogic = self.speechHistoryLogic;
         _speechHistoryListWindowController = ctrl;
         [self addWindowController:ctrl];
     }
@@ -134,6 +138,18 @@
     }
     return _speechTimerLogic;
 }
+
+@synthesize speechHistoryLogic = _speechHistoryLogic;
+
+-(BSSpeechHistoryLogic *)speechHistoryLogic
+{
+    if (!_speechHistoryLogic) {
+        _speechHistoryLogic = [BSSpeechHistoryLogic new];
+        _speechHistoryLogic.managedObjectContext = self.managedObjectContext;
+    }
+    return _speechHistoryLogic;
+}
+
 
 #endif //!TARGET_OS_IPHONE
 

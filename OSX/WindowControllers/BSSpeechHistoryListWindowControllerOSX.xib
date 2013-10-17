@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4504" systemVersion="12F37" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4511" systemVersion="13A598" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment defaultVersion="1080" identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4511"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechHistoryListWindowControllerOSX">
@@ -55,7 +55,7 @@
                                                     <rect key="frame" x="1" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1wz-jf-dhA">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1wz-jf-dhA">
                                                             <rect key="frame" x="-3" y="0.0" width="96" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Pxp-yZ-bdv">
@@ -150,7 +150,7 @@
                                                     <rect key="frame" x="187" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="wCh-c2-SlL">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wCh-c2-SlL">
                                                             <rect key="frame" x="-3" y="0.0" width="96" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Yw7-dq-Mkc">
@@ -193,7 +193,7 @@
                                                     <rect key="frame" x="280" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
                                                             <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" title="Table View Cell" id="WL5-Nd-T21">
@@ -330,7 +330,7 @@
                                                     <rect key="frame" x="421" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
                                                             <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="qOC-vs-L6X">
@@ -375,7 +375,7 @@
                                                     <rect key="frame" x="468" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
                                                             <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="Vp9-2J-b4o">
@@ -420,7 +420,7 @@
                                                     <rect key="frame" x="515" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
                                                             <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
                                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="MFm-mp-p24">
@@ -482,7 +482,11 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="FE2A7E5B-C350-4865-A9A5-BB3C63C7DE2A" autosavesConfiguration="NO" displayMode="iconAndLabel" sizeMode="small" id="DPs-Uu-Wx3">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="228150EE-16AD-4123-8E46-4213AE7C7B5C" label="Mail" paletteLabel="Mail" tag="-1" id="MZa-0x-VA8"/>
+                    <toolbarItem implicitItemIdentifier="228150EE-16AD-4123-8E46-4213AE7C7B5C" label="Mail" paletteLabel="Mail" tag="-1" id="MZa-0x-VA8">
+                        <connections>
+                            <action selector="mailSpeechHistory:" target="-2" id="nby-MN-msF"/>
+                        </connections>
+                    </toolbarItem>
                     <toolbarItem implicitItemIdentifier="EBA7D0C9-0275-4272-B0E3-DA2BBEA96412" label="Export" paletteLabel="Export" tag="-1" id="D1L-rX-Bbn"/>
                     <toolbarItem implicitItemIdentifier="67AEE928-D1EE-470C-B90D-C77242C156F9" label="Clear" paletteLabel="Clear" tag="-1" id="LxD-PM-cgq"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="jfN-XQ-zE9"/>

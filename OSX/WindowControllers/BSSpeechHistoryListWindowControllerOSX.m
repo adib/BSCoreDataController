@@ -5,17 +5,50 @@
 //  Created by Sasmito Adibowo on 25-08-13.
 //
 //
-
+#import <WebKit/WebKit.h>
+#import "FoundationAdditions.h"
+#import "BSSpeechHistoryLogic.h"
+#import "BSSpeechHistoryReport.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
-@interface BSSpeechHistoryListWindowControllerOSX ()
+@interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate>
+
 @property (strong) IBOutlet NSArrayController *speechHistoryListArrayController;
 
 @end
 
 @implementation BSSpeechHistoryListWindowControllerOSX
+
+
++(WebPreferences*) defaultWebPreferences {
+    static WebPreferences* obj;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        obj = [[WebPreferences alloc] initWithIdentifier:@"com.basilsalad.BSHTMLToAttributedStringTransformer"];
+        obj.defaultFontSize = 13;
+        obj.standardFontFamily = @"HelveticaNeue";
+        //obj.standardFontFamily = @"LucidaGrande";
+        
+    });
+    return obj;
+}
+
+
++(NSDictionary*) defaultOptions
+{
+    static NSDictionary* options;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        options = @{
+                    NSCharacterEncodingDocumentOption : @(NSUTF8StringEncoding),
+                    NSWebPreferencesDocumentOption : [self defaultWebPreferences]
+                    };
+    });
+    return options;
+}
+
 
 #pragma mark NSObject
 
@@ -49,6 +82,60 @@
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
 }
 
+#pragma mark NSSharingServiceDelegate
 
+// TODO
+
+#pragma mark Command Handlers
+
+-(IBAction)mailSpeechHistory:(id)sender
+{
+    BOOL toggledEnabled = NO;
+    if ([sender respondsToSelector:@selector(setEnabled:)]) {
+        [sender setEnabled:NO];
+        toggledEnabled = YES;
+    }
+    void(^cleanup)() = ^{
+        if (toggledEnabled) {
+            [sender setEnabled:YES];
+        }
+    };
+    /*
+     The e-mail now composes properly with an attachment. However some problems remain:
+      - Both the CSV and HTML tables are shown without any content – probably the speech history logic aren't fetching the items correctly.
+     - The footer still says "Speech Timer for iPhone and iPod touch" and the URL is also wrong – will need a way to configure the footer and URL for both platforms. The text is potentially localizable, so can't use the UI Defaults property list.
+     */
+    [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+        if (errorOrNil) {
+            BSErrorLog(@"Error: %@",errorOrNil);
+            // TODO: display error
+            cleanup();
+        } else {
+            [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+                NSUUID* uuid = [NSUUID new];
+                NSString* tempDir = [NSTemporaryDirectory() stringByAppendingPathComponent:[uuid UUIDString]];
+                NSFileManager* fm = [NSFileManager new];
+                [fm createDirectoryAtPath:tempDir withIntermediateDirectories:YES attributes:nil error:nil];
+                
+                NSString* tempFile = [tempDir stringByAppendingPathComponent:@"report.csv"];
+                NSURL* tempFileURL = [NSURL fileURLWithPath:tempFile];
+                NSData* csv = [report reportCSV];
+                [csv writeToURL:tempFileURL atomically:NO];
+                
+                NSDictionary* options = [[self class] defaultOptions];
+                NSString* htmlText = [report reportHTML];
+                NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
+                NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
+                
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
+                    NSArray* shareItems = @[textAttributedString,tempFileURL];
+                    [mailShare performWithItems:shareItems];
+                    cleanup();
+                }];
+            }];
+        }
+    }];
+}
 
 @end

@@ -17,4 +17,5 @@
 
 @property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;
 
+-(IBAction)removeAllHistoryItems:(id)sender;
 @end

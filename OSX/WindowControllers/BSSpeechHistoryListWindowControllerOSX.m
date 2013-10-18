@@ -102,7 +102,6 @@
     };
     /*
      The e-mail now composes properly with an attachment. However some problems remain:
-      - Both the CSV and HTML tables are shown without any content – probably the speech history logic aren't fetching the items correctly.
      - The footer still says "Speech Timer for iPhone and iPod touch" and the URL is also wrong – will need a way to configure the footer and URL for both platforms. The text is potentially localizable, so can't use the UI Defaults property list.
      */
     [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
@@ -138,4 +137,14 @@
     }];
 }
 
+-(IBAction)removeAllHistoryItems:(id)sender
+{
+    BSSpeechHistoryLogic* logic = self.speechHistoryLogic;
+    NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Remove all completed speech records?", @"Remove Records") defaultButton:NSLocalizedString(@"Keep records", @"Remove records") alternateButton:NSLocalizedString(@"Delete records",@"Remove records")  otherButton:nil informativeTextWithFormat:NSLocalizedString(@"You cannot undo this removal",@"Delete records")];
+    [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
+        if (returnCode == NSAlertAlternateReturn) {
+            [logic deleteAllHistoryItems];
+        }
+    }];
+}
 @end

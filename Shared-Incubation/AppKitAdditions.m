@@ -216,22 +216,6 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 @implementation NSAlert (AppKitAdditions)
 
-+ (void) blockAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo
-{
-    void (^completionBlock)(NSAlert* alert,NSInteger returnCode) = (__bridge_transfer id) contextInfo;
-    if (completionBlock) {
-        completionBlock(alert,returnCode);
-    }
-}
-
-
-- (void)beginSheetModalForWindow:(NSWindow *)window didEndBlock:(void (^)(NSAlert* alert,NSInteger returnCode)) completionBlock
-{
-    // force copy block to prevent crashes here.
-    completionBlock = [completionBlock copy];
-    void *contextInfo = (__bridge_retained void *) completionBlock;
-    [self beginSheetModalForWindow:window modalDelegate:[self class] didEndSelector:@selector(blockAlertDidEnd:returnCode:contextInfo:) contextInfo:contextInfo];
-}
 
 @end
 

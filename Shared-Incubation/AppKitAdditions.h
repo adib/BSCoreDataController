@@ -63,7 +63,6 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType);
 
 @interface NSAlert (AppKitAdditions)
 
-- (void)beginSheetModalForWindow:(NSWindow *)window didEndBlock:(void (^)(NSAlert* alert,NSInteger returnCode)) completionBlock;
 
 @end
 

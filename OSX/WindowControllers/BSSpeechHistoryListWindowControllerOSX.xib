@@ -488,7 +488,11 @@
                         </connections>
                     </toolbarItem>
                     <toolbarItem implicitItemIdentifier="EBA7D0C9-0275-4272-B0E3-DA2BBEA96412" label="Export" paletteLabel="Export" tag="-1" id="D1L-rX-Bbn"/>
-                    <toolbarItem implicitItemIdentifier="67AEE928-D1EE-470C-B90D-C77242C156F9" label="Clear" paletteLabel="Clear" tag="-1" id="LxD-PM-cgq"/>
+                    <toolbarItem implicitItemIdentifier="67AEE928-D1EE-470C-B90D-C77242C156F9" label="Clear" paletteLabel="Clear" tag="-1" id="LxD-PM-cgq">
+                        <connections>
+                            <action selector="removeAllHistoryItems:" target="-2" id="98H-6l-NXu"/>
+                        </connections>
+                    </toolbarItem>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="jfN-XQ-zE9"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="uJD-HK-fHR"/>
                 </allowedToolbarItems>

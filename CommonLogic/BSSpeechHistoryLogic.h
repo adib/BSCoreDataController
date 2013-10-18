@@ -24,14 +24,16 @@
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
+
+#if TARGET_OS_IPHONE
 -(void) reloadData;
-
-
 -(void) addSpeechTimer:(BSSpeechTimerModel*) model;
-
 -(NSUInteger) countOfHistoryLabels;
+#endif
+
 -(void) deleteAllHistoryItems;
 
+#if TARGET_OS_IPHONE
 -(NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index;
 
 -(NSUInteger) countOfSpeechTimersAtHistoryIndex:(NSUInteger) historyLabelIndex;
@@ -39,6 +41,7 @@
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex;
 
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex;
+#endif
 
 -(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler;
 

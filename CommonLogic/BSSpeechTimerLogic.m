@@ -165,7 +165,10 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
     BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* model = self.speechLog;
     model.completed = @YES;
+    
+#if TARGET_OS_IPHONE
     [[BSSpeechHistoryLogic defaultInstance] addSpeechTimer:model];
+#endif
 }
 
 

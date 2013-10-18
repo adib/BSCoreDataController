@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 18-07-13.
 //
 //
+#import "FoundationAdditions.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic.h"
 #import "SpeechTimerConstants.h"
@@ -16,8 +17,10 @@
 
 @property (nonatomic) BOOL addNotificationsEnabled;
 
+#if TARGET_OS_IPHONE
 @property (nonatomic,strong,readonly) NSMutableArray* dailySpeechHistory;
 @property (nonatomic,strong,readonly) NSMutableArray* historyLabels;
+#endif
 
 @property (nonatomic,strong,readonly) NSDateFormatter* historyLabelDateFormatter;
 
@@ -38,9 +41,9 @@
 	 coalesceMask:NSNotificationCoalescingOnName|NSNotificationCoalescingOnSender
 	 forModes:nil
 	 ];
-	
 }
 
+#if TARGET_OS_IPHONE
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex
 {
     NSDate* dateTitle = [self objectInHistoryLabelsAtIndex:historyIndex];
@@ -56,7 +59,9 @@
         return [self.historyLabelDateFormatter stringFromDate:dateTitle];
     }
 }
+#endif
 
+#if TARGET_OS_IPHONE
 -(void) reloadData
 {
     NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:self.managedObjectContext];
@@ -106,10 +111,11 @@
 	[bucket addObject:item];
 	[self notifyTimerAdded];
 }
-
+#endif
 
 -(void) deleteAllHistoryItems
 {
+#if TARGET_OS_IPHONE
     for (NSArray* buckets in self.dailySpeechHistory) {
         for (NSManagedObject* obj in buckets) {
             [obj.managedObjectContext deleteObject:obj];
@@ -117,14 +123,21 @@
     }
     [self.dailySpeechHistory removeAllObjects];
     [self.historyLabels removeAllObjects];
+#else
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:objectContext];
+    for (NSManagedObject* obj in items) {
+        [objectContext deleteObject:obj];
+    }
+#endif
 }
 
 
+#if TARGET_OS_IPHONE
 - (NSUInteger) countOfHistoryLabels
 {
 	return self.historyLabels.count;
 }
-
 
 - (NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index
 {
@@ -143,15 +156,19 @@
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
 }
 
+#endif // TARGET_OS_IPHONE
+
 
 -(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler
 {
+#if TARGET_OS_IPHONE
     NSMutableArray* itemsID = [NSMutableArray new];
     for (NSArray* buckets in self.dailySpeechHistory) {
         for (NSManagedObject* obj in buckets) {
             [itemsID addObject:obj.objectID];
         }
     }
+#endif
     NSOperationQueue* callbackQueue = [NSOperationQueue currentQueue];
 
     NSManagedObjectContext* parentContext = self.managedObjectContext;
@@ -159,6 +176,7 @@
 
     [childContext performBlock:^{
         [childContext setParentContext:parentContext];
+#if TARGET_OS_IPHONE
         NSMutableArray* items = [NSMutableArray arrayWithCapacity:itemsID.count];
         for (NSManagedObjectID* objID in itemsID) {
             NSManagedObject* obj = [childContext objectWithID:objID];
@@ -166,6 +184,9 @@
                 [items addObject:obj];
             }
         }
+#else //  for mac
+        NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:childContext];
+#endif // TARGET_OS_IPHONE
         BSSpeechHistoryReport* report = [[BSSpeechHistoryReport alloc] initWithTimerModels:items];
         [report generate];
         [callbackQueue addOperationWithBlock:^{
@@ -177,14 +198,18 @@
 
 #pragma mark Notification Handlers
 
+#if TARGET_OS_IPHONE
+
 -(void) documentAvailable:(NSNotification*) notification
 {
     _historyLabels = nil;
     _dailySpeechHistory = nil;
 }
+#endif
 
 #pragma mark Property Access
 
+#if TARGET_OS_IPHONE
 @synthesize historyLabels = _historyLabels;
 
 -(NSMutableArray *)historyLabels
@@ -220,6 +245,8 @@
     return _historyLabelDateFormatter;
 }
 
+#endif // TARGET_OS_IPHONE
+
 #pragma mark State Restoration
 
 #if TARGET_OS_IPHONE
@@ -241,9 +268,10 @@
 -(id)init
 {
     if((self = [super init])) {
-        
+#if TARGET_OS_IPHONE
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+#endif // TARGET_OS_IPHONE
     }
     return self;
 }

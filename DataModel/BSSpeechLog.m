@@ -1,3 +1,4 @@
+#import "FoundationAdditions.h"
 #import "BSSpeechLog.h"
 
 #if !TARGET_OS_IPHONE
@@ -122,7 +123,21 @@
     return set;
 }
 
+
++(NSArray*) completedItemsInManagedObjectContext:(NSManagedObjectContext*) objectContext
+{
+    NSFetchRequest* fetch = [NSFetchRequest new];
+    fetch.entity = [self entityInManagedObjectContext:objectContext];
+    fetch.predicate = [NSPredicate predicateWithFormat:@"%K == YES",BSSpeechLogAttributes.completed];
+    NSError* fetchError = nil;
+    NSArray* items = [objectContext executeFetchRequest:fetch error:&fetchError];
+    if (fetchError) {
+        BSErrorLog(@"Error fetching speech history: %@",fetchError);
+    }
+    return items;
+}
 #endif // !TARGET_OS_IPHONE
+
 
 
 

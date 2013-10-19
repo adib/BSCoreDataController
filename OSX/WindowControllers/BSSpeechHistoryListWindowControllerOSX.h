@@ -16,6 +16,7 @@
 -(IBAction)mailSpeechHistory:(id)sender;
 
 @property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;
+- (IBAction)exportSpeechHistory:(id)sender;
 
 -(IBAction)removeAllHistoryItems:(id)sender;
 @end

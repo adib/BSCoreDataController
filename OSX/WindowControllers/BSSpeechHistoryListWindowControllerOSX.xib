@@ -18,7 +18,7 @@
             <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="512" height="316"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="900"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="878"/>
             <view key="contentView" id="2">
                 <rect key="frame" x="0.0" y="0.0" width="512" height="316"/>
                 <autoresizingMask key="autoresizingMask"/>
@@ -480,27 +480,64 @@
                     <constraint firstItem="1q3-zh-cWD" firstAttribute="top" secondItem="2" secondAttribute="top" id="fFo-Jh-wKE"/>
                 </constraints>
             </view>
-            <toolbar key="toolbar" implicitIdentifier="FE2A7E5B-C350-4865-A9A5-BB3C63C7DE2A" autosavesConfiguration="NO" displayMode="iconAndLabel" sizeMode="small" id="DPs-Uu-Wx3">
+            <toolbar key="toolbar" implicitIdentifier="FE2A7E5B-C350-4865-A9A5-BB3C63C7DE2A" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="DPs-Uu-Wx3">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="228150EE-16AD-4123-8E46-4213AE7C7B5C" label="Mail" paletteLabel="Mail" tag="-1" id="MZa-0x-VA8">
+                    <toolbarItem implicitItemIdentifier="783E64E4-08B0-49AA-934F-90EA4ECD337D" label="Mail" paletteLabel="Mail" toolTip="Compose a new e-mail containing the speech history items" image="BSEmailTemplate" id="wlr-xP-BPl">
+                        <size key="minSize" width="28" height="28"/>
+                        <size key="maxSize" width="32" height="32"/>
+                        <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="YA2-ag-WSC">
+                            <rect key="frame" x="1" y="14" width="28" height="28"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="BSEmailTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Z25-lm-CIK">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                                <connections>
+                                    <action selector="mailSpeechHistory:" target="-2" id="RYX-nI-ndI"/>
+                                </connections>
+                            </buttonCell>
+                        </button>
                         <connections>
-                            <action selector="mailSpeechHistory:" target="-2" id="nby-MN-msF"/>
+                            <action selector="mailSpeechHistory:" target="-2" id="xiP-sx-8f2"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="EBA7D0C9-0275-4272-B0E3-DA2BBEA96412" label="Export" paletteLabel="Export" tag="-1" id="D1L-rX-Bbn"/>
-                    <toolbarItem implicitItemIdentifier="67AEE928-D1EE-470C-B90D-C77242C156F9" label="Clear" paletteLabel="Clear" tag="-1" id="LxD-PM-cgq">
+                    <toolbarItem implicitItemIdentifier="902EC96B-005C-4BA3-8624-57F8D2ACB641" label="Export" paletteLabel="Export" toolTip="Saves a copy of the speech history into a file" image="BSExportCSVTemplate" id="hwQ-aN-hX2">
+                        <size key="minSize" width="28" height="28"/>
+                        <size key="maxSize" width="32" height="32"/>
+                        <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="ECW-oK-lbX">
+                            <rect key="frame" x="8" y="14" width="28" height="28"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="BSExportCSVTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="VXV-f3-pVj">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                        </button>
                         <connections>
-                            <action selector="removeAllHistoryItems:" target="-2" id="98H-6l-NXu"/>
+                            <action selector="exportSpeechHistory:" target="-2" id="yjk-Up-OSc"/>
                         </connections>
                     </toolbarItem>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="jfN-XQ-zE9"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="uJD-HK-fHR"/>
+                    <toolbarItem implicitItemIdentifier="3E49112B-FB64-4412-84A2-1FCC7620A754" label="Clear" paletteLabel="Clear" toolTip="Removes all speech history items" image="BSRemoveAllTemplate" id="01U-hV-J0E">
+                        <size key="minSize" width="28" height="28"/>
+                        <size key="maxSize" width="32" height="32"/>
+                        <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="j0b-J2-ZS5">
+                            <rect key="frame" x="4" y="14" width="28" height="28"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="BSRemoveAllTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="0mb-K2-okD">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                        </button>
+                        <connections>
+                            <action selector="removeAllHistoryItems:" target="-2" id="y4f-0v-AK2"/>
+                        </connections>
+                    </toolbarItem>
                 </allowedToolbarItems>
                 <defaultToolbarItems>
-                    <toolbarItem reference="MZa-0x-VA8"/>
-                    <toolbarItem reference="D1L-rX-Bbn"/>
+                    <toolbarItem reference="wlr-xP-BPl"/>
+                    <toolbarItem reference="hwQ-aN-hX2"/>
                     <toolbarItem reference="uJD-HK-fHR"/>
-                    <toolbarItem reference="LxD-PM-cgq"/>
+                    <toolbarItem reference="01U-hV-J0E"/>
                 </defaultToolbarItems>
             </toolbar>
             <connections>
@@ -513,4 +550,9 @@
             </connections>
         </arrayController>
     </objects>
+    <resources>
+        <image name="BSEmailTemplate" width="19" height="19"/>
+        <image name="BSExportCSVTemplate" width="19" height="19"/>
+        <image name="BSRemoveAllTemplate" width="19" height="19"/>
+    </resources>
 </document>

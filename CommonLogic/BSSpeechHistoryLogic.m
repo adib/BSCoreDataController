@@ -154,7 +154,7 @@
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex
 {
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
-}
+}   
 
 #endif // TARGET_OS_IPHONE
 

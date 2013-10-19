@@ -28,6 +28,12 @@
 		C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
 		C01D85AD17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */; };
 		C01D85AE17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */; };
+		C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */; };
+		C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */; };
+		C02208981812760A00D2DEA4 /* BSEmailTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208971812760A00D2DEA4 /* BSEmailTemplate.pdf */; };
+		C022089A18127DA600D2DEA4 /* BSEditTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022089918127DA600D2DEA4 /* BSEditTemplate.pdf */; };
+		C022089D18127ED700D2DEA4 /* BSAddTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022089B18127ED700D2DEA4 /* BSAddTemplate.pdf */; };
+		C022089E18127ED700D2DEA4 /* BSRemoveTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022089C18127ED700D2DEA4 /* BSRemoveTemplate.pdf */; };
 		C024D9B817F069590090E664 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C026975717C9E9FF00DE36B7 /* IOKit.framework */; };
 		C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */; };
 		C026974517C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974417C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m */; };
@@ -303,6 +309,12 @@
 		C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSpeechTypesSelectedTabBarIcon.png; sourceTree = "<group>"; };
 		C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSettingsSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
 		C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSettingsSelectedTabBarIcon.png; sourceTree = "<group>"; };
+		C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSRemoveAllTemplate.pdf; sourceTree = "<group>"; };
+		C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSExportCSVTemplate.pdf; sourceTree = "<group>"; };
+		C02208971812760A00D2DEA4 /* BSEmailTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSEmailTemplate.pdf; sourceTree = "<group>"; };
+		C022089918127DA600D2DEA4 /* BSEditTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSEditTemplate.pdf; sourceTree = "<group>"; };
+		C022089B18127ED700D2DEA4 /* BSAddTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSAddTemplate.pdf; sourceTree = "<group>"; };
+		C022089C18127ED700D2DEA4 /* BSRemoveTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSRemoveTemplate.pdf; sourceTree = "<group>"; };
 		C026974017C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDisplayWindowController.h; sourceTree = "<group>"; };
 		C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDisplayWindowController.m; sourceTree = "<group>"; };
 		C026974317C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerControlWindowController.h; sourceTree = "<group>"; };
@@ -573,6 +585,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C022088E181272C800D2DEA4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C022089B18127ED700D2DEA4 /* BSAddTemplate.pdf */,
+				C022089C18127ED700D2DEA4 /* BSRemoveTemplate.pdf */,
+				C022089918127DA600D2DEA4 /* BSEditTemplate.pdf */,
+				C02208971812760A00D2DEA4 /* BSEmailTemplate.pdf */,
+				C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */,
+				C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		C0556B7D17F323D0005856A7 /* AppLogic */ = {
 			isa = PBXGroup;
 			children = (
@@ -782,6 +807,7 @@
 		C0B903F2177335D6002694E4 /* OSX */ = {
 			isa = PBXGroup;
 			children = (
+				C022088E181272C800D2DEA4 /* Resources */,
 				C0556B7D17F323D0005856A7 /* AppLogic */,
 				C0810C6E17D1D10400C837F9 /* Windows */,
 				C0B904091773390C002694E4 /* WindowControllers */,
@@ -1262,12 +1288,18 @@
 				C0B903F7177335D6002694E4 /* InfoPlist.strings in Resources */,
 				C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
+				C02208981812760A00D2DEA4 /* BSEmailTemplate.pdf in Resources */,
 				C0B903FD177335D6002694E4 /* Credits.rtf in Resources */,
 				C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */,
+				C022089D18127ED700D2DEA4 /* BSAddTemplate.pdf in Resources */,
+				C022089A18127DA600D2DEA4 /* BSEditTemplate.pdf in Resources */,
+				C022089E18127ED700D2DEA4 /* BSRemoveTemplate.pdf in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
+				C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C026975417C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
 				C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */,
+				C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */,
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
 				C026974A17C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */,
 				C026974F17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib in Resources */,

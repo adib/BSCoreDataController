@@ -137,6 +137,9 @@
     }];
 }
 
+- (IBAction)exportSpeechHistory:(id)sender {
+}
+
 -(IBAction)removeAllHistoryItems:(id)sender
 {
     BSSpeechHistoryLogic* logic = self.speechHistoryLogic;

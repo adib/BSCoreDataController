@@ -102,9 +102,11 @@
     };
     [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
         if (errorOrNil) {
-            BSErrorLog(@"Error: %@",errorOrNil);
-            // TODO: display error
-            cleanup();
+            BSErrorLog(@"Error generating report: %@",errorOrNil);
+            NSAlert* alert = [NSAlert alertWithError:errorOrNil];
+            [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
+                cleanup();
+            }];
         } else {
             [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
                 NSUUID* uuid = [NSUUID new];
@@ -159,7 +161,10 @@
                 if (errorOrNil) {
                     // TODO: display error
                     BSErrorLog(@"Error generating report: %@",errorOrNil);
-                    cleanup();
+                    NSAlert* alert = [NSAlert alertWithError:errorOrNil];
+                    [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
+                        cleanup();
+                    }];
                 } else {
                     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
                         NSData* csv = [report reportCSV];

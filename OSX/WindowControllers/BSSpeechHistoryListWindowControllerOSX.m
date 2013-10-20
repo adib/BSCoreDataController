@@ -100,10 +100,6 @@
             [sender setEnabled:YES];
         }
     };
-    /*
-     The e-mail now composes properly with an attachment. However some problems remain:
-     - The footer still says "Speech Timer for iPhone and iPod touch" and the URL is also wrong – will need a way to configure the footer and URL for both platforms. The text is potentially localizable, so can't use the UI Defaults property list.
-     */
     [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
         if (errorOrNil) {
             BSErrorLog(@"Error: %@",errorOrNil);

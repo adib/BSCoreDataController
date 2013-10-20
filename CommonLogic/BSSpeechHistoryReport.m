@@ -32,6 +32,7 @@
     return self;
 }
 
+
 -(void)generate
 {
     NSArray* sortedTimerModels = [self.timerModels sortedArrayUsingDescriptors:@[[NSSortDescriptor sortDescriptorWithKey:BSSpeechTimerModelAttributes.startTime ascending:YES]]];
@@ -45,6 +46,12 @@
     [templateVariables setValue:NSLocalizedString(@"Speech History",@"speech history e-mail subject") forKey:@"email_subject"];
     [templateVariables setValue:BSAppMailReferralURLString() forKey:@"app_link"];
     [templateVariables setValue:self.timerModels forKey:@"timerLogs"];
+    
+#if TARGET_OS_IPHONE
+    templateVariables[@"app_platform_designation"] = NSLocalizedString(@"for iOS", @"Speech History Mail");
+#else
+    templateVariables[@"app_platform_designation"] = NSLocalizedString(@"for OS X", @"Speech History Mail");
+#endif
 
     NSBundle* bundle = [NSBundle mainBundle];
     

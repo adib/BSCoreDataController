@@ -54,7 +54,11 @@ NSString* BSAppMailReferralURLString()
     static NSString* str;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
+#if TARGET_OS_IPHONE
         str = BSFormatURLString(@"http://basilsalad.com/ios/speech-timer/", @"history report");
+#else
+        str = BSFormatURLString(@"http://basilsalad.com/os-x/speech-timer/", @"history report");
+#endif
     });
     return str;
 }

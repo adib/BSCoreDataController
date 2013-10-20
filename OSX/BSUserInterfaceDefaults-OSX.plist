@@ -18,5 +18,7 @@
 	<integer>4</integer>
 	<key>defaultVerticalMarginMetric</key>
 	<integer>5</integer>
+	<key>defaultHorizontalSeparatorMetric</key>
+	<integer>16</integer>
 </dict>
 </plist>

@@ -26,11 +26,9 @@
     static WebPreferences* obj;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        obj = [[WebPreferences alloc] initWithIdentifier:@"com.basilsalad.BSHTMLToAttributedStringTransformer"];
+        obj = [[WebPreferences alloc] initWithIdentifier:@"com.basilsalad.BSSpeechHistoryExport"];
         obj.defaultFontSize = 13;
-        obj.standardFontFamily = @"HelveticaNeue";
-        //obj.standardFontFamily = @"LucidaGrande";
-        
+        obj.standardFontFamily = @"HelveticaNeue";        
     });
     return obj;
 }

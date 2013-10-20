@@ -150,7 +150,7 @@
     NSSavePanel* savePanel = [NSSavePanel savePanel];
     savePanel.allowedFileTypes = @[@"csv"];
     savePanel.nameFieldLabel = NSLocalizedString(@"Export CSV", @"Export CSV panel");
-    savePanel.message = NSLocalizedString(@"You can open the file using spreadsheet applications such as Numbers or Excel", @"Export CSV panel");
+    savePanel.message = NSLocalizedString(@"Save the speech history as a CSV file", @"Export CSV panel");
     savePanel.nameFieldStringValue = @"speech-history.csv";
     [savePanel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result) {
         if (result == NSFileHandlingPanelOKButton) {

@@ -137,8 +137,47 @@
     }];
 }
 
-- (IBAction)exportSpeechHistory:(id)sender {
+
+- (IBAction)exportSpeechHistory:(id)sender
+{
+    BOOL toggledEnabled = NO;
+    if ([sender respondsToSelector:@selector(setEnabled:)]) {
+        [sender setEnabled:NO];
+        toggledEnabled = YES;
+    }
+    void(^cleanup)() = ^{
+        if (toggledEnabled) {
+            [sender setEnabled:YES];
+        }
+    };
+
+    NSSavePanel* savePanel = [NSSavePanel savePanel];
+    savePanel.allowedFileTypes = @[@"csv"];
+    savePanel.nameFieldLabel = NSLocalizedString(@"Export CSV", @"Export CSV panel");
+    savePanel.message = NSLocalizedString(@"You can open the file using spreadsheet applications such as Numbers or Excel", @"Export CSV panel");
+    savePanel.nameFieldStringValue = @"speech-history.csv";
+    [savePanel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result) {
+        if (result == NSFileHandlingPanelOKButton) {
+            NSURL* saveURL = savePanel.URL;
+            [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+                if (errorOrNil) {
+                    // TODO: display error
+                    BSErrorLog(@"Error generating report: %@",errorOrNil);
+                    cleanup();
+                } else {
+                    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+                        NSData* csv = [report reportCSV];
+                        [csv writeToURL:saveURL atomically:YES];
+                        cleanup();
+                    }];
+                }
+            }];
+        } else {
+            cleanup();
+        }
+    }];
 }
+
 
 -(IBAction)removeAllHistoryItems:(id)sender
 {

@@ -188,6 +188,7 @@
         NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:childContext];
 #endif // TARGET_OS_IPHONE
         BSSpeechHistoryReport* report = [[BSSpeechHistoryReport alloc] initWithTimerModels:items];
+        // TODO: allow CSV only or HTML only report generation.
         [report generate];
         [callbackQueue addOperationWithBlock:^{
             completionHandler(report,nil);

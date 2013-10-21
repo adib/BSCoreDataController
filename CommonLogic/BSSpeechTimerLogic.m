@@ -737,6 +737,9 @@ NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification = @"BSSpeechTimerLo
 NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification = @"BSSpeechTimerLogicUpdateTimerLightsTextNotification";
 NSString* const BSSpeechTimerLogicSpeechTypeRequiredNotification = @"BSSpeechTimerLogicSpeechTypeRequiredNotification";
 
+NSString* const BSSpeechTimerShowFlagNotification = @"BSSpeechTimerShowFlagNotification";
+
+
 NSString* const BSSpeechTimerLogicCurrentTimeMarkKey = @"BSSpeechTimerLogicCurrentTimeMarkKey";
 NSString* const BSSpeechTimerLogicPreviousTimeMarkKey = @"BSSpeechTimerLogicPreviousTimeMarkKey";
 

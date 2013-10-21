@@ -18,6 +18,7 @@
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechConfigWindowControllerOSX.h"
+
 #endif //!TARGET_OS_IPHONE
 
 @interface BSSpeechTimerDocument ()

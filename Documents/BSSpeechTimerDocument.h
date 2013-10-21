@@ -17,6 +17,7 @@
 @class BSSpeechTimerControlWindowController;
 @class BSSpeechHistoryListWindowControllerOSX;
 @class BSSpeechConfigWindowControllerOSX;
+
 #endif
 
 
@@ -41,3 +42,5 @@ BSManagedDocument
 #endif //!TARGET_OS_IPHONE
 
 @end
+
+

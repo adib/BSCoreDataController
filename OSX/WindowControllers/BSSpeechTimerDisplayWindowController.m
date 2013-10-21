@@ -10,7 +10,7 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
 #import "AppKitAdditions.h"
-
+#import "BSTranslucentColorFilter.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"
@@ -26,9 +26,18 @@
 @property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
 
+
+
 @end
 
-@implementation BSSpeechTimerDisplayWindowController
+@implementation BSSpeechTimerDisplayWindowController {
+    BOOL _showingFlagView;
+}
+
+-(void) handleLiftFlag:(NSTimer*) timer
+{
+    [self showFlag:NO];
+}
 
 #pragma mark Notification Handlers
 
@@ -46,6 +55,24 @@
     BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
     if (speechLog) {
         //self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+    }
+}
+
+
+-(void) handleShowFlagNotification:(NSNotification*) notification
+{
+    if (notification.object != self.speechTimerLogic) {
+        return;
+    }
+    // TODO: show the flag, wait a few seconds then unshow the flag.
+    BSDebugLog(@"Show flag");
+    if ([self showFlag:YES]) {
+        NSTimeInterval showFlagDuration = 2;
+        NSTimeInterval showFlagDurationTolerance = 1;
+        NSTimer* timer = [NSTimer scheduledTimerWithTimeInterval:showFlagDuration target:self selector:@selector(handleLiftFlag:) userInfo:nil repeats:NO];
+        if ([timer respondsToSelector:@selector(setTolerance:)]) {
+            [timer setTolerance:showFlagDurationTolerance];
+        }
     }
 }
 
@@ -72,6 +99,77 @@
 }
 
 
+-(BOOL) showFlag:(BOOL) show
+{
+    if (_showingFlagView == show) {
+        return NO;
+    }
+    
+    /*
+    NSView* flagView = self.flagView;
+    if (show) {
+        NSView* flagViewSuperview = self.window.contentView;
+        [flagViewSuperview addSubview:flagView];
+
+        NSMutableArray* layoutConstraints = [NSMutableArray new];
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(flagView);
+        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[flagView]|" options:0 metrics:0 views:viewBindings]];
+        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[flagView]|" options:0 metrics:0 views:viewBindings]];
+        
+        [flagViewSuperview addConstraints:layoutConstraints];
+        self.flagViewConstraints = layoutConstraints;
+    } else {
+        NSView* flagViewSuperview = flagView.superview;
+        [flagView removeFromSuperview];
+        [flagViewSuperview removeConstraints:self.flagViewConstraints];
+        self.flagViewConstraints = nil;
+    }
+     */
+    NSView* view = self.window.contentView;
+    if (show) {
+        
+        // TODO: replace this with Keyframe Animation.
+        CABasicAnimation* (^createAnimation)() = ^(NSString* keyPath) {
+            CABasicAnimation* animation = [CABasicAnimation animationWithKeyPath:keyPath];
+            animation.duration = 1;
+            animation.removedOnCompletion = YES;
+            animation.autoreverses = YES;
+            return animation;
+        };
+        
+        CABasicAnimation* blurAnimation = createAnimation(@"filters.translucent.inputRadius");
+        blurAnimation.fromValue = @(0);
+        blurAnimation.toValue  = @(10);
+        
+        CABasicAnimation* colorAnimation = createAnimation(@"filters.translucent.inputColor");
+        colorAnimation.fromValue = [[CIColor alloc] initWithColor:[NSColor clearColor]];
+        colorAnimation.toValue = [CIColor colorWithRed:1 green:0 blue:0 alpha:0.5f];
+        
+        CALayer* layer = view.layer;
+        [layer addAnimation:blurAnimation forKey:blurAnimation.keyPath];
+        [layer addAnimation:colorAnimation forKey:colorAnimation.keyPath];
+
+
+        [view.layer addAnimation:blurAnimation forKey:@"filters.blur.inputRadius"];
+        BSTranslucentColorFilter* colorFilter = [BSTranslucentColorFilter new];
+        [colorFilter setDefaults];
+        [colorFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
+        colorFilter.name = @"color";
+        
+        [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+            
+        } completionHandler:^{
+            //view.contentFilters = @[colorFilter,blurFilter];
+        }];
+    } else {
+        // view.contentFilters = nil;
+    }
+    
+    _showingFlagView = show;
+    return YES;
+}
+
+
 #pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
@@ -82,6 +180,17 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSDictionary* layoutMetrics = [params layoutMetrics];
         NSView* view = window.contentView;
+        view.wantsLayer = YES;
+        view.layerUsesCoreImageFilters = YES;
+        
+        BSTranslucentColorFilter* translucentFilter = [BSTranslucentColorFilter new];
+        [translucentFilter setDefaults];
+        [translucentFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
+        [translucentFilter setValue:@(0) forKey:kCIInputRadiusKey];
+        translucentFilter.name = @"translucent";
+
+        view.layer.filters = @[translucentFilter];
+
         
         NSView* currentTimeView = self.currentTimeView;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
@@ -163,6 +272,11 @@
 
         [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationHorizontal];
+        
+        // --
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(handleShowFlagNotification:) name:BSSpeechTimerShowFlagNotification object:nil];
+        
     }
     return self;
 }
@@ -225,7 +339,6 @@
     }
     return _speechTypeLabel;
 }
-
 
 #pragma mark Command Handlers
 

@@ -123,6 +123,7 @@
 		C09FE33017D37789009CFC9E /* BSSpeechTimerDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */; };
 		C09FE33117D37790009CFC9E /* BSSpeechTimerDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */; };
 		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
+		C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
@@ -399,6 +400,8 @@
 		C09FE32D17D37444009CFC9E /* BSSpeechTimerDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDocument.h; sourceTree = "<group>"; };
 		C09FE32E17D37444009CFC9E /* BSSpeechTimerDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDocument.m; sourceTree = "<group>"; };
 		C0A13694181036DD001DB402 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		C0A2BB5918157CE400E49816 /* BSTranslucentColorFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTranslucentColorFilter.h; sourceTree = "<group>"; };
+		C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTranslucentColorFilter.m; sourceTree = "<group>"; };
 		C0A5537817BA40D700C6326E /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MessageUI.framework; sourceTree = DEVELOPER_DIR; };
 		C0A677B9177E884600A5AB68 /* BSUserInterfaceDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSUserInterfaceDefaults.h; sourceTree = "<group>"; };
 		C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSUserInterfaceDefaults.m; sourceTree = "<group>"; };
@@ -603,6 +606,8 @@
 			children = (
 				C0556B8217F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.h */,
 				C0556B8317F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.m */,
+				C0A2BB5918157CE400E49816 /* BSTranslucentColorFilter.h */,
+				C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */,
 			);
 			path = AppLogic;
 			sourceTree = "<group>";
@@ -1425,6 +1430,7 @@
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,
+				C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */,
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,

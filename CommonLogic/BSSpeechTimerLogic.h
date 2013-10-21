@@ -90,6 +90,8 @@ extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
 
+extern NSString* const BSSpeechTimerShowFlagNotification;
+
 extern NSString* const BSSpeechTimerLogicCurrentTimeMarkKey;
 extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
 

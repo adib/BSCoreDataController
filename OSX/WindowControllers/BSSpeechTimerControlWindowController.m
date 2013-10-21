@@ -73,6 +73,7 @@
     return charSet;
 }
 
+
 -(void) loadSpeechTypesSelection
 {
     BSDebugLog(@"load speech types");
@@ -433,8 +434,6 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerBlinkTimeLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressIndicator attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameTextField attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:20]];
         
-        
-
         // button rows at bottom
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
@@ -486,12 +485,8 @@
 -(NSTextField *)oratorNameTextField
 {
     if (!_oratorNameTextField) {
-        //_oratorNameTextView = [self newComboBox];
-        //_oratorNameTextField = [[NSSearchField alloc] initWithFrame:NSZeroRect];
-        //_oratorNameTextField = [[BSLookupTextField alloc] initWithFrame:NSZeroRect];
         _oratorNameTextField = [[NSTextField alloc] initWithFrame:NSZeroRect];
         _oratorNameTextField.delegate = self;
-        //_oratorNameTextField.recentSearches = @[@"Recent",@"Searches"];
     }
     return _oratorNameTextField;
 }
@@ -584,6 +579,8 @@
     if (!_flagButton) {
         _flagButton = [self newActionButton];
         _flagButton.title = NSLocalizedString(@"Flag", @"Flag button");
+        _flagButton.target = self;
+        _flagButton.action = @selector(flagButtonPressed:);
     }
     return _flagButton;
 }
@@ -677,5 +674,14 @@
     }
     
 }
+
+
+-(void) flagButtonPressed:(id) sender
+{
+    BSDebugLog(@"Flag button: %@",sender);
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc postNotificationName:BSSpeechTimerShowFlagNotification object:self.speechTimerLogic];
+}
+
 
 @end

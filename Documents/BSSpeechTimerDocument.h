@@ -39,7 +39,14 @@ BSManagedDocument
 @property (nonatomic,weak,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,weak,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
 
+-(IBAction)showTimerControlsWindow:(id)sender;
+-(IBAction)showTimerDisplayWindow:(id)sender;
+-(IBAction)showSpeechHistoryWindow:(id)sender;
+-(IBAction)showSpeechTypesWindow:(id)sender;
+
 #endif //!TARGET_OS_IPHONE
+
+
 
 @end
 

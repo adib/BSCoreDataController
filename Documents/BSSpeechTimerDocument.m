@@ -7,7 +7,7 @@
 //
 
 #import <CoreData/CoreData.h>
-
+#import "FoundationAdditions.h"
 #import "BSSpeechTimerDocument.h"
 
 #import "BSSpeechTimerLogic.h"
@@ -149,6 +149,52 @@
         _speechHistoryLogic.managedObjectContext = self.managedObjectContext;
     }
     return _speechHistoryLogic;
+}
+
+
+#pragma mark Action Handler Utilities
+
+-(void) actionSender:(id) sender toggleWindowController:(NSWindowController*) ctrl
+{
+    NSWindow* window = ctrl.window;
+    if (window.isVisible) {
+        [window orderOut:sender];
+        if ([sender respondsToSelector:@selector(setState:)]) {
+            [sender setState:NSOffState];
+        }
+    } else {
+        [ctrl showWindow:sender];
+        if ([sender respondsToSelector:@selector(setState:)]) {
+            [sender setState:NSOnState];
+        }
+    }
+}
+
+#pragma mark Command Handlers
+
+
+
+-(IBAction)showTimerControlsWindow:(id)sender
+{
+    [self actionSender:sender toggleWindowController:self.speechTimerControlWindowController];
+}
+
+
+-(IBAction)showTimerDisplayWindow:(id)sender
+{
+    [self actionSender:sender toggleWindowController:self.speechTimerDisplayWindowController];
+}
+
+
+-(IBAction)showSpeechHistoryWindow:(id)sender
+{
+    [self actionSender:sender toggleWindowController:self.speechHistoryListWindowController];
+}
+
+
+-(IBAction)showSpeechTypesWindow:(id)sender
+{
+    [self actionSender:sender toggleWindowController:self.speechConfigViewController];
 }
 
 

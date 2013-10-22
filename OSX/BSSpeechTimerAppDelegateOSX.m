@@ -46,11 +46,15 @@
     [self openDocumentsWithCompletionHandler:^(NSArray *openDocuments) {
         BSSpeechTimerDocument* document = [openDocuments firstObject];
         self.document = document;
+        // TODO: layout the windows nicely when first opened.
+
+        /*
+         [document.speechTimerDisplayWindowController showWindow:nil];
         // TODO: remove these inits and use the menu options
         [document.speechTimerControlWindowController showWindow:nil];
-        [document.speechTimerDisplayWindowController showWindow:nil];
         [document.speechHistoryListWindowController showWindow:nil];
         [document.speechConfigViewController showWindow:nil];
+         */
     }];
 }
 
@@ -115,6 +119,8 @@
     self.launchInfo = aNotification.userInfo;
     [self showMainApplicationWindow];
 }
+
+#pragma mark NSResponder
 
 #pragma mark Property Access
 /*
@@ -183,12 +189,33 @@
 	return _applicationSupportFolderName;
 }
 
+
 #pragma mark Action Handlers
 
 
 - (IBAction)showPreferencesWindow:(id)sender
 {
     [self.speechTimerSettingsWindowController showWindow:sender];
+}
+
+-(IBAction)showTimerControlsWindow:(id)sender
+{
+    [self.document showTimerControlsWindow:sender];
+}
+
+-(IBAction)showTimerDisplayWindow:(id)sender
+{
+    [self.document showTimerDisplayWindow:sender];
+}
+
+-(IBAction)showSpeechHistoryWindow:(id)sender
+{
+    [self.document showSpeechHistoryWindow:sender];
+}
+
+-(IBAction)showSpeechTypesWindow:(id)sender
+{
+    [self.document showSpeechTypesWindow:sender];
 }
 
 @end

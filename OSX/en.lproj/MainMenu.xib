@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4504" systemVersion="12E55" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4511" systemVersion="13A598" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment defaultVersion="1080" identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4504"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4511"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="NSApplication">
@@ -599,19 +599,6 @@
                 <menuItem title="View" id="295">
                     <menu key="submenu" title="View" id="296">
                         <items>
-                            <menuItem title="Timer Display" id="hKr-yS-4I8">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                            </menuItem>
-                            <menuItem title="Timer Controls" id="oz0-B4-7As">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                            </menuItem>
-                            <menuItem title="Speech Types" id="bPk-08-zxp">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                            </menuItem>
-                            <menuItem title="Speech History" id="NML-OM-zUn">
-                                <modifierMask key="keyEquivalentModifierMask"/>
-                            </menuItem>
-                            <menuItem isSeparatorItem="YES" id="xfh-93-dYW"/>
                             <menuItem title="Show Toolbar" keyEquivalent="t" id="297">
                                 <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
                                 <connections>
@@ -636,6 +623,27 @@
                 <menuItem title="Window" id="19">
                     <menu key="submenu" title="Window" systemMenu="window" id="24">
                         <items>
+                            <menuItem title="Timer Controls" keyEquivalent="0" id="oz0-B4-7As">
+                                <connections>
+                                    <action selector="showTimerControlsWindow:" target="-1" id="pJz-Ji-WPY"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Timer Display" keyEquivalent="1" id="hKr-yS-4I8">
+                                <connections>
+                                    <action selector="showTimerDisplayWindow:" target="-1" id="yaK-e4-DYC"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Speech History" keyEquivalent="2" id="NML-OM-zUn">
+                                <connections>
+                                    <action selector="showSpeechHistoryWindow:" target="-1" id="H1p-F1-Ies"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Speech Types" keyEquivalent="3" id="bPk-08-zxp">
+                                <connections>
+                                    <action selector="showSpeechTypesWindow:" target="-1" id="bVd-BY-n6N"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="XHK-Jq-euT"/>
                             <menuItem title="Minimize" keyEquivalent="m" id="23">
                                 <connections>
                                     <action selector="performMiniaturize:" target="-1" id="37"/>

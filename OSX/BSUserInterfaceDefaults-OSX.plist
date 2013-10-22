@@ -20,5 +20,7 @@
 	<integer>5</integer>
 	<key>defaultHorizontalSeparatorMetric</key>
 	<integer>16</integer>
+	<key>timerFlagShowInterval</key>
+	<real>0.8</real>
 </dict>
 </plist>

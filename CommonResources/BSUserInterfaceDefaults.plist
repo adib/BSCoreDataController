@@ -56,5 +56,7 @@
 	<real>0.03</real>
 	<key>timerIndicatorRefreshToleranceInterval</key>
 	<real>0.004</real>
+	<key>timerFlagAlphaValue</key>
+	<real>0.75</real>
 </dict>
 </plist>

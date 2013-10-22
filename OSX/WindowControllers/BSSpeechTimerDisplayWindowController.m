@@ -31,13 +31,8 @@
 @end
 
 @implementation BSSpeechTimerDisplayWindowController {
-    BOOL _showingFlagView;
 }
 
--(void) handleLiftFlag:(NSTimer*) timer
-{
-    [self showFlag:NO];
-}
 
 #pragma mark Notification Handlers
 
@@ -64,16 +59,61 @@
     if (notification.object != self.speechTimerLogic) {
         return;
     }
-    // TODO: show the flag, wait a few seconds then unshow the flag.
-    BSDebugLog(@"Show flag");
-    if ([self showFlag:YES]) {
-        NSTimeInterval showFlagDuration = 2;
-        NSTimeInterval showFlagDurationTolerance = 1;
-        NSTimer* timer = [NSTimer scheduledTimerWithTimeInterval:showFlagDuration target:self selector:@selector(handleLiftFlag:) userInfo:nil repeats:NO];
-        if ([timer respondsToSelector:@selector(setTolerance:)]) {
-            [timer setTolerance:showFlagDurationTolerance];
-        }
+    
+    NSView* view = self.window.contentView;
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    
+    NSColor* flagColor;
+    switch ([self.speechTimerLogic.speechLog currentTimeMark]) {
+        case BSSpeechTimeMarkGreen:
+            flagColor = params[@"timerIndicatorGreenBackgroundColor"];
+            break;
+        case BSSpeechTimeMarkYellow:
+            flagColor = params[@"timerIndicatorYellowBackgroundColor"];
+            break;
+        case BSSpeechTimeMarkRed:
+        case BSSpeechTimeMarkBlink:
+        case BSSpeechTimeMarkStop:
+            flagColor = params[@"timerIndicatorRedBackgroundColor"];
+            break;
+        default:
+            flagColor = [NSColor whiteColor];
+            break;
     }
+    flagColor = [flagColor colorWithAlphaComponent:[params[@"timerFlagAlphaValue"] floatValue]];
+    
+    static CAMediaTimingFunction* animationTiming;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        animationTiming = [CAMediaTimingFunction functionWithControlPoints:0.1f :0.8f :0.4f :0.97f];
+    });
+    CABasicAnimation* (^createAnimation)() = ^(NSString* keyPath) {
+        CABasicAnimation* animation = [CABasicAnimation animationWithKeyPath:keyPath];
+        animation.duration = [params[@"timerFlagShowInterval"] doubleValue];
+        animation.removedOnCompletion = YES;
+        animation.autoreverses = YES;
+        animation.timingFunction = animationTiming;
+        return animation;
+    };
+    
+    CABasicAnimation* blurAnimation = createAnimation(@"filters.translucent.inputRadius");
+    blurAnimation.fromValue = @(0);
+    blurAnimation.toValue  = @(10);
+    
+    CABasicAnimation* colorAnimation = createAnimation(@"filters.translucent.inputColor");
+    colorAnimation.fromValue = [[CIColor alloc] initWithColor:[NSColor clearColor]];
+    colorAnimation.toValue = [[CIColor alloc] initWithColor:flagColor];
+    
+    CALayer* layer = view.layer;
+    [layer addAnimation:blurAnimation forKey:blurAnimation.keyPath];
+    [layer addAnimation:colorAnimation forKey:colorAnimation.keyPath];
+    
+    
+    [view.layer addAnimation:blurAnimation forKey:@"filters.blur.inputRadius"];
+    BSTranslucentColorFilter* colorFilter = [BSTranslucentColorFilter new];
+    [colorFilter setDefaults];
+    [colorFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
+    colorFilter.name = @"color";
 }
 
 
@@ -99,76 +139,6 @@
 }
 
 
--(BOOL) showFlag:(BOOL) show
-{
-    if (_showingFlagView == show) {
-        return NO;
-    }
-    
-    /*
-    NSView* flagView = self.flagView;
-    if (show) {
-        NSView* flagViewSuperview = self.window.contentView;
-        [flagViewSuperview addSubview:flagView];
-
-        NSMutableArray* layoutConstraints = [NSMutableArray new];
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(flagView);
-        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[flagView]|" options:0 metrics:0 views:viewBindings]];
-        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[flagView]|" options:0 metrics:0 views:viewBindings]];
-        
-        [flagViewSuperview addConstraints:layoutConstraints];
-        self.flagViewConstraints = layoutConstraints;
-    } else {
-        NSView* flagViewSuperview = flagView.superview;
-        [flagView removeFromSuperview];
-        [flagViewSuperview removeConstraints:self.flagViewConstraints];
-        self.flagViewConstraints = nil;
-    }
-     */
-    NSView* view = self.window.contentView;
-    if (show) {
-        
-        // TODO: replace this with Keyframe Animation.
-        CABasicAnimation* (^createAnimation)() = ^(NSString* keyPath) {
-            CABasicAnimation* animation = [CABasicAnimation animationWithKeyPath:keyPath];
-            animation.duration = 1;
-            animation.removedOnCompletion = YES;
-            animation.autoreverses = YES;
-            return animation;
-        };
-        
-        CABasicAnimation* blurAnimation = createAnimation(@"filters.translucent.inputRadius");
-        blurAnimation.fromValue = @(0);
-        blurAnimation.toValue  = @(10);
-        
-        CABasicAnimation* colorAnimation = createAnimation(@"filters.translucent.inputColor");
-        colorAnimation.fromValue = [[CIColor alloc] initWithColor:[NSColor clearColor]];
-        colorAnimation.toValue = [CIColor colorWithRed:1 green:0 blue:0 alpha:0.5f];
-        
-        CALayer* layer = view.layer;
-        [layer addAnimation:blurAnimation forKey:blurAnimation.keyPath];
-        [layer addAnimation:colorAnimation forKey:colorAnimation.keyPath];
-
-
-        [view.layer addAnimation:blurAnimation forKey:@"filters.blur.inputRadius"];
-        BSTranslucentColorFilter* colorFilter = [BSTranslucentColorFilter new];
-        [colorFilter setDefaults];
-        [colorFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
-        colorFilter.name = @"color";
-        
-        [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
-            
-        } completionHandler:^{
-            //view.contentFilters = @[colorFilter,blurFilter];
-        }];
-    } else {
-        // view.contentFilters = nil;
-    }
-    
-    _showingFlagView = show;
-    return YES;
-}
-
 
 #pragma mark NSWindowController
 
@@ -181,7 +151,9 @@
         NSDictionary* layoutMetrics = [params layoutMetrics];
         NSView* view = window.contentView;
         view.wantsLayer = YES;
-        view.layerUsesCoreImageFilters = YES;
+        if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {
+            [view setLayerUsesCoreImageFilters:YES];
+        }
         
         BSTranslucentColorFilter* translucentFilter = [BSTranslucentColorFilter new];
         [translucentFilter setDefaults];

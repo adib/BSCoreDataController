@@ -22,5 +22,9 @@
 	<integer>16</integer>
 	<key>timerFlagShowInterval</key>
 	<real>0.8</real>
+	<key>timerControlWindowContentRect</key>
+	<string>{{30, 30}, {300, 486}}</string>
+	<key>timerDisplayWindowContentRect</key>
+	<string>{{30, 30}, {300, 200}}</string>
 </dict>
 </plist>

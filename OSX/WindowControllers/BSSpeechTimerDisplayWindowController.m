@@ -261,13 +261,9 @@
 +(instancetype) new
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSRect contentRect = NSMakeRect(30,30,300,200);
-    
-    NSRect contentViewRect = contentRect;
-    contentViewRect.origin = NSZeroPoint; // NSFullScreenWindowMask
+    NSRect contentRect = [params[@"timerDisplayWindowContentRect"] rectValue];
     
     NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask|NSClosableWindowMask|NSMiniaturizableWindowMask backing:NSBackingStoreBuffered defer:YES];
-    
     window.opaque = NO;
     window.acceptsMouseMovedEvents = YES;
     window.backgroundColor = [NSColor clearColor];

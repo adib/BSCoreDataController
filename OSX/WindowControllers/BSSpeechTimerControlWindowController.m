@@ -448,8 +448,9 @@
 
 +(instancetype) new
 {
-    NSRect contentRect = NSMakeRect(30,30,300,486);
-
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSRect contentRect = [params[@"timerControlWindowContentRect"] rectValue];
+    
     NSPanel* window = [[NSPanel alloc] initWithContentRect:contentRect styleMask:NSTitledWindowMask|NSUtilityWindowMask|NSClosableWindowMask|NSResizableWindowMask| NSMiniaturizableWindowMask backing:NSBackingStoreBuffered defer:YES];
     BSSpeechTimerControlWindowController* ctrl = [[self alloc] initWithWindow:window];
     window.delegate = ctrl;

@@ -48,7 +48,13 @@
                     BSDebugLog(@"Unable to create color object for key %@ value %@",key,value);
                 }
             }
-        } // TODO: rect & size.
+        } else if([key hasSuffix:@"Rect"]) {
+            if ([value isKindOfClass:[NSString class]]) {
+                NSValue* rectValue = [NSValue valueWithRect:NSRectFromString(value)];
+                parameterValues[key] = rectValue;
+                value = rectValue;
+            }
+        } // TODO: size
     } else {
         return [super valueForKey:key];
     }

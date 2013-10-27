@@ -9,7 +9,7 @@
 #import <CoreData/CoreData.h>
 #import "FoundationAdditions.h"
 #import "BSSpeechTimerDocument.h"
-
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechHistoryLogic.h"
 
@@ -62,6 +62,36 @@
 
 -(void)makeWindowControllers
 {
+    NSWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
+    NSWindowController* timerControlWindowController = self.speechTimerControlWindowController;
+    
+    NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
+    NSWindow* timerControlWindow = timerControlWindowController.window;
+    
+    NSScreen* timerControlScreen = timerControlWindow.screen;
+    BSDebugLog(@"Control screen: %@",timerControlScreen);
+    if (timerControlWindow.screen == timerDisplayWindow.screen) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSSize windowGap = [params[@"windowGapSize"] sizeValue];
+        NSRect screenFrame = [timerControlScreen visibleFrame];
+        NSRect timerControlFrame = [timerControlWindow frame];
+        NSRect timerDisplayFrame = [timerDisplayWindow frame];
+        
+        timerControlFrame.origin.y = screenFrame.origin.y + windowGap.height;
+        timerControlFrame.origin.x = screenFrame.origin.x + screenFrame.size.width - windowGap.width - timerControlFrame.size.width;
+        
+        timerDisplayFrame.origin.y = screenFrame.origin.y + windowGap.height;
+        timerDisplayFrame.origin.x = screenFrame.origin.x + windowGap.width;
+        timerDisplayFrame.size.width = screenFrame.size.width - windowGap.width * 3 - timerControlFrame.size.width;
+        timerDisplayFrame.size.height = screenFrame.size.height - windowGap.height * 2;
+        
+        [timerControlWindow setFrame:timerControlFrame display:NO];
+        [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
+    }
+    [timerDisplayWindowController showWindow:nil];
+    [timerControlWindowController showWindow:nil];
+
+    
     // TODO
     //BSSpeechTimerControlWindowController* controlCtrl =
     //[self speechTimerControlWindowController];

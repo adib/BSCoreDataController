@@ -50,4 +50,6 @@ BSManagedDocument
 
 @end
 
+extern NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier;
+
 

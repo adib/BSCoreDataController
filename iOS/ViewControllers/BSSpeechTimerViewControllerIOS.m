@@ -250,7 +250,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             case BSSpeechTimeMarkBlink: {
                 NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
                 if ([blinkTimer respondsToSelector:@selector(setTolerance:)]) {
-                    [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]]
+                    [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]];
                 }
                 [self.blinkTimer invalidate];
                 self.blinkTimer = blinkTimer;

@@ -26,7 +26,7 @@
 	<key>CFBundleIcons~ipad</key>
 	<dict/>
 	<key>CFBundleIdentifier</key>
-	<string>com.basilsalad.${PRODUCT_NAME:rfc1034identifier}</string>
+	<string>com.arcle.iphone.speechtimer.free</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

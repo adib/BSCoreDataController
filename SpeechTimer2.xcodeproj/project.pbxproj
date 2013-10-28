@@ -529,7 +529,6 @@
 		C0FE9C581788055300834A15 /* _BSManagedObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSManagedObject.h; sourceTree = "<group>"; };
 		C0FE9C7417880A1600834A15 /* SpeechTimer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = SpeechTimer.entitlements; sourceTree = "<group>"; };
 		C0FE9C7517880A4500834A15 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		C0FE9C7717880A5000834A15 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		C0FE9C7917880A6400834A15 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MapKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
@@ -755,7 +754,6 @@
 				C0A89C29179C1C0D006EC71F /* AddressBook.framework */,
 				C09D6361179AE64500823647 /* AudioToolbox.framework */,
 				C0FE9C7917880A6400834A15 /* MapKit.framework */,
-				C0FE9C7717880A5000834A15 /* MapKit.framework */,
 				C0FE9C7517880A4500834A15 /* StoreKit.framework */,
 				C0C7B4561787B66D0077043B /* CoreData.framework */,
 				C0A677C1177E89C600A5AB68 /* StoreKit.framework */,
@@ -1168,7 +1166,7 @@
 								enabled = 1;
 							};
 							com.apple.Mac = {
-								enabled = 1;
+								enabled = 0;
 							};
 							com.apple.Sandbox = {
 								enabled = 1;

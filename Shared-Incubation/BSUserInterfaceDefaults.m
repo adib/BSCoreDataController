@@ -49,10 +49,18 @@
                 }
             }
         } else if([key hasSuffix:@"Rect"] && [value isKindOfClass:[NSString class]]) {
+#if TARGET_OS_IPHONE
+            value = [NSValue valueWithCGRect:CGRectFromString(value)];
+#else
             value = [NSValue valueWithRect:NSRectFromString(value)];
+#endif
             parameterValues[key] = value;
         } else if([key hasSuffix:@"Size"] && [value isKindOfClass:[NSString class]]) {
+#if TARGET_OS_IPHONE
+            value = [NSValue valueWithCGSize:CGSizeFromString(value)];
+#else
             value = [NSValue valueWithSize:NSSizeFromString(value)];
+#endif
             parameterValues[key] = value;
         }
     } else {

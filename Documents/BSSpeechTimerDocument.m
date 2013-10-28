@@ -21,6 +21,8 @@
 
 #endif //!TARGET_OS_IPHONE
 
+NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier = @"F3VP86DSRS.com.arcle.iphone.speechtimer.free";
+
 @interface BSSpeechTimerDocument ()
 
 
@@ -56,6 +58,24 @@
 }
 
 #pragma mark Overridden Document methods
+
+- (BOOL)configurePersistentStoreCoordinatorForURL:(NSURL *)storeURL ofType:(NSString *)fileType modelConfiguration:(NSString *)configuration storeOptions:(NSDictionary *)storeOptions error:(NSError **)error
+{
+    // TODO
+    BSDebugLog(@"configuring store URL: %@",storeURL);
+    // this is called in a background thread, so it's OK to call iCloud stuff
+    // WWDC 2013 Session 207 time 18:33
+    NSString* contentName = [[self fileURL] lastPathComponent];
+    if (!contentName) {
+        contentName = [[self class] defaultFileName];
+    }
+    // content name should not contain periods
+    contentName = [contentName stringByDeletingPathExtension];
+    NSMutableDictionary* modifiedOptions = [NSMutableDictionary dictionaryWithDictionary:storeOptions];
+    modifiedOptions[NSPersistentStoreUbiquitousContainerIdentifierKey] = BSSpeechTimerDocumentCommonUbiquityContainerIdentifier;
+    modifiedOptions[NSPersistentStoreUbiquitousContentNameKey] = contentName;
+    return [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:modifiedOptions error:error];
+}
 
 // OS X specific overridden methods
 #if !TARGET_OS_IPHONE

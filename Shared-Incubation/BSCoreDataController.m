@@ -1,0 +1,348 @@
+//
+//  BSCoreDataController.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 09-11-13.
+//
+//
+
+#import "BSCoreDataController.h"
+
+@implementation BSCoreDataController {
+    NSURL* _filePackageURL;
+    NSManagedObjectModel* _managedObjectModel;
+    NSPersistentStore* _persistentStore;
+    NSManagedObjectContext* _managedObjectContext;
+    dispatch_queue_t _backgroundQueue;
+}
+
+-(id) initWithFilePackageURL:(NSURL *)fileURL
+{
+    if (self = [super init]) {
+        _filePackageURL = fileURL;
+    }
+    return self;
+}
+
+-(id) init
+{
+    NSString *executableName = [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleExecutable"];
+    NSFileManager* fm = [NSFileManager defaultManager];
+    NSURL* appSupportURL = [[fm URLsForDirectory:NSApplicationDirectory inDomains:NSUserDomainMask] firstObject];
+    NSURL* filePackageURL = [[appSupportURL URLByAppendingPathComponent:executableName] URLByAppendingPathComponent:[NSString stringWithFormat:@"Default.%@",[self class]]];
+    return [self initWithFilePackageURL:filePackageURL];
+}
+
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+-(dispatch_queue_t) backgroundQueue
+{
+    if (!_backgroundQueue) {
+        dispatch_sync(dispatch_get_main_queue(), ^{
+            if (!_backgroundQueue) {
+                // use an internal serial queue for any lengthy operations so that we don't need to synchronize with ourselves.
+                _backgroundQueue = dispatch_queue_create("com.basilsalad.CoreDataController",DISPATCH_QUEUE_SERIAL);
+            }
+        });
+    }
+    return _backgroundQueue;
+}
+
+#pragma mark Notification Handlers
+
+-(void) persistentStoreCoordinatorDidImportUbiquitousContentChanges:(NSNotification*) notification
+{
+    NSManagedObjectContext* moc = [self managedObjectContext];
+    [moc performBlock:^{
+        [moc mergeChangesFromContextDidSaveNotification:notification];
+    }];
+}
+
+
+-(void) persistentStoreCoordinatorStoresWillChange:(NSNotification*) notification
+{
+    NSManagedObjectContext* moc = [self managedObjectContext];
+    [moc performBlockAndWait:^{
+        NSError* mocError = nil;
+        if ([moc hasChanges]) {
+            [moc save:&mocError];
+            if (mocError) {
+                NSLog(@"Store change - save error on main context: %@",mocError);
+            } else {
+                [moc reset];
+            }
+            
+            NSManagedObjectContext* parentMoc = [moc parentContext];
+            [parentMoc performBlockAndWait:^{
+                NSError* parentError = nil;
+                [parentMoc save:&parentError];
+                if (parentError) {
+                    NSLog(@"Store change - save error on parent context: %@",parentError);
+                } else {
+                    [parentMoc reset];
+                }
+            }];
+        };
+    }];
+}
+
+
+-(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification
+{
+    // nothing here yet – placeholder for subclasses to override.
+}
+
+
+#pragma mark NSDocument/UIManagedDocument inspired methods
+
+- (void)openWithCompletionHandler:(void (^)(BOOL success))completionHandler
+{
+    NSDictionary* storeOptions = self.persistentStoreOptions;
+    dispatch_async([self backgroundQueue], ^{
+        BOOL __block success = YES;
+        void(^returnSuccess)() = ^{
+            if (completionHandler) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    completionHandler(success);
+                });
+            }
+        };
+        NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
+        NSError* fileCoordinatorError = nil;
+        [fc coordinateWritingItemAtURL:_filePackageURL options:NSFileCoordinatorWritingForMerging error:&fileCoordinatorError byAccessor:^(NSURL *newURL) {
+            NSFileManager* fm = [NSFileManager defaultManager];
+            NSError* fmError = nil;
+            
+            NSURL* storeContentURL  = [newURL URLByAppendingPathComponent:[[self class] storeContentName]];
+            if([fm createDirectoryAtURL:storeContentURL withIntermediateDirectories:YES attributes:nil error:&fmError]) {
+                [newURL setResourceValue:@YES forKey:NSURLIsPackageKey error:nil];
+                NSURL* persistentStoreURL = [storeContentURL URLByAppendingPathComponent:[[self class] persistentStoreName]];
+                
+                NSError* configureError = nil;
+                if(![self configurePersistentStoreCoordinatorForURL:persistentStoreURL ofType:nil modelConfiguration:nil storeOptions:storeOptions error:&configureError]) {
+                    if (configureError) {
+                        [self handleError:configureError userInteractionPermitted:YES];
+                    }
+                    success = NO;
+                    return;
+                }
+            } else {
+                if (fmError) {
+                    [self handleError:fmError userInteractionPermitted:YES];
+                    success = NO;
+                    return;
+                }
+            }
+        }];
+        if (fileCoordinatorError) {
+            NSLog(@"error coordinating write: %@",fileCoordinatorError);
+            [self handleError:fileCoordinatorError userInteractionPermitted:NO];
+            success = NO;
+        }
+        
+        returnSuccess();
+    });
+}
+
+- (void)autosaveWithCompletionHandler:(void (^)(BOOL success))completionHandler
+{
+    dispatch_queue_t callbackQueue = [NSThread isMainThread] ? dispatch_get_main_queue() : [self backgroundQueue];
+    BOOL __block success = YES;
+    void(^returnSuccess)() = ^{
+        if (completionHandler) {
+            dispatch_async(callbackQueue, ^{
+                completionHandler(success);
+            });
+        }
+    };
+
+    NSManagedObjectContext* context = self.managedObjectContext;
+    [context performBlock:^{
+        if([context hasChanges]) {
+            NSError* mainContextSaveError = nil;
+            if([context save:&mainContextSaveError]) {
+                NSManagedObjectContext* parentContext = [context parentContext];
+                [parentContext performBlock:^{
+                    if ([parentContext hasChanges]) {
+                        NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
+                        [fc coordinateWritingItemAtURL:_filePackageURL options:NSFileCoordinatorWritingForMerging error:nil byAccessor:^(NSURL *newURL) {
+                            NSError* parentSaveError = nil;
+                            success = [parentContext save:&parentSaveError];
+                            if (parentSaveError) {
+                                [self handleError:parentSaveError userInteractionPermitted:YES];
+                            }
+                        }];
+                    }
+                    returnSuccess();
+                }];
+                // call completion handler in the above performBlock.
+                return;
+            } else {
+                success = NO;
+                if (mainContextSaveError) {
+                    [self handleError:mainContextSaveError userInteractionPermitted:NO];
+                }
+            }
+        }
+        returnSuccess();
+    }];
+}
+
+- (void)closeWithCompletionHandler:(void (^)(BOOL success))completionHandler
+{
+    dispatch_queue_t callbackQueue = [NSThread isMainThread] ? dispatch_get_main_queue() : [self backgroundQueue];
+    BOOL __block success = YES;
+    void(^returnSuccess)() = ^{
+        if (completionHandler) {
+            dispatch_async(callbackQueue, ^{
+                completionHandler(success);
+            });
+        }
+    };
+
+    dispatch_async([self backgroundQueue], ^{
+        [self autosaveWithCompletionHandler:^(BOOL autosaveSuccess) {
+            if(autosaveSuccess) {
+                NSManagedObjectContext* context = self.managedObjectContext;
+                NSManagedObjectContext* parentContext = [context parentContext];
+                NSPersistentStoreCoordinator* coordinator = [self.managedObjectContext persistentStoreCoordinator];
+                if (_persistentStore) {
+                    NSError* removeError  = nil;
+                    [coordinator removePersistentStore:_persistentStore error:&removeError];
+                    if (removeError) {
+                        [self handleError:removeError userInteractionPermitted:YES];
+                        success = NO;
+                    } else {
+                        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+                        [nc removeObserver:self name:nil object:context];
+                        [nc removeObserver:self name:nil object:parentContext];
+                        [nc removeObserver:self name:nil object:coordinator];
+                        _managedObjectContext = nil;
+                        _persistentStore = nil;
+                    }
+                }
+            } else {
+                success = NO;
+            }
+            returnSuccess();
+        }];
+    });
+}
+
+
+
+
+- (void)handleError:(NSError *)error userInteractionPermitted:(BOOL)userInteractionPermitted
+{
+    // TODO
+    NSLog(@"Error: %@",error);
+    [self finishedHandlingError:error recovered:NO];
+}
+
+- (void)finishedHandlingError:(NSError *)error recovered:(BOOL)recovered
+{
+    // empty
+}
+
+- (void)userInteractionNoLongerPermittedForError:(NSError *)error
+{
+    // empty
+}
+
+/*
+ We copy off some of UIManagedDocument's methods, noting that there's some wisdom in there. But we don't try to clone
+ its entire functionality because we don't support things like Save As, etc.
+ */
+
++ (NSString *)storeContentName {    return @"StoreContent"; }
+
++ (NSString *)persistentStoreName { return @"persistentStore"; }
+
+- (NSString *)persistentStoreTypeForFileType:(NSString *)fileType { return NSSQLiteStoreType; }
+
++(BOOL) usesUbiquitousStorage { return NO; }
+
+
+
+- (NSManagedObjectModel *)managedObjectModel;
+{
+    if (!_managedObjectModel) {
+        dispatch_sync([self backgroundQueue], ^{
+            if (!_managedObjectModel) {
+                _managedObjectModel = [NSManagedObjectModel mergedModelFromBundles:[NSArray arrayWithObject:[NSBundle mainBundle]]];
+            }
+        });
+    }
+    return _managedObjectModel;
+}
+
+
+-(NSManagedObjectContext *)managedObjectContext
+{
+    if (!_managedObjectContext) {
+        dispatch_sync([self backgroundQueue], ^{
+            if (!_managedObjectContext) {
+                [self setManagedObjectContext:[[NSManagedObjectContext alloc] initWithConcurrencyType:NSMainQueueConcurrencyType]];
+            }
+        });
+    }
+    return _managedObjectContext;
+}
+
+
+-(void)setManagedObjectContext:(NSManagedObjectContext *)managedObjectContext
+{
+    BOOL isUbiquitous = [[self class] usesUbiquitousStorage];
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    if (isUbiquitous) {
+        [nc removeObserver:self name:NSPersistentStoreDidImportUbiquitousContentChangesNotification object:nil];
+        [nc removeObserver:self name:NSPersistentStoreCoordinatorStoresWillChangeNotification object:nil];
+        [nc removeObserver:self name:NSPersistentStoreCoordinatorStoresDidChangeNotification object:nil];
+    }
+    NSPersistentStoreCoordinator *coordinator = [[NSPersistentStoreCoordinator alloc] initWithManagedObjectModel:[self managedObjectModel]];
+    if (isUbiquitous) {
+        [nc addObserver:self selector:@selector(persistentStoreCoordinatorDidImportUbiquitousContentChanges:) name:NSPersistentStoreDidImportUbiquitousContentChangesNotification object:coordinator];
+        [nc addObserver:self selector:@selector(persistentStoreCoordinatorStoresWillChange:) name:NSPersistentStoreCoordinatorStoresWillChangeNotification object:coordinator];
+        [nc addObserver:self selector:@selector(persistentStoreCoordinatorStoresDidChange:) name:NSPersistentStoreCoordinatorStoresDidChangeNotification object:coordinator];
+    }
+    
+    NSManagedObjectContext* parentContext = [[NSManagedObjectContext alloc] initWithConcurrencyType:NSPrivateQueueConcurrencyType];
+    [parentContext performBlockAndWait:^{
+        [parentContext setUndoManager:nil];
+        [parentContext setPersistentStoreCoordinator:coordinator];
+    }];
+    dispatch_sync([self backgroundQueue], ^{
+        [managedObjectContext setParentContext:parentContext];
+        _managedObjectContext = managedObjectContext;
+    });
+}
+
+/*  Called whenever a document is opened *and* when a new document is first saved.
+ */
+- (BOOL)configurePersistentStoreCoordinatorForURL:(NSURL *)storeURL
+                                           ofType:(NSString *)fileType
+                               modelConfiguration:(NSString *)configuration
+                                     storeOptions:(NSDictionary *)storeOptions
+                                            error:(NSError **)error
+{
+    
+	NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
+	
+    _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
+                                            configuration:configuration
+                                                      URL:storeURL
+                                                  options:storeOptions
+                                                    error:error];
+#if ! __has_feature(objc_arc)
+    [_store retain];
+#endif
+    
+	return (_persistentStore != nil);
+}
+
+
+@end

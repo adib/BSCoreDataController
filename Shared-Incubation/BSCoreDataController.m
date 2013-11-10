@@ -59,12 +59,8 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 -(dispatch_queue_t) backgroundQueue
 {
     if (!_backgroundQueue) {
-        dispatch_sync(dispatch_get_main_queue(), ^{
-            if (!_backgroundQueue) {
-                // use an internal serial queue for any lengthy operations so that we don't need to synchronize with ourselves.
-                _backgroundQueue = dispatch_queue_create("com.basilsalad.CoreDataController",DISPATCH_QUEUE_SERIAL);
-            }
-        });
+        // use an internal serial queue for any lengthy operations so that we don't need to synchronize with ourselves.
+        _backgroundQueue = dispatch_queue_create("com.basilsalad.CoreDataController",DISPATCH_QUEUE_SERIAL);
     }
     return _backgroundQueue;
 }
@@ -150,6 +146,8 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 - (void)openWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
     NSDictionary* storeOptions = self.persistentStoreOptions;
+    // ensure context is created
+    [self managedObjectContext];
     dispatch_async([self backgroundQueue], ^{
         BOOL __block success = YES;
         void(^returnSuccess)() = ^{
@@ -159,6 +157,9 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                 });
             }
         };
+        if (_persistentStore) {
+            returnSuccess();
+        }
         NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
         NSError* fileCoordinatorError = nil;
         [fc coordinateWritingItemAtURL:_filePackageURL options:NSFileCoordinatorWritingForMerging error:&fileCoordinatorError byAccessor:^(NSURL *newURL) {
@@ -241,13 +242,13 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     }];
 }
 
+
 - (void)closeWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
-    dispatch_queue_t callbackQueue = [NSThread isMainThread] ? dispatch_get_main_queue() : [self backgroundQueue];
     BOOL __block success = YES;
     void(^returnSuccess)() = ^{
         if (completionHandler) {
-            dispatch_async(callbackQueue, ^{
+            dispatch_async(dispatch_get_main_queue(), ^{
                 completionHandler(success);
             });
         }
@@ -256,8 +257,6 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     dispatch_async([self backgroundQueue], ^{
         [self autosaveWithCompletionHandler:^(BOOL autosaveSuccess) {
             if(autosaveSuccess) {
-                NSManagedObjectContext* context = self.managedObjectContext;
-                NSManagedObjectContext* parentContext = [context parentContext];
                 NSPersistentStoreCoordinator* coordinator = [self.managedObjectContext persistentStoreCoordinator];
                 if (_persistentStore) {
                     NSError* removeError  = nil;
@@ -266,11 +265,6 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                         [self handleError:removeError userInteractionPermitted:YES];
                         success = NO;
                     } else {
-                        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-                        [nc removeObserver:self name:nil object:context];
-                        [nc removeObserver:self name:nil object:parentContext];
-                        [nc removeObserver:self name:nil object:coordinator];
-                        _managedObjectContext = nil;
                         _persistentStore = nil;
                     }
                 }
@@ -306,11 +300,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 - (NSManagedObjectModel *)managedObjectModel;
 {
     if (!_managedObjectModel) {
-        dispatch_sync([self backgroundQueue], ^{
-            if (!_managedObjectModel) {
-                _managedObjectModel = [NSManagedObjectModel mergedModelFromBundles:[NSArray arrayWithObject:[NSBundle mainBundle]]];
-            }
-        });
+        _managedObjectModel = [NSManagedObjectModel mergedModelFromBundles:[NSArray arrayWithObject:[NSBundle mainBundle]]];
     }
     return _managedObjectModel;
 }
@@ -319,11 +309,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 -(NSManagedObjectContext *)managedObjectContext
 {
     if (!_managedObjectContext) {
-        dispatch_sync([self backgroundQueue], ^{
-            if (!_managedObjectContext) {
-                [self setManagedObjectContext:[[NSManagedObjectContext alloc] initWithConcurrencyType:NSMainQueueConcurrencyType]];
-            }
-        });
+        [self setManagedObjectContext:[[NSManagedObjectContext alloc] initWithConcurrencyType:NSMainQueueConcurrencyType]];
     }
     return _managedObjectContext;
 }
@@ -350,30 +336,28 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
         [parentContext setUndoManager:nil];
         [parentContext setPersistentStoreCoordinator:coordinator];
     }];
-    dispatch_sync([self backgroundQueue], ^{
-        [managedObjectContext setParentContext:parentContext];
-        _managedObjectContext = managedObjectContext;
-    });
+
+    [managedObjectContext setParentContext:parentContext];
+    _managedObjectContext = managedObjectContext;
 }
 
-/*  Called whenever a document is opened *and* when a new document is first saved.
- */
+
 - (BOOL)configurePersistentStoreCoordinatorForURL:(NSURL *)storeURL
                                            ofType:(NSString *)fileType
                                modelConfiguration:(NSString *)configuration
                                      storeOptions:(NSDictionary *)storeOptions
                                             error:(NSError **)error
 {
-    dispatch_sync([self backgroundQueue], ^{
-        NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
-        
+    NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
+    NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
+    [fc coordinateWritingItemAtURL:storeURL options:NSFileCoordinatorWritingForMerging error:nil byAccessor:^(NSURL *newURL) {
         _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
                                                           configuration:configuration
-                                                                    URL:storeURL
+                                                                    URL:newURL
                                                                 options:storeOptions
                                                                   error:error];
-    });
-	return (_persistentStore != nil);
+    }];
+    return (_persistentStore != nil);
 }
 
 

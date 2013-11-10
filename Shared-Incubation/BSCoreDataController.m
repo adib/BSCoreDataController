@@ -8,6 +8,8 @@
 
 #import "BSCoreDataController.h"
 
+NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSCoreDataControllerDidMergeFromUbiquitousContentChanges";
+
 @implementation BSCoreDataController {
     NSURL* _filePackageURL;
     NSManagedObjectModel* _managedObjectModel;
@@ -16,13 +18,27 @@
     dispatch_queue_t _backgroundQueue;
 }
 
+
 -(id) initWithFilePackageURL:(NSURL *)fileURL
 {
     if (self = [super init]) {
         _filePackageURL = fileURL;
+        
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+#if TARGET_OS_IPHONE
+        UIApplication* app = [UIApplication sharedApplication];
+        [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:UIApplicationDidEnterBackgroundNotification object:app];
+        [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:UIApplicationWillResignActiveNotification object:app];
+        
+#else
+        NSApplication* app = [NSApplication sharedApplication];
+        [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:NSApplicationDidResignActiveNotification object:app];
+        [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:NSApplicationDidHideNotification object:app];        
+#endif // TARGET_OS_IPHONE
     }
     return self;
 }
+
 
 -(id) init
 {
@@ -38,6 +54,7 @@
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
+
 
 -(dispatch_queue_t) backgroundQueue
 {
@@ -59,6 +76,7 @@
     NSManagedObjectContext* moc = [self managedObjectContext];
     [moc performBlock:^{
         [moc mergeChangesFromContextDidSaveNotification:notification];
+        [[NSNotificationCenter defaultCenter] postNotificationName:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:self userInfo:notification.userInfo];
     }];
 }
 
@@ -97,7 +115,37 @@
 }
 
 
+-(void) applicationDidDeactivate:(NSNotification*) notification
+{
+#if TARGET_OS_IPHONE
+    UIApplication* app = [UIApplication sharedApplication];
+    UIBackgroundTaskIdentifier autosaveTaskID = [app beginBackgroundTaskWithExpirationHandler:nil];
+    if (autosaveTaskID != UIBackgroundTaskInvalid) {
+        [self autosaveWithCompletionHandler:^(BOOL success) {
+            [app endBackgroundTask:autosaveTaskID];
+        }];
+    }
+#else
+    [self autosaveWithCompletionHandler:nil];
+#endif
+}
+
+
 #pragma mark NSDocument/UIManagedDocument inspired methods
+
+/*
+ We copy off some of NSDocument/UIDocument/UIManagedDocument method names and semantics, noting that there are some wisdom in there. But we don't try to clone its entire functionality because we don't support things like Save As, etc.
+ */
+
++ (NSString *)storeContentName { return @"StoreContent"; }
+
++ (NSString *)persistentStoreName { return @"persistentStore"; }
+
+- (NSString *)persistentStoreTypeForFileType:(NSString *)fileType { return NSSQLiteStoreType; }
+
++ (BOOL) usesUbiquitousStorage { return NO; }
+
+
 
 - (void)openWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
@@ -147,6 +195,7 @@
         returnSuccess();
     });
 }
+
 
 - (void)autosaveWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
@@ -234,8 +283,6 @@
 }
 
 
-
-
 - (void)handleError:(NSError *)error userInteractionPermitted:(BOOL)userInteractionPermitted
 {
     // TODO
@@ -243,28 +290,16 @@
     [self finishedHandlingError:error recovered:NO];
 }
 
+
 - (void)finishedHandlingError:(NSError *)error recovered:(BOOL)recovered
 {
-    // empty
+    // nothing yet
 }
 
 - (void)userInteractionNoLongerPermittedForError:(NSError *)error
 {
-    // empty
+    // nothing yet
 }
-
-/*
- We copy off some of UIManagedDocument's methods, noting that there's some wisdom in there. But we don't try to clone
- its entire functionality because we don't support things like Save As, etc.
- */
-
-+ (NSString *)storeContentName {    return @"StoreContent"; }
-
-+ (NSString *)persistentStoreName { return @"persistentStore"; }
-
-- (NSString *)persistentStoreTypeForFileType:(NSString *)fileType { return NSSQLiteStoreType; }
-
-+(BOOL) usesUbiquitousStorage { return NO; }
 
 
 
@@ -329,18 +364,15 @@
                                      storeOptions:(NSDictionary *)storeOptions
                                             error:(NSError **)error
 {
-    
-	NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
-	
-    _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
-                                            configuration:configuration
-                                                      URL:storeURL
-                                                  options:storeOptions
-                                                    error:error];
-#if ! __has_feature(objc_arc)
-    [_store retain];
-#endif
-    
+    dispatch_sync([self backgroundQueue], ^{
+        NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
+        
+        _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
+                                                          configuration:configuration
+                                                                    URL:storeURL
+                                                                options:storeOptions
+                                                                  error:error];
+    });
 	return (_persistentStore != nil);
 }
 

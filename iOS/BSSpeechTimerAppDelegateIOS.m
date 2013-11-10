@@ -70,6 +70,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     NSURL* documentFileName = [documentsDir URLByAppendingPathComponent:[BSSpeechTimerDocument defaultFileName]];
     BSSpeechTimerDocument* document = [[BSSpeechTimerDocument alloc] initWithFileURL:documentFileName];
     self.document = document;
+    
+    NSDictionary* storeOptions = @{
+        NSPersistentStoreUbiquitousContainerIdentifierKey: BSSpeechTimerDocumentCommonUbiquityContainerIdentifier,
+        NSPersistentStoreUbiquitousContentURLKey: @"AutoCreated",
+        NSPersistentStoreUbiquitousContentNameKey : @"Default"
+        };
+    document.persistentStoreOptions = storeOptions;
+    
     if ([fileManager fileExistsAtPath:[documentFileName path]]) {
         [document openWithCompletionHandler:^(BOOL success) {
             BSDebugLog(@"Open success: %d",success);

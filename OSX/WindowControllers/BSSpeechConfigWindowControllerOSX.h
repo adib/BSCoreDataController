@@ -14,4 +14,5 @@
 - (IBAction)editSelectedSpeechType:(id)sender;
 @property (weak) IBOutlet NSTableView *speechTypeTableView;
 
+@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 @end

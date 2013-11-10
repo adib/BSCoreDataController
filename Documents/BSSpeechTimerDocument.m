@@ -36,10 +36,21 @@ NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier = @"F3VP8
 
 @implementation BSSpeechTimerDocument
 
+#if !TARGET_OS_IPHONE
+
++(NSString*) storeContentName
+{
+    return @"StoreContent.nosync";
+}
+
+#endif
+
 +(NSString*) defaultFileName
 {
     return @"Default.speechTimer";
 }
+
++ (BOOL) isUbiquitous { return YES; }
 
 -(void) prepopulate
 {
@@ -57,6 +68,10 @@ NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier = @"F3VP8
     }];
 }
 
+#pragma mark Notifications
+#pragma mark NSObject
+
+
 #pragma mark Overridden Document methods
 
 - (BOOL)configurePersistentStoreCoordinatorForURL:(NSURL *)storeURL ofType:(NSString *)fileType modelConfiguration:(NSString *)configuration storeOptions:(NSDictionary *)storeOptions error:(NSError **)error
@@ -65,16 +80,23 @@ NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier = @"F3VP8
     BSDebugLog(@"configuring store URL: %@",storeURL);
     // this is called in a background thread, so it's OK to call iCloud stuff
     // WWDC 2013 Session 207 time 18:33
-    NSString* contentName = [[self fileURL] lastPathComponent];
-    if (!contentName) {
-        contentName = [[self class] defaultFileName];
+    
+    
+#if !TARGET_OS_IPHONE
+    
+    NSMutableDictionary* mutableOptions = [NSMutableDictionary dictionaryWithDictionary:storeOptions];
+    //mutableOptions[NSPersistentStoreUbiquitousContentURLKey] = @"AutoCreated";
+    mutableOptions[NSPersistentStoreUbiquitousContentNameKey] = @"Default-Sync";
+    mutableOptions[NSMigratePersistentStoresAutomaticallyOption] = @YES;
+    mutableOptions[NSInferMappingModelAutomaticallyOption] = @YES;
+     
+    storeOptions = mutableOptions;
+     
+#endif
+    BOOL success = [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:storeOptions error:error];
+    if (success) {
     }
-    // content name should not contain periods
-    contentName = [contentName stringByDeletingPathExtension];
-    NSMutableDictionary* modifiedOptions = [NSMutableDictionary dictionaryWithDictionary:storeOptions];
-    modifiedOptions[NSPersistentStoreUbiquitousContainerIdentifierKey] = BSSpeechTimerDocumentCommonUbiquityContainerIdentifier;
-    modifiedOptions[NSPersistentStoreUbiquitousContentNameKey] = contentName;
-    return [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:modifiedOptions error:error];
+    return success;
 }
 
 // OS X specific overridden methods
@@ -121,11 +143,23 @@ NSString* const BSSpeechTimerDocumentCommonUbiquityContainerIdentifier = @"F3VP8
 
 
 
-#pragma mark - Property Access
-
-#pragma mark OS X only properties
+#pragma mark - OS X Only
 
 #if !TARGET_OS_IPHONE
+
+#pragma mark NSDocument only
+
+- (BOOL)checkAutosavingSafetyAndReturnError:(NSError **)outError
+{
+    // get around "document locked" problem.
+    return YES;
+}
+
+#pragma mark BSManagedDocument
+
+
+#pragma mark Property Access
+
 @synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
 
 -(BSSpeechTimerDisplayWindowController *)speechTimerDisplayWindowController

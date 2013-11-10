@@ -27,6 +27,23 @@
     return ctrl;
 }
 
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+
+#pragma mark Notification Handlers
+
+-(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification
+{
+    if (notification.object != [[self.document managedObjectContext] persistentStoreCoordinator]) {
+        return;
+    }
+    
+    [self.speechTypeListArrayController fetch:self];
+}
+
 #pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
@@ -43,6 +60,8 @@
     [super windowDidLoad];
     
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(persistentStoreCoordinatorStoresDidChange:) name:NSPersistentStoreCoordinatorStoresDidChangeNotification object:nil];
 }
 
 /*

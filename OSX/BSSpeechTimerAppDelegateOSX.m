@@ -7,7 +7,7 @@
 //
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
-
+#import "BSSpeechTimerDataController.h"
 
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDocument.h"
@@ -43,18 +43,15 @@
 // hockeyApp wants this
 - (void)showMainApplicationWindow
 {
+    
+    /*
     [self openDocumentsWithCompletionHandler:^(NSArray *openDocuments) {
         BSSpeechTimerDocument* document = [openDocuments firstObject];
         self.document = document;
-        // TODO: layout the windows nicely when first opened.
-
-        /*
-         [document.speechTimerDisplayWindowController showWindow:nil];
-        // TODO: remove these inits and use the menu options
-        [document.speechTimerControlWindowController showWindow:nil];
-        [document.speechHistoryListWindowController showWindow:nil];
-        [document.speechConfigViewController showWindow:nil];
-         */
+    }];
+     */
+    [[BSSpeechTimerDataController defaultInstance] openWithCompletionHandler:^(BOOL success) {
+        BSDebugLog(@"Open success: %@",@(success));
     }];
 }
 
@@ -82,15 +79,29 @@
         }];
     } else {
         BSSpeechTimerDocument* document = [BSSpeechTimerDocument new];
-        [document setFileURL:documentFileURL];
+        //BSSpeechTimerDocument* doc  = [BSSpeechTimerDocument alloc] initWithContentsOfURL:documentFileURL ofType:[BSSpeechTimerDocument defaultFileName] error:<#(NSError *__autoreleasing *)#>
+        //[document setFileURL:documentFileURL];
+        //[document setFileType:[document fileType]]
+        //[document setFileType:@"speechTimer"];
+        //[document setDraft:YES];
+        //[document prepopulate];
+        //[docCtrl addDocument:document];
+
+        // let's try not to save it?
+        
         [docCtrl addDocument:document];
-        [document prepopulate];
-        [document saveToURL:documentFileURL ofType:nil forSaveOperation:NSSaveAsOperation completionHandler:^(NSError *errorOrNil) {
+        [document saveToURL:documentFileURL ofType:[document fileType] forSaveOperation:NSSaveOperation completionHandler:^(NSError *errorOrNil) {
             BSErrorLog(@"Error saving document: %@",errorOrNil);
             if (completionHandler) {
                 completionHandler(@[document]);
             }
         }];
+        
+        
+        /*
+        if (completionHandler) {
+            completionHandler(@[document]);
+        }*/
     }
 }
 
@@ -106,6 +117,9 @@
 #pragma mark NSApplicationDelegate
 
 
+-(void)applicationWillFinishLaunching:(NSNotification *)notification
+{
+}
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
@@ -215,7 +229,8 @@
 
 -(IBAction)showSpeechTypesWindow:(id)sender
 {
-    [self.document showSpeechTypesWindow:sender];
+    //[self.document showSpeechTypesWindow:sender];
+    [[BSSpeechTimerDataController defaultInstance] showSpeechTypesWindow:sender];
 }
 
 @end

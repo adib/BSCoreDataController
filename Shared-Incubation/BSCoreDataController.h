@@ -40,14 +40,14 @@
  */
 + (BOOL) usesUbiquitousStorage;
 
-+(NSString *) storeContentName;
++ (NSString *) storeContentName;
 
 + (NSString *) persistentStoreName;
 
 /**
  Override this to return the default file package name.
  */
-+(NSString*) filePackageName;
++ (NSString*) filePackageName;
 
 - (NSString *) persistentStoreTypeForFileType:(NSString *)fileType;
 

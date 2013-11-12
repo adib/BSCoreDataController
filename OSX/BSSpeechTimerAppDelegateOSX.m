@@ -10,7 +10,6 @@
 #import "BSSpeechTimerDataController.h"
 
 #import "BSSpeechTimerAppDelegateOSX.h"
-#import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
@@ -19,6 +18,10 @@
 
 @interface BSSpeechTimerAppDelegateOSX()
 
+@property (weak) IBOutlet NSMenuItem *timerControlsMenuItem;
+@property (weak) IBOutlet NSMenuItem *timerDisplayMenuItem;
+@property (weak) IBOutlet NSMenuItem *speechHistoryMenuItem;
+@property (weak) IBOutlet NSMenuItem *speechTypesMenuItem;
 
 /*
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
@@ -30,7 +33,6 @@
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
 
-@property (nonatomic,weak) BSSpeechTimerDocument* document;
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
@@ -39,6 +41,19 @@
 
 
 @implementation BSSpeechTimerAppDelegateOSX
+
+
+-(void) actionSender:(id)sender toggleWindowController:(NSWindowController*) ctrl updatingMenuItem:(NSMenuItem*) menuItem
+{
+    NSWindow* window = ctrl.window;
+    if (window.isVisible) {
+        [window orderOut:sender];
+        [menuItem setState:NSOffState];
+    } else {
+        [ctrl showWindow:sender];
+        [menuItem setState:NSOnState];
+    }
+}
 
 // hockeyApp wants this
 - (void)showMainApplicationWindow
@@ -50,59 +65,15 @@
         self.document = document;
     }];
      */
-    [[BSSpeechTimerDataController defaultInstance] openWithCompletionHandler:^(BOOL success) {
+    BSSpeechTimerDataController* ctrl = [BSSpeechTimerDataController defaultInstance];
+    [ctrl openWithCompletionHandler:^(BOOL success) {
         BSDebugLog(@"Open success: %@",@(success));
+        if(success) {
+            [ctrl makeWindowControllers];
+        } else {
+            // TODO: show some kind of error?
+        }
     }];
-}
-
--(void) openDocumentsWithCompletionHandler:(void (^)(NSArray* openDocuments)) completionHandler
-{
-    NSFileManager* fileManager = [NSFileManager defaultManager];
-
-    NSString* dataFileFolder = self.applicationSupportFolderName;
-    NSString* documentFileName = [dataFileFolder stringByAppendingPathComponent:[BSSpeechTimerDocument defaultFileName]];
-    BOOL itemExists = [fileManager fileExistsAtPath:documentFileName];
-    NSURL* documentFileURL = [NSURL fileURLWithPath:documentFileName];
-    NSDocumentController* docCtrl = [NSDocumentController sharedDocumentController];
-    if (itemExists) {
-        [docCtrl openDocumentWithContentsOfURL:documentFileURL display:NO completionHandler:^(NSDocument *document, BOOL documentWasAlreadyOpen, NSError *error) {
-            if (error) {
-                BSErrorLog(@"Error opening document: %@",error);
-                if (completionHandler) {
-                    completionHandler(nil);
-                }
-            } else {
-                if (completionHandler) {
-                    completionHandler(@[document]);
-                }
-            }
-        }];
-    } else {
-        BSSpeechTimerDocument* document = [BSSpeechTimerDocument new];
-        //BSSpeechTimerDocument* doc  = [BSSpeechTimerDocument alloc] initWithContentsOfURL:documentFileURL ofType:[BSSpeechTimerDocument defaultFileName] error:<#(NSError *__autoreleasing *)#>
-        //[document setFileURL:documentFileURL];
-        //[document setFileType:[document fileType]]
-        //[document setFileType:@"speechTimer"];
-        //[document setDraft:YES];
-        //[document prepopulate];
-        //[docCtrl addDocument:document];
-
-        // let's try not to save it?
-        
-        [docCtrl addDocument:document];
-        [document saveToURL:documentFileURL ofType:[document fileType] forSaveOperation:NSSaveOperation completionHandler:^(NSError *errorOrNil) {
-            BSErrorLog(@"Error saving document: %@",errorOrNil);
-            if (completionHandler) {
-                completionHandler(@[document]);
-            }
-        }];
-        
-        
-        /*
-        if (completionHandler) {
-            completionHandler(@[document]);
-        }*/
-    }
 }
 
 #pragma mark NSObject
@@ -214,23 +185,22 @@
 
 -(IBAction)showTimerControlsWindow:(id)sender
 {
-    [self.document showTimerControlsWindow:sender];
+    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechTimerControlWindowController updatingMenuItem:self.timerControlsMenuItem];
 }
 
 -(IBAction)showTimerDisplayWindow:(id)sender
 {
-    [self.document showTimerDisplayWindow:sender];
+    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechTimerDisplayWindowController updatingMenuItem:self.timerDisplayMenuItem];
 }
 
 -(IBAction)showSpeechHistoryWindow:(id)sender
 {
-    [self.document showSpeechHistoryWindow:sender];
+    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechHistoryListWindowController updatingMenuItem:self.speechHistoryMenuItem];
 }
 
 -(IBAction)showSpeechTypesWindow:(id)sender
 {
-    //[self.document showSpeechTypesWindow:sender];
-    [[BSSpeechTimerDataController defaultInstance] showSpeechTypesWindow:sender];
+    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
 }
 
 @end

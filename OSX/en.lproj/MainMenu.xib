@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4511" systemVersion="13A598" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4514" systemVersion="13A603" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
-        <deployment defaultVersion="1080" identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4511"/>
+        <deployment defaultVersion="1090" identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4514"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="NSApplication">
@@ -679,7 +679,14 @@
                 </menuItem>
             </items>
         </menu>
-        <customObject id="494" customClass="BSSpeechTimerAppDelegateOSX"/>
+        <customObject id="494" customClass="BSSpeechTimerAppDelegateOSX">
+            <connections>
+                <outlet property="speechHistoryMenuItem" destination="NML-OM-zUn" id="eIj-sB-azl"/>
+                <outlet property="speechTypesMenuItem" destination="bPk-08-zxp" id="9ik-dt-TaZ"/>
+                <outlet property="timerControlsMenuItem" destination="oz0-B4-7As" id="0LM-Tc-ia3"/>
+                <outlet property="timerDisplayMenuItem" destination="hKr-yS-4I8" id="nHU-EQ-lsp"/>
+            </connections>
+        </customObject>
         <customObject id="420" customClass="NSFontManager"/>
     </objects>
 </document>

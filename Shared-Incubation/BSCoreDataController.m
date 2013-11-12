@@ -18,6 +18,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     dispatch_queue_t _backgroundQueue;
 }
 
++(NSString*) filePackageName { return @"Default.data"; }
 
 -(id) initWithFilePackageURL:(NSURL *)fileURL
 {
@@ -45,7 +46,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     NSString *executableName = [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleExecutable"];
     NSFileManager* fm = [NSFileManager defaultManager];
     NSURL* appSupportURL = [[fm URLsForDirectory:NSApplicationDirectory inDomains:NSUserDomainMask] firstObject];
-    NSURL* filePackageURL = [[appSupportURL URLByAppendingPathComponent:executableName] URLByAppendingPathComponent:[NSString stringWithFormat:@"Default.%@",[self class]]];
+    NSURL* filePackageURL = [[appSupportURL URLByAppendingPathComponent:executableName] URLByAppendingPathComponent:[[self class] filePackageName]];
     return [self initWithFilePackageURL:filePackageURL];
 }
 

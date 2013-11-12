@@ -44,6 +44,11 @@
 
 + (NSString *) persistentStoreName;
 
+/**
+ Override this to return the default file package name.
+ */
++(NSString*) filePackageName;
+
 - (NSString *) persistentStoreTypeForFileType:(NSString *)fileType;
 
 - (void) openWithCompletionHandler:(void (^)(BOOL success))completionHandler;
@@ -55,6 +60,7 @@
 -(void) persistentStoreCoordinatorDidImportUbiquitousContentChanges:(NSNotification*) notification;
 -(void) persistentStoreCoordinatorStoresWillChange:(NSNotification*) notification;
 -(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification;
+
 
 @end
 

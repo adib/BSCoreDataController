@@ -349,14 +349,11 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                                             error:(NSError **)error
 {
     NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
-    NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
-    [fc coordinateWritingItemAtURL:storeURL options:NSFileCoordinatorWritingForMerging error:nil byAccessor:^(NSURL *newURL) {
-        _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
-                                                          configuration:configuration
-                                                                    URL:newURL
-                                                                options:storeOptions
-                                                                  error:error];
-    }];
+    _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
+                                                      configuration:configuration
+                                                                URL:storeURL
+                                                            options:storeOptions
+                                                              error:error];
     return (_persistentStore != nil);
 }
 

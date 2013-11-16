@@ -357,17 +357,22 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     if (ubName) {
         // on iCloud, use the key-value store to mark whether this store has been pre-populated
         NSUbiquitousKeyValueStore* ubStore = [NSUbiquitousKeyValueStore defaultStore];
-        ubSetupKey = [NSString stringWithFormat:@"storeSetupDone.%@.%@",[self class],ubName];
+        ubSetupKey = [NSString stringWithFormat:@"storeSetupDone/%@/%@/%@",[self class],storeOptions[NSPersistentStoreUbiquitousContainerIdentifierKey],ubName];
         BOOL setupDone = [ubStore boolForKey:ubSetupKey];
         if (!setupDone) {
             shouldSetupInitialData = YES;
         }
     } else {
         // not on iCloud, detect whether the file exists or not. If it doesn't exists yet, then setup afterwards.
-        shouldSetupInitialData = ![storeURL checkResourceIsReachableAndReturnError:nil];
+        NSError* urlCheckError = nil;
+        BOOL fileExists = [storeURL checkResourceIsReachableAndReturnError:&urlCheckError];
+        if (!urlCheckError) {
+            shouldSetupInitialData = !fileExists;
+        }
     }
 
-    NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
+    NSManagedObjectContext* objectContext = [self managedObjectContext];
+    NSPersistentStoreCoordinator *storeCoordinator = [objectContext persistentStoreCoordinator];
     _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
                                                       configuration:configuration
                                                                 URL:storeURL
@@ -375,7 +380,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                                                               error:error];
 
     if (shouldSetupInitialData && _persistentStore) {
-        NSManagedObjectContext* parentContext = [self.managedObjectContext parentContext];
+        NSManagedObjectContext* parentContext = [objectContext parentContext];
         [parentContext performBlock:^{
             [self setupInitialDataInManagedObjectContext:parentContext];
             if (ubSetupKey) {

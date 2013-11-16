@@ -7,7 +7,7 @@
 //
 
 #import "FoundationAdditions.h"
-
+#import "CoreDataAdditions.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechConfigLogic.h"
@@ -52,15 +52,27 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     return [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:mutableOptions error:error];
 }
 
-// TODO: rename this method, maybe to "setupStorage" ?
--(void) prepopulate
+-(void) setupInitialDataInManagedObjectContext:(NSManagedObjectContext *)objectContext
 {
-    NSManagedObjectContext* objectContext = self.managedObjectContext;
-    
+    // TODO: check iCloud's Key-Value store and check that the file isn't empty.
     NSURL* filePath = [[NSBundle mainBundle] URLForResource:@"Preload" withExtension:@"plist"];
     NSDictionary* preloadDict = [NSDictionary dictionaryWithContentsOfURL:filePath];
-    [preloadDict enumerateKeysAndObjectsUsingBlock:^(NSString* entityName, NSArray* recordArray, BOOL *stop) {
+    NSDictionary* entities = preloadDict[@"entities"];
+    [entities enumerateKeysAndObjectsUsingBlock:^(NSString* entityName, NSDictionary* entitySpec, BOOL *stop) {
+        Class entityClass = NSClassFromString([[NSEntityDescription entityForName:entityName inManagedObjectContext:objectContext] managedObjectClassName]);
+        NSString* matchKey = entitySpec[@"matchKeyName"];
+        NSArray* recordArray = entitySpec[@"values"];
         for (NSDictionary* entityRecord in recordArray) {
+            if(matchKey) {
+                id matchValue = entityRecord[matchKey];
+                if (matchValue) {
+                    NSManagedObject* existingObj = [entityClass objectWithKeyPath:matchKey equalsToObject:matchValue inManagedObjectContext:objectContext];
+                    if(existingObj) {
+                        continue; // already exists, don't pre-populate
+                    }
+                }
+            }
+            
             NSManagedObject* obj = [NSEntityDescription insertNewObjectForEntityForName:entityName inManagedObjectContext:objectContext];
             [entityRecord enumerateKeysAndObjectsUsingBlock:^(NSString* attribute, id value, BOOL *stop) {
                 [obj setValue:value forKey:attribute];

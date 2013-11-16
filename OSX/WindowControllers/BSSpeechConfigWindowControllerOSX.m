@@ -37,7 +37,7 @@
 
 -(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification
 {
-    if (notification.object != [[self.document managedObjectContext] persistentStoreCoordinator]) {
+    if (notification.object != [self.managedObjectContext persistentStoreCoordinator]) {
         return;
     }
     

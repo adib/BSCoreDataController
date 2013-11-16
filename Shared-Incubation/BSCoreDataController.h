@@ -61,6 +61,10 @@
 -(void) persistentStoreCoordinatorStoresWillChange:(NSNotification*) notification;
 -(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification;
 
+/**
+ Override to setup the initial data in the context; executed within that context's block.
+ */
+-(void) setupInitialDataInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 
 @end
 

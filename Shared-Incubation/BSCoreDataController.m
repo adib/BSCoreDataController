@@ -18,6 +18,9 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
     dispatch_queue_t _backgroundQueue;
 }
 
+-(void) setupInitialDataInManagedObjectContext:(NSManagedObjectContext*) objectContext { }
+
+
 +(NSString*) filePackageName { return @"Default.data"; }
 
 -(id) initWithFilePackageURL:(NSURL *)fileURL
@@ -87,19 +90,19 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
             [moc save:&mocError];
             if (mocError) {
                 NSLog(@"Store change - save error on main context: %@",mocError);
-            } else {
-                [moc reset];
             }
             
+            [moc reset];
             NSManagedObjectContext* parentMoc = [moc parentContext];
             [parentMoc performBlockAndWait:^{
-                NSError* parentError = nil;
-                [parentMoc save:&parentError];
-                if (parentError) {
-                    NSLog(@"Store change - save error on parent context: %@",parentError);
-                } else {
-                    [parentMoc reset];
+                if([parentMoc hasChanges]) {
+                    NSError* parentError = nil;
+                    [parentMoc save:&parentError];
+                    if (parentError) {
+                        NSLog(@"Store change - save error on parent context: %@",parentError);
+                    }
                 }
+                [parentMoc reset];
             }];
         };
     }];
@@ -143,7 +146,6 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 + (BOOL) usesUbiquitousStorage { return NO; }
 
 
-
 - (void)openWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
     NSDictionary* storeOptions = self.persistentStoreOptions;
@@ -171,7 +173,6 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
             if([fm createDirectoryAtURL:storeContentURL withIntermediateDirectories:YES attributes:nil error:&fmError]) {
                 [newURL setResourceValue:@YES forKey:NSURLIsPackageKey error:nil];
                 NSURL* persistentStoreURL = [storeContentURL URLByAppendingPathComponent:[[self class] persistentStoreName]];
-                
                 NSError* configureError = nil;
                 if(![self configurePersistentStoreCoordinatorForURL:persistentStoreURL ofType:nil modelConfiguration:nil storeOptions:storeOptions error:&configureError]) {
                     if (configureError) {
@@ -180,6 +181,7 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                     success = NO;
                     return;
                 }
+
             } else {
                 if (fmError) {
                     [self handleError:fmError userInteractionPermitted:YES];
@@ -349,12 +351,40 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                                      storeOptions:(NSDictionary *)storeOptions
                                             error:(NSError **)error
 {
+    BOOL shouldSetupInitialData = NO;
+    NSString* ubSetupKey = nil;
+    NSString* ubName = storeOptions[NSPersistentStoreUbiquitousContentNameKey];
+    if (ubName) {
+        // on iCloud, use the key-value store to mark whether this store has been pre-populated
+        NSUbiquitousKeyValueStore* ubStore = [NSUbiquitousKeyValueStore defaultStore];
+        ubSetupKey = [NSString stringWithFormat:@"storeSetupDone.%@.%@",[self class],ubName];
+        BOOL setupDone = [ubStore boolForKey:ubSetupKey];
+        if (!setupDone) {
+            shouldSetupInitialData = YES;
+        }
+    } else {
+        // not on iCloud, detect whether the file exists or not. If it doesn't exists yet, then setup afterwards.
+        shouldSetupInitialData = ![storeURL checkResourceIsReachableAndReturnError:nil];
+    }
+
     NSPersistentStoreCoordinator *storeCoordinator = [[self managedObjectContext] persistentStoreCoordinator];
     _persistentStore = [storeCoordinator addPersistentStoreWithType:[self persistentStoreTypeForFileType:fileType]
                                                       configuration:configuration
                                                                 URL:storeURL
                                                             options:storeOptions
                                                               error:error];
+
+    if (shouldSetupInitialData && _persistentStore) {
+        NSManagedObjectContext* parentContext = [self.managedObjectContext parentContext];
+        [parentContext performBlock:^{
+            [self setupInitialDataInManagedObjectContext:parentContext];
+            if (ubSetupKey) {
+                // on iCloud, mark setup done on the key-value pair.
+                NSUbiquitousKeyValueStore* ubStore = [NSUbiquitousKeyValueStore defaultStore];
+                [ubStore setBool:YES forKey:ubSetupKey];
+            }
+        }];
+    }
     return (_persistentStore != nil);
 }
 

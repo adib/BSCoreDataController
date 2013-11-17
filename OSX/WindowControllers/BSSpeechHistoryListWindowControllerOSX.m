@@ -7,6 +7,8 @@
 //
 #import <WebKit/WebKit.h>
 #import "FoundationAdditions.h"
+#import "CoreDataAdditions.h"
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechLog.h"
@@ -47,6 +49,53 @@
     return options;
 }
 
+-(void) reload:(id) sender
+{
+    [self.speechHistoryListArrayController fetch:sender];
+}
+
+
+-(NSManagedObjectContext*) managedObjectContext
+{
+    return self.speechHistoryLogic.managedObjectContext;
+}
+
+
+#pragma mark Notification Handlers
+
+-(void) coreDataControllerStoresDidChange:(NSNotification*) notification
+{
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+        return;
+    }
+    [self reload:self];
+}
+
+
+
+-(void) coreDataControllerDidMergeFromUbiquituousContentChanges:(NSNotification*) notification
+{
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    if ([notification.object managedObjectContext] != objectContext) {
+        return;
+    }
+    NSDictionary* userInfo = notification.userInfo;
+    NSArray* insertedObjects = [objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSInsertedObjectsKey]];
+    NSArray* deletedObjects = [objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSDeletedObjectsKey]];
+    
+    NSArrayController* ctrl = self.speechHistoryListArrayController;
+    if (deletedObjects) {
+        [ctrl removeObjects:deletedObjects];
+    }
+    if (insertedObjects) {
+        NSPredicate* filter = ctrl.filterPredicate;
+        if (filter) {
+            insertedObjects = [insertedObjects filteredArrayUsingPredicate:filter];
+        }
+        [ctrl addObjects:insertedObjects];
+    }
+}
+
 
 #pragma mark NSObject
 
@@ -54,6 +103,12 @@
 {
     BSSpeechHistoryListWindowControllerOSX* ctrl = [[self alloc] initWithWindowNibName:@"BSSpeechHistoryListWindowControllerOSX"];
     return ctrl;
+}
+
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 -(void)awakeFromNib
@@ -78,6 +133,10 @@
     [super windowDidLoad];
     
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
+
 }
 
 #pragma mark NSSharingServiceDelegate

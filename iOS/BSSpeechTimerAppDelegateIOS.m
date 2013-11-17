@@ -26,7 +26,6 @@
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechTimerMemento.h"
-#import "BSSpeechTimerDocument.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 

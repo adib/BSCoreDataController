@@ -10,6 +10,9 @@
 
 NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSCoreDataControllerDidMergeFromUbiquitousContentChanges";
 
+NSString* const BSCoreDataControllerStoresWillChangeNotification = @"BSCoreDataControllerStoresWillChangeNotification";
+NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataControllerStoresDidChangeNotification";
+
 @implementation BSCoreDataController {
     NSURL* _filePackageURL;
     NSManagedObjectModel* _managedObjectModel;
@@ -83,16 +86,20 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
 
 -(void) persistentStoreCoordinatorStoresWillChange:(NSNotification*) notification
 {
-    NSManagedObjectContext* moc = [self managedObjectContext];
-    [moc performBlockAndWait:^{
-        NSError* mocError = nil;
-        if ([moc hasChanges]) {
-            [moc save:&mocError];
-            if (mocError) {
-                NSLog(@"Store change - save error on main context: %@",mocError);
+    void (^saveThenReset)(BOOL)  = ^(BOOL reset) {
+        NSManagedObjectContext* moc = [self managedObjectContext];
+        [moc performBlockAndWait:^{
+            NSError* mocError = nil;
+            if ([moc hasChanges]) {
+                [moc save:&mocError];
+                if (mocError) {
+                    NSLog(@"Store change - save error on main context: %@",mocError);
+                }
+            };
+            if (reset) {
+                [moc reset];
             }
             
-            [moc reset];
             NSManagedObjectContext* parentMoc = [moc parentContext];
             [parentMoc performBlockAndWait:^{
                 if([parentMoc hasChanges]) {
@@ -102,16 +109,28 @@ NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSC
                         NSLog(@"Store change - save error on parent context: %@",parentError);
                     }
                 }
-                [parentMoc reset];
+                if (reset) {
+                    [parentMoc reset];
+                }
             }];
-        };
-    }];
+        }];
+    };
+    
+    // First save the contexts first to convert any temporary ID into a permanent ID.
+    saveThenReset(NO);
+    
+    // Notify everyone else first to commit their changes and do whatever is required before we reset the contexts.
+    [[NSNotificationCenter defaultCenter] postNotificationName:BSCoreDataControllerStoresWillChangeNotification object:self userInfo:notification.userInfo];
+    
+    // Then save it again in case the above made any changes to the contexts. This time we reset them afterwards.
+    saveThenReset(YES);
 }
 
 
 -(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification
 {
-    // nothing here yet – placeholder for subclasses to override.
+    // parallel notification to BSCoreDataControllerStoresWillChangeNotification
+    [[NSNotificationCenter defaultCenter] postNotificationName:BSCoreDataControllerStoresDidChangeNotification object:self userInfo:notification.userInfo];
 }
 
 

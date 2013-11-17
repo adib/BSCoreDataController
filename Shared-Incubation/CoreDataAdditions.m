@@ -144,4 +144,27 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
     return nil;
 }
 
+
+-(NSMutableArray*) existingObjectsOfClass:(Class) objClass inCollection:(id<NSFastEnumeration>) objCollection
+{
+    NSMutableArray* result = nil;
+    for (NSManagedObject* obj in objCollection) {
+        if ([obj isKindOfClass:objClass]) {
+            NSManagedObject* existingObj;
+            if (obj.managedObjectContext != self) {
+                existingObj = [self existingObjectWithID:[obj objectID] error:nil];
+            } else {
+                existingObj = obj;
+            }
+            if (existingObj) {
+                if (!result) {
+                    result = [NSMutableArray arrayWithCapacity:[(id) objCollection count]];
+                }
+                [result addObject:obj];
+            }
+        }
+    }
+    return result;
+}
+
 @end

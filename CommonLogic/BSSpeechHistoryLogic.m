@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "BSCoreDataController.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic.h"
 #import "SpeechTimerConstants.h"
@@ -206,7 +207,55 @@
     _historyLabels = nil;
     _dailySpeechHistory = nil;
 }
+
+
+
+-(void) coreDataControllerStoresWillChange:(NSNotification*) notification
+{
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+        return;
+    }
+}
+
+
+-(void) coreDataControllerStoresDidChange:(NSNotification*) notification
+{
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+        return;
+    }
+}
+
+
+-(void) coreDataControllerDidMergeFromUbiquituousContentChanges:(NSNotification*) notification
+{
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    if ([notification.object managedObjectContext] != objectContext) {
+        return;
+    }
+    NSDictionary* userInfo = notification.userInfo;
+    for (NSManagedObject* obj in userInfo[NSDeletedObjectsKey]) {
+        if ([obj isKindOfClass:[BSSpeechTimerModel class]]) {
+            NSManagedObjectID* objID = obj.objectID;
+            BSSpeechTimerModel* timerModel = [objectContext existingObjectWithID:objID error:nil];
+            if (timerModel) {
+                // TODO: remove speech timer model. This is only applicable for iOS
+            }
+        }
+    }
+    
+    for (NSManagedObject* obj in userInfo[NSInsertedObjectsKey]) {
+        if ([obj isKindOfClass:[BSSpeechTimerModel class]]) {
+            NSManagedObjectID* objID = obj.objectID;
+            BSSpeechTimerModel* timerModel = [objectContext existingObjectWithID:objID error:nil];
+            if (timerModel) {
+                // TODO: add speech timer model. This is only applicable for iOS
+            }
+        }
+    }
+}
+
 #endif
+
 
 #pragma mark Property Access
 
@@ -269,10 +318,16 @@
 -(id)init
 {
     if((self = [super init])) {
-#if TARGET_OS_IPHONE
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+#if TARGET_OS_IPHONE
         [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+        
+        [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
+        [nc addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
+        [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+
 #endif // TARGET_OS_IPHONE
+
     }
     return self;
 }

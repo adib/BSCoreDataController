@@ -6,8 +6,9 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "CoreDataAdditions.h"
 #import "AppKitAdditions.h"
-
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
 
 #import "BSSpeechConfigWindowControllerOSX.h"
@@ -33,15 +34,42 @@
 }
 
 
+-(void) reload:(id) sender
+{
+    [self.speechTypeListArrayController fetch:sender];
+}
+
 #pragma mark Notification Handlers
 
--(void) persistentStoreCoordinatorStoresDidChange:(NSNotification*) notification
+-(void) coreDataControllerStoresDidChange:(NSNotification*) notification
 {
-    if (notification.object != [self.managedObjectContext persistentStoreCoordinator]) {
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
+    [self reload:self];
+}
+
+-(void) coreDataControllerDidMergeFromUbiquituousContentChanges:(NSNotification*) notification
+{
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    if ([notification.object managedObjectContext] != objectContext) {
+        return;
+    }
+    NSDictionary* userInfo = notification.userInfo;
+    NSArray* insertedObjects = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSInsertedObjectsKey]];
+    NSArray* deletedObjects = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSDeletedObjectsKey]];
     
-    [self.speechTypeListArrayController fetch:self];
+    NSArrayController* ctrl = self.speechTypeListArrayController;
+    if (deletedObjects) {
+        [ctrl removeObjects:deletedObjects];
+    }
+    if (insertedObjects) {
+        NSPredicate* filter = ctrl.filterPredicate;
+        if (filter) {
+            insertedObjects = [insertedObjects filteredArrayUsingPredicate:filter];
+        }
+        [ctrl addObjects:insertedObjects];
+    }
 }
 
 #pragma mark NSWindowController
@@ -61,7 +89,8 @@
     
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(persistentStoreCoordinatorStoresDidChange:) name:NSPersistentStoreCoordinatorStoresDidChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
 }
 
 /*

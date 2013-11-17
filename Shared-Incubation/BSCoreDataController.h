@@ -68,6 +68,9 @@
 
 @end
 
+extern NSString* const BSCoreDataControllerStoresWillChangeNotification;
+extern NSString* const BSCoreDataControllerStoresDidChangeNotification;
+
 extern NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges;
 
 

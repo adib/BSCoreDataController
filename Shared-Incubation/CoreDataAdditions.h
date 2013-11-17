@@ -37,6 +37,7 @@
 @interface NSManagedObjectContext (CoreDataAdditions)
 
 -(NSManagedObject*) managedObjectForURIRepresentation:(NSURL*) url error:(NSError**) error;
+-(NSMutableArray*) existingObjectsOfClass:(Class) objClass inCollection:(id<NSFastEnumeration>) objCollection;
 
 @end
 

@@ -26,7 +26,7 @@
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     [super updateButtonTexts:notification];
-    BSSpeechTimerLogic* logic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* logic = self.speechTimerLogic;
     
     BSSpeechLog* speechLog = logic.speechLog;
     self.speechTypeLabel.text = speechLog.speechTypeName;

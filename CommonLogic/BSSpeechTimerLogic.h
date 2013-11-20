@@ -13,7 +13,6 @@
 #import <AddressBook/ABAddressBookC.h>
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
 
-#import "SynthesizeSingleton.h"
 #import "BSSpeechTimerModel.h"
 
 // ---
@@ -102,7 +101,4 @@ extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 //extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
 //extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
 //extern NSString* const BSSpeechTimerLogicProgressValueKey;
-
-
-DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)
 

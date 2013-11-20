@@ -22,8 +22,6 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
 
-#import "BSSpeechTimerLogic.h"
-
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 
 @interface BSSpeechTimerLogic () <BSSpeechTimerMementoDelegate>

@@ -10,6 +10,8 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
 
+#import "BSSpeechTimerDataController.h"
+
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechTimerViewController_Pad.h"
 
@@ -56,44 +58,13 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @property (nonatomic,strong,readonly) UINavigationController* speechConfigNavigationController;
 @property (nonatomic,strong,readonly) UINavigationController* settingsNavigationController;
 
+@property (nonatomic,strong,readonly) BSSpeechTimerDataController* speechTimerDataController;
+
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS
 
 
-
--(void) autoCreateDocumentWithCompletionHandler:(void(^)()) completionHandler
-{
-    NSFileManager* fileManager = [NSFileManager defaultManager];
-    NSURL* documentsDir = [[fileManager URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
-    NSURL* documentFileName = [documentsDir URLByAppendingPathComponent:[BSSpeechTimerDocument defaultFileName]];
-    BSSpeechTimerDocument* document = [[BSSpeechTimerDocument alloc] initWithFileURL:documentFileName];
-    self.document = document;
-    
-    NSDictionary* storeOptions = @{
-        NSPersistentStoreUbiquitousContainerIdentifierKey: BSSpeechTimerDocumentCommonUbiquityContainerIdentifier,
-        NSPersistentStoreUbiquitousContentURLKey: @"AutoCreated",
-        NSPersistentStoreUbiquitousContentNameKey : @"Default"
-        };
-    document.persistentStoreOptions = storeOptions;
-    
-    if ([fileManager fileExistsAtPath:[documentFileName path]]) {
-        [document openWithCompletionHandler:^(BOOL success) {
-            BSDebugLog(@"Open success: %d",success);
-            if (completionHandler) {
-                completionHandler();
-            }
-        }];
-    } else {
-        [document prepopulate];
-        [document saveToURL:documentFileName forSaveOperation:UIDocumentSaveForCreating completionHandler:^(BOOL success) {
-            BSDebugLog(@"Save success: %d",success);
-            if (completionHandler) {
-                completionHandler();
-            }
-        }];
-    }
-}
 
 
 -(void) setupUserInterface
@@ -192,6 +163,18 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 #pragma mark Property Access
 
+
+@synthesize speechTimerDataController = _speechTimerDataController;
+
+-(BSSpeechTimerDataController*) speechTimerDataController
+{
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
+    }
+    return _speechTimerDataController;
+}
+
+
 -(NSMutableArray *)externalWindows
 {
     if (!_externalWindows) {
@@ -219,7 +202,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         
         _speechTimerViewController.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
         _speechTimerViewController.delegate = self;
-        _speechTimerViewController.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
+        _speechTimerViewController.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
         
     }
     return _speechTimerViewController;
@@ -351,17 +334,31 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    // TODO: move state restoration of the logic classes to the data controller.
+    /*
     [UIApplication registerObjectForStateRestoration:[BSSpeechTimerLogic defaultInstance] restorationIdentifier:@"defaultSpeechTimerLogic"];
     [UIApplication registerObjectForStateRestoration:[BSSpeechHistoryLogic defaultInstance] restorationIdentifier:@"defaultSpeechHistoryLogic"];
     [UIApplication registerObjectForStateRestoration:[BSSpeechConfigLogic defaultInstance] restorationIdentifier:@"defaultSpeechConfigLogic"];
+     */
+    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
+    //[UIApplication registerObjectForStateRestoration:ctrl restorationIdentifier:@"defaultSpeechTimerDataController"];
+    [UIApplication registerObjectForStateRestoration:ctrl.speechTimerLogic restorationIdentifier:@"defaultSpeechTimerLogic"];
+    [UIApplication registerObjectForStateRestoration:ctrl.speechHistoryLogic restorationIdentifier:@"defaultSpeechHistoryLogic"];
+
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
-    [self autoCreateDocumentWithCompletionHandler:^{
-        UIManagedDocument* document = self.document;
-        NSManagedObjectContext* managedObjectContext = document.managedObjectContext;
-        [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [BSSpeechConfigLogic defaultInstance].managedObjectContext = managedObjectContext;
-        [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:document];
+    
+    [ctrl openWithCompletionHandler:^(BOOL success) {
+        if (success) {
+            /*
+             NSManagedObjectContext* managedObjectContext = ctrl.managedObjectContext;
+            [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
+            [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
+            [BSSpeechConfigLogic defaultInstance].managedObjectContext = managedObjectContext;
+             */
+            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:ctrl];
+        } else {
+            // TODO: signal error
+        }
     }];
     [self setupUserInterface];
     return YES;
@@ -370,7 +367,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BSSpeechTimerLogic* timerLogic = [BSSpeechTimerLogic defaultInstance];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerDataController.speechTimerLogic;
     [timerLogic refreshDisplays];
     return YES;
 }

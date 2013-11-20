@@ -19,14 +19,23 @@
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechConfigWindowControllerOSX.h"
+#else
+#import "BSSpeechTimerViewController_Pad.h"
+#import "BSSpeechTimerViewController_Phone.h"
+#import "BSSpeechConfigViewController_Pad.h"
+#import "BSSpeechConfigViewController_Phone.h"
+#import "BSSpeechHistoryListViewController_Pad.h"
+#import "BSSpeechHistoryListViewController_Phone.h"
+
 #endif
 
 NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.com.arcle.iphone.speechtimer.free";
 
 @interface BSSpeechTimerDataController ()
 
-@property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
-@property (nonatomic,strong,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
+
+@property (nonatomic,strong,readwrite) BSSpeechTimerLogic* speechTimerLogic;
+@property (nonatomic,strong,readwrite) BSSpeechHistoryLogic* speechHistoryLogic;
 
 
 @end
@@ -34,7 +43,6 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
 @implementation BSSpeechTimerDataController
 
 +(NSString*) filePackageName { return @"SpeechTimer.data"; }
-
 
 
 
@@ -106,66 +114,27 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     return _speechHistoryLogic;
 }
 
-#pragma mark - OS X Only
+#pragma mark State Restoration
 
-#if !TARGET_OS_IPHONE
+#if TARGET_OS_IPHONE
 
-
-#pragma mark Property Access
-
-@synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
-
--(BSSpeechTimerDisplayWindowController *)speechTimerDisplayWindowController
+- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    if (!_speechTimerDisplayWindowController) {
-    	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
-        ctrl.speechTimerLogic = self.speechTimerLogic;
-        _speechTimerDisplayWindowController  = ctrl;
-    }
-    return _speechTimerDisplayWindowController;
+    [coder encodeObject:self.speechTimerLogic forKey:@"speechTimerLogic"];
+    [coder encodeObject:self.speechHistoryLogic forKey:@"speechHistoryLogic"];
 }
 
-@synthesize speechTimerControlWindowController = _speechTimerControlWindowController;
-
--(BSSpeechTimerControlWindowController *)speechTimerControlWindowController
+- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    if (!_speechTimerControlWindowController) {
-    	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
-        ctrl.speechTimerLogic = self.speechTimerLogic;
-        _speechTimerControlWindowController = ctrl;
-    }
-    return _speechTimerControlWindowController;
+    self.speechTimerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
+    self.speechHistoryLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
+    
+    self.speechTimerLogic.managedObjectContext = self.managedObjectContext;
+    self.speechHistoryLogic.managedObjectContext = self.managedObjectContext;
 }
 
-@synthesize speechHistoryListWindowController = _speechHistoryListWindowController;
+#endif // TARGET_OS_IPHONE
 
--(BSSpeechHistoryListWindowControllerOSX *)speechHistoryListWindowController
-{
-    if (!_speechHistoryListWindowController) {
-    	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
-        ctrl.speechHistoryLogic = self.speechHistoryLogic;
-        _speechHistoryListWindowController = ctrl;
-    }
-    return _speechHistoryListWindowController;
-}
-
-
-@synthesize speechConfigWindowController = _speechConfigWindowController;
-
--(BSSpeechConfigWindowControllerOSX *)speechConfigWindowController
-{
-    if (!_speechConfigWindowController) {
-        _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
-        _speechConfigWindowController.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechConfigWindowController;
-}
-
-
-#endif //!TARGET_OS_IPHONE
 
 
 @end
-
-
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerDataController)

@@ -103,6 +103,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
+-(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
+{
+    _speechTimerLogic = speechTimerLogic;
+}
+
 #pragma mark Factories
 
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController

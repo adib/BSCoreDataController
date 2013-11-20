@@ -24,15 +24,16 @@
 @property (weak) IBOutlet NSMenuItem *speechHistoryMenuItem;
 @property (weak) IBOutlet NSMenuItem *speechTypesMenuItem;
 
-/*
-@property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
-@property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
-@property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
-@property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigViewController;
- */
 @property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
+
+@property (nonatomic,strong,readonly) BSSpeechTimerDataController* speechTimerDataController;
+
+@property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
+@property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
+@property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
+@property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigWindowController;
 
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
@@ -60,18 +61,12 @@
 - (void)showMainApplicationWindow
 {
     
-    /*
-    [self openDocumentsWithCompletionHandler:^(NSArray *openDocuments) {
-        BSSpeechTimerDocument* document = [openDocuments firstObject];
-        self.document = document;
-    }];
-     */
-    BSSpeechTimerDataController* ctrl = [BSSpeechTimerDataController defaultInstance];
+    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         BSDebugLog(@"Open success: %@",@(success));
         if(success) {
-            NSWindowController* timerDisplayWindowController = ctrl.speechTimerDisplayWindowController;
-            NSWindowController* timerControlWindowController = ctrl.speechTimerControlWindowController;
+            NSWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
+            NSWindowController* timerControlWindowController = self.speechTimerControlWindowController;
             
             NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
             NSWindow* timerControlWindow = timerControlWindowController.window;
@@ -135,48 +130,18 @@
 #pragma mark NSResponder
 
 #pragma mark Property Access
-/*
-@synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
 
--(BSSpeechTimerDisplayWindowController *)speechTimerDisplayWindowController
+@synthesize speechTimerDataController = _speechTimerDataController;
+
+-(BSSpeechTimerDataController*) speechTimerDataController
 {
-    if (!_speechTimerDisplayWindowController) {
-        _speechTimerDisplayWindowController = [BSSpeechTimerDisplayWindowController new];
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
     }
-    return _speechTimerDisplayWindowController;
+    return _speechTimerDataController;
 }
 
 
-@synthesize speechTimerControlWindowController = _speechTimerControlWindowController;
-
--(BSSpeechTimerControlWindowController *)speechTimerControlWindowController
-{
-    if (!_speechTimerControlWindowController) {
-        _speechTimerControlWindowController = [BSSpeechTimerControlWindowController new];
-    }
-    return _speechTimerControlWindowController;
-}
-
-@synthesize speechHistoryListWindowController = _speechHistoryListWindowController;
-
--(BSSpeechHistoryListWindowControllerOSX *)speechHistoryListWindowController
-{
-    if (!_speechHistoryListWindowController) {
-        _speechHistoryListWindowController = [BSSpeechHistoryListWindowControllerOSX new];
-    }
-    return _speechHistoryListWindowController;
-}
-
-@synthesize speechConfigViewController = _speechConfigViewController;
-
--(BSSpeechConfigWindowControllerOSX *)speechConfigViewController
-{
-    if (!_speechConfigViewController) {
-        _speechConfigViewController = [BSSpeechConfigWindowControllerOSX new];
-    }
-    return _speechConfigViewController;
-}
- */
 
 @synthesize speechTimerSettingsWindowController = _speechTimerSettingsWindowController;
 
@@ -187,6 +152,56 @@
     }
     return _speechTimerSettingsWindowController;
 }
+
+
+@synthesize speechTimerDisplayWindowController = _speechTimerDisplayWindowController;
+
+-(BSSpeechTimerDisplayWindowController *)speechTimerDisplayWindowController
+{
+    if (!_speechTimerDisplayWindowController) {
+    	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
+        ctrl.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
+        _speechTimerDisplayWindowController  = ctrl;
+    }
+    return _speechTimerDisplayWindowController;
+}
+
+@synthesize speechTimerControlWindowController = _speechTimerControlWindowController;
+
+-(BSSpeechTimerControlWindowController *)speechTimerControlWindowController
+{
+    if (!_speechTimerControlWindowController) {
+    	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
+        ctrl.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
+        _speechTimerControlWindowController = ctrl;
+    }
+    return _speechTimerControlWindowController;
+}
+
+@synthesize speechHistoryListWindowController = _speechHistoryListWindowController;
+
+-(BSSpeechHistoryListWindowControllerOSX *)speechHistoryListWindowController
+{
+    if (!_speechHistoryListWindowController) {
+    	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
+        ctrl.speechHistoryLogic = self.speechTimerDataController.speechHistoryLogic;
+        _speechHistoryListWindowController = ctrl;
+    }
+    return _speechHistoryListWindowController;
+}
+
+
+@synthesize speechConfigWindowController = _speechConfigWindowController;
+
+-(BSSpeechConfigWindowControllerOSX *)speechConfigWindowController
+{
+    if (!_speechConfigWindowController) {
+        _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
+        _speechConfigWindowController.managedObjectContext = self.speechTimerDataController.managedObjectContext;
+    }
+    return _speechConfigWindowController;
+}
+
 
 @synthesize applicationSupportFolderName = _applicationSupportFolderName;
 
@@ -212,22 +227,22 @@
 
 -(IBAction)showTimerControlsWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechTimerControlWindowController updatingMenuItem:self.timerControlsMenuItem];
+    [self actionSender:sender toggleWindowController:self.speechTimerControlWindowController updatingMenuItem:self.timerControlsMenuItem];
 }
 
 -(IBAction)showTimerDisplayWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechTimerDisplayWindowController updatingMenuItem:self.timerDisplayMenuItem];
+    [self actionSender:sender toggleWindowController:self.speechTimerDisplayWindowController updatingMenuItem:self.timerDisplayMenuItem];
 }
 
 -(IBAction)showSpeechHistoryWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechHistoryListWindowController updatingMenuItem:self.speechHistoryMenuItem];
+    [self actionSender:sender toggleWindowController:self.speechHistoryListWindowController updatingMenuItem:self.speechHistoryMenuItem];
 }
 
 -(IBAction)showSpeechTypesWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:[BSSpeechTimerDataController defaultInstance].speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
+    [self actionSender:sender toggleWindowController:self.speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
 }
 
 @end

@@ -6,7 +6,6 @@
 //
 //
 
-#import "SynthesizeSingleton.h"
 
 #import "BSCoreDataController.h"
 
@@ -19,22 +18,27 @@
 
 #endif
 
+@class BSSpeechTimerLogic;
+@class BSSpeechHistoryLogic;
+
 // ---
 
 @interface BSSpeechTimerDataController : BSCoreDataController
+#if TARGET_OS_IPHONE
+<UIStateRestoring>
+#endif
 
 
 #if !TARGET_OS_IPHONE
 
-@property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
-@property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
-@property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
-@property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigWindowController;
 
 
 #endif // !TARGET_OS_IPHONE
+
+@property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
+@property (nonatomic,strong,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
+
 @end
 
-DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerDataController)
 
 

@@ -7,3 +7,6 @@
 [submodule "Externals/BSManagedDocument"]
 	path = Externals/BSManagedDocument
 	url = https://github.com/adib/BSManagedDocument
+[submodule "Externals/BSCoreDataController"]
+	path = Externals/BSCoreDataController
+	url = https://github.com/adib/BSCoreDataController.git

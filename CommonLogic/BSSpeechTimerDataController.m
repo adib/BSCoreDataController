@@ -48,13 +48,20 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
 
 #pragma mark BSCoreDataController
 
-+(BOOL)usesUbiquitousStorage { return YES; }
++(BOOL)usesUbiquitousStorage
+{
+    // TODO: check user defaults if we're using iCloud
+    return YES;
+}
 
 
 -(BOOL)configurePersistentStoreCoordinatorForURL:(NSURL *)storeURL ofType:(NSString *)fileType modelConfiguration:(NSString *)configuration storeOptions:(NSDictionary *)storeOptions error:(NSError *__autoreleasing *)error
 {
     NSMutableDictionary* mutableOptions = [NSMutableDictionary dictionaryWithDictionary:storeOptions];
-    mutableOptions[NSPersistentStoreUbiquitousContentNameKey] = @"Default";
+    if ([[self class] usesUbiquitousStorage]) {
+        mutableOptions[NSPersistentStoreUbiquitousContentNameKey] = @"Default";
+        mutableOptions[NSPersistentStoreUbiquitousContainerIdentifierKey] = BSSpeechTimerCommonUbiquityContainerIdentifier;        
+    }
     mutableOptions[NSMigratePersistentStoresAutomaticallyOption] = @YES;
     mutableOptions[NSInferMappingModelAutomaticallyOption] = @YES;
     return [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:mutableOptions error:error];

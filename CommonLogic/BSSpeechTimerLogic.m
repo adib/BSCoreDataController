@@ -22,6 +22,8 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
 
+// the timer display doesn't need to know about import events because timers are not supposed to be shared.
+
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 
 @interface BSSpeechTimerLogic () <BSSpeechTimerMementoDelegate>

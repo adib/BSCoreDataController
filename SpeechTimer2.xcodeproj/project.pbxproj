@@ -1117,6 +1117,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0B90404177335D6002694E4 /* Build configuration list for PBXNativeTarget "SpeechTimer" */;
 			buildPhases = (
+				C0E16953183E52A700021E9F /* ShellScript */,
 				C0B903E7177335D6002694E4 /* Sources */,
 				C0B903E8177335D6002694E4 /* Frameworks */,
 				C0B903E9177335D6002694E4 /* Resources */,
@@ -1154,7 +1155,9 @@
 		C0B903BF1773347F002694E4 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				CLASSPREFIX = BS;
 				LastUpgradeCheck = 0500;
+				ORGANIZATIONNAME = "Basil Salad Software";
 				TargetAttributes = {
 					C0B903C81773349C002694E4 = {
 						DevelopmentTeam = F3VP86DSRS;
@@ -1339,6 +1342,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C0E16953183E52A700021E9F /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "env
+";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C0B903C51773349C002694E4 /* Sources */ = {
@@ -1597,6 +1617,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 1;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = "-ObjC";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -1608,6 +1629,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CURRENT_PROJECT_VERSION = 1;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				OTHER_LDFLAGS = "-ObjC";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				VERSIONING_SYSTEM = "apple-generic";

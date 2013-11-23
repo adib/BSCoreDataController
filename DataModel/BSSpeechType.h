@@ -5,6 +5,6 @@
 
 @interface BSSpeechType : _BSSpeechType {}
 // Custom logic goes here.
-+(NSMutableArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext;
++(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 +(NSArray*) defaultSortDescriptors;
 @end

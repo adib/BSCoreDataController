@@ -36,6 +36,7 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
 
 @property (nonatomic,strong,readwrite) BSSpeechTimerLogic* speechTimerLogic;
 @property (nonatomic,strong,readwrite) BSSpeechHistoryLogic* speechHistoryLogic;
+@property (nonatomic,strong,readwrite) BSSpeechConfigLogic* speechConfigLogic;
 
 
 @end
@@ -121,23 +122,52 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     return _speechHistoryLogic;
 }
 
+@synthesize speechConfigLogic = _speechConfigLogic;
+
+-(BSSpeechConfigLogic *)speechConfigLogic
+{
+    if (!_speechConfigLogic) {
+        _speechConfigLogic = [BSSpeechConfigLogic new];
+        _speechConfigLogic.managedObjectContext = self.managedObjectContext;
+    }
+    return _speechConfigLogic;
+}
+
 #pragma mark State Restoration
 
 #if TARGET_OS_IPHONE
 
 - (void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    [coder encodeObject:self.speechTimerLogic forKey:@"speechTimerLogic"];
-    [coder encodeObject:self.speechHistoryLogic forKey:@"speechHistoryLogic"];
+    if (_speechTimerLogic) {
+        [coder encodeObject:_speechTimerLogic forKey:@"speechTimerLogic"];
+    }
+    if (_speechConfigLogic) {
+        [coder encodeObject:_speechConfigLogic forKey:@"speechConfigLogic"];
+    }
+    if (_speechHistoryLogic) {
+        [coder encodeObject:_speechHistoryLogic forKey:@"speechHistoryLogic"];
+    }
 }
 
 - (void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    self.speechTimerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
-    self.speechHistoryLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
-    
-    self.speechTimerLogic.managedObjectContext = self.managedObjectContext;
-    self.speechHistoryLogic.managedObjectContext = self.managedObjectContext;
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    BSSpeechTimerLogic* timerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
+    if (timerLogic) {
+        timerLogic.managedObjectContext = objectContext;
+        _speechTimerLogic = timerLogic;
+    }
+    BSSpeechHistoryLogic* historyLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
+    if (historyLogic) {
+        historyLogic.managedObjectContext = objectContext;
+        _speechHistoryLogic = historyLogic;
+    }
+    BSSpeechConfigLogic* configLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
+    if (configLogic) {
+        configLogic.managedObjectContext = objectContext;
+        _speechConfigLogic = configLogic;
+    }
 }
 
 #endif // TARGET_OS_IPHONE

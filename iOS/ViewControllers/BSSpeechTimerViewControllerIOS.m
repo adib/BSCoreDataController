@@ -8,6 +8,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import "SpeechTimerConstants.h"
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
@@ -290,6 +291,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void) documentAvailable:(NSNotification*) notification
 {
     // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
 #pragma mark Timer Handlers

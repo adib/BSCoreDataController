@@ -10,6 +10,30 @@
 
 @implementation BSSpeechType
 
+
+-(void)awakeFromInsert
+{
+    [super awakeFromInsert];
+    
+    static NSArray* itemOrderSortDescriptors;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        itemOrderSortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"itemOrder" ascending:NO]];
+    });
+    
+    NSManagedObjectContext* context = self.managedObjectContext;
+    NSFetchRequest* fetch = [NSFetchRequest new];
+    fetch.entity = [[self class] entityInManagedObjectContext:context];
+    fetch.predicate = [NSPredicate predicateWithFormat:@"itemOrder != nil"];
+    fetch.fetchLimit  = 1;
+    fetch.sortDescriptors = itemOrderSortDescriptors;
+    BSSpeechType* highestItem = [[context executeFetchRequest:fetch error:nil] firstObject];
+    if (highestItem) {
+        self.primitiveItemOrderValue = highestItem.itemOrderValue + 1;
+    } else {
+        self.primitiveItemOrder = @(1);
+    }
+}
 // Custom logic goes here.
 
 +(NSArray*) defaultSortDescriptors
@@ -23,21 +47,12 @@
 }
 
 
-+(NSMutableArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext
++(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext
 {
     NSFetchRequest* fetch = [NSFetchRequest new];
     fetch.sortDescriptors = [[self class] defaultSortDescriptors];
     fetch.entity = [[self class] entityInManagedObjectContext:objectContext];
     NSArray* objects = [objectContext executeFetchRequest:fetch error:nil];
-    if (objects) {
-        NSMutableArray* result = [NSMutableArray arrayWithCapacity:objects.count];
-        // renumber
-        [objects enumerateObjectsUsingBlock:^(BSSpeechType* obj, NSUInteger idx, BOOL *stop) {
-            obj.itemOrder = @(idx);
-            [result addObject:obj];
-        }];
-        return result;
-    }
-    return nil;
+    return objects;
 }
 @end

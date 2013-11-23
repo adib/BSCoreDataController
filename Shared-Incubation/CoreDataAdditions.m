@@ -148,20 +148,27 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
 -(NSMutableArray*) existingObjectsOfClass:(Class) objClass inCollection:(id<NSFastEnumeration>) objCollection
 {
     NSMutableArray* result = nil;
-    for (NSManagedObject* obj in objCollection) {
-        if ([obj isKindOfClass:objClass]) {
-            NSManagedObject* existingObj;
-            if (obj.managedObjectContext != self) {
-                existingObj = [self existingObjectWithID:[obj objectID] error:nil];
+    for (id obj in objCollection) {
+        NSManagedObject* existingObj = nil;
+        if([obj isKindOfClass:[NSManagedObjectID class]]) {
+            NSManagedObject* managedObject = [self existingObjectWithID:obj error:nil];
+            if ([managedObject isKindOfClass:objClass]) {
+                existingObj = managedObject;
+            }
+        } else if ([obj isKindOfClass:objClass]) {
+            NSManagedObject* managedObject = obj;
+            if (managedObject.managedObjectContext != self) {
+                existingObj = [self existingObjectWithID:[managedObject objectID] error:nil];
             } else {
-                existingObj = obj;
+                existingObj = managedObject;
             }
-            if (existingObj) {
-                if (!result) {
-                    result = [NSMutableArray arrayWithCapacity:[(id) objCollection count]];
-                }
-                [result addObject:obj];
+        }
+        
+        if (existingObj) {
+            if (!result) {
+                result = [(id)objCollection respondsToSelector:@selector(count)] ?  [NSMutableArray arrayWithCapacity:[(id) objCollection count]] : [NSMutableArray new];
             }
+            [result addObject:obj];
         }
     }
     return result;

@@ -43,7 +43,6 @@ NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettin
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 @interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
-@property (nonatomic) BOOL restoringApplicationState;
 @property (nonatomic,strong) UIManagedDocument* document;
 // hosts windows that are not in the primary screen.
 @property (nonatomic,strong) NSMutableArray* externalWindows;
@@ -203,7 +202,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         _speechTimerViewController.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
         _speechTimerViewController.delegate = self;
         _speechTimerViewController.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
-        
     }
     return _speechTimerViewController;
 }
@@ -247,7 +245,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
         _speechConfigViewController.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
         _speechConfigViewController.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
-        _speechConfigViewController.speechConfigLogic = [BSSpeechConfigLogic defaultInstance];
+        _speechConfigViewController.speechConfigLogic = self.speechTimerDataController.speechConfigLogic;
     }
     return _speechConfigViewController;
 }
@@ -334,41 +332,23 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    // TODO: move state restoration of the logic classes to the data controller.
-    /*
-    [UIApplication registerObjectForStateRestoration:[BSSpeechTimerLogic defaultInstance] restorationIdentifier:@"defaultSpeechTimerLogic"];
-    [UIApplication registerObjectForStateRestoration:[BSSpeechHistoryLogic defaultInstance] restorationIdentifier:@"defaultSpeechHistoryLogic"];
-    [UIApplication registerObjectForStateRestoration:[BSSpeechConfigLogic defaultInstance] restorationIdentifier:@"defaultSpeechConfigLogic"];
-     */
-    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
-    //[UIApplication registerObjectForStateRestoration:ctrl restorationIdentifier:@"defaultSpeechTimerDataController"];
-    [UIApplication registerObjectForStateRestoration:ctrl.speechTimerLogic restorationIdentifier:@"defaultSpeechTimerLogic"];
-    [UIApplication registerObjectForStateRestoration:ctrl.speechHistoryLogic restorationIdentifier:@"defaultSpeechHistoryLogic"];
-
-    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
-    
-    [ctrl openWithCompletionHandler:^(BOOL success) {
-        if (success) {
-            /*
-             NSManagedObjectContext* managedObjectContext = ctrl.managedObjectContext;
-            [BSSpeechHistoryLogic defaultInstance].managedObjectContext = managedObjectContext;
-            [BSSpeechTimerLogic defaultInstance].managedObjectContext = managedObjectContext;
-            [BSSpeechConfigLogic defaultInstance].managedObjectContext = managedObjectContext;
-             */
-            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:ctrl];
-        } else {
-            // TODO: signal error
-        }
-    }];
-    [self setupUserInterface];
     return YES;
 }
 
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    BSSpeechTimerLogic* timerLogic = self.speechTimerDataController.speechTimerLogic;
-    [timerLogic refreshDisplays];
+    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
+    [ctrl openWithCompletionHandler:^(BOOL success) {
+        if (success) {
+            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:ctrl];
+        } else {
+            // TODO: signal error
+        }
+    }];
+    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
+    [self setupUserInterface];
+
     return YES;
 }
 
@@ -408,14 +388,29 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
-    // [[BSSpeechTimerLogic defaultInstance] decodeRestorableStateWithCoder:coder];
-    self.restoringApplicationState = YES;
-    return self.restoringApplicationState;
+    // check if the bundle IDs differ. if it is, don't restore state.
+    NSBundle* mainBundle = [NSBundle mainBundle];
+    NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
+    NSString* savedBundleVersion = [coder decodeObjectForKey:BSAppBuildNumberRestorationKey];
+    BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
+    if (shouldRestore) {
+        _speechTimerDataController = [coder decodeObjectForKey:@"defaultSpeechTimerDataController"];
+        _mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
+    }
+    
+    return shouldRestore;
 }
 
 - (void)application:(UIApplication *)application willEncodeRestorableStateWithCoder:(NSCoder *)coder
 {
-
+    NSBundle* mainBundle = [NSBundle mainBundle];
+    NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
+    if (bundleVersion) {
+        [coder encodeObject:bundleVersion forKey:BSAppBuildNumberRestorationKey];
+    }
+    
+    [coder encodeObject:self.speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
+    [coder encodeObject:self.mainTabBarController forKey:@"mainTabBarController"];
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder

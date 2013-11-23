@@ -6,7 +6,9 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "CoreDataAdditions.h"
 #import "SpeechTimerConstants.h"
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechConfigViewControllerIOS.h"
 #import "BSSpeechType.h"
@@ -20,6 +22,13 @@
 @end
 
 @implementation BSSpeechConfigViewControllerIOS
+
+
+-(void) reloadData
+{
+    _speechTypes = nil;
+    [self.tableView reloadData];
+}
 
 +(NSString*) speechTypeCellIdentifier
 {
@@ -61,10 +70,26 @@
 
 -(void) documentAvailable:(NSNotification*) notification
 {
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.speechConfigLogic = ctrl.speechConfigLogic;
+    [self reloadData];
+}
+
+
+-(void) didMergeFromUbiquituousContentChanges:(NSNotification*) notification
+{
     NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
-    if (objectContext) {
-        self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
-        [self.tableView reloadData];
+    if ([notification.object managedObjectContext] != objectContext) {
+        return;
+    }
+    NSDictionary* userInfo = notification.userInfo;
+    NSArray* insertedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSInsertedObjectsKey]];
+    NSArray* deletedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSDeletedObjectsKey]];
+    NSArray* updatedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSUpdatedObjectsKey]];
+    
+    // just reload everything
+    if (insertedSpeechTypes || deletedSpeechTypes || updatedSpeechTypes) {
+        [self reloadData];
     }
 }
 
@@ -74,6 +99,13 @@
 {
     return [self initWithStyle:UITableViewStylePlain];
 }
+
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
 
 - (void)viewDidLoad
 {
@@ -92,11 +124,6 @@
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
-    NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
-    BSDebugLog(@"managed object context: %@",objectContext);
-    if (objectContext) {
-        self.speechTypes = [BSSpeechType listInManagedObjectContext:objectContext];
-    }
     
     UIBarButtonItem* addButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(handleAddSpeechType:)];
     self.navigationItem.leftBarButtonItem = self.editButtonItem;
@@ -104,6 +131,7 @@
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+    [nc addObserver:self selector:@selector(didMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -143,12 +171,16 @@
 {
     [super encodeRestorableStateWithCoder:coder];
     [coder encodeObject:self.speechConfigLogic forKey:@"speechConfigLogic"];
+    
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    self.speechConfigLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
+    BSSpeechConfigLogic* speechConfigLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
+    if (speechConfigLogic) {
+        self.speechConfigLogic = speechConfigLogic;
+    }
 }
 
 #pragma mark NSObject
@@ -161,6 +193,22 @@
     ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
 }*/
+
+
+#pragma mark Property Access
+
+@synthesize speechTypes = _speechTypes;
+
+-(NSMutableArray *)speechTypes
+{
+    if (!_speechTypes) {
+        NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
+        if (objectContext) {
+            _speechTypes = [[BSSpeechType listInManagedObjectContext:objectContext] mutableCopy];
+        }
+    }
+    return _speechTypes;
+}
 
 #pragma mark - Table View Delegate
 

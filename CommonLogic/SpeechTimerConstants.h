@@ -19,3 +19,5 @@ NSString* BSMobileStoreURLString();
 NSString* BSAppMailReferralURLString();
 
 extern NSString* const BSAppStoreURLString;
+
+extern NSString* const BSAppBuildNumberRestorationKey;

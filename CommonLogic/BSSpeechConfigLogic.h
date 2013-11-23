@@ -25,4 +25,3 @@
 
 @end
 
-DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechConfigLogic)

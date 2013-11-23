@@ -20,6 +20,7 @@
 
 @class BSSpeechTimerLogic;
 @class BSSpeechHistoryLogic;
+@class BSSpeechConfigLogic;
 
 // ---
 
@@ -37,6 +38,7 @@
 
 @property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
 @property (nonatomic,strong,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
+@property (nonatomic,strong,readonly) BSSpeechConfigLogic* speechConfigLogic;
 
 @end
 

@@ -29,4 +29,3 @@
 
 @end
 
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechConfigLogic)

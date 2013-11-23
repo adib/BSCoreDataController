@@ -14,6 +14,8 @@ NSString* const BSSpeechTimerPrefKeyTimeMarkAlert = @"BSSpeechTimerPrefKeyAlertR
 NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";
 NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"BSSpeechTimerPrefKeyAlertLiftToFlag";
 
+NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationKey";
+
 NSString* const BSAppDisplayName = @"BSAppDisplayName";
 
 // TODO: update this URL to Speech Timer Free
@@ -62,4 +64,5 @@ NSString* BSAppMailReferralURLString()
     });
     return str;
 }
+
 

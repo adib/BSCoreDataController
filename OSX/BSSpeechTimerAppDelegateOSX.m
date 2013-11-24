@@ -9,6 +9,7 @@
 #import "AppKitAdditions.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSUserInterfaceDefaults.h"
+#import "BSSpeechConfigLogic.h"
 
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -60,11 +61,11 @@
 // hockeyApp wants this
 - (void)showMainApplicationWindow
 {
-    
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         BSDebugLog(@"Open success: %@",@(success));
         if(success) {
+            [ctrl.speechConfigLogic setupSpeechTypes];
             NSWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
             NSWindowController* timerControlWindowController = self.speechTimerControlWindowController;
             

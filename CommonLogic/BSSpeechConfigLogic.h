@@ -19,9 +19,17 @@
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
+-(void) setupSpeechTypes;
+
+
 #if TARGET_OS_IPHONE
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
 #endif // TARGET_OS_IPHONE
 
 @end
 
+
+extern NSString* const BSSpeechConfigLogicReloadSpeechTypesNotification;
+extern NSString* const BSSpeechConfigLogicInsertedSpeechTypesKey;
+extern NSString* const BSSpeechConfigLogicUpdatedSpeechTypesKey;
+extern NSString* const BSSpeechConfigLogicDeletedSpeechTypesKey;

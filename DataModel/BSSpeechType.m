@@ -8,7 +8,9 @@
 @end
 
 
-@implementation BSSpeechType
+@implementation BSSpeechType {
+    NSDate* _lastUpdateDate;
+}
 
 
 -(void)awakeFromInsert
@@ -33,7 +35,31 @@
     } else {
         self.primitiveItemOrder = @(1);
     }
+    self.primitiveCreateDate = [NSDate date];
 }
+
+
+-(void)willSave
+{
+    [super willSave];
+    if ([self isUpdated] && ![self isDeleted]) {
+        // new records will always have updated date to nil.
+        if (![_lastUpdateDate isEqualToDate:self.updateDate]) {
+            if (!_lastUpdateDate) {
+                _lastUpdateDate = [NSDate date];
+            }
+            self.updateDate = _lastUpdateDate;
+        }
+    }
+}
+
+-(void)didSave
+{
+    [super didSave];
+    // reset last update variable for the next save cycle.
+    _lastUpdateDate = nil;
+}
+
 // Custom logic goes here.
 
 +(NSArray*) defaultSortDescriptors

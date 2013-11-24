@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="3389" systemVersion="12E55" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="3401" systemVersion="13A603" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
     <entity name="ManagedObject" representedClassName="BSManagedObject" syncable="YES">
         <attribute name="extensiblePropertiesData" optional="YES" attributeType="Binary" syncable="YES"/>
         <attribute name="ticdsSyncID" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
@@ -40,7 +40,9 @@
         <attribute name="timeMarkYellow" optional="YES" attributeType="Double" syncable="YES"/>
     </entity>
     <entity name="SpeechType" representedClassName="BSSpeechType" parentEntity="SpeechTimerModel" syncable="YES">
+        <attribute name="createDate" optional="YES" attributeType="Date" syncable="YES"/>
         <attribute name="itemOrder" optional="YES" attributeType="Float" indexed="YES" syncable="YES"/>
+        <attribute name="updateDate" optional="YES" attributeType="Date" syncable="YES"/>
     </entity>
     <elements>
         <element name="ManagedObject" positionX="0" positionY="0" width="0" height="0"/>

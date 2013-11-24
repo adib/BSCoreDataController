@@ -76,21 +76,13 @@
 }
 
 
--(void) didMergeFromUbiquituousContentChanges:(NSNotification*) notification
+
+-(void) reloadSpeechTypes:(NSNotification*) notification
 {
-    NSManagedObjectContext* objectContext = self.speechConfigLogic.managedObjectContext;
-    if ([notification.object managedObjectContext] != objectContext) {
+    if (notification.object != self.speechConfigLogic) {
         return;
     }
-    NSDictionary* userInfo = notification.userInfo;
-    NSArray* insertedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSInsertedObjectsKey]];
-    NSArray* deletedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSDeletedObjectsKey]];
-    NSArray* updatedSpeechTypes = [objectContext existingObjectsOfClass:[BSSpeechType class] inCollection:userInfo[NSUpdatedObjectsKey]];
-    
-    // just reload everything
-    if (insertedSpeechTypes || deletedSpeechTypes || updatedSpeechTypes) {
-        [self reloadData];
-    }
+    [self reloadData];
 }
 
 #pragma mark UITableViewController
@@ -117,8 +109,6 @@
 
     // tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     
-    
-
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
  
@@ -131,7 +121,7 @@
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
-    [nc addObserver:self selector:@selector(didMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
+    [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -184,15 +174,6 @@
 }
 
 #pragma mark NSObject
-
-/*
-+(instancetype) new
-{
-    BSSpeechConfigViewControllerIOS* ctrl = [[self alloc] init];
-    ctrl.restorationClass = self;
-    ctrl.restorationIdentifier = NSStringFromClass(self);
-    return ctrl;
-}*/
 
 
 #pragma mark Property Access

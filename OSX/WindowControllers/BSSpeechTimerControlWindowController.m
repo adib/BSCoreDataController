@@ -12,6 +12,7 @@
 #import "AppKitAdditions.h"
 
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechConfigLogic.h"
 #import "BSLookupTextField.h"
 #import "BSSpeechType.h"
 
@@ -326,6 +327,15 @@
 }
 
 
+-(void) reloadSpeechTypes:(NSNotification*) notification
+{
+    NSManagedObjectContext* managedObjectContext = self.speechTimerLogic.managedObjectContext;
+    if ([notification.object managedObjectContext] != managedObjectContext) {
+        return;
+    }
+    // TODO: reload speech types combo box
+}
+
 #pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
@@ -441,6 +451,9 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
+        
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
     }
     return self;
 }

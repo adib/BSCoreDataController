@@ -5,7 +5,9 @@
 #import "BSSpeechTimerModel.h"
 
 extern const struct BSSpeechTypeAttributes {
+	__unsafe_unretained NSString *createDate;
 	__unsafe_unretained NSString *itemOrder;
+	__unsafe_unretained NSString *updateDate;
 } BSSpeechTypeAttributes;
 
 extern const struct BSSpeechTypeRelationships {
@@ -13,6 +15,8 @@ extern const struct BSSpeechTypeRelationships {
 
 extern const struct BSSpeechTypeFetchedProperties {
 } BSSpeechTypeFetchedProperties;
+
+
 
 
 
@@ -25,6 +29,16 @@ extern const struct BSSpeechTypeFetchedProperties {
 + (NSString*)entityName;
 + (NSEntityDescription*)entityInManagedObjectContext:(NSManagedObjectContext*)moc_;
 - (BSSpeechTypeID*)objectID;
+
+
+
+
+
+@property (nonatomic, strong) NSDate* createDate;
+
+
+
+//- (BOOL)validateCreateDate:(id*)value_ error:(NSError**)error_;
 
 
 
@@ -44,6 +58,16 @@ extern const struct BSSpeechTypeFetchedProperties {
 
 
 
+@property (nonatomic, strong) NSDate* updateDate;
+
+
+
+//- (BOOL)validateUpdateDate:(id*)value_ error:(NSError**)error_;
+
+
+
+
+
 
 @end
 
@@ -54,11 +78,23 @@ extern const struct BSSpeechTypeFetchedProperties {
 @interface _BSSpeechType (CoreDataGeneratedPrimitiveAccessors)
 
 
+- (NSDate*)primitiveCreateDate;
+- (void)setPrimitiveCreateDate:(NSDate*)value;
+
+
+
+
 - (NSNumber*)primitiveItemOrder;
 - (void)setPrimitiveItemOrder:(NSNumber*)value;
 
 - (float)primitiveItemOrderValue;
 - (void)setPrimitiveItemOrderValue:(float)value_;
+
+
+
+
+- (NSDate*)primitiveUpdateDate;
+- (void)setPrimitiveUpdateDate:(NSDate*)value;
 
 
 

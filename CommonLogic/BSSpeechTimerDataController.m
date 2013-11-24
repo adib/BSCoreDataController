@@ -68,36 +68,6 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     return [super configurePersistentStoreCoordinatorForURL:storeURL ofType:fileType modelConfiguration:configuration storeOptions:mutableOptions error:error];
 }
 
--(void) setupInitialDataInManagedObjectContext:(NSManagedObjectContext *)objectContext
-{
-    // TODO: check iCloud's Key-Value store and check that the file isn't empty.
-    NSURL* filePath = [[NSBundle mainBundle] URLForResource:@"Preload" withExtension:@"plist"];
-    NSDictionary* preloadDict = [NSDictionary dictionaryWithContentsOfURL:filePath];
-    NSDictionary* entities = preloadDict[@"entities"];
-    [entities enumerateKeysAndObjectsUsingBlock:^(NSString* entityName, NSDictionary* entitySpec, BOOL *stop) {
-        Class entityClass = NSClassFromString([[NSEntityDescription entityForName:entityName inManagedObjectContext:objectContext] managedObjectClassName]);
-        NSString* matchKey = entitySpec[@"matchKeyName"];
-        NSArray* recordArray = entitySpec[@"values"];
-        for (NSDictionary* entityRecord in recordArray) {
-            if(matchKey) {
-                id matchValue = entityRecord[matchKey];
-                if (matchValue) {
-                    NSManagedObject* existingObj = [entityClass objectWithKeyPath:matchKey equalsToObject:matchValue inManagedObjectContext:objectContext];
-                    if(existingObj) {
-                        continue; // already exists, don't pre-populate
-                    }
-                }
-            }
-            
-            NSManagedObject* obj = [NSEntityDescription insertNewObjectForEntityForName:entityName inManagedObjectContext:objectContext];
-            [entityRecord enumerateKeysAndObjectsUsingBlock:^(NSString* attribute, id value, BOOL *stop) {
-                [obj setValue:value forKey:attribute];
-            }];
-        }
-    }];
-}
-
-
 #pragma mark Property Access
 
 @synthesize speechTimerLogic = _speechTimerLogic;

@@ -341,6 +341,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {
+            [ctrl.speechConfigLogic setupSpeechTypes];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:ctrl];
         } else {
             // TODO: signal error

@@ -4,7 +4,9 @@
 #import "_BSSpeechType.h"
 
 const struct BSSpeechTypeAttributes BSSpeechTypeAttributes = {
+	.createDate = @"createDate",
 	.itemOrder = @"itemOrder",
+	.updateDate = @"updateDate",
 };
 
 const struct BSSpeechTypeRelationships BSSpeechTypeRelationships = {
@@ -51,6 +53,13 @@ const struct BSSpeechTypeFetchedProperties BSSpeechTypeFetchedProperties = {
 
 
 
+@dynamic createDate;
+
+
+
+
+
+
 @dynamic itemOrder;
 
 
@@ -72,6 +81,13 @@ const struct BSSpeechTypeFetchedProperties BSSpeechTypeFetchedProperties = {
 - (void)setPrimitiveItemOrderValue:(float)value_ {
 	[self setPrimitiveItemOrder:[NSNumber numberWithFloat:value_]];
 }
+
+
+
+
+
+@dynamic updateDate;
+
 
 
 

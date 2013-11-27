@@ -16,10 +16,9 @@
 #import "BSSpeechTypeEditViewControllerIOS.h"
 
 @interface BSSpeechConfigViewControllerIOS ()
-
     @property (nonatomic,strong) NSIndexPath* editingIndexPath;
-
 @end
+
 
 @implementation BSSpeechConfigViewControllerIOS
 
@@ -35,10 +34,12 @@
     return @"speechTypeCell";
 }
 
+
 +(NSString*) addItemCellIdentifier
 {
     return @"addItemCell";
 }
+
 
 -(void) showShowSpeechTypeEditForModel:(BSSpeechType*) model animated:(BOOL) animated
 {
@@ -63,8 +64,8 @@
         [tableView insertRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationNone];
         self.editingIndexPath = indexPath;
     } afterDelay:0.5f];
-
 }
+
 
 #pragma mark Notification Handlers
 
@@ -123,6 +124,7 @@
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
     [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
 }
+
 
 - (void)didReceiveMemoryWarning
 {
@@ -190,6 +192,7 @@
     }
     return _speechTypes;
 }
+
 
 #pragma mark - Table View Delegate
 

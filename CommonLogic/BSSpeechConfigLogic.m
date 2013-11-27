@@ -173,7 +173,6 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
 -(void) didMergeFromUbiquituousContentChanges:(NSNotification*) notification
 {
     NSManagedObjectContext* managedObjectContext = self.managedObjectContext;
-    // NSInsertedObjectsKey
     if ([notification.object managedObjectContext] != managedObjectContext) {
         return;
     }

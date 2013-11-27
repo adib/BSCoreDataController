@@ -8,7 +8,7 @@
 
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
-
+#import "BSSpeechConfigLogic.h"
 #import "BSSpeechType.h"
 
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
@@ -121,6 +121,17 @@
     }
 }
 
+#pragma mark Notification Handlers
+
+-(void) reloadSpeechTypes:(NSNotification*) notification
+{
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+        return;
+    }
+    _speechTypeList = nil;
+    [self.speechTypePicker reloadAllComponents];
+}
+
 #pragma mark UIViewController
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -188,6 +199,9 @@
     [super viewDidLoad];
     [self updateSpeechTypePickerSelectionAnimated:NO];
 	// Do any additional setup after loading the view.
+    
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -226,6 +240,7 @@
 -(void)dealloc
 {
     self.addressBook = NULL;
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 #pragma mark Property Access

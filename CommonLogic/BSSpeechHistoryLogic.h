@@ -53,4 +53,4 @@
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechHistoryLogic)
 
-extern NSString *const BSSpeechHistoryLogicTimerAddedNotification;
+extern NSString *const BSSpeechHistoryLogicReloadHistoryNotification;

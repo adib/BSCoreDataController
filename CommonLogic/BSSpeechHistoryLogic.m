@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "CoreDataAdditions.h"
 #import "BSCoreDataController.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic.h"
@@ -27,9 +28,10 @@
 
 @end
 
+
 @implementation BSSpeechHistoryLogic
 
-- (void) notifyTimerAdded
+- (void) notifyReload
 {
     if (!self.addNotificationsEnabled) {
         return;
@@ -37,12 +39,13 @@
     
 	NSNotificationQueue* queue = [NSNotificationQueue defaultQueue];
 	[queue
-	 enqueueNotification:[NSNotification notificationWithName:BSSpeechHistoryLogicTimerAddedNotification object:self userInfo:nil]
+	 enqueueNotification:[NSNotification notificationWithName:BSSpeechHistoryLogicReloadHistoryNotification object:self userInfo:nil]
 	 postingStyle:NSPostWhenIdle
 	 coalesceMask:NSNotificationCoalescingOnName|NSNotificationCoalescingOnSender
 	 forModes:nil
 	 ];
 }
+
 
 #if TARGET_OS_IPHONE
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex
@@ -62,7 +65,9 @@
 }
 #endif
 
+
 #if TARGET_OS_IPHONE
+
 -(void) reloadData
 {
     NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:self.managedObjectContext];
@@ -110,9 +115,10 @@
 		[dailySpeechHistory addObject:bucket];
 	}
 	[bucket addObject:item];
-	[self notifyTimerAdded];
+	[self notifyReload];
 }
 #endif
+
 
 -(void) deleteAllHistoryItems
 {
@@ -215,6 +221,7 @@
     if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
+    // TODO: remove this if not needed.
 }
 
 
@@ -223,6 +230,7 @@
     if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
+    [self notifyReload];
 }
 
 
@@ -233,24 +241,18 @@
         return;
     }
     NSDictionary* userInfo = notification.userInfo;
-    for (NSManagedObject* obj in userInfo[NSDeletedObjectsKey]) {
-        if ([obj isKindOfClass:[BSSpeechTimerModel class]]) {
-            NSManagedObjectID* objID = obj.objectID;
-            BSSpeechTimerModel* timerModel = [objectContext existingObjectWithID:objID error:nil];
-            if (timerModel) {
-                // TODO: remove speech timer model. This is only applicable for iOS
-            }
+    
+    NSArray* insertedObjects  = [objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSInsertedObjectsKey]];
+    for (BSSpeechLog* obj in insertedObjects) {
+        if (obj.completedValue) {
+            [self notifyReload];
+            return;
         }
     }
     
-    for (NSManagedObject* obj in userInfo[NSInsertedObjectsKey]) {
-        if ([obj isKindOfClass:[BSSpeechTimerModel class]]) {
-            NSManagedObjectID* objID = obj.objectID;
-            BSSpeechTimerModel* timerModel = [objectContext existingObjectWithID:objID error:nil];
-            if (timerModel) {
-                // TODO: add speech timer model. This is only applicable for iOS
-            }
-        }
+    if ([objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSDeletedObjectsKey]]) {
+        [self notifyReload];
+        return;
     }
 }
 
@@ -297,6 +299,7 @@
 
 #endif // TARGET_OS_IPHONE
 
+
 #pragma mark State Restoration
 
 #if TARGET_OS_IPHONE
@@ -312,6 +315,7 @@
 }
 
 #endif // TARGET_OS_IPHONE
+
 
 #pragma mark NSObject
 
@@ -340,6 +344,6 @@
 
 
 //
-NSString* const BSSpeechHistoryLogicTimerAddedNotification = @"BSSpeechHistoryLogicTimerAddedNotification";
+NSString* const BSSpeechHistoryLogicReloadHistoryNotification = @"BSSpeechHistoryLogicTimerAddedNotification";
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechHistoryLogic)

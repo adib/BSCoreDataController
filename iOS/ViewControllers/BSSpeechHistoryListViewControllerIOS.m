@@ -60,7 +60,7 @@ enum {
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicTimerAddedNotification object:self.speechHistoryLogic];
+    [nc addObserver:self selector:@selector(timerAdded:) name:BSSpeechHistoryLogicReloadHistoryNotification object:self.speechHistoryLogic];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
 }
 

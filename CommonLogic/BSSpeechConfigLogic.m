@@ -222,7 +222,7 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
             [self setupSpeechTypes];
             [self cleanupSpeechTypes];
             break;
-        case NSPersistentStoreUbiquitousTransitionTypeInitialImportCompleted:
+        default:
             [self cleanupSpeechTypes];
             break;
     }

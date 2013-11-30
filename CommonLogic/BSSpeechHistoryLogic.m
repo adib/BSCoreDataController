@@ -9,6 +9,7 @@
 #import "CoreDataAdditions.h"
 #import "BSCoreDataController.h"
 #import "BSSpeechLog.h"
+#import "BSSpeechTimerLogic.h"
 #import "BSSpeechHistoryLogic.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechHistoryReport.h"
@@ -17,26 +18,43 @@
 
 @interface BSSpeechHistoryLogic ()
 
-@property (nonatomic) BOOL addNotificationsEnabled;
 
-#if TARGET_OS_IPHONE
 @property (nonatomic,strong,readonly) NSMutableArray* dailySpeechHistory;
 @property (nonatomic,strong,readonly) NSMutableArray* historyLabels;
-#endif
 
 @property (nonatomic,strong,readonly) NSDateFormatter* historyLabelDateFormatter;
 
 @end
 
 
-@implementation BSSpeechHistoryLogic
+@implementation BSSpeechHistoryLogic {
+    BOOL _loaded;
+}
 
-- (void) notifyReload
+
+-(BOOL) loadData
 {
-    if (!self.addNotificationsEnabled) {
-        return;
+    if (_loaded) {
+        return _loaded;
+    }
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    if (!objectContext) {
+        return _loaded;
     }
     
+    NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:objectContext];
+    if (speechLog.count > 0) {
+        for (BSSpeechTimerModel* model in speechLog) {
+            [self addSpeechTimer:model];
+        }
+        _loaded = YES;
+    }
+    
+    return _loaded;
+}
+
+- (void) notifyReload
+{    
 	NSNotificationQueue* queue = [NSNotificationQueue defaultQueue];
 	[queue
 	 enqueueNotification:[NSNotification notificationWithName:BSSpeechHistoryLogicReloadHistoryNotification object:self userInfo:nil]
@@ -47,7 +65,6 @@
 }
 
 
-#if TARGET_OS_IPHONE
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex
 {
     NSDate* dateTitle = [self objectInHistoryLabelsAtIndex:historyIndex];
@@ -63,18 +80,16 @@
         return [self.historyLabelDateFormatter stringFromDate:dateTitle];
     }
 }
-#endif
 
 
-#if TARGET_OS_IPHONE
-
--(void) reloadData
+-(void) clearData
 {
-    NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:self.managedObjectContext];
-    for (BSSpeechTimerModel* model in speechLog) {
-        [self addSpeechTimer:model];
-    }
+    _historyLabels = nil;
+    _dailySpeechHistory = nil;
+    _loaded  = NO;
+    [self notifyReload];
 }
+
 
 -(void) addSpeechTimer:(BSSpeechTimerModel*) model
 {
@@ -114,10 +129,22 @@
 		[historyLabels addObject:bucketLabel];
 		[dailySpeechHistory addObject:bucket];
 	}
-	[bucket addObject:item];
-	[self notifyReload];
+
+    NSUInteger __block insertIndex = bucket.count;
+    NSDate* startTime = model.startTime;
+    [bucket enumerateObjectsUsingBlock:^(BSSpeechLog* obj, NSUInteger idx, BOOL *stop) {
+        if (obj == item) {
+            insertIndex = NSNotFound; // don't insert
+            *stop = YES;
+        } else if ([startTime compare:obj.startTime] != NSOrderedDescending) {
+            insertIndex = idx;
+            *stop = YES;
+        }
+    }];
+    if (insertIndex != NSNotFound) {
+        [bucket insertObject:item atIndex:insertIndex];
+    }
 }
-#endif
 
 
 -(void) deleteAllHistoryItems
@@ -140,34 +167,37 @@
 }
 
 
-#if TARGET_OS_IPHONE
 - (NSUInteger) countOfHistoryLabels
 {
+    [self loadData];
 	return self.historyLabels.count;
 }
 
 - (NSDate*) objectInHistoryLabelsAtIndex:(NSUInteger) index
 {
+    [self loadData];
 	return [self.historyLabels objectAtIndex:index];
 }
 
 
 - (NSUInteger) countOfSpeechTimersAtHistoryIndex:(NSUInteger) historyLabelIndex
 {
+    [self loadData];
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] count];
 }
 
 
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex
 {
+    [self loadData];
 	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
 }   
 
-#endif // TARGET_OS_IPHONE
 
 
 -(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler
 {
+    [self loadData];
 #if TARGET_OS_IPHONE
     NSMutableArray* itemsID = [NSMutableArray new];
     for (NSArray* buckets in self.dailySpeechHistory) {
@@ -206,7 +236,6 @@
 
 #pragma mark Notification Handlers
 
-#if TARGET_OS_IPHONE
 
 -(void) documentAvailable:(NSNotification*) notification
 {
@@ -230,14 +259,14 @@
     if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
-    [self notifyReload];
+    [self clearData];
 }
 
 
 -(void) coreDataControllerDidMergeFromUbiquituousContentChanges:(NSNotification*) notification
 {
     NSManagedObjectContext* objectContext = self.managedObjectContext;
-    if ([notification.object managedObjectContext] != objectContext) {
+    if (!objectContext || [notification.object managedObjectContext] != objectContext) {
         return;
     }
     NSDictionary* userInfo = notification.userInfo;
@@ -245,18 +274,29 @@
     NSArray* insertedObjects  = [objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSInsertedObjectsKey]];
     for (BSSpeechLog* obj in insertedObjects) {
         if (obj.completedValue) {
-            [self notifyReload];
+            [self clearData];
             return;
         }
     }
     
     if ([objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSDeletedObjectsKey]]) {
-        [self notifyReload];
+        [self clearData];
         return;
     }
 }
 
-#endif
+-(void) speechLogAdded:(NSNotification*) notification
+{
+    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+        return;
+    }
+    BSSpeechLog* speechLog = notification.userInfo[BSSpeechLogKey];
+    if (speechLog) {
+        [self addSpeechTimer:speechLog];
+        [self notifyReload];
+    }
+}
+
 
 
 #pragma mark Property Access
@@ -266,10 +306,8 @@
 
 -(NSMutableArray *)historyLabels
 {
-    if (!_historyLabels && self.managedObjectContext) {
+    if (!_historyLabels) {
         _historyLabels = [NSMutableArray new];
-        [self reloadData];
-        self.addNotificationsEnabled = YES;
     }
     return _historyLabels;
 }
@@ -292,7 +330,6 @@
     if (!_historyLabelDateFormatter) {
         _historyLabelDateFormatter = [NSDateFormatter new];
         _historyLabelDateFormatter.dateStyle = NSDateFormatterMediumStyle;
-
     }
     return _historyLabelDateFormatter;
 }
@@ -323,14 +360,13 @@
 {
     if((self = [super init])) {
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-#if TARGET_OS_IPHONE
         [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
         
         [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
         [nc addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
         [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+        [nc addObserver:self selector:@selector(speechLogAdded:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
 
-#endif // TARGET_OS_IPHONE
 
     }
     return self;

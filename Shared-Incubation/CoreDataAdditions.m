@@ -145,15 +145,23 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
 }
 
 
+// TODO: create unit test for this.
+
 -(NSMutableArray*) existingObjectsOfClass:(Class) objClass inCollection:(id<NSFastEnumeration>) objCollection
 {
+    NSEntityDescription* entity = [objClass entityInManagedObjectContext:self];
+    if (!entity) {
+        return nil;
+    }
     NSMutableArray* result = nil;
     for (id obj in objCollection) {
         NSManagedObject* existingObj = nil;
         if([obj isKindOfClass:[NSManagedObjectID class]]) {
-            NSManagedObject* managedObject = [self existingObjectWithID:obj error:nil];
-            if ([managedObject isKindOfClass:objClass]) {
-                existingObj = managedObject;
+            if ([entity isEqual:[obj entity]]) {
+                NSManagedObject* managedObject = [self existingObjectWithID:obj error:nil];
+                if (managedObject) {
+                    existingObj = managedObject;
+                }
             }
         } else if ([obj isKindOfClass:objClass]) {
             NSManagedObject* managedObject = obj;
@@ -168,7 +176,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
             if (!result) {
                 result = [(id)objCollection respondsToSelector:@selector(count)] ?  [NSMutableArray arrayWithCapacity:[(id) objCollection count]] : [NSMutableArray new];
             }
-            [result addObject:obj];
+            [result addObject:existingObj];
         }
     }
     return result;

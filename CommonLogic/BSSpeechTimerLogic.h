@@ -89,11 +89,12 @@ extern NSString* const BSSpeechTimerLogicUpdateButtonTextsNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimeMarkNotification;
 extern NSString* const BSSpeechTimerLogicUpdateTimerLightsTextNotification;
 
+extern NSString* const BSSpeechTimerLogicSpeechLogAddedNotification;
+
 extern NSString* const BSSpeechTimerShowFlagNotification;
 
 extern NSString* const BSSpeechTimerLogicCurrentTimeMarkKey;
 extern NSString* const BSSpeechTimerLogicPreviousTimeMarkKey;
-
 
 extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 //extern NSString* const BSSpeechTimerLogicSpeechTypeTextKey;
@@ -101,4 +102,5 @@ extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 //extern NSString* const BSSpeechTimerLogicDisplayTimeKey;
 //extern NSString* const BSSpeechTimerLogicShowTimeSeparatorKey;
 //extern NSString* const BSSpeechTimerLogicProgressValueKey;
+
 

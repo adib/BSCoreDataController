@@ -222,7 +222,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
         _speechHistoryListViewController.title = NSLocalizedString(@"Speech History",@"Tab Bar Item");
         _speechHistoryListViewController.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
-        _speechHistoryListViewController.speechHistoryLogic = [BSSpeechHistoryLogic defaultInstance];
+        _speechHistoryListViewController.speechHistoryLogic = self.speechTimerDataController.speechHistoryLogic;
     }
     return _speechHistoryListViewController;
 }

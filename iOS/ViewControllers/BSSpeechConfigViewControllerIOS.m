@@ -217,6 +217,13 @@
 	} else {
         // This will give the user visual feedback that the cell was selected but fade out to indicate that no
         // action is taken.
+#ifndef NDEBUG
+        NSArray* speechTypes = self.speechTypes;
+        if (row < speechTypes.count) {
+            BSSpeechType* model = speechTypes[row];
+            BSDebugLog(@"selected: %@",model);
+        }
+#endif
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
 	}
 }

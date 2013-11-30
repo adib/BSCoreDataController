@@ -5,6 +5,8 @@
 #include "BSUserInterfaceDefaults.h"
 #endif
 
+NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
+
 @interface BSSpeechLog ()
 
 // Private interface goes here.

@@ -8,7 +8,6 @@
 
 #import <Foundation/Foundation.h>
 
-#import "SynthesizeSingleton.h"
 // ---
 @class BSSpeechTimerModel;
 @class BSSpeechHistoryReport;
@@ -26,7 +25,6 @@
 
 
 #if TARGET_OS_IPHONE
--(void) reloadData;
 -(void) addSpeechTimer:(BSSpeechTimerModel*) model;
 -(NSUInteger) countOfHistoryLabels;
 #endif
@@ -51,6 +49,5 @@
 
 @end
 
-DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechHistoryLogic)
 
 extern NSString *const BSSpeechHistoryLogicReloadHistoryNotification;

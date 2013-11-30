@@ -16,3 +16,5 @@
 
 #endif
 @end
+
+extern NSString* const BSSpeechLogKey;

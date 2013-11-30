@@ -25,6 +25,8 @@
 // the timer display doesn't need to know about import events because timers are not supposed to be shared.
 
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
+NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLogicSpeechLogAddedNotification";
+
 
 @interface BSSpeechTimerLogic () <BSSpeechTimerMementoDelegate>
 
@@ -166,13 +168,12 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 {
     // TODO
 	//[speechHistory addSpeechTimer:memento.timerModel];
-    BSSpeechTimerMemento* memento = self.memento;
+    //BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* model = self.speechLog;
     model.completed = @YES;
     
-#if TARGET_OS_IPHONE
-    [[BSSpeechHistoryLogic defaultInstance] addSpeechTimer:model];
-#endif
+    NSDictionary* userInfo = @{BSSpeechLogKey : model};
+    [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicSpeechLogAddedNotification object:self userInfo:userInfo];
 }
 
 

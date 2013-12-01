@@ -24,14 +24,22 @@
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 #import "BSTimeIntervalFormatter.h"
 
-@interface BSSpeechTimerControlWindowController ()<NSWindowDelegate,NSControlTextEditingDelegate,NSTextFieldDelegate>
+@interface BSSpeechTimerControlWindowController ()<NSWindowDelegate,NSControlTextEditingDelegate,NSTextFieldDelegate,NSComboBoxDelegate,NSComboBoxDataSource>
 
 
 @property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
 @property (nonatomic,readonly,strong) NSTextField* oratorNameTextField;
 
+@property (nonatomic,readonly,strong) NSComboBox* oratorNameComboBox;
+
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
+
+// TODO: reinstate the pop-up button
 @property (nonatomic,readonly,strong) NSPopUpButton* speechTypePopUpButton;
+
+// TODO: remove speech type combo box.
+@property (nonatomic,readonly,strong) NSComboBox* speechTypeComboBox;
+
 
 @property (nonatomic,readonly,strong) NSTextField* timerBlinkTimeLabel;
 @property (nonatomic,readonly,strong) NSProgressIndicator* timerProgressIndicator;
@@ -126,7 +134,7 @@
         return;
     }
     self.oratorNameLookupInProgress = YES;
-    NSString* searchString = [self.oratorNameTextField.stringValue copy];
+    NSString* searchString = [self.oratorNameComboBox.stringValue copy];
     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
         ABSearchElement* (^searchElementForToken)() = ^(NSString* token){
             ABSearchElement* firstNameLookup = [ABPerson searchElementForProperty:kABFirstNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
@@ -203,6 +211,8 @@
                     [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];
                     [self.oratorNameFieldEditor complete:nil];
                     //[self.oratorNameTextField complete:nil];
+                    NSComboBox* oratorNameComboBox = self.oratorNameComboBox;
+                    [oratorNameComboBox reloadData];
                 }
             }];
         } else {
@@ -210,14 +220,13 @@
                 self.oratorNameLookupInProgress = NO;
             }];
         }
-        
     }];
 }
 
 
 -(void) updateOratorSuggestions:(NSTimer*) timer
 {
-    NSTextField* oratorNameTextField = self.oratorNameTextField;
+    NSTextField* oratorNameTextField = self.oratorNameComboBox;
     NSString* newText = oratorNameTextField.stringValue;
     if (![self.previousOratorText isEqualToString:newText]) {
         self.selectedOratorRecordID = nil;
@@ -356,16 +365,19 @@
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         NSProgressIndicator* timerProgressIndicator = self.timerProgressIndicator;
         NSTextField* oratorNameLabel = self.oratorNameLabel;
-        NSTextField* oratorNameTextField = self.oratorNameTextField;
+        //NSTextField* oratorNameTextField = self.oratorNameTextField;
+        NSComboBox* oratorNameComboBox = self.oratorNameComboBox;
+
         NSTextField* speechTypeLabel = self.speechTypeLabel;
-        NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
+        //NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
+        NSComboBox* speechTypeComboBox = self.speechTypeComboBox;
         NSTextField* timerBlinkTimeLabel = self.timerBlinkTimeLabel;
         
         NSButton* startButton = self.startButton;
         NSButton* stopButton = self.stopButton;
         NSButton* flagButton = self.flagButton;
         
-        [oratorNameTextField setFocusRingType:NSFocusRingTypeExterior];
+        [oratorNameComboBox setFocusRingType:NSFocusRingTypeExterior];
 
         [view addSubview:timerIndicatorGreenLabel];
         [view addSubview:timerIndicatorYellowLabel];
@@ -376,10 +388,11 @@
         [view addSubview:timerBlinkTimeLabel];
         
         [view addSubview:oratorNameLabel];
-        [view addSubview:oratorNameTextField];
+        [view addSubview:oratorNameComboBox];
         
         [view addSubview:speechTypeLabel];
-        [view addSubview:speechTypePopUpButton];
+        //[view addSubview:speechTypePopUpButton];
+        [view addSubview:speechTypeComboBox];
         
         [view addSubview:startButton];
         [view addSubview:stopButton];
@@ -388,14 +401,14 @@
         // TODO: check why keyboard navigation doesn't work with this even when next key view outlets are set.
         // maybe because it's a panel window and panels doesn't usually becomes key.
         /*
-        oratorNameTextField.nextKeyView = speechTypePopUpButton;
+        oratorNameComboBox.nextKeyView = speechTypePopUpButton;
         speechTypePopUpButton.nextKeyView = startButton;
         startButton.nextKeyView = stopButton;
         stopButton.nextKeyView = flagButton;
          */
         
         
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypePopUpButton,oratorNameLabel,oratorNameTextField,startButton,stopButton,flagButton);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypeComboBox,oratorNameLabel,oratorNameComboBox,startButton,stopButton,flagButton);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
             if (obj != view && [obj isKindOfClass:[NSView class]]) {
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -419,9 +432,9 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[timerProgressIndicator]-[timerBlinkTimeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameTextField]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypePopUpButton]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[startButton]-[stopButton]-defaultHorizontalSeparatorMetric-[flagButton]-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -442,13 +455,13 @@
 
         // progress bar
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerBlinkTimeLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressIndicator attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameTextField attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:20]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameComboBox attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:20]];
         
         // button rows at bottom
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameComboBox]-[speechTypeLabel]-0-[speechTypeComboBox]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
         
@@ -505,6 +518,21 @@
     return _oratorNameTextField;
 }
 
+@synthesize oratorNameComboBox = _oratorNameComboBox;
+
+-(NSComboBox *)oratorNameComboBox
+{
+    if (!_oratorNameComboBox) {
+        _oratorNameComboBox = [[NSComboBox alloc] initWithFrame:NSZeroRect];
+        // initialize usesDataSource _first_ before setting dataSource.
+        _oratorNameComboBox.usesDataSource = YES;
+        _oratorNameComboBox.delegate = self;
+        _oratorNameComboBox.dataSource = self;
+    }
+    return _oratorNameComboBox;
+}
+
+
 @synthesize speechTypeLabel = _speechTypeLabel;
 
 -(NSTextField *)speechTypeLabel
@@ -516,6 +544,8 @@
     return _speechTypeLabel;
 }
 
+// TODO: remove the popup button
+
 @synthesize speechTypePopUpButton = _speechTypePopUpButton;
 
 -(NSPopUpButton *)speechTypePopUpButton
@@ -526,6 +556,19 @@
     }
     return _speechTypePopUpButton;
 }
+
+
+@synthesize speechTypeComboBox = _speechTypeComboBox;
+
+-(NSComboBox *)speechTypeComboBox
+{
+    if (!_speechTypeComboBox) {
+        _speechTypeComboBox = [[NSComboBox alloc] initWithFrame:NSZeroRect];
+        
+    }
+    return _speechTypeComboBox;
+}
+
 
 @synthesize timerBlinkTimeLabel = _timerBlinkTimeLabel;
 
@@ -614,7 +657,7 @@
 - (void)controlTextDidBeginEditing:(NSNotification *)aNotification
 {
     id sender = aNotification.object;
-    if (sender == self.oratorNameTextField) {
+    if (sender == self.oratorNameComboBox) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSTimer* updateTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"oratorNameCompletionDelayInterval"] doubleValue] target:self selector:@selector(updateOratorSuggestions:) userInfo:nil repeats:YES];
         if ([updateTimer respondsToSelector:@selector(setTolerance:)]) {
@@ -633,8 +676,8 @@
 - (void)controlTextDidEndEditing:(NSNotification *)aNotification
 {
     id sender = aNotification.object;
-    if (sender == self.oratorNameTextField) {
-        self.selectedOratorName = self.oratorNameTextField.stringValue;
+    if (sender == self.oratorNameComboBox) {
+        self.selectedOratorName = self.oratorNameComboBox.stringValue;
         self.oratorNameFieldEditor = nil;
         [self updateOratorName];
     }
@@ -656,6 +699,45 @@
 
 #pragma mark NSWindowDelegate
 
+
+#pragma mark NSComboBoxDataSource
+
+- (NSInteger)numberOfItemsInComboBox:(NSComboBox *)aComboBox
+{
+    if (aComboBox == self.oratorNameComboBox) {
+        return self.oratorNamesCompletion.count;
+    }
+    return 0;
+}
+
+- (id)comboBox:(NSComboBox *)aComboBox objectValueForItemAtIndex:(NSInteger)index
+{
+    if (aComboBox == self.oratorNameComboBox) {
+        if (index >= 0) {
+            return self.oratorNamesCompletion[index];
+        }
+    }
+    return @NO;
+}
+
+#pragma mark NSComboBoxDelegate
+
+- (void)comboBoxSelectionDidChange:(NSNotification *)notification
+{
+    NSComboBox* aComboBox = notification.object;
+    if (aComboBox == self.oratorNameComboBox) {
+        // TODO
+    }
+}
+
+- (void)comboBoxWillPopUp:(NSNotification *)notification
+{
+    NSComboBox* aComboBox = notification.object;
+    if (aComboBox == self.oratorNameComboBox) {
+        // TODO
+        //[aComboBox reloadData];
+    }    
+}
 
 #pragma mark Action Handlers
 

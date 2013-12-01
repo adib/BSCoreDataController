@@ -381,7 +381,6 @@
         NSButton* stopButton = self.stopButton;
         NSButton* flagButton = self.flagButton;
         
-        [oratorNameTextField setFocusRingType:NSFocusRingTypeExterior];
         oratorNameTextField.nextKeyView = speechTypeComboBox;
 
         [view addSubview:timerIndicatorGreenLabel];
@@ -519,6 +518,7 @@
     if (!_oratorNameTextField) {
         _oratorNameTextField = [[NSTextField alloc] initWithFrame:NSZeroRect];
         _oratorNameTextField.delegate = self;
+        [_oratorNameTextField setFocusRingType:NSFocusRingTypeExterior];
     }
     return _oratorNameTextField;
 }

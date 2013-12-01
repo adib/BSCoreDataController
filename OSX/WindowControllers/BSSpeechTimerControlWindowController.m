@@ -39,7 +39,7 @@
 @property (nonatomic,readonly,strong) NSPopUpButton* speechTypePopUpButton;
 
 // TODO: remove speech type combo box.
-@property (nonatomic,readonly,strong) NSComboBox* speechTypeComboBox;
+//@property (nonatomic,readonly,strong) NSComboBox* speechTypeComboBox;
 
 
 @property (nonatomic,readonly,strong) NSTextField* timerBlinkTimeLabel;
@@ -346,7 +346,7 @@
     if ([notification.object managedObjectContext] != managedObjectContext) {
         return;
     }
-    // TODO: reload speech types combo box
+    [self loadSpeechTypesSelection];
 }
 
 #pragma mark NSWindowController
@@ -370,18 +370,14 @@
         NSProgressIndicator* timerProgressIndicator = self.timerProgressIndicator;
         NSTextField* oratorNameLabel = self.oratorNameLabel;
         NSTextField* oratorNameTextField = self.oratorNameTextField;
-        //NSComboBox* oratorNameComboBox = self.oratorNameComboBox;
 
         NSTextField* speechTypeLabel = self.speechTypeLabel;
-        //NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
-        NSComboBox* speechTypeComboBox = self.speechTypeComboBox;
+        NSPopUpButton* speechTypePopUpButton = self.speechTypePopUpButton;
         NSTextField* timerBlinkTimeLabel = self.timerBlinkTimeLabel;
         
         NSButton* startButton = self.startButton;
         NSButton* stopButton = self.stopButton;
         NSButton* flagButton = self.flagButton;
-        
-        oratorNameTextField.nextKeyView = speechTypeComboBox;
 
         [view addSubview:timerIndicatorGreenLabel];
         [view addSubview:timerIndicatorYellowLabel];
@@ -395,24 +391,15 @@
         [view addSubview:oratorNameTextField];
         
         [view addSubview:speechTypeLabel];
-        //[view addSubview:speechTypePopUpButton];
-        [view addSubview:speechTypeComboBox];
+        [view addSubview:speechTypePopUpButton];
         
         [view addSubview:startButton];
         [view addSubview:stopButton];
         [view addSubview:flagButton];
         
-        // TODO: check why keyboard navigation doesn't work with this even when next key view outlets are set.
-        // maybe because it's a panel window and panels doesn't usually becomes key.
-        /*
-        oratorNameComboBox.nextKeyView = speechTypePopUpButton;
-        speechTypePopUpButton.nextKeyView = startButton;
-        startButton.nextKeyView = stopButton;
-        stopButton.nextKeyView = flagButton;
-         */
+        // If keyboard navigation doesn't work, check in System Preferences, Keyboard, Shortcuts, and make sure that Tab moves focus between all controls.
         
-        
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypeComboBox,oratorNameLabel,oratorNameTextField,startButton,stopButton,flagButton);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timerProgressIndicator,timerBlinkTimeLabel,speechTypeLabel,speechTypePopUpButton,oratorNameLabel,oratorNameTextField,startButton,stopButton,flagButton);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
             if (obj != view && [obj isKindOfClass:[NSView class]]) {
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -438,7 +425,7 @@
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[oratorNameTextField]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeLabel]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypeComboBox]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-defaultHorizontalMarginMetric-[speechTypePopUpButton]-defaultHorizontalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[startButton]-[stopButton]-defaultHorizontalSeparatorMetric-[flagButton]-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -465,7 +452,7 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:flagButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypeComboBox]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
         // ---
         
@@ -489,13 +476,6 @@
 
 #pragma mark NSWindowController
 
--(void)setDocument:(NSDocument *)document
-{
-    [super setDocument:document];
-    if (document) {
-        [self loadSpeechTypesSelection];
-    }
-}
 
 #pragma mark Property Access
 
@@ -558,18 +538,6 @@
         
     }
     return _speechTypePopUpButton;
-}
-
-
-@synthesize speechTypeComboBox = _speechTypeComboBox;
-
--(NSComboBox *)speechTypeComboBox
-{
-    if (!_speechTypeComboBox) {
-        _speechTypeComboBox = [[NSComboBox alloc] initWithFrame:NSZeroRect];
-        
-    }
-    return _speechTypeComboBox;
 }
 
 

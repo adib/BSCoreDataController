@@ -198,6 +198,7 @@
 		C0D3EE8B178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */; };
 		C0D41649182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
+		C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */; };
 		C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */; };
 		C0E16950183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
 		C0E16951183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
@@ -496,6 +497,8 @@
 		C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeCellViewIOS.m; sourceTree = "<group>"; };
 		C0D41647182F730C006B73BD /* BSSpeechTimerDataController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDataController.h; sourceTree = "<group>"; };
 		C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDataController.m; sourceTree = "<group>"; };
+		C0D7DF4C184B35B4004E3D68 /* BSOratorNameTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOratorNameTextView.h; sourceTree = "<group>"; };
+		C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOratorNameTextView.m; sourceTree = "<group>"; };
 		C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/usr/lib/libicucore.dylib; sourceTree = DEVELOPER_DIR; };
 		C0E1694E183E457300021E9F /* BSCoreDataController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSCoreDataController.h; path = BSCoreDataController/BSCoreDataController.h; sourceTree = "<group>"; };
 		C0E1694F183E457300021E9F /* BSCoreDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSCoreDataController.m; path = BSCoreDataController/BSCoreDataController.m; sourceTree = "<group>"; };
@@ -937,6 +940,8 @@
 			children = (
 				C091227A17CE3DA100D4BE75 /* BSDisplayTextField.h */,
 				C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */,
+				C0D7DF4C184B35B4004E3D68 /* BSOratorNameTextView.h */,
+				C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1432,6 +1437,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */,
 				C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */,
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,

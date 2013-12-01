@@ -32,6 +32,12 @@
     return dict;
 }
 
+
+-(NSManagedObjectContext*) managedObjectContext
+{
+    return self.speechTimerLogic.managedObjectContext;
+}
+
 #pragma mark Factories
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel
@@ -195,6 +201,7 @@
 {
     
 }
+
 
 #pragma mark NSObject
 

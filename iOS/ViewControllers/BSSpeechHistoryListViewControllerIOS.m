@@ -241,7 +241,6 @@ enum {
         [mailComposer addAttachmentData:report.reportCSV mimeType:@"text/csv" fileName:@"speech_history.csv"];
         [mailComposer setToRecipients:report.mailRecipients];
         [self presentViewController:mailComposer animated:YES completion:nil];
-
     }];
 }
 

@@ -5,6 +5,9 @@
 //  Created by Sasmito Adibowo on 20-06-13.
 //
 //
+
+#import <Crashlytics/Crashlytics.h>
+
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
@@ -338,6 +341,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
+    
+    
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {

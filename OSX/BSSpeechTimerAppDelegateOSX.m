@@ -5,6 +5,8 @@
 //  Created by Sasmito Adibowo on 20-06-13.
 //
 //
+#import <Crashlytics/Crashlytics.h>
+
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
 #import "BSSpeechTimerDataController.h"
@@ -136,6 +138,8 @@
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
+    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
+
     // Insert code here to initialize your application
     // [self.speechTimerDisplayWindowController showWindow:nil];
     //[self.speechTimerControlWindowController showWindow:nil];

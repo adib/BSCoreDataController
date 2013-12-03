@@ -36,6 +36,7 @@
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigWindowController;
 
+@property (nonatomic,strong,readonly) NSMapTable* windowToMenuItemMap;
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
@@ -55,6 +56,7 @@
         [ctrl showWindow:sender];
         [menuItem setState:NSOnState];
     }
+    [self.windowToMenuItemMap setObject:menuItem forKey:window];
 }
 
 
@@ -99,6 +101,17 @@
     }];
 }
 
+#pragma mark Notification Handlers
+
+-(void) windowWillClose:(NSNotification*) notification
+{
+    NSWindow* window = notification.object;
+    NSMenuItem* menuItem = [self.windowToMenuItemMap objectForKey:window];
+    if (menuItem) {
+        [menuItem setState:NSOffState];
+    }
+}
+
 #pragma mark NSObject
 
 +(void)initialize
@@ -106,6 +119,11 @@
     if (self == [BSSpeechTimerAppDelegateOSX class]) {
         
     }
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 #pragma mark NSApplicationDelegate
@@ -126,6 +144,10 @@
     [self.speechConfigViewController showWindow:nil];
      */
     self.launchInfo = aNotification.userInfo;
+    
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(windowWillClose:) name:NSWindowWillCloseNotification object:nil];
+    
     [self showMainApplicationWindow];
 }
 
@@ -218,6 +240,15 @@
 	return _applicationSupportFolderName;
 }
 
+@synthesize windowToMenuItemMap = _windowToMenuItemMap;
+
+-(NSMapTable *)windowToMenuItemMap
+{
+    if (!_windowToMenuItemMap) {
+        _windowToMenuItemMap = [NSMapTable weakToWeakObjectsMapTable];
+    }
+    return _windowToMenuItemMap;
+}
 
 #pragma mark Action Handlers
 

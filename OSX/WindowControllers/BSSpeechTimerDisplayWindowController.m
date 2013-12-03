@@ -39,9 +39,6 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     [super updateTimerLightsText:notification];
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    BSSpeechType* speechType = timerLogic.speechType;
-    //self.speechTypeLabel.stringValue = BSNotNilString(speechType.speechTypeName);
 }
 
 -(void) updateButtonTexts:(NSNotification*) notification

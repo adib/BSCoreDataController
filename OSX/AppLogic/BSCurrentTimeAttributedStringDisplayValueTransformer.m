@@ -37,31 +37,26 @@
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     BSSpeechTimeMark mark = [timerModel currentTimeMark];
     NSMutableDictionary* attributes = [NSMutableDictionary new];
-    const CGFloat fontSize = 13;
 	switch (mark) {
         case BSSpeechTimeMarkNone:
         case BSSpeechTimeMarkStarted:
             // none
             break;
 		case BSSpeechTimeMarkRed:
-            //attributes[NSFontAttributeName] = [NSFont boldSystemFontOfSize:fontSize];
 			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorRedTextColor"];
 			attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorRedBackgroundColor"];
 			break;
 		case BSSpeechTimeMarkGreen:
-            //attributes[NSFontAttributeName] = [NSFont boldSystemFontOfSize:fontSize];
 			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorGreenTextColor"];
             attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorGreenBackgroundColor"];
 			break;
 		case BSSpeechTimeMarkYellow:
-            //attributes[NSFontAttributeName] = [NSFont boldSystemFontOfSize:fontSize];
 			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorYellowTextColor"];
             attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorYellowBackgroundColor"];
 			break;
         case BSSpeechTimeMarkBlink:
         case BSSpeechTimeMarkStop:
             // invert
-            //attributes[NSFontAttributeName] = [NSFont boldSystemFontOfSize:fontSize];
 			attributes[NSForegroundColorAttributeName] =  [NSColor textBackgroundColor];
             attributes[NSBackgroundColorAttributeName] =  [NSColor textColor];
             break;

@@ -34,13 +34,7 @@
 @property (nonatomic,readonly,strong) NSTextView* oratorNameTextView;
 
 @property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
-
-// TODO: reinstate the pop-up button
 @property (nonatomic,readonly,strong) NSPopUpButton* speechTypePopUpButton;
-
-// TODO: remove speech type combo box.
-//@property (nonatomic,readonly,strong) NSComboBox* speechTypeComboBox;
-
 
 @property (nonatomic,readonly,strong) NSTextField* timerBlinkTimeLabel;
 @property (nonatomic,readonly,strong) NSProgressIndicator* timerProgressIndicator;
@@ -50,7 +44,6 @@
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
 
-//@property (nonatomic) BOOL oratorNameDoingCompletion;
 @property (nonatomic,strong) NSArray* oratorNamesCompletion;
 @property (nonatomic,strong) NSMutableDictionary* oratorNamesCompletionToAddressBookID;
 
@@ -105,8 +98,6 @@
     };
     for (BSSpeechType* speechType in lst) {
         NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
-        //NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:BSNotNilString(speechType.speechTypeName) action:@selector(selectSpeechType:) keyEquivalent:@""];
-
         menuItem.target = self;
         menuItem.representedObject = speechType;
         [menuItem bind:@"title" toObject:speechType withKeyPath:@"speechTypeName" options:menuBindingOptions];
@@ -297,7 +288,6 @@
         }
     }
     return NO;
-
 }
 
 #pragma mark Factory Methods
@@ -321,23 +311,22 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     [super updateTimerLightsText:notification];
-    //self.timerBlinkTimeLabel.stringValue = BSNotNilString(self.speechTimerLogic.speechType.timeMarkBlinkLabel);
     self.timerProgressIndicator.indeterminate = NO;
 }
+
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     // superclass implenetation is empty.
-    //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
     [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
 }
 
+
 -(void) updateTimerDisplay:(NSNotification*) notification
 {
     [super updateTimerDisplay:notification];
-    // TODO: update progress view.
     self.timerProgressIndicator.doubleValue = self.speechTimerLogic.currentProgress;
 }
 
@@ -586,11 +575,9 @@
 -(NSButton *)startButton
 {
     if (!_startButton) {
-    
         _startButton = [self newActionButton];
         _startButton.target = self;
         _startButton.action = @selector(greenButtonPressed:);
-        
         // coloring the button using CIMonochromeFilter doesn't work well with gray buttons – only shows tint color when clicked
         _startButton.title = NSLocalizedString(@"Start", @"Start Button");
     }
@@ -730,11 +717,9 @@
 -(void) selectSpeechType:(id) sender
 {
     BSSpeechType* selected = BSDiveRepresentedObject(sender, [BSSpeechType class]);
-    //BSDebugLog(@"%@ %@ %@",NSStringFromSelector(_cmd),sender,selected);
     if (selected) {
         self.speechTimerLogic.speechType = selected;
     }
-    
 }
 
 

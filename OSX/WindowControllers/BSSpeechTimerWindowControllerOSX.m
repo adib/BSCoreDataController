@@ -218,9 +218,6 @@
     self = [super initWithWindow:window];
     if (self) {
         // Initialization code here.
-        
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-        
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self
                selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
@@ -305,11 +302,6 @@
         
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         if (_speechTimerLogic) {
-            /*
-            [self.timerIndicatorGreenLabel unbind:@"displayedTime"];
-            [self.timerIndicatorYellowLabel unbind:@"displayedTime"];
-            [self.timerIndicatorRedLabel unbind:@"displayedTime"];
-            */
             [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
@@ -321,18 +313,6 @@
         [self didChangeValueForKey:@"speechTimerLogic"];
 
         if (speechTimerLogic) {
-            /*
-            static NSDictionary* labelBindingOptions;
-            static dispatch_once_t onceToken;
-            dispatch_once(&onceToken, ^{
-                labelBindingOptions = @{NSAllowsNullArgumentBindingOption: @YES};
-            });
-
-            [self.timerIndicatorGreenLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkGreen" options:labelBindingOptions];
-            [self.timerIndicatorYellowLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkYellow" options:labelBindingOptions];
-            [self.timerIndicatorRedLabel bind:@"displayedTime" toObject:speechTimerLogic withKeyPath:@"speechType.timeMarkRed" options:labelBindingOptions];
-             */
-
             [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];

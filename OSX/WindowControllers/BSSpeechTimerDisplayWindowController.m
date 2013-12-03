@@ -46,10 +46,10 @@
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
-    // superclass implenetation is empty.
+    // superclass implementation is empty.
     BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
     if (speechLog) {
-        //self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+        self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
     }
 }
 

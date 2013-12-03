@@ -65,7 +65,9 @@
 @end
 
 
-@implementation BSSpeechTimerControlWindowController
+@implementation BSSpeechTimerControlWindowController {
+    BOOL _didPostWindowInitialization;
+}
 
 
 +(NSCharacterSet*) nameSeparatorCharacterSet
@@ -476,6 +478,16 @@
 
 #pragma mark NSWindowController
 
+
+-(NSWindow*) window
+{
+    NSWindow* window = [super window];
+    if (window && !_didPostWindowInitialization) {
+        [self loadSpeechTypesSelection];
+        _didPostWindowInitialization = YES;
+    }
+    return window;
+}
 
 #pragma mark Property Access
 

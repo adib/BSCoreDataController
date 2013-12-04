@@ -1385,7 +1385,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "# ./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
 		};
 		C033AFD8184E2F080023E313 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;

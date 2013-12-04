@@ -341,8 +341,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+#ifdef NDEBUG
+    // only start in release mode
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
-    
+#endif
     
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {

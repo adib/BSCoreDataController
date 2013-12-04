@@ -138,7 +138,9 @@
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
+#ifdef NDEBUG
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
+#endif
 
     // Insert code here to initialize your application
     // [self.speechTimerDisplayWindowController showWindow:nil];

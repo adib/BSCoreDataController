@@ -621,11 +621,11 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         BSSpeechLog* speechLog = memento.speechLog;
         if (!speechLog) {
             speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
+            memento.speechLog = speechLog;
             BSSpeechType* selectedSpeechType = memento.speechType;
             if (selectedSpeechType) {
                 [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
             }
-            memento.speechLog = speechLog;
         }
         return speechLog;
     } else {

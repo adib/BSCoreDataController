@@ -9,7 +9,7 @@
 #import "FoundationAdditions.h"
 #import "BSTimeIntervalView.h"
 
-#import "BSSpeechType.h"
+#import "BSSpeechLog.h"
 
 #import "BSDisplayTextField.h"
 #import "BSSpeechTimerWindowControllerOSX.h"
@@ -20,7 +20,9 @@
 #import "SpeechTimerConstants.h"
 
 
-@implementation BSSpeechTimerWindowControllerOSX
+@implementation BSSpeechTimerWindowControllerOSX {
+    BOOL _didPostWindowInitialization;
+}
 
 +(NSDictionary*) labelBindingOptions
 {
@@ -36,6 +38,11 @@
 -(NSManagedObjectContext*) managedObjectContext
 {
     return self.speechTimerLogic.managedObjectContext;
+}
+
+-(void) loadData
+{
+    [self updateTimerLightsText:nil];
 }
 
 #pragma mark Factories
@@ -93,13 +100,12 @@
 
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
-    /*
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    BSSpeechType* speechType = timerLogic.speechType;
-    self.timerIndicatorGreenLabel.displayedTime = speechType.timeMarkGreenValue;
-    self.timerIndicatorYellowLabel.displayedTime = speechType.timeMarkYellowValue;
-    self.timerIndicatorRedLabel.displayedTime = speechType.timeMarkRedValue;
-     */
+    BSSpeechLog* obj = timerLogic.speechLog;
+    self.timerIndicatorGreenLabel.displayedTime = obj.timeMarkGreenValue;
+    self.timerIndicatorYellowLabel.displayedTime = obj.timeMarkYellowValue;
+    self.timerIndicatorRedLabel.displayedTime = obj.timeMarkRedValue;
+    
     /*
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
@@ -226,6 +232,17 @@
     return self;
 }
 
+
+-(NSWindow*) window
+{
+    NSWindow* window = [super window];
+    if (window && !_didPostWindowInitialization) {
+        [self loadData];
+        _didPostWindowInitialization = YES;
+    }
+    return window;
+}
+
 #pragma mark Property Access
 
 @synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
@@ -236,7 +253,6 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timerIndicatorGreenLabel = [self newTimerIndicatorLabel];
         _timerIndicatorGreenLabel.textColor = params[@"timerIndicatorGreenTextColor"];
-        [_timerIndicatorGreenLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkGreen" options:[[self class]labelBindingOptions]];
         
         CALayer* layer = _timerIndicatorGreenLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
@@ -255,7 +271,6 @@
 
         _timerIndicatorYellowLabel = [self newTimerIndicatorLabel];
         _timerIndicatorYellowLabel.textColor = params[@"timerIndicatorYellowTextColor"];
-        [_timerIndicatorYellowLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkYellow" options:[[self class]labelBindingOptions]];
 
         CALayer* layer = _timerIndicatorYellowLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
@@ -274,7 +289,6 @@
 
         _timerIndicatorRedLabel = [self newTimerIndicatorLabel];
         _timerIndicatorRedLabel.textColor = params[@"timerIndicatorRedTextColor"];
-        [_timerIndicatorRedLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkRed" options:[[self class]labelBindingOptions]];
 
         CALayer* layer = _timerIndicatorRedLabel.layer;
         layer.backgroundColor = [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];

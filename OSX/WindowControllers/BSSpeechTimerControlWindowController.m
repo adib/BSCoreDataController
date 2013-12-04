@@ -17,6 +17,7 @@
 #import "BSSpeechConfigLogic.h"
 #import "BSLookupTextField.h"
 #import "BSSpeechType.h"
+#import "BSSpeechLog.h"
 
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
@@ -60,7 +61,6 @@
 
 @implementation BSSpeechTimerControlWindowController {
     NSArray* _speechTypesForSelection;
-    BOOL _didPostWindowInitialization;
 }
 
 
@@ -298,6 +298,12 @@
     return NO;
 }
 
+-(void)loadData
+{
+    [super loadData];
+    [self loadSpeechTypesSelection];
+}
+
 #pragma mark Factory Methods
 
 -(NSComboBox*) newComboBox
@@ -319,6 +325,7 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     [super updateTimerLightsText:notification];
+    self.timerBlinkTimeLabel.stringValue = [self.speechTimerLogic.speechLog timeMarkBlinkLabel];
     self.timerProgressIndicator.indeterminate = NO;
 }
 
@@ -494,16 +501,6 @@
 #pragma mark NSWindowController
 
 
--(NSWindow*) window
-{
-    NSWindow* window = [super window];
-    if (window && !_didPostWindowInitialization) {
-        _selectedSpeechType = nil;
-        [self loadSpeechTypesSelection];
-        _didPostWindowInitialization = YES;
-    }
-    return window;
-}
 
 #pragma mark Property Access
 
@@ -576,7 +573,7 @@
     if (!_timerBlinkTimeLabel) {
         _timerBlinkTimeLabel = [self newDisplayLabel];
         _timerBlinkTimeLabel.stringValue = @"";
-        [_timerBlinkTimeLabel bind:@"value" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkBlink" options:[[self class]labelBindingOptions]];
+        //[_timerBlinkTimeLabel bind:@"value" toObject:self withKeyPath:@"speechTimerLogic.speechType.timeMarkBlink" options:[[self class]labelBindingOptions]];
         [_timerBlinkTimeLabel.cell setFormatter:[BSTimeIntervalFormatter new]];
     }
     return _timerBlinkTimeLabel;

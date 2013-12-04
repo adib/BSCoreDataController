@@ -59,6 +59,7 @@
 
 
 @implementation BSSpeechTimerControlWindowController {
+    NSArray* _speechTypesForSelection;
     BOOL _didPostWindowInitialization;
 }
 
@@ -82,21 +83,28 @@
 -(void) loadSpeechTypesSelection
 {
     BSDebugLog(@"load speech types");
+    if (_speechTypesForSelection) {
+        return;
+    }
+    
     NSManagedObjectContext* objectContext = [self managedObjectContext];
     if (!objectContext) {
         BSDebugLog(@"Nil object context");
         return;
     }
+
+    _speechTypesForSelection = [BSSpeechType listInManagedObjectContext:objectContext];
+
+    
     NSPopUpButton* speechTypePopupButton = self.speechTypePopUpButton;
     NSMenu* speechTypeMenu = speechTypePopupButton.menu;
     [speechTypeMenu removeAllItems];
     NSMenuItem* selectedItem = nil;
     BSSpeechType* selectedSpeechType = self.selectedSpeechType;
-    NSArray* lst = [BSSpeechType listInManagedObjectContext:objectContext];
     NSDictionary* menuBindingOptions = @{
         NSAllowsNullArgumentBindingOption: @YES
     };
-    for (BSSpeechType* speechType in lst) {
+    for (BSSpeechType* speechType in _speechTypesForSelection) {
         NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
         menuItem.target = self;
         menuItem.representedObject = speechType;
@@ -337,7 +345,24 @@
     if ([notification.object managedObjectContext] != managedObjectContext) {
         return;
     }
-    [self loadSpeechTypesSelection];
+    // TODO: see whether the selected speech type is still valid
+    _speechTypesForSelection = nil;
+}
+
+
+-(void) popUpButtonWillPopUp:(NSNotification*) notification
+{
+    NSPopUpButton* sender = notification.object;
+    if (sender == _speechTypePopUpButton) {
+        [self loadSpeechTypesSelection];
+    }
+}
+
+
+-(void) speechTypeModified:(NSNotification*) notification
+{
+    // TODO: check if we have to update the currently selected speech type.
+    _speechTypesForSelection = nil;
 }
 
 #pragma mark NSWindowController
@@ -449,6 +474,7 @@
         
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
+        [nc addObserver:self selector:@selector(speechTypeModified:) name:BSSpeechTypeModifiedNotification object:nil];
     }
     return self;
 }
@@ -472,6 +498,7 @@
 {
     NSWindow* window = [super window];
     if (window && !_didPostWindowInitialization) {
+        _selectedSpeechType = nil;
         [self loadSpeechTypesSelection];
         _didPostWindowInitialization = YES;
     }
@@ -536,7 +563,7 @@
 {
     if (!_speechTypePopUpButton) {
         _speechTypePopUpButton = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:NO];
-        
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(popUpButtonWillPopUp:) name:NSPopUpButtonWillPopUpNotification object:_speechTypePopUpButton];
     }
     return _speechTypePopUpButton;
 }

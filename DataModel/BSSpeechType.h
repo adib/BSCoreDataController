@@ -8,3 +8,5 @@
 +(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 +(NSArray*) defaultSortDescriptors;
 @end
+
+extern NSString* const BSSpeechTypeModifiedNotification;

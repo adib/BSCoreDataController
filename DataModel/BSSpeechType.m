@@ -1,5 +1,5 @@
 #import "BSSpeechType.h"
-
+NSString* const BSSpeechTypeModifiedNotification = @"BSSpeechTypeModifiedNotification";
 
 @interface BSSpeechType ()
 

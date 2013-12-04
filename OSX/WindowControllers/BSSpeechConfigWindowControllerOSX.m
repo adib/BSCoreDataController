@@ -15,12 +15,16 @@
 
 // TODO: use NSFormatter to convert time interval to string values.
 
-@interface BSSpeechConfigWindowControllerOSX ()
+@interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate>
 @property (strong) IBOutlet NSArrayController *speechTypeListArrayController;
+
+
 
 @end
 
-@implementation BSSpeechConfigWindowControllerOSX
+@implementation BSSpeechConfigWindowControllerOSX {
+    BOOL _editingEnabled;
+}
 
 +(id)new
 {
@@ -67,29 +71,54 @@
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+    
+    // TODO: set _editingEnabled based on whether the feature was enabled.
+    _editingEnabled = YES;
+
     // NSArrayController will take care of context merges.
 }
 
-/*
--(void)setDocument:(NSDocument *)document
+
+#pragma mark NSTableViewDelegate
+
+- (BOOL)tableView:(NSTableView *)tableView shouldEditTableColumn:(NSTableColumn *)tableColumn row:(NSInteger)row;
 {
-    [super setDocument:document];
-    NSArrayController* speechTypesCtrl = self.speechTypeListArrayController;
-    NSManagedObjectContext* objectContext = [self managedObjectContext];
-    speechTypesCtrl.sortDescriptors = [BSSpeechType defaultSortDescriptors];
-    speechTypesCtrl.managedObjectContext = objectContext;
-    speechTypesCtrl.automaticallyPreparesContent = objectContext != nil;
+    return NO;
 }
- */
+
+- (void)tableView:(NSTableView *)tableView didAddRowView:(NSTableRowView *)rowView forRow:(NSInteger)row
+{
+    NSInteger numberOfColumns = rowView.numberOfColumns;
+    for (NSInteger i = 0; i<numberOfColumns; i++) {
+        NSTableCellView* cellView = [rowView viewAtColumn:i];
+        [cellView.textField setEditable:_editingEnabled];
+    }
+}
+
+#pragma mark NSTextFieldDelegate
+
+
+- (void)controlTextDidEndEditing:(NSNotification *)aNotification
+{
+    NSControl* sender = aNotification.object;
+    NSInteger row = [self.speechTypeTableView rowForView:sender];
+    if (row >= 0) {
+        [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
+    }
+}
+
+#pragma mark Action Handlers
 
 - (IBAction)addSpeechType:(id)sender
 {
     [self.speechTypeListArrayController add:sender];
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 - (IBAction)removeSelectedSpeechType:(id)sender
 {
     [self.speechTypeListArrayController remove:sender];
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 - (IBAction)editSelectedSpeechType:(id)sender

@@ -262,25 +262,36 @@
 -(void) button:(NSButton*) button setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
 {
     // TODO: set the button images/glyph icons.
+    NSString* imageName = nil;
     switch (state) {
         case BSSpeechTimerControlButtonStateStart:
             [button setTitle:NSLocalizedString(@"Start",@"Button Label")];
+            imageName = @"BSPlayButtonTemplate.pdf";
             break;
         case BSSpeechTimerControlButtonStateStop:
             [button setTitle:NSLocalizedString(@"Stop",@"Button Label")];
+            imageName = @"BSStopButtonTemplate";
             break;
         case BSSpeechTimerControlButtonStatePause:
             [button setTitle:NSLocalizedString(@"Pause",@"Button Label")];
+            imageName = @"BSPauseButtonTemplate.pdf";
             break;
         case BSSpeechTimerControlButtonStateResume:
             [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
             break;
         case BSSpeechTimerControlButtonStateReset:
             [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];
+            imageName = @"BSResetButtonTemplate.pdf";
             break;
         default:
             [button setTitle:@""];
             break;
+    }
+    if (imageName) {
+        [button setImage:[NSImage imageNamed:imageName]];
+        [button setImagePosition:NSImageLeft];
+    } else {
+        [button setImage:nil];
     }
 }
 
@@ -302,6 +313,7 @@
 {
     [super loadData];
     [self loadSpeechTypesSelection];
+    [self updateButtonTexts:nil];
 }
 
 #pragma mark Factory Methods
@@ -603,7 +615,7 @@
         _startButton.target = self;
         _startButton.action = @selector(greenButtonPressed:);
         // coloring the button using CIMonochromeFilter doesn't work well with gray buttons – only shows tint color when clicked
-        _startButton.title = NSLocalizedString(@"Start", @"Start Button");
+        //_startButton.title = NSLocalizedString(@"Start", @"Start Button");
     }
     return _startButton;
 }
@@ -615,7 +627,7 @@
 {
     if (!_stopButton) {
         _stopButton = [self newActionButton];
-        _stopButton.title = NSLocalizedString(@"Stop", @"Stop Button");
+        //_stopButton.title = NSLocalizedString(@"Stop", @"Stop Button");
         _stopButton.target = self;
         _stopButton.action = @selector(redButtonPressed:);
     }
@@ -632,6 +644,8 @@
         _flagButton.title = NSLocalizedString(@"Flag", @"Flag button");
         _flagButton.target = self;
         _flagButton.action = @selector(flagButtonPressed:);
+        [_flagButton setImage:[NSImage imageNamed:@"BSFlagButtonTemplate"]];
+        [_flagButton setImagePosition:NSImageLeft];
     }
     return _flagButton;
 }

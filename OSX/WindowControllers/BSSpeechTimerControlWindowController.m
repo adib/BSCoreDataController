@@ -646,6 +646,7 @@
         _flagButton.action = @selector(flagButtonPressed:);
         [_flagButton setImage:[NSImage imageNamed:@"BSFlagButtonTemplate"]];
         [_flagButton setImagePosition:NSImageLeft];
+        [_flagButton bind:@"enabled" toObject:self withKeyPath:@"speechTimerLogic.speechTimerControlWindow.visible" options:@{NSAllowsNullArgumentBindingOption: @YES}];
     }
     return _flagButton;
 }

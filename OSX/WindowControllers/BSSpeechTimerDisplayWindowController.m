@@ -305,6 +305,23 @@
     return _speechTypeLabel;
 }
 
+
+
+-(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
+{
+    BSSpeechTimerLogic* oldTimerLogic = self.speechTimerLogic;
+    if (oldTimerLogic != speechTimerLogic) {
+        if (oldTimerLogic) {
+            [oldTimerLogic unbind:@"speechTimerControlWindow"];
+        }
+        [super setSpeechTimerLogic:speechTimerLogic];
+        if (speechTimerLogic) {
+            [speechTimerLogic bind:@"speechTimerControlWindow" toObject:self withKeyPath:@"window" options:@{NSAllowsNullArgumentBindingOption: @YES}];
+        }
+    }
+}
+
+
 #pragma mark Command Handlers
 
 /*

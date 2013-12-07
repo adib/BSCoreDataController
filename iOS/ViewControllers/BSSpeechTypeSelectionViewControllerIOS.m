@@ -9,6 +9,8 @@
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechConfigLogic.h"
+#import "SpeechTimerConstants.h"
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
 
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
@@ -132,6 +134,12 @@
     [self.speechTypePicker reloadAllComponents];
 }
 
+-(void) dataAvailable:(NSNotification*) notification
+{
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.managedObjectContext = ctrl.managedObjectContext;
+}
+
 #pragma mark UIViewController
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -202,6 +210,7 @@
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
+    [nc addObserver:self selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning

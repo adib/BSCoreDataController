@@ -54,6 +54,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void) commonInit
 {
+    _currentProgress = -1;
+
     NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
     
 #if TARGET_OS_IPHONE
@@ -558,7 +560,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 -(id)init
 {
     if (self = [super init]) {
-        _currentProgress = -1;
         [self commonInit];
     }
     return self;
@@ -666,9 +667,11 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 {
     if (_currentProgress == -1) {
         BSSpeechLog* model = self.speechLog;
-        NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
-        NSTimeInterval curTime = model.currentTime;
-        _currentProgress = (float) (curTime / maxTime);
+        if (model) {
+            NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
+            NSTimeInterval curTime = model.currentTime;
+            _currentProgress = (float) (curTime / maxTime);
+        }
     }
     return _currentProgress;
 }
@@ -772,7 +775,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void)encodeWithCoder:(NSCoder *)coder
 {
-    [coder encodeFloat:_currentProgress forKey:@"currentProgress"];
     [coder encodeObject:self.memento forKey:@"speechTimerLogicMemento"];
 }
 
@@ -783,7 +785,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         return nil;
     }
     [self commonInit];
-    _currentProgress = [coder decodeFloatForKey:@"currentProgress"];
     self.memento = [coder decodeObjectForKey:@"speechTimerLogicMemento"];
     return self;
 }

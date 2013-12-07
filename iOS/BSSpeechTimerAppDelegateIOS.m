@@ -60,11 +60,12 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @property (nonatomic,strong,readonly) UINavigationController* speechConfigNavigationController;
 @property (nonatomic,strong,readonly) UINavigationController* settingsNavigationController;
 
-@property (nonatomic,strong,readonly) BSSpeechTimerDataController* speechTimerDataController;
 
 @end
 
-@implementation BSSpeechTimerAppDelegateIOS
+@implementation BSSpeechTimerAppDelegateIOS {
+    BSSpeechTimerDataController* _speechTimerDataController;
+}
 
 
 
@@ -166,16 +167,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 #pragma mark Property Access
 
 
-@synthesize speechTimerDataController = _speechTimerDataController;
-
--(BSSpeechTimerDataController*) speechTimerDataController
-{
-    if (!_speechTimerDataController) {
-        _speechTimerDataController = [BSSpeechTimerDataController new];
-    }
-    return _speechTimerDataController;
-}
-
 
 -(NSMutableArray *)externalWindows
 {
@@ -204,7 +195,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         
         _speechTimerViewController.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
         _speechTimerViewController.delegate = self;
-        _speechTimerViewController.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
+        _speechTimerViewController.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
     }
     return _speechTimerViewController;
 }
@@ -225,7 +216,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
         _speechHistoryListViewController.title = NSLocalizedString(@"Speech History",@"Tab Bar Item");
         _speechHistoryListViewController.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
-        _speechHistoryListViewController.speechHistoryLogic = self.speechTimerDataController.speechHistoryLogic;
+        _speechHistoryListViewController.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
     }
     return _speechHistoryListViewController;
 }
@@ -248,7 +239,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
         _speechConfigViewController.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
         _speechConfigViewController.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
-        _speechConfigViewController.speechConfigLogic = self.speechTimerDataController.speechConfigLogic;
+        _speechConfigViewController.speechConfigLogic = _speechTimerDataController.speechConfigLogic;
     }
     return _speechConfigViewController;
 }
@@ -346,7 +337,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
 #endif
     
-    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
+    }
+    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {
             [ctrl.speechConfigLogic setupSpeechTypes];
@@ -404,7 +398,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     NSString* savedBundleVersion = [coder decodeObjectForKey:BSAppBuildNumberRestorationKey];
     BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
     if (shouldRestore) {
-        _speechTimerDataController = [coder decodeObjectForKey:@"defaultSpeechTimerDataController"];
         //_mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
     }
     
@@ -419,13 +412,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         [coder encodeObject:bundleVersion forKey:BSAppBuildNumberRestorationKey];
     }
     
-    [coder encodeObject:self.speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
-    //[coder encodeObject:self.mainTabBarController forKey:@"mainTabBarController"];
+    if (_speechTimerDataController) {
+        [coder encodeObject:_speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
+    }
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    
+    _speechTimerDataController = [coder decodeObjectForKey:@"defaultSpeechTimerDataController"];
 }
 
 

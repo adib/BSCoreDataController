@@ -49,7 +49,7 @@
     [view addSubview:flagTriggerButton];
 
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSMutableDictionary* layoutMetrics = [params layoutMetrics];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
 
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
     NSMutableArray* landscapeSpecificLayoutConstraints = [NSMutableArray new];

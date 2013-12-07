@@ -162,17 +162,12 @@
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
-    [coder encodeObject:self.speechConfigLogic forKey:@"speechConfigLogic"];
     
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    BSSpeechConfigLogic* speechConfigLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
-    if (speechConfigLogic) {
-        self.speechConfigLogic = speechConfigLogic;
-    }
 }
 
 #pragma mark NSObject

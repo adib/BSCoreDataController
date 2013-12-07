@@ -27,11 +27,13 @@
 {
     [super updateButtonTexts:notification];
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    
+    if (notification && notification.object != logic) {
+        return;
+    }
+
     BSSpeechLog* speechLog = logic.speechLog;
     self.speechTypeLabel.text = speechLog.speechTypeName;
     self.oratorNameLabel.text = speechLog.oratorName;
-    
 }
 
 #pragma mark Factories

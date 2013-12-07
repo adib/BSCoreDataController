@@ -104,10 +104,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
--(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
-{
-    _speechTimerLogic = speechTimerLogic;
-}
 
 #pragma mark Factories
 
@@ -149,9 +145,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
+    BSSpeechTimerLogic* logic = self.speechTimerLogic;
+    if (notification && notification.object != logic) {
+        return;
+    }
     //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    BSSpeechTimerLogic* logic = self.speechTimerLogic;
     [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
 
@@ -186,6 +185,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
     BSSpeechType* speechType = timerLogic.speechType;
     
     self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
@@ -200,7 +203,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) updateTimerDisplay:(NSNotification*) notification
 {
-    BSSpeechTimerLogic* timerLogic = notification.object;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
     BSTimeIntervalView* timeIntervalView = _timeIntervalView;
     timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
     timeIntervalView.displayedTime = timerLogic.displayedTime;
@@ -215,6 +221,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) updateTimeMark:(NSNotification*) notification
 {
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* userInfo = notification.userInfo;
     BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
@@ -377,13 +388,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
-    [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
     [nc addObserver:self
            selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
+    [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+    [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
+    [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
+    [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
     
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
     BSDebugLog(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
@@ -399,7 +410,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
-    [coder encodeObject:self.speechTimerLogic forKey:@"speechTimerLogic"];
     
     if (_timerIndicatorGreenLabel) {
         [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
@@ -441,7 +451,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    self.speechTimerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
     if (_timerIndicatorGreenLabel) {
         _timerIndicatorGreenLabel.text = [coder decodeObjectForKey:@"timerIndicatorGreenLabelText"];
     }
@@ -697,6 +706,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [self updateSpeechTypeSelection];
     }];
 }
+
 
 
 #pragma mark UIAccelerometerDelegate

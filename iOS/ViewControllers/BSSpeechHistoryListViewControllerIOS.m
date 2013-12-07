@@ -12,6 +12,7 @@
 #import "BSSpeechHistoryCellViewIOS.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechHistoryReport.h"
+#import "BSSpeechTimerDataController.h"
 
 
 enum {
@@ -30,15 +31,23 @@ enum {
 
 -(void) reloadSpeechHistory:(NSNotification*) notification
 {
+    if (notification.object != self.speechHistoryLogic) {
+        return;
+    }
     [self.tableView reloadData];
 }
 
 -(void) documentAvailable:(NSNotification*) notification
 {
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.speechHistoryLogic = ctrl.speechHistoryLogic;
+    // TODO: reload or restore?
     [self.tableView reloadData];
 }
 
-#pragma NSObject
+#pragma mark Property Access
+
+#pragma mark UIViewController
 
 
 - (void)viewDidLoad
@@ -62,8 +71,8 @@ enum {
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:self.speechHistoryLogic];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+    [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -98,16 +107,11 @@ enum {
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super encodeRestorableStateWithCoder:coder];
-    [coder encodeObject:self.speechHistoryLogic forKey:@"speechHistoryLogic"];
 }
 
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    BSSpeechHistoryLogic* logic = [coder decodeObjectForKey:@"speechHistoryLogic"];
-    if (logic) {
-        self.speechHistoryLogic = logic;
-    }
 }
 
 #pragma mark - Table view data source

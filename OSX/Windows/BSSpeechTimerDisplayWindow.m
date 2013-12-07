@@ -24,6 +24,16 @@
     return YES;
 }
 
+- (BOOL)validateUserInterfaceItem:(id < NSValidatedUserInterfaceItem >)anItem
+{
+    SEL action = [anItem action];
+    if (action == @selector(performClose:)) {
+        return YES;
+    }
+    return [super validateUserInterfaceItem:anItem];
+}
+
+
 - (void)setContentView:(NSView *)aView
 {
 	if ([_childContentView isEqualTo:aView]) {
@@ -71,4 +81,15 @@
 	return _childContentView;
 }
 
+
+-(void)performClose:(id)sender
+{
+    id<NSWindowDelegate> delegate = self.delegate;
+    if ([delegate respondsToSelector:@selector(windowShouldClose:)]) {
+        if (![delegate windowShouldClose:self]) {
+            return;
+        }
+    }
+    [self close];
+}
 @end

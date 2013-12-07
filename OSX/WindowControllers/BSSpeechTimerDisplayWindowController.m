@@ -321,6 +321,13 @@
     }
 }
 
+#pragma mark NSWindowDelegate
+
+- (BOOL)windowShouldClose:(id)sender
+{
+    return YES;
+}
+
 
 #pragma mark Command Handlers
 

@@ -227,6 +227,7 @@
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self
                selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+        window.delegate = self;
         
     }
     return self;
@@ -313,7 +314,6 @@
 {
     
     if (speechTimerLogic != _speechTimerLogic) {
-        
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         if (_speechTimerLogic) {
             [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];

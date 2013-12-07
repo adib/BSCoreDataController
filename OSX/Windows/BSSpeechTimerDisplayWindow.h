@@ -8,6 +8,6 @@
 
 #import <Cocoa/Cocoa.h>
 
-@interface BSSpeechTimerDisplayWindow : NSWindow
+@interface BSSpeechTimerDisplayWindow : NSWindow<NSUserInterfaceValidations>
 
 @end

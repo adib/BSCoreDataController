@@ -10,7 +10,7 @@
 
 @class BSSpeechTimerLogic;
 // ---
-@interface BSSpeechTimerWindowControllerOSX : NSWindowController
+@interface BSSpeechTimerWindowControllerOSX : NSWindowController<NSWindowDelegate>
 
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 

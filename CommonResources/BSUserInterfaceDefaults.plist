@@ -53,9 +53,9 @@
 	<key>oratorNameCompletionDelayToleranceInterval</key>
 	<real>1.5</real>
 	<key>timerIndicatorRefreshInterval</key>
-	<real>0.03</real>
+	<real>0.5</real>
 	<key>timerIndicatorRefreshToleranceInterval</key>
-	<real>0.004</real>
+	<integer>5</integer>
 	<key>timerFlagAlphaValue</key>
 	<real>0.75</real>
 </dict>

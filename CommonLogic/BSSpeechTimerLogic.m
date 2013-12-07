@@ -553,6 +553,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     if (self.memento.timerStarted && !self.updateTimer) {
         [self scheduleTimer];
     }
+    [self updateTimerControlButtonLabels];
+
 }
 
 #pragma mark NSObject

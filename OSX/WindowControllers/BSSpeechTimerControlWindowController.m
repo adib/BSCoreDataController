@@ -94,28 +94,28 @@
     }
 
     _speechTypesForSelection = [BSSpeechType listInManagedObjectContext:objectContext];
-
-    
-    NSPopUpButton* speechTypePopupButton = self.speechTypePopUpButton;
-    NSMenu* speechTypeMenu = speechTypePopupButton.menu;
-    [speechTypeMenu removeAllItems];
-    NSMenuItem* selectedItem = nil;
-    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
-    NSDictionary* menuBindingOptions = @{
-        NSAllowsNullArgumentBindingOption: @YES
-    };
-    for (BSSpeechType* speechType in _speechTypesForSelection) {
-        NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
-        menuItem.target = self;
-        menuItem.representedObject = speechType;
-        [menuItem bind:@"title" toObject:speechType withKeyPath:@"speechTypeName" options:menuBindingOptions];
-        [speechTypeMenu addItem:menuItem];
-        if (speechType == selectedSpeechType) {
-            selectedItem = menuItem;
+    if (_speechTypesForSelection) {
+        NSPopUpButton* speechTypePopupButton = self.speechTypePopUpButton;
+        NSMenu* speechTypeMenu = speechTypePopupButton.menu;
+        [speechTypeMenu removeAllItems];
+        NSMenuItem* selectedItem = nil;
+        BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+        NSDictionary* menuBindingOptions = @{
+                                             NSAllowsNullArgumentBindingOption: @YES
+                                             };
+        for (BSSpeechType* speechType in _speechTypesForSelection) {
+            NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
+            menuItem.target = self;
+            menuItem.representedObject = speechType;
+            [menuItem bind:@"title" toObject:speechType withKeyPath:@"speechTypeName" options:menuBindingOptions];
+            [speechTypeMenu addItem:menuItem];
+            if (speechType == selectedSpeechType) {
+                selectedItem = menuItem;
+            }
         }
-    }
-    if (selectedItem) {
-        [speechTypePopupButton selectItem:selectedItem];
+        if (selectedItem) {
+            [speechTypePopupButton selectItem:selectedItem];
+        }
     }
 }
 
@@ -313,7 +313,6 @@
 {
     [super loadData];
     [self loadSpeechTypesSelection];
-    [self updateButtonTexts:nil];
 }
 
 #pragma mark Factory Methods
@@ -337,6 +336,11 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     [super updateTimerLightsText:notification];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
     self.timerBlinkTimeLabel.stringValue = [self.speechTimerLogic.speechLog timeMarkBlinkLabel];
     self.timerProgressIndicator.indeterminate = NO;
 }
@@ -345,16 +349,24 @@
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     // superclass implenetation is empty.
-    BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
-    [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+    [self button:self.startButton setSpeechTimerControlState:timerLogic.greenButtonState];
+    [self button:self.stopButton setSpeechTimerControlState:timerLogic.redButtonState];
+    [self invalidateRestorableState];
 }
 
 
 -(void) updateTimerDisplay:(NSNotification*) notification
 {
     [super updateTimerDisplay:notification];
-    self.timerProgressIndicator.doubleValue = self.speechTimerLogic.currentProgress;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+    self.timerProgressIndicator.doubleValue = timerLogic.currentProgress;
 }
 
 
@@ -494,8 +506,9 @@
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
         [nc addObserver:self selector:@selector(speechTypeModified:) name:BSSpeechTypeModifiedNotification object:nil];
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     }
-    return self;
+    return self; 
 }
 
 
@@ -515,7 +528,6 @@
 
 
 #pragma mark Property Access
-
 
 @synthesize oratorNameLabel = _oratorNameLabel;
 
@@ -650,7 +662,6 @@
     }
     return _flagButton;
 }
-
 
 
 -(NSMutableDictionary *)oratorNamesCompletionToAddressBookID

@@ -9,6 +9,8 @@
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "BSSpeechTimerDataController.h"
+#import "SpeechTimerConstants.h"
+#import "BSSpeechTimerDataController.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechLog.h"
@@ -54,10 +56,23 @@
     [self.speechHistoryListArrayController fetch:sender];
 }
 
+#pragma mark Property Access
+
 
 -(NSManagedObjectContext*) managedObjectContext
 {
     return self.speechHistoryLogic.managedObjectContext;
+}
+
+
++(NSSet *)keyPathsForValuesAffectingManagedObjectContext
+{
+    static NSSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSSet setWithObjects:@"speechHistoryLogic", nil];
+    });
+    return set;
 }
 
 
@@ -71,6 +86,13 @@
     [self reload:self];
 }
 
+
+-(void) dataAvailable:(NSNotification*) notification
+{
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.speechHistoryLogic = ctrl.speechHistoryLogic;
+    [self reload:self];
+}
 
 #pragma mark NSObject
 
@@ -110,6 +132,7 @@
     // Implement this method to handle any initialization after your window controller's window has been loaded from its nib file.
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     // NSArrayController will take care of context merges.
 }
 

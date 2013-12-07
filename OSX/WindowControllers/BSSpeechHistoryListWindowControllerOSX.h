@@ -19,4 +19,7 @@
 - (IBAction)exportSpeechHistory:(id)sender;
 
 -(IBAction)removeAllHistoryItems:(id)sender;
+
+@property(nonatomic,readonly) NSManagedObjectContext* managedObjectContext;
+
 @end

@@ -29,7 +29,7 @@
 -(void) updateTimerLightsText:(NSNotification*) notification;
 -(void) updateTimerDisplay:(NSNotification*) notification;
 -(void) updateTimeMark:(NSNotification*) notification;
--(void) documentAvailable:(NSNotification*) notification;
+-(void) dataAvailable:(NSNotification*) notification;
 
 -(void) updateButtonTexts:(NSNotification*) notification;
 

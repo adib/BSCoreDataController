@@ -6,6 +6,7 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
+#import "BSSpeechTimerDataController.h"
 #import "FoundationAdditions.h"
 #import "BSTimeIntervalView.h"
 
@@ -101,11 +102,14 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
     BSSpeechLog* obj = timerLogic.speechLog;
     self.timerIndicatorGreenLabel.displayedTime = obj.timeMarkGreenValue;
     self.timerIndicatorYellowLabel.displayedTime = obj.timeMarkYellowValue;
     self.timerIndicatorRedLabel.displayedTime = obj.timeMarkRedValue;
-    
+    [self invalidateRestorableState];
     /*
     if (_timerProgressStopLabel) {
         _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
@@ -115,7 +119,11 @@
 
 -(void) updateTimerDisplay:(NSNotification*) notification
 {
-    BSSpeechTimerLogic* timerLogic = notification.object;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
     BSTimeIntervalView* timeIntervalView = _currentTimeView;
     timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
     timeIntervalView.displayedTime = timerLogic.displayedTime;
@@ -133,6 +141,11 @@
 
 -(void) updateTimeMark:(NSNotification*) notification
 {
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* userInfo = notification.userInfo;
     BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
@@ -193,8 +206,9 @@
             default:
                 break;
         }
-
-    } completionHandler:nil];
+    } completionHandler:^{
+        [self invalidateRestorableState];
+    }];
 }
 
 
@@ -203,9 +217,11 @@
     // no-op
 }
 
--(void) documentAvailable:(NSNotification*) notification
+-(void) dataAvailable:(NSNotification*) notification
 {
-    
+    BSSpeechTimerDataController* ctrl = notification.object;
+    self.speechTimerLogic = ctrl.speechTimerLogic;
+    [self loadData];
 }
 
 
@@ -226,7 +242,11 @@
         // Initialization code here.
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self
-               selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+               selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
+
         window.delegate = self;
         
     }
@@ -234,6 +254,7 @@
 }
 
 
+/*
 -(NSWindow*) window
 {
     NSWindow* window = [super window];
@@ -243,6 +264,7 @@
     }
     return window;
 }
+ */
 
 #pragma mark Property Access
 
@@ -310,28 +332,4 @@
     return _currentTimeView;
 }
 
--(void)setSpeechTimerLogic:(BSSpeechTimerLogic *)speechTimerLogic
-{
-    
-    if (speechTimerLogic != _speechTimerLogic) {
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        if (_speechTimerLogic) {
-            [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:_speechTimerLogic];
-            [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
-            [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
-            [nc removeObserver:self name:BSSpeechTimerLogicUpdateButtonTextsNotification object:_speechTimerLogic];
-        }
-        
-        [self willChangeValueForKey:@"speechTimerLogic"];
-        _speechTimerLogic = speechTimerLogic;
-        [self didChangeValueForKey:@"speechTimerLogic"];
-
-        if (speechTimerLogic) {
-            [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:speechTimerLogic];
-            [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:speechTimerLogic];
-            [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:speechTimerLogic];
-            [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:speechTimerLogic];
-        }
-    }
-}
 @end

@@ -44,7 +44,12 @@
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     // superclass implementation is empty.
-    BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
+    BSSpeechLog* speechLog = timerLogic.speechLog;
     if (speechLog) {
         self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
     }

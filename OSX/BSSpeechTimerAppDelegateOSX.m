@@ -9,9 +9,11 @@
 
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
+#import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechConfigLogic.h"
+#import "BSSpeechTimerLogic.h"
 
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -20,7 +22,7 @@
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
 
-@interface BSSpeechTimerAppDelegateOSX()
+@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration>
 
 @property (weak) IBOutlet NSMenuItem *timerControlsMenuItem;
 @property (weak) IBOutlet NSMenuItem *timerDisplayMenuItem;
@@ -31,7 +33,6 @@
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
 
-@property (nonatomic,strong,readonly) BSSpeechTimerDataController* speechTimerDataController;
 
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
@@ -44,9 +45,18 @@
 
 @end
 
+NSString* const BSSpeechTimerControlWindowIdentifier = @"BSSpeechTimerControlWindowIdentifier";
 
+NSString* const BSSpeechTimerAppDelegateErrorDomain = @"BSSpeechTimerAppDelegateErrorDomain";
 
-@implementation BSSpeechTimerAppDelegateOSX
+enum {
+    BSSpeechTimerAppDelegateErrorNone,
+    BSSpeechTimerAppDelegateErrorUnknownRestorationIdentifier
+};
+
+@implementation BSSpeechTimerAppDelegateOSX {
+    BSSpeechTimerDataController* _speechTimerDataController;
+}
 
 -(void) actionSender:(id)sender toggleWindowController:(NSWindowController*) ctrl updatingMenuItem:(NSMenuItem*) menuItem
 {
@@ -65,42 +75,36 @@
 // hockeyApp wants this
 - (void)showMainApplicationWindow
 {
-    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
-    [ctrl openWithCompletionHandler:^(BOOL success) {
-        BSDebugLog(@"Open success: %@",@(success));
-        if(success) {
-            [ctrl.speechConfigLogic setupSpeechTypes];
-            NSWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
-            NSWindowController* timerControlWindowController = self.speechTimerControlWindowController;
-            
-            NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
-            NSWindow* timerControlWindow = timerControlWindowController.window;
-            
-            NSScreen* timerControlScreen = timerControlWindow.screen;
-            BSDebugLog(@"Control screen: %@",timerControlScreen);
-            if (timerControlWindow.screen == timerDisplayWindow.screen) {
-                BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-                NSSize windowGap = [params[@"windowGapSize"] sizeValue];
-                NSRect screenFrame = [timerControlScreen visibleFrame];
-                NSRect timerControlFrame = [timerControlWindow frame];
-                NSRect timerDisplayFrame = [timerDisplayWindow frame];
-                
-                timerControlFrame.origin.y = screenFrame.origin.y + windowGap.height;
-                timerControlFrame.origin.x = screenFrame.origin.x + screenFrame.size.width - windowGap.width - timerControlFrame.size.width;
-                
-                timerDisplayFrame.origin.y = screenFrame.origin.y + windowGap.height;
-                timerDisplayFrame.origin.x = screenFrame.origin.x + windowGap.width;
-                timerDisplayFrame.size.width = screenFrame.size.width - windowGap.width * 3 - timerControlFrame.size.width;
-                timerDisplayFrame.size.height = screenFrame.size.height - windowGap.height * 2;
-                
-                [timerControlWindow setFrame:timerControlFrame display:NO];
-                [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
-            }
-            
-        } else {
-            // TODO: show some kind of error?
-        }
-    }];
+    BSSpeechTimerDisplayWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
+    BSSpeechTimerControlWindowController* timerControlWindowController = self.speechTimerControlWindowController;
+    
+    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
+    timerControlWindowController.speechTimerLogic = ctrl.speechTimerLogic;
+    timerDisplayWindowController.speechTimerLogic = ctrl.speechTimerLogic;
+    
+    NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
+    NSWindow* timerControlWindow = timerControlWindowController.window;
+    
+    NSScreen* timerControlScreen = timerControlWindow.screen;
+    BSDebugLog(@"Control screen: %@",timerControlScreen);
+    if (timerControlWindow.screen == timerDisplayWindow.screen) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSSize windowGap = [params[@"windowGapSize"] sizeValue];
+        NSRect screenFrame = [timerControlScreen visibleFrame];
+        NSRect timerControlFrame = [timerControlWindow frame];
+        NSRect timerDisplayFrame = [timerDisplayWindow frame];
+        
+        timerControlFrame.origin.y = screenFrame.origin.y + windowGap.height;
+        timerControlFrame.origin.x = screenFrame.origin.x + screenFrame.size.width - windowGap.width - timerControlFrame.size.width;
+        
+        timerDisplayFrame.origin.y = screenFrame.origin.y + windowGap.height;
+        timerDisplayFrame.origin.x = screenFrame.origin.x + windowGap.width;
+        timerDisplayFrame.size.width = screenFrame.size.width - windowGap.width * 3 - timerControlFrame.size.width;
+        timerDisplayFrame.size.height = screenFrame.size.height - windowGap.height * 2;
+        
+        [timerControlWindow setFrame:timerControlFrame display:NO];
+        [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
+    }
 }
 
 #pragma mark Notification Handlers
@@ -136,6 +140,7 @@
     
 }
 
+
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
 #ifdef NDEBUG
@@ -154,22 +159,72 @@
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(windowWillClose:) name:NSWindowWillCloseNotification object:nil];
     
-    [self showMainApplicationWindow];
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
+    }
+
+    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
+    [ctrl openWithCompletionHandler:^(BOOL success) {
+        BSDebugLog(@"Open success: %@",@(success));
+        if(success) {
+            [ctrl.speechConfigLogic setupSpeechTypes];
+            [ctrl.speechTimerLogic wakeUp];
+            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
+            [self showMainApplicationWindow];
+            
+        } else {
+            // TODO: show some kind of error?
+        }
+    }];
+}
+
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)app
+{
+    if (!_speechTimerDataController) {
+        return NSTerminateNow;
+    }
+    
+    [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+        [app replyToApplicationShouldTerminate:success];
+    }];
+    return NSTerminateLater;
+}
+
+
+- (void)application:(NSApplication *)app willEncodeRestorableState:(NSCoder *)coder
+{
+    if (_speechTimerDataController) {
+        [coder encodeObject:_speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
+    }
+}
+
+-(void)application:(NSApplication *)app didDecodeRestorableState:(NSCoder *)coder
+{
+    _speechTimerDataController = [coder decodeObjectOfClass:[BSSpeechTimerDataController class] forKey:@"defaultSpeechTimerDataController"];
 }
 
 #pragma mark NSResponder
 
-#pragma mark Property Access
+#pragma mark NSWindowRestoration
 
-@synthesize speechTimerDataController = _speechTimerDataController;
-
--(BSSpeechTimerDataController*) speechTimerDataController
++ (void)restoreWindowWithIdentifier:(NSString *)identifier state:(NSCoder *)state completionHandler:(void (^)(NSWindow *, NSError *))completionHandler
 {
-    if (!_speechTimerDataController) {
-        _speechTimerDataController = [BSSpeechTimerDataController new];
+    BSSpeechTimerAppDelegateOSX* appDelegate = (BSSpeechTimerAppDelegateOSX*) [[NSApplication sharedApplication] delegate];
+    if ([identifier isEqualToString:BSSpeechTimerControlWindowIdentifier]) {
+        NSWindowController* ctrl = appDelegate.speechTimerControlWindowController;
+        completionHandler(ctrl.window,nil);
+        return;
     }
-    return _speechTimerDataController;
+    
+    // fall through. We need to always call completionHandler before returning.
+    NSDictionary* userInfo = @{
+        NSLocalizedDescriptionKey: [NSString stringWithFormat:NSLocalizedString(@"Unknown restoration identifier: %@",@"error message"),identifier]
+    };
+    NSError* error = [NSError errorWithDomain:BSSpeechTimerAppDelegateErrorDomain code:BSSpeechTimerAppDelegateErrorUnknownRestorationIdentifier userInfo:userInfo];
+    completionHandler(nil,error);
 }
+
+#pragma mark Property Access
 
 
 
@@ -190,7 +245,6 @@
 {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
-        ctrl.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
         _speechTimerDisplayWindowController  = ctrl;
     }
     return _speechTimerDisplayWindowController;
@@ -202,7 +256,13 @@
 {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
-        ctrl.speechTimerLogic = self.speechTimerDataController.speechTimerLogic;
+        // TODO: remove this or change it to bindings?
+        ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+        
+        NSWindow* window = ctrl.window;
+        window.restorationClass = [self class];
+        window.identifier = BSSpeechTimerControlWindowIdentifier;
+        [window setRestorable:YES];
         _speechTimerControlWindowController = ctrl;
     }
     return _speechTimerControlWindowController;
@@ -214,7 +274,7 @@
 {
     if (!_speechHistoryListWindowController) {
     	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
-        ctrl.speechHistoryLogic = self.speechTimerDataController.speechHistoryLogic;
+        ctrl.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
         _speechHistoryListWindowController = ctrl;
     }
     return _speechHistoryListWindowController;
@@ -227,7 +287,7 @@
 {
     if (!_speechConfigWindowController) {
         _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
-        _speechConfigWindowController.managedObjectContext = self.speechTimerDataController.managedObjectContext;
+        _speechConfigWindowController.managedObjectContext = _speechTimerDataController.managedObjectContext;
     }
     return _speechConfigWindowController;
 }

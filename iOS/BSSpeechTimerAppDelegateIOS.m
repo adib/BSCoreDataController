@@ -350,7 +350,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {
             [ctrl.speechConfigLogic setupSpeechTypes];
-            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDocumentAvailableNotification object:ctrl];
+            [ctrl.speechTimerLogic wakeUp];
+            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
         } else {
             // TODO: signal error
         }
@@ -404,7 +405,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
     if (shouldRestore) {
         _speechTimerDataController = [coder decodeObjectForKey:@"defaultSpeechTimerDataController"];
-        _mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
+        //_mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
     }
     
     return shouldRestore;
@@ -419,7 +420,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }
     
     [coder encodeObject:self.speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
-    [coder encodeObject:self.mainTabBarController forKey:@"mainTabBarController"];
+    //[coder encodeObject:self.mainTabBarController forKey:@"mainTabBarController"];
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder

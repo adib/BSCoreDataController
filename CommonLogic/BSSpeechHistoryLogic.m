@@ -31,6 +31,16 @@
     BOOL _loaded;
 }
 
+-(void) commonInit
+{
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+    
+    [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
+    [nc addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+    [nc addObserver:self selector:@selector(speechLogAdded:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
+}
 
 -(BOOL) loadData
 {
@@ -337,21 +347,21 @@
 #endif // TARGET_OS_IPHONE
 
 
-#pragma mark State Restoration
+#pragma mark NSCoding
 
-#if TARGET_OS_IPHONE
 
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+-(id)initWithCoder:(NSCoder *)aDecoder
 {
-    // TODO
+    if (self = [super init]) {
+        [self commonInit];
+    }
+    return self;
 }
 
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
+-(void)encodeWithCoder:(NSCoder *)aCoder
 {
-    // TODO
+    // nothing yet
 }
-
-#endif // TARGET_OS_IPHONE
 
 
 #pragma mark NSObject
@@ -359,14 +369,7 @@
 -(id)init
 {
     if((self = [super init])) {
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
-        
-        [nc addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
-        [nc addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
-        [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
-        [nc addObserver:self selector:@selector(speechLogAdded:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
-
+        [self commonInit];
 
     }
     return self;

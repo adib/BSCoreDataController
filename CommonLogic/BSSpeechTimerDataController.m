@@ -103,12 +103,14 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     return _speechConfigLogic;
 }
 
-#pragma mark State Restoration
 
-#if TARGET_OS_IPHONE
+#pragma mark NSCoding
 
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+
+-(void)encodeWithCoder:(NSCoder *)coder
 {
+    [super encodeWithCoder:coder];
+    
     if (_speechTimerLogic) {
         [coder encodeObject:_speechTimerLogic forKey:@"speechTimerLogic"];
     }
@@ -120,8 +122,14 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
     }
 }
 
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
+
+- (id)initWithCoder:(NSCoder *)coder
 {
+    self = [super initWithCoder:coder];
+    if (!self) {
+        return nil;
+    }
+    
     NSManagedObjectContext* objectContext = self.managedObjectContext;
     BSSpeechTimerLogic* timerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
     if (timerLogic) {
@@ -138,9 +146,10 @@ NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.co
         configLogic.managedObjectContext = objectContext;
         _speechConfigLogic = configLogic;
     }
+    
+    return self;
 }
 
-#endif // TARGET_OS_IPHONE
 
 
 

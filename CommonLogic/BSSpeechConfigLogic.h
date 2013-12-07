@@ -12,19 +12,13 @@
 // ---
 @class BSSpeechTimerModel;
 // ---
-@interface BSSpeechConfigLogic : NSObject
-#if TARGET_OS_IPHONE
-<UIStateRestoring>
-#endif
+@interface BSSpeechConfigLogic : NSObject<NSCoding>
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 -(void) setupSpeechTypes;
 
 
-#if TARGET_OS_IPHONE
-@property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
-#endif // TARGET_OS_IPHONE
 
 @end
 

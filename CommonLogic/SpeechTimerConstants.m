@@ -8,7 +8,7 @@
 
 #import "SpeechTimerConstants.h"
 
-NSString* const BSSpeechTimerDocumentAvailableNotification = @"BSSpeechTimerDocumentAvailableNotification";
+NSString* const BSSpeechTimerDataAvailableNotification = @"BSSpeechTimerDocumentAvailableNotification";
 
 NSString* const BSSpeechTimerPrefKeyTimeMarkAlert = @"BSSpeechTimerPrefKeyAlertRedLightSound";
 NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";

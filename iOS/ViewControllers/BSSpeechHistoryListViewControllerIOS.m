@@ -63,7 +63,7 @@ enum {
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:self.speechHistoryLogic];
-    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning

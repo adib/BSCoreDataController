@@ -52,6 +52,23 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     float _currentProgress;
 }
 
+-(void) commonInit
+{
+    NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
+    
+#if TARGET_OS_IPHONE
+    [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
+    [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:nil];
+#else
+    [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
+    [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:NSApplicationWillBecomeActiveNotification object:nil];
+#endif // TARGET_OS_IPHONE
+    
+    [defaultCenter addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
+    [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
+    [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+}
+
 
 -(void) updateDisplay:(NSTimer*) timer
 {
@@ -529,7 +546,12 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     // probably nothing here since we don't merge timer states from other devices.
 }
 
-
+-(void)wakeUp
+{
+    if (self.memento.timerStarted && !self.updateTimer) {
+        [self scheduleTimer];
+    }
+}
 
 #pragma mark NSObject
 
@@ -537,19 +559,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 {
     if (self = [super init]) {
         _currentProgress = -1;
-        NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
-        
-#if TARGET_OS_IPHONE
-        [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
-        [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:nil];
-#else
-        [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
-        [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:NSApplicationWillBecomeActiveNotification object:nil];
-#endif // TARGET_OS_IPHONE
-        
-        [defaultCenter addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
-        [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
-        [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
+        [self commonInit];
     }
     return self;
 }
@@ -757,23 +767,26 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     return _addressBook;
 }
 
-#pragma mark State Restoration
 
-#if TARGET_OS_IPHONE
+#pragma mark NSCoding
 
-
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+-(void)encodeWithCoder:(NSCoder *)coder
 {
+    [coder encodeFloat:_currentProgress forKey:@"currentProgress"];
     [coder encodeObject:self.memento forKey:@"speechTimerLogicMemento"];
 }
 
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
+
+-(id)initWithCoder:(NSCoder *)coder
 {
+    if (!(self = [super init])) {
+        return nil;
+    }
+    [self commonInit];
+    _currentProgress = [coder decodeFloatForKey:@"currentProgress"];
     self.memento = [coder decodeObjectForKey:@"speechTimerLogicMemento"];
+    return self;
 }
-
-#endif // TARGET_OS_IPHONE
-
 
 @end
 

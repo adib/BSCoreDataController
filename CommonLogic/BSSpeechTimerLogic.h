@@ -33,10 +33,7 @@ typedef enum {
 
 // ---
 
-@interface BSSpeechTimerLogic : NSObject
-#if TARGET_OS_IPHONE
-<UIStateRestoring>
-#endif
+@interface BSSpeechTimerLogic : NSObject<NSCoding>
 
 //@property (nonatomic,weak) id<BSSpeechTimerLogicDelegate> delegate;
 //@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
@@ -68,6 +65,9 @@ typedef enum {
 #else
 @property (nonatomic,weak,readwrite) NSWindow* speechTimerControlWindow;
 #endif // TARGET_OS_IPHONE
+
+
+-(void) wakeUp;
 
 @end
 

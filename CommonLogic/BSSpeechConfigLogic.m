@@ -255,19 +255,21 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
 
 #pragma mark State Restoration
 
-#if TARGET_OS_IPHONE
 
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+-(void)encodeWithCoder:(NSCoder *)aCoder
 {
     // TODO
 }
 
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
-{
-    // TODO
-}
 
-#endif // TARGET_OS_IPHONE
+-(id)initWithCoder:(NSCoder *)aDecoder
+{
+    if (!(self = [super init])) {
+        return nil;
+    }
+    // TODO
+    return self;
+}
 
 
 @end

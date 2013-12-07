@@ -382,7 +382,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:timerLogic];
     [nc addObserver:self
-           selector:@selector(documentAvailable:) name:BSSpeechTimerDocumentAvailableNotification object:nil];
+           selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
     
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects

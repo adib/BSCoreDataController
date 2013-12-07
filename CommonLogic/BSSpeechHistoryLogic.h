@@ -15,10 +15,7 @@
 
 
 
-@interface BSSpeechHistoryLogic : NSObject
-#if TARGET_OS_IPHONE
-<UIStateRestoring>
-#endif
+@interface BSSpeechHistoryLogic : NSObject<NSCoding>
 
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;

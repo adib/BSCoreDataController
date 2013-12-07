@@ -25,9 +25,6 @@
 // ---
 
 @interface BSSpeechTimerDataController : BSCoreDataController
-#if TARGET_OS_IPHONE
-<UIStateRestoring>
-#endif
 
 
 #if !TARGET_OS_IPHONE

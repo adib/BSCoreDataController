@@ -18,15 +18,17 @@ NSString* const BSSpeechTypeModifiedNotification = @"BSSpeechTypeModifiedNotific
     [super awakeFromInsert];
     
     static NSArray* itemOrderSortDescriptors;
+    static NSPredicate* predicate;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         itemOrderSortDescriptors = @[[NSSortDescriptor sortDescriptorWithKey:@"itemOrder" ascending:NO]];
+        predicate = [NSPredicate predicateWithFormat:@"itemOrder != nil"];
     });
     
     NSManagedObjectContext* context = self.managedObjectContext;
     NSFetchRequest* fetch = [NSFetchRequest new];
     fetch.entity = [[self class] entityInManagedObjectContext:context];
-    fetch.predicate = [NSPredicate predicateWithFormat:@"itemOrder != nil"];
+    fetch.predicate = predicate;
     fetch.fetchLimit  = 1;
     fetch.sortDescriptors = itemOrderSortDescriptors;
     BSSpeechType* highestItem = [[context executeFetchRequest:fetch error:nil] firstObject];

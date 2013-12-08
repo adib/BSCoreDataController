@@ -649,7 +649,11 @@
                                     <action selector="performZoom:" target="-1" id="240"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="Close" keyEquivalent="w" id="Ms3-rM-XZc"/>
+                            <menuItem title="Close" keyEquivalent="w" id="Ms3-rM-XZc">
+                                <connections>
+                                    <action selector="performClose:" target="-1" id="zWx-NW-yZw"/>
+                                </connections>
+                            </menuItem>
                             <menuItem isSeparatorItem="YES" id="92">
                                 <modifierMask key="keyEquivalentModifierMask" command="YES"/>
                             </menuItem>

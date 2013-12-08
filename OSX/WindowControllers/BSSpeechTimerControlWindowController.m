@@ -169,7 +169,6 @@
         NSArray* records = [addressBook recordsMatchingSearchElement:search];
         NSUInteger recordsCount = records.count;
         if (recordsCount > 0) {
-            NSMutableArray* names = [NSMutableArray arrayWithCapacity:recordsCount];
             NSMutableDictionary* namesMapping = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
             for (ABPerson* person in records) {
                 if (![person isKindOfClass:[ABPerson class]]) {
@@ -202,14 +201,13 @@
                 if (recordID.length > 0) {
                     // make into one object
                     NSString* name = [personName copy];
-                    [names addObject:name];
                     namesMapping[name] = recordID;
                 }
             }
-            //[names sortUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+            const NSUInteger namesCount = namesMapping.count;
+            NSArray* names = [[namesMapping allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                 self.oratorNameLookupInProgress = NO;
-                const NSUInteger namesCount = names.count;
                 if (namesCount > 0) {
                     self.oratorNamesCompletion = names;
                     [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];

@@ -33,7 +33,6 @@
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
 
-
 @property (nonatomic,strong,readonly) BSSpeechTimerDisplayWindowController* speechTimerDisplayWindowController;
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
@@ -46,6 +45,7 @@
 @end
 
 NSString* const BSSpeechTimerControlWindowIdentifier = @"BSSpeechTimerControlWindowIdentifier";
+NSString* const BSSpeechTimerDisplayWindowIdentifier = @"BSSpeechTimerDisplayWindowIdentifier";
 
 NSString* const BSSpeechTimerAppDelegateErrorDomain = @"BSSpeechTimerAppDelegateErrorDomain";
 
@@ -217,9 +217,15 @@ enum {
 + (void)restoreWindowWithIdentifier:(NSString *)identifier state:(NSCoder *)state completionHandler:(void (^)(NSWindow *, NSError *))completionHandler
 {
     BSSpeechTimerAppDelegateOSX* appDelegate = (BSSpeechTimerAppDelegateOSX*) [[NSApplication sharedApplication] delegate];
+    NSWindowController* windowCtrl = nil;
     if ([identifier isEqualToString:BSSpeechTimerControlWindowIdentifier]) {
-        NSWindowController* ctrl = appDelegate.speechTimerControlWindowController;
-        completionHandler(ctrl.window,nil);
+        windowCtrl = appDelegate.speechTimerControlWindowController;
+    } else if([identifier isEqualToString:BSSpeechTimerDisplayWindowIdentifier]) {
+        windowCtrl = appDelegate.speechTimerDisplayWindowController;
+    }
+    
+    if (windowCtrl) {
+        completionHandler(windowCtrl.window,nil);
         return;
     }
     
@@ -252,6 +258,11 @@ enum {
 {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
+        ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+        NSWindow* window = ctrl.window;
+        window.restorationClass = [self class];
+        window.restorable = YES;
+        window.identifier = BSSpeechTimerDisplayWindowIdentifier;
         _speechTimerDisplayWindowController  = ctrl;
     }
     return _speechTimerDisplayWindowController;
@@ -263,13 +274,12 @@ enum {
 {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
-        // TODO: remove this or change it to bindings?
         ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
-        
         NSWindow* window = ctrl.window;
         window.restorationClass = [self class];
+        window.restorable = YES;
         window.identifier = BSSpeechTimerControlWindowIdentifier;
-        [window setRestorable:YES];
+        
         _speechTimerControlWindowController = ctrl;
     }
     return _speechTimerControlWindowController;

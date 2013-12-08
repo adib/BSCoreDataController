@@ -52,6 +52,7 @@
     BSSpeechLog* speechLog = timerLogic.speechLog;
     if (speechLog) {
         self.oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+        self.speechTypeLabel.stringValue = BSNotNilString(speechLog.speechTypeName);
     }
 }
 
@@ -173,13 +174,6 @@
         NSTextField* oratorNameLabel = self.oratorNameLabel;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
         
-        NSDictionary* labelBindingOptions =@{NSAllowsNullArgumentBindingOption: @YES,NSValidatesImmediatelyBindingOption:@YES};
-        
-        [speechTypeLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.speechTypeName" options:labelBindingOptions];
-        [oratorNameLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.oratorName" options:labelBindingOptions];
-        // maybe binding the speech log isn't needed since the speech type definition in the log is copied from the speech type list.
-        //[timerIndicatorGreenLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechLog.timeMarkGreen" options:labelBindingOptions];
-
         [view addSubview:currentTimeView];
         [view addSubview:timerIndicatorGreenLabel];
         [view addSubview:timerIndicatorYellowLabel];
@@ -250,7 +244,8 @@
         // --
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(handleShowFlagNotification:) name:BSSpeechTimerShowFlagNotification object:nil];
-        
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+
     }
     return self;
 }

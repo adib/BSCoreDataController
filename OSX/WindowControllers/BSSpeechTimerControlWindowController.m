@@ -274,6 +274,7 @@
             break;
         case BSSpeechTimerControlButtonStateResume:
             [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
+            imageName = @"BSResumeButtonTemplate.pdf";
             break;
         case BSSpeechTimerControlButtonStateReset:
             [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];

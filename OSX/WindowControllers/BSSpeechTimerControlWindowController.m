@@ -10,6 +10,7 @@
 
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
+#import "CoreDataAdditions.h"
 
 #import "BSOratorNameTextView.h"
 
@@ -44,7 +45,6 @@
 @property (nonatomic,readonly,strong) NSButton* flagButton;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
-
 @property (nonatomic,strong) NSArray* oratorNamesCompletion;
 @property (nonatomic,strong) NSMutableDictionary* oratorNamesCompletionToAddressBookID;
 
@@ -61,6 +61,7 @@
 
 @implementation BSSpeechTimerControlWindowController {
     NSArray* _speechTypesForSelection;
+    NSURL* _selectedSpeechTypeURI;
 }
 
 
@@ -100,14 +101,11 @@
         [speechTypeMenu removeAllItems];
         NSMenuItem* selectedItem = nil;
         BSSpeechType* selectedSpeechType = self.selectedSpeechType;
-        NSDictionary* menuBindingOptions = @{
-                                             NSAllowsNullArgumentBindingOption: @YES
-                                             };
         for (BSSpeechType* speechType in _speechTypesForSelection) {
             NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
             menuItem.target = self;
             menuItem.representedObject = speechType;
-            [menuItem bind:@"title" toObject:speechType withKeyPath:@"speechTypeName" options:menuBindingOptions];
+            menuItem.title = speechType.speechTypeName;
             [speechTypeMenu addItem:menuItem];
             if (speechType == selectedSpeechType) {
                 selectedItem = menuItem;
@@ -348,13 +346,16 @@
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
-    // superclass implenetation is empty.
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     if (notification && notification.object != timerLogic) {
         return;
     }
     [self button:self.startButton setSpeechTimerControlState:timerLogic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:timerLogic.redButtonState];
+    BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
+    if (speechLog) {
+        self.oratorNameTextField.stringValue = BSNotNilString(speechLog.oratorName);
+    }
     [self invalidateRestorableState];
 }
 
@@ -523,7 +524,33 @@
     return ctrl;
 }
 
-#pragma mark NSWindowController
+#pragma mark State Restoration
+
+-(void)encodeRestorableStateWithCoder:(NSCoder *)coder
+{
+    [super encodeRestorableStateWithCoder:coder];
+    BSSpeechType* speechType = self.selectedSpeechType;
+    if (!_selectedSpeechTypeURI && speechType) {
+        if ([speechType.objectID isTemporaryID]) {
+            [speechType.managedObjectContext obtainPermanentIDsForObjects:@[speechType] error:nil];
+        }
+        _selectedSpeechTypeURI = [speechType.objectID URIRepresentation];
+    }
+    
+    if (_selectedSpeechTypeURI) {
+        [coder encodeObject:_selectedSpeechTypeURI forKey:@"selectedSpeechTypeURI"];
+    }
+}
+
+
+-(void)restoreStateWithCoder:(NSCoder *)coder
+{
+    [super restoreStateWithCoder:coder];
+    NSURL* selectedSpeechType = [coder decodeObjectOfClass:[NSURL class] forKey:@"selectedSpeechTypeURI"];
+    if (selectedSpeechType) {
+        _selectedSpeechTypeURI = selectedSpeechType;
+    }
+}
 
 
 
@@ -672,6 +699,29 @@
     return _oratorNamesCompletionToAddressBookID;
 }
 
+
+@synthesize selectedSpeechType = _selectedSpeechType;
+
+-(void)setSelectedSpeechType:(BSSpeechType *)selectedSpeechType
+{
+    if (_selectedSpeechType != selectedSpeechType) {
+        [self willChangeValueForKey:@"selectedSpeechType"];
+        _selectedSpeechType = selectedSpeechType;
+        [self didChangeValueForKey:@"selectedSpeechType"];
+        _selectedSpeechTypeURI = nil;
+        [self invalidateRestorableState];
+    }
+}
+
+
+-(BSSpeechType *)selectedSpeechType
+{
+    if (!_selectedSpeechType && _selectedSpeechTypeURI) {
+        _selectedSpeechType = (BSSpeechType*) [self.managedObjectContext managedObjectForURIRepresentation:_selectedSpeechTypeURI error:nil];
+    }
+    return _selectedSpeechType;
+}
+
 #pragma mark NSControl Delegate
 
 - (void)controlTextDidBeginEditing:(NSNotification *)aNotification
@@ -697,9 +747,11 @@
 {
     id sender = aNotification.object;
     if (sender == self.oratorNameTextField) {
-        self.selectedOratorName = [sender stringValue];
-        self.oratorNameFieldEditor = nil;
-        [self updateOratorName];
+        if ([self.window isVisible]) {
+            self.selectedOratorName = [sender stringValue];
+            self.oratorNameFieldEditor = nil;
+            [self updateOratorName];
+        }
     }
 }
 
@@ -769,6 +821,7 @@
     BSSpeechType* selected = BSDiveRepresentedObject(sender, [BSSpeechType class]);
     if (selected) {
         self.speechTimerLogic.speechType = selected;
+        self.selectedSpeechType = selected;
     }
 }
 

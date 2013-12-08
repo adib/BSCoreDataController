@@ -79,7 +79,11 @@
 -(BSSpeechLog *)speechLog
 {
     if (!_speechLog && _speechLogObjectURI) {
-        _speechLog = (BSSpeechLog*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechLogObjectURI error:nil];
+        NSError* fetchError = nil;
+        _speechLog = (BSSpeechLog*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechLogObjectURI error:&fetchError];
+        if (fetchError) {
+            BSErrorLog(@"Error fetching %@ error is %@",_speechLogObjectURI,fetchError);
+        }
     }
     return _speechLog;
 }

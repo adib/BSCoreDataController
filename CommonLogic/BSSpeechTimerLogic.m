@@ -114,13 +114,15 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             }
         }
 	}
-    _currentProgress = -1;
     
-    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
+    // force re-calculate
+    _currentProgress = -1;
     
     if (stateChanged) {
         memento.lastTimeMark = currentProgress;
     }
+    
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 
@@ -538,7 +540,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         [self scheduleTimer];
     }
     [self updateTimerControlButtonLabels];
-
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
 }
 
 #pragma mark NSObject

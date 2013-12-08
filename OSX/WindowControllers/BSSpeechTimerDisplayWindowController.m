@@ -175,7 +175,7 @@
         
         NSDictionary* labelBindingOptions =@{NSAllowsNullArgumentBindingOption: @YES,NSValidatesImmediatelyBindingOption:@YES};
         
-        [speechTypeLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechType.speechTypeName" options:labelBindingOptions];
+        [speechTypeLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.speechTypeName" options:labelBindingOptions];
         [oratorNameLabel bind:@"stringValue" toObject:self withKeyPath:@"speechTimerLogic.speechLog.oratorName" options:labelBindingOptions];
         // maybe binding the speech log isn't needed since the speech type definition in the log is copied from the speech type list.
         //[timerIndicatorGreenLabel bind:@"displayedTime" toObject:self withKeyPath:@"speechTimerLogic.speechLog.timeMarkGreen" options:labelBindingOptions];

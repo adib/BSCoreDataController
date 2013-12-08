@@ -82,6 +82,8 @@ enum {
     timerControlWindowController.speechTimerLogic = ctrl.speechTimerLogic;
     timerDisplayWindowController.speechTimerLogic = ctrl.speechTimerLogic;
     
+    // TODO: don't rearrange windows if we're restoring and add a menu item to re-arrange windows.
+    /*
     NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
     NSWindow* timerControlWindow = timerControlWindowController.window;
     
@@ -105,6 +107,8 @@ enum {
         [timerControlWindow setFrame:timerControlFrame display:NO];
         [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
     }
+     */
+    [timerControlWindowController showWindow:self];
 }
 
 #pragma mark Notification Handlers
@@ -117,6 +121,13 @@ enum {
         [menuItem setState:NSOffState];
     }
 }
+
+
+-(void) timerLogicStateChanged:(NSNotification*) notification
+{
+    [[NSApplication sharedApplication] invalidateRestorableState];
+}
+
 
 #pragma mark NSObject
 
@@ -147,18 +158,14 @@ enum {
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
 #endif
 
-    // Insert code here to initialize your application
-    // [self.speechTimerDisplayWindowController showWindow:nil];
-    //[self.speechTimerControlWindowController showWindow:nil];
-    /*
-    [self.speechHistoryListWindowController showWindow:nil];
-    [self.speechConfigViewController showWindow:nil];
-     */
     self.launchInfo = aNotification.userInfo;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(windowWillClose:) name:NSWindowWillCloseNotification object:nil];
-    
+    [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
+    [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+    [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
+
     if (!_speechTimerDataController) {
         _speechTimerDataController = [BSSpeechTimerDataController new];
     }

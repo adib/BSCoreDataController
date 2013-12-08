@@ -17,7 +17,7 @@
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
-@interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate>
+@interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate,NSWindowDelegate>
 
 @property (strong) IBOutlet NSArrayController *speechHistoryListArrayController;
 

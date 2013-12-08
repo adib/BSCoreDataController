@@ -22,8 +22,9 @@
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
 
-@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration>
+@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate>
 
+@property (weak) IBOutlet NSMenu *windowMenu;
 @property (weak) IBOutlet NSMenuItem *timerControlsMenuItem;
 @property (weak) IBOutlet NSMenuItem *timerDisplayMenuItem;
 @property (weak) IBOutlet NSMenuItem *speechHistoryMenuItem;
@@ -38,14 +39,14 @@
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigWindowController;
 
-@property (nonatomic,strong,readonly) NSMapTable* windowToMenuItemMap;
-
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
 @end
 
 NSString* const BSSpeechTimerControlWindowIdentifier = @"BSSpeechTimerControlWindowIdentifier";
 NSString* const BSSpeechTimerDisplayWindowIdentifier = @"BSSpeechTimerDisplayWindowIdentifier";
+NSString* const BSSpeechHistoryListWindowIdentifier = @"BSSpeechHistoryListWindowIdentifier";
+NSString* const BSSpeechConfigWindowIdentifier = @"BSSpeechConfigWindowIdentifier";
 
 NSString* const BSSpeechTimerAppDelegateErrorDomain = @"BSSpeechTimerAppDelegateErrorDomain";
 
@@ -62,15 +63,29 @@ enum {
 {
     NSWindow* window = ctrl.window;
     if (window.isVisible) {
-        [window orderOut:sender];
-        [menuItem setState:NSOffState];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            // need to start it on a different cycle otherwise it may only work the second time it's closed whenever it was opened initially.
+            [window performClose:nil];
+        }];
     } else {
-        [ctrl showWindow:sender];
-        [menuItem setState:NSOnState];
+        [window makeKeyAndOrderFront:sender];
     }
-    [self.windowToMenuItemMap setObject:menuItem forKey:window];
 }
 
+
+-(void) setupWindowController:(NSWindowController*) ctrl restorationIdentifier:(NSString*) restorationIdentifier toggleMenuItem:(NSMenuItem*) menuItem
+{
+    NSWindow* window = ctrl.window;
+    if (restorationIdentifier) {
+        window.restorationClass = [self class];
+        window.restorable = YES;
+        window.identifier = restorationIdentifier;
+    }
+    
+    if (menuItem) {
+        [menuItem bind:@"value" toObject:window withKeyPath:@"isVisible" options:nil];
+    }
+}
 
 // hockeyApp wants this
 - (void)showMainApplicationWindow
@@ -108,20 +123,10 @@ enum {
         [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
     }
      */
-    [timerControlWindowController showWindow:self];
+    //[timerControlWindowController showWindow:self];
 }
 
 #pragma mark Notification Handlers
-
--(void) windowWillClose:(NSNotification*) notification
-{
-    NSWindow* window = notification.object;
-    NSMenuItem* menuItem = [self.windowToMenuItemMap objectForKey:window];
-    if (menuItem) {
-        [menuItem setState:NSOffState];
-    }
-}
-
 
 -(void) timerLogicStateChanged:(NSNotification*) notification
 {
@@ -161,7 +166,6 @@ enum {
     self.launchInfo = aNotification.userInfo;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(windowWillClose:) name:NSWindowWillCloseNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
@@ -197,6 +201,17 @@ enum {
     return NSTerminateLater;
 }
 
+- (BOOL)applicationShouldHandleReopen:(NSApplication *)theApplication hasVisibleWindows:(BOOL)flag
+{
+    BSDebugLog(@"handling reopen, visible windows: %@",@(flag));
+    if (flag) {
+        return YES;
+    }
+    [self.speechTimerControlWindowController.window makeKeyAndOrderFront:self];
+    return NO;
+}
+
+#pragma mark State Restoration
 
 - (void)application:(NSApplication *)app willEncodeRestorableState:(NSCoder *)coder
 {
@@ -210,6 +225,8 @@ enum {
     _speechTimerDataController = [coder decodeObjectOfClass:[BSSpeechTimerDataController class] forKey:@"defaultSpeechTimerDataController"];
 }
 
+
+
 #pragma mark NSResponder
 
 #pragma mark NSWindowRestoration
@@ -222,6 +239,10 @@ enum {
         windowCtrl = appDelegate.speechTimerControlWindowController;
     } else if([identifier isEqualToString:BSSpeechTimerDisplayWindowIdentifier]) {
         windowCtrl = appDelegate.speechTimerDisplayWindowController;
+    } else if([identifier isEqualToString:BSSpeechHistoryListWindowIdentifier]) {
+        windowCtrl = appDelegate.speechHistoryListWindowController;
+    } else if([identifier isEqualToString:BSSpeechConfigWindowIdentifier]) {
+        windowCtrl = appDelegate.speechConfigWindowController;
     }
     
     if (windowCtrl) {
@@ -236,6 +257,9 @@ enum {
     NSError* error = [NSError errorWithDomain:BSSpeechTimerAppDelegateErrorDomain code:BSSpeechTimerAppDelegateErrorUnknownRestorationIdentifier userInfo:userInfo];
     completionHandler(nil,error);
 }
+
+#pragma mark NSMenuDelegate
+
 
 #pragma mark Property Access
 
@@ -259,10 +283,7 @@ enum {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
         ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
-        NSWindow* window = ctrl.window;
-        window.restorationClass = [self class];
-        window.restorable = YES;
-        window.identifier = BSSpeechTimerDisplayWindowIdentifier;
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerDisplayWindowIdentifier toggleMenuItem:self.timerDisplayMenuItem];
         _speechTimerDisplayWindowController  = ctrl;
     }
     return _speechTimerDisplayWindowController;
@@ -275,11 +296,7 @@ enum {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
         ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
-        NSWindow* window = ctrl.window;
-        window.restorationClass = [self class];
-        window.restorable = YES;
-        window.identifier = BSSpeechTimerControlWindowIdentifier;
-        
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerControlWindowIdentifier toggleMenuItem:self.timerControlsMenuItem];
         _speechTimerControlWindowController = ctrl;
     }
     return _speechTimerControlWindowController;
@@ -292,6 +309,7 @@ enum {
     if (!_speechHistoryListWindowController) {
     	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
         ctrl.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechHistoryListWindowIdentifier toggleMenuItem:self.speechHistoryMenuItem];
         _speechHistoryListWindowController = ctrl;
     }
     return _speechHistoryListWindowController;
@@ -305,6 +323,7 @@ enum {
     if (!_speechConfigWindowController) {
         _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
         _speechConfigWindowController.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        [self setupWindowController:_speechConfigWindowController restorationIdentifier:BSSpeechConfigWindowIdentifier toggleMenuItem:self.speechTypesMenuItem];
     }
     return _speechConfigWindowController;
 }
@@ -323,15 +342,6 @@ enum {
 	return _applicationSupportFolderName;
 }
 
-@synthesize windowToMenuItemMap = _windowToMenuItemMap;
-
--(NSMapTable *)windowToMenuItemMap
-{
-    if (!_windowToMenuItemMap) {
-        _windowToMenuItemMap = [NSMapTable weakToWeakObjectsMapTable];
-    }
-    return _windowToMenuItemMap;
-}
 
 #pragma mark Action Handlers
 

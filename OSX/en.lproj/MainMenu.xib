@@ -663,6 +663,9 @@
                                 </connections>
                             </menuItem>
                         </items>
+                        <connections>
+                            <outlet property="delegate" destination="494" id="t5Q-yh-0cG"/>
+                        </connections>
                     </menu>
                 </menuItem>
                 <menuItem title="Help" id="490">
@@ -678,13 +681,17 @@
                     </menu>
                 </menuItem>
             </items>
+            <connections>
+                <outlet property="delegate" destination="494" id="RLx-cQ-Tjf"/>
+            </connections>
         </menu>
         <customObject id="494" customClass="BSSpeechTimerAppDelegateOSX">
             <connections>
                 <outlet property="speechHistoryMenuItem" destination="NML-OM-zUn" id="eIj-sB-azl"/>
                 <outlet property="speechTypesMenuItem" destination="bPk-08-zxp" id="9ik-dt-TaZ"/>
-                <outlet property="timerControlsMenuItem" destination="oz0-B4-7As" id="0LM-Tc-ia3"/>
+                <outlet property="timerControlsMenuItem" destination="oz0-B4-7As" id="tjT-Ft-nBP"/>
                 <outlet property="timerDisplayMenuItem" destination="hKr-yS-4I8" id="nHU-EQ-lsp"/>
+                <outlet property="windowMenu" destination="24" id="tfs-nu-HaJ"/>
             </connections>
         </customObject>
         <customObject id="420" customClass="NSFontManager"/>

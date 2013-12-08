@@ -50,6 +50,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 @implementation BSSpeechTimerLogic {
     float _currentProgress;
+    id<NSObject> _timerActivityToken;
 }
 
 -(void) commonInit
@@ -125,30 +126,13 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void) keepAwake:(BOOL) awake
 {
-#if TARGET_OS_IPHONE
-	[UIApplication sharedApplication].idleTimerDisabled = awake;
-#else
-    // We only need one power assertion globally.
-    static IOPMAssertionID powerAssertion = 0;
-    if (awake && !powerAssertion) {
-        // create power assertion
-        IOPMAssertionID assertion;
-        IOReturn result = IOPMAssertionCreateWithName(kIOPMAssertionTypeNoDisplaySleep,kIOPMAssertionLevelOn,(__bridge CFStringRef) NSLocalizedString(@"Speech timing in progress", @"Power assertion"),&assertion);
-        if(result == kIOReturnSuccess) {
-            powerAssertion = assertion;
-        } else {
-            BSErrorLog(@"Could not create power assertion. result: %d",result);
-        }
-    } else if(!awake && powerAssertion) {
-        // remove power assertion
-        IOReturn result = IOPMAssertionRelease(powerAssertion);
-        if (result == kIOReturnSuccess) {
-            powerAssertion = 0;
-        } else {
-            BSErrorLog(@"Could not remove power assertion. result: %d",result);
-        }
+    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
+    if (awake && !_timerActivityToken) {
+        _timerActivityToken = [processInfo beginActivityWithOptions:NSActivityIdleDisplaySleepDisabled|NSActivityUserInitiated reason:@"Speech Timing"];
+    } else if(!awake && _timerActivityToken) {
+        [processInfo endActivity:_timerActivityToken];
+        _timerActivityToken = nil;
     }
-#endif
 }
 
 
@@ -569,6 +553,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void)dealloc
 {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+
     if (_markGreenSound) {
         AudioServicesDisposeSystemSoundID(_markGreenSound);
         _markGreenSound = 0;
@@ -590,8 +576,11 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         CFRelease(_addressBook);
         _addressBook = NULL;
     }
-
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    
+    if (_timerActivityToken) {
+        [[NSProcessInfo processInfo] endActivity:_timerActivityToken];
+        _timerActivityToken = nil;
+    }
 }
 
 #pragma mark Property Access

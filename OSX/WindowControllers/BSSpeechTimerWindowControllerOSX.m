@@ -41,7 +41,7 @@
     return self.speechTimerLogic.managedObjectContext;
 }
 
--(void) loadData
+-(void) reloadData
 {
     [self updateTimerLightsText:nil];
 }
@@ -221,7 +221,7 @@
 {
     BSSpeechTimerDataController* ctrl = notification.object;
     self.speechTimerLogic = ctrl.speechTimerLogic;
-    [self loadData];
+    [self reloadData];
 }
 
 

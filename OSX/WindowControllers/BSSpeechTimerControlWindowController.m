@@ -65,6 +65,28 @@
 }
 
 
++(NSUInteger) defaultWindowStyleMask
+{
+    return NSTitledWindowMask|NSUtilityWindowMask|NSClosableWindowMask|NSResizableWindowMask| NSMiniaturizableWindowMask;
+}
+
+
++(NSRect) defaultFrameRectForScreen:(NSScreen*) screen
+{
+    if (!screen) {
+        screen = [NSScreen mainScreen];
+    }
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSRect timerControlFrame = [params[@"timerControlWindowContentRect"] rectValue];
+    NSSize windowGap = [params[@"windowGapSize"] sizeValue];
+    NSRect screenFrame = [screen visibleFrame];
+    // place at bottom-right on the main screen.
+    timerControlFrame.origin.y = screenFrame.origin.y + windowGap.height;
+    timerControlFrame.origin.x = screenFrame.origin.x + screenFrame.size.width - windowGap.width - timerControlFrame.size.width;
+    return timerControlFrame;
+}
+
+
 +(NSCharacterSet*) nameSeparatorCharacterSet
 {
     static NSCharacterSet* charSet;
@@ -306,10 +328,11 @@
     return NO;
 }
 
--(void)loadData
+-(void)reloadData
 {
-    [super loadData];
+    [super reloadData];
     [self loadSpeechTypesSelection];
+    [self updateButtonTexts:nil];
 }
 
 #pragma mark Factory Methods
@@ -514,10 +537,10 @@
 
 +(instancetype) new
 {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSRect contentRect = [params[@"timerControlWindowContentRect"] rectValue];
-    
-    NSPanel* window = [[NSPanel alloc] initWithContentRect:contentRect styleMask:NSTitledWindowMask|NSUtilityWindowMask|NSClosableWindowMask|NSResizableWindowMask| NSMiniaturizableWindowMask backing:NSBackingStoreBuffered defer:YES];
+    const NSUInteger styleMask = [self defaultWindowStyleMask];
+    NSRect contentRect =[NSPanel contentRectForFrameRect:[self defaultFrameRectForScreen:[NSScreen mainScreen]] styleMask:styleMask];
+
+    NSPanel* window = [[NSPanel alloc] initWithContentRect:contentRect styleMask:styleMask backing:NSBackingStoreBuffered defer:YES];
     BSSpeechTimerControlWindowController* ctrl = [[self alloc] initWithWindow:window];
     window.delegate = ctrl;
     return ctrl;

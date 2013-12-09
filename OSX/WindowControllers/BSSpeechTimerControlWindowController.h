@@ -13,5 +13,6 @@
 
 @interface BSSpeechTimerControlWindowController : BSSpeechTimerWindowControllerOSX
 
++(NSRect) defaultFrameRectForScreen:(NSScreen*) screen;
 
 @end

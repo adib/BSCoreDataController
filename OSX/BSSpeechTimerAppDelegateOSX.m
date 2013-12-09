@@ -295,7 +295,10 @@ enum {
 {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
-        ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+        if (_speechTimerDataController) {
+            ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+            [ctrl reloadData];
+        }
         [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerControlWindowIdentifier toggleMenuItem:self.timerControlsMenuItem];
         _speechTimerControlWindowController = ctrl;
     }

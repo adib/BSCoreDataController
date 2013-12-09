@@ -14,7 +14,7 @@
 
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
--(void) loadData;
+-(void) reloadData;
 
 @end
 

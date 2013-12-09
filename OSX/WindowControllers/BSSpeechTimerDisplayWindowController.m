@@ -15,6 +15,7 @@
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"
 
+#import "BSSpeechTimerControlWindowController.h"
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerDisplayWindow.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -33,6 +34,36 @@
 @implementation BSSpeechTimerDisplayWindowController {
 }
 
++(NSUInteger) defaultWindowStyleMask
+{
+    return NSResizableWindowMask|NSClosableWindowMask|NSMiniaturizableWindowMask;
+}
+
+
++(NSRect) defaultFrameRectForScreen:(NSScreen*) presentationScreen
+{
+    NSScreen* mainScreen = [NSScreen mainScreen];
+    if (!presentationScreen) {
+        NSArray* screens = [NSScreen screens];
+        presentationScreen = screens.count > 1 ? screens[1] : mainScreen;
+    }
+    NSRect screenFrame = [presentationScreen visibleFrame];
+    NSRect timerDisplayFrame;
+    if (presentationScreen == mainScreen) {
+        // make room for the control window
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        const NSSize windowGap = [params[@"windowGapSize"] sizeValue];
+        NSRect timerControlFrame = [BSSpeechTimerControlWindowController defaultFrameRectForScreen:mainScreen];
+        timerDisplayFrame.origin.y = screenFrame.origin.y + windowGap.height;
+        timerDisplayFrame.origin.x = screenFrame.origin.x + windowGap.width;
+        timerDisplayFrame.size.width = screenFrame.size.width - windowGap.width * 3 - timerControlFrame.size.width;
+        timerDisplayFrame.size.height = screenFrame.size.height - windowGap.height * 2;
+    } else {
+        // fill up (almost) the entire screen
+        timerDisplayFrame = screenFrame;
+    }
+    return timerDisplayFrame;
+}
 
 #pragma mark Notification Handlers
 
@@ -254,13 +285,12 @@
 #pragma mark NSObject
 
 
-
 +(instancetype) new
 {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSRect contentRect = [params[@"timerDisplayWindowContentRect"] rectValue];
-    
-    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:NSResizableWindowMask|NSClosableWindowMask|NSMiniaturizableWindowMask backing:NSBackingStoreBuffered defer:YES];
+    NSRect timerDisplayFrame = [self defaultFrameRectForScreen:nil];
+    const NSUInteger styleMask = [self defaultWindowStyleMask];
+    NSRect contentRect = [NSWindow contentRectForFrameRect:timerDisplayFrame styleMask:styleMask];
+    NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:styleMask backing:NSBackingStoreBuffered defer:YES];
     window.opaque = NO;
     window.acceptsMouseMovedEvents = YES;
     window.backgroundColor = [NSColor clearColor];

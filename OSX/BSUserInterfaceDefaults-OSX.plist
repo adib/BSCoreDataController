@@ -24,9 +24,9 @@
 	<real>0.8</real>
 	<key>timerControlWindowContentRect</key>
 	<string>{{0, 0}, {280, 396}}</string>
-	<key>timerDisplayWindowContentRect</key>
-	<string>{{30, 30}, {300, 200}}</string>
 	<key>windowGapSize</key>
 	<string>{8, 8}</string>
+	<key>arrangeWindowsInterval</key>
+	<real>0.3</real>
 </dict>
 </plist>

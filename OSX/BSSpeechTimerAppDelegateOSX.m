@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 20-06-13.
 //
 //
+#import <QuartzCore/QuartzCore.h>
 #import <Crashlytics/Crashlytics.h>
 
 #import "FoundationAdditions.h"
@@ -372,6 +373,25 @@ enum {
 -(IBAction)showSpeechTypesWindow:(id)sender
 {
     [self actionSender:sender toggleWindowController:self.speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
+}
+
+- (IBAction)arrangeWindows:(id)sender
+{
+    BSSpeechTimerControlWindowController* timerControl = self.speechTimerControlWindowController;
+    BSSpeechTimerDisplayWindowController* timerDisplay = self.speechTimerDisplayWindowController;
+    NSRect timerControlFrame = [[timerControl class] defaultFrameRectForScreen:nil];
+    NSRect timerDisplayFrame = [[timerDisplay class] defaultFrameRectForScreen:nil];
+    
+    NSTimeInterval animationDuration = [[BSUserInterfaceDefaults defaultInstance][@"arrangeWindowsInterval"] doubleValue];
+    NSWindow* timerControlWindow = timerControl.window;
+    NSWindow* timerDisplayWindow = timerDisplay.window;
+    [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+        context.duration = animationDuration;
+        context.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
+        [context setDuration:animationDuration];
+        [timerControlWindow.animator setFrame:timerControlFrame display:YES animate:YES];
+        [timerDisplayWindow.animator setFrame:timerDisplayFrame display:YES animate:YES];
+    } completionHandler:nil];
 }
 
 @end

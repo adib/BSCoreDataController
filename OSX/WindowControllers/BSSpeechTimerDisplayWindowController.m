@@ -45,7 +45,23 @@
     NSScreen* mainScreen = [NSScreen mainScreen];
     if (!presentationScreen) {
         NSArray* screens = [NSScreen screens];
-        presentationScreen = screens.count > 1 ? screens[1] : mainScreen;
+        if (screens.count > 1) {
+            // find the largest screen in physical size.
+            CGFloat largestArea = 0;
+            for (NSScreen* screen in screens) {
+                NSDictionary *description = [screen deviceDescription];
+                CGSize displayPhysicalSize = CGDisplayScreenSize([[description objectForKey:@"NSScreenNumber"] unsignedIntValue]);
+                CGFloat screenArea = displayPhysicalSize.width * displayPhysicalSize.height;
+                if (screenArea > largestArea) {
+                    largestArea = screenArea;
+                    presentationScreen = screen;
+                }
+            }
+        }
+        
+        if (!presentationScreen) {
+            presentationScreen = mainScreen;
+        }
     }
     NSRect screenFrame = [presentationScreen visibleFrame];
     NSRect timerDisplayFrame;

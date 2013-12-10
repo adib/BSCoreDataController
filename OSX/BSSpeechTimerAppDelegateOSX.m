@@ -88,43 +88,11 @@ enum {
     }
 }
 
+
 // hockeyApp wants this
 - (void)showMainApplicationWindow
 {
-    BSSpeechTimerDisplayWindowController* timerDisplayWindowController = self.speechTimerDisplayWindowController;
-    BSSpeechTimerControlWindowController* timerControlWindowController = self.speechTimerControlWindowController;
     
-    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
-    timerControlWindowController.speechTimerLogic = ctrl.speechTimerLogic;
-    timerDisplayWindowController.speechTimerLogic = ctrl.speechTimerLogic;
-    
-    // TODO: don't rearrange windows if we're restoring and add a menu item to re-arrange windows.
-    /*
-    NSWindow* timerDisplayWindow = timerDisplayWindowController.window;
-    NSWindow* timerControlWindow = timerControlWindowController.window;
-    
-    NSScreen* timerControlScreen = timerControlWindow.screen;
-    BSDebugLog(@"Control screen: %@",timerControlScreen);
-    if (timerControlWindow.screen == timerDisplayWindow.screen) {
-        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        NSSize windowGap = [params[@"windowGapSize"] sizeValue];
-        NSRect screenFrame = [timerControlScreen visibleFrame];
-        NSRect timerControlFrame = [timerControlWindow frame];
-        NSRect timerDisplayFrame = [timerDisplayWindow frame];
-        
-        timerControlFrame.origin.y = screenFrame.origin.y + windowGap.height;
-        timerControlFrame.origin.x = screenFrame.origin.x + screenFrame.size.width - windowGap.width - timerControlFrame.size.width;
-        
-        timerDisplayFrame.origin.y = screenFrame.origin.y + windowGap.height;
-        timerDisplayFrame.origin.x = screenFrame.origin.x + windowGap.width;
-        timerDisplayFrame.size.width = screenFrame.size.width - windowGap.width * 3 - timerControlFrame.size.width;
-        timerDisplayFrame.size.height = screenFrame.size.height - windowGap.height * 2;
-        
-        [timerControlWindow setFrame:timerControlFrame display:NO];
-        [timerDisplayWindow setFrame:timerDisplayFrame display:NO];
-    }
-     */
-    //[timerControlWindowController showWindow:self];
 }
 
 #pragma mark Notification Handlers

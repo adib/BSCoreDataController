@@ -353,12 +353,16 @@ enum {
     NSTimeInterval animationDuration = [[BSUserInterfaceDefaults defaultInstance][@"arrangeWindowsInterval"] doubleValue];
     NSWindow* timerControlWindow = timerControl.window;
     NSWindow* timerDisplayWindow = timerDisplay.window;
+    
     [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
         context.duration = animationDuration;
         context.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
         [context setDuration:animationDuration];
-        [timerControlWindow.animator setFrame:timerControlFrame display:YES animate:YES];
         [timerDisplayWindow.animator setFrame:timerDisplayFrame display:YES animate:YES];
+        [timerControlWindow.animator setFrame:timerControlFrame display:YES animate:YES];
+        [timerDisplayWindow.animator orderFront:nil];
+        [timerControlWindow.animator makeKeyAndOrderFront:nil];
+        
     } completionHandler:nil];
 }
 

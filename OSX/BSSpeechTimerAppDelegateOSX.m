@@ -42,6 +42,8 @@
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
+@property (nonatomic,strong,readonly) NSMapTable* menuItemToWindowMap;
+
 @end
 
 NSString* const BSSpeechTimerControlWindowIdentifier = @"BSSpeechTimerControlWindowIdentifier";
@@ -63,7 +65,7 @@ enum {
 -(void) actionSender:(id)sender toggleWindowController:(NSWindowController*) ctrl updatingMenuItem:(NSMenuItem*) menuItem
 {
     NSWindow* window = ctrl.window;
-    if (window.isVisible) {
+    if ([window isVisible]) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             // need to start it on a different cycle otherwise it may only work the second time it's closed whenever it was opened initially.
             [window performClose:nil];
@@ -84,16 +86,11 @@ enum {
     }
     
     if (menuItem) {
-        [menuItem bind:@"value" toObject:window withKeyPath:@"isVisible" options:nil];
+        [self.menuItemToWindowMap setObject:window forKey:menuItem];
     }
 }
 
 
-// hockeyApp wants this
-- (void)showMainApplicationWindow
-{
-    
-}
 
 #pragma mark Notification Handlers
 
@@ -132,7 +129,8 @@ enum {
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
 #endif
 
-    self.launchInfo = aNotification.userInfo;
+    NSDictionary* userInfo = aNotification.userInfo;
+    self.launchInfo = userInfo;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
@@ -150,7 +148,11 @@ enum {
             [ctrl.speechConfigLogic setupSpeechTypes];
             [ctrl.speechTimerLogic wakeUp];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
-            [self showMainApplicationWindow];
+            
+            if ([userInfo[NSApplicationLaunchIsDefaultLaunchKey] boolValue]) {
+                [self.speechTimerControlWindowController.window makeKeyAndOrderFront:nil];
+                [self.speechTimerDisplayWindowController.window orderFront:nil];
+            }
             
         } else {
             // TODO: show some kind of error?
@@ -228,6 +230,17 @@ enum {
 }
 
 #pragma mark NSMenuDelegate
+
+#pragma mark NSMenuValidation
+
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem
+{
+    NSWindow* window = [self.menuItemToWindowMap objectForKey:menuItem];
+    if (window) {
+        [menuItem setState:window.isVisible ? NSOnState : NSOffState];
+    }
+    return YES;
+}
 
 
 #pragma mark Property Access
@@ -312,6 +325,16 @@ enum {
         }
 	}
 	return _applicationSupportFolderName;
+}
+
+@synthesize menuItemToWindowMap = _menuItemToWindowMap;
+
+-(NSMapTable *)menuItemToWindowMap
+{
+    if (!_menuItemToWindowMap) {
+        _menuItemToWindowMap = [NSMapTable weakToWeakObjectsMapTable];
+    }
+    return _menuItemToWindowMap;
 }
 
 

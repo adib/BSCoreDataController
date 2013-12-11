@@ -10,9 +10,9 @@
 
 NSString* const BSSpeechTimerDataAvailableNotification = @"BSSpeechTimerDocumentAvailableNotification";
 
-NSString* const BSSpeechTimerPrefKeyTimeMarkAlert = @"BSSpeechTimerPrefKeyAlertRedLightSound";
-NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";
-NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"BSSpeechTimerPrefKeyAlertLiftToFlag";
+NSString* const BSSpeechTimerPrefKeyTimeMarkAlert = @"timeMarkSound";
+//NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";
+NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"liftToFlag";
 
 NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationKey";
 

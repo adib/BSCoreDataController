@@ -119,7 +119,8 @@ enum {
 
 -(void)applicationWillFinishLaunching:(NSNotification *)notification
 {
-    
+    NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
+    [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
 }
 
 

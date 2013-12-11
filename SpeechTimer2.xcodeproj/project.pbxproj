@@ -54,6 +54,8 @@
 		C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C026975F17C9ED5800DE36B7 /* QuartzCore.framework */; };
 		C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C026976117C9ED6100DE36B7 /* CoreGraphics.framework */; };
 		C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
+		C027E60A18589A3F0073C2B3 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
+		C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
 		C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC217758634001F3F23 /* QuartzCore.framework */; };
 		C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC41775863D001F3F23 /* CoreGraphics.framework */; };
 		C033AFDB184E2F680023E313 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C033AFDA184E2F680023E313 /* Crashlytics.framework */; };
@@ -343,6 +345,7 @@
 		C026975717C9E9FF00DE36B7 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
 		C026975F17C9ED5800DE36B7 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		C026976117C9ED6100DE36B7 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		C027E60918589A3F0073C2B3 /* UserDefaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = UserDefaults.plist; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 		C033AFDA184E2F680023E313 /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Crashlytics.framework; sourceTree = "<group>"; };
@@ -747,6 +750,7 @@
 				C09D634E179ABF8C00823647 /* alarm.aif */,
 				C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */,
 				C0D3EE7A178ADDFD00F591F6 /* Preload.plist */,
+				C027E60918589A3F0073C2B3 /* UserDefaults.plist */,
 			);
 			path = CommonResources;
 			sourceTree = "<group>";
@@ -1313,6 +1317,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0C0187F17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png in Resources */,
+				C027E60A18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
 				C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */,
 				C09D634F179ABF8C00823647 /* pop.aif in Resources */,
 				C0C0187417BF93B70068DB03 /* BSTimerTabBarIcon.png in Resources */,
@@ -1349,6 +1354,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
+				C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
 				C0F362161850DF9100AAF19F /* BSResetButtonTemplate.pdf in Resources */,
 				C09D6350179ABF8C00823647 /* pop.aif in Resources */,
 				C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */,

@@ -117,11 +117,12 @@
     }
 
     _speechTypesForSelection = [BSSpeechType listInManagedObjectContext:objectContext];
-    if (_speechTypesForSelection) {
+    if (_speechTypesForSelection.count > 0) {
         NSPopUpButton* speechTypePopupButton = self.speechTypePopUpButton;
         NSMenu* speechTypeMenu = speechTypePopupButton.menu;
         [speechTypeMenu removeAllItems];
         NSMenuItem* selectedItem = nil;
+        NSMenuItem* lastItem = nil;
         BSSpeechType* selectedSpeechType = self.selectedSpeechType;
         for (BSSpeechType* speechType in _speechTypesForSelection) {
             NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
@@ -132,10 +133,15 @@
             if (speechType == selectedSpeechType) {
                 selectedItem = menuItem;
             }
+            lastItem = menuItem;
         }
         if (selectedItem) {
             [speechTypePopupButton selectItem:selectedItem];
+        } else {
+            [speechTypePopupButton selectItem:lastItem];
         }
+    } else {
+        _speechTypesForSelection = nil;
     }
 }
 
@@ -738,8 +744,13 @@
 
 -(BSSpeechType *)selectedSpeechType
 {
-    if (!_selectedSpeechType && _selectedSpeechTypeURI) {
-        _selectedSpeechType = (BSSpeechType*) [self.managedObjectContext managedObjectForURIRepresentation:_selectedSpeechTypeURI error:nil];
+    if (!_selectedSpeechType) {
+        BSSpeechType* speechType = self.speechTimerLogic.speechType;
+        if (speechType) {
+            _selectedSpeechType = speechType;
+        } else if (_selectedSpeechTypeURI) {
+            _selectedSpeechType = (BSSpeechType*) [self.managedObjectContext managedObjectForURIRepresentation:_selectedSpeechTypeURI error:nil];
+        }
     }
     return _selectedSpeechType;
 }

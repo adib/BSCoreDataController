@@ -543,6 +543,12 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
 }
 
+
+-(BOOL)timerStarted
+{
+    return self.memento.timerStarted;
+}
+
 #pragma mark NSObject
 
 -(id)init

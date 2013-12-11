@@ -41,6 +41,8 @@ typedef enum {
 -(BOOL) greenButtonPressed:(id) sender;
 -(BOOL) redButtonPressed:(id) sender;
 
+-(BOOL) timerStarted;
+
 -(void) refreshDisplays;
 
 

@@ -167,9 +167,39 @@ enum {
         return NSTerminateNow;
     }
     
-    [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
-        [app replyToApplicationShouldTerminate:success];
-    }];
+    void (^saveAndQuit)() = ^{
+        [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+            [app replyToApplicationShouldTerminate:success];
+        }];
+    };
+    
+    // don't depend whether UI preservation was done or not, ask anyway if the timing is in progress since the user may lose data if not.
+    if ([_speechTimerDataController.speechTimerLogic timerStarted]) {
+
+        NSWindow* keyWindow = [app keyWindow];
+        NSString* otherButtonMessage = nil;
+        void (^alertHandler)(NSModalResponse) = ^(NSModalResponse returnCode) {
+            if (returnCode == NSAlertAlternateReturn) {
+                saveAndQuit();
+                return;
+            } else if(returnCode == NSAlertOtherReturn) {
+                [self.speechTimerControlWindowController.window makeKeyAndOrderFront:nil];
+            }
+            [app replyToApplicationShouldTerminate:NO];
+        };
+        if (keyWindow != self.speechTimerControlWindowController.window) {
+            otherButtonMessage = NSLocalizedString(@"Show Timer Controls", @"Quit Message");
+        }
+        NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Timing in Progress", @"Quit Message") defaultButton:NSLocalizedString(@"Keep Timing", @"Quit Alert") alternateButton:NSLocalizedString(@"Abandon and Quit", @"Quit Alert") otherButton:otherButtonMessage informativeTextWithFormat:NSLocalizedString(@"Quitting will abandon your current timing session.", @"Quit alert")];
+        if (keyWindow) {
+            [alert beginSheetModalForWindow:keyWindow completionHandler:alertHandler];
+        } else {
+            alertHandler([alert runModal]);
+        }
+        return NSTerminateLater;
+    }
+
+    saveAndQuit();
     return NSTerminateLater;
 }
 
@@ -366,6 +396,7 @@ enum {
 {
     [self actionSender:sender toggleWindowController:self.speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
 }
+
 
 - (IBAction)arrangeWindows:(id)sender
 {

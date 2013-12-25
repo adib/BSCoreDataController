@@ -424,7 +424,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         }
 #else
         // TODO: test iOS case
-        NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];        
+        NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
         UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonText otherButtonTitles:retryButtonText, nil];
         BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
         alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {

@@ -59,7 +59,6 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
         startupVerifyCondition.name = @"Startup Verification";
         _startupVerifyCondition = startupVerifyCondition;
     }
-
 }
 
 

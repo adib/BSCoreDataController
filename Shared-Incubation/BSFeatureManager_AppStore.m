@@ -1,0 +1,445 @@
+//
+//  BSFeatureManager_MAS.m
+//  Scuttlebutt
+//
+//  Created by Sasmito Adibowo on 24-05-13.
+//  Copyright (c) 2013 Basil Salad Software. All rights reserved.
+//
+
+#if !TARGET_OS_IPHONE
+#import "inapp_osx.h"
+#else
+#import "inapp_ios.h"
+#endif
+
+#import <objc/runtime.h>
+#import <StoreKit/StoreKit.h>
+
+
+
+#import "FoundationAdditionsMacros.h"
+#import "FoundationAdditions.h"
+#import "StoreKitExtras.h"
+
+#import "BSFeatureManager_AppStore.h"
+#import "BSFeatureManager_Private.h"
+
+#if !TARGET_OS_IPHONE
+NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
+#endif
+
+// for attaching blocks to in-app purchase requests.
+const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
+
+// ---
+@interface BSFeatureManager_AppStore () <SKPaymentTransactionObserver,SKProductsRequestDelegate>
+
+@property (nonatomic,readonly) NSMutableDictionary* completionBlockByProductID;
+
+@property (nonatomic,readonly) NSMutableDictionary* availableProductsByProductID;
+
+@end
+// ---
+
+@implementation BSFeatureManager_AppStore
+
+
+#pragma mark BSFeatureManager
+
+-(BOOL)hasOptionalFeatures
+{
+    return YES;
+}
+
+
+-(void)startupVerifyStart
+{
+    [super startupVerifyStart];
+    NSMutableSet* enabledFeatures = self.enabledFeatures;
+
+    NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
+    // run license checking in the background for the benefit of already-licensed users.
+    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+        int __block pendingCallback = (int) featureIdentifiers.count;
+        NSMutableSet* validatedFeatures = [NSMutableSet setWithCapacity:featureIdentifiers.count];
+        void (^checkCompletion)() = ^{
+            if (pendingCallback > 0) {
+                return;
+            }
+            // all done.
+            if (validatedFeatures.count > 0) {
+                @synchronized(enabledFeatures) {
+                    [enabledFeatures unionSet:validatedFeatures];
+                }
+            }
+            [self startupVerifyDone];
+            
+            // stash license file if on Mac
+#if !TARGET_OS_IPHONE
+            NSBundle* mainBundle = [NSBundle mainBundle];
+            NSString* executablePath = [mainBundle executablePath];
+            NSString* executableDir = [executablePath stringByDeletingLastPathComponent];
+            NSString* contentsDir = [executableDir stringByDeletingLastPathComponent];
+            NSString* receiptPath = [contentsDir stringByAppendingPathComponent:@"_MASReceipt/receipt"];
+            
+            NSFileManager* fileManager = [NSFileManager defaultManager];
+            NSString* stashedLicenseFileName = BSFeatureManagerStashedAppStoreLicenseFileName();
+            
+            NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
+            NSError* directoryError = nil;
+            if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
+                BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
+                return;
+            }
+            
+            if([fileManager fileExistsAtPath:stashedLicenseFileName]) {
+                NSError* fileError = nil;
+                [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
+                if(fileError) {
+                    BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
+                }
+            }
+            
+            NSError* fileError = nil;
+            if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
+                BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
+            }
+#endif // !TARGET_OS_IPHONE
+            
+        };
+        Inapp_CheckInAppPurchases(featureIdentifiers,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
+            BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
+            pendingCallback--;
+            if (isPresent) {
+                [validatedFeatures addObject:identifier];
+            }
+            checkCompletion();
+        },nil);
+    }];
+    
+    [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
+    SKProductsRequest* productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithArray:featureIdentifiers]];
+    productsRequest.delegate = self;
+    [productsRequest start];
+}
+
+
+-(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler
+{
+    [self startupVerifyWait];
+    
+    NSMutableSet* enabledFeatures = self.enabledFeatures;
+    BOOL alreadyEnabled = NO;
+    @synchronized(enabledFeatures) {
+        if ([enabledFeatures containsObject:featureID]) {
+            alreadyEnabled = YES;
+        }
+    }
+    
+    if (alreadyEnabled) {
+        completionHandler(YES);
+        return;
+    }
+    
+    NSMutableDictionary* completionBlockByProductID = self.completionBlockByProductID;
+    void (^purchaseProduct)() = ^(SKProduct* product) {
+        if (completionHandler) {
+            completionBlockByProductID[product.productIdentifier] = completionHandler;
+        }
+        SKPayment* payment = [SKPayment paymentWithProduct:product];
+        [[SKPaymentQueue defaultQueue] addPayment:payment];
+    };
+    void (^restorePurchase)() = ^(SKProduct* product) {
+        if (completionHandler) {
+            completionBlockByProductID[product.productIdentifier] = completionHandler;
+        }
+        [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+    };
+    
+    NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
+    void (^purchasePrompt)() = ^{
+        SKProduct* product = availableProductsByProductID[featureID];
+        
+        NSString* buyButtonTitle = NSLocalizedString(@"Buy", @"Purchase Alert");
+        NSString* restorePurchaseButtonTitle = NSLocalizedString(@"Restore Purchases", @"Purchase Alert");
+        NSString* cancelButtonTitle = NSLocalizedString(@"Maybe Later", @"Purchase Alert");
+
+        if (product) {
+            // TODO: add help anchors to the alert messages. This also mean writing help files and mapping help anchors to product IDs.
+            if ([SKPaymentQueue canMakePayments]) {
+                NSString* messageText = [NSString stringWithFormat:NSLocalizedString(@"Activate %@ for %@?",@"Purchase Alert"),product.localizedTitle,product.localizedPrice];
+#if !TARGET_OS_IPHONE
+                NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
+                switch ([alert runModal]) {
+                    case NSAlertDefaultReturn:
+                        purchaseProduct(product);
+                        break;
+                    case NSAlertAlternateReturn:
+                        restorePurchase(product);
+                        break;
+                    default:
+                        completionHandler(NO);
+                        break;
+                }
+#else
+                // TODO: handle iOS case
+#endif
+            } else {
+                NSString* messageText = NSLocalizedString(@"Activate Feature",@"Purchase Alert");
+#if !TARGET_OS_IPHONE
+                NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:restorePurchaseButtonTitle alternateButton:cancelButtonTitle otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this computer. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
+                switch ([alert runModal]) {
+                    case NSAlertDefaultReturn:
+                        restorePurchase(product);
+                        break;
+                    default:
+                        completionHandler(NO);
+                        break;
+                }
+#else
+                // TODO: handle iOS case
+#endif
+            }
+            
+        } else {
+            NSString* messageText = NSLocalizedString(@"Optional feature requires purchase",@"Purchase Alert");
+#if !TARGET_OS_IPHONE
+            NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"This feature requires an in-app purchase but the Mac App Store could not be contacted at this time.", @"Purchase Alert")];
+            [alert runModal];
+#else
+            // TODO: handle iOS case
+#endif
+            completionHandler(NO);
+        }
+    };
+    
+    SKProduct* product = availableProductsByProductID[featureID];
+    if (!product) {
+        SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObject:featureID]];
+        request.delegate = self;
+
+        if (userInteractionPermitted) {
+            objc_setAssociatedObject(request, BSRequestCompletionBlockKey, purchasePrompt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        } else {
+            completionHandler(NO);
+        }
+        [request start];
+    } else {
+        if (userInteractionPermitted) {
+            purchasePrompt();
+        } else {
+            completionHandler(NO);
+        }
+    }
+}
+
+#pragma mark Property Access
+
+@synthesize completionBlockByProductID = _completionBlockByProductID;
+
+-(NSMutableDictionary *)completionBlockByProductID
+{
+    if (!_completionBlockByProductID) {
+        _completionBlockByProductID = [NSMutableDictionary new];
+    }
+    return _completionBlockByProductID;
+}
+
+
+@synthesize availableProductsByProductID = _availableProductsByProductID;
+
+-(NSMutableDictionary *)availableProductsByProductID
+{
+    if (!_availableProductsByProductID) {
+        _availableProductsByProductID = [NSMutableDictionary new];
+    }
+    return _availableProductsByProductID;
+}
+
+
+#pragma mark SKPaymentTransactionObserver
+
+- (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray *)transactions
+{
+    // this may be called in a background thread.
+    NSMutableDictionary* completionStatus = [NSMutableDictionary dictionaryWithCapacity:transactions.count];
+    for (SKPaymentTransaction* transaction in transactions) {
+        BSDebugLog(@"state: %d",(int)transaction.transactionState);
+        
+        NSString* productID = nil;
+        switch (transaction.transactionState) {
+            case SKPaymentTransactionStateRestored:
+                productID = transaction.originalTransaction.payment.productIdentifier;
+                if (productID) {
+                    completionStatus[productID] = @YES;
+                    [queue finishTransaction:transaction];
+                }
+                break;
+            case SKPaymentTransactionStatePurchased:
+                productID = transaction.payment.productIdentifier;
+                if (productID) {
+                    completionStatus[productID] = @YES;
+                    [queue finishTransaction:transaction];
+                }
+                break;
+            case SKPaymentTransactionStateFailed: {
+                productID = transaction.payment.productIdentifier;
+                if (productID) {
+                    NSError* error = transaction.error;
+                    completionStatus[productID] = error ? error : @NO;
+                    [queue finishTransaction:transaction];
+                }
+            }
+                break;
+        }
+    }
+    
+    NSOperationQueue* mainQueue = [NSOperationQueue mainQueue];
+    if (completionStatus.count > 0) {
+        [mainQueue addOperationWithBlock:^{
+            NSMutableSet* enabledFeatures = self.enabledFeatures;
+            NSMutableDictionary* completionBlockByProductID = self.completionBlockByProductID;
+            void (^runCompletionBlock)(NSString*,BOOL) = ^(NSString* productID,BOOL valid) {
+                void (^completionBlock)(BOOL) = completionBlockByProductID[productID];
+                if (completionBlock) {
+                    [mainQueue addOperationWithBlock:^{
+                        completionBlock(valid);
+                    }];
+                    [completionBlockByProductID removeObjectForKey:productID];
+                }
+            };
+            [completionStatus enumerateKeysAndObjectsUsingBlock:^(NSString* productID, id status, BOOL *stop) {
+                BOOL featureValid = NO;
+                if ([status isKindOfClass:[NSNumber class]]) {
+                    featureValid = [status boolValue];
+                    if (featureValid) {
+                        @synchronized(enabledFeatures) {
+                            [enabledFeatures addObject:productID];
+                        }
+                    }
+                    runCompletionBlock(productID,featureValid);
+                } else if([status isKindOfClass:[NSError class]]) {
+                    NSString* alertMessage = NSLocalizedString(@"Transaction failed", @"Purchase Alert");
+                    NSString* cancelButtonTitle = NSLocalizedString(@"Cancel Purchase", @"Purchase Alert");
+                    
+                    NSError* error = status;
+                    SKProduct* product = self.availableProductsByProductID[productID];
+#if !TARGET_OS_IPHONE
+                    NSAlert* alert = nil;
+                    if (product) {
+                        alert = [NSAlert alertWithMessageText:alertMessage defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription];
+                    } else {
+                        alert = [NSAlert alertWithMessageText:alertMessage defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
+                    }
+                    [alert runModal];
+                    runCompletionBlock(productID,NO);
+#else
+                    // TODO: handle iOS case
+#endif
+                }
+            }];
+            [completionBlockByProductID enumerateKeysAndObjectsUsingBlock:^(NSString* productID, void(^completionBlock)(BOOL), BOOL *stop) {
+                [mainQueue addOperationWithBlock:^{
+                    completionBlock(NO);
+                }];
+            }];
+            [completionBlockByProductID removeAllObjects];
+        }];
+    }
+}
+
+
+- (void)paymentQueue:(SKPaymentQueue *)queue restoreCompletedTransactionsFailedWithError:(NSError *)error
+{
+    if (!error) {
+        return;
+    }
+    NSOperationQueue* mainQueue = [NSOperationQueue mainQueue];
+    [mainQueue performBlock:^{
+        NSString* messageText = NSLocalizedString(@"Failed to restore purchases", @"Purchase Alert");
+        NSString* cancelButtonText = NSLocalizedString(@"Don't Restore Purchases",@"Purchase Alert");
+        NSString* retryButtonText = NSLocalizedString(@"Try Again", @"Purchase Alert");
+#if !TARGET_OS_IPHONE
+        NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:cancelButtonText alternateButton:retryButtonText otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Mac App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
+        switch ([alert runModal]) {
+            case NSAlertAlternateReturn:
+                [mainQueue addOperationWithBlock:^{
+                    [queue restoreCompletedTransactions];
+                }];
+                break;
+        }
+#else
+        // TODO: handle iOS case
+#endif
+    }];
+}
+
+#pragma mark SKProductsRequestDelegate
+
+-(void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response
+{
+    NSArray* products = [response.products copy];
+    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
+    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
+        for (SKProduct* product in products) {
+            availableProductsByProductID[product.productIdentifier] = product;
+        }
+        if (completionBlock) {
+            completionBlock();
+        }
+    }];
+}
+
+
+
+
+@end
+
+
+
+#if !TARGET_OS_IPHONE
+NSString* BSFeatureManagerStashedAppStoreLicenseFileName()
+{
+    NSBundle* const mainBundle = [NSBundle mainBundle];
+	NSDictionary* const infoDictionary = [mainBundle infoDictionary];
+    NSString* const appName = [infoDictionary objectForKey:@"CFBundleName"];
+    
+    NSString* appSupportFolder = [NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, YES) lastObject];
+    NSString* receiptsFolder = [[appSupportFolder stringByAppendingPathComponent:appName] stringByAppendingPathComponent:BSAppStoreReceiptsFolderName];
+    
+    
+    // ---
+    // http://stackoverflow.com/questions/5868567/unique-identifier-of-a-mac
+    io_service_t    platformExpert = IOServiceGetMatchingService(kIOMasterPortDefault,IOServiceMatching("IOPlatformExpertDevice"));
+    CFStringRef serialNumberAsCFString = NULL;
+    if (platformExpert) {
+        serialNumberAsCFString = IORegistryEntryCreateCFProperty(platformExpert,
+                                                                 CFSTR(kIOPlatformSerialNumberKey),
+                                                                 kCFAllocatorDefault, 0);
+        IOObjectRelease(platformExpert);
+    }
+    
+    NSString *serialNumberAsNSString = nil;
+    if (serialNumberAsCFString) {
+        serialNumberAsNSString = [NSString stringWithString:(__bridge NSString *)serialNumberAsCFString];
+        CFRelease(serialNumberAsCFString);
+    }
+    
+    if (!serialNumberAsNSString) {
+        NSHost* host = [NSHost currentHost];
+        serialNumberAsNSString = [[host name] copy];
+    }
+    if (serialNumberAsNSString.length == 0) {
+        serialNumberAsNSString = @"(unknown)";
+    }
+    
+    // ---
+    NSString* stashedLicenseBaseName = serialNumberAsNSString;
+    
+    NSString* stashedLicenseFileName = [receiptsFolder stringByAppendingPathComponent:stashedLicenseBaseName];
+    return stashedLicenseFileName;
+}
+
+#endif

@@ -21,6 +21,10 @@ NSString* const BSAppDisplayName = @"BSAppDisplayName";
 // TODO: update this URL to Speech Timer Free
 NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=146261.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=http%3A%2F%2Fitunes.apple.com%2FWebObjects%2FMZStore.woa%2Fwa%2FviewSoftware%3Fid%3D299470308%2526mt%3D8";
 
+// ---
+// these product ID strings must correspond to the in-app purchase items in iTunes Connect
+NSString* const BSSpeechTimerInAppCustomSpeechTypeseProductID = @"com.basilsalad.scuttlebutt.inapp.speech.types";
+
 NSString* BSFormatURLString(NSString* baseString, NSString* term)
 {
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];

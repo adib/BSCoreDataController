@@ -7,7 +7,7 @@
 //
 
 #import <Crashlytics/Crashlytics.h>
-
+#import "BSFeatureManager_AppStore.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
@@ -67,6 +67,15 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     BSSpeechTimerDataController* _speechTimerDataController;
 }
 
+
++(void)initialize
+{
+    if (self == [BSSpeechTimerAppDelegateIOS class]) {
+        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
+        [BSFeatureManager setDefaultInstance:mgr];
+        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypeseProductID];
+    }
+}
 
 
 
@@ -328,6 +337,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
+    
+    // TODO: uncomment this once we got the App Store entry verified.
+    // [[BSFeatureManager defaultInstance] startupVerifyStart];
 
     return YES;
 }

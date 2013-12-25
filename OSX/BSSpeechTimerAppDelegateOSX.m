@@ -9,6 +9,8 @@
 #import <Crashlytics/Crashlytics.h>
 
 #import "FoundationAdditions.h"
+#import "SpeechTimerConstants.h"
+#import "BSFeatureManager_AppStore.h"
 #import "AppKitAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
@@ -105,7 +107,9 @@ enum {
 +(void)initialize
 {
     if (self == [BSSpeechTimerAppDelegateOSX class]) {
-        
+        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
+        [BSFeatureManager setDefaultInstance:mgr];
+        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypeseProductID];
     }
 }
 
@@ -121,6 +125,9 @@ enum {
 {
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
+    
+    // TODO: uncomment this once we got the App Store entry verified.
+    // [[BSFeatureManager defaultInstance] startupVerifyStart];
 }
 
 

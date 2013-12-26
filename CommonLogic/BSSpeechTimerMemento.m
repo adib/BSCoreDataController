@@ -31,6 +31,9 @@
         
         _greenButtonState = [decoder decodeIntForKey:@"greenButtonState"];
         _redButtonState = [decoder decodeIntForKey:@"redButtonState"];
+        
+        self.lastOratorName = [decoder decodeObjectForKey:@"lastOratorName"];
+        self.lastOratorEmailAddresses = [decoder decodeObjectForKey:@"lastOratorEmailAddresses"];
 
     }
     return self;
@@ -69,6 +72,14 @@
     [encoder encodeInt:self.greenButtonState forKey:@"greenButtonState"];
     [encoder encodeInt:self.redButtonState forKey:@"redButtonState"];
     
+    id emailAddresses = self.lastOratorEmailAddresses;
+    if (emailAddresses) {
+        [encoder encodeObject:emailAddresses forKey:@"lastOratorEmailAddresses"];
+    }
+    id oratorName = self.lastOratorName;
+    if (oratorName) {
+        [encoder encodeObject:oratorName forKey:@"lastOratorName"];
+    }
 }
 
 

@@ -96,10 +96,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (ctrl) {
         BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSSpeechType* selectedSpeechType = ctrl.selectedSpeechType;
-        if (selectedSpeechType) {
+        if (selectedSpeechType && ctrl.selectedSpeechTypeChanged) {
             timerLogic.speechType = selectedSpeechType;
         }
-        [timerLogic setOratorName:ctrl.selectedOratorName addressBookRecordID:@(ctrl.selectedOratorRecordID)];
+        if (ctrl.selectedOratorNameChanged) {
+            [timerLogic setOratorName:ctrl.selectedOratorName addressBookRecordID:@(ctrl.selectedOratorRecordID)];
+        }
         self.speechTypeSelectionViewController = nil;
     }
 }
@@ -114,6 +116,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
     selectionCtrl.selectedSpeechType = timerLogic.speechType;
+    selectionCtrl.selectedOratorName = timerLogic.speechLog.oratorName;
     return selectionCtrl;
 }
 

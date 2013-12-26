@@ -35,4 +35,7 @@
 
 @property (nonatomic,weak) id<BSSpeechTimerMementoDelegate> delegate;
 
+@property (nonatomic,copy) NSSet* lastOratorEmailAddresses;
+@property (nonatomic,copy) NSString* lastOratorName;
+
 @end

@@ -29,7 +29,6 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
 
 
 
-
 #pragma mark Strategy Methods
 
 -(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;

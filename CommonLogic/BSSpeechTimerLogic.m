@@ -284,7 +284,9 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     BSDebugLog(@"orator name: %@ address book ID: %@",oratorName,recordID);
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
-    
+    BSSpeechTimerMemento* memento = self.memento;
+
+    memento.lastOratorName = oratorName;
     if (recordID) {
 #if TARGET_OS_IPHONE
         ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
@@ -300,6 +302,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 #else
             ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, (__bridge CFTypeRef) kABEmailProperty);
 #endif
+            
             if (personEmailAddresses) {
 #if TARGET_OS_IPHONE
                 NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
@@ -312,6 +315,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 #endif
                 BSDebugLog(@"emailAddresses: %@",emailAddresses);
                 speechLog.oratorEmailAddresses = emailAddresses;
+                memento.lastOratorEmailAddresses = emailAddresses;
+                
                 CFRelease(personEmailAddresses);
             }
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
@@ -636,6 +641,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             if (selectedSpeechType) {
                 [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
             }
+            speechLog.oratorName = memento.lastOratorName;
+            speechLog.oratorEmailAddresses = memento.lastOratorEmailAddresses;
         }
         return speechLog;
     } else {

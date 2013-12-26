@@ -27,6 +27,9 @@
 
 @property (nonatomic) BOOL requestingAddressBookAuth;
 
+@property (nonatomic,readwrite) BOOL selectedSpeechTypeChanged;
+@property (nonatomic,readwrite) BOOL selectedOratorNameChanged;
+
 @end
 
 @implementation BSSpeechTypeSelectionViewControllerIOS {
@@ -206,6 +209,7 @@
 {
     [super viewDidLoad];
     [self updateSpeechTypePickerSelectionAnimated:NO];
+    self.oratorNameTextField.text = self.selectedOratorName;
 	// Do any additional setup after loading the view.
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
@@ -303,6 +307,7 @@
 {
     BSSpeechType* type = self.speechTypeList[row];
     self.selectedSpeechType = type;
+    self.selectedSpeechTypeChanged = YES;
 }
 
 #pragma mark UITableViewDataSource
@@ -339,6 +344,8 @@
         NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
         self.oratorNameTextField.text = displayName;
         self.selectedOratorName = displayName;
+        self.selectedOratorNameChanged = YES;
+
         // we're selecting a phonebook record.
         self.selectedOratorRecordID = ABRecordGetRecordID(person);
 

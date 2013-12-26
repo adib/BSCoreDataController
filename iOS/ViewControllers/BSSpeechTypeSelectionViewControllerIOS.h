@@ -24,4 +24,7 @@
 @property (nonatomic) ABRecordID selectedOratorRecordID;
 @property (nonatomic,strong) NSString* selectedOratorName;
 
+@property (nonatomic,readonly) BOOL selectedSpeechTypeChanged;
+@property (nonatomic,readonly) BOOL selectedOratorNameChanged;
+
 @end

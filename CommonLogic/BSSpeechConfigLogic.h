@@ -17,6 +17,7 @@
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 -(void) setupSpeechTypes;
+-(void) cleanupSpeechTypes;
 
 
 

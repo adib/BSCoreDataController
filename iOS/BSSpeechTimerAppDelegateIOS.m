@@ -359,6 +359,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {
             [ctrl.speechConfigLogic setupSpeechTypes];
+            [ctrl.speechConfigLogic cleanupSpeechTypes];
             [ctrl.speechTimerLogic wakeUp];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
         } else {

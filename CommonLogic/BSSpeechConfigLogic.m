@@ -55,18 +55,15 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
         ubiquityIdentityToken = @NO;
     }
     
+    // if we don't have any speech types, just create one
+    BSSpeechType* existing = [BSSpeechType objectMatchingPredicate:[self createFilterPredicate] inManagedObjectContext:managedObjectContext];
+    
     NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
     NSArray* setupCompletion = [userDefaults objectForKey:BSSpeechConfigSetupCompletedForAccountKey];
-    if ([setupCompletion containsObject:ubiquityIdentityToken]) {
+    if (!existing && [setupCompletion containsObject:ubiquityIdentityToken]) {
         return;
     }
     
-    // then try to see if we have any speech types. If there is, then there's no need to preload.
-    // on iCloud usually this will fall through since initially the fallback store is empty. but being defensive, we keep this test.
-    BSSpeechType* existing = [BSSpeechType objectMatchingPredicate:[self createFilterPredicate] inManagedObjectContext:managedObjectContext];
-    if (existing) {
-        return;
-    }
     
     // If there aren't any preexisting, we insert the whole set.
     NSURL* filePath = [[NSBundle mainBundle] URLForResource:@"Preload" withExtension:@"plist"];

@@ -202,7 +202,13 @@
     
     // vertical
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[oratorNameTextField]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
-
+    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+        // add some spacing below the nav bar on phones.
+        UIEdgeInsets oratorNameInset = oratorNameSelectionTableView.contentInset;
+        oratorNameInset.top = 64;
+        oratorNameSelectionTableView.contentInset = oratorNameInset;
+    }
 }
 
 - (void)viewDidLoad

@@ -200,8 +200,12 @@
 -(BSSpeechTimerModel*) speechTimerAtHindex:(NSUInteger) timerIndex atHistoryIndex:(NSUInteger) historyLabelIndex
 {
     [self loadData];
-	return [[self.dailySpeechHistory objectAtIndex:historyLabelIndex] objectAtIndex:timerIndex];
-}   
+    NSArray* dailySpeechHistory = self.dailySpeechHistory;
+    if (timerIndex < dailySpeechHistory.count) {
+        return dailySpeechHistory[timerIndex];
+    }
+    return nil;
+}
 
 
 

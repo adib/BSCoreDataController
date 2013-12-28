@@ -201,8 +201,11 @@
 {
     [self loadData];
     NSArray* dailySpeechHistory = self.dailySpeechHistory;
-    if (timerIndex < dailySpeechHistory.count) {
-        return dailySpeechHistory[timerIndex];
+    if (historyLabelIndex < dailySpeechHistory.count) {
+        NSArray* section = dailySpeechHistory[historyLabelIndex];
+        if (timerIndex < section.count) {
+            return section[timerIndex];
+        }
     }
     return nil;
 }

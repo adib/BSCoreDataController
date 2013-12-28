@@ -339,7 +339,6 @@
     self.selectSpeechTypePopover = popover;
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
     self.speechTypeSelectionViewController = selectionCtrl;
-
 }
 
 

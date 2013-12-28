@@ -799,7 +799,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 
 
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechTimerLogic)
 
 
 NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification = @"BSSpeechTimerLogicUpdateTimerDisplayNotification";

@@ -66,5 +66,9 @@
 	<real>0.22</real>
 	<key>speechHistoryOratorNameHeightMultiplier</key>
 	<real>0.6</real>
+	<key>textFieldLeftMarginMetric</key>
+	<integer>14</integer>
+	<key>textFieldRightMarginMetric</key>
+	<integer>0</integer>
 </dict>
 </plist>

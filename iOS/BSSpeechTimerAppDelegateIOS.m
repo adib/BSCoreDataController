@@ -33,6 +33,7 @@
 #import "BSSpeechTimerMemento.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
+#import "BSSpeechTimerMotionHandler.h"
 
 NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
 NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
@@ -362,6 +363,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             [ctrl.speechConfigLogic cleanupSpeechTypes];
             [ctrl.speechTimerLogic wakeUp];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
+            [BSSpeechTimerMotionHandler defaultInstance];
         } else {
             // TODO: signal error
         }

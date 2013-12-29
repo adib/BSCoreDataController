@@ -22,6 +22,8 @@
 #import "BSSpeechType.h"
 #import "UIExtras.h"
 
+#import "BSSpeechTimerMotionHandler.h"
+
 //const NSTimeInterval BSSpeechTimeMarkColorChangeAnimationInterval = 0.3;
 //const NSTimeInterval BSSpeechTimerTimeMarkBlinkInterval = 0.8;
 
@@ -50,6 +52,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 @implementation BSSpeechTimerViewControllerIOS {
     SystemSoundID _alarmSoundID;
 	SystemSoundID _warningSoundID;
+    BOOL _overlayViewTriggeredByMotion;
 }
 
 -(void) showSelectSpeechTypeAlert
@@ -129,16 +132,36 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
+-(void) showOverlayView
+{
+    UIView* overlayView = self.overlayView;
+    UIView* myView = [self view];
+    CGRect viewBounds = myView.bounds;
+    CGRect overlayFrame = viewBounds;
+    overlayFrame.origin.y = -viewBounds.size.height;
+    overlayView.frame = overlayFrame;
+    
+    UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
+    [dynamicAnimator addBehavior:self.overlayViewGravity];
+    [dynamicAnimator addBehavior:self.overlayViewFloor];
+    [dynamicAnimator addBehavior:self.overlayViewBehavior];
+
+    overlayView.hidden = NO;
+}
+
 -(void) hideOverlayView
 {
     UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
-    self.overlayView.hidden = YES;
     [dynamicAnimator removeBehavior:self.overlayViewBehavior];
     [dynamicAnimator removeBehavior:self.overlayViewGrabbingAttachment];
     [dynamicAnimator removeBehavior:self.overlayViewGravity];
     [dynamicAnimator removeBehavior:self.overlayViewFloor];
     self.overlayViewMovingUpwards = NO;
+    _overlayViewTriggeredByMotion = NO;
+    self.overlayView.hidden = YES;
 }
+
+
 
 
 #pragma mark Factories
@@ -343,6 +366,33 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
+-(void) uprightStatusChanged:(NSNotification*) notification
+{
+    BOOL deviceUpright = [notification.userInfo[BSSpeechTimerMotionDeviceIsUprightKey] boolValue];
+    UIView* overlayView = _overlayView;
+    if (deviceUpright && (!overlayView || _overlayView.hidden)) {
+        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+        if ([defaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag]) {
+            [self showOverlayView];
+            _overlayViewTriggeredByMotion = YES;
+        }
+    } else if(!deviceUpright && _overlayViewTriggeredByMotion && overlayView) {
+        UIDynamicItemBehavior* overlayViewBehavior = self.overlayViewBehavior;
+        BSSpeechTimerViewControllerIOS __weak* weakSelf = self;
+        overlayViewBehavior.action = ^{
+            CGRect currentOverlayViewFrame = overlayView.frame;
+            CGFloat visibleHeight = currentOverlayViewFrame.origin.y + currentOverlayViewFrame.size.height;
+            if (visibleHeight <= 0) {
+                // already invisible
+                [weakSelf hideOverlayView];
+            }
+        };
+
+        weakSelf.overlayViewMovingUpwards = YES;
+        weakSelf.overlayViewGravity.gravityDirection = CGVectorMake(0, -1);
+    }
+}
+
 #pragma mark Timer Handlers
 
 -(void) blinkFromTimer:(NSTimer*) timer
@@ -431,6 +481,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
+    [nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
     
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
     BSDebugLog(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
@@ -557,6 +608,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
+
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event
 {
     UIView* overlayView = _overlayView;
@@ -574,7 +626,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             [dynamicAnimator addBehavior:overlayViewGrabbingAttachment];
             self.overlayViewGrabbingAttachment = overlayViewGrabbingAttachment;
             self.overlayViewGrabbingTouch = touch;
-
+            
             BSSpeechTimerViewControllerIOS __weak* weakSelf = self;
             UIDynamicItemBehavior* overlayViewBehavior = self.overlayViewBehavior;
             float overlayCompletionHideTresholdRatio = [[BSUserInterfaceDefaults defaultInstance][@"overlayCompletionHideTresholdRatio"] floatValue];
@@ -593,6 +645,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
                     }
                 }
             };
+            [dynamicAnimator addBehavior:overlayViewBehavior];
+
             return;
         }
     }
@@ -907,21 +961,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) toggleFlag:(id) sender
 {
-    
     UIView* overlayView = self.overlayView;
     if (overlayView.hidden) {
-        UIView* myView = [self view];
-        CGRect viewBounds = myView.bounds;
-        CGRect overlayFrame = viewBounds;
-        overlayFrame.origin.y = -viewBounds.size.height;
-        overlayView.frame = overlayFrame;
-        
-        UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
-        [dynamicAnimator addBehavior:self.overlayViewGravity];
-        [dynamicAnimator addBehavior:self.overlayViewFloor];
-        [dynamicAnimator addBehavior:self.overlayViewBehavior];
-        
-        overlayView.hidden = NO;
+        [self showOverlayView];
     } else {
         [self hideOverlayView];
     }

@@ -28,6 +28,7 @@
 		C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
 		C01D85AD17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */; };
 		C01D85AE17C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */; };
+		C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01F8DA418708F74000D6BC2 /* CoreMotion.framework */; };
 		C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */; };
 		C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */; };
 		C02208981812760A00D2DEA4 /* BSEmailTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208971812760A00D2DEA4 /* BSEmailTemplate.pdf */; };
@@ -109,6 +110,7 @@
 		C078EFF517AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C078EFF717AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
+		C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */; };
 		C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
 		C0810C7617D1D67200C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
 		C08D9B071784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
@@ -334,6 +336,7 @@
 		C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSpeechTypesSelectedTabBarIcon.png; sourceTree = "<group>"; };
 		C01D85A717C8E8250074C3CF /* BSSettingsSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSettingsSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
 		C01D85A817C8E8250074C3CF /* BSSettingsSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSettingsSelectedTabBarIcon.png; sourceTree = "<group>"; };
+		C01F8DA418708F74000D6BC2 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreMotion.framework; sourceTree = DEVELOPER_DIR; };
 		C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSRemoveAllTemplate.pdf; sourceTree = "<group>"; };
 		C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSExportCSVTemplate.pdf; sourceTree = "<group>"; };
 		C02208971812760A00D2DEA4 /* BSEmailTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSEmailTemplate.pdf; sourceTree = "<group>"; };
@@ -418,6 +421,8 @@
 		C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryLogic.m; sourceTree = "<group>"; };
 		C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigLogic.h; sourceTree = "<group>"; };
 		C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechConfigLogic.m; sourceTree = "<group>"; };
+		C07C462518708D6300B0DB4F /* BSSpeechTimerMotionHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerMotionHandler.h; sourceTree = "<group>"; };
+		C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerMotionHandler.m; sourceTree = "<group>"; };
 		C0810C7317D1D12000C837F9 /* BSSpeechTimerDisplayWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDisplayWindow.h; sourceTree = "<group>"; };
 		C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDisplayWindow.m; sourceTree = "<group>"; };
 		C08D9B051784689B003F6276 /* UIExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UIExtras.h; sourceTree = "<group>"; };
@@ -588,6 +593,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
 				C033AFDB184E2F680023E313 /* Crashlytics.framework in Frameworks */,
@@ -862,6 +868,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C01F8DA418708F74000D6BC2 /* CoreMotion.framework */,
 				C0A13694181036DD001DB402 /* WebKit.framework */,
 				C026976117C9ED6100DE36B7 /* CoreGraphics.framework */,
 				C026975F17C9ED5800DE36B7 /* QuartzCore.framework */,
@@ -900,6 +907,8 @@
 				C0B903DB1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.h */,
 				C0B903DC1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m */,
 				C0B903D31773349C002694E4 /* Supporting Files */,
+				C07C462518708D6300B0DB4F /* BSSpeechTimerMotionHandler.h */,
+				C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */,
 			);
 			path = iOS;
 			sourceTree = SOURCE_ROOT;
@@ -1565,6 +1574,7 @@
 				C0E16950183E457300021E9F /* BSCoreDataController.m in Sources */,
 				C0B903DD1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m in Sources */,
 				C0379B4A17973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m in Sources */,
+				C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */,
 				C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */,
 				C0FE9C5C1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C0FE9C621788055300834A15 /* _BSSpeechType.m in Sources */,

@@ -618,11 +618,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         UITouch* touch = [touches anyObject];
         CGPoint touchLocation = [touch locationInView:view];
         CGRect overlayViewFrame = overlayView.frame;
-        if (CGRectContainsPoint(overlayViewFrame, touchLocation)) {
+        if (CGRectContainsPoint(overlayViewFrame, touchLocation) && !self.overlayViewGrabbingAttachment) {
             UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
             CGRect viewBounds = view.bounds;
             CGPoint anchorLocation = CGPointMake(viewBounds.size.width/2, touchLocation.y);
             UIAttachmentBehavior* overlayViewGrabbingAttachment = [[UIAttachmentBehavior alloc] initWithItem:overlayView attachedToAnchor:anchorLocation];
+            // apparently without these "damping" and "frequency" parameters, attachment behaviors can cause the object to go through a collision boundary by one point, and made the object to got "stuck" within the boundary line.
+            overlayViewGrabbingAttachment.damping = 0.8f;
+            overlayViewGrabbingAttachment.frequency = 2;
             [dynamicAnimator addBehavior:overlayViewGrabbingAttachment];
             self.overlayViewGrabbingAttachment = overlayViewGrabbingAttachment;
             self.overlayViewGrabbingTouch = touch;
@@ -645,7 +648,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
                     }
                 }
             };
-            [dynamicAnimator addBehavior:overlayViewBehavior];
 
             return;
         }
@@ -662,7 +664,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         CGRect viewBounds = view.bounds;
         CGPoint touchLocation = [overlayViewGrabbingTouch locationInView:view];
         CGPoint anchorPoint = CGPointMake(viewBounds.size.width/2, touchLocation.y);
-        self.overlayViewGrabbingAttachment.anchorPoint = anchorPoint;
+        UIAttachmentBehavior* overlayViewGrabbingAttachment = self.overlayViewGrabbingAttachment;
+        overlayViewGrabbingAttachment.anchorPoint = anchorPoint;
     }
     [super touchesMoved:touches withEvent:event];
 }
@@ -901,10 +904,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _overlayViewFloor = overlayViewFloor = [[UICollisionBehavior alloc] initWithItems:@[self.overlayView]];
         UIView* myView = [self view];
         CGRect viewBounds = myView.bounds;
-        [overlayViewFloor addBoundaryWithIdentifier:@"floor" fromPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y + viewBounds.size.height+1) toPoint:CGPointMake(viewBounds.origin.x + viewBounds.size.width, viewBounds.origin.y + viewBounds.size.height+1)];
-        [overlayViewFloor addBoundaryWithIdentifier:@"left" fromPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y) toPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y + viewBounds.size.height+1)];
-        [overlayViewFloor addBoundaryWithIdentifier:@"right" fromPoint:CGPointMake(viewBounds.origin.x+viewBounds.size.width+1, viewBounds.origin.y) toPoint:CGPointMake(viewBounds.origin.x + viewBounds.size.width+1, viewBounds.origin.y + viewBounds.size.height+1)];
-
+        overlayViewFloor.collisionMode = UICollisionBehaviorModeBoundaries;
+        
+        CGRect floorRect = CGRectMake(0, viewBounds.size.height + 0.5f, 1, 1);
+        [overlayViewFloor addBoundaryWithIdentifier:@"floor" forPath:[UIBezierPath bezierPathWithRect:floorRect]];
     }
     return overlayViewFloor;
 }
@@ -970,15 +973,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
-#pragma mark UIAccelerometerDelegate
 
--(void)accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration
-{
-    const float threshold = 0.9f;
-	if(fabsf(acceleration.y) > threshold) {
-        // TODO: display flag?
-    }
-}
 
 #pragma mark UIViewControllerRestoration
 

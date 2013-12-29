@@ -29,7 +29,7 @@ NSString* const BSSpeechTimerMotionDeviceIsUprightKey = @"BSSpeechTimerMotionDev
         
         _motionManager = [CMMotionManager new];
         // TODO: move these to UI defaults
-        _motionManager.accelerometerUpdateInterval = 0.5;
+        _motionManager.accelerometerUpdateInterval = [[BSUserInterfaceDefaults defaultInstance][@"accelerometerUpdateInterval"] doubleValue];
         
         // TODO: check user defaults before starting motion manager
         [self startAccelerometerUpdates];
@@ -41,13 +41,14 @@ NSString* const BSSpeechTimerMotionDeviceIsUprightKey = @"BSSpeechTimerMotionDev
 -(void) startAccelerometerUpdates
 {
     static NSOperationQueue* accelerationQueue;
+    static float deviceUprightTresholdRatio;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         accelerationQueue = [NSOperationQueue new];
         accelerationQueue.maxConcurrentOperationCount = 1;
+        deviceUprightTresholdRatio = [[BSUserInterfaceDefaults defaultInstance][@"deviceUprightTresholdRatio"] floatValue];
     });
     
-    float deviceUprightTresholdRatio = 0.9f;
     [_motionManager startAccelerometerUpdatesToQueue:accelerationQueue withHandler:^(CMAccelerometerData *accelerometerData, NSError *error) {
         void(^changeUprightStatus)(BOOL) = ^(BOOL uprightStatus) {
             NSDictionary* userInfo = @{BSSpeechTimerMotionDeviceIsUprightKey: @(uprightStatus)};

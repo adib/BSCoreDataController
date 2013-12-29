@@ -72,5 +72,9 @@
 	<integer>0</integer>
 	<key>overlayCompletionHideTresholdRatio</key>
 	<real>0.5</real>
+	<key>accelerometerUpdateInterval</key>
+	<real>0.5</real>
+	<key>deviceUprightTresholdRatio</key>
+	<real>0.9</real>
 </dict>
 </plist>

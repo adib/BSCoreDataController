@@ -16,6 +16,7 @@
 #import "UIKitAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewControllerIOS.h"
+#import "BSSpeechTimerViewControllerIOS_Private.h"
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
@@ -33,6 +34,16 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 @property (nonatomic,weak) NSTimer* blinkTimer;
 
 @property (nonatomic) BOOL blinkActive;
+
+@property (nonatomic,strong) UIDynamicAnimator* dynamicAnimator;
+
+@property (nonatomic,weak) UIGravityBehavior* overlayViewGravity;
+@property (nonatomic,weak) UICollisionBehavior* overlayViewFloor;
+@property (nonatomic,weak) UIDynamicItemBehavior* overlayViewBehavior;
+@property (nonatomic) BOOL overlayViewMovingUpwards;
+
+@property (nonatomic,strong) UITouch* overlayViewGrabbingTouch;
+@property (nonatomic,weak) UIAttachmentBehavior* overlayViewGrabbingAttachment;
 
 @end
 
@@ -104,6 +115,29 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         }
         self.speechTypeSelectionViewController = nil;
     }
+}
+
+
+-(void) checkCompleteOverlayViewGrabWithTouches:(NSSet*) touches
+{
+    UITouch* overlayViewGrabbingTouch = self.overlayViewGrabbingTouch;
+    if (overlayViewGrabbingTouch && [touches containsObject:overlayViewGrabbingTouch]) {
+        UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
+        [dynamicAnimator removeBehavior:self.overlayViewGrabbingAttachment];
+        self.overlayViewGrabbingTouch = nil;
+    }
+}
+
+
+-(void) hideOverlayView
+{
+    UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
+    self.overlayView.hidden = YES;
+    [dynamicAnimator removeBehavior:self.overlayViewBehavior];
+    [dynamicAnimator removeBehavior:self.overlayViewGrabbingAttachment];
+    [dynamicAnimator removeBehavior:self.overlayViewGravity];
+    [dynamicAnimator removeBehavior:self.overlayViewFloor];
+    self.overlayViewMovingUpwards = NO;
 }
 
 
@@ -377,7 +411,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
                                                                       NULL
                                                                       ), &_warningSoundID);
 	if (result != kAudioServicesNoError) {
-        BSDebugLog(@"Could not register warning sound: %ld",result);
+        BSDebugLog(@"Could not register warning sound: %d",(int)result);
 	}
     
 	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("alarm"),
@@ -385,10 +419,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 																	  NULL
 																	  ), &_alarmSoundID);
 	if (result != kAudioServicesNoError) {
-        BSDebugLog(@"Could not register alarm sound: %ld",result);
+        BSDebugLog(@"Could not register alarm sound: %d",(int)result);
 	}
     
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self
@@ -494,6 +527,104 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     [super applicationFinishedRestoringState];
     BSDebugLog(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
+}
+
+
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+{
+    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+    UIView* overlayView = _overlayView;
+    if (overlayView && !overlayView.hidden) {
+        UIDynamicAnimator* animator = self.dynamicAnimator;
+        [animator removeBehavior:_overlayViewGravity];
+        [animator removeBehavior:_overlayViewFloor];
+    }
+}
+
+
+-(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+{
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    [self.timeIntervalView setNeedsDisplay];
+    UIView* overlayView = _overlayView;
+    if (overlayView && !overlayView.hidden) {
+        CGRect overlayViewFrame = overlayView.frame;
+        overlayViewFrame.origin = CGPointZero; // need to re-set
+        overlayView.frame = overlayViewFrame;
+        UIDynamicAnimator* animator = self.dynamicAnimator;
+        [animator addBehavior:self.overlayViewGravity];
+        [animator addBehavior:self.overlayViewFloor];
+    }
+}
+
+- (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event
+{
+    UIView* overlayView = _overlayView;
+    if (overlayView && !overlayView.hidden) {
+        UIView* view = self.view;
+
+        UITouch* touch = [touches anyObject];
+        CGPoint touchLocation = [touch locationInView:view];
+        CGRect overlayViewFrame = overlayView.frame;
+        if (CGRectContainsPoint(overlayViewFrame, touchLocation)) {
+            UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
+            CGRect viewBounds = view.bounds;
+            CGPoint anchorLocation = CGPointMake(viewBounds.size.width/2, touchLocation.y);
+            UIAttachmentBehavior* overlayViewGrabbingAttachment = [[UIAttachmentBehavior alloc] initWithItem:overlayView attachedToAnchor:anchorLocation];
+            [dynamicAnimator addBehavior:overlayViewGrabbingAttachment];
+            self.overlayViewGrabbingAttachment = overlayViewGrabbingAttachment;
+            self.overlayViewGrabbingTouch = touch;
+
+            BSSpeechTimerViewControllerIOS __weak* weakSelf = self;
+            UIDynamicItemBehavior* overlayViewBehavior = self.overlayViewBehavior;
+            float overlayCompletionHideTresholdRatio = [[BSUserInterfaceDefaults defaultInstance][@"overlayCompletionHideTresholdRatio"] floatValue];
+            overlayViewBehavior.action = ^{
+                CGRect currentOverlayViewFrame = overlayView.frame;
+                CGRect currentViewBounds = view.bounds;
+                CGFloat visibleHeight = currentOverlayViewFrame.origin.y + currentOverlayViewFrame.size.height;
+                if (visibleHeight <= 0) {
+                    // already invisible
+                    [weakSelf hideOverlayView];
+                } else if (visibleHeight / currentViewBounds.size.height <= overlayCompletionHideTresholdRatio) {
+                    // almost invisible – reverse the gravity to get rid of it.
+                    if (!weakSelf.overlayViewMovingUpwards) {
+                        weakSelf.overlayViewMovingUpwards = YES;
+                        weakSelf.overlayViewGravity.gravityDirection = CGVectorMake(0, -1);
+                    }
+                }
+            };
+            return;
+        }
+    }
+    [super touchesBegan:touches withEvent:event];
+}
+
+
+-(void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event
+{
+    UITouch* overlayViewGrabbingTouch = self.overlayViewGrabbingTouch;
+    if (overlayViewGrabbingTouch && [touches containsObject:overlayViewGrabbingTouch]) {
+        UIView* view = self.view;
+        CGRect viewBounds = view.bounds;
+        CGPoint touchLocation = [overlayViewGrabbingTouch locationInView:view];
+        CGPoint anchorPoint = CGPointMake(viewBounds.size.width/2, touchLocation.y);
+        self.overlayViewGrabbingAttachment.anchorPoint = anchorPoint;
+    }
+    [super touchesMoved:touches withEvent:event];
+}
+
+
+- (void)touchesEnded:(NSSet *)touches withEvent:(UIEvent *)event
+{
+    [self checkCompleteOverlayViewGrabWithTouches:touches];
+    [super touchesEnded:touches withEvent:event];
+}
+
+
+- (void)touchesCancelled:(NSSet *)touches withEvent:(UIEvent *)event
+{
+    [self checkCompleteOverlayViewGrabWithTouches:touches];
+    [super touchesCancelled:touches withEvent:event];
 }
 
 #pragma mark NSObject
@@ -664,12 +795,75 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (!_flagTriggerButton) {
         _flagTriggerButton = [self newButton];
         [_flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
-        // TODO: add action / target.
-
+        [_flagTriggerButton addTarget:self action:@selector(toggleFlag:) forControlEvents:UIControlEventTouchUpInside];
     }
     return _flagTriggerButton;
 }
 
+@synthesize overlayView = _overlayView;
+
+-(UIView*) overlayView
+{
+    if (!_overlayView) {
+        _overlayView = [[UIView alloc] initWithFrame:CGRectZero];
+        _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
+        // TODO move alpha component to user defaults
+        _overlayView.backgroundColor = [[UIColor blueColor] colorWithAlphaComponent:0.8];
+        _overlayView.hidden = YES;
+        UIView* myView = [self view];
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView);
+
+        [myView addSubview:_overlayView];
+        [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[_overlayView]|" options:0 metrics:nil views:viewBindings]];
+        [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    }
+    return _overlayView;
+}
+
+
+@synthesize dynamicAnimator = _dynamicAnimator;
+
+-(UIDynamicAnimator *)dynamicAnimator
+{
+    if (!_dynamicAnimator) {
+        _dynamicAnimator = [[UIDynamicAnimator alloc] initWithReferenceView:self.view];
+    }
+    return _dynamicAnimator;
+}
+
+-(UIGravityBehavior *)overlayViewGravity
+{
+    UIGravityBehavior* overlayViewGravity = _overlayViewGravity;
+    if (!overlayViewGravity) {
+        _overlayViewGravity = overlayViewGravity = [[UIGravityBehavior alloc] initWithItems:@[self.overlayView]];
+    }
+    return overlayViewGravity;
+}
+
+-(UICollisionBehavior *)overlayViewFloor
+{
+    UICollisionBehavior* overlayViewFloor = _overlayViewFloor;
+    if (!overlayViewFloor) {
+        _overlayViewFloor = overlayViewFloor = [[UICollisionBehavior alloc] initWithItems:@[self.overlayView]];
+        UIView* myView = [self view];
+        CGRect viewBounds = myView.bounds;
+        [overlayViewFloor addBoundaryWithIdentifier:@"floor" fromPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y + viewBounds.size.height+1) toPoint:CGPointMake(viewBounds.origin.x + viewBounds.size.width, viewBounds.origin.y + viewBounds.size.height+1)];
+        [overlayViewFloor addBoundaryWithIdentifier:@"left" fromPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y) toPoint:CGPointMake(viewBounds.origin.x-1, viewBounds.origin.y + viewBounds.size.height+1)];
+        [overlayViewFloor addBoundaryWithIdentifier:@"right" fromPoint:CGPointMake(viewBounds.origin.x+viewBounds.size.width+1, viewBounds.origin.y) toPoint:CGPointMake(viewBounds.origin.x + viewBounds.size.width+1, viewBounds.origin.y + viewBounds.size.height+1)];
+
+    }
+    return overlayViewFloor;
+}
+
+-(UIDynamicItemBehavior *)overlayViewBehavior
+{
+    UIDynamicItemBehavior* overlayViewBehavior = _overlayViewBehavior;
+    if (!overlayViewBehavior) {
+        _overlayViewBehavior = overlayViewBehavior = [[UIDynamicItemBehavior alloc] initWithItems:@[self.overlayView]];
+        overlayViewBehavior.allowsRotation = NO;
+    }
+    return overlayViewBehavior;
+}
 
 #pragma mark Action Handlers
 
@@ -710,6 +904,28 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }];
 }
 
+
+-(void) toggleFlag:(id) sender
+{
+    
+    UIView* overlayView = self.overlayView;
+    if (overlayView.hidden) {
+        UIView* myView = [self view];
+        CGRect viewBounds = myView.bounds;
+        CGRect overlayFrame = viewBounds;
+        overlayFrame.origin.y = -viewBounds.size.height;
+        overlayView.frame = overlayFrame;
+        
+        UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
+        [dynamicAnimator addBehavior:self.overlayViewGravity];
+        [dynamicAnimator addBehavior:self.overlayViewFloor];
+        [dynamicAnimator addBehavior:self.overlayViewBehavior];
+        
+        overlayView.hidden = NO;
+    } else {
+        [self hideOverlayView];
+    }
+}
 
 
 #pragma mark UIAccelerometerDelegate

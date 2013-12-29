@@ -11,4 +11,6 @@
 @interface BSSpeechTimerViewControllerIOS ()
 
 
+@property (nonatomic,strong,readonly) UIView* overlayView;
+
 @end

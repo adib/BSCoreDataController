@@ -70,5 +70,7 @@
 	<integer>14</integer>
 	<key>textFieldRightMarginMetric</key>
 	<integer>0</integer>
+	<key>overlayCompletionHideTresholdRatio</key>
+	<real>0.5</real>
 </dict>
 </plist>

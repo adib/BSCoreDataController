@@ -47,6 +47,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @property (nonatomic,weak) UIView* overlayViewGrabHandle;
 
+@property (nonatomic,weak) UILabel* overlayViewSubtitleLabel;
+
 @end
 
 @implementation BSSpeechTimerViewControllerIOS {
@@ -353,18 +355,22 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         switch (currentTimeMark) {
             case BSSpeechTimeMarkGreen:
                 overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Show this to the orator to indicate that the minimum time has elapsed.", @"Time Mark Subheading");
                 break;
             case BSSpeechTimeMarkYellow:
                 overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Alert the orator to quickly finish the speech.", @"Time Mark Subheading");
                 break;
                 
             case BSSpeechTimeMarkRed:
             case BSSpeechTimeMarkBlink:
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator that the speech has overtimed.", @"Time Mark Subheading");
                 overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
                 break;
             case BSSpeechTimeMarkNone:
             case BSSpeechTimeMarkStarted:
                 overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
                 break;
             default:
                 break;
@@ -880,29 +886,61 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
         _overlayView = [[UIView alloc] initWithFrame:CGRectZero];
         _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
-        // TODO move alpha component to user defaults
         
-        _overlayView.backgroundColor = [defaults[@"defaultBackgroundColor"] colorWithAlphaComponent:[defaults[@"timerFlagAlphaValue"] floatValue]];
+        float alphaValue = [defaults[@"timerFlagAlphaValue"] floatValue];
+        float timerFlagTextAlphaValue = [defaults[@"timerFlagTextAlphaValue"] floatValue];
+        _overlayView.backgroundColor = [defaults[@"defaultBackgroundColor"] colorWithAlphaComponent:alphaValue];
         _overlayView.hidden = YES;
         NSDictionary* layoutMetris = [defaults layoutMetrics];
         BSOverlayGrabHandleView* grabHandleImageView = [BSOverlayGrabHandleView new];
         grabHandleImageView.opaque = NO;
         grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
-         
+        
+        UIColor* overlayTextColor = [defaults[@"defaultTextColor"] colorWithAlphaComponent:timerFlagTextAlphaValue];
+        
+        UILabel* handleTitle = [UILabel new];
+        handleTitle.text = NSLocalizedString(@"Lift to Dismiss",@"Overlay View Title");
+        handleTitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+        handleTitle.textColor = overlayTextColor;
+        handleTitle.translatesAutoresizingMaskIntoConstraints = NO;
+        
+        UILabel* handleSubtitle = [UILabel new];
+        handleSubtitle.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
+        handleSubtitle.textColor = overlayTextColor;
+        handleSubtitle.translatesAutoresizingMaskIntoConstraints = NO;
+        handleSubtitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+        //handleSubtitle.lineBreakMode = NSLineBreakByWordWrapping;
+        handleSubtitle.adjustsFontSizeToFitWidth = YES;
+        handleSubtitle.minimumScaleFactor = 0.5f;
+        handleSubtitle.numberOfLines = 0;
 
         UIView* myView = [self view];
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView,handleTitle,handleSubtitle);
 
+        
+        [_overlayView addSubview:grabHandleImageView];
+        [_overlayView addSubview:handleTitle];
+        [_overlayView addSubview:handleSubtitle];
+        
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleTitle]" options:0 metrics:layoutMetris views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleSubtitle]-|" options:0 metrics:layoutMetris views:viewBindings]];
+
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(overlayGrabHandleHeightMetric)]|" options:0 metrics:layoutMetris views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[handleTitle]-0-[handleSubtitle]" options:0 metrics:layoutMetris views:viewBindings]];
+
+        
+        [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleTitle attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:grabHandleImageView attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+        [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:handleTitle attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
+        [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:grabHandleImageView attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+
+        grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
+         
         [myView addSubview:_overlayView];
         [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[_overlayView]|" options:0 metrics:nil views:viewBindings]];
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-        
-        [_overlayView addSubview:grabHandleImageView];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]" options:0 metrics:layoutMetris views:viewBindings]];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(overlayGrabHandleHeightMetric)]-|" options:0 metrics:layoutMetris views:viewBindings]];
-        
-        grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
+
         self.overlayViewGrabHandle = grabHandleImageView;
+        self.overlayViewSubtitleLabel = handleSubtitle;
     }
     return _overlayView;
 }

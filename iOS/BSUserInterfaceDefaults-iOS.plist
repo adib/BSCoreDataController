@@ -84,5 +84,7 @@
 	<real>0.9</real>
 	<key>timerFlagAlphaValue</key>
 	<real>0.95</real>
+	<key>timerFlagTextAlphaValue</key>
+	<real>0.5</real>
 </dict>
 </plist>

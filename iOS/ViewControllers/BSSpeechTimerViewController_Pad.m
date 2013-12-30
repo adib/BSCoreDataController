@@ -115,7 +115,7 @@
     
     self.edgesForExtendedLayout = UIRectEdgeNone;
 
-    NSMutableDictionary* layoutMetrics = [params layoutMetrics];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
     
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
     NSMutableArray* landscapeSpecificLayoutConstraints = [NSMutableArray new];

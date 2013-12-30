@@ -59,7 +59,7 @@
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
             }
         }];
-        NSMutableDictionary* layoutMetrics = [params layoutMetrics];
+        NSDictionary* layoutMetrics = [params layoutMetrics];
         
         // horizontal layout
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[timerIndicatorGreenLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorYellowLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorRedLabel]->=separatorHorizontalGapMetric@separatorHorizontalGapPriority-[timerNumericDisplayLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];

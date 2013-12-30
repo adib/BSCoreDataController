@@ -91,18 +91,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
-/*
-+(NSDictionary*) oratorNameStringAttributes
-{
-    static NSDictionary* attributes;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
-        
-    });
-    return attributes;
-}
-*/
 
 -(void) updateSpeechTypeSelection
 {
@@ -223,7 +211,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (notification && notification.object != logic) {
         return;
     }
-    //BSSpeechTimerLogicUpdateButtonTextsNotification
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
@@ -362,17 +349,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
-/*
--(void) updateSpeechTypeText:(NSNotification*) notification
-{
-    NSDictionary* userInfo = notification.userInfo;
-    NSString* speechTypeText = userInfo[BSSpeechTimerLogicSpeechTypeTextKey];
-    if (speechTypeText) {
-        [self.speechTypeSelectionButton setTitle:speechTypeText forState:UIControlStateNormal];
-    }
-}
- */
-
 -(void) documentAvailable:(NSNotification*) notification
 {
     // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
@@ -449,14 +425,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UIView* view = [UIView new];
     view.backgroundColor = params[@"defaultBackgroundColor"];
 
-    //UILabel* timerNumericDisplayLabel = [UILabel new];
-    
     [view addSubview:self.timerIndicatorGreenLabel];
     [view addSubview:self.timerIndicatorYellowLabel];
     [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
-
-    // The TV-Out view controller doesn't have these buttons.
 
     self.view = view;
 }
@@ -490,7 +462,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self
            selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
-    //[nc addObserver:self selector:@selector(updateSpeechTypeText:) name:BSSpeechTimerLogicUpdateSpeechTypeTextNotification object:timerLogic];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
@@ -703,9 +674,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 +(instancetype) new
 {
     BSSpeechTimerViewControllerIOS* ctrl = [[self alloc] init];
-    //ctrl.speechTimerLogic = [BSSpeechTimerLogic defaultInstance];
-    //ctrl.restorationClass = self;
-    //ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
 }
 

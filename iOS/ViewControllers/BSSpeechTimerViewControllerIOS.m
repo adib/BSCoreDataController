@@ -5,7 +5,7 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
-#import <QuartzCore/QuartzCore.h>
+#import <CoreImage/CoreImage.h> 
 #import <AudioToolbox/AudioToolbox.h>
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
@@ -21,11 +21,9 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
 #import "UIExtras.h"
-
+#import "BSOverlayGrabHandleView.h"
 #import "BSSpeechTimerMotionHandler.h"
 
-//const NSTimeInterval BSSpeechTimeMarkColorChangeAnimationInterval = 0.3;
-//const NSTimeInterval BSSpeechTimerTimeMarkBlinkInterval = 0.8;
 
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
@@ -46,6 +44,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @property (nonatomic,strong) UITouch* overlayViewGrabbingTouch;
 @property (nonatomic,weak) UIAttachmentBehavior* overlayViewGrabbingAttachment;
+
+@property (nonatomic,weak) UIView* overlayViewGrabHandle;
 
 @end
 
@@ -146,6 +146,19 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [dynamicAnimator addBehavior:self.overlayViewFloor];
     [dynamicAnimator addBehavior:self.overlayViewBehavior];
 
+    CABasicAnimation* moveAnimation = [CABasicAnimation animationWithKeyPath:@"verticalPosition"];
+    moveAnimation.duration = [[BSUserInterfaceDefaults defaultInstance][@"overlayGrabHandleAnimationInterval"] doubleValue];
+    moveAnimation.fillMode = kCAFillModeForwards;
+    moveAnimation.cumulative = YES;
+    moveAnimation.repeatCount = FLT_MAX;
+    moveAnimation.removedOnCompletion = NO;
+    moveAnimation.autoreverses = NO;
+    moveAnimation.timingFunction = [CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionLinear];
+    
+    moveAnimation.fromValue = @(1);
+    moveAnimation.toValue = @(0);
+    [self.overlayViewGrabHandle.layer addAnimation:moveAnimation forKey:@"moveAnimation"];
+    
     overlayView.hidden = NO;
 }
 
@@ -159,6 +172,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     self.overlayViewMovingUpwards = NO;
     _overlayViewTriggeredByMotion = NO;
     self.overlayView.hidden = YES;
+    [self.overlayViewGrabHandle.layer removeAnimationForKey:@"moveAnimation"];
 }
 
 
@@ -868,9 +882,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _overlayView.backgroundColor = [[UIColor blueColor] colorWithAlphaComponent:0.8];
         _overlayView.hidden = YES;
         
-        UIImage* image = [UIImage imageNamed:@"BSTimerFlagGrabHandle"];
-        UIImageView* grabHandleImageView = [[UIImageView alloc] initWithImage:image];
+        BSOverlayGrabHandleView* grabHandleImageView = [BSOverlayGrabHandleView new];
+        grabHandleImageView.opaque = NO;
         grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
+         
 
         UIView* myView = [self view];
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView);
@@ -880,10 +895,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         
         [_overlayView addSubview:grabHandleImageView];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[grabHandleImageView]" options:0 metrics:nil views:viewBindings]];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView]|" options:0 metrics:nil views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[grabHandleImageView(44)]" options:0 metrics:nil views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(44)]|" options:0 metrics:nil views:viewBindings]];
         
-        
+        grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
+        self.overlayViewGrabHandle = grabHandleImageView;
     }
     return _overlayView;
 }
@@ -932,6 +948,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
     return overlayViewBehavior;
 }
+
 
 #pragma mark Action Handlers
 

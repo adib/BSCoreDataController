@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
 		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
+		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
@@ -106,6 +107,7 @@
 		C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C06F7CD1186AC7BC0027E9BB /* BSFeatureManager_AppStore.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CB4186AA8150027E9BB /* BSFeatureManager_AppStore.m */; };
+		C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */ = {isa = PBXBuildFile; fileRef = C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */; };
 		C078656F17973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657017973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657117973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
@@ -316,6 +318,7 @@
 /* Begin PBXFileReference section */
 		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
 		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
+		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
 		C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSError+BasilSaladCommons.h"; sourceTree = "<group>"; };
 		C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSError+BasilSaladCommons.m"; sourceTree = "<group>"; };
 		C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
@@ -421,6 +424,8 @@
 		C06F7CCD186AC0310027E9BB /* StoreKitExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreKitExtras.h; sourceTree = "<group>"; };
 		C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreKitExtras.m; sourceTree = "<group>"; };
 		C06F7CD4186AC82E0027E9BB /* inapp_ios.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = inapp_ios.h; sourceTree = "<group>"; };
+		C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayGrabHandleView.h; sourceTree = "<group>"; };
+		C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOverlayGrabHandleView.m; sourceTree = "<group>"; };
 		C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic.h; sourceTree = "<group>"; };
 		C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryLogic.m; sourceTree = "<group>"; };
 		C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigLogic.h; sourceTree = "<group>"; };
@@ -597,6 +602,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */,
 				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
@@ -872,6 +878,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C00561B3187153CB00EC3E38 /* CoreImage.framework */,
 				C01F8DA418708F74000D6BC2 /* CoreMotion.framework */,
 				C0A13694181036DD001DB402 /* WebKit.framework */,
 				C026976117C9ED6100DE36B7 /* CoreGraphics.framework */,
@@ -1033,6 +1040,8 @@
 				C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */,
 				C0379B4817973D42004F15B3 /* BSSpeechHistoryCellViewIOS.h */,
 				C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */,
+				C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */,
+				C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1592,6 +1601,7 @@
 				C0FE9C591788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C0C631161789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
 				C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */,
+				C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */,
 				C06F7CBA186AA8150027E9BB /* BSFeatureManager.m in Sources */,
 				C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
 				C0F909F5186AF70700EED72D /* BSAlertViewBlockDelegate.m in Sources */,

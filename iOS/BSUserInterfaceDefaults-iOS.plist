@@ -72,6 +72,8 @@
 	<integer>0</integer>
 	<key>overlayCompletionHideTresholdRatio</key>
 	<real>0.5</real>
+	<key>overlayGrabHandleAnimationInterval</key>
+	<real>2.5</real>
 	<key>accelerometerUpdateInterval</key>
 	<real>0.5</real>
 	<key>deviceUprightTresholdRatio</key>

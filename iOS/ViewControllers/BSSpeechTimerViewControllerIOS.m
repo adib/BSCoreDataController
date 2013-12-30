@@ -292,8 +292,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
     BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
     
-    //CIFiltera
-    [UIView animateWithDuration:[params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue] animations:^{
+    NSTimeInterval animationDuration = [params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue];
+    [UIView animateWithDuration:animationDuration animations:^{
         // update the background color of the layers and not the labels to make animations work.
         // http://stackoverflow.com/questions/3762561/how-to-animate-the-background-color-of-a-uilabel
         switch (lastTimeMark) {
@@ -345,6 +345,39 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
                 break;
         }
     } completion:nil];
+    
+    UIView* overlayView = self.overlayView;
+    float timerFlagAlphaValue = [params[@"timerFlagAlphaValue"] floatValue];
+    
+    void (^updateOverlayViewBlock)() = ^{
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                break;
+                
+            case BSSpeechTimeMarkRed:
+            case BSSpeechTimeMarkBlink:
+                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                break;
+            case BSSpeechTimeMarkNone:
+            case BSSpeechTimeMarkStarted:
+                overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                break;
+            default:
+                break;
+        }
+    };
+    
+    if (overlayView.hidden) {
+        // when hidden, just update without animation
+        updateOverlayViewBlock();
+    } else {
+        [UIView animateWithDuration:animationDuration animations:updateOverlayViewBlock];
+    }
+    
     
 }
 
@@ -844,12 +877,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIView*) overlayView
 {
     if (!_overlayView) {
+        BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
         _overlayView = [[UIView alloc] initWithFrame:CGRectZero];
         _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
         // TODO move alpha component to user defaults
-        _overlayView.backgroundColor = [[UIColor blueColor] colorWithAlphaComponent:0.8];
-        _overlayView.hidden = YES;
         
+        _overlayView.backgroundColor = [defaults[@"defaultBackgroundColor"] colorWithAlphaComponent:[defaults[@"timerFlagAlphaValue"] floatValue]];
+        _overlayView.hidden = YES;
+        NSDictionary* layoutMetris = [defaults layoutMetrics];
         BSOverlayGrabHandleView* grabHandleImageView = [BSOverlayGrabHandleView new];
         grabHandleImageView.opaque = NO;
         grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
@@ -863,8 +898,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         
         [_overlayView addSubview:grabHandleImageView];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[grabHandleImageView(44)]" options:0 metrics:nil views:viewBindings]];
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(44)]|" options:0 metrics:nil views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]" options:0 metrics:layoutMetris views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(overlayGrabHandleHeightMetric)]-|" options:0 metrics:layoutMetris views:viewBindings]];
         
         grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
         self.overlayViewGrabHandle = grabHandleImageView;

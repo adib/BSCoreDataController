@@ -74,9 +74,15 @@
 	<real>0.5</real>
 	<key>overlayGrabHandleAnimationInterval</key>
 	<real>2.5</real>
+	<key>overlayGrabHandleWidthMetric</key>
+	<integer>44</integer>
+	<key>overlayGrabHandleHeightMetric</key>
+	<integer>44</integer>
 	<key>accelerometerUpdateInterval</key>
 	<real>0.5</real>
 	<key>deviceUprightTresholdRatio</key>
 	<real>0.9</real>
+	<key>timerFlagAlphaValue</key>
+	<real>0.95</real>
 </dict>
 </plist>

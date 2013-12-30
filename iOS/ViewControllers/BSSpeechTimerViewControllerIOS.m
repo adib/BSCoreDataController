@@ -867,12 +867,23 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         // TODO move alpha component to user defaults
         _overlayView.backgroundColor = [[UIColor blueColor] colorWithAlphaComponent:0.8];
         _overlayView.hidden = YES;
+        
+        UIImage* image = [UIImage imageNamed:@"BSTimerFlagGrabHandle"];
+        UIImageView* grabHandleImageView = [[UIImageView alloc] initWithImage:image];
+        grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
+
         UIView* myView = [self view];
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView);
 
         [myView addSubview:_overlayView];
         [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[_overlayView]|" options:0 metrics:nil views:viewBindings]];
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+        
+        [_overlayView addSubview:grabHandleImageView];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[grabHandleImageView]" options:0 metrics:nil views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView]|" options:0 metrics:nil views:viewBindings]];
+        
+        
     }
     return _overlayView;
 }

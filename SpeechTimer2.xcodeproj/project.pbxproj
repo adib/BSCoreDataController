@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
+		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
@@ -312,6 +314,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
+		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
 		C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSError+BasilSaladCommons.h"; sourceTree = "<group>"; };
 		C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSError+BasilSaladCommons.m"; sourceTree = "<group>"; };
 		C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
@@ -1077,6 +1081,8 @@
 		C0C0187117BF93B70068DB03 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */,
+				C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */,
 				C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */,
 				C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */,
 				C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */,
@@ -1420,8 +1426,10 @@
 				C0A677D1177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0A677CE177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
+				C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
 				C0C0187B17BFB69C0068DB03 /* BSSettingsTabBarIcon@2x.png in Resources */,
+				C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */,
 				C0C0187517BF93B70068DB03 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
 				C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,

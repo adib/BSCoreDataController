@@ -76,13 +76,7 @@ enum {
     navigationItem.rightBarButtonItem = composeButton;
     self.clearButton = clearButton;
     self.composeButton = composeButton;
-    
-    
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
  
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:nil];
@@ -224,13 +218,6 @@ enum {
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Navigation logic may go here. Create and push another view controller.
-    /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
-     // ...
-     // Pass the selected object to the new view controller.
-     [self.navigationController pushViewController:detailViewController animated:YES];
-     */
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
@@ -248,6 +235,7 @@ enum {
     [sheet showInView:self.view];
 }
 
+
 -(void) onExportButtonTapped:(id) sender
 {
     if (![MFMailComposeViewController canSendMail]) {
@@ -260,7 +248,6 @@ enum {
     UIBarButtonItem* composeButton = self.composeButton;
     clearButton.enabled = NO;
     composeButton.enabled = NO;
-    // TODO: disable report / clear buttons on start and re-enable on end.
     [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
         clearButton.enabled = YES;
         composeButton.enabled = YES;

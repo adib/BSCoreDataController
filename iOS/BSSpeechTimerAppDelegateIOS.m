@@ -378,7 +378,16 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
         } else {
-            // TODO: signal error
+            UIApplication* app = [UIApplication sharedApplication];
+            [app ignoreSnapshotOnNextApplicationLaunch];
+            self.applicationWantsToCrash = YES;
+            UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
+            BSAlertViewBlockDelegate* block = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+            block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
+                CLSLog(@"Crashing due to data file open failure");
+                exit(3);
+            };
+            [alert show];
         }
     }];
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
@@ -417,7 +426,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
 {
-    //[[BSSpeechTimerLogic defaultInstance] encodeRestorableStateWithCoder:coder];
+    if (self.applicationWantsToCrash) {
+        return NO;
+    }
     return YES;
 }
 

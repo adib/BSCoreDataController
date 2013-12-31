@@ -518,7 +518,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+    
+    // TODO: test this
+    if (_overlayView && _overlayView.hidden) {
+        [_overlayView removeFromSuperview];
+        _overlayView = nil;
+        self.overlayViewGrabbingTouch = nil;
+    }
 }
 
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder

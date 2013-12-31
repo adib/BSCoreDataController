@@ -52,8 +52,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 @end
 
 @implementation BSSpeechTimerViewControllerIOS {
-    SystemSoundID _alarmSoundID;
-	SystemSoundID _warningSoundID;
+    //SystemSoundID _alarmSoundID;
+	//SystemSoundID _warningSoundID;
     BOOL _overlayViewTriggeredByMotion;
 }
 
@@ -477,9 +477,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
-    
-    CFBundleRef mainBundle = CFBundleGetMainBundle ();
-    
+
+    // TODO: remove references to alarm sound since they have been moved to the logic class.
+    /*
+     CFBundleRef mainBundle = CFBundleGetMainBundle ();
+
     OSStatus result;
 	result = AudioServicesCreateSystemSoundID(CFBundleCopyResourceURL(mainBundle,CFSTR ("doorbell"),
                                                                       CFSTR ("aif"),
@@ -496,6 +498,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 	if (result != kAudioServicesNoError) {
         BSDebugLog(@"Could not register alarm sound: %d",(int)result);
 	}
+     */
     
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
@@ -720,12 +723,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
     [self.blinkTimer invalidate];
+    /*
     if (_alarmSoundID) {
         AudioServicesDisposeSystemSoundID(_alarmSoundID);
     }
     if (_warningSoundID) {
         AudioServicesDisposeSystemSoundID(_warningSoundID);
     }
+     */
 }
 
 #pragma mark Property Access

@@ -171,9 +171,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void) saveTimerHistory
 {
-    // TODO
-	//[speechHistory addSpeechTimer:memento.timerModel];
-    //BSSpeechTimerMemento* memento = self.memento;
     BSSpeechLog* model = self.speechLog;
     model.completed = @YES;
     
@@ -186,12 +183,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 {
     BSSpeechTimerMemento* memento = self.memento;
     memento.speechLog = nil;
-    /*
-    BSSpeechLog* log = memento.speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
-    [log setTimeMarkFromSpeechTimerModel:memento.speechType];
-    memento.speechLog = log;
-     */
-    
 }
 
 
@@ -201,7 +192,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     BSSpeechLog* model = memento.speechLog;
     BSSpeechTimerControlButtonState greenButtonState = self.greenButtonState;
     BSSpeechTimerControlButtonState redButtonState = self.redButtonState;
-    // NSMutableDictionary* notificationInfo = [NSMutableDictionary new];
 
 	if (model != nil) {
 		switch (model.timerState) {
@@ -222,16 +212,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 			default:
 				break;
 		}
-		/*
-		NSString* orator = model.oratorName;
-        if (orator) {
-            notificationInfo[BSSpeechTimerLogicOratorNameTextKey] = orator;
-        }
-        NSString* speechType = model.speechTypeName;
-        if (speechType) {
-            notificationInfo[BSSpeechTimerLogicSpeechTypeTextKey] = speechType;
-        }
-         */
 	} else {
         greenButtonState = BSSpeechTimerControlButtonStateStart;
         redButtonState = BSSpeechTimerControlButtonStateReset;

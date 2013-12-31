@@ -22,4 +22,5 @@ extern NSString* const BSAppStoreURLString;
 
 extern NSString* const BSAppBuildNumberRestorationKey;
 
-extern NSString* const BSSpeechTimerInAppCustomSpeechTypeseProductID;
+extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
+

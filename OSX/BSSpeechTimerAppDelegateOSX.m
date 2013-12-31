@@ -109,7 +109,7 @@ enum {
     if (self == [BSSpeechTimerAppDelegateOSX class]) {
         BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
         [BSFeatureManager setDefaultInstance:mgr];
-        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypeseProductID];
+        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypesProductID];
     }
 }
 

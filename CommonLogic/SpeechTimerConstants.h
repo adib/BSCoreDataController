@@ -24,3 +24,4 @@ extern NSString* const BSAppBuildNumberRestorationKey;
 
 extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
 
+extern NSString* const BSSpeechTimerShouldSaveNotification;

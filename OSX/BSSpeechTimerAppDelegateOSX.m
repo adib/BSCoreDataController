@@ -101,6 +101,12 @@ enum {
     [[NSApplication sharedApplication] invalidateRestorableState];
 }
 
+-(void) handleShouldSave:(NSNotification*) notification
+{
+    [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+        BSDebugLog(@"Autosave success: %@",@(success));
+    }];
+}
 
 #pragma mark NSObject
 
@@ -144,6 +150,7 @@ enum {
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicSpeechLogAddedNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
+    [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
 
     if (!_speechTimerDataController) {
         _speechTimerDataController = [BSSpeechTimerDataController new];

@@ -174,6 +174,15 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [externalWindows removeObjectsInArray:removingWindows];
 }
 
+
+-(void) handleShouldSave:(NSNotification*) notification
+{
+    [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+        BSDebugLog(@"Autosave success: %@",@(success));
+    }];
+}
+
+
 #pragma mark Property Access
 
 
@@ -359,10 +368,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     BSSpeechTimerDataController* ctrl = _speechTimerDataController;
     [ctrl openWithCompletionHandler:^(BOOL success) {
         if (success) {
+            NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+            [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
+
             [ctrl.speechConfigLogic setupSpeechTypes];
             [ctrl.speechConfigLogic cleanupSpeechTypes];
             [ctrl.speechTimerLogic wakeUp];
-            [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
+            
+            [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
         } else {
             // TODO: signal error

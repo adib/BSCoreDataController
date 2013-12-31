@@ -176,6 +176,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     
     NSDictionary* userInfo = @{BSSpeechLogKey : model};
     [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicSpeechLogAddedNotification object:self userInfo:userInfo];
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 

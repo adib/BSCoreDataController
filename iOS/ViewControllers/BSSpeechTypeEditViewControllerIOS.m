@@ -6,6 +6,7 @@
 //
 //
 #import "FoundationAdditions.h"
+#import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechType.h"
 
@@ -21,6 +22,7 @@
 
 @property (nonatomic,strong) NSIndexPath* timerPickerCellIndexPath;
 
+@property (nonatomic) BOOL dirty;
 @end
 
 enum BSSpeechTypeEditSection {
@@ -131,12 +133,22 @@ enum BSSpeechTypeEditViewTag {
     
     NSNotificationCenter* notificationCenter = [NSNotificationCenter defaultCenter];
     [notificationCenter addObserver:self selector:@selector(timeMarkChanged:) name:BSSpeechTimerModelTimeMarkChangedNotification object:nil];
+    self.dirty = NO;
 }
 
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+
+-(void) viewDidDisappear:(BOOL)animated
+{
+    [super viewDidDisappear:animated];
+    if (self.dirty) {
+        [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
+    }
 }
 
 #pragma mark NSObject
@@ -451,6 +463,7 @@ enum BSSpeechTypeEditViewTag {
     if (textField.tag == BSSpeechTypeEditViewTagSpeechTypeTextField) {
         BSDebugLog(@"End editing of speech type");
         self.speechType.speechTypeName = textField.text;
+        self.dirty = YES;
     }
 }
 
@@ -489,6 +502,7 @@ enum BSSpeechTypeEditViewTag {
             }
             break;
     }
+    self.dirty = YES;
 }
 
 #pragma mark UIViewControllerRestoration

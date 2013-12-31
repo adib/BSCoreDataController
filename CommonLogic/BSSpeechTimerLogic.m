@@ -62,6 +62,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 #if TARGET_OS_IPHONE
     [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
     [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:nil];
+    [defaultCenter addObserver:self selector:@selector(didReceiveMemoryWarning:) name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
 #else
     [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
     [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:NSApplicationWillBecomeActiveNotification object:nil];
@@ -368,8 +369,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 			[self pauseTimer];
 			memento.timerStarted = NO;
 			[self saveTimerHistory];
-			// animation still flickers with iphone OS 2.2
-			//[self showSpeechFlagButton:NO animated:NO];
             
 			break;
 		case BSSpeechTimerStatePaused:
@@ -381,11 +380,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 			[self.updateTimer invalidate];
 			self.updateTimer = nil;
             
-			// animation still flickers with iphone OS 2.2
-			//[self showSpeechFlagButton:NO animated:NO];
-			
-			// put the persist call here since it's OK to take a longer time to stop.
-			//[speechHistory persist];
 			[self resetTimer];
 			memento.timerStarted = NO;
             [self keepAwake:NO];
@@ -520,6 +514,16 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     // probably nothing here since we don't merge timer states from other devices.
 }
 
+
+-(void) didReceiveMemoryWarning:(NSNotification*) notification
+{
+    [self cleanupSystemSounds];
+    [self cleanupAddressBook];
+}
+
+
+#pragma mark Various Logic
+
 -(void)wakeUp
 {
     if (self.memento.timerStarted && !self.updateTimer) {
@@ -529,6 +533,33 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
 }
 
+-(void) cleanupSystemSounds
+{
+    if (_markGreenSound) {
+        AudioServicesDisposeSystemSoundID(_markGreenSound);
+        _markGreenSound = 0;
+    }
+    if (_markYellowSound) {
+        AudioServicesDisposeSystemSoundID(_markYellowSound);
+        _markYellowSound = 0;
+    }
+    if (_markRedSound) {
+        AudioServicesDisposeSystemSoundID(_markRedSound);
+        _markRedSound = 0;
+    }
+    if (_markBlinkSound) {
+        AudioServicesDisposeSystemSoundID(_markBlinkSound);
+        _markBlinkSound = 0;
+    }
+}
+
+-(void) cleanupAddressBook
+{
+    if (_addressBook) {
+        CFRelease(_addressBook);
+        _addressBook = NULL;
+    }
+}
 
 -(BOOL)timerStarted
 {
@@ -549,27 +580,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 
-    if (_markGreenSound) {
-        AudioServicesDisposeSystemSoundID(_markGreenSound);
-        _markGreenSound = 0;
-    }
-    if (_markYellowSound) {
-        AudioServicesDisposeSystemSoundID(_markYellowSound);
-        _markYellowSound = 0;
-    }
-    if (_markRedSound) {
-        AudioServicesDisposeSystemSoundID(_markRedSound);
-        _markRedSound = 0;
-    }
-    if (_markBlinkSound) {
-        AudioServicesDisposeSystemSoundID(_markBlinkSound);
-        _markBlinkSound = 0;
-    }
-
-    if (_addressBook) {
-        CFRelease(_addressBook);
-        _addressBook = NULL;
-    }
+    [self cleanupSystemSounds];
+    [self cleanupAddressBook];
     
     if (_timerActivityToken) {
         [[NSProcessInfo processInfo] endActivity:_timerActivityToken];

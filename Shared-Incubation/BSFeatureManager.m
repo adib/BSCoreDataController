@@ -31,7 +31,7 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
 
 #pragma mark Strategy Methods
 
--(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;
+-(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;
 {
     BSDebugLog(@"Class %@ should implement method.",[self class]);
     completionHandler(NO);

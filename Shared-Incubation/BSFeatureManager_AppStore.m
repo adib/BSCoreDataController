@@ -139,7 +139,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 }
 
 
--(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler
+-(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption) interactionOption completionHandler:(void(^)(BOOL featureValid)) completionHandler
 {
     [self startupVerifyWait];
     
@@ -173,7 +173,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     
     
     NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
-    void (^purchasePrompt)() = ^{
+    void (^requestCompletionBlock)() = ^{
         SKProduct* product = availableProductsByProductID[featureID];
         NSString* buyButtonTitle = NSLocalizedString(@"Buy", @"Purchase Alert");
         NSString* restorePurchaseButtonTitle = NSLocalizedString(@"Restore Purchases", @"Purchase Alert");
@@ -182,39 +182,43 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         if (product) {
             // TODO: add help anchors to the alert messages. This also mean writing help files and mapping help anchors to product IDs.
             if ([SKPaymentQueue canMakePayments]) {
-                NSString* messageText = [NSString stringWithFormat:NSLocalizedString(@"Activate %@ for %@?",@"Purchase Alert"),product.localizedTitle,product.localizedPrice];
+                if (interactionOption == BSPurchaseInteractionOptionPurchaseWithoutPrompt) {
+                    purchaseProduct(product);
+                } else {
+                    NSString* messageText = [NSString stringWithFormat:NSLocalizedString(@"Activate %@ for %@?",@"Purchase Alert"),product.localizedTitle,product.localizedPrice];
 #if !TARGET_OS_IPHONE
-                NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
-                switch ([alert runModal]) {
-                    case NSAlertDefaultReturn:
-                        purchaseProduct(product);
-                        break;
-                    case NSAlertAlternateReturn:
-                        restorePurchase(product);
-                        break;
-                    default:
-                        completionHandler(NO);
-                        break;
-                }
-#else
-                // TODO: test iOS case
-                UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:[NSString stringWithFormat:@"%@",product.localizedDescription] delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:buyButtonTitle, restorePurchaseButtonTitle, nil];
-                BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
-                alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                    switch (buttonIndex) {
-                        case 1: // buy
+                    NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
+                    switch ([alert runModal]) {
+                        case NSAlertDefaultReturn:
                             purchaseProduct(product);
                             break;
-                        case 2:
+                        case NSAlertAlternateReturn:
                             restorePurchase(product);
                             break;
                         default:
                             completionHandler(NO);
                             break;
                     }
-                };
-                [alert show];
+#else
+                    // TODO: test iOS case
+                    UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:[NSString stringWithFormat:@"%@",product.localizedDescription] delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:buyButtonTitle, restorePurchaseButtonTitle, nil];
+                    BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+                    alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
+                        switch (buttonIndex) {
+                            case 1: // buy
+                                purchaseProduct(product);
+                                break;
+                            case 2:
+                                restorePurchase(product);
+                                break;
+                            default:
+                                completionHandler(NO);
+                                break;
+                        }
+                    };
+                    [alert show];
 #endif
+                }
             } else {
                 NSString* messageText = NSLocalizedString(@"Activate Feature",@"Purchase Alert");
 #if !TARGET_OS_IPHONE
@@ -271,15 +275,28 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObject:featureID]];
         request.delegate = self;
 
-        if (userInteractionPermitted) {
-            objc_setAssociatedObject(request, BSRequestCompletionBlockKey, purchasePrompt, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        } else {
+        switch (interactionOption) {
+            case BSPurchaseInteractionOptionNone:
+                completionHandler(NO);
+                break;
+            case BSPurchaseInteractionOptionPromptToPurchase:
+                objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                break;
+            case BSPurchaseInteractionOptionPurchaseWithoutPrompt:
+                objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                break;
+            default:
+                break;
+        }
+        if (interactionOption == BSPurchaseInteractionOptionNone) {
             completionHandler(NO);
+        } else {
+            objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         }
         [request start];
     } else {
-        if (userInteractionPermitted) {
-            purchasePrompt();
+        if (interactionOption != BSPurchaseInteractionOptionNone) {
+            requestCompletionBlock();
         } else {
             completionHandler(NO);
         }

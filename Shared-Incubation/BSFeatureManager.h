@@ -8,6 +8,12 @@
 
 #import <Foundation/Foundation.h>
 
+typedef enum {
+    BSPurchaseInteractionOptionNone,
+    BSPurchaseInteractionOptionPurchaseWithoutPrompt,
+    BSPurchaseInteractionOptionPromptToPurchase
+} BSPurchaseInteractionOption;
+
 @interface BSFeatureManager : NSObject
 
 +(void) setDefaultInstance:(BSFeatureManager*) instance;
@@ -15,7 +21,7 @@
 +(BSFeatureManager*) defaultInstance;
 
 
--(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;
+-(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption) option completionHandler:(void(^)(BOOL featureValid)) completionHandler;
 
 
 -(void) startupVerifyStart;
@@ -38,3 +44,4 @@ enum {
 };
 
 extern NSString* const BSAppStoreReceiptsFolderName;
+

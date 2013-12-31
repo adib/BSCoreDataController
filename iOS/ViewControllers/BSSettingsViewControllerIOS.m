@@ -66,7 +66,7 @@ enum {
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID userInteractionPermitted:NO completionHandler:^(BOOL featureValid) {
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
         self.proUpgradeDone = featureValid;
     }];
 }
@@ -210,8 +210,8 @@ enum {
                     cell.detailTextLabel.text = NSLocalizedString(@"Validates your current in-app purchases and re-activates features that you have purchased.", @"Action Detail");
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    cell.textLabel.text = NSLocalizedString(@"Upgrade to Pro", @"Action");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values.", @"Action Detail");
+                    cell.textLabel.text = NSLocalizedString(@"Upgrade: Custom Speech Types", @"Action");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values. This will also disable advertisements.", @"Action Detail");
                     cell.accessoryType = self.proUpgradeDone ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
                     break;
             }
@@ -323,7 +323,7 @@ enum {
                     [[BSFeatureManager defaultInstance] restorePurchases];
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID userInteractionPermitted:YES completionHandler:^(BOOL featureValid) {
+                    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPurchaseWithoutPrompt completionHandler:^(BOOL featureValid) {
                         self.proUpgradeDone = featureValid;
                         [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
                     }];

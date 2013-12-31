@@ -6,7 +6,7 @@
 //
 //
 #import <MessageUI/MessageUI.h>
-
+#import "FoundationAdditions.h"
 #import "BSSpeechHistoryListViewControllerIOS.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechHistoryCellViewIOS.h"
@@ -23,9 +23,22 @@ enum {
 @interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate,MFMailComposeViewControllerDelegate>
     @property (nonatomic,weak) UIBarButtonItem* clearButton;
     @property (nonatomic,weak) UIBarButtonItem* composeButton;
+
+    @property (nonatomic) BOOL viewVisible;
+    @property (nonatomic) BOOL needsReload;
 @end
 
 @implementation BSSpeechHistoryListViewControllerIOS
+
+-(void) reloadIfVisible
+{
+    if (self.viewVisible) {
+        [self.tableView reloadData];
+        self.needsReload = NO;
+    } else {
+        self.needsReload = YES;
+    }
+}
 
 #pragma mark Notification Handlers
 
@@ -34,15 +47,15 @@ enum {
     if (notification.object != self.speechHistoryLogic) {
         return;
     }
-    [self.tableView reloadData];
+    [self reloadIfVisible];
 }
+
 
 -(void) documentAvailable:(NSNotification*) notification
 {
     BSSpeechTimerDataController* ctrl = notification.object;
     self.speechHistoryLogic = ctrl.speechHistoryLogic;
-    // TODO: reload or restore?
-    [self.tableView reloadData];
+    [self reloadIfVisible];
 }
 
 #pragma mark Property Access
@@ -75,27 +88,39 @@ enum {
     [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:nil];
 }
 
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+    if (!self.viewVisible) {
+        [self.speechHistoryLogic clearData];
+        self.needsReload = YES;
+    }
+}
+
+-(void) viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    self.viewVisible = YES;
+    if (self.needsReload) {
+        [self.tableView reloadData];
+        self.needsReload = NO;
+    }
+}
+
+
+-(void) viewDidDisappear:(BOOL)animated
+{
+    [super viewDidDisappear:animated];
+    self.viewVisible = NO;
 }
 
 #pragma mark NSObject
-/*
-+(instancetype) new
-{
-    BSSpeechHistoryListViewControllerIOS* ctrl = [[self alloc] init];
-    //ctrl.restorationClass = self;
-    //ctrl.restorationIdentifier = NSStringFromClass(self);
-    return ctrl;
-}*/
 
 -(id) init
 {
     return [self initWithStyle:UITableViewStyleGrouped];
 }
-
 
 -(void)dealloc
 {
@@ -118,12 +143,16 @@ enum {
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return self.speechHistoryLogic.countOfHistoryLabels;
+    NSInteger count =  self.speechHistoryLogic.countOfHistoryLabels;
+    BSDebugLog(@"section count: %d",(int)count);
+    return count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return [self.speechHistoryLogic countOfSpeechTimersAtHistoryIndex:section];
+    NSInteger rows = [self.speechHistoryLogic countOfSpeechTimersAtHistoryIndex:section];
+    BSDebugLog(@"section: %d rows: %d",(int) section,(int) rows);
+    return rows;
 }
 
 -(NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
@@ -139,7 +168,6 @@ enum {
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    //BSSpeechHistoryCellViewIOS *cell = [tableView dequeueReusableCellWithIdentifier:[[self class] speechHistoryItemCellName] forIndexPath:indexPath];
     static NSString* const historyCellID = @"speechHistoryCellID";
     BSSpeechHistoryCellViewIOS* cell = [tableView dequeueReusableCellWithIdentifier:historyCellID];
     if (!cell) {
@@ -210,7 +238,6 @@ enum {
 
 -(void) onClearButtonTapped:(id) sender
 {
-    // TODO
     UIActionSheet* sheet = [[UIActionSheet alloc]
                              initWithTitle:NSLocalizedString(@"Clear speech history?",@"Speech History clear prompt")
                              delegate:self
@@ -247,8 +274,6 @@ enum {
         [self presentViewController:mailComposer animated:YES completion:nil];
     }];
 }
-
-
 
 
 #pragma mark UIActionSheetDelegate

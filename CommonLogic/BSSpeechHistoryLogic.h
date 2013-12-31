@@ -17,6 +17,9 @@
 
 @interface BSSpeechHistoryLogic : NSObject<NSCoding>
 
+// removes cached data from memory 
+-(void) clearData;
+
 
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 

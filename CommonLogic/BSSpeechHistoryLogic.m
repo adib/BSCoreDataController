@@ -97,7 +97,6 @@
     _historyLabels = nil;
     _dailySpeechHistory = nil;
     _loaded  = NO;
-    [self notifyReload];
 }
 
 
@@ -174,6 +173,7 @@
         [objectContext deleteObject:obj];
     }
 #endif
+    [self clearData];
 }
 
 
@@ -256,8 +256,7 @@
 
 -(void) documentAvailable:(NSNotification*) notification
 {
-    _historyLabels = nil;
-    _dailySpeechHistory = nil;
+    [self clearData];
 }
 
 
@@ -267,7 +266,7 @@
     if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
-    // TODO: remove this if not needed.
+    [self clearData];
 }
 
 
@@ -276,7 +275,7 @@
     if ([notification.object managedObjectContext] != self.managedObjectContext) {
         return;
     }
-    [self clearData];
+    [self notifyReload];
 }
 
 
@@ -298,6 +297,7 @@
     
     if ([objectContext existingObjectsOfClass:[BSSpeechLog class] inCollection:userInfo[NSDeletedObjectsKey]]) {
         [self clearData];
+        [self notifyReload];
         return;
     }
 }

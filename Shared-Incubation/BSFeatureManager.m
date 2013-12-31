@@ -33,7 +33,7 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
 
 -(void) validateFeature:(NSString*) featureID userInteractionPermitted:(BOOL)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;
 {
-    BSErrorLog(@"Class %@ should implement method.",[self class]);
+    BSDebugLog(@"Class %@ should implement method.",[self class]);
     completionHandler(NO);
 }
 
@@ -43,6 +43,11 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
     return NO;
 }
 
+
+-(void) restorePurchases
+{
+    BSDebugLog(@"Class %@ should implement method.",[self class]);
+}
 
 
 #pragma mark Startup Verification Methods

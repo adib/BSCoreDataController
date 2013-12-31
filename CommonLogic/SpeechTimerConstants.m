@@ -24,7 +24,7 @@ NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/clic
 
 // ---
 // these product ID strings must correspond to the in-app purchase items in iTunes Connect
-NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.scuttlebutt.inapp.speech.types";
+NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types";
 
 NSString* BSFormatURLString(NSString* baseString, NSString* term)
 {

@@ -35,6 +35,8 @@
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
 
+#import "BSAlertViewBlockDelegate.h"
+
 NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
 NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
 NSString* const BSSpeechConfigViewControllerRestorationIdentifier = @"BSSpeechConfigViewControllerRestorationIdentifier";
@@ -61,6 +63,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @property (nonatomic,strong,readonly) UINavigationController* speechConfigNavigationController;
 @property (nonatomic,strong,readonly) UINavigationController* settingsNavigationController;
 
+@property (nonatomic) BOOL applicationWantsToCrash;
 
 @end
 
@@ -125,7 +128,11 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }
     
     UIWindow* secondWindow = [self newWindowForScreen:newScreen];
-    UIViewController* ctrl = [BSSpeechTimerViewController_Ext new];
+    BSSpeechTimerViewController_Ext* ctrl = [BSSpeechTimerViewController_Ext new];
+    // TODO: test this
+    ctrl.delegate = self;
+    ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+
     secondWindow.rootViewController = ctrl;
     
     [externalWindows addObject:secondWindow];
@@ -349,7 +356,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
     
     // TODO: uncomment this once we got the App Store entry verified.
-    // [[BSFeatureManager defaultInstance] startupVerifyStart];
+    [[BSFeatureManager defaultInstance] startupVerifyStart];
 
     return YES;
 }
@@ -384,7 +391,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
             BSAlertViewBlockDelegate* block = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
             block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                CLSLog(@"Crashing due to data file open failure");
+                CLSLog(@"Crashing due to data file open failure.");
                 exit(3);
             };
             [alert show];

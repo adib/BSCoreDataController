@@ -117,7 +117,8 @@ const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
         return alertViewShouldEnableFirstOtherButtonBlock(alertView);
     }   
 
-    return NO;
+    // default to enable.
+    return YES;
 }
 
 

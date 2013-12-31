@@ -50,17 +50,22 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 #pragma mark BSFeatureManager
 
+-(void)restorePurchases
+{
+    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+}
+
 -(BOOL)hasOptionalFeatures
 {
     return YES;
 }
 
-
 -(void)startupVerifyStart
 {
     [super startupVerifyStart];
-    NSMutableSet* enabledFeatures = self.enabledFeatures;
+    [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
 
+    NSMutableSet* enabledFeatures = self.enabledFeatures;
     NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
     // run license checking in the background for the benefit of already-licensed users.
     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
@@ -118,13 +123,19 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 [validatedFeatures addObject:identifier];
             }
             checkCompletion();
-        },nil);
+        },^(NSDictionary *receipt_dict, BOOL validationResult) {
+            BSDebugLog(@"validationResult: %@ receipt: %@",@(validationResult), receipt_dict);
+            if (!validationResult) {
+                // validation failed – ask app store to refresh requests.
+                SKProductsRequest* productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithArray:featureIdentifiers]];
+                productsRequest.delegate = self;
+                [productsRequest start];
+            }
+            // then return
+            pendingCallback = 0;
+            checkCompletion();
+        });
     }];
-    
-    [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
-    SKProductsRequest* productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithArray:featureIdentifiers]];
-    productsRequest.delegate = self;
-    [productsRequest start];
 }
 
 
@@ -298,7 +309,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     return _availableProductsByProductID;
 }
 
-
 #pragma mark SKPaymentTransactionObserver
 
 - (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray *)transactions
@@ -423,7 +433,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 break;
         }
 #else
-        // TODO: test iOS case
         NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
         UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonText otherButtonTitles:retryButtonText, nil];
         BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
@@ -443,12 +452,15 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 -(void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response
 {
+    BSDebugLog(@" products count: %d invalid products count: %d",(int)response.products.count,(int)response.invalidProductIdentifiers.count);
+
     NSArray* products = [response.products copy];
     void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
     objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
         NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
         for (SKProduct* product in products) {
+            BSDebugLog(@"product response: %@",product.productIdentifier);
             availableProductsByProductID[product.productIdentifier] = product;
         }
         if (completionBlock) {
@@ -456,7 +468,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         }
     }];
 }
-
 
 
 

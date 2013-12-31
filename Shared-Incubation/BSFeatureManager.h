@@ -24,6 +24,8 @@
 
 @property (nonatomic,copy) NSArray* allOptionalFeatureIdentifiers;
 
+-(void) restorePurchases;
+
 @end
 
 // ---

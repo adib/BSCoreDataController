@@ -8,6 +8,8 @@
 
 #import "BSSettingsViewControllerIOS.h"
 #import "SpeechTimerConstants.h"
+#import "BSFeatureManager.h"
+
 enum {
     BSSettingsViewControllerSectionAlert,
     BSSettingsViewControllerSectionPurchases,
@@ -44,7 +46,7 @@ enum {
 
 
 @interface BSSettingsViewControllerIOS ()
-
+    @property (nonatomic) BOOL proUpgradeDone;
 @end
 
 
@@ -64,6 +66,9 @@ enum {
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID userInteractionPermitted:NO completionHandler:^(BOOL featureValid) {
+        self.proUpgradeDone = featureValid;
+    }];
 }
 
 - (void)didReceiveMemoryWarning
@@ -207,6 +212,7 @@ enum {
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     cell.textLabel.text = NSLocalizedString(@"Upgrade to Pro", @"Action");
                     cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values.", @"Action Detail");
+                    cell.accessoryType = self.proUpgradeDone ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
                     break;
             }
             
@@ -314,8 +320,13 @@ enum {
         // todo: show purchases
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
+                    [[BSFeatureManager defaultInstance] restorePurchases];
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
+                    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID userInteractionPermitted:YES completionHandler:^(BOOL featureValid) {
+                        self.proUpgradeDone = featureValid;
+                        [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+                    }];
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];

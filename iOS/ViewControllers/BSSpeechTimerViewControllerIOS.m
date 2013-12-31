@@ -150,6 +150,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     overlayView.hidden = NO;
 }
 
+
 -(void) hideOverlayView
 {
     UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
@@ -159,7 +160,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [dynamicAnimator removeBehavior:self.overlayViewFloor];
     self.overlayViewMovingUpwards = NO;
     _overlayViewTriggeredByMotion = NO;
-    self.overlayView.hidden = YES;
+    if (_overlayView) {
+        // don't trigger auto-create when hiding
+        self.overlayView.hidden = YES;
+    }
     [self.overlayViewGrabHandle.layer removeAnimationForKey:@"moveAnimation"];
 }
 
@@ -591,11 +595,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-    UIView* overlayView = _overlayView;
-    if (overlayView && !overlayView.hidden) {
-        UIDynamicAnimator* animator = self.dynamicAnimator;
-        [animator removeBehavior:_overlayViewGravity];
-        [animator removeBehavior:_overlayViewFloor];
+    BOOL currentIsPortrait = UIInterfaceOrientationIsPortrait(self.interfaceOrientation);
+    BOOL nextIsPortrait = UIInterfaceOrientationIsPortrait(toInterfaceOrientation);
+    if (currentIsPortrait != nextIsPortrait) {
+        // rotating to different orientation, remove overlay
+        [self hideOverlayView];
     }
 }
 
@@ -604,15 +608,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     [self.timeIntervalView setNeedsDisplay];
-    UIView* overlayView = _overlayView;
-    if (overlayView && !overlayView.hidden) {
-        CGRect overlayViewFrame = overlayView.frame;
-        overlayViewFrame.origin = CGPointZero; // need to re-set
-        overlayView.frame = overlayViewFrame;
-        UIDynamicAnimator* animator = self.dynamicAnimator;
-        [animator addBehavior:self.overlayViewGravity];
-        [animator addBehavior:self.overlayViewFloor];
-    }
 }
 
 

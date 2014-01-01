@@ -55,12 +55,12 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
         ubiquityIdentityToken = @NO;
     }
     
-    // if we don't have any speech types, just create one
+    // if we don't have any speech types, just create some.
     BSSpeechType* existing = [BSSpeechType objectMatchingPredicate:[self createFilterPredicate] inManagedObjectContext:managedObjectContext];
     
     NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
     NSArray* setupCompletion = [userDefaults objectForKey:BSSpeechConfigSetupCompletedForAccountKey];
-    if (!existing && [setupCompletion containsObject:ubiquityIdentityToken]) {
+    if (existing && [setupCompletion containsObject:ubiquityIdentityToken]) {
         return;
     }
     

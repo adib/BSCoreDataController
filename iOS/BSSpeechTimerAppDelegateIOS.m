@@ -7,6 +7,7 @@
 //
 
 #import <Crashlytics/Crashlytics.h>
+#import "Flurry.h"
 #import "BSFeatureManager_AppStore.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
@@ -36,6 +37,9 @@
 #import "BSSpeechTimerMotionHandler.h"
 
 #import "BSAlertViewBlockDelegate.h"
+
+NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
+
 
 NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
 NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
@@ -364,6 +368,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    // we're using CrashLytics here
+    [Flurry setCrashReportingEnabled:NO];
+    [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
+    
 #ifdef NDEBUG
     // only start in release mode
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];

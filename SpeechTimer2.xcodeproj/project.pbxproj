@@ -236,6 +236,8 @@
 		C0F362161850DF9100AAF19F /* BSResetButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362151850DF9100AAF19F /* BSResetButtonTemplate.pdf */; };
 		C0F362181850E44700AAF19F /* BSFlagButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362171850E44700AAF19F /* BSFlagButtonTemplate.pdf */; };
 		C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */; };
+		C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
+		C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565261873F938009233F7 /* SystemConfiguration.framework */; };
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CF17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
@@ -567,6 +569,9 @@
 		C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RSVerticallyCenteredTextFieldCell.m; sourceTree = "<group>"; };
 		C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppKitAdditions.m; sourceTree = "<group>"; };
 		C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppKitAdditions.h; sourceTree = "<group>"; };
+		C0F565231873F8C1009233F7 /* Flurry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Flurry.h; path = Flurry/Flurry.h; sourceTree = "<group>"; };
+		C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_4.3.0.a; path = Flurry/libFlurry_4.3.0.a; sourceTree = "<group>"; };
+		C0F565261873F938009233F7 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
 		C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeechTimerConstants.m; sourceTree = "<group>"; };
 		C0F909F3186AF70700EED72D /* BSAlertViewBlockDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSAlertViewBlockDelegate.h; sourceTree = "<group>"; };
@@ -602,6 +607,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */,
 				C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */,
 				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
@@ -613,6 +619,7 @@
 				C0A89C2A179C1C0D006EC71F /* AddressBook.framework in Frameworks */,
 				C06F7CC5186ABDCA0027E9BB /* libcrypto.a in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
+				C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */,
 				C0FE9C7A17880A6400834A15 /* MapKit.framework in Frameworks */,
 				C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */,
 				C0A677C2177E89C600A5AB68 /* StoreKit.framework in Frameworks */,
@@ -878,6 +885,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C0F565261873F938009233F7 /* SystemConfiguration.framework */,
 				C00561B3187153CB00EC3E38 /* CoreImage.framework */,
 				C01F8DA418708F74000D6BC2 /* CoreMotion.framework */,
 				C0A13694181036DD001DB402 /* WebKit.framework */,
@@ -1166,6 +1174,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C0F5651E1873F825009233F7 /* FlurryAnalytics */,
 				C06F7CC1186ABD430027E9BB /* OpenSSL */,
 				C04EAE50184E314E004A9193 /* CrashLytics-OSX */,
 				C033AFD9184E2F500023E313 /* CrashLytics-iOS */,
@@ -1215,6 +1224,16 @@
 				C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */,
 			);
 			path = RSVerticallyCenteredTextFieldCell;
+			sourceTree = "<group>";
+		};
+		C0F5651E1873F825009233F7 /* FlurryAnalytics */ = {
+			isa = PBXGroup;
+			children = (
+				C0F565231873F8C1009233F7 /* Flurry.h */,
+				C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */,
+			);
+			name = FlurryAnalytics;
+			path = "Flurry-iOS-4.3.0";
 			sourceTree = "<group>";
 		};
 		C0FB689F177EC88900E1A217 /* CommonLogic */ = {
@@ -1900,6 +1919,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
+					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/Flurry-iOS-4.3.0/Flurry",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1945,6 +1965,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
+					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/Flurry-iOS-4.3.0/Flurry",
 				);
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				PRODUCT_NAME = "$(TARGET_NAME)";

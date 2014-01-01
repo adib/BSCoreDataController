@@ -5,6 +5,9 @@
 //  Created by Sasmito Adibowo on 18-07-13.
 //
 //
+#if TARGET_OS_IPHONE
+#import "Flurry.h"
+#endif
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "BSCoreDataController.h"
@@ -174,6 +177,12 @@
     }
 #endif
     [self clearData];
+    
+    // TODO: add analytics for OS X as well
+#if TARGET_OS_IPHONE
+    [Flurry logEvent:BSAnalyticsBeaconClearSpeechHistory timed:NO];
+#endif
+
 }
 
 

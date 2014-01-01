@@ -11,6 +11,10 @@
 #import <IOKit/pwr_mgt/IOPMLib.h>
 #endif
 
+#if TARGET_OS_IPHONE
+#import "Flurry.h"
+#endif
+
 #import "BSSpeechTimerDataController.h"
 
 #import "SpeechTimerConstants.h"
@@ -329,6 +333,10 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             [self scheduleTimer];
             memento.timerStarted = YES;
             memento.lastTimeMark = BSSpeechTimeMarkNone;
+            // TODO: add analytics for OS X as well
+#if TARGET_OS_IPHONE
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+#endif
             break;
         case BSSpeechTimerStateRunning:
             // pause
@@ -371,11 +379,18 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 			[self pauseTimer];
 			memento.timerStarted = NO;
 			[self saveTimerHistory];
-            
+            // TODO: add analytics for OS X as well
+#if TARGET_OS_IPHONE
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+#endif
 			break;
 		case BSSpeechTimerStatePaused:
 			if (memento.timerStarted) {
 				[self saveTimerHistory];
+                // TODO: add analytics for OS X as well
+#if TARGET_OS_IPHONE
+                [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+#endif
 			}
 			// fall through
 		case BSSpeechTimerStateStopped:

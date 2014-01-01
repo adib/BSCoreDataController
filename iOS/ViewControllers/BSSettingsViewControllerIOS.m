@@ -6,6 +6,8 @@
 //
 //
 
+#import "Flurry.h"
+
 #import "BSSettingsViewControllerIOS.h"
 #import "SpeechTimerConstants.h"
 #import "BSFeatureManager.h"
@@ -323,7 +325,9 @@ enum {
                     [[BSFeatureManager defaultInstance] restorePurchases];
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
+                    [Flurry logEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID} timed:YES];
                     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPurchaseWithoutPrompt completionHandler:^(BOOL featureValid) {
+                        [Flurry endTimedEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID, BSAnalyticsParameterFeatureValidated: @(featureValid)}];
                         self.proUpgradeDone = featureValid;
                         [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
                     }];
@@ -334,9 +338,12 @@ enum {
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
+                    [Flurry logEvent:BSAnalyticsBeaconDisplayTips];
                     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
+                    [Flurry logEvent:BSAnalyticsBeaconDisplayMobileStore];
+
                     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
                     break;
             }

@@ -5,6 +5,8 @@
 //  Created by Sasmito Adibowo on 05-07-13.
 //
 //
+#import "Flurry.h"
+
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "SpeechTimerConstants.h"
@@ -138,6 +140,11 @@
 -(void)setEditing:(BOOL)editing animated:(BOOL)animated
 {
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        [Flurry logEvent:BSAnalyticsBeaconSpeechTypeListEditMode
+          withParameters:@{
+            BSAnalyticsParameterSpeechTypeEditMode: @(editing),
+            BSAnalyticsParameterFeatureValidated: @(featureValid)
+        }];
         UITableView* tableView = self.tableView;
         if (!featureValid) {
             [super setEditing:NO animated:animated];
@@ -298,6 +305,19 @@
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        
+        if (editingStyle == UITableViewCellEditingStyleDelete) {
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTypeEdit
+              withParameters:@{
+                               BSAnalyticsParameterFeatureValidated: @(featureValid)
+                               }];
+        } else if(editingStyle == UITableViewCellEditingStyleInsert) {
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTypeDelete
+              withParameters:@{
+                               BSAnalyticsParameterFeatureValidated: @(featureValid)
+                               }];
+        }
+
         if (!featureValid) {
             return;
         }
@@ -399,6 +419,11 @@
 -(void) handleAddSpeechType:(id) sender
 {
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        [Flurry logEvent:BSAnalyticsBeaconSpeechTypeCreate
+          withParameters:@{
+                           BSAnalyticsParameterFeatureValidated: @(featureValid)
+                           }];
+
         if (!featureValid) {
             return;
         }

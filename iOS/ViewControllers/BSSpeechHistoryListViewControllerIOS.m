@@ -6,6 +6,7 @@
 //
 //
 #import <MessageUI/MessageUI.h>
+#import "Flurry.h"
 #import "FoundationAdditions.h"
 #import "BSSpeechHistoryListViewControllerIOS.h"
 #import "BSSpeechHistoryLogic.h"
@@ -260,6 +261,12 @@ enum {
         [mailComposer setToRecipients:report.mailRecipients];
         [self presentViewController:mailComposer animated:YES completion:nil];
     }];
+    
+    // TODO: add analytics for OS X as well
+#if TARGET_OS_IPHONE
+    [Flurry logEvent:BSAnalyticsBeaconExport timed:NO];
+#endif
+
 }
 
 

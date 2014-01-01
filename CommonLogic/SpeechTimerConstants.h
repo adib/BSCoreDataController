@@ -25,3 +25,26 @@ extern NSString* const BSAppBuildNumberRestorationKey;
 extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
 
 extern NSString* const BSSpeechTimerShouldSaveNotification;
+
+
+// Analytics beacons
+
+extern NSString* const BSAnalyticsBeaconExport;
+extern NSString* const BSAnalyticsBeaconOpenSupportWebsite;
+extern NSString* const BSAnalyticsBeaconOpenProductWebsite;
+extern NSString* const BSAnalyticsBeaconCreateReferralMail;
+extern NSString* const BSAnalyticsBeaconDisplayAboutView;
+extern NSString* const BSAnalyticsBeaconDisplayMobileStore;
+extern NSString* const BSAnalyticsBeaconDisplayTips;
+extern NSString* const BSAnalyticsBeaconSpeechTimingSession;
+extern NSString* const BSAnalyticsBeaconClearSpeechHistory;
+extern NSString* const BSAnalyticsBeaconInAppPurchaseAttempt;
+
+extern NSString* const BSAnalyticsBeaconSpeechTypeListEditMode;
+extern NSString* const BSAnalyticsBeaconSpeechTypeCreate;
+extern NSString* const BSAnalyticsBeaconSpeechTypeEdit;
+extern NSString* const BSAnalyticsBeaconSpeechTypeDelete;
+
+extern NSString* const BSAnalyticsParameterFeatureValidated;
+extern NSString* const BSAnalyticsParameterSpeechTypeEditMode;
+extern NSString* const BSAnalyticsParameterProductIDKey;

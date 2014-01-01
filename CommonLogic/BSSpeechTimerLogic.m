@@ -349,8 +349,10 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     }
 	[self updateDisplay:nil];
 	[self updateTimerControlButtonLabels];
-    
     [self clearTimerNotifications];
+    
+    // save after user action.
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
     return YES;
 }
 
@@ -390,6 +392,9 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 	[self updateDisplay:nil];
 	[self updateTimerControlButtonLabels];
     [self clearTimerNotifications];
+    
+    // save after user action.
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
     return YES;
 }
 

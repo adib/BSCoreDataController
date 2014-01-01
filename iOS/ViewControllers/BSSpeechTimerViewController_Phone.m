@@ -5,16 +5,20 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
+#import <iAd/iAd.h>
+#import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
 #import "BSSpeechTimerViewController_Phone.h"
-
+#import "BSSpeechConfigLogic.h"
 
 @interface BSSpeechTimerViewController_Phone ()
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
+
+@property (nonatomic,strong) NSArray* adViewLayoutConstraints;
 
 @end
 
@@ -162,4 +166,60 @@
 {
     return UIInterfaceOrientationIsLandscape(self.interfaceOrientation);
 }
+
+#pragma mark BSAdvertisingManager
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
+
+{
+    // TODO: show advertisement only if timer is started.
+    
+    UITabBarController* tabBarController = self.tabBarController;
+    UIView* view = tabBarController.view;
+    CGRect viewBounds = view.bounds;
+    CGRect adViewFinalFrame;
+    // Match the tab bar height. Reference: http://ivomynttinen.com/blog/the-ios-7-design-cheat-sheet/
+    adViewFinalFrame.size.height = 49;
+    adViewFinalFrame.size.width = viewBounds.size.width;
+    adViewFinalFrame.origin.x = viewBounds.origin.x;
+    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height - adViewFinalFrame.size.height;
+    
+    [view addSubview:adView];
+    void(^positionInitialLocation)() =  ^{
+        CGRect adViewInitialFrame = adViewFinalFrame;
+        // place off-screen just below the tab bar
+        adViewInitialFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
+        adView.frame = adViewInitialFrame;
+    };
+    
+    void(^positionFinalLocation)() = ^{
+        adView.frame = adViewFinalFrame;
+    };
+    
+    void(^completeSetup)()  = ^{
+        // TODO: setup constraints.
+    };
+    
+    if (animated) {
+        positionInitialLocation();
+        // TODO: get this from UI Parameters
+        float animationDuration = 1;
+        [UIView animateWithDuration:animationDuration animations:^{
+            positionFinalLocation();
+        } completion:^(BOOL finished) {
+            completeSetup();
+        }];
+    } else {
+        positionFinalLocation();
+        completeSetup();
+    }
+    return YES;
+}
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) bannerView animated:(BOOL) animated
+{
+    // TODO
+    return NO;
+}
+
 @end

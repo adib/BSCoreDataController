@@ -13,7 +13,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerAppDelegateIOS.h"
-
+#import "BSAdvertisingManager.h"
 #import "BSSpeechTimerDataController.h"
 
 #import "BSSpeechTimerViewController_Phone.h"
@@ -407,6 +407,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }];
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
+    
+    
+    // TODO: do a feature check first before starting advertisements. and add notification handler to stop advertising when feature is activated.
+    [[BSAdvertisingManager defaultInstance] startAdvertising];
 
     return YES;
 }

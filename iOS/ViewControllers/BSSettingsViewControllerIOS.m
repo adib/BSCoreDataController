@@ -343,7 +343,6 @@ enum {
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
                     [Flurry logEvent:BSAnalyticsBeaconDisplayMobileStore];
-
                     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
                     break;
             }

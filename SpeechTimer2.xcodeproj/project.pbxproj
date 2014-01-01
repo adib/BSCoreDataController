@@ -137,6 +137,7 @@
 		C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6360179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
+		C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */; };
 		C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
 		C09FE32B17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
 		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
@@ -238,6 +239,7 @@
 		C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */; };
 		C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
 		C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565261873F938009233F7 /* SystemConfiguration.framework */; };
+		C0F5653118743622009233F7 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F5653018743622009233F7 /* iAd.framework */; };
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CF17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
@@ -450,6 +452,8 @@
 		C09D635C179AD02000823647 /* BSSpeechTimerLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerLogic.h; sourceTree = "<group>"; };
 		C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerLogic.m; sourceTree = "<group>"; };
 		C09D6361179AE64500823647 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AudioToolbox.framework; sourceTree = DEVELOPER_DIR; };
+		C09EB46C1874515F00A63485 /* BSAdvertisingManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSAdvertisingManager.h; sourceTree = "<group>"; };
+		C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSAdvertisingManager.m; sourceTree = "<group>"; };
 		C09FE32817D37319009CFC9E /* BSManagedDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSManagedDocument.h; sourceTree = "<group>"; };
 		C09FE32917D37319009CFC9E /* BSManagedDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSManagedDocument.m; sourceTree = "<group>"; };
 		C0A13694181036DD001DB402 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
@@ -572,6 +576,7 @@
 		C0F565231873F8C1009233F7 /* Flurry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Flurry.h; path = Flurry/Flurry.h; sourceTree = "<group>"; };
 		C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_4.3.0.a; path = Flurry/libFlurry_4.3.0.a; sourceTree = "<group>"; };
 		C0F565261873F938009233F7 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
+		C0F5653018743622009233F7 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/iAd.framework; sourceTree = DEVELOPER_DIR; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
 		C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeechTimerConstants.m; sourceTree = "<group>"; };
 		C0F909F3186AF70700EED72D /* BSAlertViewBlockDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSAlertViewBlockDelegate.h; sourceTree = "<group>"; };
@@ -607,6 +612,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0F5653118743622009233F7 /* iAd.framework in Frameworks */,
 				C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */,
 				C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */,
 				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
@@ -829,6 +835,8 @@
 				C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */,
 				C0F909F3186AF70700EED72D /* BSAlertViewBlockDelegate.h */,
 				C0F909F4186AF70700EED72D /* BSAlertViewBlockDelegate.m */,
+				C09EB46C1874515F00A63485 /* BSAdvertisingManager.h */,
+				C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */,
 			);
 			path = "Shared-Incubation";
 			sourceTree = "<group>";
@@ -885,6 +893,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C0F5653018743622009233F7 /* iAd.framework */,
 				C0F565261873F938009233F7 /* SystemConfiguration.framework */,
 				C00561B3187153CB00EC3E38 /* CoreImage.framework */,
 				C01F8DA418708F74000D6BC2 /* CoreMotion.framework */,
@@ -1641,6 +1650,7 @@
 				C0D3EE84178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */,
 				C03BB236178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
 				C03A1A411786FE0400C9EB13 /* BSSpeechHistoryListViewController_Phone.m in Sources */,
+				C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */,
 				C0BF5A5417870EA800E66199 /* BSSettingsViewControllerIOS.m in Sources */,
 				C0FE9C6B1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */,

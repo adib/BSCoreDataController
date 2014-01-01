@@ -7,10 +7,12 @@
 //
 
 #import "BSSpeechTimerViewControllerIOS.h"
+#import "BSAdvertisingManager.h"
 
-@interface BSSpeechTimerViewControllerIOS ()
-
+@interface BSSpeechTimerViewControllerIOS ()<BSAdvertisingManagerDelegate>
 
 @property (nonatomic,strong,readonly) UIView* overlayView;
+
+//@property (nonatomic) BOOL showingAdView;
 
 @end

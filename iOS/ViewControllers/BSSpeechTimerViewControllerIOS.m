@@ -7,11 +7,13 @@
 //
 #import <CoreImage/CoreImage.h> 
 #import <AudioToolbox/AudioToolbox.h>
+
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
+#import "BSFeatureManager.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
 #import "BSUserInterfaceDefaults.h"
@@ -168,6 +170,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
+-(void) showAdView:(BOOL) show animated:(BOOL) animated
+{
+    // subclasses should override this.
+    BSDebugLog(@"show: %d",show);
+}
 
 
 #pragma mark Factories
@@ -493,17 +500,26 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
+-(void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    BSDebugLog(@"View appear animated: %d",animated);
+    [BSAdvertisingManager defaultInstance].delegate = self;
+}
+
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     
-    // TODO: test this
     if (_overlayView && _overlayView.hidden) {
         [_overlayView removeFromSuperview];
         _overlayView = nil;
         self.overlayViewGrabbingTouch = nil;
     }
+    
 }
+
 
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
 {
@@ -982,7 +998,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (![self.speechTimerLogic greenButtonPressed:sender]) {
         [self selectSpeechType:sender];
+        return;
     }
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+        // TODO: display advertisement only if feature not valid.
+        [[BSAdvertisingManager defaultInstance] showAdvertisement:YES animated:YES];
+    }];
 }
 
 
@@ -991,7 +1012,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     if (![self.speechTimerLogic redButtonPressed:sender]) {
         [self selectSpeechType:sender];
     }
+    
+    BSAdvertisingManager* adMgr = [BSAdvertisingManager defaultInstance];
+    if(adMgr.delegate == self) {
+        [adMgr showAdvertisement:NO animated:NO];
+    }
 }
+
 
 -(void) selectSpeechTypeDone:(id) sender
 {
@@ -1017,5 +1044,17 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 
 #pragma mark UIViewControllerRestoration
+
+#pragma mark BSAdvertisingManagerDelegate
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) bannerView animated:(BOOL) animated
+{
+    return NO;
+}
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) bannerView animated:(BOOL) animated
+{
+    return NO;
+}
 
 @end

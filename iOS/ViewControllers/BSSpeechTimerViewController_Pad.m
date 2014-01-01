@@ -5,6 +5,8 @@
 //  Created by Sasmito Adibowo on 01-07-13.
 //
 //
+#import <iAd/iAd.h>
+
 #import "FoundationAdditions.h"
 #import "BSTimeIntervalView.h"
 

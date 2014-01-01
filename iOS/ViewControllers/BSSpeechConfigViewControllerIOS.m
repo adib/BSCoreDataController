@@ -8,6 +8,7 @@
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "SpeechTimerConstants.h"
+#import "BSFeatureManager.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechConfigViewControllerIOS.h"
@@ -136,15 +137,22 @@
 
 -(void)setEditing:(BOOL)editing animated:(BOOL)animated
 {
-    [super setEditing:editing animated:animated];
-    UITableView* tableView = self.tableView;
-    NSArray* indexPaths = @[[NSIndexPath indexPathForRow:self.speechTypes.count inSection:0]];
-	[tableView setEditing:editing animated:animated];
-	if (editing) {
-		[tableView insertRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
-	} else {
-		[tableView deleteRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
-	}
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        UITableView* tableView = self.tableView;
+        if (!featureValid) {
+            [super setEditing:NO animated:animated];
+            [tableView setEditing:NO animated:animated];
+            return;
+        }
+        [super setEditing:editing animated:animated];
+        NSArray* indexPaths = @[[NSIndexPath indexPathForRow:self.speechTypes.count inSection:0]];
+        [tableView setEditing:editing animated:animated];
+        if (editing) {
+            [tableView insertRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+        } else {
+            [tableView deleteRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+        }
+    }];
 }
 
 
@@ -289,18 +297,23 @@
 // Override to support editing the table view.
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSMutableArray* speechTypes = self.speechTypes;
-    NSInteger row = [indexPath row];
-    if (editingStyle == UITableViewCellEditingStyleDelete) {
-        // Delete the row from the data source
-        BSSpeechType* speechType = speechTypes[row];
-        [speechType.managedObjectContext deleteObject:speechType];
-        [speechTypes removeObjectAtIndex:row];
-        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
-    }
-    else if (editingStyle == UITableViewCellEditingStyleInsert) {
-        [self addSpeechTypeAtRow:row];
-    }
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        if (!featureValid) {
+            return;
+        }
+        NSMutableArray* speechTypes = self.speechTypes;
+        NSInteger row = [indexPath row];
+        if (editingStyle == UITableViewCellEditingStyleDelete) {
+            // Delete the row from the data source
+            BSSpeechType* speechType = speechTypes[row];
+            [speechType.managedObjectContext deleteObject:speechType];
+            [speechTypes removeObjectAtIndex:row];
+            [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
+        }
+        else if (editingStyle == UITableViewCellEditingStyleInsert) {
+            [self addSpeechTypeAtRow:row];
+        }
+    }];
 }
 
 
@@ -385,7 +398,12 @@
 
 -(void) handleAddSpeechType:(id) sender
 {
-    [self addSpeechTypeAtRow:self.speechTypes.count];
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        if (!featureValid) {
+            return;
+        }
+        [self addSpeechTypeAtRow:self.speechTypes.count];
+    }];
 }
 
 @end

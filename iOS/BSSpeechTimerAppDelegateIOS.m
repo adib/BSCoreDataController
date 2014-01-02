@@ -36,7 +36,7 @@
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
 
-#import "BSAlertViewBlockDelegate.h"
+#import "BSAlertViewDelegateBlock.h"
 
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
 
@@ -397,7 +397,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             [app ignoreSnapshotOnNextApplicationLaunch];
             self.applicationWantsToCrash = YES;
             UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
-            BSAlertViewBlockDelegate* block = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+            BSAlertViewDelegateBlock* block = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
             block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
                 CLSLog(@"Crashing due to data file open failure.");
                 exit(3);

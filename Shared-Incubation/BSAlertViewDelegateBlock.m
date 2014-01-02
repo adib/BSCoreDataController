@@ -1,26 +1,39 @@
 //
-//  BSAlertViewBlockDelegate.m
+//  BSAlertViewDelegateBlock.m
 //  SpeechTimer2
 //
 //  Created by Sasmito Adibowo on 25-12-13.
-//  Copyright (c) 2013 Basil Salad Software. All rights reserved.
+//  Copyright (c) 2013-2014 Basil Salad Software. All rights reserved.
+//  http://basilsalad.com
 //
+//  Licensed under the BSD License <http://www.opensource.org/licenses/bsd-license>
+//  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+//  EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+//  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
+//  SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+//  INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+//  TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+//  BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+//  STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+//  THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+
 
 #import <objc/runtime.h>
 
-#import "BSAlertViewBlockDelegate.h"
+#import "BSAlertViewDelegateBlock.h"
 
-const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
+const char* const BSAlertViewDelegateBlockKey = "BSAlertViewDelegateBlockKey";
 
-@interface BSAlertViewBlockDelegate ()
+@interface BSAlertViewDelegateBlock ()
 
 @property (nonatomic,weak) UIAlertView* alertView;
 
 @end
 
-@implementation BSAlertViewBlockDelegate
+@implementation BSAlertViewDelegateBlock
 
--(void) alertViewBlockDelegate_cleanup
+-(void) alertViewDelegateBlock_cleanup
 {
     UIAlertView* alertView = self.alertView;
     
@@ -36,7 +49,7 @@ const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
     // finally remove this delegate from the alert view
     if (alertView.delegate == self) {
         alertView.delegate = nil;
-        objc_setAssociatedObject(alertView, BSAlertViewBlockDelegateKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(alertView, BSAlertViewDelegateBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
 }
 
@@ -44,7 +57,7 @@ const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
 {
     if (self = [super init]) {
         self.alertView = alertView;
-        objc_setAssociatedObject(alertView, BSAlertViewBlockDelegateKey, self, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(alertView, BSAlertViewDelegateBlockKey, self, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         alertView.delegate = self;
     }
     return self;
@@ -70,7 +83,7 @@ const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
     if (alertViewCancelBlock) {
         alertViewCancelBlock(alertView);
     }
-    [self alertViewBlockDelegate_cleanup];
+    [self alertViewDelegateBlock_cleanup];
 }
 
 - (void)willPresentAlertView:(UIAlertView *)alertView
@@ -106,7 +119,7 @@ const char* const BSAlertViewBlockDelegateKey = "BSAlertViewBlockDelegateKey";
     if (didDismissWithButtonIndexBlock) {
         didDismissWithButtonIndexBlock(alertView,buttonIndex);
     }   
-    [self alertViewBlockDelegate_cleanup];
+    [self alertViewDelegateBlock_cleanup];
 }
 
 

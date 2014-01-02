@@ -25,7 +25,7 @@
 #import "BSFeatureManager_Private.h"
 
 #if TARGET_OS_IPHONE
-#import "BSAlertViewBlockDelegate.h"
+#import "BSAlertViewDelegateBlock.h"
 #endif
 
 #if !TARGET_OS_IPHONE
@@ -200,9 +200,8 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                             break;
                     }
 #else
-                    // TODO: test iOS case
                     UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:[NSString stringWithFormat:@"%@",product.localizedDescription] delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:buyButtonTitle, restorePurchaseButtonTitle, nil];
-                    BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+                    BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
                     alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
                         switch (buttonIndex) {
                             case 1: // buy
@@ -232,10 +231,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                         break;
                 }
 #else
-                // TODO: test iOS case
                 NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this device. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
                 UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:restorePurchaseButtonTitle, nil];
-                BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+                BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
                 alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
                     switch (buttonIndex) {
                         case 1: // restore purchase
@@ -260,7 +258,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             // TODO: test iOS case
             NSString* informativeText = NSLocalizedString(@"This feature requires an in-app purchase but the App Store could not be contacted at this time.", @"Purchase Alert");
             UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:nil, nil];
-            BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+            BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
             alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
                 completionHandler(NO);
             };
@@ -408,7 +406,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription] :
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
                     UIAlertView* alert = [[UIAlertView alloc] initWithTitle:alertMessage message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles: nil];
-                    BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+                    BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
                     alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
                         runCompletionBlock(productID,NO);
                     };
@@ -452,7 +450,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 #else
         NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
         UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonText otherButtonTitles:retryButtonText, nil];
-        BSAlertViewBlockDelegate* alertDelegate = [[BSAlertViewBlockDelegate alloc] initWithAlertView:alert];
+        BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
         alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
             switch (buttonIndex) {
                 case 1: // retry

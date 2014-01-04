@@ -29,7 +29,7 @@
 
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
-@interface BSSpeechTimerViewControllerIOS ()<UIAccelerometerDelegate>
+@interface BSSpeechTimerViewControllerIOS ()
 
 @property (nonatomic,strong) UIFont* timerControlFont;
 
@@ -170,11 +170,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
--(void) showAdView:(BOOL) show animated:(BOOL) animated
-{
-    // subclasses should override this.
-    BSDebugLog(@"show: %d",show);
-}
 
 
 #pragma mark Factories
@@ -500,12 +495,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 }
 
 
--(void)viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
-    BSDebugLog(@"View appear animated: %d",animated);
-    [BSAdvertisingManager defaultInstance].delegate = self;
-}
 
 
 - (void)didReceiveMemoryWarning
@@ -1015,7 +1004,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     
     BSAdvertisingManager* adMgr = [BSAdvertisingManager defaultInstance];
     if(adMgr.delegate == self) {
-        [adMgr showAdvertisement:NO animated:NO];
+        [adMgr showAdvertisement:NO animated:YES];
     }
 }
 
@@ -1046,6 +1035,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 #pragma mark UIViewControllerRestoration
 
 #pragma mark BSAdvertisingManagerDelegate
+
+-(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr
+{
+    return self.speechTimerLogic.timerStarted;
+}
+
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) bannerView animated:(BOOL) animated
 {

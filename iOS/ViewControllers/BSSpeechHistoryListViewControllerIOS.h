@@ -7,12 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BSBannerHostingTableViewController.h"
 
 // ---
 @class BSSpeechHistoryLogic;
 // ---
 
-@interface BSSpeechHistoryListViewControllerIOS : UITableViewController
+@interface BSSpeechHistoryListViewControllerIOS : BSBannerHostingTableViewController
 
 
 @property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;

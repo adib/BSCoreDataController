@@ -118,11 +118,12 @@
     }
 }
 
-
--(void)viewDidLoad
+-(void)viewWillAppear:(BOOL)animated
 {
-    [super viewDidLoad];
+    [super viewWillAppear:animated];
+    [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
+
 
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -172,14 +173,14 @@
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
 
 {
-    // TODO: show advertisement only if timer is started.
-    
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
     UITabBarController* tabBarController = self.tabBarController;
     UIView* view = tabBarController.view;
     CGRect viewBounds = view.bounds;
+    
     CGRect adViewFinalFrame;
-    // Match the tab bar height. Reference: http://ivomynttinen.com/blog/the-ios-7-design-cheat-sheet/
-    adViewFinalFrame.size.height = 49;
+    adViewFinalFrame.size.height = [layoutMetrics[@"adViewHeightMetric"] floatValue];
     adViewFinalFrame.size.width = viewBounds.size.width;
     adViewFinalFrame.origin.x = viewBounds.origin.x;
     adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height - adViewFinalFrame.size.height;
@@ -197,14 +198,17 @@
     };
     
     void(^completeSetup)()  = ^{
-        // TODO: setup constraints.
+        NSMutableArray* layoutConstraints = [NSMutableArray new];
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView);
+        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[adView(adViewHeightMetric)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:layoutConstraints];
+        self.adViewLayoutConstraints = layoutConstraints;
     };
     
     if (animated) {
         positionInitialLocation();
-        // TODO: get this from UI Parameters
-        float animationDuration = 1;
-        [UIView animateWithDuration:animationDuration animations:^{
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
             positionFinalLocation();
         } completion:^(BOOL finished) {
             completeSetup();
@@ -216,10 +220,42 @@
     return YES;
 }
 
--(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) bannerView animated:(BOOL) animated
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) adView animated:(BOOL) animated
 {
-    // TODO
-    return NO;
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UIView* view = adView.superview;
+    if (!view) {
+        return NO;
+    }
+    
+    CGRect viewBounds = view.bounds;
+    CGRect adViewFinalFrame = adView.frame;
+    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
+    
+    void(^positionFinalLocation)() = ^{
+        adView.frame = adViewFinalFrame;
+    };
+    
+    void(^completeSetup)()  = ^{
+        [adView removeFromSuperview];
+        self.adViewLayoutConstraints = nil;
+    };
+
+    NSArray* layoutConstraints = self.adViewLayoutConstraints;
+    if (layoutConstraints) {
+        [view removeConstraints:self.adViewLayoutConstraints];
+    }
+    if (animated) {
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
+            positionFinalLocation();
+        } completion:^(BOOL finished) {
+            completeSetup();
+        }];
+    } else {
+        positionFinalLocation();
+        completeSetup();
+    }
+    return YES;
 }
 
 @end

@@ -10,15 +10,19 @@
 #import "FoundationAdditions.h"
 #import "BSTimeIntervalView.h"
 
+#import "BSAdvertisingManager.h"
+
 #import "UIExtras.h"
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewController_Pad.h"
+#import "BSSpeechTimerViewControllerIOS_Private.h"
 
 #import "BSSpeechHistoryListViewController_Pad.h"
 #import "BSSpeechConfigViewController_Pad.h"
 #import "BSSettingsViewController_Pad.h"
+
 
 
 @interface BSSpeechTimerViewController_Pad ()<UIPopoverControllerDelegate>
@@ -217,18 +221,12 @@
     }
 }
 
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-	// Do any additional setup after loading the view.
-}
 
-- (void)didReceiveMemoryWarning
+-(void)viewWillAppear:(BOOL)animated
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+    [super viewWillAppear:animated];
+    [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
-
 
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
@@ -250,48 +248,10 @@
 {
     [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
     [self setNeedsStatusBarAppearanceUpdate];
-    if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
-    } else {
-    }
 }
 
 #pragma mark Properties
 
-/*
-@synthesize speechHistoryListViewController = _speechHistoryListViewController;
-
--(UIViewController *)speechHistoryListViewController
-{
-    if (!_speechHistoryListViewController) {
-        UIViewController* ctrl = [BSSpeechHistoryListViewController_Pad new];
-        _speechHistoryListViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
-    }
-    return _speechHistoryListViewController;
-}
-
-@synthesize speechConfigViewController = _speechConfigViewController;
-
--(UIViewController *)speechConfigViewController
-{
-    if (!_speechConfigViewController) {
-        UIViewController* ctrl = [BSSpeechConfigViewController_Pad new];
-        _speechConfigViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
-    }
-    return _speechConfigViewController;
-}
-
-@synthesize settingsViewController = _settingsViewController;
-
--(UIViewController *)settingsViewController
-{
-    if (!_settingsViewController) {
-        UIViewController* ctrl = [BSSettingsViewController_Pad new];
-        _settingsViewController = [[UINavigationController alloc] initWithRootViewController:ctrl];
-    }
-    return _settingsViewController;
-}
-
- */
 
 #pragma mark UIPopoverControllerDelegate
 

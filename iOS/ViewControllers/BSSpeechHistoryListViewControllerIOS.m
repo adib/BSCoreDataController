@@ -14,7 +14,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechTimerDataController.h"
-
+#import "BSAdvertisingManager.h"
 
 enum {
     BSSpeechHistoryListViewControllerViewTagNone,
@@ -293,5 +293,6 @@ enum {
 {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
+
 
 @end

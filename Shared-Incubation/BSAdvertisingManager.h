@@ -20,6 +20,8 @@
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) bannerView animated:(BOOL) animated;
 
+@optional;
+-(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr;
 
 @end
 
@@ -37,6 +39,9 @@
 -(void) stopAdvertising;
 
 -(BOOL) showAdvertisement:(BOOL) show animated:(BOOL) animated;
+
+-(void)setDelegate:(id<BSAdvertisingManagerDelegate>)delegate animated:(BOOL) animated;
+
 @end
 
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSAdvertisingManager)

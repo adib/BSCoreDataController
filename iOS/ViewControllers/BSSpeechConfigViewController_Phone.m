@@ -6,6 +6,7 @@
 //
 //
 
+#import "FoundationAdditions.h"
 #import "BSSpeechConfigViewController_Phone.h"
 
 @interface BSSpeechConfigViewController_Phone ()
@@ -14,16 +15,13 @@
 
 @implementation BSSpeechConfigViewController_Phone
 
-- (void)viewDidLoad
+-(void)viewWillAppear:(BOOL)animated
 {
-    [super viewDidLoad];
-	// Do any additional setup after loading the view.
+    [super viewWillAppear:animated];
+    BSDebugLog(@"View appear animated: %d",animated);
+    // the iPad versions doesn't show ads since it is not tab bar based.
+    [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
 
 @end

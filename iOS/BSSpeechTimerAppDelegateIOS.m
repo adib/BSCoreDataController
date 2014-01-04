@@ -392,6 +392,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
+            // TODO: do a feature check before starting advertising
+            [[BSAdvertisingManager defaultInstance] startAdvertising];
         } else {
             UIApplication* app = [UIApplication sharedApplication];
             [app ignoreSnapshotOnNextApplicationLaunch];

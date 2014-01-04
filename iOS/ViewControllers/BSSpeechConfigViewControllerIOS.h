@@ -7,10 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BSBannerHostingTableViewController.h"
 // ---
 @class BSSpeechConfigLogic;
 //---
-@interface BSSpeechConfigViewControllerIOS : UITableViewController
+@interface BSSpeechConfigViewControllerIOS : BSBannerHostingTableViewController
 
 @property (nonatomic,strong) NSMutableArray* speechTypes;
 

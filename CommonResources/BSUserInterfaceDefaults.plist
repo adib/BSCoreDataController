@@ -58,5 +58,9 @@
 	<integer>5</integer>
 	<key>timerFlagAlphaValue</key>
 	<real>0.75</real>
+	<key>adViewHeightMetric</key>
+	<integer>50</integer>
+	<key>adViewAnimationInterval</key>
+	<real>0.5</real>
 </dict>
 </plist>

@@ -208,6 +208,7 @@
 		C0C7B4551787B4CE0077043B /* KSExtensibleManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C7B4511787B2300077043B /* KSExtensibleManagedObject.m */; };
 		C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0C7B4561787B66D0077043B /* CoreData.framework */; };
 		C0CB7D8D17C9237A00697001 /* libTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0CB7D8A17C9201700697001 /* libTemplateEngine.a */; };
+		C0D08DB01877E82300EDEAE1 /* BSBannerHostingTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */; };
 		C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
 		C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
 		C0D3EE81178AE69E00F591F6 /* BSSpeechType.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE7E178AE69E00F591F6 /* BSSpeechType.m */; };
@@ -544,6 +545,8 @@
 		C0C7B4511787B2300077043B /* KSExtensibleManagedObject.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = KSExtensibleManagedObject.m; sourceTree = "<group>"; };
 		C0C7B4521787B2300077043B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
 		C0C7B4561787B66D0077043B /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreData.framework; sourceTree = DEVELOPER_DIR; };
+		C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSBannerHostingTableViewController.h; sourceTree = "<group>"; };
+		C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSBannerHostingTableViewController.m; sourceTree = "<group>"; };
 		C0D3EE7A178ADDFD00F591F6 /* Preload.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Preload.plist; sourceTree = "<group>"; };
 		C0D3EE7D178ADE9700F591F6 /* update_mo.command */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = update_mo.command; sourceTree = "<group>"; };
 		C0D3EE7E178AE69E00F591F6 /* BSSpeechType.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechType.m; sourceTree = "<group>"; };
@@ -1036,6 +1039,8 @@
 				C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */,
 				C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */,
 				C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */,
+				C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */,
+				C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -1620,6 +1625,7 @@
 				C0B903DD1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m in Sources */,
 				C0379B4A17973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m in Sources */,
 				C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */,
+				C0D08DB01877E82300EDEAE1 /* BSBannerHostingTableViewController.m in Sources */,
 				C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */,
 				C0FE9C5C1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C0FE9C621788055300834A15 /* _BSSpeechType.m in Sources */,

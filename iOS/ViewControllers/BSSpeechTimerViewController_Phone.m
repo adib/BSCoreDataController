@@ -23,8 +23,41 @@
 @end
 
 
-@implementation BSSpeechTimerViewController_Phone
+@implementation BSSpeechTimerViewController_Phone {
+    UIInterfaceOrientation _lastInterfaceOrientation;
+}
 
+-(void) layoutForInterfaceOrientation:(UIInterfaceOrientation) toInterfaceOrientation fromInterfaceOrientation:(UIInterfaceOrientation) currentInterfaceOrientation
+{
+    UIView* view = self.view;
+    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+        // from portrait to landscape
+        [view removeConstraints:self.portraitSpecificLayoutConstraints];
+        [view addConstraints:self.landscapeSpecificLayoutConstraints];
+        self.edgesForExtendedLayout = UIRectEdgeAll;
+        [self.tabBarController.tabBar setHidden:YES];
+    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
+        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
+        [view addConstraints:self.portraitSpecificLayoutConstraints];
+        self.edgesForExtendedLayout = UIRectEdgeNone;
+        [self.tabBarController.tabBar setHidden:NO];
+    }
+}
+
+-(void) setupControlsForInterfaceOrientation:(UIInterfaceOrientation) interfaceOrientation
+{
+    if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
+        self.startButton.alpha = 0;
+        self.stopButton.alpha = 0;
+        self.speechTypeSelectionButton.alpha = 0;
+        self.flagTriggerButton.alpha = 0;
+    } else {
+        self.startButton.alpha = 1;
+        self.stopButton.alpha = 1;
+        self.speechTypeSelectionButton.alpha = 1;
+        self.flagTriggerButton.alpha = 1;
+    }
+}
 
 #pragma mark UIViewController
 
@@ -106,7 +139,8 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     
-    if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
+    UIInterfaceOrientation interfaceOrientation = [UIApplication sharedApplication].statusBarOrientation;
+    if (UIInterfaceOrientationIsPortrait(interfaceOrientation)) {
         [view addConstraints:portraitSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:NO];
@@ -116,33 +150,29 @@
         self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:YES];
     }
+    _lastInterfaceOrientation = interfaceOrientation;
 }
+
 
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    UIInterfaceOrientation interfaceOrientation = self.interfaceOrientation;
+    if (interfaceOrientation != _lastInterfaceOrientation) {
+        [self setupControlsForInterfaceOrientation:interfaceOrientation];
+        [self layoutForInterfaceOrientation:interfaceOrientation fromInterfaceOrientation:_lastInterfaceOrientation];
+    }
+    _lastInterfaceOrientation = interfaceOrientation;
+    
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
-
 
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
     UIInterfaceOrientation currentInterfaceOrientation = self.interfaceOrientation;
-    UIView* view = self.view;
-    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
-        // from portrait to landscape
-        [view removeConstraints:self.portraitSpecificLayoutConstraints];
-        [view addConstraints:self.landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeAll;
-        [self.tabBarController.tabBar setHidden:YES];
-    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
-        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
-        [view addConstraints:self.portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeNone;
-        [self.tabBarController.tabBar setHidden:NO];
-    }
+    [self layoutForInterfaceOrientation:toInterfaceOrientation fromInterfaceOrientation:currentInterfaceOrientation];
     
 }
 
@@ -150,17 +180,7 @@
 {
     [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
     [self setNeedsStatusBarAppearanceUpdate];
-    if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
-        self.startButton.alpha = 0;
-        self.stopButton.alpha = 0;
-        self.speechTypeSelectionButton.alpha = 0;
-        self.flagTriggerButton.alpha = 0;
-    } else {
-        self.startButton.alpha = 1;
-        self.stopButton.alpha = 1;
-        self.speechTypeSelectionButton.alpha = 1;
-        self.flagTriggerButton.alpha = 1;
-    }
+    [self setupControlsForInterfaceOrientation:interfaceOrientation];
 }
 
 -(BOOL)prefersStatusBarHidden

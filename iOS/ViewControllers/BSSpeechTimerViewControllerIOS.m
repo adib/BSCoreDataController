@@ -989,10 +989,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [self selectSpeechType:sender];
         return;
     }
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
-        // TODO: display advertisement only if feature not valid.
-        [[BSAdvertisingManager defaultInstance] showAdvertisement:YES animated:YES];
-    }];
 }
 
 
@@ -1002,10 +998,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [self selectSpeechType:sender];
     }
     
-    BSAdvertisingManager* adMgr = [BSAdvertisingManager defaultInstance];
-    if(adMgr.delegate == self) {
-        [adMgr showAdvertisement:NO animated:YES];
-    }
 }
 
 
@@ -1035,12 +1027,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 #pragma mark UIViewControllerRestoration
 
 #pragma mark BSAdvertisingManagerDelegate
-
--(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr
-{
-    return self.speechTimerLogic.timerStarted;
-}
-
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) bannerView animated:(BOOL) animated
 {

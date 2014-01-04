@@ -12,6 +12,8 @@
 #import "BSSpeechTimerViewControllerIOS_Private.h"
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechConfigLogic.h"
+#import "BSSpeechTimerLogic.h"
+#import "BSFeatureManager.h"
 
 @interface BSSpeechTimerViewController_Phone ()
 
@@ -56,6 +58,25 @@
         self.stopButton.alpha = 1;
         self.speechTypeSelectionButton.alpha = 1;
         self.flagTriggerButton.alpha = 1;
+    }
+}
+
+#pragma mark BSSpeechTimerViewControllerIOS
+
+-(void) greenButtonPressed:(id) sender
+{
+    [super greenButtonPressed:sender];
+    // there's no need to do a feature check since the advertising manager will not display ads if not running (hence feature check was done to start the advertising manager).
+    [[BSAdvertisingManager defaultInstance] showAdvertisement:YES animated:YES];
+}
+
+
+-(void) redButtonPressed:(id) sender
+{
+    [super redButtonPressed:sender];
+    BSAdvertisingManager* adMgr = [BSAdvertisingManager defaultInstance];
+    if(adMgr.delegate == self) {
+        [adMgr showAdvertisement:NO animated:YES];
     }
 }
 
@@ -188,7 +209,12 @@
     return UIInterfaceOrientationIsLandscape(self.interfaceOrientation);
 }
 
-#pragma mark BSAdvertisingManager
+#pragma mark BSAdvertisingManagerDelegate
+
+-(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr
+{
+    return self.speechTimerLogic.timerStarted;
+}
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
 
@@ -263,7 +289,7 @@
 
     NSArray* layoutConstraints = self.adViewLayoutConstraints;
     if (layoutConstraints) {
-        [view removeConstraints:self.adViewLayoutConstraints];
+        [view removeConstraints:layoutConstraints];
     }
     if (animated) {
         [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{

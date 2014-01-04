@@ -29,15 +29,12 @@
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
-/*
-@property (nonatomic,strong,readonly) UIViewController* speechHistoryListViewController;
-
-@property (nonatomic,strong,readonly) UIViewController* speechConfigViewController;
-@property (nonatomic,strong,readonly) UIViewController* settingsViewController;
-*/
 @property (nonatomic,strong) UIPopoverController* activePopoverController;
 
 @property (nonatomic,strong) UIPopoverController* selectSpeechTypePopover;
+
+@property (nonatomic,strong) NSArray* adViewLayoutConstraints;
+
 @end
 
 @implementation BSSpeechTimerViewController_Pad
@@ -120,7 +117,6 @@
     [view addSubview:settingsButton];
     
     self.edgesForExtendedLayout = UIRectEdgeNone;
-
     NSDictionary* layoutMetrics = [params layoutMetrics];
     
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
@@ -163,7 +159,6 @@
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
-    //[view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
 
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:speechHistoryListButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:speechHistoryListButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
@@ -200,7 +195,6 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
 
-    
     
     if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
         [view addConstraints:portraitSpecificLayoutConstraints];
@@ -251,6 +245,110 @@
 }
 
 #pragma mark Properties
+
+
+
+#pragma mark BSAdvertisingManagerDelegate
+
+-(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr
+{
+    return YES;
+}
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
+
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
+    UIView* view = self.view;
+    UIView* timeIntervalView = self.timeIntervalView;
+    UIView* timerProgressView = self.timerProgressView;
+
+    CGRect timeIntervalViewFrame = timeIntervalView.frame;
+    CGRect timerProgressViewFrame = timerProgressView.frame;
+    
+    CGRect adViewFinalFrame;
+    adViewFinalFrame.size.height = [layoutMetrics[@"adViewHeightMetric"] floatValue];
+    adViewFinalFrame.size.width = timeIntervalViewFrame.size.width;
+    adViewFinalFrame.origin.x = timeIntervalViewFrame.origin.x;
+    adViewFinalFrame.origin.y = timeIntervalViewFrame.origin.y + timeIntervalViewFrame.size.height - adViewFinalFrame.size.height-timerProgressViewFrame.size.height;
+    
+    [view insertSubview:adView aboveSubview:timeIntervalView];
+    void(^positionInitialLocation)() =  ^{
+        CGRect adViewInitialFrame = adViewFinalFrame;
+        // place off-screen just below the tab bar
+        adViewInitialFrame.origin.x = adViewInitialFrame.origin.x + adViewFinalFrame.size.width;
+        adView.frame = adViewInitialFrame;
+    };
+    
+    void(^positionFinalLocation)() = ^{
+        adView.frame = adViewFinalFrame;
+    };
+    
+    void(^completeSetup)()  = ^{
+        adView.translatesAutoresizingMaskIntoConstraints = NO;
+        NSMutableArray* layoutConstraints = [NSMutableArray new];
+        //NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView,timeIntervalView);
+        [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeLeft relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeLeft multiplier:1 constant:0]];
+        [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeRight relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeRight multiplier:1 constant:0]];
+        [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:timerProgressView attribute:NSLayoutAttributeTop multiplier:1 constant:-timerProgressViewFrame.size.height]];
+        [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:adViewFinalFrame.size.height]];
+
+        [view addConstraints:layoutConstraints];
+        self.adViewLayoutConstraints = layoutConstraints;
+    };
+    
+    if (animated) {
+        positionInitialLocation();
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
+            positionFinalLocation();
+        } completion:^(BOOL finished) {
+            completeSetup();
+        }];
+    } else {
+        positionFinalLocation();
+        completeSetup();
+    }
+    return YES;
+}
+
+-(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) adView animated:(BOOL) animated
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UIView* view = adView.superview;
+    if (!view) {
+        return NO;
+    }
+    
+    CGRect viewBounds = view.bounds;
+    CGRect adViewFinalFrame = adView.frame;
+    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
+    
+    void(^positionFinalLocation)() = ^{
+        adView.frame = adViewFinalFrame;
+    };
+    
+    void(^completeSetup)()  = ^{
+        [adView removeFromSuperview];
+        self.adViewLayoutConstraints = nil;
+    };
+    
+    NSArray* layoutConstraints = self.adViewLayoutConstraints;
+    if (layoutConstraints) {
+        [view removeConstraints:layoutConstraints];
+    }
+    if (animated) {
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
+            positionFinalLocation();
+        } completion:^(BOOL finished) {
+            completeSetup();
+        }];
+    } else {
+        positionFinalLocation();
+        completeSetup();
+    }
+    return YES;
+}
 
 
 #pragma mark UIPopoverControllerDelegate

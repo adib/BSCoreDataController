@@ -18,16 +18,14 @@
 
 @interface BSTimeIntervalView ()
 
-@property (nonatomic,strong) NSDictionary* measuredAttributes;
-
-@property (nonatomic,strong) NSDictionary* measuredAttributesSmall;
-
 @end
 
 @implementation BSTimeIntervalView
 {
 	CGSize	_digitSize;
     CGRect _lastMeasuredBounds;
+    NSDictionary* _measuredAttributes;
+    NSDictionary* _measuredAttributesSmall;
 }
 
 
@@ -49,7 +47,10 @@
 #endif
 	CGRect myBounds = self.bounds;
     
-    if (!self.measuredAttributes || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+    int hrs=0,mins=0;
+    float secs=0;
+	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
+    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
         if (!self.displayFont) {
 #if TARGET_OS_IPHONE
             self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
@@ -64,7 +65,8 @@
 #endif
         
         NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
-        CGFloat fontSize = myBounds.size.height;
+        NSMutableDictionary* measuredAttributesSmall = nil;
+        int fontSize = ceilf(myBounds.size.height); // we only use integral font sizes here.
         CGSize standardSize;
         do {
 #if TARGET_OS_IPHONE
@@ -73,10 +75,37 @@
             measuredAttributes[NSFontAttributeName] = [NSFont fontWithDescriptor:[baseFont fontDescriptor] size:fontSize];
 
 #endif
-            standardSize = [@"00:0000" sizeWithAttributes:measuredAttributes];
+            measuredAttributesSmall[NSFontAttributeName] = measuredAttributes[NSFontAttributeName];
+            
+            standardSize = [@"00:00" sizeWithAttributes:measuredAttributes];
+            if (hrs != 0) {
+                const CGFloat smallDigitsFactor = 0.8f;
+                if (!measuredAttributesSmall) {
+                    measuredAttributesSmall = [NSMutableDictionary new];
+                }
+#if TARGET_OS_IPHONE
+                UIFont* font = measuredAttributes[NSFontAttributeName];
+#else
+                NSFont* font = measuredAttributes[NSFontAttributeName];
+#endif
+                CGFloat fontSize = font.pointSize;
+                CGFloat smallFontSize = floorf(fontSize * smallDigitsFactor);
+#if TARGET_OS_IPHONE
+                measuredAttributesSmall[NSFontAttributeName] = [font fontWithSize:smallFontSize];
+#else
+                measuredAttributesSmall[NSFontAttributeName] = [NSFont fontWithDescriptor:font.fontDescriptor size:smallFontSize];
+#endif
+                CGSize smallSize = [@"00" sizeWithAttributes:measuredAttributesSmall];
+                CGSize totalSize;
+                totalSize.height = MAX(standardSize.height, smallSize.height);
+                totalSize.width = standardSize.width + smallSize.width;
+                standardSize = totalSize;
+            }
+            
             fontSize--;
         } while(fontSize > 0 && (standardSize.width >= myBounds.size.width || standardSize.height >= myBounds.size.height));
-        self.measuredAttributes = measuredAttributes;
+        _measuredAttributes = measuredAttributes;
+        _measuredAttributesSmall = measuredAttributesSmall;
         
         // calculate digit size
         _digitSize = CGSizeZero;
@@ -102,7 +131,7 @@
         _lastMeasuredBounds = myBounds;
     }
 	
-    NSDictionary* measuredAttributes = self.measuredAttributes;
+    NSDictionary* measuredAttributes = _measuredAttributes;
     NSString* timeSeparator = self.timeSeparator;
     
 #if TARGET_OS_IPHONE
@@ -115,13 +144,8 @@
         [backgroundColor setFill];
         CGContextFillRect(context, myBounds);
     }
-    
     CGSize separatorSize = [timeSeparator sizeWithAttributes:measuredAttributes];
 	
-	int hrs=0,mins=0;
-    float secs=0;
-	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
-    // [textColor setFill];
 	if (hrs == 0) {
 		NSString* minutes = [NSString stringWithFormat:@"%02d",mins];
 		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];
@@ -146,14 +170,12 @@
 		curRect.size = partSize;
         [seconds drawInRect:curRect withAttributes:measuredAttributes];
 	} else {
-		
-		// TODO
 		NSString* hours   = [NSString stringWithFormat:@"%02d",hrs];
 		NSString* minutes = [NSString stringWithFormat:@"%02d",mins];
-		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)secs];
+		NSString* seconds = [NSString stringWithFormat:@"%02d",(int)roundf(secs)];
 		CGSize partSize = CGSizeMake(_digitSize.width * 2,_digitSize.height);
 		
-        NSDictionary* measuredAttributesSmall = self.measuredAttributesSmall;
+        NSDictionary* measuredAttributesSmall = _measuredAttributesSmall;
         CGSize secondsSize = [seconds sizeWithAttributes:measuredAttributesSmall];
 
 		CGRect curRect;
@@ -195,7 +217,6 @@
 {
 }
 
-
 -(void)setSeparatorDisplayed:(BOOL)separatorDisplayed
 {
     if (_separatorDisplayed != separatorDisplayed) {
@@ -227,41 +248,6 @@
 }
 
 @synthesize timeSeparator = _timeSeparator;
-
-
--(void)setMeasuredAttributes:(NSDictionary *)measuredAttributes
-{
-    if (_measuredAttributes != measuredAttributes) {
-        _measuredAttributesSmall = nil;
-        _measuredAttributes = measuredAttributes;
-    }
-}
-
-
--(NSDictionary *)measuredAttributesSmall
-{
-    if (!_measuredAttributesSmall) {
-        const CGFloat smallDigitsFactor = 0.8f;
-
-        NSMutableDictionary* attr = [self.measuredAttributes mutableCopy];
-#if TARGET_OS_IPHONE
-        UIFont* font = attr[NSFontAttributeName];
-#else
-        NSFont* font = attr[NSFontAttributeName];
-#endif
-        CGFloat fontSize = font.pointSize;
-        CGFloat smallFontSize = floorf(fontSize * smallDigitsFactor);
-#if TARGET_OS_IPHONE
-        attr[NSFontAttributeName] = [font fontWithSize:smallFontSize];
-#else
-        attr[NSFontAttributeName] = [NSFont fontWithDescriptor:font.fontDescriptor size:smallFontSize];
-#endif
-        _measuredAttributesSmall = attr;
-    }
-    return _measuredAttributesSmall;
-}
-
-
 
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
 -(BOOL)isFlipped

@@ -14,9 +14,9 @@
 @interface BSBannerHostingTableViewController ()
 
 @property (nonatomic,strong) NSArray* bannerModeLayoutConstraints;
-@property (nonatomic) UIEdgeInsets normalTableViewInset;
 @property (nonatomic,weak) NSLayoutConstraint* adViewBottomConstraint;
-
+@property (nonatomic) UIEdgeInsets normalTableViewInset;
+@property (nonatomic,weak) UIView* adView;
 @end
 
 @implementation BSBannerHostingTableViewController {
@@ -51,16 +51,22 @@
     self.view = view;
 }
 
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-	// Do any additional setup after loading the view.
-}
 
-- (void)didReceiveMemoryWarning
+- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
+    UIView* adView = self.adView;
+    if (adView) {
+        CGRect adViewFrame = adView.frame;
+        NSLayoutConstraint* adViewBottomConstraint = self.adViewBottomConstraint;
+        if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
+            // apparently when landscape the iAd view halved itself and leave an empty hole.
+            adViewBottomConstraint.constant = ceilf(adViewFrame.size.height / 2);
+        } else {
+            adViewBottomConstraint.constant = 0;
+        }
+        [adView.superview layoutIfNeeded];
+    }
 }
 
 
@@ -100,61 +106,51 @@
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
+    CGFloat adViewHeightMetric = [layoutMetrics[@"adViewHeightMetric"] floatValue];
     
     UITableView* tableView = self.tableView;
     UIView* view = self.view;
-    CGRect viewBounds = view.bounds;
+    id<UILayoutSupport> bottomLayoutGuide = self.bottomLayoutGuide;
 
     [view insertSubview:adView aboveSubview:tableView];
-    UIEdgeInsets tableViewInset = tableView.contentInset;
+    
+    adView.translatesAutoresizingMaskIntoConstraints = NO;
+    NSMutableArray* layoutConstraints = [NSMutableArray new];
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView,tableView);
+    [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:adViewHeightMetric]];
+    NSLayoutConstraint* adViewBottomConstraint = [NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:bottomLayoutGuide attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+    [layoutConstraints addObject:adViewBottomConstraint];
+    [view addConstraints:layoutConstraints];
+    self.bannerModeLayoutConstraints = layoutConstraints;
+    self.adViewBottomConstraint = adViewBottomConstraint;
 
-    [adView sizeToFit];
-    CGRect adViewFinalFrame = adView.frame;
-    adViewFinalFrame.size.width = viewBounds.size.width;
-    adViewFinalFrame.origin.x = viewBounds.origin.x;
-    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height - adViewFinalFrame.size.height - tableViewInset.bottom;
-
-    CGRect tableViewFinalFrame = tableView.frame;
-    tableViewFinalFrame.size.height = viewBounds.size.height - adViewFinalFrame.size.height;
+    BSDebugLog(@"Added constraints: %@",layoutConstraints);
     
     void(^positionInitialLocation)() =  ^{
-        CGRect adViewInitialFrame = adViewFinalFrame;
-        adViewInitialFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
-        adView.frame = adViewInitialFrame;
+        adViewBottomConstraint.constant = [bottomLayoutGuide length];
+        [view layoutIfNeeded];
     };
     
     void(^positionFinalLocation)() = ^{
-        adView.frame = adViewFinalFrame;
-        tableView.frame = tableViewFinalFrame;
-        BSDebugLog(@"final frame. adView: %@ tableView: %@",NSStringFromCGRect(adViewFinalFrame),NSStringFromCGRect(tableViewFinalFrame));
+        adViewBottomConstraint.constant = 0;
+        [view layoutIfNeeded];
     };
     
     void(^completeSetup)(BOOL)  = ^(BOOL finished){
+        UIEdgeInsets oldInset = tableView.contentInset;
+        self.normalTableViewInset = oldInset;
         if (finished) {
-            NSMutableArray* layoutConstraints = [NSMutableArray new];
-            NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView,tableView);
-            [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-            NSLayoutConstraint* adViewBottomConstraint = [NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:tableViewInset.bottom];
-            [layoutConstraints addObject:adViewBottomConstraint];
-            self.adViewBottomConstraint = adViewBottomConstraint;
-            
-            [view addConstraints:layoutConstraints];
-            self.bannerModeLayoutConstraints = layoutConstraints;
-            UIEdgeInsets tableViewNewInset = tableViewInset;
-            tableViewNewInset.bottom -= adViewFinalFrame.size.height;
+            UIEdgeInsets tableViewNewInset = oldInset;
+            tableViewNewInset.bottom = [bottomLayoutGuide length] + adViewHeightMetric;
             tableView.contentInset = tableViewNewInset;
-            BSDebugLog(@"Added constraints: %@",layoutConstraints);
         }
-        self.normalTableViewInset = tableViewInset;
+        self.adView = adView;
     };
     
     if (animated) {
         positionInitialLocation();
-        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
-            positionFinalLocation();
-        } completion:^(BOOL finished) {
-            completeSetup(finished);
-        }];
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:positionFinalLocation completion:completeSetup];
     } else {
         positionFinalLocation();
         completeSetup(YES);
@@ -170,38 +166,31 @@
         return NO;
     }
     UITableView* tableView = self.tableView;
-    CGRect viewBounds = view.bounds;
-    
-    CGRect adViewFinalFrame = adView.frame;
-    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
-    
-    CGRect tableViewFinalFrame = tableView.frame;
-    tableViewFinalFrame.size.height = viewBounds.size.height;
-    
+    id<UILayoutSupport> bottomLayoutGuide = self.bottomLayoutGuide;
+
     void(^positionFinalLocation)() = ^{
-        adView.frame = adViewFinalFrame;
-        tableView.frame = tableViewFinalFrame;
+        self.adViewBottomConstraint.constant = [bottomLayoutGuide length];
+        [view layoutIfNeeded];
     };
     
-    void(^completeSetup)()  = ^{
+    void(^completeSetup)(BOOL)  = ^(BOOL finished){
+        UIEdgeInsets tableViewInsets = self.normalTableViewInset;
+        tableViewInsets.bottom = [bottomLayoutGuide length];
+        tableView.contentInset = tableViewInsets;
+        
+        NSArray* layoutConstraints = self.bannerModeLayoutConstraints;
+        if (layoutConstraints) {
+            [view removeConstraints:layoutConstraints];
+            self.bannerModeLayoutConstraints = nil;
+        }
         [adView removeFromSuperview];
-        self.bannerModeLayoutConstraints = nil;
-        tableView.contentInset = self.normalTableViewInset;
     };
     
-    NSArray* layoutConstraints = self.bannerModeLayoutConstraints;
-    if (layoutConstraints) {
-        [view removeConstraints:layoutConstraints];
-    }
     if (animated) {
-        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
-            positionFinalLocation();
-        } completion:^(BOOL finished) {
-            completeSetup();
-        }];
+        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:positionFinalLocation completion:completeSetup];
     } else {
         positionFinalLocation();
-        completeSetup();
+        completeSetup(YES);
     }
     return YES;
 }

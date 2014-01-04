@@ -25,6 +25,15 @@
 
 @implementation BSUserInterfaceDefaults
 
+#pragma mark Notification Handlers
+
+#if TARGET_OS_IPHONE
+-(void) applicationDidReceiveMemoryWarning:(NSNotification*) notification
+{
+    _layoutMetrics = nil;
+    _parameterValues = nil;
+}
+#endif // TARGET_OS_IPHONE
 
 #pragma mark Property Access
 
@@ -113,16 +122,25 @@
     return _layoutMetrics;
 }
 
-
-
 #pragma mark NSObject
 
 -(id)init
 {
-    if((self = [super init])) {
-        
+    if (self = [super init]) {
+#if TARGET_OS_IPHONE
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(applicationDidReceiveMemoryWarning:) name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
+#endif //TARGET_OS_IPHONE
     }
     return self;
+}
+
+
+-(void)dealloc
+{
+#if TARGET_OS_IPHONE
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+#endif // TARGET_OS_IPHONE
 }
 
 @end

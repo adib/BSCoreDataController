@@ -11,6 +11,7 @@
 #import "BSSettingsViewControllerIOS.h"
 #import "SpeechTimerConstants.h"
 #import "BSFeatureManager.h"
+#import "BSAdvertisingManager.h"
 
 enum {
     BSSettingsViewControllerSectionAlert,
@@ -330,6 +331,9 @@ enum {
                         [Flurry endTimedEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID, BSAnalyticsParameterFeatureValidated: @(featureValid)}];
                         self.proUpgradeDone = featureValid;
                         [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+                        if (featureValid) {
+                            [[BSAdvertisingManager defaultInstance] stopAdvertising];
+                        }
                     }];
                     break;
             }

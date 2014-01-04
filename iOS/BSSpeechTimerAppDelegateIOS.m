@@ -392,8 +392,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
-            // TODO: do a feature check before starting advertising
-            [[BSAdvertisingManager defaultInstance] startAdvertising];
         } else {
             UIApplication* app = [UIApplication sharedApplication];
             [app ignoreSnapshotOnNextApplicationLaunch];
@@ -410,9 +408,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
     
-    
-    // TODO: do a feature check first before starting advertisements. and add notification handler to stop advertising when feature is activated.
-    [[BSAdvertisingManager defaultInstance] startAdvertising];
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+        BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
+        if (featureValid) {
+            [mgr stopAdvertising];
+        } else {
+            [mgr startAdvertising];
+        }
+    }];
 
     return YES;
 }

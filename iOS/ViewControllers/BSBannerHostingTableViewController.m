@@ -38,7 +38,6 @@
     UIView* view = [[UIView alloc] initWithFrame:rect];
     view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     view.translatesAutoresizingMaskIntoConstraints = YES;
-    view.backgroundColor = [UIColor blueColor];
     UITableView* tableView = self.tableView;
     tableView.frame = rect;
     [view addSubview:tableView];

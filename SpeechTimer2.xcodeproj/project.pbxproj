@@ -225,6 +225,7 @@
 		C0E16950183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
 		C0E16951183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
 		C0E16952183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
+		C0E84517187926000021E821 /* UIImage+ImageEffects.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E84516187926000021E821 /* UIImage+ImageEffects.m */; };
 		C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
@@ -561,6 +562,8 @@
 		C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/usr/lib/libicucore.dylib; sourceTree = DEVELOPER_DIR; };
 		C0E1694E183E457300021E9F /* BSCoreDataController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSCoreDataController.h; path = BSCoreDataController/BSCoreDataController.h; sourceTree = "<group>"; };
 		C0E1694F183E457300021E9F /* BSCoreDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSCoreDataController.m; path = BSCoreDataController/BSCoreDataController.m; sourceTree = "<group>"; };
+		C0E84515187926000021E821 /* UIImage+ImageEffects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImage+ImageEffects.h"; path = "UIImageEffects/UIImage+ImageEffects.h"; sourceTree = "<group>"; };
+		C0E84516187926000021E821 /* UIImage+ImageEffects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImage+ImageEffects.m"; path = "UIImageEffects/UIImage+ImageEffects.m"; sourceTree = "<group>"; };
 		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
 		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
 		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
@@ -1188,6 +1191,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C0E84510187925DC0021E821 /* UIImageEffects */,
 				C0F5651E1873F825009233F7 /* FlurryAnalytics */,
 				C06F7CC1186ABD430027E9BB /* OpenSSL */,
 				C04EAE50184E314E004A9193 /* CrashLytics-OSX */,
@@ -1227,6 +1231,15 @@
 				C0E1694F183E457300021E9F /* BSCoreDataController.m */,
 			);
 			path = BSCoreDataController;
+			sourceTree = "<group>";
+		};
+		C0E84510187925DC0021E821 /* UIImageEffects */ = {
+			isa = PBXGroup;
+			children = (
+				C0E84515187926000021E821 /* UIImage+ImageEffects.h */,
+				C0E84516187926000021E821 /* UIImage+ImageEffects.m */,
+			);
+			path = UIImageEffects;
 			sourceTree = "<group>";
 		};
 		C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */ = {
@@ -1638,6 +1651,7 @@
 				C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */,
 				C06F7CBA186AA8150027E9BB /* BSFeatureManager.m in Sources */,
 				C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
+				C0E84517187926000021E821 /* UIImage+ImageEffects.m in Sources */,
 				C0F909F5186AF70700EED72D /* BSAlertViewDelegateBlock.m in Sources */,
 				C0FB68B4177ED45900E1A217 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
@@ -1902,6 +1916,7 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -1955,6 +1970,7 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;

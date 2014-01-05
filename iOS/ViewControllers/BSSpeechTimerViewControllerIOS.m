@@ -25,6 +25,7 @@
 #import "UIExtras.h"
 #import "BSOverlayGrabHandleView.h"
 #import "BSSpeechTimerMotionHandler.h"
+#import "BSOverlayView.h"
 
 
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
@@ -283,6 +284,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         // don't animate because we're already changing it rapidly
         [_timerProgressView setProgress:currentProgress animated:NO];
     }
+    /*
+    if (_overlayView && !_overlayView.hidden) {
+        [_overlayView recacheBackgroundView];
+    }*/
 }
 
 
@@ -297,7 +302,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     NSDictionary* userInfo = notification.userInfo;
     BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
     BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
-    
+    BSOverlayView* overlayView = self.overlayView;
+
     NSTimeInterval animationDuration = [params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue];
     [UIView animateWithDuration:animationDuration animations:^{
         // update the background color of the layers and not the labels to make animations work.
@@ -350,45 +356,69 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             default:
                 break;
         }
-    } completion:nil];
-    
-    UIView* overlayView = self.overlayView;
-    float timerFlagAlphaValue = [params[@"timerFlagAlphaValue"] floatValue];
+    } completion:^(BOOL finished){
+        if (finished) {
+            [overlayView recacheBackgroundView];
+        }
+    }];
     
     void (^updateOverlayViewBlock)() = ^{
         switch (currentTimeMark) {
             case BSSpeechTimeMarkGreen:
-                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
                 self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Show this to the orator to indicate that the minimum time has elapsed.", @"Time Mark Subheading");
                 break;
             case BSSpeechTimeMarkYellow:
-                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
                 self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Alert the orator to quickly finish the speech.", @"Time Mark Subheading");
                 break;
                 
             case BSSpeechTimeMarkRed:
             case BSSpeechTimeMarkBlink:
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
                 self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator that the speech has overtimed.", @"Time Mark Subheading");
-                overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
                 break;
             case BSSpeechTimeMarkNone:
             case BSSpeechTimeMarkStarted:
-                overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                // overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"defaultBackgroundColor"];
                 self.overlayViewSubtitleLabel.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
                 break;
             default:
                 break;
         }
     };
+    void(^updateOverlayViewCompletionBlock)(BOOL) = ^(BOOL finished) {
+        [overlayView recacheBackgroundView];
+    };
     
     if (overlayView.hidden) {
         // when hidden, just update without animation
         updateOverlayViewBlock();
+        updateOverlayViewCompletionBlock(YES);
     } else {
-        [UIView animateWithDuration:animationDuration animations:updateOverlayViewBlock];
+        // because the blurred background isn't updated real-time, we need to have a shorter animation duration for the overlay so that the delayed update is not noticeable.
+        NSTimeInterval overlayTransitionDuration = animationDuration / 2;
+        [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+            // Tips on fade animation
+            // http://stackoverflow.com/questions/8567420/redrawing-a-uiview-with-a-fade-animation
+
+            updateOverlayViewBlock();
+            [overlayView.layer displayIfNeeded];
+        } completion:^(BOOL finished){
+            if (finished) {
+                [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                    [overlayView recacheBackgroundView];
+                    [overlayView.layer displayIfNeeded];
+                } completion:updateOverlayViewCompletionBlock];
+            } else {
+                updateOverlayViewCompletionBlock(finished);
+            }
+        }];
     }
-    
-    
 }
 
 
@@ -866,16 +896,23 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @synthesize overlayView = _overlayView;
 
--(UIView*) overlayView
+-(BSOverlayView*) overlayView
 {
     if (!_overlayView) {
+        UIView* containerView = self.containerView;
+        UIView* myView = [self view];
+
+        BSOverlayView* overlayView = [[BSOverlayView alloc] initWithFrame:CGRectZero];
+        overlayView.backgroundView = containerView;
+        [myView insertSubview:overlayView aboveSubview:containerView];
+        
+        _overlayView = overlayView;
         BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
-        _overlayView = [[UIView alloc] initWithFrame:CGRectZero];
+        //_overlayView = [[UIView alloc] initWithFrame:CGRectZero];
         _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
         
-        float alphaValue = [defaults[@"timerFlagAlphaValue"] floatValue];
         float timerFlagTextAlphaValue = [defaults[@"timerFlagTextAlphaValue"] floatValue];
-        _overlayView.backgroundColor = [defaults[@"defaultBackgroundColor"] colorWithAlphaComponent:alphaValue];
+        _overlayView.backgroundColor = defaults[@"defaultBackgroundColor"];
         _overlayView.hidden = YES;
         NSDictionary* layoutMetris = [defaults layoutMetrics];
         BSOverlayGrabHandleView* grabHandleImageView = [BSOverlayGrabHandleView new];
@@ -900,7 +937,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         handleSubtitle.minimumScaleFactor = 0.5f;
         handleSubtitle.numberOfLines = 0;
 
-        UIView* myView = [self view];
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView,handleTitle,handleSubtitle);
 
         
@@ -921,7 +957,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
         grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
          
-        [myView addSubview:_overlayView];
+        // [myView addSubview:_overlayView];
         [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[_overlayView]|" options:0 metrics:nil views:viewBindings]];
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
@@ -970,8 +1006,21 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     UIDynamicItemBehavior* overlayViewBehavior = _overlayViewBehavior;
     if (!overlayViewBehavior) {
-        _overlayViewBehavior = overlayViewBehavior = [[UIDynamicItemBehavior alloc] initWithItems:@[self.overlayView]];
+        UIView* overlayView = self.overlayView;
+        NSArray* items = @[overlayView];
+        _overlayViewBehavior = overlayViewBehavior = [[UIDynamicItemBehavior alloc] initWithItems: items];
         overlayViewBehavior.allowsRotation = NO;
+        //overlayViewBehavior.action = ^{
+        //    [overlayView setNeedsDisplay];
+        //};
+        /*
+        UIDynamicItemBehavior* drawBehavior = [[UIDynamicItemBehavior alloc] initWithItems:items];
+        drawBehavior.action = ^{
+            [overlayView setNeedsDisplay];
+        };
+        [overlayViewBehavior addChildBehavior:drawBehavior];
+         */
+        
     }
     return overlayViewBehavior;
 }
@@ -1029,8 +1078,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [self hideOverlayView];
     }
 }
-
-
 
 
 #pragma mark UIViewControllerRestoration

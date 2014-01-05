@@ -226,6 +226,7 @@
 		C0E16951183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
 		C0E16952183E457300021E9F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E1694F183E457300021E9F /* BSCoreDataController.m */; };
 		C0E84517187926000021E821 /* UIImage+ImageEffects.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E84516187926000021E821 /* UIImage+ImageEffects.m */; };
+		C0E8451A18792A350021E821 /* BSOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E8451918792A350021E821 /* BSOverlayView.m */; };
 		C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
@@ -564,6 +565,8 @@
 		C0E1694F183E457300021E9F /* BSCoreDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSCoreDataController.m; path = BSCoreDataController/BSCoreDataController.m; sourceTree = "<group>"; };
 		C0E84515187926000021E821 /* UIImage+ImageEffects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImage+ImageEffects.h"; path = "UIImageEffects/UIImage+ImageEffects.h"; sourceTree = "<group>"; };
 		C0E84516187926000021E821 /* UIImage+ImageEffects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImage+ImageEffects.m"; path = "UIImageEffects/UIImage+ImageEffects.m"; sourceTree = "<group>"; };
+		C0E8451818792A350021E821 /* BSOverlayView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayView.h; sourceTree = "<group>"; };
+		C0E8451918792A350021E821 /* BSOverlayView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOverlayView.m; sourceTree = "<group>"; };
 		C0F269CD17B8BADC004AE113 /* mark-yellow.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-yellow.wav"; sourceTree = "<group>"; };
 		C0F269CE17B8BADC004AE113 /* mark-red.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-red.wav"; sourceTree = "<group>"; };
 		C0F269CF17B8BADC004AE113 /* mark-green.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "mark-green.wav"; sourceTree = "<group>"; };
@@ -1067,6 +1070,8 @@
 				C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */,
 				C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */,
 				C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */,
+				C0E8451818792A350021E821 /* BSOverlayView.h */,
+				C0E8451918792A350021E821 /* BSOverlayView.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1659,6 +1664,7 @@
 				C0BF5A51178706B300E66199 /* BSSpeechConfigViewController_Pad.m in Sources */,
 				C01C1BCE1791368900B17495 /* BSPickerViewCellIOS.m in Sources */,
 				C06BD6D017B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
+				C0E8451A18792A350021E821 /* BSOverlayView.m in Sources */,
 				C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */,
 				C0A89C26179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C06F7CD1186AC7BC0027E9BB /* BSFeatureManager_AppStore.m in Sources */,

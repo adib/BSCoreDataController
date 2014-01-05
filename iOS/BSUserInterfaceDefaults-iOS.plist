@@ -82,9 +82,7 @@
 	<real>0.5</real>
 	<key>deviceUprightTresholdRatio</key>
 	<real>0.9</real>
-	<key>timerFlagAlphaValue</key>
-	<real>0.95</real>
 	<key>timerFlagTextAlphaValue</key>
-	<real>0.5</real>
+	<real>0.6</real>
 </dict>
 </plist>

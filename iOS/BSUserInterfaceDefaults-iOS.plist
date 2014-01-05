@@ -84,5 +84,7 @@
 	<real>0.9</real>
 	<key>timerFlagTextAlphaValue</key>
 	<real>0.6</real>
+	<key>poseForLaunchImage</key>
+	<false/>
 </dict>
 </plist>

@@ -371,7 +371,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     // we're using CrashLytics here
     [Flurry setCrashReportingEnabled:NO];
     [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
-    
+    const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
 #ifdef NDEBUG
     // only start in release mode
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
@@ -388,7 +388,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
             [ctrl.speechConfigLogic setupSpeechTypes];
             [ctrl.speechConfigLogic cleanupSpeechTypes];
-            [ctrl.speechTimerLogic wakeUp];
+            if (!poseForLaunchImage) {
+                [ctrl.speechTimerLogic wakeUp];
+            }
             
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
@@ -408,14 +410,16 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
     
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
-        BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
-        if (featureValid) {
-            [mgr stopAdvertising];
-        } else {
-            [mgr startAdvertising];
-        }
-    }];
+    if (!poseForLaunchImage) {
+        [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+            BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
+            if (featureValid) {
+                [mgr stopAdvertising];
+            } else {
+                [mgr startAdvertising];
+            }
+        }];
+    }
 
     return YES;
 }
@@ -458,6 +462,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
+    if ([[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue]) {
+        return NO;
+    }
+    
     // check if the bundle IDs differ. if it is, don't restore state.
     NSBundle* mainBundle = [NSBundle mainBundle];
     NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];

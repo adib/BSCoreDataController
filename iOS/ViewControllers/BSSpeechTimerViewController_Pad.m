@@ -213,6 +213,18 @@
         // landscape
         [view addConstraints:landscapeSpecificLayoutConstraints];
     }
+    
+    if ([params[@"poseForLaunchImage"] boolValue]) {
+        timeIntervalView.hidden = YES;
+        [startButton setTitle:@"" forState:UIControlStateNormal];
+        [stopButton setTitle:@"" forState:UIControlStateNormal];
+        [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
+        [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
+        timerProgressStopLabel.text = @"    ";
+        timerIndicatorGreenLabel.text = @"";
+        timerIndicatorYellowLabel.text = @"";
+        timerIndicatorRedLabel.text = @"";
+    }
 }
 
 

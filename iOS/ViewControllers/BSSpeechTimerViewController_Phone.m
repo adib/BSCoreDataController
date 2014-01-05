@@ -32,7 +32,7 @@
 
 -(void) layoutForInterfaceOrientation:(UIInterfaceOrientation) toInterfaceOrientation fromInterfaceOrientation:(UIInterfaceOrientation) currentInterfaceOrientation
 {
-    UIView* view = self.view;
+    UIView* view = self.containerView;
     if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
         // from portrait to landscape
         [view removeConstraints:self.portraitSpecificLayoutConstraints];
@@ -87,7 +87,7 @@
 {
     [super loadView];
     
-    UIView* view = self.view;
+    UIView* view = self.containerView;
     UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
     UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
     UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;

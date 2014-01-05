@@ -465,7 +465,15 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
     // creation
+    UIView* rootView = [UIView new];
     UIView* view = [UIView new];
+    view.translatesAutoresizingMaskIntoConstraints = NO;
+    [rootView addSubview:view];
+    
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view);
+    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[view]|" options:0 metrics:nil views:viewBindings]];
+    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[view]|" options:0 metrics:nil views:viewBindings]];
+    
     view.backgroundColor = params[@"defaultBackgroundColor"];
 
     [view addSubview:self.timerIndicatorGreenLabel];
@@ -473,7 +481,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
 
-    self.view = view;
+    self.containerView = view;
+    self.view = rootView;
 }
 
 

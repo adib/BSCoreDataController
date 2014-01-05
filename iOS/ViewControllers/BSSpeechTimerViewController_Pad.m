@@ -64,7 +64,7 @@
 
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
-    UIView* view = self.view;
+    UIView* view = self.containerView;
     UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
     UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
     UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
@@ -260,9 +260,9 @@
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
-    UIView* view = self.view;
     UIView* timeIntervalView = self.timeIntervalView;
     UIView* timerProgressView = self.timerProgressView;
+    UIView* view = timeIntervalView.superview;
 
     CGRect timeIntervalViewFrame = timeIntervalView.frame;
     CGRect timerProgressViewFrame = timerProgressView.frame;

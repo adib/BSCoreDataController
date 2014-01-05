@@ -52,6 +52,8 @@
 
 @property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
 
+@property (nonatomic,strong) UIView* containerView;
+
 @property (nonatomic,weak) id<BSSpeechTimerViewControllerDelegate> delegate;
 
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController;
@@ -66,4 +68,6 @@
 -(void) updateButtonTexts:(NSNotification*) notification;
 
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
+
+
 @end

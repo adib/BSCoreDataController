@@ -69,7 +69,7 @@
     [super loadView];
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
-    UIView* view = self.view;
+    UIView* view = self.containerView;
     UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
     UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
     UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;

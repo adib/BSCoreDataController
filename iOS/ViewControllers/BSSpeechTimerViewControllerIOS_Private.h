@@ -15,6 +15,12 @@
 
 @property (nonatomic,strong,readonly) BSOverlayView* overlayView;
 
+@property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
+@property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
+@property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
+
+-(void) updateTimerLightsText:(NSNotification*) notification;
+
 //@property (nonatomic) BOOL showingAdView;
 
 @end

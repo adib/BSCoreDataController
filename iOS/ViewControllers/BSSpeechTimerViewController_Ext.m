@@ -14,6 +14,7 @@
 
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerViewController_Ext.h"
+#import "BSSpeechTimerViewControllerIOS_Private.h"
 
 @interface BSSpeechTimerViewController_Ext ()
 
@@ -26,6 +27,7 @@
 -(void) updateButtonTexts:(NSNotification*) notification
 {
     [super updateButtonTexts:notification];
+    [self updateTimerLightsText:notification];
     BSSpeechTimerLogic* logic = self.speechTimerLogic;
     if (notification && notification.object != logic) {
         return;
@@ -33,7 +35,14 @@
 
     BSSpeechLog* speechLog = logic.speechLog;
     self.speechTypeLabel.text = speechLog.speechTypeName;
-    self.oratorNameLabel.text = speechLog.oratorName;
+    self.oratorNameLabel.text = speechLog.oratorName;    
+}
+
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    BSDebugLog(@"green label before: %@",self.timerIndicatorGreenLabel.text);
+    [super updateTimerLightsText:notification];
+    BSDebugLog(@"green label after: %@",self.timerIndicatorGreenLabel.text);
 }
 
 #pragma mark Factories

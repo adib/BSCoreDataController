@@ -130,13 +130,13 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             return NO;
         }
     }
-    
+    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+    newScreen.overscanCompensation = UIScreenOverscanCompensationInsetApplicationFrame;
     UIWindow* secondWindow = [self newWindowForScreen:newScreen];
     BSSpeechTimerViewController_Ext* ctrl = [BSSpeechTimerViewController_Ext new];
     // TODO: test this
     ctrl.delegate = self;
-    ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
-
+    ctrl.speechTimerLogic = timerLogic;
     secondWindow.rootViewController = ctrl;
     
     [externalWindows addObject:secondWindow];

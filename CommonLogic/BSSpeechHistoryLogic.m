@@ -399,6 +399,6 @@
 
 
 //
-NSString* const BSSpeechHistoryLogicReloadHistoryNotification = @"BSSpeechHistoryLogicTimerAddedNotification";
+NSString* const BSSpeechHistoryLogicReloadHistoryNotification = @"BSSpeechHistoryLogicReloadHistoryNotification";
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechHistoryLogic)

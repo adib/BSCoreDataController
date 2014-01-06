@@ -229,7 +229,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         // construct speech type
         NSDictionary* speechTypeAttributes = @{
                                                NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
-                                               NSForegroundColorAttributeName : self.view.window.tintColor,
+                                               NSForegroundColorAttributeName : params[@"tintColor"],
                                                };
         NSMutableAttributedString* speechTypeString = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(speechLog.speechTypeName) attributes:speechTypeAttributes];
         

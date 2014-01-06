@@ -10,6 +10,11 @@
 #import "BSOverlayView.h"
 #import "UIImage+ImageEffects.h"
 
+/*
+ Options for future development:
+ - Use a toolbar's layer to get the frosted glass effect on a view - https://github.com/JagCesar/iOS-blur
+ - Use Core Image & GLKit to render the frosted glass - https://github.com/carlos4242/FrostedGlass
+ */
 @interface BSOverlayView ()
 
 @property (nonatomic,readonly) UIImage* backgroundImage;
@@ -31,6 +36,10 @@
 
 - (void)drawRect:(CGRect)dirtyRect
 {
+    if (self.hidden) {
+        // updating may require updating the background frost image, which is expensive.
+        return;
+    }
     // clipping the image to the dirty rect may not be a good idea because we're going to convolve the image and subdividing it may create convolution artifacts.
     UIView* backgroundView = self.backgroundView;
     CGRect backgroundViewBounds = backgroundView.bounds;
@@ -41,8 +50,6 @@
     CGContextSaveGState(context);
     CGContextTranslateCTM(context, offset.x, offset.y);
     [self.backgroundImage drawInRect:backgroundViewBounds blendMode:kCGBlendModeCopy alpha:1];
-    //[self.backgroundImage drawInRect:backgroundViewBounds blendMode:kCGBlendModeNormal alpha:0.5];
-
     CGContextRestoreGState(context);
 }
 
@@ -52,6 +59,7 @@
     [super setCenter:center];
     [self setNeedsDisplay];
 }
+
 
 -(void) recacheBackgroundView
 {

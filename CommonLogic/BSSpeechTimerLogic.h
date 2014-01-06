@@ -43,9 +43,6 @@ typedef enum {
 
 -(BOOL) timerStarted;
 
--(void) refreshDisplays;
-
-
 @property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* speechType;

@@ -35,9 +35,6 @@
 -(UILabel*) newTimerIndicatorLabel;
 
 // ---
-@property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
-@property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
-@property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
 
 @property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;
 

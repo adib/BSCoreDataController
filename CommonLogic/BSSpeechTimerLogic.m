@@ -143,12 +143,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 }
 
 
--(void) refreshDisplays
-{
-    // TODO: send out notifications to refresh the displays as according to the memento
-}
-
-
 -(void) scheduleTimer
 {
     BSUserInterfaceDefaults* params  = [BSUserInterfaceDefaults defaultInstance];

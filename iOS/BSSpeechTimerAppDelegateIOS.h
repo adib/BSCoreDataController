@@ -6,9 +6,9 @@
 //
 //
 
-#import <UIKit/UIKit.h>
+#import "BSSpeechTimerAppDelegate.h"
 
-@interface BSSpeechTimerAppDelegateIOS : UIResponder <UIApplicationDelegate>
+@interface BSSpeechTimerAppDelegateIOS : BSSpeechTimerAppDelegate <UIApplicationDelegate>
 
 @property (strong, nonatomic) UIWindow *window;
 

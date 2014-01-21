@@ -6,9 +6,9 @@
 //
 //
 
-#import <Cocoa/Cocoa.h>
+#import "BSSpeechTimerAppDelegate.h"
 
-@interface BSSpeechTimerAppDelegateOSX : NSObject <NSApplicationDelegate>
+@interface BSSpeechTimerAppDelegateOSX : BSSpeechTimerAppDelegate <NSApplicationDelegate>
 
 @property (assign) IBOutlet NSWindow *window;
 

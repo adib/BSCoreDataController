@@ -25,3 +25,10 @@
 @end
 
 
+@interface NSDate (TextUtilities)
+
++(NSDate*) dateWithFuzzyString:(NSString*) dateString;
+
+
+@end
+

@@ -57,6 +57,7 @@ void BSRunBlockInMainThreadAndWait(void (^block)());
 @end
 
 
+
 @interface NSSet (FoundationAdditions)
 
 -(id) deepMutableCopy;
@@ -138,3 +139,15 @@ NSData* BSGetMACAddress(void);
 +(NSString*) timeComponentSeparator;
 
 @end
+
+@protocol BSAppDelegate <NSObject>
+
+-(NSString*) appDisplayName;
+
+-(NSString*) appProductURLString;
+
+-(IBAction) showAppPurchaseScreen:(id)sender;
+
+@end
+
+NSString* BSTrackingURLString(NSString* baseString, NSString* term);

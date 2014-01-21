@@ -139,12 +139,12 @@
 
 -(void)setEditing:(BOOL)editing animated:(BOOL)animated
 {
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+    void(^editingHandler)(BOOL) = ^(BOOL featureValid) {
         [Flurry logEvent:BSAnalyticsBeaconSpeechTypeListEditMode
           withParameters:@{
-            BSAnalyticsParameterSpeechTypeEditMode: @(editing),
-            BSAnalyticsParameterFeatureValidated: @(featureValid)
-        }];
+                           BSAnalyticsParameterSpeechTypeEditMode: @(editing),
+                           BSAnalyticsParameterFeatureValidated: @(featureValid)
+                           }];
         UITableView* tableView = self.tableView;
         if (!featureValid) {
             [super setEditing:NO animated:animated];
@@ -159,7 +159,12 @@
         } else {
             [tableView deleteRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
         }
-    }];
+    };
+#ifdef BETA_VERSION
+    editingHandler(YES);
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:editingHandler];
+#endif
 }
 
 
@@ -304,8 +309,7 @@
 // Override to support editing the table view.
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
-        
+    void(^validHandler)(BOOL) = ^(BOOL featureValid) {
         if (editingStyle == UITableViewCellEditingStyleDelete) {
             [Flurry logEvent:BSAnalyticsBeaconSpeechTypeEdit
               withParameters:@{
@@ -317,7 +321,7 @@
                                BSAnalyticsParameterFeatureValidated: @(featureValid)
                                }];
         }
-
+        
         if (!featureValid) {
             return;
         }
@@ -333,7 +337,13 @@
         else if (editingStyle == UITableViewCellEditingStyleInsert) {
             [self addSpeechTypeAtRow:row];
         }
-    }];
+    };
+    
+#ifdef BETA_VERSION
+    validHandler(YES);
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:validHandler];
+#endif
 }
 
 
@@ -418,17 +428,22 @@
 
 -(void) handleAddSpeechType:(id) sender
 {
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+    void(^validHandler)(BOOL) = ^(BOOL featureValid) {
         [Flurry logEvent:BSAnalyticsBeaconSpeechTypeCreate
           withParameters:@{
                            BSAnalyticsParameterFeatureValidated: @(featureValid)
                            }];
-
+        
         if (!featureValid) {
             return;
         }
         [self addSpeechTypeAtRow:self.speechTypes.count];
-    }];
+    };
+#ifdef BETA_VERSION
+    validHandler(YES);
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:validHandler];
+#endif
 }
 
 @end

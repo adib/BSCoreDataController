@@ -7,6 +7,7 @@
 //
 
 #import "SpeechTimerConstants.h"
+#import "FoundationAdditions.h"
 
 NSString* const BSSpeechTimerShouldSaveNotification = @"BSSpeechTimerShouldSaveNotification";
 NSString* const BSSpeechTimerDataAvailableNotification = @"BSSpeechTimerDocumentAvailableNotification";
@@ -17,7 +18,6 @@ NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"liftToFlag";
 
 NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationKey";
 
-NSString* const BSAppDisplayName = @"BSAppDisplayName";
 
 
 // BEGIN: Pinch Media Beacon Names
@@ -57,29 +57,20 @@ NSString* const BSAnalyticsParameterSpeechTypeEditMode = @"Edit Mode";
 NSString* const BSAnalyticsParameterProductIDKey = @"Product ID";
 
 
-// TODO: update this URL to Speech Timer Free
+// TODO: update this URL to Speech Timer Free and change for the mac version
 NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=146261.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=http%3A%2F%2Fitunes.apple.com%2FWebObjects%2FMZStore.woa%2Fwa%2FviewSoftware%3Fid%3D299470308%2526mt%3D8";
 
 // ---
 // these product ID strings must correspond to the in-app purchase items in iTunes Connect
 NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types";
 
-NSString* BSFormatURLString(NSString* baseString, NSString* term)
-{
-    NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
-    NSString* appNameEscaped=[infoDictionary[BSAppDisplayName] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-    NSString* termEscaped = [term stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-    NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-    NSString* url = [NSString stringWithFormat:@"%@?utm_campaign=Application&utm_source=%@&utm_medium=Application&utm_content=%@-%@&utm_term=%@",baseString,appNameEscaped,appNameEscaped,appVersionEscaped,termEscaped];
-    return url;
-}
 
 NSString* BSAppTipsURLString()
 {
     static NSString* str;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        str = BSFormatURLString(@"http://basilsalad.com/ios/speech-timer/tips/", @"tips");
+        str = BSTrackingURLString(@"http://basilsalad.com/ios/speech-timer/tips/", @"tips");
     });
     return str;
 }
@@ -89,7 +80,7 @@ NSString* BSMobileStoreURLString()
     static NSString* str;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        str = BSFormatURLString(@"http://basilsalad.com/mobile/", @"more applications");
+        str = BSTrackingURLString(@"http://basilsalad.com/mobile/", @"more applications");
     });
     return str;
 }
@@ -100,9 +91,9 @@ NSString* BSAppMailReferralURLString()
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
 #if TARGET_OS_IPHONE
-        str = BSFormatURLString(@"http://basilsalad.com/ios/speech-timer/", @"history report");
+        str = BSTrackingURLString(@"http://basilsalad.com/ios/speech-timer/", @"history report");
 #else
-        str = BSFormatURLString(@"http://basilsalad.com/os-x/speech-timer/", @"history report");
+        str = BSTrackingURLString(@"http://basilsalad.com/os-x/speech-timer/", @"history report");
 #endif
     });
     return str;

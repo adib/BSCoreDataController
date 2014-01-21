@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 29-06-13.
 //
 //
+#import <float.h>
 #import <CoreImage/CoreImage.h> 
 #import <AudioToolbox/AudioToolbox.h>
 

@@ -12,6 +12,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSFeatureManager.h"
 #import "BSAdvertisingManager.h"
+#import "FoundationAdditions.h"
 
 enum {
     BSSettingsViewControllerSectionAlert,
@@ -69,9 +70,12 @@ enum {
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+#ifdef BETA_VERSION
+    self.proUpgradeDone = YES;
+#else
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
-        self.proUpgradeDone = featureValid;
     }];
+#endif
 }
 
 - (void)didReceiveMemoryWarning
@@ -235,7 +239,7 @@ enum {
                     cell.imageView.image = [UIImage imageNamed:[infoDictionary[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconFiles"] firstObject]];
                     // setting corner radius here has no effect.
                     //cell.imageView.layer.cornerRadius = 2;
-                    cell.textLabel.text = infoDictionary[BSAppDisplayName];
+                    cell.textLabel.text = [(id<BSAppDelegate>)[UIApplication sharedApplication].delegate appDisplayName];
                     cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Version %@ (%@)", @"Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
                 }   break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
@@ -323,10 +327,13 @@ enum {
         // todo: show purchases
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
+#ifndef BETA_VERSION
                     [[BSFeatureManager defaultInstance] restorePurchases];
+#endif
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     [Flurry logEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID} timed:YES];
+#ifndef BETA_VERSION
                     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPurchaseWithoutPrompt completionHandler:^(BOOL featureValid) {
                         [Flurry endTimedEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID, BSAnalyticsParameterFeatureValidated: @(featureValid)}];
                         self.proUpgradeDone = featureValid;
@@ -335,6 +342,7 @@ enum {
                             [[BSAdvertisingManager defaultInstance] stopAdvertising];
                         }
                     }];
+#endif
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];

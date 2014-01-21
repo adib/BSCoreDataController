@@ -7,6 +7,7 @@
 //
 #import <CommonCrypto/CommonCrypto.h>
 
+#import "FoundationAdditions.h"
 #import "TextUtilities.h"
 
 
@@ -76,3 +77,62 @@
 @end
 
 
+@implementation NSDate (JSONSupport)
+
++(NSDate*) dateWithFuzzyString:(NSString*) dateString
+{
+    if (!dateString) {
+        return nil;
+    }
+    NSDate* result = nil;
+    
+#if !TARGET_OS_IPHONE
+	result = [NSDate dateWithString:dateString];
+	if (result) {
+		return result;
+	}
+	result = [NSDate dateWithNaturalLanguageString:dateString];
+	if (result) {
+		return result;
+	}
+#endif
+	
+    // Unicode Technical Standard #35: Date Format Patterns
+    // http://unicode.org/reports/tr35/tr35-10.html#Date_Format_Patterns (the page is really slow to load)
+    // http://webcache.googleusercontent.com/search?q=cache:EzQS_WnAi1IJ:unicode.org/reports/tr35/tr35-10.html+cached:http://unicode.org/reports/tr35/tr35-10.html%23Date_Format_Patterns&cd=1&hl=en&ct=clnk&client=safari (alternative from google's cache).
+    
+    static NSString* const formats[] = {
+        //Sample date: "Tue May 17 06:18:25 +0000 2011" (used by Twitter)
+        @"EEE MMM dd HH:mm:ss ZZZ yyyy",
+        // sample date: Tue, 8 Dec 2009 21:30:43 +0800
+        @"EEE, d MMM yyyy HH:mm:ss ZZZ",
+        // sample date: Friday, 1 July 2001, 11:45 AM
+        @"EEEE, d MMMM yyyy, hh:mm a",
+        // sample date: 05/22/2007 03:15:23 UTC  (Twitter once switched to this format)
+        // http://groups.google.com/group/twitter-development-talk/browse_thread/thread/0ed59aaaff01661c/80ef61a443768587
+        @"dd/MM/yyyy HH:mm:ss zzz",
+        // sample date: "December 10, 2009"
+        @"MMMM, dd yyyy",
+        // sample date: "Dec 10, 2009"
+        @"MMM, dd yyyy",
+        // sample date: 10-Dec-09
+        @"dd-MMM-yy",
+        // sample date: 10 Dec 09
+        @"dd MMM yy",
+    };
+    
+    
+    NSDateFormatter* fmt= [NSDateFormatter new];
+	fmt.formatterBehavior = NSDateFormatterBehavior10_4;
+	[fmt setLenient:YES];
+	for (NSUInteger i=0; i<ARRAY_COUNT(formats);i++) {
+        fmt.dateFormat = formats[i];
+		result = [fmt dateFromString:dateString];
+		if (result) {
+			return result;
+		}
+	}
+    return nil;
+}
+
+@end

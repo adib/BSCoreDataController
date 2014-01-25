@@ -27,6 +27,10 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
 
 // ---
 
+NSString* const BSFeatureValidationNotification = @"BSFEatureValidationNotification";
+NSString* const BSFeatureIDKey = @"BSFeatureIDKey";
+NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
+
 @implementation BSFeatureManager {
     NSCondition* _startupVerifyCondition;
 }

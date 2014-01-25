@@ -128,7 +128,7 @@
             NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
             menuItem.target = self;
             menuItem.representedObject = speechType;
-            menuItem.title = speechType.speechTypeName;
+            menuItem.title = BSNotNilString(speechType.speechTypeName);
             [speechTypeMenu addItem:menuItem];
             if (speechType == selectedSpeechType) {
                 selectedItem = menuItem;

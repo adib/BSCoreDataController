@@ -272,7 +272,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     if (!product) {
         SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObject:featureID]];
         request.delegate = self;
-
         switch (interactionOption) {
             case BSPurchaseInteractionOptionNone:
                 completionHandler(NO);
@@ -369,11 +368,15 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             void (^runCompletionBlock)(NSString*,BOOL) = ^(NSString* productID,BOOL valid) {
                 void (^completionBlock)(BOOL) = completionBlockByProductID[productID];
                 if (completionBlock) {
-                    [mainQueue addOperationWithBlock:^{
-                        completionBlock(valid);
-                    }];
+                    completionBlock(valid);
                     [completionBlockByProductID removeObjectForKey:productID];
                 }
+                
+                NSDictionary* userInfo = @{
+                   BSFeatureIDKey: productID,
+                   BSFeatureValidKey: @(valid)
+                };
+                [[NSNotificationCenter defaultCenter] postNotificationName:BSFeatureValidationNotification object:self userInfo:userInfo];
             };
             [completionStatus enumerateKeysAndObjectsUsingBlock:^(NSString* productID, id status, BOOL *stop) {
                 BOOL featureValid = NO;
@@ -401,7 +404,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                     [alert runModal];
                     runCompletionBlock(productID,NO);
 #else
-                    // TODO: test iOS case
                     NSString* informativeText = product ?
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription] :
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
@@ -414,10 +416,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 #endif
                 }
             }];
+            // run everything else (if any leftovers) as "feature not valid"
             [completionBlockByProductID enumerateKeysAndObjectsUsingBlock:^(NSString* productID, void(^completionBlock)(BOOL), BOOL *stop) {
-                [mainQueue addOperationWithBlock:^{
-                    completionBlock(NO);
-                }];
+                completionBlock(NO);
             }];
             [completionBlockByProductID removeAllObjects];
         }];
@@ -425,7 +426,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 }
 
 
-- (void)paymentQueue:(SKPaymentQueue *)queue restoreCompletedTransactionsFailedWithError:(NSError *)error
+- (void)paymentQueue:(SKPaymentQueue *)paymentQueue restoreCompletedTransactionsFailedWithError:(NSError *)error
 {
     if (!error) {
         return;
@@ -433,7 +434,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     NSOperationQueue* mainQueue = [NSOperationQueue mainQueue];
     void (^retryTransaction)() = ^{
         [mainQueue addOperationWithBlock:^{
-            [queue restoreCompletedTransactions];
+            [paymentQueue restoreCompletedTransactions];
         }];
     };
     [mainQueue addOperationWithBlock:^{

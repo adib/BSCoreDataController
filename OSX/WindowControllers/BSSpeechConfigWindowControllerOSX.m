@@ -11,6 +11,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
+#import "BSFeatureManager.h"
 
 #import "BSSpeechConfigWindowControllerOSX.h"
 
@@ -19,7 +20,9 @@
 @interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate>
 @property (strong) IBOutlet NSArrayController *speechTypeListArrayController;
 
-
+@property (weak) IBOutlet NSToolbarItem *addSpeechTypeToolbarItem;
+@property (weak) IBOutlet NSToolbarItem *editSpeechTypeToolbarItem;
+@property (weak) IBOutlet NSToolbarItem *deleteSpeechTypeToolbarItem;
 
 @end
 
@@ -44,6 +47,21 @@
     [self.speechTypeListArrayController fetch:sender];
 }
 
+
+-(void) customSpeechTypesFeatureEnabled:(BOOL) enabled
+{
+    if (enabled) {
+        self.addSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Adds a new speech type", @"Tooltip");
+        self.editSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Modifies the currently selected speech type", @"Tooltip");
+        self.deleteSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Removes the currently selected speech type", @"Tooltip");
+    } else {
+        self.addSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Adds a new speech type (Purchase)", @"Tooltip");
+        self.editSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Modifies the currently selected speech type (Purchase)", @"Tooltip");
+        self.deleteSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Removes the currently selected speech type (Purchase)", @"Tooltip");
+    }
+    _editingEnabled = enabled;
+}
+
 #pragma mark Notification Handlers
 
 -(void) coreDataControllerStoresDidChange:(NSNotification*) notification
@@ -60,6 +78,15 @@
     BSSpeechTimerDataController* ctrl = notification.object;
     self.managedObjectContext = ctrl.managedObjectContext;
     [self reload:self];
+}
+
+-(void) featureValidation:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFeatureIDKey]]) {
+        [self customSpeechTypesFeatureEnabled:[userInfo[BSFeatureValidKey] boolValue]];
+        [self.speechTypeTableView reloadData]; // need reload to set the text fields editability
+    }
 }
 
 
@@ -82,11 +109,12 @@
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
     [nc addObserver:self selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
     
-    // TODO: set _editingEnabled based on whether the feature was enabled.
-    _editingEnabled = YES;
-
-    // NSArrayController will take care of context merges.
+    _editingEnabled = NO;
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        [self customSpeechTypesFeatureEnabled:featureValid];
+    }];
 }
 
 
@@ -122,19 +150,52 @@
 
 - (IBAction)addSpeechType:(id)sender
 {
-    [self.speechTypeListArrayController add:sender];
-    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
+    void (^handler)() = ^{
+        [self.speechTypeListArrayController add:sender];
+        [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
+    };
+#ifdef BETA_VERSION
+    handler();
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        if (featureValid) {
+            handler();
+        }
+    }];
+#endif
 }
 
 - (IBAction)removeSelectedSpeechType:(id)sender
 {
-    [self.speechTypeListArrayController remove:sender];
-    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
+    void(^handler)() = ^{
+        [self.speechTypeListArrayController remove:sender];
+        [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
+    };
+#ifdef BETA_VERSION
+    handler();
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        if (featureValid) {
+            handler();
+        }
+    }];
+#endif
 }
 
 - (IBAction)editSelectedSpeechType:(id)sender
 {
-    NSTableView* tableView = self.speechTypeTableView;
-    [tableView editColumn:[tableView selectedColumn] row:[tableView selectedRow] withEvent:nil select:YES];
+    void(^handler)() = ^{
+        NSTableView* tableView = self.speechTypeTableView;
+        [tableView editColumn:[tableView selectedColumn] row:[tableView selectedRow] withEvent:nil select:YES];
+    };
+#ifdef BETA_VERSION
+    handler();
+#else
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+        if (featureValid) {
+            handler();
+        }
+    }];
+#endif
 }
 @end

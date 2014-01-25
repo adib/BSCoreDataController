@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4514" systemVersion="13A603" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4514" systemVersion="13B42" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment defaultVersion="1090" identifier="macosx"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4514"/>
@@ -7,6 +7,9 @@
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechConfigWindowControllerOSX">
             <connections>
+                <outlet property="addSpeechTypeToolbarItem" destination="9bU-Rx-7sa" id="DfM-5Z-P49"/>
+                <outlet property="deleteSpeechTypeToolbarItem" destination="v7s-ab-CzN" id="1lD-9y-RSf"/>
+                <outlet property="editSpeechTypeToolbarItem" destination="Qau-Pw-LpA" id="YFt-tF-M3s"/>
                 <outlet property="speechTypeListArrayController" destination="Q8t-XQ-qK8" id="XS7-w5-DdM"/>
                 <outlet property="speechTypeTableView" destination="hRE-Ep-a7J" id="vOI-f1-OTc"/>
                 <outlet property="window" destination="1" id="3"/>
@@ -323,7 +326,7 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="tQb-nf-ite">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="D2725595-965E-4A00-9558-DE25B1BDBF71" label="Add Speech Type" paletteLabel="Add Speech Type" toolTip="Adds a new speech type" image="BSAddTemplate" id="9bU-Rx-7sa">
+                    <toolbarItem implicitItemIdentifier="D2725595-965E-4A00-9558-DE25B1BDBF71" label="Add Speech Type" paletteLabel="Add Speech Type" image="BSAddTemplate" id="9bU-Rx-7sa">
                         <size key="minSize" width="28" height="28"/>
                         <size key="maxSize" width="32" height="32"/>
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="Ni4-w8-pA2">
@@ -338,7 +341,7 @@
                             <action selector="addSpeechType:" target="-2" id="ylX-7Y-cAw"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="520E447E-00DD-4D79-B2FE-BA77804B790F" label="Edit Speech Type" paletteLabel="Edit Speech Type" toolTip="Modifies the currently selected speech type" image="BSEditTemplate" id="Qau-Pw-LpA">
+                    <toolbarItem implicitItemIdentifier="520E447E-00DD-4D79-B2FE-BA77804B790F" label="Edit Speech Type" paletteLabel="Edit Speech Type" image="BSEditTemplate" id="Qau-Pw-LpA">
                         <size key="minSize" width="28" height="28"/>
                         <size key="maxSize" width="32" height="32"/>
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="nvK-K8-vkA">
@@ -353,7 +356,7 @@
                             <action selector="editSelectedSpeechType:" target="-2" id="4rJ-xJ-k7f"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="A2423019-7471-4265-9AC9-7D1D1510D79F" label="Delete Speech Type" paletteLabel="Delete Speech Type" toolTip="Removes the currently selected speech type" image="BSRemoveTemplate" id="v7s-ab-CzN">
+                    <toolbarItem implicitItemIdentifier="A2423019-7471-4265-9AC9-7D1D1510D79F" label="Delete Speech Type" paletteLabel="Delete Speech Type" image="BSRemoveTemplate" id="v7s-ab-CzN">
                         <size key="minSize" width="28" height="28"/>
                         <size key="maxSize" width="32" height="32"/>
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="Vi0-I3-g9T">

@@ -6,9 +6,12 @@
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
 
+#import <Crashlytics/Crashlytics.h>
+
 #import "BSSpeechTimerAppDelegate.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
+#import "BSFeatureManager_AppStore.h"
 
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
 
@@ -16,7 +19,41 @@
 
 @implementation BSSpeechTimerAppDelegate
 
+-(void)applicationWillFinishLaunching
+{
+    NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
+    [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
+
+    // TODO: uncomment this once we got the App Store entry verified.
+    [[BSFeatureManager defaultInstance] startupVerifyStart];
+}
+
+
+-(void) applicationDidFinishLaunching
+{
+    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
+}
+
+
+#pragma mark NSObject
+
++(void)initialize
+{
+    if (self == [BSSpeechTimerAppDelegate class]) {
+        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
+        [BSFeatureManager setDefaultInstance:mgr];
+        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypesProductID];
+    }
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+
 #pragma mark BSAppDelegate
+
 
 -(NSString *)appDisplayName
 {

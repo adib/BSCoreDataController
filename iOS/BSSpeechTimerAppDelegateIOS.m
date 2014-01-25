@@ -6,7 +6,6 @@
 //
 //
 
-#import <Crashlytics/Crashlytics.h>
 #import "Flurry.h"
 #import "BSFeatureManager_AppStore.h"
 #import "FoundationAdditions.h"
@@ -74,17 +73,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 @implementation BSSpeechTimerAppDelegateIOS {
     BSSpeechTimerDataController* _speechTimerDataController;
 }
-
-
-+(void)initialize
-{
-    if (self == [BSSpeechTimerAppDelegateIOS class]) {
-        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
-        [BSFeatureManager setDefaultInstance:mgr];
-        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypesProductID];
-    }
-}
-
 
 
 -(void) setupUserInterface
@@ -356,11 +344,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
-    [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
-    
-    // TODO: uncomment this once we got the App Store entry verified.
-    [[BSFeatureManager defaultInstance] startupVerifyStart];
+    [self applicationWillFinishLaunching];
 
     return YES;
 }
@@ -368,14 +352,11 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    [self applicationDidFinishLaunching];
     // we're using CrashLytics here
     [Flurry setCrashReportingEnabled:NO];
     [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
-#ifdef NDEBUG
-    // only start in release mode
-    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
-#endif
     
     if (!_speechTimerDataController) {
         _speechTimerDataController = [BSSpeechTimerDataController new];

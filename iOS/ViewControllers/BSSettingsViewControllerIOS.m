@@ -239,7 +239,7 @@ enum {
                     cell.imageView.image = [UIImage imageNamed:[infoDictionary[@"CFBundleIcons"][@"CFBundlePrimaryIcon"][@"CFBundleIconFiles"] firstObject]];
                     // setting corner radius here has no effect.
                     //cell.imageView.layer.cornerRadius = 2;
-                    cell.textLabel.text = [(id<BSAppDelegate>)[UIApplication sharedApplication].delegate appDisplayName];
+                    cell.textLabel.text = [BSGetAppDelegate() appDisplayName];
                     cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Version %@ (%@)", @"Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
                 }   break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:

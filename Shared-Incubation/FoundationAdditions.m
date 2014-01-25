@@ -515,11 +515,7 @@ NSData* BSGetMACAddress(void)
 NSString* BSTrackingURLString(NSString* baseString, NSString* term)
 {
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
-#if TARGET_OS_IPHONE
-    NSString* appDisplayName = [(id<BSAppDelegate>)[UIApplication sharedApplication].delegate appDisplayName];
-#else
-    NSString* appDisplayName = [(id<BSAppDelegate>)[NSApplication sharedApplication].delegate appDisplayName];
-#endif
+    NSString* appDisplayName = [BSGetAppDelegate() appDisplayName];
     NSString* appNameEscaped=[appDisplayName stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
     NSString* termEscaped = [term stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
     NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];

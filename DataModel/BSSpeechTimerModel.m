@@ -502,7 +502,7 @@
     if (!timeMarkGreen) {
         return;
     }
-    if (![self.timeMarkGreen isEqualToNumber:timeMarkGreen]) {
+    if (![self.timeMarkGreen isEqual:timeMarkGreen]) {
         [self willChangeValueForKey:@"timeMarkGreen"];
         [self setTimeMark:BSSpeechTimeMarkGreen atTime:[timeMarkGreen doubleValue]];
         [self didChangeValueForKey:@"timeMarkGreen"];
@@ -516,7 +516,7 @@
         return;
     }
 
-    if (![self.timeMarkYellow isEqualToNumber:timeMarkYellow]) {
+    if (![self.timeMarkYellow isEqual:timeMarkYellow]) {
         [self willChangeValueForKey:@"timeMarkYellow"];
         [self setTimeMark:BSSpeechTimeMarkYellow atTime:[timeMarkYellow doubleValue]];
         [self didChangeValueForKey:@"timeMarkYellow"];
@@ -530,7 +530,7 @@
         return;
     }
 
-    if (![self.timeMarkRed isEqualToNumber:timeMarkRed]) {
+    if (![self.timeMarkRed isEqual:timeMarkRed]) {
         [self willChangeValueForKey:@"timeMarkRed"];
         [self setTimeMark:BSSpeechTimeMarkRed atTime:[timeMarkRed doubleValue]];
         [self didChangeValueForKey:@"timeMarkRed"];
@@ -540,7 +540,8 @@
 
 -(void)setTimeMarkBlink:(NSNumber *)timeMarkBlink
 {
-    if (![self.timeMarkBlink isEqualToNumber:timeMarkBlink]) {
+    // may be null, so just use isEqual
+    if (![self.timeMarkBlink isEqual:timeMarkBlink]) {
         [self willChangeValueForKey:@"timeMarkBlink"];
         [self setTimeMark:BSSpeechTimeMarkBlink atTime:[timeMarkBlink doubleValue]];
         [self didChangeValueForKey:@"timeMarkBlink"];
@@ -554,7 +555,7 @@
         return;
     }
 
-    if (![self.timeMarkStop isEqualToNumber:timeMarkStop]) {
+    if (![self.timeMarkStop isEqual:timeMarkStop]) {
         [self willChangeValueForKey:@"timeMarkStop"];
         [self setTimeMark:BSSpeechTimeMarkStop atTime:[timeMarkStop doubleValue]];
         [self didChangeValueForKey:@"timeMarkStop"];

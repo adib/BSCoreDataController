@@ -25,4 +25,8 @@ NSObject
 -(NSString*) appProductURLString;
 
 -(IBAction) showAppPurchaseScreen:(id)sender;
+
+-(void) applicationWillFinishLaunching;
+-(void) applicationDidFinishLaunching;
+
 @end

@@ -6,7 +6,6 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
-#import <Crashlytics/Crashlytics.h>
 
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
@@ -108,40 +107,20 @@ enum {
     }];
 }
 
-#pragma mark NSObject
-
-+(void)initialize
-{
-    if (self == [BSSpeechTimerAppDelegateOSX class]) {
-        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
-        [BSFeatureManager setDefaultInstance:mgr];
-        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypesProductID];
-    }
-}
-
--(void)dealloc
-{
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
-}
 
 #pragma mark NSApplicationDelegate
 
 
 -(void)applicationWillFinishLaunching:(NSNotification *)notification
 {
-    NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
-    [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
-    
-    // TODO: uncomment this once we got the App Store entry verified.
-    // [[BSFeatureManager defaultInstance] startupVerifyStart];
+    [self applicationWillFinishLaunching];
 }
 
 
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
-#ifdef NDEBUG
-    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
-#endif
+    [self applicationDidFinishLaunching];
+
 
     NSDictionary* userInfo = aNotification.userInfo;
     self.launchInfo = userInfo;

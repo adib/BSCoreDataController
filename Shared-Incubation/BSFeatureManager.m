@@ -77,11 +77,7 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
         BOOL expired = !expiryDate || [expiryDate timeIntervalSinceNow] <= 0;
         
         // NSString* appName = infoDictionary[BSAppD]
-#if TARGET_OS_IPHONE
-        id<BSAppDelegate> appDelegate = (id<BSAppDelegate>)[UIApplication sharedApplication].delegate;
-#else
-        id<BSAppDelegate> appDelegate = (id<BSAppDelegate>)[NSApplication sharedApplication].delegate;
-#endif
+        id<BSAppDelegate> appDelegate = BSGetAppDelegate();
         NSString* appDisplayName = [appDelegate appDisplayName];
         NSString* alertMessage = [NSString stringWithFormat:NSLocalizedString(@"%@ Beta", @"Expiry Date"),appDisplayName];
         if (!expired) {

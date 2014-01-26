@@ -134,10 +134,12 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 -(void)startupVerifyWait
 {
     NSCondition* startupVerifyCondition;
+    BSDebugLog(@"Getting condition.");
     @synchronized(self) {
         startupVerifyCondition = _startupVerifyCondition;
     }
     
+    BSDebugLog(@"Waiting for startup verify completion.");
     if (startupVerifyCondition) {
         [startupVerifyCondition lock];
             while (_startupVerifyCondition) {
@@ -145,11 +147,14 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
             }
         [startupVerifyCondition unlock];
     }
+    BSDebugLog(@"Completed waiting for startup verify.");
+
 }
 
 -(void) startupVerifyDone
 {
     NSCondition* startupVerifyCondition;
+    BSDebugLog(@"Getting condition.");
     @synchronized(self) {
         startupVerifyCondition = _startupVerifyCondition;
         if (!startupVerifyCondition) {
@@ -158,7 +163,9 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
         }
         _startupVerifyCondition = nil;
     }
+    BSDebugLog(@"Broadcasting startup verify condition.");
     [startupVerifyCondition broadcast];
+    BSDebugLog(@"Broadcast startup verify condition completed.");
 }
 
 #pragma mark Singleton Management

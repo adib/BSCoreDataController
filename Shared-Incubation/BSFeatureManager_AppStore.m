@@ -68,7 +68,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     NSMutableSet* enabledFeatures = self.enabledFeatures;
     NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
     // run license checking in the background for the benefit of already-licensed users.
-    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         int __block pendingCallback = (int) featureIdentifiers.count;
         NSMutableSet* validatedFeatures = [NSMutableSet setWithCapacity:featureIdentifiers.count];
         void (^checkCompletion)() = ^{
@@ -135,7 +135,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             pendingCallback = 0;
             checkCompletion();
         });
-    }];
+    });
 }
 
 

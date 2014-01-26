@@ -682,7 +682,6 @@
         _startButton.target = self;
         _startButton.action = @selector(greenButtonPressed:);
         // coloring the button using CIMonochromeFilter doesn't work well with gray buttons – only shows tint color when clicked
-        //_startButton.title = NSLocalizedString(@"Start", @"Start Button");
     }
     return _startButton;
 }
@@ -694,7 +693,6 @@
 {
     if (!_stopButton) {
         _stopButton = [self newActionButton];
-        //_stopButton.title = NSLocalizedString(@"Stop", @"Stop Button");
         _stopButton.target = self;
         _stopButton.action = @selector(redButtonPressed:);
     }
@@ -709,7 +707,7 @@
     if (!_flagButton) {
         _flagButton = [self newActionButton];
         _flagButton.title = NSLocalizedString(@"Flag", @"Flag button");
-        _flagButton.target = self;
+        _flagButton.target = nil; // first responder
         _flagButton.action = @selector(flagButtonPressed:);
         [_flagButton setImage:[NSImage imageNamed:@"BSFlagButtonTemplate"]];
         [_flagButton setImagePosition:NSImageLeft];
@@ -857,14 +855,5 @@
         self.selectedSpeechType = selected;
     }
 }
-
-
--(void) flagButtonPressed:(id) sender
-{
-    BSDebugLog(@"Flag button: %@",sender);
-    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc postNotificationName:BSSpeechTimerShowFlagNotification object:self.speechTimerLogic];
-}
-
 
 @end

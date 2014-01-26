@@ -17,7 +17,7 @@
 
 // TODO: use NSFormatter to convert time interval to string values.
 
-@interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate>
+@interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate,NSUserInterfaceValidations>
 @property (strong) IBOutlet NSArrayController *speechTypeListArrayController;
 
 @property (weak) IBOutlet NSToolbarItem *addSpeechTypeToolbarItem;
@@ -146,12 +146,37 @@
     }
 }
 
+#pragma mark NSUserInterfaceValidations
+
+- (BOOL)validateUserInterfaceItem:(id < NSValidatedUserInterfaceItem >)anItem
+{
+    SEL action = [anItem action];
+    if (action == @selector(editSelectedSpeechType:) || action == @selector(removeSelectedSpeechType:)) {
+        if (!_editingEnabled) {
+            return NO;
+        }
+        NSInteger selectedIndex = [self.speechTypeTableView selectedRow];
+        return selectedIndex >= 0;
+    }
+    return YES;
+}
+
 #pragma mark Action Handlers
 
 - (IBAction)addSpeechType:(id)sender
 {
     void (^handler)() = ^{
-        [self.speechTypeListArrayController add:sender];
+        NSArrayController* arrayController = self.speechTypeListArrayController;
+        [arrayController add:sender];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            NSTableView* tableView = self.speechTypeTableView;
+            NSInteger selectedRow  = [tableView selectedRow];
+            if (selectedRow >= 0) {
+                [tableView scrollRowToVisible:selectedRow];
+                [tableView editColumn:[tableView selectedColumn] row:selectedRow withEvent:nil select:YES];
+            }
+        }];
+        
         [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
     };
 #ifdef BETA_VERSION

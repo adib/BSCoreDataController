@@ -149,6 +149,8 @@ NSData* BSGetMACAddress(void);
 -(NSString*) appProductURLString;
 
 -(IBAction) showAppPurchaseScreen:(id)sender;
+-(IBAction) showAppFeedbackScreen:(id)sender;
+
 
 @end
 

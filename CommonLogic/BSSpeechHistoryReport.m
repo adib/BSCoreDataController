@@ -6,6 +6,7 @@
 //
 //
 
+#import <WebKit/WebKit.h>
 #import <CoreData/CoreData.h>
 #import <AddressBook/AddressBook.h>
 
@@ -70,6 +71,36 @@
     }
     _mailRecipients = [oratorMail allObjects];
 }
+
+#if !TARGET_OS_IPHONE
+
++(WebPreferences*) defaultWebPreferences
+{
+    static WebPreferences* obj;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        obj = [[WebPreferences alloc] initWithIdentifier:@"com.basilsalad.BSSpeechHistoryExport"];
+        obj.defaultFontSize = 13;
+        obj.standardFontFamily = @"HelveticaNeue";
+    });
+    return obj;
+}
+
+
++(NSDictionary*) defaultOptionsForHTML
+{
+    static NSDictionary* options;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        options = @{
+                    NSCharacterEncodingDocumentOption : @(NSUTF8StringEncoding),
+                    NSWebPreferencesDocumentOption : [self defaultWebPreferences]
+                    };
+    });
+    return options;
+}
+
+#endif // !TARGET_OS_IPHONE
 
 
 #pragma mark Properties

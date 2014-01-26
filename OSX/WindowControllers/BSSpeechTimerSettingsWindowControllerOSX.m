@@ -11,6 +11,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
 
+
 @interface BSSpeechTimerSettingsWindowControllerOSX ()
 @property (weak) IBOutlet NSButton *purchaseCustomSpeechTypesButton;
 

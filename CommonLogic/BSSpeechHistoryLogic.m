@@ -223,8 +223,8 @@
 
 -(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler
 {
-    [self loadData];
 #if TARGET_OS_IPHONE
+    [self loadData];
     NSMutableArray* itemsID = [NSMutableArray new];
     for (NSArray* buckets in self.dailySpeechHistory) {
         for (NSManagedObject* obj in buckets) {
@@ -232,7 +232,6 @@
         }
     }
 #endif
-    NSOperationQueue* callbackQueue = [NSOperationQueue currentQueue];
 
     NSManagedObjectContext* parentContext = self.managedObjectContext;
     NSManagedObjectContext* childContext = [[NSManagedObjectContext alloc] initWithConcurrencyType:NSPrivateQueueConcurrencyType];
@@ -251,11 +250,10 @@
         NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:childContext];
 #endif // TARGET_OS_IPHONE
         BSSpeechHistoryReport* report = [[BSSpeechHistoryReport alloc] initWithTimerModels:items];
-        // TODO: allow CSV only or HTML only report generation.
         [report generate];
-        [callbackQueue addOperationWithBlock:^{
+        dispatch_async(dispatch_get_main_queue(), ^{
             completionHandler(report,nil);
-        }];
+        });
     }];
 }
 

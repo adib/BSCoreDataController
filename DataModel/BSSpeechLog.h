@@ -13,6 +13,7 @@
 @property (nonatomic,readonly) BOOL isTimeMarkBlink;
 @property (nonatomic,readonly) BOOL isTimeMarkStop;
 +(NSArray*) completedItemsInManagedObjectContext:(NSManagedObjectContext*) objectContext;
++(BOOL) hasCompletedItemsInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 
 #endif
 @end

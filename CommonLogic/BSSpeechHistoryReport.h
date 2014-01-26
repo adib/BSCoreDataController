@@ -8,6 +8,9 @@
 
 #import <Foundation/Foundation.h>
 
+@class WebPreferences;
+// ---
+
 @interface BSSpeechHistoryReport : NSObject
 
 
@@ -21,4 +24,8 @@
 
 @property (nonatomic,readonly) NSArray* mailRecipients;
 
+#if !TARGET_OS_IPHONE
++(WebPreferences*) defaultWebPreferences;
++(NSDictionary*) defaultOptionsForHTML;
+#endif //  !TARGET_OS_IPHONE
 @end

@@ -16,6 +16,9 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechHistoryLogic.h"
+#import "BSSpeechHistoryReport.h"
+#import "BSSpeechLog.h"
 
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
@@ -24,13 +27,16 @@
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
 
-@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate>
+@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations>
 
 @property (weak) IBOutlet NSMenu *windowMenu;
 @property (weak) IBOutlet NSMenuItem *timerControlsMenuItem;
 @property (weak) IBOutlet NSMenuItem *timerDisplayMenuItem;
 @property (weak) IBOutlet NSMenuItem *speechHistoryMenuItem;
 @property (weak) IBOutlet NSMenuItem *speechTypesMenuItem;
+
+@property (weak) IBOutlet NSMenuItem *greenButtonMenuItem;
+@property (weak) IBOutlet NSMenuItem *redButtonMenuItem;
 
 @property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
@@ -43,7 +49,6 @@
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
-@property (nonatomic,strong,readonly) NSMapTable* menuItemToWindowMap;
 
 @end
 
@@ -63,21 +68,8 @@ enum {
     BSSpeechTimerDataController* _speechTimerDataController;
 }
 
--(void) actionSender:(id)sender toggleWindowController:(NSWindowController*) ctrl updatingMenuItem:(NSMenuItem*) menuItem
-{
-    NSWindow* window = ctrl.window;
-    if ([window isVisible]) {
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            // need to start it on a different cycle otherwise it may only work the second time it's closed whenever it was opened initially.
-            [window performClose:nil];
-        }];
-    } else {
-        [window makeKeyAndOrderFront:sender];
-    }
-}
 
-
--(void) setupWindowController:(NSWindowController*) ctrl restorationIdentifier:(NSString*) restorationIdentifier toggleMenuItem:(NSMenuItem*) menuItem
+-(void) setupWindowController:(NSWindowController*) ctrl restorationIdentifier:(NSString*) restorationIdentifier
 {
     NSWindow* window = ctrl.window;
     if (restorationIdentifier) {
@@ -85,9 +77,29 @@ enum {
         window.restorable = YES;
         window.identifier = restorationIdentifier;
     }
-    
-    if (menuItem) {
-        [self.menuItemToWindowMap setObject:window forKey:menuItem];
+}
+
+-(void) menuItem:(NSMenuItem*) menuItem setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
+{
+    switch (state) {
+        case BSSpeechTimerControlButtonStateStart:
+            menuItem.title = NSLocalizedString(@"Start Timer",@"Menu Item");
+            break;
+        case BSSpeechTimerControlButtonStateStop:
+            menuItem.title = NSLocalizedString(@"Stop Timer",@"Menu Item");
+            break;
+        case BSSpeechTimerControlButtonStatePause:
+            menuItem.title = NSLocalizedString(@"Pause Timer",@"Menu Item");
+            break;
+        case BSSpeechTimerControlButtonStateResume:
+            menuItem.title = NSLocalizedString(@"Resume Timer",@"Menu Item");
+            break;
+        case BSSpeechTimerControlButtonStateReset:
+            menuItem.title = NSLocalizedString(@"Reset Timer",@"Menu Item");
+            break;
+        default:
+            menuItem.title = @"";
+            break;
     }
 }
 
@@ -107,6 +119,17 @@ enum {
     }];
 }
 
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
+    [self menuItem:self.greenButtonMenuItem setSpeechTimerControlState:timerLogic.greenButtonState];
+    [self menuItem:self.redButtonMenuItem setSpeechTimerControlState:timerLogic.redButtonState];
+}
 
 #pragma mark NSApplicationDelegate
 
@@ -130,6 +153,8 @@ enum {
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
     [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
+    [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+
 
     if (!_speechTimerDataController) {
         _speechTimerDataController = [BSSpeechTimerDataController new];
@@ -257,14 +282,12 @@ enum {
 
 #pragma mark NSMenuValidation
 
+/*
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem
 {
-    NSWindow* window = [self.menuItemToWindowMap objectForKey:menuItem];
-    if (window) {
-        [menuItem setState:window.isVisible ? NSOnState : NSOffState];
-    }
-    return YES;
+    return [self validateUserInterfaceItem:menuItem];
 }
+ */
 
 
 #pragma mark Property Access
@@ -289,7 +312,7 @@ enum {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
         ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
-        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerDisplayWindowIdentifier toggleMenuItem:self.timerDisplayMenuItem];
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerDisplayWindowIdentifier];
         _speechTimerDisplayWindowController  = ctrl;
     }
     return _speechTimerDisplayWindowController;
@@ -305,7 +328,7 @@ enum {
             ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
             [ctrl reloadData];
         }
-        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerControlWindowIdentifier toggleMenuItem:self.timerControlsMenuItem];
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerControlWindowIdentifier];
         _speechTimerControlWindowController = ctrl;
     }
     return _speechTimerControlWindowController;
@@ -318,7 +341,7 @@ enum {
     if (!_speechHistoryListWindowController) {
     	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
         ctrl.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
-        [self setupWindowController:ctrl restorationIdentifier:BSSpeechHistoryListWindowIdentifier toggleMenuItem:self.speechHistoryMenuItem];
+        [self setupWindowController:ctrl restorationIdentifier:BSSpeechHistoryListWindowIdentifier];
         _speechHistoryListWindowController = ctrl;
     }
     return _speechHistoryListWindowController;
@@ -332,7 +355,7 @@ enum {
     if (!_speechConfigWindowController) {
         _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
         _speechConfigWindowController.managedObjectContext = _speechTimerDataController.managedObjectContext;
-        [self setupWindowController:_speechConfigWindowController restorationIdentifier:BSSpeechConfigWindowIdentifier toggleMenuItem:self.speechTypesMenuItem];
+        [self setupWindowController:_speechConfigWindowController restorationIdentifier:BSSpeechConfigWindowIdentifier];
     }
     return _speechConfigWindowController;
 }
@@ -351,19 +374,132 @@ enum {
 	return _applicationSupportFolderName;
 }
 
-@synthesize menuItemToWindowMap = _menuItemToWindowMap;
 
--(NSMapTable *)menuItemToWindowMap
+#pragma mark NSUserInterfaceValidations
+
+- (BOOL)validateUserInterfaceItem:(id < NSValidatedUserInterfaceItem >)anItem
 {
-    if (!_menuItemToWindowMap) {
-        _menuItemToWindowMap = [NSMapTable weakToWeakObjectsMapTable];
+    SEL action = [anItem action];
+    if (action == @selector(greenButtonPressed:) || action == @selector(redButtonPressed:)) {
+        BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+        return timerLogic.speechType != nil;
+    } else if(action == @selector(flagButtonPressed:)) {
+        return _speechTimerDisplayWindowController.window.isVisible;
+    } else if(action == @selector(mailSpeechHistory:)) {
+        NSManagedObjectContext* objectContext = _speechTimerDataController.speechHistoryLogic.managedObjectContext;
+        if (!objectContext) {
+            return NO;
+        }
+        return [BSSpeechLog hasCompletedItemsInManagedObjectContext:objectContext];
     }
-    return _menuItemToWindowMap;
+    return YES;
 }
 
 
 #pragma mark Action Handlers
 
+
+-(IBAction) greenButtonPressed:(id)sender
+{
+    [_speechTimerDataController.speechTimerLogic greenButtonPressed:sender];
+}
+
+
+-(IBAction) redButtonPressed:(id) sender
+{
+    [_speechTimerDataController.speechTimerLogic redButtonPressed:sender];
+}
+
+-(IBAction) flagButtonPressed:(id) sender
+{
+    BSDebugLog(@"Flag button: %@",sender);
+    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+    if (!timerLogic) {
+        return;
+    }
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc postNotificationName:BSSpeechTimerShowFlagNotification object:timerLogic];
+}
+
+- (IBAction)addSpeechType:(id)sender
+{
+    BSSpeechConfigWindowControllerOSX* ctrl = self.speechConfigWindowController;
+    [ctrl showWindow:sender];
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        [ctrl addSpeechType:sender];
+    }];
+}
+
+
+-(IBAction)mailSpeechHistory:(id)sender
+{
+    BSSpeechHistoryLogic* speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
+    if (!speechHistoryLogic) {
+        BSDebugLog(@"Empty speech history logic.");
+        return;
+    }
+
+    BOOL toggledEnabled = NO;
+    if ([sender respondsToSelector:@selector(setEnabled:)]) {
+        [sender setEnabled:NO];
+        toggledEnabled = YES;
+    }
+    void(^cleanup)() = ^{
+        if (toggledEnabled) {
+            [sender setEnabled:YES];
+        }
+    };
+    [speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+        if (errorOrNil) {
+            BSErrorLog(@"Error generating report: %@",errorOrNil);
+            NSAlert* alert = [NSAlert alertWithError:errorOrNil];
+            
+            NSWindow* window = nil;
+            if ([sender respondsToSelector:@selector(window)]) {
+                window = [sender window];
+            }
+            if (!window) {
+                window = [[NSApplication sharedApplication] keyWindow];
+            }
+            
+            void(^alertCompletionHandler)(NSModalResponse) = ^(NSModalResponse returnCode) {
+                cleanup();
+            };
+            
+            if(window) {
+                [alert beginSheetModalForWindow:window completionHandler:alertCompletionHandler];
+            } else {
+                alertCompletionHandler([alert runModal]);
+            }
+            
+        } else {
+            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+                NSUUID* uuid = [NSUUID new];
+                NSString* tempDir = [NSTemporaryDirectory() stringByAppendingPathComponent:[uuid UUIDString]];
+                NSFileManager* fm = [NSFileManager new];
+                [fm createDirectoryAtPath:tempDir withIntermediateDirectories:YES attributes:nil error:nil];
+                
+                NSString* tempFile = [tempDir stringByAppendingPathComponent:@"report.csv"];
+                NSURL* tempFileURL = [NSURL fileURLWithPath:tempFile];
+                NSData* csv = [report reportCSV];
+                [csv writeToURL:tempFileURL atomically:NO];
+                
+                NSDictionary* options = [[report class] defaultOptionsForHTML];
+                NSString* htmlText = [report reportHTML];
+                NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
+                NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
+                
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
+                    // TODO: list down e-mail addresses.
+                    NSArray* shareItems = @[textAttributedString,tempFileURL];
+                    [mailShare performWithItems:shareItems];
+                    cleanup();
+                });
+            });
+        }
+    }];
+}
 
 - (IBAction)showPreferencesWindow:(id)sender
 {
@@ -372,24 +508,23 @@ enum {
 
 -(IBAction)showTimerControlsWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:self.speechTimerControlWindowController updatingMenuItem:self.timerControlsMenuItem];
+    [self.speechTimerControlWindowController showWindow:sender];
 }
 
 -(IBAction)showTimerDisplayWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:self.speechTimerDisplayWindowController updatingMenuItem:self.timerDisplayMenuItem];
+    [self.speechTimerDisplayWindowController showWindow:sender];
 }
 
 -(IBAction)showSpeechHistoryWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:self.speechHistoryListWindowController updatingMenuItem:self.speechHistoryMenuItem];
+    [self.speechHistoryListWindowController showWindow:sender];
 }
 
 -(IBAction)showSpeechTypesWindow:(id)sender
 {
-    [self actionSender:sender toggleWindowController:self.speechConfigWindowController updatingMenuItem:self.speechTypesMenuItem];
+    [self.speechConfigWindowController showWindow:sender];
 }
-
 
 - (IBAction)arrangeWindows:(id)sender
 {
@@ -413,5 +548,6 @@ enum {
         
     } completionHandler:nil];
 }
+
 
 @end

@@ -141,6 +141,19 @@ NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
 #endif // !TARGET_OS_IPHONE
 
 
++(BOOL) hasCompletedItemsInManagedObjectContext:(NSManagedObjectContext*) objectContext
+{
+    NSFetchRequest* fetch = [NSFetchRequest new];
+    fetch.entity = [self entityInManagedObjectContext:objectContext];
+    fetch.predicate = [NSPredicate predicateWithFormat:@"%K == YES",BSSpeechLogAttributes.completed];
+    fetch.fetchLimit = 1;
+    NSError* fetchError = nil;
+    NSArray* items = [objectContext executeFetchRequest:fetch error:&fetchError];
+    if (fetchError) {
+        BSErrorLog(@"Error fetching speech history: %@",fetchError);
+    }
+    return items.count > 0;
+}
 
 
 @end

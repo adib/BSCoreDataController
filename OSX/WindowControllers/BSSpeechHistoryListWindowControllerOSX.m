@@ -5,7 +5,6 @@
 //  Created by Sasmito Adibowo on 25-08-13.
 //
 //
-#import <WebKit/WebKit.h>
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "BSSpeechTimerDataController.h"
@@ -17,7 +16,7 @@
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
-@interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate,NSWindowDelegate>
+@interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate,NSWindowDelegate,NSUserInterfaceValidations>
 
 @property (strong) IBOutlet NSArrayController *speechHistoryListArrayController;
 
@@ -25,31 +24,6 @@
 
 @implementation BSSpeechHistoryListWindowControllerOSX
 
-
-+(WebPreferences*) defaultWebPreferences {
-    static WebPreferences* obj;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        obj = [[WebPreferences alloc] initWithIdentifier:@"com.basilsalad.BSSpeechHistoryExport"];
-        obj.defaultFontSize = 13;
-        obj.standardFontFamily = @"HelveticaNeue";        
-    });
-    return obj;
-}
-
-
-+(NSDictionary*) defaultOptions
-{
-    static NSDictionary* options;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        options = @{
-                    NSCharacterEncodingDocumentOption : @(NSUTF8StringEncoding),
-                    NSWebPreferencesDocumentOption : [self defaultWebPreferences]
-                    };
-    });
-    return options;
-}
 
 -(void) reload:(id) sender
 {
@@ -140,54 +114,22 @@
 
 // TODO
 
-#pragma mark Command Handlers
+#pragma mark NSUserInterfaceValidations
 
--(IBAction)mailSpeechHistory:(id)sender
+-(BOOL)validateUserInterfaceItem:(id<NSValidatedUserInterfaceItem>)anItem
 {
-    BOOL toggledEnabled = NO;
-    if ([sender respondsToSelector:@selector(setEnabled:)]) {
-        [sender setEnabled:NO];
-        toggledEnabled = YES;
+    SEL action = [anItem action];
+    if(action == @selector(exportSpeechHistory:)) {
+        NSManagedObjectContext* objectContext = self.speechHistoryLogic.managedObjectContext;
+        if (!objectContext) {
+            return NO;
+        }
+        return [BSSpeechLog hasCompletedItemsInManagedObjectContext:objectContext];
     }
-    void(^cleanup)() = ^{
-        if (toggledEnabled) {
-            [sender setEnabled:YES];
-        }
-    };
-    [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
-        if (errorOrNil) {
-            BSErrorLog(@"Error generating report: %@",errorOrNil);
-            NSAlert* alert = [NSAlert alertWithError:errorOrNil];
-            [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
-                cleanup();
-            }];
-        } else {
-            [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
-                NSUUID* uuid = [NSUUID new];
-                NSString* tempDir = [NSTemporaryDirectory() stringByAppendingPathComponent:[uuid UUIDString]];
-                NSFileManager* fm = [NSFileManager new];
-                [fm createDirectoryAtPath:tempDir withIntermediateDirectories:YES attributes:nil error:nil];
-                
-                NSString* tempFile = [tempDir stringByAppendingPathComponent:@"report.csv"];
-                NSURL* tempFileURL = [NSURL fileURLWithPath:tempFile];
-                NSData* csv = [report reportCSV];
-                [csv writeToURL:tempFileURL atomically:NO];
-                
-                NSDictionary* options = [[self class] defaultOptions];
-                NSString* htmlText = [report reportHTML];
-                NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
-                NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
-                
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                    NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
-                    NSArray* shareItems = @[textAttributedString,tempFileURL];
-                    [mailShare performWithItems:shareItems];
-                    cleanup();
-                }];
-            }];
-        }
-    }];
+    return YES;
 }
+
+#pragma mark Command Handlers
 
 
 - (IBAction)exportSpeechHistory:(id)sender

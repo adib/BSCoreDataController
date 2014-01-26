@@ -79,4 +79,21 @@
 #endif
 }
 
+-(IBAction) showAppFeedbackScreen:(id)sender
+{
+    NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
+    NSString* appVersion = infoDictionary[@"CFBundleShortVersionString"];
+    NSString* appBuild = infoDictionary[@"CFBundleVersion"];
+    NSString* subject = [NSString stringWithFormat:NSLocalizedString(@"Feedback: %@ %@ (%@)",@"Feedback Subject"),[self appDisplayName],appVersion,appBuild];
+    NSString* email = @"support@basil-salad.com";
+    NSString* urlString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",email,[subject stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+    NSURL* mailURL = [NSURL URLWithString:urlString];
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:mailURL];
+#else
+    [[NSWorkspace sharedWorkspace] openURL:mailURL];
+#endif
+}
+
+
 @end

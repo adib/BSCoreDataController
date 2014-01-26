@@ -25,6 +25,7 @@ NSObject
 -(NSString*) appProductURLString;
 
 -(IBAction) showAppPurchaseScreen:(id)sender;
+-(IBAction) showAppFeedbackScreen:(id)sender;
 
 -(void) applicationWillFinishLaunching;
 -(void) applicationDidFinishLaunching;

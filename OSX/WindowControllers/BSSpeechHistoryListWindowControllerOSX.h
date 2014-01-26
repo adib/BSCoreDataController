@@ -13,7 +13,6 @@
 // ---
 
 @interface BSSpeechHistoryListWindowControllerOSX : NSWindowController
--(IBAction)mailSpeechHistory:(id)sender;
 
 @property (nonatomic,weak) BSSpeechHistoryLogic* speechHistoryLogic;
 - (IBAction)exportSpeechHistory:(id)sender;

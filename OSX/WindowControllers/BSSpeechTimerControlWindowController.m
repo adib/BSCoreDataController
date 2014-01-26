@@ -163,7 +163,7 @@
     }
     self.oratorNameLookupInProgress = YES;
     NSString* searchString = [self.oratorNameTextField.stringValue copy];
-    [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         ABSearchElement* (^searchElementForToken)() = ^(NSString* token){
             ABSearchElement* firstNameLookup = [ABPerson searchElementForProperty:kABFirstNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
             ABSearchElement* lastNameLookup = [ABPerson searchElementForProperty:kABLastNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
@@ -198,6 +198,7 @@
         NSUInteger recordsCount = records.count;
         if (recordsCount > 0) {
             NSMutableDictionary* namesMapping = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
+            NSMutableDictionary* namesToRecord = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
             for (ABPerson* person in records) {
                 if (![person isKindOfClass:[ABPerson class]]) {
                     continue;
@@ -227,9 +228,17 @@
                 }
                 NSString* recordID = person.uniqueId;
                 if (recordID.length > 0) {
-                    // make into one object
                     NSString* name = [personName copy];
+                    ABPerson* existingPerson = namesToRecord[name];
+                    if (existingPerson) {
+                        if ([existingPerson valueForKey:kABEmailProperty]) {
+                            continue; // already have email, don't overwrite.
+                        }
+                    }
+                    
+                    // make into one object
                     namesMapping[name] = recordID;
+                    namesToRecord[name] = person;
                 }
             }
             const NSUInteger namesCount = namesMapping.count;
@@ -249,7 +258,7 @@
                 self.oratorNameLookupInProgress = NO;
             }];
         }
-    }];
+    });
 }
 
 

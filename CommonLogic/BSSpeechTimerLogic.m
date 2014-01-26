@@ -275,6 +275,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 #endif
         
         if (person) {
+            BSDebugLog(@"orator record: %@",person);
             // we're selecting a phonebook record.
             
 #if TARGET_OS_IPHONE

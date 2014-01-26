@@ -488,10 +488,12 @@ enum {
                 NSString* htmlText = [report reportHTML];
                 NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
                 NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
+                NSArray* recipients = [report.mailRecipients copy];
                 
                 dispatch_async(dispatch_get_main_queue(), ^{
                     NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
                     // TODO: list down e-mail addresses.
+                    mailShare.recipients = recipients;
                     NSArray* shareItems = @[textAttributedString,tempFileURL];
                     [mailShare performWithItems:shareItems];
                     cleanup();

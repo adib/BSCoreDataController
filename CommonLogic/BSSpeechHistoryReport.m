@@ -5,8 +5,9 @@
 //  Created by Sasmito Adibowo on 13-08-13.
 //
 //
-
+#if !TARGET_OS_IPHONE
 #import <WebKit/WebKit.h>
+#endif
 #import <CoreData/CoreData.h>
 #import <AddressBook/AddressBook.h>
 

@@ -165,7 +165,10 @@
 
 - (IBAction)addSpeechType:(id)sender
 {
-    void (^handler)() = ^{
+    NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
+    void (^handler)(BOOL) = ^(BOOL featureValid){
+        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"add"];
+
         NSArrayController* arrayController = self.speechTypeListArrayController;
         [arrayController add:sender];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -180,47 +183,45 @@
         [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
     };
 #ifdef BETA_VERSION
-    handler();
+    handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
-        if (featureValid) {
-            handler();
-        }
-    }];
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
 #endif
 }
 
 - (IBAction)removeSelectedSpeechType:(id)sender
 {
-    void(^handler)() = ^{
+    NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
+    void(^handler)(BOOL) = ^(BOOL featureValid){
+        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"remove"];
+        if (!featureValid) {
+            return;
+        }
         [self.speechTypeListArrayController remove:sender];
         [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTypeModifiedNotification object:self] postingStyle:NSPostWhenIdle];
     };
 #ifdef BETA_VERSION
-    handler();
+    handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
-        if (featureValid) {
-            handler();
-        }
-    }];
+    [[BSFeatureManager defaultInstance] validateFeature:feature purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
 #endif
 }
 
 - (IBAction)editSelectedSpeechType:(id)sender
 {
-    void(^handler)() = ^{
+    NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
+    void(^handler)(BOOL) = ^(BOOL featureValid){
+        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"edit"];
+        if (!featureValid) {
+            return;
+        }
         NSTableView* tableView = self.speechTypeTableView;
         [tableView editColumn:[tableView selectedColumn] row:[tableView selectedRow] withEvent:nil select:YES];
     };
 #ifdef BETA_VERSION
-    handler();
+    handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
-        if (featureValid) {
-            handler();
-        }
-    }];
+    [[BSFeatureManager defaultInstance] validateFeature:feature purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
 #endif
 }
 @end

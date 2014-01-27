@@ -10,3 +10,6 @@
 [submodule "Externals/BSCoreDataController"]
 	path = Externals/BSCoreDataController
 	url = https://github.com/adib/BSCoreDataController.git
+[submodule "Externals/WebTracker"]
+	path = Externals/WebTracker
+	url = adib@alexandria.local:/shares/githome/WebTracker.git

@@ -331,6 +331,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
             [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+#else
+            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-start"];
 #endif
             break;
         case BSSpeechTimerStateRunning:
@@ -377,15 +379,14 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
             [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+            [Flurry endTimedEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:nil];
+#else
+            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-end"];
 #endif
 			break;
 		case BSSpeechTimerStatePaused:
 			if (memento.timerStarted) {
 				[self saveTimerHistory];
-                // TODO: add analytics for OS X as well
-#if TARGET_OS_IPHONE
-                [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
-#endif
 			}
 			// fall through
 		case BSSpeechTimerStateStopped:

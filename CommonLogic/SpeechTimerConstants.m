@@ -103,4 +103,24 @@ NSString* BSAppMailReferralURLString()
     return str;
 }
 
+#if !TARGET_OS_IPHONE
+@implementation BSWebTracker (SpeechTimerConstants)
+
++(instancetype)defaultInstance
+{
+    static BSWebTracker* instance;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        instance = [self new];
+        // TODO: setup this subdomain
+        instance.trackerURLString = [NSString stringWithFormat:@"%s://%s.%s","http","t","speechtimer.org"];
+    });
+    return instance;
+}
+
+@end
+#endif // !TARGET_OS_IPHONE
+
+
+
 

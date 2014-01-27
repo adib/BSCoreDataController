@@ -90,6 +90,8 @@
 		C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05843E417BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
+		C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
+		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C065302018939D0A00B9C297 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
 		C065302118939D1200B9C297 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
 		C06BD6BE17B9E933004CB1F8 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */; };
@@ -641,6 +643,8 @@
 		C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTemplateExportFilters.m; sourceTree = "<group>"; };
 		C05843E217BBC5A800931FA1 /* id */ = {isa = PBXFileReference; lastKnownFileType = text; name = id; path = id.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
 		C05843E617BBC5B400931FA1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = en.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
+		C05AEDC818968F9F00C0745A /* BSWebTracker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSWebTracker.h; path = WebTracker/BSWebTracker.h; sourceTree = "<group>"; };
+		C05AEDC918968F9F00C0745A /* BSWebTracker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSWebTracker.m; path = WebTracker/BSWebTracker.m; sourceTree = "<group>"; };
 		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
 		C06BD6CA17B9EA6C004CB1F8 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = id; path = id.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
 		C06BD6CD17B9EA75004CB1F8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = en; path = en.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
@@ -1014,6 +1018,15 @@
 				C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */,
 			);
 			path = AppLogic;
+			sourceTree = "<group>";
+		};
+		C05AEDC318968F7800C0745A /* WebTracker */ = {
+			isa = PBXGroup;
+			children = (
+				C05AEDC818968F9F00C0745A /* BSWebTracker.h */,
+				C05AEDC918968F9F00C0745A /* BSWebTracker.m */,
+			);
+			path = WebTracker;
 			sourceTree = "<group>";
 		};
 		C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */ = {
@@ -1489,6 +1502,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C05AEDC318968F7800C0745A /* WebTracker */,
 				C0E84510187925DC0021E821 /* UIImageEffects */,
 				C0F5651E1873F825009233F7 /* FlurryAnalytics */,
 				C06F7CC1186ABD430027E9BB /* OpenSSL */,
@@ -2276,6 +2290,7 @@
 				C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */,
 				C0FE9C6C1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0C631171789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
+				C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */,
 				C0D3EE82178AE69E00F591F6 /* BSSpeechType.m in Sources */,
 				C026975317C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m in Sources */,
 				C0D3EE85178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */,
@@ -2378,6 +2393,7 @@
 				C0DA7D7B188D34A200D6FE40 /* BSLookupTextField.m in Sources */,
 				C0DA7D7C188D34A200D6FE40 /* _BSSpeechLog.m in Sources */,
 				C0DA7D7D188D34A200D6FE40 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
+				C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */,
 				C0DA7D7E188D34A200D6FE40 /* BSSpeechType.m in Sources */,
 				C0DA7D7F188D34A200D6FE40 /* BSSpeechTimerSettingsWindowControllerOSX.m in Sources */,
 				C0DA7D80188D34A200D6FE40 /* BSSpeechLogNoiseWord.m in Sources */,

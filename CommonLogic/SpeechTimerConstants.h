@@ -8,6 +8,10 @@
 
 #import <Foundation/Foundation.h>
 
+#if !TARGET_OS_IPHONE
+#import "BSWebTracker.h"
+#endif // !TARGET_OS_IPHONE
+
 extern NSString* const BSSpeechTimerDataAvailableNotification;
 extern NSString* const BSSpeechTimerPrefKeyTimeMarkAlert;
 extern NSString* const BSSpeechTimerPrefKeyAlertBlinkSound;
@@ -47,3 +51,13 @@ extern NSString* const BSAnalyticsBeaconSpeechTypeDelete;
 extern NSString* const BSAnalyticsParameterFeatureValidated;
 extern NSString* const BSAnalyticsParameterSpeechTypeEditMode;
 extern NSString* const BSAnalyticsParameterProductIDKey;
+
+
+#if !TARGET_OS_IPHONE
+
+@interface BSWebTracker (SpeechTimerConstants)
+
++(instancetype) defaultInstance;
+@end
+
+#endif // !TARGET_OS_IPHONE

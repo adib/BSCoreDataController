@@ -492,10 +492,10 @@ enum {
                 
                 dispatch_async(dispatch_get_main_queue(), ^{
                     NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
-                    // TODO: list down e-mail addresses.
                     mailShare.recipients = recipients;
                     NSArray* shareItems = @[textAttributedString,tempFileURL];
                     [mailShare performWithItems:shareItems];
+                    [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconExport content:@"" term:@"export-mail"];
                     cleanup();
                 });
             });

@@ -262,7 +262,6 @@ enum {
         [self presentViewController:mailComposer animated:YES completion:nil];
     }];
     
-    // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
     [Flurry logEvent:BSAnalyticsBeaconExport timed:NO];
 #endif

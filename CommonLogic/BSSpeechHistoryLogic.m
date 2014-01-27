@@ -181,6 +181,8 @@
     // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
     [Flurry logEvent:BSAnalyticsBeaconClearSpeechHistory timed:NO];
+#else
+    [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconClearSpeechHistory content:@"" term:@""];
 #endif
 
 }

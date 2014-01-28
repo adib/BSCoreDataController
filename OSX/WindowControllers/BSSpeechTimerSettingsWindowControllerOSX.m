@@ -14,6 +14,7 @@
 
 @interface BSSpeechTimerSettingsWindowControllerOSX ()
 @property (weak) IBOutlet NSButton *purchaseCustomSpeechTypesButton;
+@property (weak) IBOutlet NSButton *restorePurchasesButton;
 
 @end
 
@@ -42,9 +43,15 @@
     windowFrame.origin.y = screenFrame.origin.y + screenFrame.size.height - windowGap.height - windowFrame.size.height;
     [window setFrame:windowFrame display:NO];
     
+#ifdef BETA_VERSION
+    [self enableCustomSpeechTypesButton:YES];
+    [self.purchaseCustomSpeechTypesButton setEnabled:NO];
+    [self.restorePurchasesButton setEnabled:NO];
+#else
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
     }];
+#endif //BETA_VERSION
 }
 
 -(void) enableCustomSpeechTypesButton:(BOOL) enabled

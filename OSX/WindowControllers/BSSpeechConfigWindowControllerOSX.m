@@ -112,9 +112,13 @@
     [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
     
     _editingEnabled = NO;
+#ifdef BETA_VERSION
+    [self customSpeechTypesFeatureEnabled:YES];
+#else
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     }];
+#endif // BETA_VERSION
 }
 
 

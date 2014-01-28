@@ -92,8 +92,7 @@
 		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
-		C065302018939D0A00B9C297 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
-		C065302118939D1200B9C297 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
+		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
 		C06BD6BE17B9E933004CB1F8 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */; };
 		C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
 		C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
@@ -1918,7 +1917,6 @@
 				C022089D18127ED700D2DEA4 /* BSAddTemplate.pdf in Resources */,
 				C022089A18127DA600D2DEA4 /* BSEditTemplate.pdf in Resources */,
 				C022089E18127ED700D2DEA4 /* BSRemoveTemplate.pdf in Resources */,
-				C065302118939D1200B9C297 /* Credits.rtf in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
@@ -1941,6 +1939,7 @@
 				C09D6351179ABF8C00823647 /* pop.aif in Resources */,
 				C09D6354179ABF8C00823647 /* doorbell.aif in Resources */,
 				C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
+				C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */,
 				C0C06F4D1775617B004FF4B4 /* InfoPlist.strings in Resources */,
 				C09D6357179ABF8C00823647 /* alarm.aif in Resources */,
 				C0A677D3177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
@@ -1971,7 +1970,6 @@
 				C0DA7DA4188D34A200D6FE40 /* BSAddTemplate.pdf in Resources */,
 				C0DA7DA5188D34A200D6FE40 /* BSEditTemplate.pdf in Resources */,
 				C0DA7DA6188D34A200D6FE40 /* BSRemoveTemplate.pdf in Resources */,
-				C065302018939D0A00B9C297 /* Credits.rtf in Resources */,
 				C0DA7DA7188D34A200D6FE40 /* doorbell.aif in Resources */,
 				C0DA7DA8188D34A200D6FE40 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0DA7DA9188D34A200D6FE40 /* BSUserInterfaceDefaults.plist in Resources */,
@@ -2604,7 +2602,7 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2621,7 +2619,7 @@
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2905,7 +2903,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_OBJC_ARC = YES;
@@ -2957,7 +2955,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_OBJC_ARC = YES;

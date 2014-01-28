@@ -8,6 +8,7 @@
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechTimerSettingsWindowControllerOSX">
             <connections>
                 <outlet property="purchaseCustomSpeechTypesButton" destination="YhW-5E-28Z" id="Zag-s2-9R4"/>
+                <outlet property="restorePurchasesButton" destination="iBA-LR-WEA" id="gJ3-vY-ZzU"/>
                 <outlet property="window" destination="1" id="3"/>
             </connections>
         </customObject>

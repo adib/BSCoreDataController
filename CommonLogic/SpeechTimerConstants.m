@@ -111,8 +111,7 @@ NSString* BSAppMailReferralURLString()
     static BSWebTracker* instance;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        instance = [self new];
-        // TODO: setup this subdomain
+        instance = [BSWebTracker new];
         instance.trackerURLString = [NSString stringWithFormat:@"%s://%s.%s","http","t","speechtimer.org"];
     });
     return instance;

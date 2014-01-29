@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C00232FE189929600073766D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
 		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
@@ -412,7 +413,6 @@
 		C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCC17C9251000F16CA7 /* libicucore.dylib */; };
 		C0DA7D8D188D34A200D6FE40 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */; };
 		C0DA7D8E188D34A200D6FE40 /* libTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0CB7D8A17C9201700697001 /* libTemplateEngine.a */; };
-		C0DA7D8F188D34A200D6FE40 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7517880A4500834A15 /* StoreKit.framework */; };
 		C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903EC177335D6002694E4 /* Cocoa.framework */; };
 		C0DA7D91188D34A200D6FE40 /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06F7CC4186ABDCA0027E9BB /* libssl.a */; };
 		C0DA7D92188D34A200D6FE40 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04EAE55184E3166004A9193 /* Crashlytics.framework */; };
@@ -499,7 +499,6 @@
 		C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C701788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
-		C0FE9C7617880A4500834A15 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7517880A4500834A15 /* StoreKit.framework */; };
 		C0FE9C7A17880A6400834A15 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7917880A6400834A15 /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -556,6 +555,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C00232FD189929600073766D /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
 		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
 		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
@@ -855,7 +855,6 @@
 		C0FE9C571788055300834A15 /* _BSManagedObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = _BSManagedObject.m; sourceTree = "<group>"; };
 		C0FE9C581788055300834A15 /* _BSManagedObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSManagedObject.h; sourceTree = "<group>"; };
 		C0FE9C7417880A1600834A15 /* SpeechTimer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = SpeechTimer.entitlements; path = ../SpeechTimer.entitlements; sourceTree = "<group>"; };
-		C0FE9C7517880A4500834A15 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		C0FE9C7917880A6400834A15 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MapKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
@@ -927,7 +926,6 @@
 				C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */,
 				C01B9DCB17C924FE00F16CA7 /* AddressBook.framework in Frameworks */,
 				C0CB7D8D17C9237A00697001 /* libTemplateEngine.a in Frameworks */,
-				C0FE9C7617880A4500834A15 /* StoreKit.framework in Frameworks */,
 				C0B903ED177335D6002694E4 /* Cocoa.framework in Frameworks */,
 				C06F7CC8186ABDCA0027E9BB /* libssl.a in Frameworks */,
 				C04EAE56184E3166004A9193 /* Crashlytics.framework in Frameworks */,
@@ -953,6 +951,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C00232FE189929600073766D /* StoreKit.framework in Frameworks */,
 				C0DA7D86188D34A200D6FE40 /* WebKit.framework in Frameworks */,
 				C0DA7D87188D34A200D6FE40 /* IOKit.framework in Frameworks */,
 				C0DA7D88188D34A200D6FE40 /* libcrypto.a in Frameworks */,
@@ -962,7 +961,6 @@
 				C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */,
 				C0DA7D8D188D34A200D6FE40 /* AddressBook.framework in Frameworks */,
 				C0DA7D8E188D34A200D6FE40 /* libTemplateEngine.a in Frameworks */,
-				C0DA7D8F188D34A200D6FE40 /* StoreKit.framework in Frameworks */,
 				C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */,
 				C0DA7D91188D34A200D6FE40 /* libssl.a in Frameworks */,
 				C0DA7D92188D34A200D6FE40 /* Crashlytics.framework in Frameworks */,
@@ -1203,6 +1201,7 @@
 		C0B903CB1773349C002694E4 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				C00232FD189929600073766D /* StoreKit.framework */,
 				C0F5653018743622009233F7 /* iAd.framework */,
 				C0F565261873F938009233F7 /* SystemConfiguration.framework */,
 				C00561B3187153CB00EC3E38 /* CoreImage.framework */,
@@ -1221,7 +1220,6 @@
 				C0A89C29179C1C0D006EC71F /* AddressBook.framework */,
 				C09D6361179AE64500823647 /* AudioToolbox.framework */,
 				C0FE9C7917880A6400834A15 /* MapKit.framework */,
-				C0FE9C7517880A4500834A15 /* StoreKit.framework */,
 				C0C7B4561787B66D0077043B /* CoreData.framework */,
 				C0A677C1177E89C600A5AB68 /* StoreKit.framework */,
 				C02F8CC41775863D001F3F23 /* CoreGraphics.framework */,
@@ -1746,6 +1744,11 @@
 					};
 					C0DA7D4B188D34A200D6FE40 = {
 						DevelopmentTeam = F3VP86DSRS;
+						SystemCapabilities = {
+							com.apple.InAppPurchase = {
+								enabled = 0;
+							};
+						};
 					};
 				};
 			};
@@ -2602,7 +2605,7 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2619,7 +2622,7 @@
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2913,8 +2916,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
-				CODE_SIGN_IDENTITY = "Mac Developer";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
+				CODE_SIGN_IDENTITY = "Developer ID Application: Sasmito Adibowo";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -2965,8 +2967,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
-				CODE_SIGN_IDENTITY = "Mac Developer";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
+				CODE_SIGN_IDENTITY = "Developer ID Application: Sasmito Adibowo";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

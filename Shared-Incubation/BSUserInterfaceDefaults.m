@@ -20,6 +20,16 @@
 @end
 
 
+// BEGIN: color category
+#if TARGET_OS_IPHONE
+@interface UIColor (BSHumanInterfaceParameter)
+#else
+@interface NSColor (BSHumanInterfaceParameter)
+#endif
++(instancetype) BSUserInterfaceDefaults_colorWithParameterValue:(id) value;
+@end
+// END: color category
+
 
 // ---
 
@@ -50,7 +60,7 @@
             colorClass = [NSColor class];
 #endif
             if (![value isKindOfClass:colorClass]) {
-                value = [colorClass colorWithParameterValue:value];
+                value = [colorClass BSUserInterfaceDefaults_colorWithParameterValue:value];
                 if (value) {
                     parameterValues[key] = value;
                 } else {
@@ -168,34 +178,12 @@ int32_t BSScanRGBHexColorValue(NSString* colorString)
 }
 
 #if TARGET_OS_IPHONE
-
-
 @implementation UIColor (BSHumanInterfaceParameter)
-
-+(instancetype) colorWithParameterValue:(id) value
-{
-    if ([value isKindOfClass:[NSString class]]) {
-        NSString* colorString = value;
-        if ([colorString hasPrefix:@"#"]) {
-            int32_t rgbaValue = BSScanRGBHexColorValue(colorString);
-            // #RRGGBBAA
-            CGFloat red = (float)((rgbaValue >> 24) & 0xFF) / 0xFF;
-            CGFloat green = (float)((rgbaValue >> 16) & 0xFF) / 0xFF;
-            CGFloat blue = (float)((rgbaValue >> 8) & 0xFF) / 0xFF;
-            CGFloat alpha = (float)(rgbaValue  & 0xFF) / 0xFF;
-            return [self colorWithRed:red green:green blue:blue alpha:alpha];
-        }
-    }
-    return nil;
-}
-
-@end
-
-#else // TARGET_OS_IPHONE
-
+#else
 @implementation NSColor (BSHumanInterfaceParameter)
+#endif
 
-+(instancetype) colorWithParameterValue:(id) value
++(instancetype) BSUserInterfaceDefaults_colorWithParameterValue:(id) value
 {
     if ([value isKindOfClass:[NSString class]]) {
         NSString* colorString = value;
@@ -206,14 +194,14 @@ int32_t BSScanRGBHexColorValue(NSString* colorString)
             CGFloat green = (float)((rgbaValue >> 16) & 0xFF) / 0xFF;
             CGFloat blue = (float)((rgbaValue >> 8) & 0xFF) / 0xFF;
             CGFloat alpha = (float)(rgbaValue  & 0xFF) / 0xFF;
+#if TARGET_OS_IPHONE
+            return [self colorWithRed:red green:green blue:blue alpha:alpha];
+#else
             return [self colorWithDeviceRed:red green:green blue:blue alpha:alpha];
+#endif
         }
     }
     return nil;
 }
 
-@end
-
-#endif // TARGET_OS_IPHONE
-
-
+@end // Color category

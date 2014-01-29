@@ -19,16 +19,3 @@
 DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSUserInterfaceDefaults)
 
 
-#if TARGET_OS_IPHONE
-
-@interface UIColor (BSHumanInterfaceParameter)
-+(instancetype) colorWithParameterValue:(id) value;
-@end
-
-#else // TARGET_OS_IPHONE
-
-@interface NSColor (BSHumanInterfaceParameter)
-+(instancetype) colorWithParameterValue:(id) value;
-@end
-
-#endif // TARGET_OS_IPHONE

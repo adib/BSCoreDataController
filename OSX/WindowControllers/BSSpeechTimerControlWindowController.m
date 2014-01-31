@@ -124,6 +124,7 @@
         NSMenuItem* selectedItem = nil;
         NSMenuItem* lastItem = nil;
         BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         for (BSSpeechType* speechType in _speechTypesForSelection) {
             NSMenuItem* menuItem = [[NSMenuItem alloc] initWithTitle:@"" action:@selector(selectSpeechType:) keyEquivalent:@""];
             menuItem.target = self;
@@ -137,8 +138,13 @@
         }
         if (selectedItem) {
             [speechTypePopupButton selectItem:selectedItem];
+            timerLogic.speechType = selectedSpeechType;
         } else {
             [speechTypePopupButton selectItem:lastItem];
+            BSSpeechType* lastSpeechType = lastItem.representedObject;
+            if (lastSpeechType) {
+                timerLogic.speechType = lastSpeechType;
+            }
         }
     } else {
         _speechTypesForSelection = nil;

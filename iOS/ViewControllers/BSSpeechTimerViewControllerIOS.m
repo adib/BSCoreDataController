@@ -380,7 +380,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             case BSSpeechTimeMarkBlink:
                 //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
                 overlayView.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
-                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator that the speech has overtimed.", @"Time Mark Subheading");
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator to step down immediately.", @"Time Mark Subheading");
                 break;
             case BSSpeechTimeMarkNone:
             case BSSpeechTimeMarkStarted:

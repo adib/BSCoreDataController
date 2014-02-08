@@ -63,7 +63,7 @@
 	<key>adViewAnimationInterval</key>
 	<real>0.5</real>
 	<key>mainTimerFont</key>
-	<string>Helvetica Neue UltraLight</string>
+	<string>Helvetica Neue Light</string>
 	<key>timeIndicatorFont</key>
 	<string>Helvetica Neue Light</string>
 	<key>oratorNameFont</key>

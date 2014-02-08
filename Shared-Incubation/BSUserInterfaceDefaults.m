@@ -81,9 +81,35 @@
             value = [NSValue valueWithSize:NSSizeFromString(value)];
 #endif
             parameterValues[key] = value;
+        } else if([key hasSuffix:@"Font"]) {
+            if ([value isKindOfClass:[NSString class]]) {
+#if TARGET_OS_IPHONE
+                value = [UIFont fontWithName:value size:[UIFont systemFontSize]];
+#else
+                value = [NSFont fontWithName:value size:[NSFont systemFontSize]];
+#endif
+                parameterValues[key] = value;
+            } else if([value isKindOfClass:[NSDictionary class]]) {
+                NSString* fontName = value[@"name"];
+                id size = value[@"size"];
+                CGFloat fontSize;
+                if (size) {
+                    fontSize = [size floatValue];
+                } else {
+#if TARGET_OS_IPHONE
+                    fontSize = [UIFont systemFontSize];
+#else
+                    fontSize = [NSFont systemFontSize];
+#endif
+                }
+#if TARGET_OS_IPHONE
+                value = [UIFont fontWithName:fontName size:fontSize];
+#else
+                value = [NSFont fontWithName:value size:fontSize];
+#endif
+                parameterValues[key] = value;
+            }
         }
-    } else {
-        return [super valueForKey:key];
     }
     return value;
 }

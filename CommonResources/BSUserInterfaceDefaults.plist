@@ -62,5 +62,13 @@
 	<integer>50</integer>
 	<key>adViewAnimationInterval</key>
 	<real>0.5</real>
+	<key>mainTimerFont</key>
+	<string>Helvetica Neue UltraLight</string>
+	<key>timeIndicatorFont</key>
+	<string>Helvetica Neue Light</string>
+	<key>oratorNameFont</key>
+	<string>Helvetica Neue Medium</string>
+	<key>speechTypeFont</key>
+	<string>Helvetica Neue</string>
 </dict>
 </plist>

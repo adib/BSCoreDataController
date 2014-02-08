@@ -21,11 +21,12 @@
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 #import "RSVerticallyCenteredTextFieldCell.h"
+#import "BSLabel.h"
 
 @interface BSSpeechTimerDisplayWindowController ()<NSWindowDelegate>
 
-@property (nonatomic,readonly,strong) NSTextField* oratorNameLabel;
-@property (nonatomic,readonly,strong) NSTextField* speechTypeLabel;
+@property (nonatomic,readonly,strong) BSLabel* oratorNameLabel;
+@property (nonatomic,readonly,strong) BSLabel* speechTypeLabel;
 
 
 
@@ -214,11 +215,11 @@
         view.layer.filters = @[translucentFilter];
 
         
-        NSView* currentTimeView = self.currentTimeView;
+        BSTimeIntervalView* currentTimeView = self.currentTimeView;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
         BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
-        NSTextField* oratorNameLabel = self.oratorNameLabel;
+        BSLabel* oratorNameLabel = self.oratorNameLabel;
         NSTextField* speechTypeLabel = self.speechTypeLabel;
         
         [view addSubview:currentTimeView];
@@ -245,11 +246,11 @@
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeLabel]->=8-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-        /*
-        NSLayoutConstraint* speechTypeLabelWidthConstraint = [NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.55f constant:0];
+        
+        NSLayoutConstraint* speechTypeLabelWidthConstraint = [NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationLessThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.55f constant:0];
         speechTypeLabelWidthConstraint.priority = NSLayoutPriorityDefaultLow-5;
         [view addConstraint:speechTypeLabelWidthConstraint];
-         */
+        
         //[view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:0.2f constant:0]];
@@ -261,7 +262,7 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.34f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.25f constant:0]];
 
         // timer indicator tops
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
@@ -269,11 +270,19 @@
         
         // timer indicator heights
 
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:currentTimeView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.5 constant:0]];
+        //[view addConstraint:[NSLayoutConstraint constraintWithItem:currentTimeView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.5f constant:0]];
+        
+        
+        // orator constraints
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationLessThanOrEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.40f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:0.1f constant:0]];
 
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
 		// other stuff
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+        //[view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
+
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
         [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
@@ -292,6 +301,13 @@
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(handleShowFlagNotification:) name:BSSpeechTimerShowFlagNotification object:nil];
         [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+        
+        NSFont* timeIndicatorFont = params[@"timeIndicatorFont"];
+        
+        currentTimeView.displayFont = params[@"mainTimerFont"];
+        timerIndicatorGreenLabel.displayFont = timeIndicatorFont;
+        timerIndicatorYellowLabel.displayFont = timeIndicatorFont;
+        timerIndicatorRedLabel.displayFont = timeIndicatorFont;
 
     }
     return self;
@@ -332,21 +348,27 @@
 
 @synthesize oratorNameLabel = _oratorNameLabel;
 
--(NSTextField *)oratorNameLabel
+-(BSLabel *)oratorNameLabel
 {
     if (!_oratorNameLabel) {
-        _oratorNameLabel = [self newDisplayLabel];
-        _oratorNameLabel.alignment = NSRightTextAlignment;
+        _oratorNameLabel = [BSLabel new];
+        
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        _oratorNameLabel.textColor = params[@"defaultTextColor"];
+        _oratorNameLabel.font = params[@"oratorNameFont"];
     }
     return _oratorNameLabel;
 }
 
 @synthesize speechTypeLabel = _speechTypeLabel;
 
--(NSTextField *)speechTypeLabel
+-(BSLabel *)speechTypeLabel
 {
     if (!_speechTypeLabel) {
-        _speechTypeLabel = [self newDisplayLabel];
+        _speechTypeLabel = [BSLabel new];
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        _speechTypeLabel.textColor = params[@"defaultTextColor"];
+        _speechTypeLabel.font = params[@"speechTypeFont"];
     }
     return _speechTypeLabel;
 }

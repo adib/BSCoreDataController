@@ -127,6 +127,7 @@
 		C08D9B091784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */; };
 		C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */ = {isa = PBXBuildFile; fileRef = C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */; };
+		C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = C09A2B6A18A62B710071C9FD /* BSLabel.m */; };
 		C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; };
 		C09D634F179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
 		C09D6350179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
@@ -684,6 +685,8 @@
 		C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSDisplayTextField.m; sourceTree = "<group>"; };
 		C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Ext.h; sourceTree = "<group>"; };
 		C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Ext.m; sourceTree = "<group>"; };
+		C09A2B6918A62B710071C9FD /* BSLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLabel.h; sourceTree = "<group>"; };
+		C09A2B6A18A62B710071C9FD /* BSLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLabel.m; sourceTree = "<group>"; };
 		C09D634C179ABF8C00823647 /* pop.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = pop.aif; sourceTree = "<group>"; };
 		C09D634D179ABF8C00823647 /* doorbell.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = doorbell.aif; sourceTree = "<group>"; };
 		C09D634E179ABF8C00823647 /* alarm.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm.aif; sourceTree = "<group>"; };
@@ -1418,6 +1421,8 @@
 				C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */,
 				C0D7DF4C184B35B4004E3D68 /* BSOratorNameTextView.h */,
 				C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */,
+				C09A2B6918A62B710071C9FD /* BSLabel.h */,
+				C09A2B6A18A62B710071C9FD /* BSLabel.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -2248,6 +2253,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */,
+				C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */,
 				C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */,
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,

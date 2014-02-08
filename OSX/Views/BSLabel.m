@@ -82,65 +82,11 @@
     NSRect currentBounds = self.bounds;
     NSSize currentSize = currentBounds.size;
     
-    NSMutableDictionary* textAttributes = self.textAttributes;
-
     NSString* text = self.stringValue;
     if (!CGSizeEqualToSize(currentSize, _lastSize)) {
         _lastSize = currentSize;
         self.textAttributes[NSFontAttributeName] = [self fontForWidth:currentSize.width];
-        /*
-        // http://stackoverflow.com/questions/3324354/how-can-i-tell-nstextfield-to-autoresize-its-font-size-to-fit-its-text
-        
-        NSMutableDictionary* attributes = [NSMutableDictionary new];
-        
-        NSFont* lastFittingFont = defaultFont();
-        //NSFont* originalFont = lastFittingFont;
-        int lastFittingFontSize;
-        
-        //attributes[NSParagraphStyleAttributeName] = [[self class] defaultParagraphStyle];
-        attributes[NSFontAttributeName] = lastFittingFont;
-        
-        int fontSize;
-        // first check if the last fitting font indeed fits or not
-        NSSize textSize = [text sizeWithAttributes:attributes];
-        if (textSize.width > currentSize.width || textSize.height > currentSize.height) {
-            lastFittingFontSize = fontSize = roundf(currentSize.height * 0.6);
-        } else {
-            lastFittingFontSize = fontSize = roundf(lastFittingFont.pointSize);
-        }
-        
-        BOOL increasing = textSize.width <= currentSize.width && textSize.height <= currentSize.height;
-        do {
-            increasing ? fontSize++ : fontSize--;
-            //NSFont* font = [NSFont fontWithDescriptor:lastFittingFont.fontDescriptor size:fontSize];
-            NSFont* font = [NSFont fontWithName:lastFittingFont.fontName size:fontSize];
-            
-            attributes[NSFontAttributeName] = font;
-            textSize = [text sizeWithAttributes:attributes];
-            
-            if (increasing) {
-                if (textSize.width > currentSize.width || textSize.height > currentSize.height) {
-                    break;
-                }
-            } else {
-                if (textSize.height <= currentSize.height && textSize.width <= currentSize.width) {
-                    lastFittingFont = font;
-                    break;
-                }
-            }
-            lastFittingFont = font;
-        } while (fontSize > 0);
-        if (lastFittingFontSize != fontSize) {
-            textAttributes[NSFontAttributeName] = lastFittingFont;
-        }
-         */
     }
-
-    /*
-    if (!textAttributes[NSFontAttributeName]) {
-        textAttributes[NSFontAttributeName] = defaultFont();
-    }
-     */
 }
 
 - (id)initWithFrame:(NSRect)frame
@@ -178,20 +124,6 @@
     return NSZeroSize;
 }
 
-/*
--(CGFloat)baselineOffsetFromBottom
-{
-    NSString* stringValue = self.stringValue;
-    if (stringValue.length > 0) {
-        [self calculateTextAttributes];
-        NSDictionary* textAttributes = self.textAttributes;
-        NSFont* font = textAttributes[NSFontAttributeName];
-        NSSize textSize = [stringValue sizeWithAttributes:textAttributes];
-        return -font.descender;
-    }
-    return 0;
-}
-*/
 
 #pragma mark Property Access
 

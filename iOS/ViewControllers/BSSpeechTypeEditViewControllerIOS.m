@@ -209,7 +209,7 @@ enum BSSpeechTypeEditViewTag {
         case BSSpeechTypeEditSectionSpeechTimingNormal:
             return NSLocalizedString(@"Timings",@"Speech Type Edit");
         case BSSpeechTypeEditSectionSpeechTimingOvertime:
-            return NSLocalizedString(@"Overtime",@"Speech Type Edit");
+            return NSLocalizedString(@"Hard Limits",@"Speech Type Edit");
     }
     return @"";
 }

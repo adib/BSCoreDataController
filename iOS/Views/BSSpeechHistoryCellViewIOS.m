@@ -89,7 +89,7 @@
                 NSDictionary* speechDurationSubtitleAttributes = @{
                                                                 NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline]
                                                                 };
-                NSAttributedString* speechDurationSubtitleText  = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",NSLocalizedString(@"overtimed", @"Time Duration Indicator")] attributes:speechDurationSubtitleAttributes];
+                NSAttributedString* speechDurationSubtitleText  = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",NSLocalizedString(@"blink", @"Time Duration Indicator")] attributes:speechDurationSubtitleAttributes];
                 [speechDurationText appendAttributedString:speechDurationSubtitleText];
                 self.speechDurationLabel.attributedText = speechDurationText;
                 self.speechDurationLabel.numberOfLines = 2;

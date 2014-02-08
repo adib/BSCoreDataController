@@ -577,9 +577,9 @@
         case BSSpeechTimeMarkRed:
             return NSLocalizedString(@"Red",@"Time Mark");
         case BSSpeechTimeMarkBlink:
-            return NSLocalizedString(@"Overtimed/Blink", @"Time Mark");
+            return NSLocalizedString(@"Blink", @"Time Mark");
         case BSSpeechTimeMarkStop:
-            return NSLocalizedString(@"Overtimed/Stop", @"Time Mark");
+            return NSLocalizedString(@"Stop", @"Time Mark");
     }
     return @"(time mark)";
 }

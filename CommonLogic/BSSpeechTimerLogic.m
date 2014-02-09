@@ -269,7 +269,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     memento.lastOratorName = oratorName;
     if (recordID) {
 #if TARGET_OS_IPHONE
-        ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID integerValue]);
+        ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID intValue]);
 #else
         ABRecordRef person = (ABRecordRef) ABCopyRecordForUniqueId(self.addressBook,(__bridge CFTypeRef)recordID);
 #endif

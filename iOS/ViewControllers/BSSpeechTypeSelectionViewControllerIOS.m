@@ -54,7 +54,7 @@
         if (addressBook) {
             [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
                 NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook, (__bridge  CFStringRef)searchString));
-                BSDebugLog(@"Searched for: '%@' found %d records",searchString,people.count);
+                BSDebugLog(@"Searched for: '%@' found %d records",searchString,(int) people.count);
                 
                 [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                     if (people.count > 0) {

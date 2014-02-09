@@ -158,7 +158,7 @@ enum BSTimerPickerViewSection {
 		}
 	}
     
-	BSDebugLog(@"time=%f minutes=%d seconds=%d",time,_minutesSelectIndex,_secondsSelectIndex);
+	BSDebugLog(@"time=%f minutes=%d seconds=%d",time,(int)_minutesSelectIndex,(int)_secondsSelectIndex);
     
 	[self.pickerView selectRow:_hoursSelectIndex   inComponent:BSTimerPickerViewSectionHours animated:animated];
 	[self.pickerView selectRow:_minutesSelectIndex inComponent:BSTimerPickerViewSectionMinutes animated:animated];

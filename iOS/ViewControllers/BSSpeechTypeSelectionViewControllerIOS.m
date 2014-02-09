@@ -34,6 +34,7 @@
 
 @implementation BSSpeechTypeSelectionViewControllerIOS {
     NSString* _previousOratorText;
+    NSString* _originalOratorText;
 }
 
 -(void) updateLookup
@@ -216,7 +217,6 @@
 {
     [super viewDidLoad];
     [self updateSpeechTypePickerSelectionAnimated:NO];
-    self.oratorNameTextField.text = self.selectedOratorName;
 	// Do any additional setup after loading the view.
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
@@ -233,7 +233,22 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    [self.speechTypePicker reloadAllComponents];
+    NSString* selectedOratorName = [self.selectedOratorName copy];
+    self.oratorNameTextField.text = selectedOratorName;
+    _originalOratorText = selectedOratorName;
+
+    UIPickerView* speechTypePicker = self.speechTypePicker;
+    [speechTypePicker reloadAllComponents];
+    
+    if (!self.selectedSpeechType) {
+        NSInteger selectedRow = [speechTypePicker selectedRowInComponent:0];
+        NSArray* speechTypeList = self.speechTypeList;
+        if (selectedRow >= 0 && selectedRow < speechTypeList.count) {
+            self.selectedSpeechType = speechTypeList[selectedRow];
+        }
+        self.selectedSpeechTypeChanged = YES;
+    }
+
     [self updateSpeechTypePickerSelectionAnimated:animated];
 }
 
@@ -386,8 +401,11 @@
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
 	if (textField == self.oratorNameTextField) {
-        self.selectedOratorName = textField.text;
-		//currentTimerModel.oratorDisplayName = self.oratorNameTextField.text;
+        NSString* selectedOratorName = textField.text;
+        self.selectedOratorName = selectedOratorName;
+        if (![selectedOratorName isEqual:_originalOratorText]) {
+            self.selectedOratorNameChanged = YES;
+        }
 	}
 }
 

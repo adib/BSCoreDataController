@@ -20,5 +20,7 @@
 	<integer>70</integer>
 	<key>speechTypeSelectionButtonHeightPriority</key>
 	<integer>750</integer>
+	<key>flagBlurRadius</key>
+	<integer>60</integer>
 </dict>
 </plist>

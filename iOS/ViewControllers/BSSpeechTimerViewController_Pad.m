@@ -256,6 +256,14 @@
     [self setNeedsStatusBarAppearanceUpdate];
 }
 
+-(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+{
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    UIView* view = self.view;
+    [view setNeedsUpdateConstraints];
+    [view setNeedsLayout];
+}
+
 #pragma mark Properties
 
 

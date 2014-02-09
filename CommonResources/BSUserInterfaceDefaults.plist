@@ -70,5 +70,7 @@
 	<string>Helvetica Neue Medium</string>
 	<key>speechTypeFont</key>
 	<string>Helvetica Neue</string>
+	<key>flagBlurRadius</key>
+	<integer>30</integer>
 </dict>
 </plist>

@@ -74,6 +74,7 @@
 -(UIImage *)backgroundImage
 {
     if (!_backgroundImage) {
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         UIView* backgroundView = self.backgroundView;
         CGRect backgroundViewBounds = backgroundView.bounds;
         UIGraphicsBeginImageContextWithOptions(backgroundViewBounds.size, YES, 0);
@@ -82,9 +83,9 @@
         UIImage* backgroundImage = UIGraphicsGetImageFromCurrentImageContext();
         UIColor* backgroundColor = self.backgroundColor;
         if (backgroundColor) {
-            float alpha = [[BSUserInterfaceDefaults defaultInstance][@"timerFlagAlphaValue"] floatValue];
+            float alpha = [params[@"timerFlagAlphaValue"] floatValue];
             UIColor* tint = [backgroundColor colorWithAlphaComponent:alpha];
-            backgroundImage = [backgroundImage applyBlurWithRadius:30 tintColor:tint saturationDeltaFactor:1.8f maskImage:nil];
+            backgroundImage = [backgroundImage applyBlurWithRadius:[params[@"flagBlurRadius"] floatValue] tintColor:tint saturationDeltaFactor:1.8f maskImage:nil];
         } else {
             backgroundImage = [backgroundImage applyLightEffect];
         }

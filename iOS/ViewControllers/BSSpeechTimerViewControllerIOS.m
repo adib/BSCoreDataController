@@ -126,13 +126,14 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) showOverlayView
 {
-    UIView* overlayView = self.overlayView;
+    BSOverlayView* overlayView = self.overlayView;
     UIView* myView = [self view];
     CGRect viewBounds = myView.bounds;
     CGRect overlayFrame = viewBounds;
     overlayFrame.origin.y = -viewBounds.size.height;
     overlayView.frame = overlayFrame;
-    
+
+    [overlayView recacheBackgroundView];
     UIDynamicAnimator* dynamicAnimator = self.dynamicAnimator;
     [dynamicAnimator addBehavior:self.overlayViewGravity];
     [dynamicAnimator addBehavior:self.overlayViewFloor];
@@ -653,6 +654,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     [self.timeIntervalView setNeedsDisplay];
+    if (_overlayView) {
+        [_overlayView recacheBackgroundView];
+    }
 }
 
 
@@ -997,7 +1001,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         CGRect viewBounds = myView.bounds;
         overlayViewFloor.collisionMode = UICollisionBehaviorModeBoundaries;
         
-        CGRect floorRect = CGRectMake(0, viewBounds.size.height + 0.5f, 1, 1);
+        CGRect floorRect = CGRectMake(0, viewBounds.size.height + 0.5f, viewBounds.size.width, 1);
         [overlayViewFloor addBoundaryWithIdentifier:@"floor" forPath:[UIBezierPath bezierPathWithRect:floorRect]];
     }
     return overlayViewFloor;

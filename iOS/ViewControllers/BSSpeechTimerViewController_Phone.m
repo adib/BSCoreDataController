@@ -236,7 +236,6 @@
     NSDictionary* layoutMetrics = [params layoutMetrics];
     UITabBarController* tabBarController = self.tabBarController;
     UIView* view = tabBarController.view;
-    CGRect viewBounds = view.bounds;
     adView.translatesAutoresizingMaskIntoConstraints = NO;
 
     CGFloat adViewHeightMetric = [layoutMetrics[@"adViewHeightMetric"] floatValue];

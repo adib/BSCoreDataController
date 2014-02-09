@@ -182,6 +182,15 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 }
 
 
+-(void) featureValidation:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    NSString* featureID = userInfo[BSFeatureIDKey];
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID] && [userInfo[BSFeatureValidKey] boolValue]) {
+        [[BSAdvertisingManager defaultInstance] stopAdvertising];
+    }
+}
+
 #pragma mark Property Access
 
 
@@ -366,6 +375,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         if (success) {
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
+            [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
+
 
             [ctrl.speechConfigLogic setupSpeechTypes];
             [ctrl.speechConfigLogic cleanupSpeechTypes];

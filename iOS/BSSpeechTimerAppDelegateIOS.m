@@ -463,6 +463,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     if ([[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue]) {
         return NO;
+    } else if([[coder decodeObjectForKey:@"userInterfaceIdiom"] intValue] != (int)[[UIDevice currentDevice] userInterfaceIdiom]) {
+        // The iOS simulator allows switching UI idioms, so prevent UI restore if the idiom changes otherwise the UI controller classes aren't restored properly.
+        return NO;
     }
     
     // check if the bundle IDs differ. if it is, don't restore state.
@@ -488,6 +491,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     if (_speechTimerDataController) {
         [coder encodeObject:_speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
     }
+    
+    [coder encodeObject:@([[UIDevice currentDevice] userInterfaceIdiom]) forKey:@"userInterfaceIdiom"];
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder

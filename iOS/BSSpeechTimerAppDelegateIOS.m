@@ -402,14 +402,21 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
     
+#ifdef BETA_VERSION
+    BSDebugLog(@"Not showing advertisement for beta version");
+    return NO;
+#endif
+
     if (!poseForLaunchImage) {
-        [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+        [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid){
+#ifndef BETA_VERSION
             BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
             if (featureValid) {
                 [mgr stopAdvertising];
             } else {
                 [mgr startAdvertising];
             }
+#endif
         }];
     }
 

@@ -8,6 +8,7 @@
 
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
+#import "BSSpeechTimerLogic.h"
 #import "BSSpeechConfigLogic.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
@@ -131,7 +132,7 @@
 
 -(void) reloadSpeechTypes:(NSNotification*) notification
 {
-    if ([notification.object managedObjectContext] != self.managedObjectContext) {
+    if ([notification.object managedObjectContext] != self.speechTimerLogic.managedObjectContext) {
         return;
     }
     _speechTypeList = nil;
@@ -141,7 +142,7 @@
 -(void) dataAvailable:(NSNotification*) notification
 {
     BSSpeechTimerDataController* ctrl = notification.object;
-    self.managedObjectContext = ctrl.managedObjectContext;
+    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
 #pragma mark UIViewController
@@ -285,7 +286,7 @@
 -(NSArray *)speechTypeList
 {
     if (!_speechTypeList) {
-        NSArray* lst = [BSSpeechType listInManagedObjectContext:self.managedObjectContext];
+        NSArray* lst = [BSSpeechType listInManagedObjectContext:self.speechTimerLogic.managedObjectContext];
         if (lst.count > 0) {
             _speechTypeList = lst;
         }

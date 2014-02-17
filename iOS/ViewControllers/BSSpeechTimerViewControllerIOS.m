@@ -181,7 +181,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
-    selectionCtrl.managedObjectContext = timerLogic.managedObjectContext;
+    selectionCtrl.speechTimerLogic = self.speechTimerLogic;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
     selectionCtrl.selectedSpeechType = timerLogic.speechType;
     selectionCtrl.selectedOratorName = timerLogic.speechLog.oratorName;

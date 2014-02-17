@@ -9,8 +9,8 @@
 #import <UIKit/UIKit.h>
 #import <AddressBook/AddressBook.h>
 
-
 @class BSSpeechType;
+@class BSSpeechTimerLogic;
 // ---
 
 @interface BSSpeechTypeSelectionViewControllerIOS : UIViewController
@@ -18,7 +18,7 @@
 // -- Factories
 
 // -- properties
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+@property (nonatomic,strong) BSSpeechTimerLogic* speechTimerLogic;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
 @property (nonatomic) ABRecordID selectedOratorRecordID;

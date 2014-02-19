@@ -68,9 +68,9 @@ NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/clic
 // ---
 // these product ID strings must correspond to the in-app purchase items in iTunes Connect
 #if TARGET_OS_IPHONE
-NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types";
+NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types.ios";
 #else
-NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types.mac";
+NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types.osx";
 #endif
 
 

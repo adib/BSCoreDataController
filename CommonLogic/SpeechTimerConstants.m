@@ -58,7 +58,12 @@ NSString* const BSAnalyticsParameterProductIDKey = @"Product ID";
 
 
 // TODO: update this URL to Speech Timer Free and change for the mac version
-NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=146261.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=http%3A%2F%2Fitunes.apple.com%2FWebObjects%2FMZStore.woa%2Fwa%2FviewSoftware%3Fid%3D299470308%2526mt%3D8";
+#if TARGET_OS_IPHONE
+NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=308294.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=https%3A%2F%2Fitunes.apple.com%2Fapp%2Fid303623657%3Fmt%3D8";
+#else
+NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=308294.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=https%3A%2F%2Fitunes.apple.com%2Fapp%2Fid806734648%3Fmt%3D12";
+
+#endif // TARGET_OS_IPHONE
 
 // ---
 // these product ID strings must correspond to the in-app purchase items in iTunes Connect

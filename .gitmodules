@@ -13,3 +13,6 @@
 [submodule "Externals/WebTracker"]
 	path = Externals/WebTracker
 	url = adib@alexandria.local:/shares/githome/WebTracker.git
+[submodule "Externals/ILTranslucentView"]
+	path = Externals/ILTranslucentView
+	url = https://github.com/adib/ILTranslucentView.git

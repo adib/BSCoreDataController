@@ -14,6 +14,7 @@
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
 
+
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 
 @interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate,UITextFieldDelegate>
@@ -158,7 +159,15 @@
 
 -(void)loadView
 {
-    UIView* view = [UIView new];
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
+    UIView* view = [UIView new];;
+    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPhone) {
+        // translucent view doesn't work on iPhone - transparency only appears when the dialog is animating.
+        // so we better use opaque color instead so it won't flicker.
+        view.backgroundColor = params[@"defaultBackgroundColor"];
+    }
+
     UITableView* oratorNameSelectionTableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     UIPickerView* speechTypePicker = [UIPickerView new];
     UITextField* oratorNameTextField = [UITextField new];
@@ -194,7 +203,6 @@
     [oratorNameSelectionTableView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
     [oratorNameTextField setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
 
     // horizontal constraints

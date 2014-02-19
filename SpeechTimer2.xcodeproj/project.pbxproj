@@ -85,6 +85,7 @@
 		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
 		C04EAE56184E3166004A9193 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C04EAE55184E3166004A9193 /* Crashlytics.framework */; };
+		C04FE9FC18B4E14C0024DB59 /* BSLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = C09A2B6A18A62B710071C9FD /* BSLabel.m */; };
 		C0556B8417F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.m in Sources */ = {isa = PBXBuildFile; fileRef = C0556B8317F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.m */; };
 		C05843DC17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */ = {isa = PBXBuildFile; fileRef = C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */; };
 		C05843DD17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */ = {isa = PBXBuildFile; fileRef = C05843DB17BBC24900931FA1 /* BSTemplateExportFilters.m */; };
@@ -2357,6 +2358,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0DA7D50188D34A200D6FE40 /* BSOratorNameTextView.m in Sources */,
+				C04FE9FC18B4E14C0024DB59 /* BSLabel.m in Sources */,
 				C0DA7D51188D34A200D6FE40 /* BSSpeechTimerDataController.m in Sources */,
 				C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */,
 				C0DA7D53188D34A200D6FE40 /* _BSSpeechTimerModel.m in Sources */,

@@ -115,7 +115,7 @@
 #ifdef BETA_VERSION
     [self customSpeechTypesFeatureEnabled:YES];
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:^(BOOL featureValid) {
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     }];
 #endif // BETA_VERSION

@@ -343,6 +343,16 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
+#pragma mark NSResponder
+
+-(void)mouseDown:(NSEvent *)theEvent
+{
+    if ([theEvent clickCount] == 2) {
+        [self.window toggleFullScreen:self];
+        return;
+    }
+    [super mouseDown:theEvent];
+}
 #pragma mark Property Access
 
 

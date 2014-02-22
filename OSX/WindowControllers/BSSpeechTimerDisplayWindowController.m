@@ -220,7 +220,7 @@
         BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
         BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         BSLabel* oratorNameLabel = self.oratorNameLabel;
-        NSTextField* speechTypeLabel = self.speechTypeLabel;
+        BSLabel* speechTypeLabel = self.speechTypeLabel;
         
         [view addSubview:currentTimeView];
         [view addSubview:timerIndicatorGreenLabel];

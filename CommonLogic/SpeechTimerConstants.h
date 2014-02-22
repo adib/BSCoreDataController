@@ -61,3 +61,5 @@ extern NSString* const BSAnalyticsParameterProductIDKey;
 @end
 
 #endif // !TARGET_OS_IPHONE
+
+extern NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier;

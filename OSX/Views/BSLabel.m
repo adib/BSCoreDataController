@@ -69,20 +69,9 @@
 
 -(void) calculateTextAttributes
 {
-    /*
-    NSFont* (^defaultFont)() = ^{
-        NSFont* font = self.font;
-        if (!font) {
-            font = [NSFont systemFontOfSize:[NSFont systemFontSize]];
-        }
-        return font;
-    };
-     */
-
     NSRect currentBounds = self.bounds;
     NSSize currentSize = currentBounds.size;
     
-    NSString* text = self.stringValue;
     if (!CGSizeEqualToSize(currentSize, _lastSize)) {
         _lastSize = currentSize;
         self.textAttributes[NSFontAttributeName] = [self fontForWidth:currentSize.width];
@@ -110,7 +99,6 @@
         [self.stringValue drawInRect:self.bounds withAttributes:self.textAttributes];
     }
     
-    // Drawing code here.
 }
 
 -(NSSize)intrinsicContentSize

@@ -8,6 +8,8 @@
 
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
+
+#import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechConfigLogic.h"
@@ -29,7 +31,6 @@
 
 #endif
 
-NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.com.arcle.iphone.speechtimer.free";
 
 @interface BSSpeechTimerDataController ()
 

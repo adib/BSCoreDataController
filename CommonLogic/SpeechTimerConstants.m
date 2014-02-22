@@ -9,6 +9,8 @@
 #import "SpeechTimerConstants.h"
 #import "FoundationAdditions.h"
 
+NSString* const BSSpeechTimerCommonUbiquityContainerIdentifier = @"F3VP86DSRS.com.arcle.iphone.speechtimer.free";
+
 NSString* const BSSpeechTimerShouldSaveNotification = @"BSSpeechTimerShouldSaveNotification";
 NSString* const BSSpeechTimerDataAvailableNotification = @"BSSpeechTimerDocumentAvailableNotification";
 

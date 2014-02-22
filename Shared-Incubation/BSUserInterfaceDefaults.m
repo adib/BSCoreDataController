@@ -105,7 +105,7 @@
 #if TARGET_OS_IPHONE
                 value = [UIFont fontWithName:fontName size:fontSize];
 #else
-                value = [NSFont fontWithName:value size:fontSize];
+                value = [NSFont fontWithName:fontName size:fontSize];
 #endif
                 parameterValues[key] = value;
             }

@@ -245,7 +245,6 @@
 		C0A89496188D3B9A0082CE08 /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06F7CC3186ABDCA0027E9BB /* libcrypto.a */; };
 		C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
 		C0A89498188D3B9A0082CE08 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
-		C0A89499188D3B9A0082CE08 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7917880A6400834A15 /* MapKit.framework */; };
 		C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0C7B4561787B66D0077043B /* CoreData.framework */; };
 		C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A677C1177E89C600A5AB68 /* StoreKit.framework */; };
 		C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
@@ -502,7 +501,6 @@
 		C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C701788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
-		C0FE9C7A17880A6400834A15 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0FE9C7917880A6400834A15 /* MapKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -862,7 +860,6 @@
 		C0FE9C571788055300834A15 /* _BSManagedObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = _BSManagedObject.m; sourceTree = "<group>"; };
 		C0FE9C581788055300834A15 /* _BSManagedObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSManagedObject.h; sourceTree = "<group>"; };
 		C0FE9C7417880A1600834A15 /* SpeechTimer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = SpeechTimer.entitlements; path = ../SpeechTimer.entitlements; sourceTree = "<group>"; };
-		C0FE9C7917880A6400834A15 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MapKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -884,7 +881,6 @@
 				C0A89496188D3B9A0082CE08 /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
 				C0A89498188D3B9A0082CE08 /* libFlurry_4.3.0.a in Frameworks */,
-				C0A89499188D3B9A0082CE08 /* MapKit.framework in Frameworks */,
 				C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */,
 				C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */,
 				C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */,
@@ -911,7 +907,6 @@
 				C06F7CC5186ABDCA0027E9BB /* libcrypto.a in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
 				C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */,
-				C0FE9C7A17880A6400834A15 /* MapKit.framework in Frameworks */,
 				C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */,
 				C0A677C2177E89C600A5AB68 /* StoreKit.framework in Frameworks */,
 				C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */,
@@ -1236,7 +1231,6 @@
 				C045619717B2545700E39CBC /* QuartzCore.framework */,
 				C0A89C29179C1C0D006EC71F /* AddressBook.framework */,
 				C09D6361179AE64500823647 /* AudioToolbox.framework */,
-				C0FE9C7917880A6400834A15 /* MapKit.framework */,
 				C0C7B4561787B66D0077043B /* CoreData.framework */,
 				C0A677C1177E89C600A5AB68 /* StoreKit.framework */,
 				C02F8CC41775863D001F3F23 /* CoreGraphics.framework */,
@@ -1741,7 +1735,7 @@
 								enabled = 1;
 							};
 							com.apple.iOS = {
-								enabled = 1;
+								enabled = 0;
 							};
 						};
 					};
@@ -2627,7 +2621,7 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2644,7 +2638,7 @@
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2674,7 +2668,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerHD/SpeechTimerHD.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer: Sasmito Adibowo (EB5GE22AXR)";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2728,7 +2722,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerHD/SpeechTimerHD.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer: Sasmito Adibowo (EB5GE22AXR)";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
 				FRAMEWORK_SEARCH_PATHS = (

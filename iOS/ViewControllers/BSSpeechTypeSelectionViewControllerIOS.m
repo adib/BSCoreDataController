@@ -133,9 +133,6 @@
 
 -(void) reloadSpeechTypes:(NSNotification*) notification
 {
-    if ([notification.object managedObjectContext] != self.speechTimerLogic.managedObjectContext) {
-        return;
-    }
     _speechTypeList = nil;
     [self.speechTypePicker reloadAllComponents];
 }

@@ -35,5 +35,7 @@
 
 #endif
 
+@property (nonatomic) CGFloat horizontalInsetRatio;
+
 
 @end

@@ -28,5 +28,9 @@
 	<string>{8, 8}</string>
 	<key>arrangeWindowsInterval</key>
 	<real>0.3</real>
+	<key>timeIndicatorGapMultiplier</key>
+	<real>0.018</real>
+	<key>timeIndicatorHorizontalInsetRatio</key>
+	<real>0.05</real>
 </dict>
 </plist>

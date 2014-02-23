@@ -222,26 +222,43 @@
         BSLabel* oratorNameLabel = self.oratorNameLabel;
         BSLabel* speechTypeLabel = self.speechTypeLabel;
         
+        NSView* timeIndicatorGap1 = [[NSView alloc] initWithFrame:NSZeroRect];
+        NSView* timeIndicatorGap2 = [[NSView alloc] initWithFrame:NSZeroRect];
+        
         [view addSubview:currentTimeView];
         [view addSubview:timerIndicatorGreenLabel];
         [view addSubview:timerIndicatorYellowLabel];
         [view addSubview:timerIndicatorRedLabel];
         [view addSubview:oratorNameLabel];
         [view addSubview:speechTypeLabel];
+        
+        [view addSubview:timeIndicatorGap1];
+        [view addSubview:timeIndicatorGap2];
 
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,oratorNameLabel,speechTypeLabel);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,currentTimeView,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,oratorNameLabel,speechTypeLabel,timeIndicatorGap1,timeIndicatorGap2);
         [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, NSView* obj, BOOL *stop) {
             if (obj != view && [obj isKindOfClass:[NSView class]]) {
                 obj.translatesAutoresizingMaskIntoConstraints = NO;
             }
         }];
+
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap1 attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timeIndicatorGap2 attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap1 attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timeIndicatorGap2 attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap1 attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timeIndicatorGap2 attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+
+        CGFloat timeIndicatorGapMultiplier = [params[@"timeIndicatorGapMultiplier"] floatValue];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap2 attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:timeIndicatorGapMultiplier constant:0]];
+        
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap2 attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:1]];
+
         
         // horizontal layout
+        
         
         // timer indicator widths
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-1-[timerIndicatorGreenLabel]-[timerIndicatorYellowLabel]-[timerIndicatorRedLabel]-1-|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-0-[timeIndicatorGap1]-0-[timerIndicatorYellowLabel]-0-[timeIndicatorGap2]-0-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -308,6 +325,11 @@
         timerIndicatorGreenLabel.displayFont = timeIndicatorFont;
         timerIndicatorYellowLabel.displayFont = timeIndicatorFont;
         timerIndicatorRedLabel.displayFont = timeIndicatorFont;
+        
+        CGFloat timeIndicatorHorizontalInsetRatio = [params[@"timeIndicatorHorizontalInsetRatio"] floatValue];
+        timerIndicatorGreenLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
+        timerIndicatorYellowLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
+        timerIndicatorRedLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
 
     }
     return self;

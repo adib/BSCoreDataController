@@ -47,6 +47,15 @@
 #endif
 	CGRect myBounds = self.bounds;
     
+    CGFloat horizontalInsetRatio = self.horizontalInsetRatio;
+    if (horizontalInsetRatio >= 0) {
+        CGRect newBounds = myBounds;
+        CGFloat offset = roundf(myBounds.size.width * horizontalInsetRatio);
+        myBounds.origin.x += offset;
+        myBounds.size.width -= offset * 2;
+        newBounds = myBounds;
+    }
+    
     int hrs=0,mins=0;
     float secs=0;
 	BSSplitTimeInterval(self.displayedTime, &hrs, &mins, &secs);
@@ -152,8 +161,8 @@
 		CGSize partSize = CGSizeMake(_digitSize.width * 2,_digitSize.height);
 		
 		CGRect curRect;
-		curRect.origin.x = (myBounds.size.width - partSize.width * 2 - separatorSize.width) / 2;
-		curRect.origin.y = (myBounds.size.height - partSize.height) / 2;
+		curRect.origin.x = myBounds.origin.x + (myBounds.size.width - partSize.width * 2 - separatorSize.width) / 2;
+		curRect.origin.y = myBounds.origin.y + (myBounds.size.height - partSize.height) / 2;
 		curRect.size = partSize;
 		
         [minutes drawInRect:curRect withAttributes:measuredAttributes];
@@ -179,8 +188,8 @@
         CGSize secondsSize = [seconds sizeWithAttributes:measuredAttributesSmall];
 
 		CGRect curRect;
-		curRect.origin.x = (myBounds.size.width - partSize.width * 2 - separatorSize.width - secondsSize.width) / 2;
-		curRect.origin.y = (myBounds.size.height - partSize.height) / 2;
+		curRect.origin.x = myBounds.origin.x + (myBounds.size.width - partSize.width * 2 - separatorSize.width - secondsSize.width) / 2;
+		curRect.origin.y = myBounds.origin.y + (myBounds.size.height - partSize.height) / 2;
 		curRect.size = partSize;
 		
         [hours drawAtPoint:curRect.origin withAttributes:measuredAttributes];

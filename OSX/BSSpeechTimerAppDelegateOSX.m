@@ -38,6 +38,7 @@
 @property (weak) IBOutlet NSMenuItem *greenButtonMenuItem;
 @property (weak) IBOutlet NSMenuItem *redButtonMenuItem;
 
+@property (weak) IBOutlet NSMenuItem *addSpeechTypeMenuItem;
 @property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
@@ -103,6 +104,14 @@ enum {
     }
 }
 
+-(void) customSpeechTypesFeatureEnabled:(BOOL) enabled
+{
+    if (enabled) {
+        self.addSpeechTypeMenuItem.title = NSLocalizedString(@"New Speech Type", @"Menu Command");
+    } else {
+        self.addSpeechTypeMenuItem.title = NSLocalizedString(@"New Speech Type (Purchase)…", @"Menu Command");
+    }
+}
 
 
 #pragma mark Notification Handlers
@@ -131,6 +140,14 @@ enum {
     [self menuItem:self.redButtonMenuItem setSpeechTimerControlState:timerLogic.redButtonState];
 }
 
+-(void) featureValidation:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFeatureIDKey]]) {
+        [self customSpeechTypesFeatureEnabled:[userInfo[BSFeatureValidKey] boolValue]];
+    }
+}
+
 #pragma mark NSApplicationDelegate
 
 
@@ -154,6 +171,7 @@ enum {
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
     [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
 
 
     if (!_speechTimerDataController) {
@@ -176,6 +194,10 @@ enum {
         } else {
             // TODO: show some kind of error?
         }
+    }];
+    
+    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+        [self customSpeechTypesFeatureEnabled:featureValid];
     }];
 }
 

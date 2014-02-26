@@ -59,6 +59,9 @@
         self.editSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Modifies the currently selected speech type (Purchase)", @"Tooltip");
         self.deleteSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Removes the currently selected speech type (Purchase)", @"Tooltip");
     }
+    self.addSpeechTypeToolbarItem.enabled = enabled;
+    self.editSpeechTypeToolbarItem.enabled = enabled;
+    self.deleteSpeechTypeToolbarItem.enabled = enabled;
     _editingEnabled = enabled;
 }
 
@@ -173,6 +176,10 @@
     void (^handler)(BOOL) = ^(BOOL featureValid){
         [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"add"];
 
+        if (!featureValid) {
+            return;
+        }
+        
         NSArrayController* arrayController = self.speechTypeListArrayController;
         [arrayController add:sender];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{

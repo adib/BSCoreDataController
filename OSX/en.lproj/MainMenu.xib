@@ -440,6 +440,7 @@ CA
         </menu>
         <customObject id="494" customClass="BSSpeechTimerAppDelegateOSX">
             <connections>
+                <outlet property="addSpeechTypeMenuItem" destination="QVf-fg-5Sy" id="uIN-Vy-d5b"/>
                 <outlet property="greenButtonMenuItem" destination="9U6-UA-Ll2" id="zVL-3F-5Mf"/>
                 <outlet property="redButtonMenuItem" destination="jdd-hL-sS1" id="XSr-nZ-lGE"/>
                 <outlet property="speechHistoryMenuItem" destination="NML-OM-zUn" id="eIj-sB-azl"/>

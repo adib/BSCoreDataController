@@ -49,7 +49,7 @@
     if (_speechType) {
         [managedObjects addObject:_speechType];
     }
-    NSError* permanentIDError = nil;
+    NSError __autoreleasing* permanentIDError = nil;
     [self.delegate.managedObjectContext obtainPermanentIDsForObjects:managedObjects error:&permanentIDError];
     if (permanentIDError) {
         BSErrorLog(@"Error obtaining permanent ID: %@",permanentIDError);

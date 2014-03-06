@@ -2016,7 +2016,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# ./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
 		};
 		C033AFD8184E2F080023E313 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2621,7 +2621,7 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2638,7 +2638,7 @@
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 11;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2765,8 +2765,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
-				CODE_SIGN_IDENTITY = "Mac Developer";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
+				CODE_SIGN_IDENTITY = "3rd Party Mac Developer Application: Sasmito Adibowo (F3VP86DSRS)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -2796,8 +2795,9 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "05FA7919-5EBB-4965-9431-CDAE1B0DF1F2";
+				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
@@ -2817,8 +2817,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
-				CODE_SIGN_IDENTITY = "Mac Developer";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
+				CODE_SIGN_IDENTITY = "3rd Party Mac Developer Application: Sasmito Adibowo (F3VP86DSRS)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -2840,8 +2839,9 @@
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "05FA7919-5EBB-4965-9431-CDAE1B0DF1F2";
+				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};

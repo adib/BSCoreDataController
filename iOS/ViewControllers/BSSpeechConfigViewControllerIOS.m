@@ -177,6 +177,7 @@
         [self.tableView reloadRowsAtIndexPaths:@[editingIndexPath] withRowAnimation:UITableViewRowAnimationNone];
         self.editingIndexPath = nil;
     }
+    BSDebugLog(@"object context: %@",self.speechConfigLogic.managedObjectContext);
 }
 
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder

@@ -137,11 +137,12 @@
     [self.speechTypePicker reloadAllComponents];
 }
 
--(void) dataAvailable:(NSNotification*) notification
+-(void) documentAvailable:(NSNotification*) notification
 {
     BSSpeechTimerDataController* ctrl = notification.object;
     self.speechTimerLogic = ctrl.speechTimerLogic;
 }
+
 
 #pragma mark UIViewController
 
@@ -227,7 +228,7 @@
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
-    [nc addObserver:self selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+    [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning
@@ -256,6 +257,7 @@
     }
 
     [self updateSpeechTypePickerSelectionAnimated:animated];
+    BSDebugLog(@"object context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 -(void)viewWillDisappear:(BOOL)animated

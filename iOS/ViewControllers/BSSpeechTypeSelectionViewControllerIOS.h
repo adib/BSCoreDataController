@@ -18,7 +18,7 @@
 // -- Factories
 
 // -- properties
-@property (nonatomic,strong) BSSpeechTimerLogic* speechTimerLogic;
+@property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
 @property (nonatomic) ABRecordID selectedOratorRecordID;

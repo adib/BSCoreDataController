@@ -21,7 +21,7 @@
 -(void) clearData;
 
 
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+@property (nonatomic,weak) NSManagedObjectContext* managedObjectContext;
 
 
 #if TARGET_OS_IPHONE

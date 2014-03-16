@@ -14,7 +14,7 @@
 // ---
 @interface BSSpeechConfigLogic : NSObject<NSCoding>
 
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+@property (nonatomic,weak) NSManagedObjectContext* managedObjectContext;
 
 -(void) setupSpeechTypes;
 -(void) cleanupSpeechTypes;

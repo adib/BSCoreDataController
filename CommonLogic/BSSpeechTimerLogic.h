@@ -43,7 +43,7 @@ typedef enum {
 
 -(BOOL) timerStarted;
 
-@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
+@property (nonatomic,weak) NSManagedObjectContext* managedObjectContext;
 
 @property (nonatomic,strong) BSSpeechType* speechType;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState greenButtonState;

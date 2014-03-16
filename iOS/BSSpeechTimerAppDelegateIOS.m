@@ -222,7 +222,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         
         _speechTimerViewController.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
         _speechTimerViewController.delegate = self;
-        _speechTimerViewController.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
     }
     return _speechTimerViewController;
 }
@@ -377,9 +376,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
             [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
 
-
-            [ctrl.speechConfigLogic setupSpeechTypes];
-            [ctrl.speechConfigLogic cleanupSpeechTypes];
+            BSSpeechConfigLogic* speechConfigLogic = ctrl.speechConfigLogic;
+            [speechConfigLogic setupSpeechTypes];
+            [speechConfigLogic cleanupSpeechTypes];
+            
             if (!poseForLaunchImage) {
                 [ctrl.speechTimerLogic wakeUp];
             }
@@ -524,11 +524,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         return self.settingsNavigationController;
     }
     
-    Class cls = NSClassFromString(restorationIdentifier);
-    if ([cls isSubclassOfClass:[UIViewController class]]) {
-        return [cls new];
-    }
-        
     return nil;
 }
 @end

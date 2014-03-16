@@ -28,7 +28,6 @@ NSString* const BSSpeechTimerMotionDeviceIsUprightKey = @"BSSpeechTimerMotionDev
     if (self = [super init]) {
         
         _motionManager = [CMMotionManager new];
-        // TODO: move these to UI defaults
         _motionManager.accelerometerUpdateInterval = [[BSUserInterfaceDefaults defaultInstance][@"accelerometerUpdateInterval"] doubleValue];
         
         // TODO: check user defaults before starting motion manager

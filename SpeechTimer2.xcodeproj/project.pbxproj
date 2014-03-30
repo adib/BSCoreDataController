@@ -46,6 +46,7 @@
 		C01C1BD51791407600B17495 /* TimeUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD31791407600B17495 /* TimeUtilities.m */; };
 		C01C1BD61791407600B17495 /* TimeUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD31791407600B17495 /* TimeUtilities.m */; };
 		C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */; };
+		C01D6F0D18E7F758004FA65B /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCE17C9258000F16CA7 /* CoreAudio.framework */; };
 		C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */; };
 		C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */; };
 		C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */; };
@@ -980,6 +981,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C01D6F0D18E7F758004FA65B /* CoreAudio.framework in Frameworks */,
 				C00232FE189929600073766D /* StoreKit.framework in Frameworks */,
 				C0DA7D86188D34A200D6FE40 /* WebKit.framework in Frameworks */,
 				C0DA7D87188D34A200D6FE40 /* IOKit.framework in Frameworks */,
@@ -2584,7 +2586,6 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -2639,7 +2640,6 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -2681,6 +2681,7 @@
 		C0B903C31773347F002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 12;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2698,6 +2699,7 @@
 		C0B903C41773347F002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 12;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2720,7 +2722,6 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;
@@ -2773,7 +2774,6 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
 				CLANG_WARN_EMPTY_BODY = YES;

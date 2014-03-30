@@ -15,6 +15,8 @@
 #import "Flurry.h"
 #endif
 
+#import "BSAudioLightController.h"
+
 #import "BSSpeechTimerDataController.h"
 
 #import "SpeechTimerConstants.h"
@@ -51,6 +53,10 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic, strong) NSData* archivedMemento;
 
 @end
+
+const float BSSpeechTimerLogicBuzzerDuration = 0.5;
+
+SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 @implementation BSSpeechTimerLogic {
     float _currentProgress;
@@ -99,24 +105,65 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             [timer invalidate];
         }
         
+        BSAudioLightController* audioLightController = [BSAudioLightController defaultInstance];
+        const BSAudioLightItem allLightItems = BSAudioLightItemGreen | BSAudioLightItemYellow | BSAudioLightItemRed;
+        
         NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
-        if ([userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]) {
-            switch (currentProgress) {
-                case BSSpeechTimeMarkGreen:
+        BOOL alertSoundEnabled = [userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+        BOOL timeLightEnabled = [audioLightController enabled];
+
+        // TODO: test this
+        BOOL activatingLight = NO;
+        switch (currentProgress) {
+            case BSSpeechTimeMarkGreen:
+                if (timeLightEnabled) {
+                    [audioLightController audioLightItem:allLightItems setActive:NO];
+                    [audioLightController audioLightItem:BSAudioLightItemGreen setActive:YES];
+                } else if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markGreenSound);
-                    break;
-                case BSSpeechTimeMarkYellow:
+                }
+                activatingLight = YES;
+                break;
+            case BSSpeechTimeMarkYellow:
+                if (timeLightEnabled) {
+                    [audioLightController audioLightItem:allLightItems setActive:NO];
+                    [audioLightController audioLightItem:BSAudioLightItemYellow setActive:YES];
+                } else if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markYellowSound);
-                    break;
-                case BSSpeechTimeMarkRed:
+                }
+                activatingLight = YES;
+                break;
+            case BSSpeechTimeMarkRed:
+                if (timeLightEnabled) {
+                    [audioLightController audioLightItem:allLightItems setActive:NO];
+                    [audioLightController audioLightItem:BSAudioLightItemRed setActive:YES];
+                } else if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markRedSound);
-                    break;
-                case BSSpeechTimeMarkBlink:
+                }
+                activatingLight = YES;
+                break;
+            case BSSpeechTimeMarkBlink:
+                if (timeLightEnabled) {
+                    [audioLightController audioLightItem:allLightItems setActive:YES];
+                } else if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markBlinkSound);
-                    break;
-                default: // nothing here
-                    break;
-            }
+                }
+                activatingLight = YES;
+                break;
+            case BSSpeechTimeMarkStop:
+                if (timeLightEnabled) {
+                    [audioLightController audioLightItem:allLightItems | BSAudioLightItemBuzzer setActive:NO];
+                }
+                break;
+            default: // nothing here
+                break;
+        }
+        if (activatingLight && alertSoundEnabled && timeLightEnabled) {
+            // sound buzzer
+            [audioLightController audioLightItem:BSAudioLightItemBuzzer setActive:YES];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(BSSpeechTimerLogicBuzzerDuration * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                [audioLightController audioLightItem:BSAudioLightItemBuzzer setActive:NO];
+            });
         }
 	}
     
@@ -183,6 +230,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 {
     BSSpeechTimerMemento* memento = self.memento;
     memento.speechLog = nil;
+    [[BSAudioLightController defaultInstance] reset];
 }
 
 

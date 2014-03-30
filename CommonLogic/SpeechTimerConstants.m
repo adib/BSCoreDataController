@@ -62,9 +62,9 @@ NSString* const BSAnalyticsParameterProductIDKey = @"Product ID";
 
 // TODO: update this URL to Speech Timer Free and change for the mac version
 #if TARGET_OS_IPHONE
-NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=308294.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=https%3A%2F%2Fitunes.apple.com%2Fapp%2Fid303623657%3Fmt%3D8";
+NSString* const BSAppStoreURLString = @"https://itunes.apple.com/app/speech-timer-hd/id303623657?at=10lvzo&ct=AppLink";
 #else
-NSString* const BSAppStoreURLString = @"http://click.linksynergy.com/fs-bin/click?id=tsdvw3X10zg&subid=&offerid=308294.1&type=10&tmpid=3909&u1=SpeechTimerApp&RD_PARM1=https%3A%2F%2Fitunes.apple.com%2Fapp%2Fid806734648%3Fmt%3D12";
+NSString* const BSAppStoreURLString = @"https://itunes.apple.com/app/speech-timer/id806734648?at=10lvzo&ct=AppLink";
 
 #endif // TARGET_OS_IPHONE
 
@@ -82,7 +82,7 @@ NSString* BSAppTipsURLString()
     static NSString* str;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        str = BSTrackingURLString(@"http://basilsalad.com/ios/speech-timer/tips/", @"tips");
+        str = BSTrackingURLString(@"http://basilsalad.com/ios/speech-timer/users-guide/", @"tips");
     });
     return str;
 }

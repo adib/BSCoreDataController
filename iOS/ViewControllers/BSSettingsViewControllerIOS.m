@@ -14,6 +14,8 @@
 #import "BSAdvertisingManager.h"
 #import "FoundationAdditions.h"
 
+#import "BSAudioLightController.h"
+
 enum {
     BSSettingsViewControllerSectionAlert,
     BSSettingsViewControllerSectionPurchases,
@@ -24,6 +26,7 @@ enum {
 enum {
     BSSettingsViewControllerSectionTimeMarkSound,
     BSSettingsViewControllerSectionAlertLiftToFlag,
+    BSSettingsViewControllerSectionTimeLight,
     BSSettingsViewControllerSectionAlertEnd
 };
 
@@ -44,7 +47,8 @@ enum {
 enum {
     BSSettingsViewControllerViewTagNone,
     BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch,
-    BSSettingsViewControllerViewTagLiftToFlag
+    BSSettingsViewControllerViewTagLiftToFlag,
+    BSSettingsViewControllerViewTagTimeLight
 };
 
 
@@ -143,6 +147,7 @@ enum {
             cell.accessoryView = switchView;
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
             cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.detailTextLabel.adjustsFontSizeToFitWidth = YES;
             cell.detailTextLabel.numberOfLines = 0;
             cell.detailTextLabel.minimumScaleFactor = 0.6f;
         }
@@ -205,7 +210,14 @@ enum {
                     switchView.tag = BSSettingsViewControllerViewTagLiftToFlag;
                     [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag]];
                     cell.textLabel.text = NSLocalizedString(@"Lift to Flag", @"Cell Text");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Colors the entire screen as according to the current time mark when the device is raised upright.", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Automatically color the entire screen as according to the current time mark (green, yellow, or red) when the device is held upright.", @"Cell Text");
+                    break;
+                case BSSettingsViewControllerSectionTimeLight:
+                    switchView.tag = BSSettingsViewControllerViewTagTimeLight;
+                    [switchView setOn:[userDefaults boolForKey:BSAudioLightEnabledPrefKey]];
+                    cell.textLabel.text = NSLocalizedString(@"Enable Time-A-Light", @"Cell Text");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Activates support for the Time-A-Light device connected to the headphone jack. See http://www.time-a-light.com for more information.", @"Cell Text");
+                    break;
                     break;
             }
         }   break;
@@ -297,6 +309,7 @@ enum {
     const NSInteger section = [indexPath section];
     switch (section) {
         case BSSettingsViewControllerSectionAlert:
+            return 90;
         case BSSettingsViewControllerSectionPurchases:
             return 68;
         default:
@@ -388,6 +401,9 @@ enum {
                 break;
             case BSSettingsViewControllerViewTagLiftToFlag:
                 [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
+                break;
+            case BSSettingsViewControllerViewTagTimeLight:
+                [userDefaults setBool:switchView.on forKey:BSAudioLightEnabledPrefKey];
                 break;
         }
     }

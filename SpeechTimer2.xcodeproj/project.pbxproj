@@ -11,6 +11,26 @@
 		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
 		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
+		C00FDDB318E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
+		C00FDDB418E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
+		C00FDDB518E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
+		C00FDDB618E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
+		C00FDDB718E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */; };
+		C00FDDB818E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */; };
+		C00FDDB918E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */; };
+		C00FDDBA18E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */; };
+		C00FDDBB18E7C61C00B1CBCA /* timelight_green.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */; };
+		C00FDDBC18E7C61C00B1CBCA /* timelight_green.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */; };
+		C00FDDBD18E7C61C00B1CBCA /* timelight_green.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */; };
+		C00FDDBE18E7C61C00B1CBCA /* timelight_green.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */; };
+		C00FDDBF18E7C61C00B1CBCA /* timelight_red.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */; };
+		C00FDDC018E7C61C00B1CBCA /* timelight_red.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */; };
+		C00FDDC118E7C61C00B1CBCA /* timelight_red.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */; };
+		C00FDDC218E7C61C00B1CBCA /* timelight_red.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */; };
+		C00FDDC318E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
+		C00FDDC418E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
+		C00FDDC518E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
+		C00FDDC618E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
@@ -560,6 +580,12 @@
 		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
 		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
 		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
+		C00FDDAD18E7C61C00B1CBCA /* BSAudioLightController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSAudioLightController.h; path = AudioLightController/BSAudioLightController.h; sourceTree = "<group>"; };
+		C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSAudioLightController.m; path = AudioLightController/BSAudioLightController.m; sourceTree = "<group>"; };
+		C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_buzzer.aiff; path = AudioLightController/timelight_buzzer.aiff; sourceTree = "<group>"; };
+		C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_green.aiff; path = AudioLightController/timelight_green.aiff; sourceTree = "<group>"; };
+		C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_red.aiff; path = AudioLightController/timelight_red.aiff; sourceTree = "<group>"; };
+		C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_yellow.aiff; path = AudioLightController/timelight_yellow.aiff; sourceTree = "<group>"; };
 		C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSError+BasilSaladCommons.h"; sourceTree = "<group>"; };
 		C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSError+BasilSaladCommons.m"; sourceTree = "<group>"; };
 		C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
@@ -973,6 +999,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C00FDDA818E7C60500B1CBCA /* TimeLightTester */ = {
+			isa = PBXGroup;
+			children = (
+				C00FDDAD18E7C61C00B1CBCA /* BSAudioLightController.h */,
+				C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */,
+				C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */,
+				C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */,
+				C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */,
+				C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */,
+			);
+			path = TimeLightTester;
+			sourceTree = "<group>";
+		};
 		C022088E181272C800D2DEA4 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -1512,6 +1551,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C00FDDA818E7C60500B1CBCA /* TimeLightTester */,
 				C06330F518B4E77E006ABF50 /* ILTranslucentView */,
 				C05AEDC318968F7800C0745A /* WebTracker */,
 				C0E84510187925DC0021E821 /* UIImageEffects */,
@@ -1856,17 +1896,21 @@
 				C0A894B0188D3B9A0082CE08 /* Default.png in Resources */,
 				C0A894B1188D3B9A0082CE08 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C0A894B2188D3B9A0082CE08 /* alarm.aif in Resources */,
+				C00FDDC618E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0A894B3188D3B9A0082CE08 /* BSSettingsTabBarIcon@2x.png in Resources */,
 				C0A894B4188D3B9A0082CE08 /* BSTimerFlagGrabHandle.png in Resources */,
 				C0A894B5188D3B9A0082CE08 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0A894B6188D3B9A0082CE08 /* Default@2x.png in Resources */,
 				C0A894B7188D3B9A0082CE08 /* HistoryMailTemplate.csv in Resources */,
+				C00FDDC218E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
 				C0A894B8188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */,
+				C00FDDBA18E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
 				C0A894B9188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon@2x.png in Resources */,
 				C0A894BA188D3B9A0082CE08 /* Default-568h@2x.png in Resources */,
 				C0A894BB188D3B9A0082CE08 /* HistoryMailTemplate.html in Resources */,
 				C0A894BC188D3B9A0082CE08 /* doorbell.aif in Resources */,
 				C0A894BD188D3B9A0082CE08 /* mark-green.wav in Resources */,
+				C00FDDBE18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
 				C0A894BE188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon.png in Resources */,
 				C0A894BF188D3B9A0082CE08 /* mark-yellow.wav in Resources */,
 			);
@@ -1895,17 +1939,21 @@
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
 				C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
+				C00FDDC318E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0C0187B17BFB69C0068DB03 /* BSSettingsTabBarIcon@2x.png in Resources */,
 				C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */,
 				C0C0187517BF93B70068DB03 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
 				C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
+				C00FDDBF18E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
 				C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */,
+				C00FDDB718E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
 				C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */,
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
 				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
+				C00FDDBB18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
 				C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
@@ -1916,6 +1964,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
+				C00FDDB818E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
 				C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
 				C0F362161850DF9100AAF19F /* BSResetButtonTemplate.pdf in Resources */,
 				C09D6350179ABF8C00823647 /* pop.aif in Resources */,
@@ -1929,12 +1978,14 @@
 				C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
 				C02208981812760A00D2DEA4 /* BSEmailTemplate.pdf in Resources */,
+				C00FDDBC18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
 				C0B903FD177335D6002694E4 /* Credits.rtf in Resources */,
 				C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */,
 				C022089D18127ED700D2DEA4 /* BSAddTemplate.pdf in Resources */,
 				C022089A18127DA600D2DEA4 /* BSEditTemplate.pdf in Resources */,
 				C022089E18127ED700D2DEA4 /* BSRemoveTemplate.pdf in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
+				C00FDDC418E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C026975417C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
@@ -1944,6 +1995,7 @@
 				C0F362181850E44700AAF19F /* BSFlagButtonTemplate.pdf in Resources */,
 				C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */,
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
+				C00FDDC018E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
 				C026974A17C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */,
 				C026974F17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib in Resources */,
 			);
@@ -1969,6 +2021,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0DA7D94188D34A200D6FE40 /* HistoryMailTemplate.html in Resources */,
+				C00FDDB918E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
 				C0DA7D95188D34A200D6FE40 /* UserDefaults.plist in Resources */,
 				C0DA7D96188D34A200D6FE40 /* BSResetButtonTemplate.pdf in Resources */,
 				C0DA7D97188D34A200D6FE40 /* pop.aif in Resources */,
@@ -1982,12 +2035,14 @@
 				C0DA7D9F188D34A200D6FE40 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0DA7DA0188D34A200D6FE40 /* mark-yellow.wav in Resources */,
 				C0DA7DA1188D34A200D6FE40 /* BSEmailTemplate.pdf in Resources */,
+				C00FDDBD18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
 				C0DA7DA2188D34A200D6FE40 /* Credits.rtf in Resources */,
 				C0DA7DA3188D34A200D6FE40 /* mark-green.wav in Resources */,
 				C0DA7DA4188D34A200D6FE40 /* BSAddTemplate.pdf in Resources */,
 				C0DA7DA5188D34A200D6FE40 /* BSEditTemplate.pdf in Resources */,
 				C0DA7DA6188D34A200D6FE40 /* BSRemoveTemplate.pdf in Resources */,
 				C0DA7DA7188D34A200D6FE40 /* doorbell.aif in Resources */,
+				C00FDDC518E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0DA7DA8188D34A200D6FE40 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0DA7DA9188D34A200D6FE40 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0DA7DAA188D34A200D6FE40 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
@@ -1997,6 +2052,7 @@
 				C0DA7DAE188D34A200D6FE40 /* BSFlagButtonTemplate.pdf in Resources */,
 				C0DA7DAF188D34A200D6FE40 /* BSExportCSVTemplate.pdf in Resources */,
 				C0DA7DB0188D34A200D6FE40 /* MainMenu.xib in Resources */,
+				C00FDDC118E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
 				C0DA7DB1188D34A200D6FE40 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */,
 				C0DA7DB2188D34A200D6FE40 /* BSSpeechConfigWindowControllerOSX.xib in Resources */,
 			);
@@ -2173,6 +2229,7 @@
 				C0A89486188D3B9A0082CE08 /* SpeechTimerConstants.m in Sources */,
 				C0A89487188D3B9A0082CE08 /* BSTimeIntervalView.m in Sources */,
 				C0A89488188D3B9A0082CE08 /* BSManagedObject.m in Sources */,
+				C00FDDB618E7C61C00B1CBCA /* BSAudioLightController.m in Sources */,
 				C0A89489188D3B9A0082CE08 /* BSSpeechHistoryLogic.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2251,6 +2308,7 @@
 				C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */,
 				C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */,
 				C0FE9C5F1788055300834A15 /* BSManagedObject.m in Sources */,
+				C00FDDB318E7C61C00B1CBCA /* BSAudioLightController.m in Sources */,
 				C078656F17973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2302,6 +2360,7 @@
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,
 				C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C0C7B44B1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
+				C00FDDB418E7C61C00B1CBCA /* BSAudioLightController.m in Sources */,
 				C06F7CBB186AA8150027E9BB /* BSFeatureManager.m in Sources */,
 				C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */,
 				C0FE9C6C1788055300834A15 /* _BSSpeechLog.m in Sources */,
@@ -2406,6 +2465,7 @@
 				C0DA7D77188D34A200D6FE40 /* UIExtras.m in Sources */,
 				C0DA7D78188D34A200D6FE40 /* BSUserInterfaceDefaults.m in Sources */,
 				C0DA7D79188D34A200D6FE40 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
+				C00FDDB518E7C61C00B1CBCA /* BSAudioLightController.m in Sources */,
 				C0DA7D7A188D34A200D6FE40 /* BSFeatureManager.m in Sources */,
 				C0DA7D7B188D34A200D6FE40 /* BSLookupTextField.m in Sources */,
 				C0DA7D7C188D34A200D6FE40 /* _BSSpeechLog.m in Sources */,
@@ -2765,7 +2825,8 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
-				CODE_SIGN_IDENTITY = "3rd Party Mac Developer Application: Sasmito Adibowo (F3VP86DSRS)";
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -2797,7 +2858,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
+				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
@@ -2817,7 +2878,8 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
-				CODE_SIGN_IDENTITY = "3rd Party Mac Developer Application: Sasmito Adibowo (F3VP86DSRS)";
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -2841,7 +2903,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
+				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};

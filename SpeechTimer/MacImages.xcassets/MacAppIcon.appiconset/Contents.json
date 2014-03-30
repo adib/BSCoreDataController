@@ -27,13 +27,13 @@
     {
       "size" : "128x128",
       "idiom" : "mac",
-      "filename" : "Speech Timer Mac Icon 128x128.png",
+      "filename" : "Speech Timer Icon 128.png",
       "scale" : "1x"
     },
     {
       "size" : "128x128",
       "idiom" : "mac",
-      "filename" : "Speech Timer Mac Icon 128x128 @2x.png",
+      "filename" : "Speech Timer Icon 128@2x.png",
       "scale" : "2x"
     },
     {

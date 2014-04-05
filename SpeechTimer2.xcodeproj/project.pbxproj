@@ -11,6 +11,8 @@
 		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
 		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
+		C00E5FE618EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
+		C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
 		C00FDDB318E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
 		C00FDDB418E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
 		C00FDDB518E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
@@ -581,6 +583,8 @@
 		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
 		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
 		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
+		C00E5FE418EFE27300F83758 /* BSToolbar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSToolbar.h; sourceTree = "<group>"; };
+		C00E5FE518EFE27300F83758 /* BSToolbar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSToolbar.m; sourceTree = "<group>"; };
 		C00FDDAD18E7C61C00B1CBCA /* BSAudioLightController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSAudioLightController.h; path = AudioLightController/BSAudioLightController.h; sourceTree = "<group>"; };
 		C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSAudioLightController.m; path = AudioLightController/BSAudioLightController.m; sourceTree = "<group>"; };
 		C00FDDAF18E7C61C00B1CBCA /* timelight_buzzer.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_buzzer.aiff; path = AudioLightController/timelight_buzzer.aiff; sourceTree = "<group>"; };
@@ -1470,6 +1474,8 @@
 				C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */,
 				C09A2B6918A62B710071C9FD /* BSLabel.h */,
 				C09A2B6A18A62B710071C9FD /* BSLabel.m */,
+				C00E5FE418EFE27300F83758 /* BSToolbar.h */,
+				C00E5FE518EFE27300F83758 /* BSToolbar.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -2349,6 +2355,7 @@
 				C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */,
 				C06BD6D117B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C09D635B179ACB9800823647 /* BSSpeechTimerMemento.m in Sources */,
+				C00E5FE618EFE27300F83758 /* BSToolbar.m in Sources */,
 				C05843DD17BBC24900931FA1 /* BSTemplateExportFilters.m in Sources */,
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
@@ -2454,6 +2461,7 @@
 				C0DA7D6A188D34A200D6FE40 /* BSSpeechTimerDisplayWindow.m in Sources */,
 				C0DA7D6B188D34A200D6FE40 /* BSSpeechHistoryReport.m in Sources */,
 				C0DA7D6C188D34A200D6FE40 /* BSSpeechTimerMemento.m in Sources */,
+				C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */,
 				C0DA7D6D188D34A200D6FE40 /* BSTemplateExportFilters.m in Sources */,
 				C0DA7D6E188D34A200D6FE40 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C0DA7D6F188D34A200D6FE40 /* BSTimeIntervalFormatter.m in Sources */,

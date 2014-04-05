@@ -39,6 +39,8 @@
 @property (weak) IBOutlet NSMenuItem *redButtonMenuItem;
 
 @property (weak) IBOutlet NSMenuItem *addSpeechTypeMenuItem;
+@property (weak) IBOutlet NSMenuItem *editSelectedSpeechTypeMenuItem;
+@property (weak) IBOutlet NSMenuItem *deleteSelectedSpeechTypeMenuItem;
 @property (nonatomic,strong,readonly) BSSpeechTimerSettingsWindowControllerOSX* speechTimerSettingsWindowController;
 
 @property (nonatomic,strong,readonly) NSString* applicationSupportFolderName;
@@ -108,8 +110,12 @@ enum {
 {
     if (enabled) {
         self.addSpeechTypeMenuItem.title = NSLocalizedString(@"New Speech Type", @"Menu Command");
+        self.editSelectedSpeechTypeMenuItem.title = NSLocalizedString(@"Edit Speech Type", @"Menu Command");
+        self.deleteSelectedSpeechTypeMenuItem.title = NSLocalizedString(@"Delete Speech Type", @"Menu Command");
     } else {
         self.addSpeechTypeMenuItem.title = NSLocalizedString(@"New Speech Type (Purchase)…", @"Menu Command");
+        self.editSelectedSpeechTypeMenuItem.title = NSLocalizedString(@"Edit Speech Type (Purchase)", @"Menu Command");
+        self.deleteSelectedSpeechTypeMenuItem.title = NSLocalizedString(@"Delete Speech Type (Purchase)", @"Menu Command");
     }
 }
 

@@ -23,6 +23,7 @@
 @property (weak) IBOutlet NSToolbarItem *addSpeechTypeToolbarItem;
 @property (weak) IBOutlet NSToolbarItem *editSpeechTypeToolbarItem;
 @property (weak) IBOutlet NSToolbarItem *deleteSpeechTypeToolbarItem;
+@property (weak) IBOutlet NSToolbar *toolbar;
 
 @end
 
@@ -59,9 +60,9 @@
         self.editSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Modifies the currently selected speech type (Purchase)", @"Tooltip");
         self.deleteSpeechTypeToolbarItem.toolTip = NSLocalizedString(@"Removes the currently selected speech type (Purchase)", @"Tooltip");
     }
-    self.addSpeechTypeToolbarItem.enabled = enabled;
-    self.editSpeechTypeToolbarItem.enabled = enabled;
-    self.deleteSpeechTypeToolbarItem.enabled = enabled;
+    //self.addSpeechTypeToolbarItem.enabled = enabled;
+    //self.editSpeechTypeToolbarItem.enabled = enabled;
+    //self.deleteSpeechTypeToolbarItem.enabled = enabled;
     _editingEnabled = enabled;
 }
 
@@ -141,6 +142,12 @@
     }
 }
 
+- (void)tableViewSelectionDidChange:(NSNotification *)aNotification
+{
+    [self.toolbar validateVisibleItems];
+    // [self.toolbar validate];
+}
+
 #pragma mark NSTextFieldDelegate
 
 
@@ -159,13 +166,15 @@
 {
     SEL action = [anItem action];
     if (action == @selector(editSelectedSpeechType:) || action == @selector(removeSelectedSpeechType:)) {
-        if (!_editingEnabled) {
-            return NO;
-        }
         NSInteger selectedIndex = [self.speechTypeTableView selectedRow];
         return selectedIndex >= 0;
     }
     return YES;
+}
+
+- (BOOL)validateToolbarItem:(NSToolbarItem *)theItem
+{
+    return [self validateUserInterfaceItem:theItem];
 }
 
 #pragma mark Action Handlers
@@ -227,7 +236,12 @@
             return;
         }
         NSTableView* tableView = self.speechTypeTableView;
-        [tableView editColumn:[tableView selectedColumn] row:[tableView selectedRow] withEvent:nil select:YES];
+        NSInteger selectedRow = [tableView selectedRow];
+        NSInteger selectedColumn = [tableView selectedColumn];
+        if (selectedRow < 0) {
+            return;
+        }
+        [tableView editColumn:selectedColumn row:selectedRow withEvent:nil select:YES];
     };
 #ifdef BETA_VERSION
     handler(YES);

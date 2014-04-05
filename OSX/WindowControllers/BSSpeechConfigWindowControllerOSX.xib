@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="4514" systemVersion="13B42" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="5056" systemVersion="13C64" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment defaultVersion="1090" identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="4514"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="5056"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechConfigWindowControllerOSX">
@@ -12,12 +12,13 @@
                 <outlet property="editSpeechTypeToolbarItem" destination="Qau-Pw-LpA" id="YFt-tF-M3s"/>
                 <outlet property="speechTypeListArrayController" destination="Q8t-XQ-qK8" id="XS7-w5-DdM"/>
                 <outlet property="speechTypeTableView" destination="hRE-Ep-a7J" id="vOI-f1-OTc"/>
+                <outlet property="toolbar" destination="tQb-nf-ite" id="ydQ-Ql-x8f"/>
                 <outlet property="window" destination="1" id="3"/>
             </connections>
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application"/>
-        <window title="Speech Types" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" oneShot="NO" releasedWhenClosed="NO" wantsToBeColor="NO" visibleAtLaunch="NO" animationBehavior="default" id="1">
+        <window title="Speech Types" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" oneShot="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="1">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES" unifiedTitleAndToolbar="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
@@ -324,7 +325,7 @@
                     <constraint firstAttribute="bottom" secondItem="Mkl-RW-uQi" secondAttribute="bottom" id="rLn-n9-XYf"/>
                 </constraints>
             </view>
-            <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="tQb-nf-ite">
+            <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="tQb-nf-ite" customClass="BSToolbar">
                 <allowedToolbarItems>
                     <toolbarItem implicitItemIdentifier="D2725595-965E-4A00-9558-DE25B1BDBF71" label="Add Speech Type" paletteLabel="Add Speech Type" image="BSAddTemplate" id="9bU-Rx-7sa">
                         <size key="minSize" width="28" height="28"/>
@@ -353,7 +354,7 @@
                             </buttonCell>
                         </button>
                         <connections>
-                            <action selector="editSelectedSpeechType:" target="-2" id="4rJ-xJ-k7f"/>
+                            <action selector="editSelectedSpeechType:" target="-2" id="PTO-Bi-Vz5"/>
                         </connections>
                     </toolbarItem>
                     <toolbarItem implicitItemIdentifier="A2423019-7471-4265-9AC9-7D1D1510D79F" label="Delete Speech Type" paletteLabel="Delete Speech Type" image="BSRemoveTemplate" id="v7s-ab-CzN">

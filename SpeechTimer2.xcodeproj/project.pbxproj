@@ -144,6 +144,7 @@
 		C078EFF517AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C078EFF717AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
+		C07AA83818F58C4800CBFE32 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */; };
 		C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */; };
 		C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
 		C0810C7617D1D67200C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
@@ -261,7 +262,6 @@
 		C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */; };
 		C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A89491188D3B9A0082CE08 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C033AFDA184E2F680023E313 /* Crashlytics.framework */; };
-		C0A89492188D3B9A0082CE08 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06BD6BB17B9E919004CB1F8 /* libiTemplateEngine.a */; };
 		C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
 		C0A89494188D3B9A0082CE08 /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06F7CC4186ABDCA0027E9BB /* libssl.a */; };
 		C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A89C29179C1C0D006EC71F /* AddressBook.framework */; };
@@ -547,6 +547,13 @@
 			proxyType = 2;
 			remoteGlobalIDString = C06BD69517B9E7DA004CB1F8;
 			remoteInfo = iTemplateEngineTests;
+		};
+		C07AA83618F58BF200CBFE32 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C06BD68617B9E7DA004CB1F8;
+			remoteInfo = iTemplateEngine;
 		};
 		C0CB7D8917C9201700697001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -898,6 +905,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C07AA83818F58C4800CBFE32 /* libiTemplateEngine.a in Frameworks */,
 				C0A8948B188D3B9A0082CE08 /* iAd.framework in Frameworks */,
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
 				C0A8948D188D3B9A0082CE08 /* CoreImage.framework in Frameworks */,
@@ -905,7 +913,6 @@
 				C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */,
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89491188D3B9A0082CE08 /* Crashlytics.framework in Frameworks */,
-				C0A89492188D3B9A0082CE08 /* libiTemplateEngine.a in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
 				C0A89494188D3B9A0082CE08 /* libssl.a in Frameworks */,
 				C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */,
@@ -1679,6 +1686,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				C07AA83718F58BF200CBFE32 /* PBXTargetDependency */,
 			);
 			name = SpeechTimerHDbeta;
 			productName = SpeechTimerHD;
@@ -2495,6 +2503,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		C07AA83718F58BF200CBFE32 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = iTemplateEngine;
+			targetProxy = C07AA83618F58BF200CBFE32 /* PBXContainerItemProxy */;
+		};
 		C0CB7D8F17C9238C00697001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = TemplateEngine;
@@ -2600,7 +2613,6 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_ENTITLEMENTS = SpeechTimerHD/SpeechTimerHD.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
@@ -2615,9 +2627,8 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iOS/SpeechTimerIOS-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
 					BETA_VERSION,
-					"$(inherited)",
+					"DEBUG=1",
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
@@ -2630,7 +2641,7 @@
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/Flurry-iOS-4.3.0/Flurry",
 				);
-				ONLY_ACTIVE_ARCH = YES;
+				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
@@ -2654,7 +2665,6 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_ENTITLEMENTS = SpeechTimerHD/SpeechTimerHD.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
@@ -2666,6 +2676,10 @@
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "iOS/SpeechTimerIOS-Prefix.pch";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					BETA_VERSION,
+					"DEBUG=1",
+				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
@@ -2676,6 +2690,7 @@
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/Flurry-iOS-4.3.0/Flurry",
 				);
+				ONLY_ACTIVE_ARCH = NO;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -2690,7 +2705,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 17;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2708,7 +2723,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 17;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,

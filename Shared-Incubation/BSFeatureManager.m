@@ -71,7 +71,6 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
         startupVerifyCondition.name = @"Startup Verification";
         _startupVerifyCondition = startupVerifyCondition;
     }
-    
     /// --- expiry date check
 #ifdef BETA_VERSION
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -127,7 +126,6 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
         }
     }];
 #endif // BETA_VERSION
-
 }
 
 

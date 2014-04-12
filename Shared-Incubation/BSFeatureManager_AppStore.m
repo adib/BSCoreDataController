@@ -63,6 +63,10 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 -(void)startupVerifyStart
 {
     [super startupVerifyStart];
+#ifdef BETA_VERSION
+    // beta check
+    [self startupVerifyDone];
+#else
     [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
 
     NSMutableSet* enabledFeatures = self.enabledFeatures;
@@ -116,7 +120,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 #endif // !TARGET_OS_IPHONE
             
         };
-#ifndef BETA_VERSION
         Inapp_CheckInAppPurchases(featureIdentifiers,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
             BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
             pendingCallback--;
@@ -136,11 +139,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             pendingCallback = 0;
             checkCompletion();
         });
-#else
         checkCompletion();
-#endif // BETA_VERSION
-
     });
+#endif // ifndef BETA_VERSION
 }
 
 

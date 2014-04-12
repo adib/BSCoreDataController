@@ -423,6 +423,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     return YES;
 }
 
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
+        [Flurry logEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+    }
+}
+
 
 - (void)applicationWillResignActive:(UIApplication *)application
 {

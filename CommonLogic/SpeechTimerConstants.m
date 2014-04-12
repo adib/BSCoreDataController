@@ -21,6 +21,8 @@ NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"liftToFlag";
 
 NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationKey";
 
+NSString* const BSSpeechTimerRetentionMessageKey = @"BSSpeechTimerRetentionMessageKey";
+
 
 
 // BEGIN: Pinch Media Beacon Names
@@ -46,6 +48,8 @@ NSString* const BSAnalyticsBeaconSpeechTimingSession = @"Speech Timing Session";
 NSString* const BSAnalyticsBeaconClearSpeechHistory = @"Clear Speech History";
 
 NSString* const BSAnalyticsBeaconInAppPurchaseAttempt = @"Purchase selection from in-app store";
+
+NSString* const BSAnalyticsBeaconRetentionMessageLaunch = @"Launch from Retention Message";
 
 // the following beacons are not yet implemented
 

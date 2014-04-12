@@ -29,6 +29,8 @@ extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
 
 extern NSString* const BSSpeechTimerShouldSaveNotification;
 
+extern NSString* const BSSpeechTimerRetentionMessageKey;
+
 
 // Analytics beacons
 
@@ -42,6 +44,8 @@ extern NSString* const BSAnalyticsBeaconDisplayTips;
 extern NSString* const BSAnalyticsBeaconSpeechTimingSession;
 extern NSString* const BSAnalyticsBeaconClearSpeechHistory;
 extern NSString* const BSAnalyticsBeaconInAppPurchaseAttempt;
+
+extern NSString* const BSAnalyticsBeaconRetentionMessageLaunch;
 
 extern NSString* const BSAnalyticsBeaconSpeechTypeListEditMode;
 extern NSString* const BSAnalyticsBeaconSpeechTypeCreate;

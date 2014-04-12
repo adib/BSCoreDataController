@@ -205,6 +205,14 @@ enum {
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     }];
+    
+    NSUserNotification* launchNotification = userInfo[NSApplicationLaunchUserNotificationKey];
+    if (launchNotification) {
+        NSDictionary* launchNotificationInfo = launchNotification.userInfo;
+        if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
+            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconRetentionMessageLaunch content:nil term:nil];
+        }
+    }
 }
 
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)app

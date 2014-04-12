@@ -187,6 +187,12 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
         [processInfo endActivity:_timerActivityToken];
         _timerActivityToken = nil;
     }
+    // Apparently having having an activity token may not be sufficient for some iPhone devices
+    // When testing on Mark Aranovich's iPhone 4 on iOS 7.0.3, the screen locks even with the activity token set.
+    // Although I couldn't repeat this, it's better safe than sorry and use idleTimerDisabled anyway.
+#if TARGET_OS_IPHONE
+    [UIApplication sharedApplication].idleTimerDisabled = awake;
+#endif // TARGET_OS_IPHONE
 }
 
 

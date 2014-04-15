@@ -203,7 +203,7 @@ enum {
                 case BSSettingsViewControllerSectionTimeMarkSound:
                     switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch;
                     [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]];
-                    cell.textLabel.text = NSLocalizedString(@"Alert on Change", @"Cell Text");
+                    cell.textLabel.text = NSLocalizedString(@"Beep on Change", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Plays sound (or vibrates) when the time mark changes.", @"Cell Text");
                     break;
                 case BSSettingsViewControllerSectionAlertLiftToFlag:

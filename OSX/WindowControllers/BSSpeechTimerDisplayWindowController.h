@@ -13,6 +13,9 @@
  Displays timer indicators in a large window.
  */
 @interface BSSpeechTimerDisplayWindowController : BSSpeechTimerWindowControllerOSX
+
 +(NSRect) defaultFrameRectForScreen:(NSScreen*) presentationScreen;
+
+-(IBAction)fullScreenInLargestScreen:(id)sender;
 
 @end

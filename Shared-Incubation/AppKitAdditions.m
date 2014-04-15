@@ -287,3 +287,28 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 @end
 
 
+@implementation NSScreen(FoundationAdditions)
+
++(NSScreen*) largestScreen
+{
+    NSScreen* presentationScreen = [NSScreen mainScreen];
+    NSArray* screens = [self screens];
+    if (screens.count > 1) {
+        // find the largest screen in physical size.
+        CGFloat largestArea = 0;
+        for (NSScreen* screen in screens) {
+            NSDictionary *description = [screen deviceDescription];
+            CGSize displayPhysicalSize = CGDisplayScreenSize([[description objectForKey:@"NSScreenNumber"] unsignedIntValue]);
+            CGFloat screenArea = displayPhysicalSize.width * displayPhysicalSize.height;
+            if (screenArea > largestArea) {
+                largestArea = screenArea;
+                presentationScreen = screen;
+            }
+        }
+    }
+    return presentationScreen;
+}
+
+@end
+
+

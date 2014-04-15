@@ -82,3 +82,10 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType);
 @end
 
 void BSRectSnapWithin(NSRect *myFrame_p,NSRect constraintsFrame);
+
+@interface NSScreen(FoundationAdditions)
+
++(NSScreen*) largestScreen;
+
+@end
+

@@ -23,7 +23,7 @@
 #import "RSVerticallyCenteredTextFieldCell.h"
 #import "BSLabel.h"
 
-@interface BSSpeechTimerDisplayWindowController ()<NSWindowDelegate>
+@interface BSSpeechTimerDisplayWindowController ()<NSWindowDelegate,NSUserInterfaceValidations>
 
 @property (nonatomic,readonly,strong) BSLabel* oratorNameLabel;
 @property (nonatomic,readonly,strong) BSLabel* speechTypeLabel;
@@ -43,29 +43,12 @@
 
 +(NSRect) defaultFrameRectForScreen:(NSScreen*) presentationScreen
 {
-    NSScreen* mainScreen = [NSScreen mainScreen];
     if (!presentationScreen) {
-        NSArray* screens = [NSScreen screens];
-        if (screens.count > 1) {
-            // find the largest screen in physical size.
-            CGFloat largestArea = 0;
-            for (NSScreen* screen in screens) {
-                NSDictionary *description = [screen deviceDescription];
-                CGSize displayPhysicalSize = CGDisplayScreenSize([[description objectForKey:@"NSScreenNumber"] unsignedIntValue]);
-                CGFloat screenArea = displayPhysicalSize.width * displayPhysicalSize.height;
-                if (screenArea > largestArea) {
-                    largestArea = screenArea;
-                    presentationScreen = screen;
-                }
-            }
-        }
-        
-        if (!presentationScreen) {
-            presentationScreen = mainScreen;
-        }
+        presentationScreen = [NSScreen largestScreen];
     }
-    NSRect screenFrame = [presentationScreen visibleFrame];
+    NSScreen* mainScreen = [NSScreen mainScreen];
     NSRect timerDisplayFrame;
+    NSRect screenFrame = [presentationScreen visibleFrame];
     if (presentationScreen == mainScreen) {
         // make room for the control window
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
@@ -330,6 +313,15 @@
         timerIndicatorGreenLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
         timerIndicatorYellowLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
         timerIndicatorRedLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
+        
+        NSMenu* windowMenu = [[NSMenu alloc] initWithTitle:@""];
+        NSMenuItem* fullScreenInLargestScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Full Screen in Largest Screen", @"Menu Item") action:@selector(fullScreenInLargestScreen:) keyEquivalent:@""];
+        NSMenuItem* toggleFullScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Toggle Full Screen", @"Menu Item") action:@selector(toggleFullScreen:) keyEquivalent:@""];
+
+        [windowMenu addItem:toggleFullScreenMenuItem];
+        [windowMenu addItem:fullScreenInLargestScreenMenuItem];
+        
+        view.menu = windowMenu;
 
     }
     return self;
@@ -428,6 +420,22 @@
     return YES;
 }
 
+#pragma mark NSUserInterfaceValidation
+
+- (BOOL)validateUserInterfaceItem:(id < NSValidatedUserInterfaceItem >)anItem
+{
+    SEL action = [anItem action];
+    if (action == @selector(fullScreenInLargestScreen:)) {
+        NSWindow* window = self.window;
+        BOOL isFullScreen = (([window styleMask] & NSFullScreenWindowMask) == NSFullScreenWindowMask);
+        if (isFullScreen) {
+            return NO;
+        }
+        return [NSScreen screens].count > 1;
+    }
+    return YES;
+}
+
 
 #pragma mark Command Handlers
 
@@ -437,5 +445,24 @@
     [self.window zoom:sender];
 }
  */
+
+-(IBAction)fullScreenInLargestScreen:(id)sender
+{
+    NSWindow* window = self.window;
+    BOOL isFullScreen = (([window styleMask] & NSFullScreenWindowMask) == NSFullScreenWindowMask);
+    if (isFullScreen) {
+        return;
+    }
+    
+    NSScreen* largestScreen = [NSScreen largestScreen];
+    NSRect largestScreenFrame = [largestScreen visibleFrame];
+    NSRect updatedWindowFrame = [window frame];
+    BSRectSnapWithin(&updatedWindowFrame, largestScreenFrame);
+    NSTimeInterval animationResizeTime = [window animationResizeTime:updatedWindowFrame];
+    [window setFrame:updatedWindowFrame display:YES animate:YES];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t) round(NSEC_PER_SEC * animationResizeTime)), dispatch_get_main_queue(), ^{
+        [window toggleFullScreen:sender];
+    });
+}
 
 @end

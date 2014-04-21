@@ -38,14 +38,19 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 // ---
 @interface BSFeatureManager_AppStore () <SKPaymentTransactionObserver,SKProductsRequestDelegate>
 
-@property (nonatomic,readonly) NSMutableDictionary* completionBlockByProductID;
 
 @property (nonatomic,readonly) NSMutableDictionary* availableProductsByProductID;
+
+// Apparently in-flight SKProductsRequest need to be retained.
+// http://stackoverflow.com/a/9943684/199360
+@property (nonatomic,readonly) NSMutableSet* pendingProductsRequests;
 
 @end
 // ---
 
-@implementation BSFeatureManager_AppStore
+@implementation BSFeatureManager_AppStore {
+    NSMutableDictionary* _completionBlocksByProductID;
+}
 
 
 #pragma mark BSFeatureManager
@@ -72,7 +77,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     NSMutableSet* enabledFeatures = self.enabledFeatures;
     NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
     // run license checking in the background for the benefit of already-licensed users.
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
         int __block pendingCallback = (int) featureIdentifiers.count;
         NSMutableSet* validatedFeatures = [NSMutableSet setWithCapacity:featureIdentifiers.count];
         void (^checkCompletion)() = ^{
@@ -133,6 +138,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 // validation failed – ask app store to refresh requests.
                 SKProductsRequest* productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithArray:featureIdentifiers]];
                 productsRequest.delegate = self;
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self.pendingProductsRequests addObject:productsRequest];
+                });
                 [productsRequest start];
             }
             // then return
@@ -147,6 +155,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 -(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption) interactionOption completionHandler:(void(^)(BOOL featureValid)) completionHandler
 {
+    BSDebugLog(@"Validating feature: %@",featureID);
     [self startupVerifyWait];
     
     NSMutableSet* enabledFeatures = self.enabledFeatures;
@@ -162,18 +171,31 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         return;
     }
     
-    NSMutableDictionary* completionBlockByProductID = self.completionBlockByProductID;
-    void (^purchaseProduct)() = ^(SKProduct* product) {
-        if (completionHandler) {
-            completionBlockByProductID[product.productIdentifier] = completionHandler;
+    
+    void(^addCompletionHandler)(SKProduct*) = ^(SKProduct* product) {
+        if (!completionHandler) {
+            return;
         }
+        NSMutableDictionary* completionBlockByProductID = _completionBlocksByProductID;
+        if (!completionBlockByProductID) {
+            _completionBlocksByProductID = completionBlockByProductID = [NSMutableDictionary new];
+        }
+        NSString* productID = product.productIdentifier;
+        NSMutableArray* completionHandlers = completionBlockByProductID[productID];
+        if (!completionHandlers) {
+            completionHandlers = [NSMutableArray new];
+            completionBlockByProductID[productID] = completionHandlers;
+        }
+        [completionHandlers addObject:completionHandler];
+    };
+    
+    void (^purchaseProduct)() = ^(SKProduct* product) {
+        addCompletionHandler(product);
         SKPayment* payment = [SKPayment paymentWithProduct:product];
         [[SKPaymentQueue defaultQueue] addPayment:payment];
     };
     void (^restorePurchase)() = ^(SKProduct* product) {
-        if (completionHandler) {
-            completionBlockByProductID[product.productIdentifier] = completionHandler;
-        }
+        addCompletionHandler(product);
         [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
     };
     
@@ -202,7 +224,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                             restorePurchase(product);
                             break;
                         default:
-                            completionHandler(NO);
+                            if (completionHandler) {
+                                completionHandler(NO);
+                            }
                             break;
                     }
 #else
@@ -217,7 +241,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                                 restorePurchase(product);
                                 break;
                             default:
-                                completionHandler(NO);
+                                if (completionHandler) {
+                                    completionHandler(NO);
+                                }
                                 break;
                         }
                     };
@@ -233,7 +259,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                         restorePurchase(product);
                         break;
                     default:
-                        completionHandler(NO);
+                        if (completionHandler) {
+                            completionHandler(NO);
+                        }
                         break;
                 }
 #else
@@ -246,7 +274,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                             restorePurchase(product);
                             break;
                         default:
-                            completionHandler(NO);
+                            if (completionHandler) {
+                                completionHandler(NO);
+                            }
                             break;
                     }
                 };
@@ -280,7 +310,9 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         request.delegate = self;
         switch (interactionOption) {
             case BSPurchaseInteractionOptionNone:
-                completionHandler(NO);
+                if (completionHandler) {
+                    completionHandler(NO);
+                }
                 break;
             case BSPurchaseInteractionOptionPromptToPurchase:
                 objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
@@ -291,11 +323,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             default:
                 break;
         }
-        if (interactionOption == BSPurchaseInteractionOptionNone) {
-            completionHandler(NO);
-        } else {
-            objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-        }
+        [self.pendingProductsRequests addObject:request];
         [request start];
     } else {
         if (interactionOption != BSPurchaseInteractionOptionNone) {
@@ -308,16 +336,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 #pragma mark Property Access
 
-@synthesize completionBlockByProductID = _completionBlockByProductID;
-
--(NSMutableDictionary *)completionBlockByProductID
-{
-    if (!_completionBlockByProductID) {
-        _completionBlockByProductID = [NSMutableDictionary new];
-    }
-    return _completionBlockByProductID;
-}
-
 
 @synthesize availableProductsByProductID = _availableProductsByProductID;
 
@@ -329,20 +347,31 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     return _availableProductsByProductID;
 }
 
+
+@synthesize pendingProductsRequests = _pendingProductsRequests;
+
+-(NSMutableSet *)pendingProductsRequests
+{
+    if (!_pendingProductsRequests) {
+        _pendingProductsRequests = [NSMutableSet new];
+    }
+    return _pendingProductsRequests;
+}
 #pragma mark SKPaymentTransactionObserver
 
 - (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray *)transactions
 {
     // this may be called in a background thread.
+    BSDebugLog(@"Updated transactions: %@",transactions);
     NSMutableDictionary* completionStatus = [NSMutableDictionary dictionaryWithCapacity:transactions.count];
     for (SKPaymentTransaction* transaction in transactions) {
-        BSDebugLog(@"state: %d",(int)transaction.transactionState);
         
         NSString* productID = nil;
         switch (transaction.transactionState) {
             case SKPaymentTransactionStateRestored:
                 productID = transaction.originalTransaction.payment.productIdentifier;
                 if (productID) {
+                    BSDebugLog(@"Restored: %@",productID);
                     completionStatus[productID] = @YES;
                     [queue finishTransaction:transaction];
                 }
@@ -350,6 +379,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             case SKPaymentTransactionStatePurchased:
                 productID = transaction.payment.productIdentifier;
                 if (productID) {
+                    BSDebugLog(@"Purchased: %@",productID);
                     completionStatus[productID] = @YES;
                     [queue finishTransaction:transaction];
                 }
@@ -357,6 +387,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             case SKPaymentTransactionStateFailed: {
                 productID = transaction.payment.productIdentifier;
                 if (productID) {
+                    BSDebugLog(@"Failed: %@",productID);
                     NSError* error = transaction.error;
                     completionStatus[productID] = error ? error : @NO;
                     [queue finishTransaction:transaction];
@@ -370,18 +401,19 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     if (completionStatus.count > 0) {
         [mainQueue addOperationWithBlock:^{
             NSMutableSet* enabledFeatures = self.enabledFeatures;
-            NSMutableDictionary* completionBlockByProductID = self.completionBlockByProductID;
             void (^runCompletionBlock)(NSString*,BOOL) = ^(NSString* productID,BOOL valid) {
-                void (^completionBlock)(BOOL) = completionBlockByProductID[productID];
-                if (completionBlock) {
-                    completionBlock(valid);
-                    [completionBlockByProductID removeObjectForKey:productID];
+                NSMutableArray* completionBlocks = _completionBlocksByProductID[productID];
+                if (completionBlocks) {
+                    BSDebugLog(@"Running %d completion blocks for product ID %@",(int)completionBlocks.count,productID);
+                    for (void (^completionBlock)(BOOL) in completionBlocks) {
+                        completionBlock(valid);
+                    }
+                    [_completionBlocksByProductID removeObjectForKey:productID];
                 }
-                
                 NSDictionary* userInfo = @{
-                   BSFeatureIDKey: productID,
-                   BSFeatureValidKey: @(valid)
-                };
+                                           BSFeatureIDKey: productID,
+                                           BSFeatureValidKey: @(valid)
+                                           };
                 [[NSNotificationCenter defaultCenter] postNotificationName:BSFeatureValidationNotification object:self userInfo:userInfo];
             };
             [completionStatus enumerateKeysAndObjectsUsingBlock:^(NSString* productID, id status, BOOL *stop) {
@@ -423,10 +455,13 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 }
             }];
             // run everything else (if any leftovers) as "feature not valid"
-            [completionBlockByProductID enumerateKeysAndObjectsUsingBlock:^(NSString* productID, void(^completionBlock)(BOOL), BOOL *stop) {
-                completionBlock(NO);
-            }];
-            [completionBlockByProductID removeAllObjects];
+            if (_completionBlocksByProductID.count > 0) {
+                NSDictionary* completionBlockCopy = [_completionBlocksByProductID copy];
+                [completionBlockCopy enumerateKeysAndObjectsUsingBlock:^(NSString* productID, void(^completionBlock)(BOOL), BOOL *stop) {
+                    runCompletionBlock(productID,NO);
+                }];
+            }
+            _completionBlocksByProductID = nil;
         }];
     }
 }
@@ -434,9 +469,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 - (void)paymentQueue:(SKPaymentQueue *)paymentQueue restoreCompletedTransactionsFailedWithError:(NSError *)error
 {
-    if (!error) {
-        return;
-    }
+    BSDebugLog(@"Restore failed: %@",error);
     NSOperationQueue* mainQueue = [NSOperationQueue mainQueue];
     void (^retryTransaction)() = ^{
         [mainQueue addOperationWithBlock:^{
@@ -472,26 +505,45 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 #pragma mark SKProductsRequestDelegate
 
+
 -(void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response
 {
     BSDebugLog(@" products count: %d invalid products count: %d",(int)response.products.count,(int)response.invalidProductIdentifiers.count);
 
     NSArray* products = [response.products copy];
-    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
-    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+    dispatch_async(dispatch_get_main_queue(), ^{
         NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
         for (SKProduct* product in products) {
             BSDebugLog(@"product response: %@",product.productIdentifier);
             availableProductsByProductID[product.productIdentifier] = product;
         }
+    });
+}
+
+- (void)requestDidFinish:(SKRequest *)request
+{
+    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
+    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.pendingProductsRequests removeObject:request];
         if (completionBlock) {
             completionBlock();
         }
-    }];
+    });
 }
 
-
+- (void)request:(SKRequest *)request didFailWithError:(NSError *)error
+{
+    BSDebugLog(@"Request %@ failed: %@",request,error);
+    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
+    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (completionBlock) {
+            completionBlock();
+        }
+        [self.pendingProductsRequests removeObject:request];
+    });
+}
 
 @end
 

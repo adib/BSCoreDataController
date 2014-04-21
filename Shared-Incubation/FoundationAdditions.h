@@ -167,3 +167,4 @@ static inline id<BSAppDelegate> BSGetAppDelegate()
 // ---
 
 NSString* BSTrackingURLString(NSString* baseString, NSString* term);
+

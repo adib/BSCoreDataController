@@ -89,6 +89,13 @@
     [self reloadData];
 }
 
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    UITableView* tableView = self.tableView;
+    tableView.rowHeight = [BSSpeechTypeCellViewIOS defaultHeight];
+    [tableView reloadData];
+}
+
 #pragma mark UITableViewController
 
 -(id) init
@@ -111,13 +118,7 @@
     [tableView registerClass:[BSSpeechTypeCellViewIOS class] forCellReuseIdentifier:[[self class] speechTypeCellIdentifier]];
     [tableView registerClass:[UITableViewCell class] forCellReuseIdentifier:[[self class] addItemCellIdentifier]];
 
-    // tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
-    
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    tableView.rowHeight = [BSSpeechTypeCellViewIOS defaultHeight];
     
     UIBarButtonItem* addButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(handleAddSpeechType:)];
     self.navigationItem.leftBarButtonItem = self.editButtonItem;
@@ -126,6 +127,7 @@
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     [nc addObserver:self selector:@selector(reloadSpeechTypes:) name:BSSpeechConfigLogicReloadSpeechTypesNotification object:nil];
+    [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
 }
 
 

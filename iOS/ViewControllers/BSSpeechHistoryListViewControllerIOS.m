@@ -59,6 +59,14 @@ enum {
     [self reloadIfVisible];
 }
 
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    UITableView* tableView = self.tableView;
+    tableView.rowHeight = [BSSpeechHistoryCellViewIOS defaultHeight];
+    [self reloadIfVisible];
+}
+
+
 #pragma mark Property Access
 
 #pragma mark UIViewController
@@ -77,10 +85,14 @@ enum {
     navigationItem.rightBarButtonItem = composeButton;
     self.clearButton = clearButton;
     self.composeButton = composeButton;
+    
+    self.tableView.rowHeight = [BSSpeechHistoryCellViewIOS defaultHeight];
+    
  
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:nil];
+    [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
     self.needsReload = YES;
 }
 

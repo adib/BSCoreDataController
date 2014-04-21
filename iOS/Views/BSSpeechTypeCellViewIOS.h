@@ -26,10 +26,15 @@
 
 -(void) setupContentView;
 
+
++(CGFloat) defaultHeight;
+
 -(UILabel*) newLabel;
 -(UILabel*) newTimerLabel;
 
--(UIFont*) speechTypeFont;
--(UIFont*) timerLabelFont;
++(UIFont*) speechTypeFont;
++(UIFont*) timerLabelFont;
+
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification;
 
 @end

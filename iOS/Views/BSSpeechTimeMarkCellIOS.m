@@ -9,7 +9,13 @@
 #import "BSSpeechTimeMarkCellIOS.h"
 #import "BSUserInterfaceDefaults.h"
 
+@interface BSSpeechTimeMarkCellIOS ()
+
+
+@end
+
 @implementation BSSpeechTimeMarkCellIOS
+
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
 {
@@ -36,12 +42,13 @@
         [view addSubview:timerNumericDisplayLabel];
         const CGFloat timeLabelRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
         
-        UIFont* labelFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+        UIFont* labelFont = [[self class] labelFont];
         void(^setupLabel)() = ^(UILabel* label) {
             label.adjustsFontSizeToFitWidth = YES;
             label.textAlignment = NSTextAlignmentCenter;
             label.layer.cornerRadius = timeLabelRadius;
             label.font = labelFont;
+            label.clipsToBounds = YES;
         };
         setupLabel(timerIndicatorGreenLabel);
         setupLabel(timerIndicatorYellowLabel);
@@ -72,19 +79,29 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:timeMarkWidthRatio constant:0]];
         
         // vertical layout
+        // heights
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerNumericDisplayLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         
+        // Y Position
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
 
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerNumericDisplayLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
 
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
+
         [self reset];
     }
     return self;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 
@@ -123,5 +140,28 @@
     timerIndicatorYellowLabel.text = @"";
     timerIndicatorRedLabel.text = @"";
 }
+
+
++(UIFont*) labelFont
+{
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+}
+
++(CGFloat)defaultHeight
+{
+    return ceilf(MAX([[self labelFont] lineHeight],44));
+}
+
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    UIFont* labelFont = [[self class] labelFont];
+    self.timerIndicatorGreenLabel.font = labelFont;
+    self.timerIndicatorYellowLabel.font = labelFont;
+    self.timerIndicatorRedLabel.font = labelFont;
+    self.timerNumericDisplayLabel.font = labelFont;
+
+}
+
+
 
 @end

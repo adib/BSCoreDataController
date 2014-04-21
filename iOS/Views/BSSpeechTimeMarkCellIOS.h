@@ -15,4 +15,5 @@
 @property (nonatomic,weak) UILabel* timerIndicatorRedLabel;
 @property (nonatomic,weak) UILabel* timerNumericDisplayLabel;
 
++(CGFloat)defaultHeight;
 @end

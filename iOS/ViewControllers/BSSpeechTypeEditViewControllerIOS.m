@@ -110,6 +110,11 @@ enum BSSpeechTypeEditViewTag {
     [self.tableView reloadRowsAtIndexPaths:reloadIndexPaths withRowAnimation:UITableViewRowAnimationNone];
 }
 
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    [self.tableView reloadData];
+}
+
 #pragma mark NSObject
 
 -(id)init
@@ -133,6 +138,7 @@ enum BSSpeechTypeEditViewTag {
     
     NSNotificationCenter* notificationCenter = [NSNotificationCenter defaultCenter];
     [notificationCenter addObserver:self selector:@selector(timeMarkChanged:) name:BSSpeechTimerModelTimeMarkChangedNotification object:nil];
+    [notificationCenter addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
     self.dirty = NO;
 }
 
@@ -434,6 +440,16 @@ enum BSSpeechTypeEditViewTag {
     if ([self.timerPickerCellIndexPath isEqual:indexPath]) {
         return 216;
     }
+    NSIndexPath* contentIndexPath = [self contentIndexPathForIndexPath:indexPath];
+    switch (contentIndexPath.section) {
+        case BSSpeechTypeEditSectionSpeechTypeName:
+            return [BSTextFieldCellIOS defaultHeight];
+            break;
+        default:
+            return [BSSpeechTimeMarkCellIOS defaultHeight];
+            break;
+    }
+
     return 44;
 }
 

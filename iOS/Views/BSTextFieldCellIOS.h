@@ -10,4 +10,6 @@
 
 @interface BSTextFieldCellIOS : UITableViewCell
     @property (nonatomic,weak) UITextField* textField;
+
++(CGFloat) defaultHeight;
 @end

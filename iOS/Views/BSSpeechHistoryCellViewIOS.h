@@ -14,4 +14,7 @@
 @property (nonatomic,strong) UILabel* speechStartTimeLabel;
 @property (nonatomic,strong) UILabel* speechDurationLabel;
 
++(UIFont*) speechStartTimeFont;
++(UIFont*) speechDurationFont;
+
 @end

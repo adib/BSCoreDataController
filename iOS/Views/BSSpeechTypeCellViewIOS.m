@@ -11,18 +11,46 @@
 
 #import "BSSpeechTimerModel.h"
 
+
 @implementation BSSpeechTypeCellViewIOS {
 }
 
 
--(UIFont *)speechTypeFont
+
++(CGFloat)defaultHeight
+{
+    static CGFloat defaultVerticalGap;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSDictionary* layoutMetrics = [params layoutMetrics];
+        defaultVerticalGap = [layoutMetrics[@"defaultVerticalGapMetric"] floatValue];
+    });
+    UIFont* speechTypeFont = [self speechTypeFont];
+    UIFont* timerLabelFont = [self timerLabelFont];
+    
+    CGFloat speechTypeHeight = [speechTypeFont lineHeight];
+    CGFloat timerLabelHeight = [timerLabelFont lineHeight];
+    return ceilf(speechTypeHeight + defaultVerticalGap + timerLabelHeight + defaultVerticalGap);
+}
+
++(UIFont *)speechTypeFont
 {
     return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
 }
 
--(UIFont *)timerLabelFont
++(UIFont *)timerLabelFont
 {
     return [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+}
+
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    _speechTypeLabel.font = [[self class] speechTypeFont];
+    UIFont* timerLabelFont = [[self class] timerLabelFont];
+    _greenTimeLabel.font = timerLabelFont;
+    _yellowTimeLabel.font = timerLabelFont;
+    _redTimeLabel.font = timerLabelFont;
 }
 
 -(void) populateFromTimerModel:(BSSpeechTimerModel*) timerModel
@@ -58,7 +86,7 @@
         }
     }];
     
-    const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
+    //const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
     
     // horizontal layout
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -70,7 +98,7 @@
     // vertical layout
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-[greenTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
     
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:greenTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:timeLabelHeightRatio constant:0]];
+    //[view addConstraint:[NSLayoutConstraint constraintWithItem:greenTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:timeLabelHeightRatio constant:0]];
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
@@ -88,10 +116,12 @@
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     UILabel* label = [UILabel new];
     label.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-    label.font = [self timerLabelFont];
-    label.minimumScaleFactor = 0.4f;
+    label.font = [[self class] timerLabelFont];
+    label.adjustsFontSizeToFitWidth = YES;
+    label.minimumScaleFactor = [params[@"timerLabelMinimumScaleRatio"] floatValue];
     label.textAlignment = NSTextAlignmentCenter;
     label.layer.cornerRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
+    label.clipsToBounds = YES;
     return label;
 }
 
@@ -112,8 +142,16 @@
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
         [self setupContentView];
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
     }
     return self;
+}
+
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 - (void)setSelected:(BOOL)selected animated:(BOOL)animated
@@ -166,7 +204,7 @@
 {
     if (!_speechTypeLabel) {
         _speechTypeLabel = [self newLabel];
-        _speechTypeLabel.font = [self speechTypeFont];
+        _speechTypeLabel.font = [[self class] speechTypeFont];
     }
     return _speechTypeLabel;
 }

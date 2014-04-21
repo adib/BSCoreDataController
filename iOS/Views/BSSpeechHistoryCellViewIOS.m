@@ -22,6 +22,30 @@
 
 @implementation BSSpeechHistoryCellViewIOS
 
++(UIFont *)speechStartTimeFont
+{
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+}
+
++(UIFont *)speechDurationFont
+{
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];;
+}
+
++(CGFloat)defaultHeight
+{
+    static CGFloat defaultVerticalGap;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSDictionary* layoutMetrics = [params layoutMetrics];
+        defaultVerticalGap = [layoutMetrics[@"defaultVerticalGapMetric"] floatValue];
+    });
+    return ceilf(defaultVerticalGap + MAX([[self speechTypeFont] lineHeight],[[self speechDurationFont] lineHeight]) + defaultVerticalGap);
+}
+
+
+
 +(NSDateFormatter*) startTimeFormatter
 {
     static NSDateFormatter* fmt;
@@ -168,6 +192,16 @@
     self.oratorNameMissingConstraints = oratorNameMissingConstraints;
 }
 
+#pragma mark Notification Handlers
+
+-(void) contentSizeCategoryDidChange:(NSNotification*) notification
+{
+    [super contentSizeCategoryDidChange:notification];
+    _speechDurationLabel.font = [[self class] speechDurationFont];
+    _speechStartTimeLabel.font = [[self class] speechStartTimeFont];
+}
+
+
 
 #pragma mark Property Access
 
@@ -186,12 +220,13 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _speechDurationLabel = [self newLabel];
-        _speechDurationLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+        _speechDurationLabel.font = [[self class] speechDurationFont];
         _speechDurationLabel.textAlignment = NSTextAlignmentCenter;
         _speechDurationLabel.numberOfLines = 1;
         _speechDurationLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
         _speechDurationLabel.adjustsFontSizeToFitWidth = YES;
         _speechDurationLabel.layer.cornerRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
+        _speechDurationLabel.clipsToBounds = YES;
     }
     return _speechDurationLabel;
 }
@@ -200,7 +235,7 @@
 {
     if (!_speechStartTimeLabel) {
         _speechStartTimeLabel = [self newLabel];
-        _speechStartTimeLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+        _speechStartTimeLabel.font = [[self class] speechStartTimeFont];
         _speechStartTimeLabel.textAlignment = NSTextAlignmentCenter;
     }
     return _speechStartTimeLabel;

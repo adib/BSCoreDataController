@@ -15,7 +15,7 @@
 
 @property (nonatomic,strong) NSArray* bannerModeLayoutConstraints;
 @property (nonatomic,weak) NSLayoutConstraint* adViewBottomConstraint;
-@property (nonatomic) UIEdgeInsets normalTableViewInset;
+//@property (nonatomic) UIEdgeInsets normalTableViewInset;
 @property (nonatomic,weak) UIView* adView;
 @end
 
@@ -137,12 +137,14 @@
     };
     
     void(^completeSetup)(BOOL)  = ^(BOOL finished){
-        UIEdgeInsets oldInset = tableView.contentInset;
-        self.normalTableViewInset = oldInset;
         if (finished) {
-            UIEdgeInsets tableViewNewInset = oldInset;
-            tableViewNewInset.bottom = [bottomLayoutGuide length] + adViewHeightMetric;
-            tableView.contentInset = tableViewNewInset;
+            UIEdgeInsets contentInset = tableView.contentInset;
+            UIEdgeInsets scrollIndicatorInsets = tableView.scrollIndicatorInsets;
+            CGFloat bottomOffset = [bottomLayoutGuide length] + adViewHeightMetric;
+            contentInset.bottom = bottomOffset;
+            scrollIndicatorInsets.bottom = bottomOffset;
+            tableView.contentInset = contentInset;
+            tableView.scrollIndicatorInsets = scrollIndicatorInsets;
         }
         self.adView = adView;
     };
@@ -173,9 +175,7 @@
     };
     
     void(^completeSetup)(BOOL)  = ^(BOOL finished){
-        UIEdgeInsets tableViewInsets = self.normalTableViewInset;
-        tableViewInsets.bottom = [bottomLayoutGuide length];
-        tableView.contentInset = tableViewInsets;
+        //tableView.contentInset = tableViewInsets;
         
         NSArray* layoutConstraints = self.bannerModeLayoutConstraints;
         if (layoutConstraints) {
@@ -183,6 +183,13 @@
             self.bannerModeLayoutConstraints = nil;
         }
         [adView removeFromSuperview];
+        UIEdgeInsets contentInset = tableView.contentInset;
+        UIEdgeInsets scrollIndicatorInsets = tableView.scrollIndicatorInsets;
+        CGFloat bottomOffset = [bottomLayoutGuide length];
+        contentInset.bottom = bottomOffset;
+        scrollIndicatorInsets.bottom = bottomOffset;
+        tableView.contentInset = contentInset;
+        tableView.scrollIndicatorInsets = scrollIndicatorInsets;
     };
     
     if (animated) {

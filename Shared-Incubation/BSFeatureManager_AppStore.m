@@ -52,6 +52,18 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     NSMutableDictionary* _completionBlocksByProductID;
 }
 
+-(id)init
+{
+    if(self = [super init]) {
+        [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
+    }
+    return self;
+}
+
+-(void)dealloc
+{
+    [[SKPaymentQueue defaultQueue] removeTransactionObserver:self];
+}
 
 #pragma mark BSFeatureManager
 
@@ -74,7 +86,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     // beta check
     [self startupVerifyDone];
 #else
-    [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
 
     // tODO: refactor this to not require synchronization
     NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;

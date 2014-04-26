@@ -44,6 +44,7 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
     return self;
 }
 
+
 #pragma mark Strategy Methods
 
 -(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption)userInteractionPermitted completionHandler:(void(^)(BOOL featureValid)) completionHandler;

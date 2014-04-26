@@ -705,7 +705,6 @@
 		C06F7CC4186ABDCA0027E9BB /* libssl.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libssl.a; sourceTree = "<group>"; };
 		C06F7CCD186AC0310027E9BB /* StoreKitExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreKitExtras.h; sourceTree = "<group>"; };
 		C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreKitExtras.m; sourceTree = "<group>"; };
-		C06F7CD4186AC82E0027E9BB /* inapp_ios.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = inapp_ios.h; sourceTree = "<group>"; };
 		C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayGrabHandleView.h; sourceTree = "<group>"; };
 		C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOverlayGrabHandleView.m; sourceTree = "<group>"; };
 		C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic.h; sourceTree = "<group>"; };
@@ -737,6 +736,7 @@
 		C09E299E190C1B0200107669 /* receigen_inapp_start_osx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = receigen_inapp_start_osx.h; sourceTree = "<group>"; };
 		C09E299F190C1B0200107669 /* receigen_inapp_first_refresh_osx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = receigen_inapp_first_refresh_osx.h; sourceTree = "<group>"; };
 		C09E29A0190C1B0200107669 /* receigen_receipt_osx.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = receigen_receipt_osx.h; sourceTree = "<group>"; };
+		C09E29A1190C2CE600107669 /* receigen_functions.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = receigen_functions.sh; sourceTree = "<group>"; };
 		C09EB46C1874515F00A63485 /* BSAdvertisingManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSAdvertisingManager.h; sourceTree = "<group>"; };
 		C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSAdvertisingManager.m; sourceTree = "<group>"; };
 		C09FE32817D37319009CFC9E /* BSManagedDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSManagedDocument.h; sourceTree = "<group>"; };
@@ -1146,7 +1146,6 @@
 			children = (
 				C09E299C190C034B00107669 /* receigen_inapp_first_refresh_ios.h */,
 				C09E299D190C034B00107669 /* receigen_inapp_start_ios.h */,
-				C06F7CD4186AC82E0027E9BB /* inapp_ios.h */,
 			);
 			path = Receigen;
 			sourceTree = "<group>";
@@ -1603,6 +1602,7 @@
 		C0C7B4581787F4A40077043B /* BuildScripts */ = {
 			isa = PBXGroup;
 			children = (
+				C09E29A1190C2CE600107669 /* receigen_functions.sh */,
 				C0D3EE7D178ADE9700F591F6 /* update_mo.command */,
 			);
 			path = BuildScripts;
@@ -2120,7 +2120,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Receigen binary\nRECEIGEN=\"/Applications/Receigen.app/Contents/MacOS/Receigen\"\n\n# Extract Info.plist information\nINPUT=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nVERSION_KEY=\"CFBundleShortVersionString\"\nIDENTIFIER=`/usr/libexec/PlistBuddy -c \"Print CFBundleIdentifier\" \"$INPUT\"`\nVERSION=`/usr/libexec/PlistBuddy -c \"Print ${VERSION_KEY}\" \"$INPUT\"`\n\n# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/OSX/Receigen\"\n\nOS_TYPE=\"osx\"\n\n# Check if the generation is needed\nfunction check_generate()\n{\n    local RECEIGEN_PREFIX=\"$1\"\n    local RECEIGEN_SUCCESS=\"$2\"\n    local RECEIGEN_FAIL=\"$3\"\n    local HEADER=\"$4\"\n    if [ -e \"$HEADER\" ]; then\n    IDENTIFIER_MATCH=`egrep -q  \"CFBundleIdentifier\\\\s*\\\\:\\\\s*$IDENTIFIER\" \"$HEADER\" && echo \"1\"`\n    VERSION_MATCH=`egrep -q \"${VERSION_KEY}\\\\s*\\\\:\\\\s*$VERSION\" \"$HEADER\" && echo \"1\"`\n    PARAMETERS_MATCH=\"$IDENTIFIER_MATCH$VERSION_MATCH\"\n    if [ \"x$PARAMETERS_MATCH\" = \"x11\" ]; then\n    SKIP=\"YES\"\n    fi\n    fi\n    \n    # Generate the header file if needed\n    if [ \"x$SKIP\" = \"x\" ]; then\n        $RECEIGEN --os \"$OS_TYPE\" --prefix \"$RECEIGEN_PREFIX\" --success \"$RECEIGEN_SUCCESS\" --failure \"$RECEIGEN_FAIL\" --identifier $IDENTIFIER --version $VERSION > \"$HEADER\"\n    fi\n}\n\ncheck_generate AppStart RunApplication ExitWith173 \"$RECEIGEN_OUTPUT_DIR/receigen_receipt_osx.h\" &\n\ncheck_generate InAppStart CheckInApp ExitWith173 \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_osx.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_osx.h\" &\n\nwait\n\n\n";
+			shellScript = "# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/OSX/Receigen\"\nVERSION_KEY=\"CFBundleShortVersionString\"\nOS_TYPE=\"osx\"\n\n. ./BuildScripts/receigen_functions.sh\n\ncheck_generate AppStart RunApplication ExitWith173 \"$RECEIGEN_OUTPUT_DIR/receigen_receipt_osx.h\" &\ncheck_generate InAppStart CheckInApp ExitWith173 \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_osx.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_osx.h\" &\n\nwait\n\n\n";
 		};
 		C06F7CD2186AC7E00027E9BB /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2133,7 +2133,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Receigen binary\nRECEIGEN=\"/Applications/Receigen.app/Contents/MacOS/Receigen\"\n\n# Extract Info.plist information\nINPUT=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nVERSION_KEY=\"CFBundleVersion\"\nIDENTIFIER=`/usr/libexec/PlistBuddy -c \"Print CFBundleIdentifier\" \"$INPUT\"`\nVERSION=`/usr/libexec/PlistBuddy -c \"Print ${VERSION_KEY}\" \"$INPUT\"`\n\n# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/iOS/Receigen\"\n\nOS_TYPE=\"ios\"\n\n\n# Check if the generation is needed\nfunction check_generate()\n{\n    local RECEIGEN_PREFIX=\"$1\"\n    local RECEIGEN_SUCCESS=\"$2\"\n    local RECEIGEN_FAIL=\"$3\"\n    local HEADER=\"$4\"\n    if [ -e \"$HEADER\" ]; then\n        IDENTIFIER_MATCH=`egrep -q  \"CFBundleIdentifier\\\\s*\\\\:\\\\s*$IDENTIFIER\" \"$HEADER\" && echo \"1\"`\n        VERSION_MATCH=`egrep -q \"${VERSION_KEY}\\\\s*\\\\:\\\\s*$VERSION\" \"$HEADER\" && echo \"1\"`\n        PARAMETERS_MATCH=\"$IDENTIFIER_MATCH$VERSION_MATCH\"\n        if [ \"x$PARAMETERS_MATCH\" = \"x11\" ]; then\n            SKIP=\"YES\"\n        fi\n    fi\n    \n    # Generate the header file if needed\n    if [ \"x$SKIP\" = \"x\" ]; then\n        $RECEIGEN --os \"$OS_TYPE\" --prefix \"$RECEIGEN_PREFIX\" --success \"$RECEIGEN_SUCCESS\" --failure \"$RECEIGEN_FAIL\" --identifier $IDENTIFIER --version $VERSION > \"$HEADER\"\n    fi\n}\n\n#check_generate Receipt RunApplication ExitWith173 \"$RECEIPT_HEADER\" &\ncheck_generate InAppStart CheckInApp RefreshReceipt \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_ios.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_ios.h\" &\n\nwait\n\n\n";
+			shellScript = "# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/iOS/Receigen\"\nOS_TYPE=\"ios\"\nVERSION_KEY=\"CFBundleVersion\"\n\n. ./BuildScripts/receigen_functions.sh\n\ncheck_generate InAppStart CheckInApp RefreshReceipt \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_ios.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_ios.h\" &\n\nwait\n\n\n";
 		};
 		C0A89442188D3B9A0082CE08 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;

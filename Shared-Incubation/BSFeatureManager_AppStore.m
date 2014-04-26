@@ -6,10 +6,13 @@
 //  Copyright (c) 2013 Basil Salad Software. All rights reserved.
 //
 
+// receigen's stuff
+// note that each generated function in receigen can only be called once.
 #if !TARGET_OS_IPHONE
-#import "inapp_osx.h"
+#import "inapp_first_refresh_osx.h"
 #else
-#import "inapp_ios.h"
+#import "receigen_inapp_start_ios.h"
+#import "receigen_inapp_first_refresh_ios.h"
 #endif
 
 #import <objc/runtime.h>
@@ -50,6 +53,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 @implementation BSFeatureManager_AppStore {
     NSMutableDictionary* _completionBlocksByProductID;
+    BOOL _firstRefreshReceiptCheckDone;
 }
 
 -(id)init
@@ -83,83 +87,50 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
     [super startupVerifyStart];
 #ifdef BETA_VERSION
-    // beta check
-    [self startupVerifyDone];
+    // TODO
 #else
 
     // tODO: refactor this to not require synchronization
     NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
     // run license checking in the background for the benefit of already-licensed users.
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
-        int __block pendingCallback = (int) featureIdentifiers.count;
-        NSMutableSet* validatedFeatures = [NSMutableSet setWithCapacity:featureIdentifiers.count];
-        void (^checkCompletion)() = ^{
-            if (pendingCallback > 0) {
-                return;
-            }
-            // all done.
-            if (validatedFeatures.count > 0) {
-                dispatch_async(backgroundQueue, ^{
-                    [self.enabledFeatures unionSet:validatedFeatures];
-                });
-            }
-            
-            // stash license file if on Mac
+        // stash license file if on Mac
 #if !TARGET_OS_IPHONE
-            NSBundle* mainBundle = [NSBundle mainBundle];
-            NSString* executablePath = [mainBundle executablePath];
-            NSString* executableDir = [executablePath stringByDeletingLastPathComponent];
-            NSString* contentsDir = [executableDir stringByDeletingLastPathComponent];
-            NSString* receiptPath = [contentsDir stringByAppendingPathComponent:@"_MASReceipt/receipt"];
-            
-            NSFileManager* fileManager = [NSFileManager defaultManager];
-            NSString* stashedLicenseFileName = BSFeatureManagerStashedAppStoreLicenseFileName();
-            
-            NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
-            NSError* directoryError = nil;
-            if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
-                BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
-                return;
-            }
-            
-            if([fileManager fileExistsAtPath:stashedLicenseFileName]) {
-                NSError* fileError = nil;
-                [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
-                if(fileError) {
-                    BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
-                }
-            }
-            
+    // TODO: use [NSBundle appStoreReceiptURL] to find the receipt name.
+        NSBundle* mainBundle = [NSBundle mainBundle];
+        NSString* executablePath = [mainBundle executablePath];
+        NSString* executableDir = [executablePath stringByDeletingLastPathComponent];
+        NSString* contentsDir = [executableDir stringByDeletingLastPathComponent];
+        NSString* receiptPath = [contentsDir stringByAppendingPathComponent:@"_MASReceipt/receipt"];
+        
+        NSFileManager* fileManager = [NSFileManager defaultManager];
+        NSString* stashedLicenseFileName = BSFeatureManagerStashedAppStoreLicenseFileName();
+        
+        NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
+        NSError* directoryError = nil;
+        if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
+            BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
+            return;
+        }
+        
+        if([fileManager fileExistsAtPath:stashedLicenseFileName]) {
             NSError* fileError = nil;
-            if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
-                BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
+            [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
+            if(fileError) {
+                BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
             }
+        }
+        
+        NSError* fileError = nil;
+        if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
+            BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
+        }
 #endif // !TARGET_OS_IPHONE
             
-        };
-        Inapp_CheckInAppPurchases(featureIdentifiers,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
+        InAppStart_CheckInAppPurchases(featureIdentifiers,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
             BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
-            pendingCallback--;
-            if (isPresent) {
-                [validatedFeatures addObject:identifier];
-            }
-            checkCompletion();
-        },^(NSDictionary *receipt_dict, BOOL validationResult) {
-            BSDebugLog(@"validationResult: %@ receipt: %@",@(validationResult), receipt_dict);
-            if (!validationResult) {
-                // validation failed – ask app store to refresh requests.
-                SKProductsRequest* productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithArray:featureIdentifiers]];
-                productsRequest.delegate = self;
-                dispatch_async(backgroundQueue, ^{
-                    [self.pendingProductsRequests addObject:productsRequest];
-                });
-                [productsRequest start];
-            }
-            // then return
-            pendingCallback = 0;
-            checkCompletion();
-        });
-        checkCompletion();
+            [self feature:identifier setEnabled:isPresent];
+        },self);
     });
 #endif // ifndef BETA_VERSION
 }
@@ -566,12 +537,27 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 - (void)requestDidFinish:(SKRequest *)request
 {
+    const dispatch_queue_t backgroundQueue = self.backgroundQueue;
+
     void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
     objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    dispatch_async(self.backgroundQueue, ^{
+    dispatch_async(backgroundQueue, ^{
         [self.pendingProductsRequests removeObject:request];
         if (completionBlock) {
             completionBlock();
+        }
+        if (!_firstRefreshReceiptCheckDone) {
+            NSURL* appStoreURL = [[NSBundle mainBundle] appStoreReceiptURL];
+            if ([appStoreURL checkResourceIsReachableAndReturnError:nil]) {
+                NSArray* productIDs = [self.availableProductsByProductID allKeys];
+                dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
+                    InAppFirstRefresh_CheckInAppPurchases(productIDs,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
+                        BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
+                        [self feature:identifier setEnabled:isPresent];
+                    });
+                });
+                _firstRefreshReceiptCheckDone = YES;
+            }
         }
     });
 }

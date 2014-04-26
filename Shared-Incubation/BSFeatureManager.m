@@ -27,7 +27,7 @@ NSString* const BSFeatureManagerErrorDomain = @"BSFeatureManagerErrorDomain";
 
 // ---
 
-NSString* const BSFeatureValidationNotification = @"BSFEatureValidationNotification";
+NSString* const BSFeatureValidationNotification = @"BSFeatureValidationNotification";
 NSString* const BSFeatureIDKey = @"BSFeatureIDKey";
 NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 
@@ -126,6 +126,26 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
         }
     }];
 #endif // BETA_VERSION
+}
+
+
+-(void) feature:(NSString*) featureID setEnabled:(BOOL) enabled
+{
+    dispatch_async(self.backgroundQueue, ^{
+        if (enabled) {
+            [self.enabledFeatures addObject:featureID];
+        } else {
+            [self.enabledFeatures removeObject:featureID];
+        }
+        NSDictionary* userInfo = @{
+            BSFeatureIDKey: featureID,
+            BSFeatureValidKey: NSBOOL(enabled)
+        };
+        NSNotification* notification = [NSNotification notificationWithName:BSFeatureValidationNotification object:self userInfo:userInfo];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [[NSNotificationCenter defaultCenter] postNotification:notification];
+        });
+    });
 }
 
 #pragma mark Singleton Management

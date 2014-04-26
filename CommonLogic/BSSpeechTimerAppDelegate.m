@@ -100,8 +100,9 @@
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
 
-    // TODO: uncomment this once we got the App Store entry verified.
     [[BSFeatureManager defaultInstance] startupVerifyStart];
+    
+
     [self setupRetentionNotification];
 }
 

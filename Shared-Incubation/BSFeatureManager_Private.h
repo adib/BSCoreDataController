@@ -14,4 +14,5 @@
 
 @property (nonatomic,strong,readonly) NSMutableSet* enabledFeatures;
 
+-(void) feature:(NSString*) featureID setEnabled:(BOOL) enabled;
 @end

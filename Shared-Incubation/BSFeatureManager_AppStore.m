@@ -9,7 +9,8 @@
 // receigen's stuff
 // note that each generated function in receigen can only be called once.
 #if !TARGET_OS_IPHONE
-#import "inapp_first_refresh_osx.h"
+#import "receigen_inapp_start_osx.h"
+#import "receigen_inapp_first_refresh_osx.h"
 #else
 #import "receigen_inapp_start_ios.h"
 #import "receigen_inapp_first_refresh_ios.h"
@@ -126,11 +127,16 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
         }
 #endif // !TARGET_OS_IPHONE
-            
-        InAppStart_CheckInAppPurchases(featureIdentifiers,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
+        InAppStart_InAppValidateBlock validationBlock = ^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
             BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
             [self feature:identifier setEnabled:isPresent];
-        },self);
+        };
+#if TARGET_OS_IPHONE
+        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,self);
+#else
+        // in OS X, the app just quits with exit code 173.
+        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock);
+#endif
     });
 #endif // ifndef BETA_VERSION
 }
@@ -252,10 +258,8 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                                 break;
                             default:
                                 if (completionHandler) {
-                                        completionHandler(NO);
-                                    };
-                                }
-                                break;
+                                    completionHandler(NO);
+                                };
                         }
                     });
 #else

@@ -132,10 +132,15 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 -(void) feature:(NSString*) featureID setEnabled:(BOOL) enabled
 {
     dispatch_async(self.backgroundQueue, ^{
+        NSMutableSet* enabledFeatures = self.enabledFeatures;
+        BOOL alreadyEnabled = [enabledFeatures containsObject:featureID];
+        if (alreadyEnabled == enabled) {
+            return; // no status change.
+        }
         if (enabled) {
-            [self.enabledFeatures addObject:featureID];
+            [enabledFeatures addObject:featureID];
         } else {
-            [self.enabledFeatures removeObject:featureID];
+            [enabledFeatures removeObject:featureID];
         }
         NSDictionary* userInfo = @{
             BSFeatureIDKey: featureID,

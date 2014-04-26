@@ -32,6 +32,7 @@ typedef enum {
 
 -(void) restorePurchases;
 
+
 @end
 
 // ---
@@ -48,3 +49,4 @@ extern NSString* const BSAppStoreReceiptsFolderName;
 extern NSString* const BSFeatureValidationNotification;
 extern NSString* const BSFeatureIDKey;
 extern NSString* const BSFeatureValidKey;
+

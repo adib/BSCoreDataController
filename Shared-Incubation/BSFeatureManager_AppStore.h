@@ -11,4 +11,5 @@
 @interface BSFeatureManager_AppStore : BSFeatureManager
 
 
+
 @end

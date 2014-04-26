@@ -10,9 +10,7 @@
 
 @interface BSFeatureManager ()
 
--(void) startupVerifyWait;
--(void) startupVerifyDone;
-
+@property (nonatomic,strong,readonly) dispatch_queue_t backgroundQueue;
 
 @property (nonatomic,strong,readonly) NSMutableSet* enabledFeatures;
 

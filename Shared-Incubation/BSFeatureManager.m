@@ -32,10 +32,17 @@ NSString* const BSFeatureIDKey = @"BSFeatureIDKey";
 NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 
 @implementation BSFeatureManager {
-    NSCondition* _startupVerifyCondition;
 }
 
 
+-(id)init
+{
+    if (self = [super init]) {
+        _backgroundQueue = dispatch_queue_create("com.basilsalad.featureManager", DISPATCH_QUEUE_SERIAL);
+        
+    }
+    return self;
+}
 
 #pragma mark Strategy Methods
 
@@ -60,17 +67,9 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 
 #pragma mark Startup Verification Methods
 
+
 -(void) startupVerifyStart
 {
-    @synchronized(self) {
-        if (_startupVerifyCondition) {
-            BSDebugLog(@"Verification already started.");
-            return;
-        }
-        NSCondition* startupVerifyCondition = [NSCondition new];
-        startupVerifyCondition.name = @"Startup Verification";
-        _startupVerifyCondition = startupVerifyCondition;
-    }
     /// --- expiry date check
 #ifdef BETA_VERSION
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -128,44 +127,6 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 #endif // BETA_VERSION
 }
 
-
--(void)startupVerifyWait
-{
-    NSCondition* startupVerifyCondition;
-    BSDebugLog(@"Getting condition.");
-    @synchronized(self) {
-        startupVerifyCondition = _startupVerifyCondition;
-    }
-    
-    BSDebugLog(@"Waiting for startup verify completion.");
-    if (startupVerifyCondition) {
-        [startupVerifyCondition lock];
-            while (_startupVerifyCondition) {
-                [startupVerifyCondition wait];
-            }
-        [startupVerifyCondition unlock];
-    }
-    BSDebugLog(@"Completed waiting for startup verify.");
-
-}
-
--(void) startupVerifyDone
-{
-    NSCondition* startupVerifyCondition;
-    BSDebugLog(@"Getting condition.");
-    @synchronized(self) {
-        startupVerifyCondition = _startupVerifyCondition;
-        if (!startupVerifyCondition) {
-            BSDebugLog(@"Startup verification already completed.");
-            return;
-        }
-        _startupVerifyCondition = nil;
-    }
-    BSDebugLog(@"Broadcasting startup verify condition.");
-    [startupVerifyCondition broadcast];
-    BSDebugLog(@"Broadcast startup verify condition completed.");
-}
-
 #pragma mark Singleton Management
 
 
@@ -189,6 +150,8 @@ BSFeatureManager* BSFeatureManagerDefaultInstance = nil;
 }
 
 #pragma mark Property Access
+
+@synthesize backgroundQueue = _backgroundQueue;
 
 @synthesize enabledFeatures = _enabledFeatures;
 

@@ -102,7 +102,6 @@
 
     [[BSFeatureManager defaultInstance] startupVerifyStart];
     
-
     [self setupRetentionNotification];
 }
 

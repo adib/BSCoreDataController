@@ -51,6 +51,8 @@ NSString* const BSAnalyticsBeaconInAppPurchaseAttempt = @"Purchase selection fro
 
 NSString* const BSAnalyticsBeaconRetentionMessageLaunch = @"Launch from Retention Message";
 
+NSString* const BSAnalyticsBeaconDataOpenFailOnLaunch = @"Data Open Failure on Launch";
+
 // the following beacons are not yet implemented
 
 

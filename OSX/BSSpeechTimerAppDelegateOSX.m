@@ -185,9 +185,12 @@ enum {
     }
 
     BSSpeechTimerDataController* ctrl = _speechTimerDataController;
-    [ctrl openWithCompletionHandler:^(BOOL success) {
+    int __block dataOpenTryCount = 3;
+    void __block (^dataControllerOpenCompletionBlock)(BOOL) = nil;
+    void (^dataControllerOpenCompletionHandler)(BOOL) = ^(BOOL success) {
         BSDebugLog(@"Open success: %@",@(success));
         if(success) {
+            dataControllerOpenCompletionBlock  = nil;
             [ctrl.speechConfigLogic setupSpeechTypes];
             [ctrl.speechTimerLogic wakeUp];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
@@ -196,11 +199,22 @@ enum {
                 [self.speechTimerControlWindowController.window makeKeyAndOrderFront:nil];
                 [self.speechTimerDisplayWindowController.window orderFront:nil];
             }
-            
         } else {
-            // TODO: show some kind of error?
-        }
-    }];
+            dataOpenTryCount--;
+            if (dataOpenTryCount > 0) {
+                BSDebugLog(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
+                [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
+            } else {
+                [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconDataOpenFailOnLaunch content:nil term:nil];
+
+                dataControllerOpenCompletionBlock  = nil;
+                NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Data Load Failure", @"Error")  defaultButton:NSLocalizedString(@"Quit Speech Timer", @"Error") alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error")];
+                [alert runModal];
+            }
+        };
+    };
+    dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
+    [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
     [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
@@ -209,7 +223,7 @@ enum {
     NSUserNotification* launchNotification = userInfo[NSApplicationLaunchUserNotificationKey];
     if (launchNotification) {
         NSDictionary* launchNotificationInfo = launchNotification.userInfo;
-        if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
+        if ([launchNotificationInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
             [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconRetentionMessageLaunch content:nil term:nil];
         }
     }

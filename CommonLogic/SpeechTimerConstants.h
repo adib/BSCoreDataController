@@ -47,6 +47,8 @@ extern NSString* const BSAnalyticsBeaconInAppPurchaseAttempt;
 
 extern NSString* const BSAnalyticsBeaconRetentionMessageLaunch;
 
+extern NSString* const BSAnalyticsBeaconDataOpenFailOnLaunch;
+
 extern NSString* const BSAnalyticsBeaconSpeechTypeListEditMode;
 extern NSString* const BSAnalyticsBeaconSpeechTypeCreate;
 extern NSString* const BSAnalyticsBeaconSpeechTypeEdit;

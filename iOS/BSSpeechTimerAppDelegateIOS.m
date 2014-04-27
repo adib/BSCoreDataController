@@ -374,12 +374,19 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         _speechTimerDataController = [BSSpeechTimerDataController new];
     }
     BSSpeechTimerDataController* ctrl = _speechTimerDataController;
-    [ctrl openWithCompletionHandler:^(BOOL success) {
+    
+    // There have been instances that the iCloud container is not ready yet and returns nil on configurePersistentCoordinator without reporting an error.
+    // Hence we need to just re-try opening the data file a few times.
+    int __block dataOpenTryCount = 3;
+    void __block (^dataControllerOpenCompletionBlock)(BOOL) = nil;
+    void (^dataControllerOpenCompletionHandler)(BOOL) = ^(BOOL success) {
         if (success) {
+            dataControllerOpenCompletionBlock = nil;
+
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
             [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
-
+            
             BSSpeechConfigLogic* speechConfigLogic = ctrl.speechConfigLogic;
             [speechConfigLogic setupSpeechTypes];
             [speechConfigLogic cleanupSpeechTypes];
@@ -391,18 +398,31 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
         } else {
-            UIApplication* app = [UIApplication sharedApplication];
-            [app ignoreSnapshotOnNextApplicationLaunch];
-            self.applicationWantsToCrash = YES;
-            UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
-            BSAlertViewDelegateBlock* block = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-            block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                NSLog(@"Crashing due to data file open failure.");
-                exit(3);
-            };
-            [alert show];
+            dataOpenTryCount--;
+            if (dataOpenTryCount > 0) {
+                BSDebugLog(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
+                [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
+            } else {
+                [Flurry logEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
+                
+                dataControllerOpenCompletionBlock = nil;
+                UIApplication* app = [UIApplication sharedApplication];
+                [app ignoreSnapshotOnNextApplicationLaunch];
+                self.applicationWantsToCrash = YES;
+                UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
+                BSAlertViewDelegateBlock* block = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
+                block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
+                    NSLog(@"Crashing due to data file open failure.");
+                    exit(3);
+                };
+                [alert show];
+            }
         }
-    }];
+    };
+    dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
+    [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
+    
+    
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
     

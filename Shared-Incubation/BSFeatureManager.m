@@ -39,7 +39,6 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 {
     if (self = [super init]) {
         _backgroundQueue = dispatch_queue_create("com.basilsalad.featureManager", DISPATCH_QUEUE_SERIAL);
-        
     }
     return self;
 }

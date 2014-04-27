@@ -84,49 +84,12 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 -(void)startupVerifyStart
 {
-    const dispatch_queue_t backgroundQueue = self.backgroundQueue;
-
     [super startupVerifyStart];
-#ifdef BETA_VERSION
-    // TODO
-#else
-
-    // tODO: refactor this to not require synchronization
-    NSArray* featureIdentifiers = self.allOptionalFeatureIdentifiers;
+    NSArray* const featureIdentifiers = self.allOptionalFeatureIdentifiers;
+    
+    const dispatch_queue_t lowPriorityQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
     // run license checking in the background for the benefit of already-licensed users.
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
-        // stash license file if on Mac
-#if !TARGET_OS_IPHONE
-    // TODO: use [NSBundle appStoreReceiptURL] to find the receipt name.
-        NSBundle* mainBundle = [NSBundle mainBundle];
-        NSString* executablePath = [mainBundle executablePath];
-        NSString* executableDir = [executablePath stringByDeletingLastPathComponent];
-        NSString* contentsDir = [executableDir stringByDeletingLastPathComponent];
-        NSString* receiptPath = [contentsDir stringByAppendingPathComponent:@"_MASReceipt/receipt"];
-        
-        NSFileManager* fileManager = [NSFileManager defaultManager];
-        NSString* stashedLicenseFileName = BSFeatureManagerStashedAppStoreLicenseFileName();
-        
-        NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
-        NSError* directoryError = nil;
-        if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
-            BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
-            return;
-        }
-        
-        if([fileManager fileExistsAtPath:stashedLicenseFileName]) {
-            NSError* fileError = nil;
-            [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
-            if(fileError) {
-                BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
-            }
-        }
-        
-        NSError* fileError = nil;
-        if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
-            BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
-        }
-#endif // !TARGET_OS_IPHONE
+    dispatch_async(lowPriorityQueue, ^{
         InAppStart_InAppValidateBlock validationBlock = ^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
             BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
             [self feature:identifier setEnabled:isPresent];
@@ -134,11 +97,42 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 #if TARGET_OS_IPHONE
         InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,self);
 #else
-        // in OS X, the app just quits with exit code 173.
+        // in OS X, the app just quits with exit code 173 without requesting an App Store refresh.
         InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock);
 #endif
     });
-#endif // ifndef BETA_VERSION
+
+    // stash license file if on Mac
+#if !TARGET_OS_IPHONE
+    dispatch_async(lowPriorityQueue, ^{
+        NSURL* appStoreReceiptURL = [[NSBundle mainBundle] appStoreReceiptURL];
+        if ([appStoreReceiptURL checkResourceIsReachableAndReturnError:nil]) {
+            NSString* receiptPath = [appStoreReceiptURL path];
+            NSFileManager* fileManager = [NSFileManager defaultManager];
+            NSString* stashedLicenseFileName = BSFeatureManagerStashedAppStoreLicenseFileName();
+            
+            NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
+            NSError* directoryError = nil;
+            if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
+                BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
+                return;
+            }
+            
+            if([fileManager fileExistsAtPath:stashedLicenseFileName]) {
+                NSError* fileError = nil;
+                [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
+                if(fileError) {
+                    BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
+                }
+            }
+            
+            NSError* fileError = nil;
+            if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
+                BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
+            }
+        }
+    });
+#endif // !TARGET_OS_IPHONE
 }
 
 

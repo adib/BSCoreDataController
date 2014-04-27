@@ -8,13 +8,13 @@
 
 #import <Cocoa/Cocoa.h>
 
-#ifndef BETA_VERSION
+#if !defined(BETA_VERSION)
 #import "receigen_receipt_osx.h"
 #endif
 
 int main(int argc, char *argv[])
 {
-#ifndef BETA_VERSION
+#if !defined(BETA_VERSION)
     return CheckReceiptAndRun(argc,(const char**) argv);
 #else
     return NSApplicationMain(argc, (const char **)argv);

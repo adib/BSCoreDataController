@@ -357,6 +357,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     [self applicationWillFinishLaunching];
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
+
 
     return YES;
 }
@@ -375,6 +378,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }
     BSSpeechTimerDataController* ctrl = _speechTimerDataController;
     
+    
     // There have been instances that the iCloud container is not ready yet and returns nil on configurePersistentCoordinator without reporting an error.
     // Hence we need to just re-try opening the data file a few times.
     int __block dataOpenTryCount = 3;
@@ -385,7 +389,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
-            [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
             
             BSSpeechConfigLogic* speechConfigLogic = ctrl.speechConfigLogic;
             [speechConfigLogic setupSpeechTypes];
@@ -432,16 +435,18 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 #endif
 
     if (!poseForLaunchImage) {
-        [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid){
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid){
 #ifndef BETA_VERSION
-            BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
-            if (featureValid) {
-                [mgr stopAdvertising];
-            } else {
-                [mgr startAdvertising];
-            }
+                BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
+                if (featureValid) {
+                    [mgr stopAdvertising];
+                } else {
+                    [mgr startAdvertising];
+                }
 #endif
-        }];
+            }];
+        });
     }
 
     return YES;

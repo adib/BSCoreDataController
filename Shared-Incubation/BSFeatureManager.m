@@ -130,6 +130,7 @@ NSString* const BSFeatureValidKey = @"BSFeatureValidKey";
 
 -(void) feature:(NSString*) featureID setEnabled:(BOOL) enabled
 {
+    BSDebugLog(@" %@:%d",featureID,(int) enabled);
     dispatch_async(self.backgroundQueue, ^{
         NSMutableSet* enabledFeatures = self.enabledFeatures;
         BOOL alreadyEnabled = [enabledFeatures containsObject:featureID];

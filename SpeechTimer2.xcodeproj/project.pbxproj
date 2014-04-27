@@ -171,8 +171,6 @@
 		C09D6360179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
 		C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */; };
-		C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
-		C09FE32B17D37319009CFC9E /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
 		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
 		C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
@@ -381,7 +379,6 @@
 		C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C0DA7D53188D34A200D6FE40 /* _BSSpeechTimerModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB234178C525D0032FD6B /* _BSSpeechTimerModel.m */; };
 		C0DA7D54188D34A200D6FE40 /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
-		C0DA7D55188D34A200D6FE40 /* BSManagedDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = C09FE32917D37319009CFC9E /* BSManagedDocument.m */; };
 		C0DA7D56188D34A200D6FE40 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C0DA7D57188D34A200D6FE40 /* BSFeatureManager_AppStore.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CB4186AA8150027E9BB /* BSFeatureManager_AppStore.m */; };
 		C0DA7D58188D34A200D6FE40 /* BSSpeechTimerDisplayWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */; };
@@ -2098,16 +2095,16 @@
 		};
 		C033AFD8184E2F080023E313 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
+			buildActionMask = 8;
 			files = (
 			);
 			inputPaths = (
 			);
 			outputPaths = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "#./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
 		};
 		C06F7CC9186ABEC70027E9BB /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2345,7 +2342,6 @@
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C03BB23F178D8D870032FD6B /* TextUtilities.m in Sources */,
-				C09FE32A17D37319009CFC9E /* BSManagedDocument.m in Sources */,
 				C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */,
 				C06F7CC0186AAE870027E9BB /* BSFeatureManager_AppStore.m in Sources */,
 				C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */,
@@ -2419,7 +2415,6 @@
 				C026975E17C9EA5B00DE36B7 /* BSTemplateExportFilters.m in Sources */,
 				C08D9B091784689B003F6276 /* UIExtras.m in Sources */,
 				C0810C7617D1D67200C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */,
-				C09FE32B17D37319009CFC9E /* BSManagedDocument.m in Sources */,
 				C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */,
 				C03BB23B178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C0FE9C6A1788055300834A15 /* _BSSpeechLogMemo.m in Sources */,
@@ -2451,7 +2446,6 @@
 				C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */,
 				C0DA7D53188D34A200D6FE40 /* _BSSpeechTimerModel.m in Sources */,
 				C0DA7D54188D34A200D6FE40 /* TextUtilities.m in Sources */,
-				C0DA7D55188D34A200D6FE40 /* BSManagedDocument.m in Sources */,
 				C0DA7D56188D34A200D6FE40 /* BSTimeIntervalView.m in Sources */,
 				C0DA7D57188D34A200D6FE40 /* BSFeatureManager_AppStore.m in Sources */,
 				C0DA7D58188D34A200D6FE40 /* BSSpeechTimerDisplayWindowController.m in Sources */,
@@ -2707,7 +2701,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 25;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,
@@ -2725,7 +2719,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 22;
+				CURRENT_PROJECT_VERSION = 25;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include,

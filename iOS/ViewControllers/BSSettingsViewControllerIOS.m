@@ -26,7 +26,7 @@ enum {
 enum {
     BSSettingsViewControllerSectionTimeMarkSound,
     BSSettingsViewControllerSectionAlertLiftToFlag,
-    //BSSettingsViewControllerSectionTimeLight,
+    BSSettingsViewControllerSectionTimeLight,
     BSSettingsViewControllerSectionAlertEnd
 };
 
@@ -212,14 +212,12 @@ enum {
                     cell.textLabel.text = NSLocalizedString(@"Lift to Flag", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Automatically color the entire screen as according to the current time mark (green, yellow, or red) when the device is held upright.", @"Cell Text");
                     break;
-                    /*
                 case BSSettingsViewControllerSectionTimeLight:
                     switchView.tag = BSSettingsViewControllerViewTagTimeLight;
                     [switchView setOn:[userDefaults boolForKey:BSAudioLightEnabledPrefKey]];
                     cell.textLabel.text = NSLocalizedString(@"Enable Time-A-Light", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Activates support for the Time-A-Light device connected to the headphone jack. See http://www.time-a-light.com for more information.", @"Cell Text");
                     break;
-                     */
             }
         }   break;
         case BSSettingsViewControllerSectionPurchases: {

@@ -29,20 +29,14 @@
 
 +(UIFont *)speechDurationFont
 {
-    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];;
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
 }
 
-+(CGFloat)defaultHeight
++(UIFont*) oratorNameFont
 {
-    static CGFloat defaultVerticalGap;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        NSDictionary* layoutMetrics = [params layoutMetrics];
-        defaultVerticalGap = [layoutMetrics[@"defaultVerticalGapMetric"] floatValue];
-    });
-    return ceilf(defaultVerticalGap + MAX([[self speechTypeFont] lineHeight],[[self speechDurationFont] lineHeight]) + defaultVerticalGap);
+    return [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
 }
+
 
 
 
@@ -129,8 +123,26 @@
     }
 }
 
-#pragma UITableViewCell
 
++(CGFloat) estimateHeightFromTimerModel:(BSSpeechTimerModel*) timerModel
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
+    CGFloat defaultVerticalGap = [layoutMetrics[@"defaultVerticalGapMetric"] floatValue];
+
+    CGFloat height = defaultVerticalGap;
+    if ([timerModel isKindOfClass:[BSSpeechLog class]]) {
+        BSSpeechLog* log = (BSSpeechLog*) timerModel;
+        if (log.oratorName.length > 0) {
+            height +=  [[[self class] oratorNameFont] lineHeight] + defaultVerticalGap;
+        }
+    }
+    height +=  MAX([[self speechTypeFont] lineHeight],[[self speechDurationFont] lineHeight]) + defaultVerticalGap;
+    return ceilf(height);
+}
+
+
+#pragma UITableViewCell
 
 #pragma BSSpeechTypeCellViewIOS
 
@@ -181,8 +193,7 @@
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechDurationLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
     NSMutableArray* oratorNamePresentConstraints = [NSMutableArray new];
-    [oratorNamePresentConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameLabel]-0-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeHeight multiplier:[params[@"speechHistoryOratorNameHeightMultiplier"] floatValue] constant:0]];
+    [oratorNamePresentConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-0-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
     [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
     self.oratorNamePresentConstraints = oratorNamePresentConstraints;
@@ -199,6 +210,7 @@
     [super contentSizeCategoryDidChange:notification];
     _speechDurationLabel.font = [[self class] speechDurationFont];
     _speechStartTimeLabel.font = [[self class] speechStartTimeFont];
+    _oratorNameLabel.font = [[self class] oratorNameFont];
 }
 
 
@@ -209,7 +221,7 @@
 {
     if (!_oratorNameLabel) {
         _oratorNameLabel = [self newLabel];
-        _oratorNameLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+        _oratorNameLabel.font = [[self class] oratorNameFont];
     }
     return _oratorNameLabel;
 }

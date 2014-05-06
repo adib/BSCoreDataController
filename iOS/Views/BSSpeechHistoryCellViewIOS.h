@@ -17,4 +17,6 @@
 +(UIFont*) speechStartTimeFont;
 +(UIFont*) speechDurationFont;
 
++(CGFloat) estimateHeightFromTimerModel:(BSSpeechTimerModel*) timerModel;
+
 @end

@@ -85,9 +85,6 @@ enum {
     navigationItem.rightBarButtonItem = composeButton;
     self.clearButton = clearButton;
     self.composeButton = composeButton;
-    
-    self.tableView.rowHeight = [BSSpeechHistoryCellViewIOS defaultHeight];
-    
  
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
@@ -234,6 +231,16 @@ enum {
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    BSSpeechTimerModel* model = [self.speechHistoryLogic speechTimerAtHindex:indexPath.row atHistoryIndex:indexPath.section];
+    if (model) {
+        return [BSSpeechHistoryCellViewIOS estimateHeightFromTimerModel:model];
+    }
+    return 44;
+}
+
 
 #pragma mark Action Handlers
 

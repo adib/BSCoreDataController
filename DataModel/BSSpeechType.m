@@ -1,4 +1,5 @@
 #import "BSSpeechType.h"
+#import "FoundationAdditions.h"
 NSString* const BSSpeechTypeModifiedNotification = @"BSSpeechTypeModifiedNotification";
 
 @interface BSSpeechType ()
@@ -77,6 +78,10 @@ NSString* const BSSpeechTypeModifiedNotification = @"BSSpeechTypeModifiedNotific
 
 +(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext
 {
+    if (!objectContext) {
+        BSDebugLog(@"Nil object context");
+        return nil;
+    }
     NSFetchRequest* fetch = [NSFetchRequest new];
     fetch.sortDescriptors = [[self class] defaultSortDescriptors];
     fetch.entity = [[self class] entityInManagedObjectContext:objectContext];

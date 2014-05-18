@@ -187,11 +187,13 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     NSDictionary* userInfo = notification.userInfo;
     NSString* featureID = userInfo[BSFeatureIDKey];
     if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]) {
-        if ([userInfo[BSFeatureValidKey] boolValue]) {
-            [[BSAdvertisingManager defaultInstance] stopAdvertising];
-        } else {
-            [[BSAdvertisingManager defaultInstance] startAdvertising];
-        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if ([userInfo[BSFeatureValidKey] boolValue]) {
+                [[BSAdvertisingManager defaultInstance] stopAdvertising];
+            } else {
+                [[BSAdvertisingManager defaultInstance] startAdvertising];
+            }
+        });
     }
 }
 
@@ -438,12 +440,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         dispatch_async(dispatch_get_main_queue(), ^{
             [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid){
 #ifndef BETA_VERSION
-                BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
-                if (featureValid) {
-                    [mgr stopAdvertising];
-                } else {
-                    [mgr startAdvertising];
-                }
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
+                    if (featureValid) {
+                        [mgr stopAdvertising];
+                    } else {
+                        [mgr startAdvertising];
+                    }
+                });
 #endif
             }];
         });

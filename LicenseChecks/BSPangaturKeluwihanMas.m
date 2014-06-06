@@ -1,108 +1,143 @@
 //
-//  BSFeatureManager_MAS.m
+//  BSPangaturKeluwihan_MAS.m
 //  Scuttlebutt
 //
-//  Created by Sasmito Adibowo on 24-05-13.
-//  Copyright (c) 2013 Basil Salad Software. All rights reserved.
+//  Created by Sasmito Adibowo on 29-04-14.
+//  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
-
-// receigen's stuff
-// note that each generated function in receigen can only be called once.
-#if !TARGET_OS_IPHONE
-#import "receigen_inapp_start_osx.h"
-#import "receigen_inapp_first_refresh_osx.h"
-#else
-#import "receigen_inapp_start_ios.h"
-#import "receigen_inapp_first_refresh_ios.h"
-#endif
-
+#import <Foundation/Foundation.h>
 #import <objc/runtime.h>
 #import <StoreKit/StoreKit.h>
-
-
-
-#import "FoundationAdditionsMacros.h"
-#import "FoundationAdditions.h"
 #import "StoreKitExtras.h"
 
-#import "BSFeatureManager_AppStore.h"
-#import "BSFeatureManager_Private.h"
+#if !TARGET_OS_IPHONE
+#import "receigen_inapp_first_refresh_osx.h"
+#import "receigen_inapp_start_osx.h"
+#else
+#import "receigen_inapp_first_refresh_ios.h"
+#import "receigen_inapp_start_ios.h"
+#endif
 
-#if TARGET_OS_IPHONE
+#import "FoundationAdditions.h"
+
+#if !TARGET_OS_IPHONE
+#import "AppKitAdditions.h"
+#else
+#import "UIKitAdditions.h"
 #import "BSAlertViewDelegateBlock.h"
 #endif
 
-#if !TARGET_OS_IPHONE
-NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
-#endif
+// TODO: use preprocessor defines to rename the methods to javanese and simply keep the english ones.
 
-// for attaching blocks to in-app purchase requests.
-const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
-
-// ---
-@interface BSFeatureManager_AppStore () <SKPaymentTransactionObserver,SKProductsRequestDelegate>
+// Include the common feature validation functions as part of this one's compilation unit.
+#include "BSPangaturKeluwihan.m"
 
 
-@property (nonatomic,readonly) NSMutableDictionary* availableProductsByProductID;
 
-// Apparently in-flight SKProductsRequest need to be retained.
-// http://stackoverflow.com/a/9943684/199360
-@property (nonatomic,readonly) NSMutableSet* pendingProductsRequests;
-
-
+@interface BSFMFeatureManager : NSObject<SKPaymentTransactionObserver,SKProductsRequestDelegate>
 @end
+
+
+DECLARE_SIMPLE_SINGLETON_FOR_CLASS(BSFMFeatureManager)
+
+/**
+ Whether the first receipt refresh was completed.
+*/
+static BOOL BSFMFirstRefreshReceiptCheckDone = NO;
+
+
+/**
+ Returns the dictionary of available products keyed by product ID.
+ */
+static NSMutableDictionary* BSFMGetAvailableProductByProductID();
+
+// request completion block key
+// caranipun
+// kunci kotak caranipun panyuwunan
+// kunci kotak pamungkasan panjalukan
+const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProductByProductID;
+
+#if !TARGET_OS_IPHONE
+static NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
+#endif
 // ---
 
-@implementation BSFeatureManager_AppStore {
-    NSMutableDictionary* _completionBlocksByProductID;
-    BOOL _firstRefreshReceiptCheckDone;
+static NSMutableDictionary* BSFMGetAvailableProductByProductID()
+{
+    static NSMutableDictionary* dict;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        dict = [NSMutableDictionary new];
+    });
+    return dict;
 }
 
--(id)init
+/**
+ Returns the dictionary of request completion blocks keyed by product ID
+ */
+static NSMutableDictionary* BSFMGetRequestCompletionBlocksByProductID()
 {
-    if(self = [super init]) {
-        [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
-    }
-    return self;
+    static NSMutableDictionary* dict;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        dict = [NSMutableDictionary new];
+    });
+    return dict;
 }
 
--(void)dealloc
+/**
+ Returns the set of SKProductRequest objects that are in-flight.
+ */
+static NSMutableSet* BSFMGetPendingProductRequests()
 {
-    [[SKPaymentQueue defaultQueue] removeTransactionObserver:self];
+    static NSMutableSet* set;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        set = [NSMutableSet new];
+    });
+    return set;
 }
 
-#pragma mark BSFeatureManager
 
--(void)restorePurchases
-{
-    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
-}
 
--(BOOL)hasOptionalFeatures
-{
-    return YES;
-}
+/**
+ Whether the first receipt refresh was already completed.
+ first refresh receipt check done.
+ rampung mriksa
+ */
 
--(void)startupVerifyStart
+//static BOOL BSPK = NO;
+
+void BSFMStartupVerify(NSArray* allOptionalFeatureIdentifiers)
 {
-    [super startupVerifyStart];
-    NSArray* const featureIdentifiers = self.allOptionalFeatureIdentifiers;
-    
+    // Mac App Store apps won't launch without a basic license, so just enable it.
+    dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
+    dispatch_async(backgroundQueue, ^{
+        BSFMEnableFeature(BSFMBasicLicenseProductID,YES);
+    });
+    NSArray* const featureIdentifiers = allOptionalFeatureIdentifiers;
     const dispatch_queue_t lowPriorityQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
     // run license checking in the background for the benefit of already-licensed users.
     dispatch_async(lowPriorityQueue, ^{
         InAppStart_InAppValidateBlock validationBlock = ^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
-            BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
-            [self feature:identifier setEnabled:isPresent];
+#ifndef NDEBUG
+            if ([BSFMBasicLicenseProductID isEqualToString:identifier]) {
+                // basic license shouldn't be here.
+                // TODO: randomize crash
+            }
+#endif
+            dispatch_async(backgroundQueue, ^{
+                BSFMEnableFeature(identifier,isPresent);
+            });
         };
 #if TARGET_OS_IPHONE
-        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,self);
+        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,[BSFMFeatureManager defaultInstance]);
 #else
         // in OS X, the app just quits with exit code 173 without requesting an App Store refresh.
         InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock);
 #endif
     });
-
+    
     // stash license file if on Mac
 #if !TARGET_OS_IPHONE
     dispatch_async(lowPriorityQueue, ^{
@@ -115,7 +150,6 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             NSString* receiptsFolder = [stashedLicenseFileName stringByDeletingLastPathComponent];
             NSError* directoryError = nil;
             if(![fileManager createDirectoryAtPath:receiptsFolder withIntermediateDirectories:YES attributes:nil error:&directoryError]) {
-                BSErrorLog(@"Could not create receipts folder \"%@\" error is %@", receiptsFolder,directoryError);
                 return;
             }
             
@@ -123,29 +157,25 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 NSError* fileError = nil;
                 [fileManager removeItemAtPath:stashedLicenseFileName error:&fileError];
                 if(fileError) {
-                    BSErrorLog(@"Error removing file \"%@\" error is %@",stashedLicenseFileName,fileError);
                 }
             }
             
             NSError* fileError = nil;
             if(![fileManager copyItemAtPath:receiptPath toPath:stashedLicenseFileName error:&fileError]) {
-                BSErrorLog(@"Error copying file \"%@\" to  \"%@\" error is %@",receiptPath,stashedLicenseFileName,fileError);
             }
         }
     });
 #endif // !TARGET_OS_IPHONE
 }
 
-
--(void) validateFeature:(NSString*) featureID purchaseInteractionOption:(BSPurchaseInteractionOption) interactionOption completionHandler:(void(^)(BOOL featureValid))  completionHandler
-{
-    BSDebugLog(@"Validating feature: %@",featureID);
-    //    [self startupVerifyWait];
+void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption,void(^completionHandler)(BOOL enabled) )
+{    
+    BSFMFeatureManager* featureManager = [BSFMFeatureManager defaultInstance];
+    const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
     
-    const dispatch_queue_t backgroundQueue = self.backgroundQueue;
-
     dispatch_async(backgroundQueue, ^{
-        if([self.enabledFeatures containsObject:featureID]) {
+        NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
+        if([enabledFeatures containsObject:featureID]) {
             // already enabled
             if(completionHandler) {
                 dispatch_async(dispatch_get_main_queue(), ^{
@@ -155,16 +185,14 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             return;
         }
         // run validation
-        NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
-
+        NSMutableDictionary* availableProductsByProductID = BSFMGetAvailableProductByProductID();
+        
         void(^addCompletionHandler)(SKProduct*) = ^(SKProduct* product) {
             if (!completionHandler) {
                 return;
             }
-            NSMutableDictionary* completionBlockByProductID = _completionBlocksByProductID;
-            if (!completionBlockByProductID) {
-                _completionBlocksByProductID = completionBlockByProductID = [NSMutableDictionary new];
-            }
+            NSMutableDictionary* completionBlockByProductID = BSFMGetRequestCompletionBlocksByProductID();
+            
             NSString* productID = product.productIdentifier;
             NSMutableArray* completionHandlers = completionBlockByProductID[productID];
             if (!completionHandlers) {
@@ -198,26 +226,26 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             if (product) {
                 // TODO: add help anchors to the alert messages. This also mean writing help files and mapping help anchors to product IDs.
                 if ([SKPaymentQueue canMakePayments]) {
-                    if (interactionOption == BSPurchaseInteractionOptionPurchaseWithoutPrompt) {
+                    if (interactionOption == BSFMPurchaseInteractionOptionPurchaseImmediate) {
                         purchaseProduct(product);
                     } else {
                         NSString* messageText = [NSString stringWithFormat:NSLocalizedString(@"Activate %@ for %@?",@"Purchase Alert"),product.localizedTitle,product.localizedPrice];
 #if !TARGET_OS_IPHONE
                         dispatch_async(dispatch_get_main_queue(), ^{
-                                NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
-                                switch ([alert runModal]) {
-                                    case NSAlertDefaultReturn:
-                                        purchaseProduct(product);
-                                        break;
-                                    case NSAlertAlternateReturn:
-                                        restorePurchase(product);
-                                        break;
-                                    default:
-                                        if (completionHandler) {
-                                            completionHandler(NO);
-                                        }
-                                        break;
-                                }
+                            NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
+                            switch ([alert runModal]) {
+                                case NSAlertDefaultReturn:
+                                    purchaseProduct(product);
+                                    break;
+                                case NSAlertAlternateReturn:
+                                    restorePurchase(product);
+                                    break;
+                                default:
+                                    if (completionHandler) {
+                                        completionHandler(NO);
+                                    }
+                                    break;
+                            }
                         });
 #else
                         dispatch_async(dispatch_get_main_queue(), ^{
@@ -288,7 +316,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 });
 #else
                 dispatch_async(dispatch_get_main_queue(), ^{
-
+                    
                     // TODO: test iOS case
                     NSString* informativeText = NSLocalizedString(@"This feature requires an in-app purchase but the App Store could not be contacted at this time.", @"Purchase Alert");
                     UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:nil, nil];
@@ -305,28 +333,28 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
         SKProduct* product = availableProductsByProductID[featureID];
         if (!product) {
             SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObject:featureID]];
-            request.delegate = self;
+            request.delegate = featureManager;
             switch (interactionOption) {
-                case BSPurchaseInteractionOptionNone:
+                case BSFMPurchaseInteractionOptionNone:
                     if (completionHandler) {
                         dispatch_async(dispatch_get_main_queue(), ^{
                             completionHandler(NO);
                         });
                     }
                     break;
-                case BSPurchaseInteractionOptionPromptToPurchase:
-                    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                case BSFMPurchaseInteractionOptionPromptToPurchase:
+                    objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
-                case BSPurchaseInteractionOptionPurchaseWithoutPrompt:
-                    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                case BSFMPurchaseInteractionOptionPurchaseImmediate:
+                    objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
                 default:
                     break;
             }
-            [self.pendingProductsRequests addObject:request];
+            [BSFMGetPendingProductRequests() addObject:request];
             [request start];
         } else {
-            if (interactionOption != BSPurchaseInteractionOptionNone) {
+            if (interactionOption != BSFMPurchaseInteractionOptionNone) {
                 requestCompletionBlock();
             } else {
                 if(completionHandler) {
@@ -339,29 +367,43 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     });
 }
 
-#pragma mark Property Access
 
+// needed for App Store delegate
 
-@synthesize availableProductsByProductID = _availableProductsByProductID;
+@implementation BSFMFeatureManager
 
--(NSMutableDictionary *)availableProductsByProductID
+-(id)init
 {
-    if (!_availableProductsByProductID) {
-        _availableProductsByProductID = [NSMutableDictionary new];
+    if (self = [super init]) {
+        [[SKPaymentQueue defaultQueue] addTransactionObserver:self];
     }
-    return _availableProductsByProductID;
+    return self;
+}
+
+-(void)dealloc
+{
+    [[SKPaymentQueue defaultQueue] removeTransactionObserver:self];
 }
 
 
-@synthesize pendingProductsRequests = _pendingProductsRequests;
-
--(NSMutableSet *)pendingProductsRequests
+-(void) postPaymentQueueRestoreCompletedTransactions
 {
-    if (!_pendingProductsRequests) {
-        _pendingProductsRequests = [NSMutableSet new];
-    }
-    return _pendingProductsRequests;
+    dispatch_async(BSFMGetBackgroundQueue(), ^{
+        // flush the queue of completion blocks in case the restore didn't generate any transaction updates.
+        NSSet* enabledFeatures = BSFMGetEnabledFeatures();
+        NSMutableDictionary* completionBlocksByProductID = BSFMGetRequestCompletionBlocksByProductID();
+        [completionBlocksByProductID enumerateKeysAndObjectsUsingBlock:^(NSString* productID, NSArray* completionBlocks, BOOL *stop) {
+            BOOL valid = [enabledFeatures containsObject:productID];
+            for (void (^completionBlock)(BOOL) in completionBlocks) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    completionBlock(valid);
+                });
+            }
+        }];
+        [completionBlocksByProductID removeAllObjects];
+    });
 }
+
 #pragma mark SKPaymentTransactionObserver
 
 - (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray *)transactions
@@ -402,11 +444,12 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     }
     
     if (completionStatus.count > 0) {
-        const dispatch_queue_t backgroundQueue = self.backgroundQueue;
+        const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
         dispatch_async(backgroundQueue, ^{
-            NSMutableSet* enabledFeatures = self.enabledFeatures;
+            NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
             void (^runCompletionBlock)(NSString*,BOOL) = ^(NSString* productID,BOOL valid) {
-                NSMutableArray* completionBlocks = _completionBlocksByProductID[productID];
+                NSMutableDictionary* requestCompletionBlocksByProductID = BSFMGetRequestCompletionBlocksByProductID();
+                NSMutableArray* completionBlocks = requestCompletionBlocksByProductID[productID];
                 if (completionBlocks) {
                     BSDebugLog(@"Running %d completion blocks for product ID %@",(int)completionBlocks.count,productID);
                     for (void (^completionBlock)(BOOL) in completionBlocks) {
@@ -414,9 +457,10 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                             completionBlock(valid);
                         });
                     }
-                    [_completionBlocksByProductID removeObjectForKey:productID];
+                    
+                    [requestCompletionBlocksByProductID removeObjectForKey:productID];
                 }
-                [self feature:productID setEnabled:valid];
+                BSFMEnableFeature(productID,valid);
             };
             [completionStatus enumerateKeysAndObjectsUsingBlock:^(NSString* productID, id status, BOOL *stop) {
                 BOOL featureValid = NO;
@@ -431,10 +475,10 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                     NSString* cancelButtonTitle = NSLocalizedString(@"Cancel Purchase", @"Purchase Alert");
                     
                     NSError* error = status;
-                    SKProduct* product = self.availableProductsByProductID[productID];
+                    SKProduct* product = BSFMGetAvailableProductByProductID()[productID];
 #if !TARGET_OS_IPHONE
                     dispatch_async(dispatch_get_main_queue(), ^{
-
+                        
                         NSAlert* alert = nil;
                         if (product) {
                             alert = [NSAlert alertWithMessageText:alertMessage defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription];
@@ -471,19 +515,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 - (void)paymentQueueRestoreCompletedTransactionsFinished:(SKPaymentQueue *)queue
 {
     BSDebugLog(@"Restore transactions finshed: %@",queue);
-    dispatch_async(self.backgroundQueue, ^{
-        // flush the queue of completion blocks in case the restore didn't generate any transaction updates.
-        NSSet* enabledFeatures = self.enabledFeatures;
-        [_completionBlocksByProductID enumerateKeysAndObjectsUsingBlock:^(NSString* productID, NSArray* completionBlocks, BOOL *stop) {
-            BOOL valid = [enabledFeatures containsObject:productID];
-            for (void (^completionBlock)(BOOL) in completionBlocks) {
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    completionBlock(valid);
-                });
-            }
-        }];
-        _completionBlocksByProductID = nil;
-    });
+    [self postPaymentQueueRestoreCompletedTransactions];
 }
 
 - (void)paymentQueue:(SKPaymentQueue *)paymentQueue restoreCompletedTransactionsFailedWithError:(NSError *)error
@@ -492,7 +524,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
     NSString* messageText = NSLocalizedString(@"Failed to restore purchases", @"Purchase Alert");
     NSString* cancelButtonText = NSLocalizedString(@"Don't Restore Purchases",@"Purchase Alert");
     NSString* retryButtonText = NSLocalizedString(@"Try Again", @"Purchase Alert");
-
+    
 #if !TARGET_OS_IPHONE
     dispatch_async(dispatch_get_main_queue(), ^{
         NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:cancelButtonText alternateButton:retryButtonText otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Mac App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
@@ -500,6 +532,8 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
             case NSAlertAlternateReturn:
                 [paymentQueue restoreCompletedTransactions];
                 break;
+            default:
+                [self postPaymentQueueRestoreCompletedTransactions];
         }
     });
 #else
@@ -512,11 +546,13 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
                 case 1: // retry
                     [paymentQueue restoreCompletedTransactions];
                     break;
+                default:
+                    [self postPaymentQueueRestoreCompletedTransactions];
             }
         };
         [alert show];
     });
-
+    
 #endif
 }
 
@@ -526,10 +562,10 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 -(void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response
 {
     BSDebugLog(@" products count: %d invalid products count: %d",(int)response.products.count,(int)response.invalidProductIdentifiers.count);
-
+    
     NSArray* products = [response.products copy];
-    dispatch_async(self.backgroundQueue, ^{
-        NSMutableDictionary* availableProductsByProductID = self.availableProductsByProductID;
+    dispatch_async(BSFMGetBackgroundQueue(), ^{
+        NSMutableDictionary* availableProductsByProductID = BSFMGetAvailableProductByProductID();
         for (SKProduct* product in products) {
             BSDebugLog(@"product response: %@",product.productIdentifier);
             availableProductsByProductID[product.productIdentifier] = product;
@@ -539,26 +575,27 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 - (void)requestDidFinish:(SKRequest *)request
 {
-    const dispatch_queue_t backgroundQueue = self.backgroundQueue;
-
-    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
-    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
+    
+    void(^completionBlock)() = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
+    objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     dispatch_async(backgroundQueue, ^{
-        [self.pendingProductsRequests removeObject:request];
+        NSMutableSet* pendingProductRequests = BSFMGetPendingProductRequests();
+        [pendingProductRequests removeObject:request];
         if (completionBlock) {
             completionBlock();
         }
-        if (!_firstRefreshReceiptCheckDone) {
+        if (!BSFMFirstRefreshReceiptCheckDone) {
             NSURL* appStoreURL = [[NSBundle mainBundle] appStoreReceiptURL];
             if ([appStoreURL checkResourceIsReachableAndReturnError:nil]) {
-                NSArray* productIDs = [self.availableProductsByProductID allKeys];
+                NSArray* productIDs = [BSFMGetAvailableProductByProductID() allKeys];
                 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
                     InAppFirstRefresh_CheckInAppPurchases(productIDs,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
                         BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
-                        [self feature:identifier setEnabled:isPresent];
+                        BSFMEnableFeature(identifier,isPresent);
                     });
                 });
-                _firstRefreshReceiptCheckDone = YES;
+                BSFMFirstRefreshReceiptCheckDone = YES;
             }
         }
     });
@@ -567,13 +604,13 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error
 {
     BSDebugLog(@"Request %@ failed: %@",request,error);
-    void(^completionBlock)() = objc_getAssociatedObject(request, BSRequestCompletionBlockKey);
-    objc_setAssociatedObject(request, BSRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    dispatch_async(self.backgroundQueue, ^{
+    void(^completionBlock)() = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
+    objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    dispatch_async(BSFMGetBackgroundQueue(), ^{
         if (completionBlock) {
             completionBlock();
         }
-        [self.pendingProductsRequests removeObject:request];
+        [BSFMGetPendingProductRequests() removeObject:request];
     });
 }
 
@@ -582,7 +619,7 @@ const char* const BSRequestCompletionBlockKey = "BSRequestCompletionBlockKey";
 
 
 #if !TARGET_OS_IPHONE
-NSString* BSFeatureManagerStashedAppStoreLicenseFileName()
+static NSString* BSFeatureManagerStashedAppStoreLicenseFileName()
 {
     NSBundle* const mainBundle = [NSBundle mainBundle];
 	NSDictionary* const infoDictionary = [mainBundle infoDictionary];
@@ -623,5 +660,6 @@ NSString* BSFeatureManagerStashedAppStoreLicenseFileName()
     NSString* stashedLicenseFileName = [receiptsFolder stringByAppendingPathComponent:stashedLicenseBaseName];
     return stashedLicenseFileName;
 }
-
 #endif
+
+SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSFMFeatureManager)

@@ -11,7 +11,7 @@
 #import "BSSpeechTimerAppDelegate.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
-#import "BSFeatureManager_AppStore.h"
+#import "BSPangaturKeluwihan.h"
 
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
 
@@ -100,7 +100,7 @@
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
 
-    [[BSFeatureManager defaultInstance] startupVerifyStart];
+    BSFMStartupVerify(@[BSSpeechTimerInAppCustomSpeechTypesProductID]);
     
     [self setupRetentionNotification];
 }
@@ -117,9 +117,6 @@
 +(void)initialize
 {
     if (self == [BSSpeechTimerAppDelegate class]) {
-        BSFeatureManager* mgr =[BSFeatureManager_AppStore new];
-        [BSFeatureManager setDefaultInstance:mgr];
-        mgr.allOptionalFeatureIdentifiers = @[BSSpeechTimerInAppCustomSpeechTypesProductID];
     }
 }
 

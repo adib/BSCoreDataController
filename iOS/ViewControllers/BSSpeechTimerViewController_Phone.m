@@ -13,7 +13,6 @@
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechTimerLogic.h"
-#import "BSFeatureManager.h"
 
 @interface BSSpeechTimerViewController_Phone ()
 

@@ -11,7 +11,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
-#import "BSFeatureManager.h"
+#import "BSPangaturKeluwihan.h"
 
 #import "BSSpeechConfigWindowControllerOSX.h"
 
@@ -87,8 +87,9 @@
 -(void) featureValidation:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
-    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFeatureIDKey]]) {
-        [self customSpeechTypesFeatureEnabled:[userInfo[BSFeatureValidKey] boolValue]];
+    
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFMFeatureIDKey]]) {
+        [self customSpeechTypesFeatureEnabled:[userInfo[BSFMFeatureEnabledKey] boolValue]];
         [self.speechTypeTableView reloadData]; // need reload to set the text fields editability
     }
 }
@@ -113,15 +114,15 @@
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
     [nc addObserver:self selector:@selector(dataAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
-    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
+    //[nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
     
     _editingEnabled = NO;
 #ifdef BETA_VERSION
     [self customSpeechTypesFeatureEnabled:YES];
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
-    }];
+    });
 #endif // BETA_VERSION
 }
 
@@ -205,7 +206,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
 #endif
 }
 
@@ -223,7 +224,8 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:feature purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+
 #endif
 }
 
@@ -241,12 +243,13 @@
         if (selectedRow < 0) {
             return;
         }
+        [tableView.window makeFirstResponder:tableView];
         [tableView editColumn:selectedColumn row:selectedRow withEvent:nil select:YES];
     };
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:feature purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:handler];
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
 #endif
 }
 @end

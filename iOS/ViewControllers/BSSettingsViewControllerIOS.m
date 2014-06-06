@@ -5,12 +5,12 @@
 //  Created by Sasmito Adibowo on 05-07-13.
 //
 //
-
+#import <StoreKit/StoreKit.h>
 #import "Flurry.h"
 
 #import "BSSettingsViewControllerIOS.h"
 #import "SpeechTimerConstants.h"
-#import "BSFeatureManager.h"
+#import "BSPangaturKeluwihan.h"
 #import "BSAdvertisingManager.h"
 #import "FoundationAdditions.h"
 
@@ -77,8 +77,7 @@ enum {
 #ifdef BETA_VERSION
     self.proUpgradeDone = YES;
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
-    }];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,nil);
 #endif
 }
 
@@ -340,20 +339,20 @@ enum {
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
 #ifndef BETA_VERSION
-                    [[BSFeatureManager defaultInstance] restorePurchases];
+                    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
 #endif
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     [Flurry logEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID} timed:YES];
 #ifndef BETA_VERSION
-                    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPurchaseWithoutPrompt completionHandler:^(BOOL featureValid) {
+                    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
                         [Flurry endTimedEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID, BSAnalyticsParameterFeatureValidated: @(featureValid)}];
                         self.proUpgradeDone = featureValid;
                         [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
                         if (featureValid) {
                             [[BSAdvertisingManager defaultInstance] stopAdvertising];
                         }
-                    }];
+                    });
 #endif
                     break;
             }

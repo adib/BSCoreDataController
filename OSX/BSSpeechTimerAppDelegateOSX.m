@@ -9,7 +9,7 @@
 
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
-#import "BSFeatureManager_AppStore.h"
+#import "BSPangaturKeluwihan.h"
 #import "AppKitAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
@@ -149,8 +149,8 @@ enum {
 -(void) featureValidation:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
-    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFeatureIDKey]]) {
-        [self customSpeechTypesFeatureEnabled:[userInfo[BSFeatureValidKey] boolValue]];
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:userInfo[BSFMFeatureIDKey]]) {
+        [self customSpeechTypesFeatureEnabled:[userInfo[BSFMFeatureEnabledKey] boolValue]];
     }
 }
 
@@ -177,7 +177,7 @@ enum {
     [nc addObserver:self selector:@selector(timerLogicStateChanged:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
     [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
     [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
-    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
 
 
     if (!_speechTimerDataController) {
@@ -216,9 +216,9 @@ enum {
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
-    }];
+    });
     
     NSUserNotification* launchNotification = userInfo[NSApplicationLaunchUserNotificationKey];
     if (launchNotification) {

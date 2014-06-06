@@ -14,7 +14,6 @@
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
-#import "BSFeatureManager.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
 #import "BSUserInterfaceDefaults.h"

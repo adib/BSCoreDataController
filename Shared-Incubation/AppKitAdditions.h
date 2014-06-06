@@ -12,6 +12,8 @@
 
 @end
 
+extern NSString* const BSAppStoreReceiptsFolderName;
+
 
 /**
  "Dive" into represented object wrappers until the sought class is found.

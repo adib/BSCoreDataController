@@ -10,7 +10,7 @@
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "SpeechTimerConstants.h"
-#import "BSFeatureManager.h"
+#import "BSPangaturKeluwihan.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechConfigViewControllerIOS.h"
@@ -165,7 +165,7 @@
 #ifdef BETA_VERSION
     editingHandler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:editingHandler];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,editingHandler);
 #endif
 }
 
@@ -345,7 +345,8 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:validHandler];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+
 #endif
 }
 
@@ -445,7 +446,8 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPromptToPurchase completionHandler:validHandler];
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+
 #endif
 }
 

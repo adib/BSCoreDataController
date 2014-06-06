@@ -5,9 +5,10 @@
 //  Created by Sasmito Adibowo on 25-08-13.
 //
 //
+#import <StoreKit/StoreKit.h>
 
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
-#import "BSFeatureManager_AppStore.h"
+#import "BSPangaturKeluwihan.h"
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
 
@@ -48,9 +49,9 @@
     [self.purchaseCustomSpeechTypesButton setEnabled:NO];
     [self.restorePurchasesButton setEnabled:NO];
 #else
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
-    }];
+    });
 #endif //BETA_VERSION
 }
 
@@ -77,16 +78,15 @@
 
 - (IBAction)purchaseCustomSpeechTypes:(id)sender
 {
-    [self.purchaseCustomSpeechTypesButton setEnabled:NO];
-    [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionPurchaseWithoutPrompt completionHandler:^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
-    }];
+    });
 }
 
 
 - (IBAction)restorePurchases:(id)sender
 {
-    [[BSFeatureManager defaultInstance] restorePurchases];
+    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
 }
 
 @end

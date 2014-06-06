@@ -7,7 +7,7 @@
 //
 
 #import "Flurry.h"
-#import "BSFeatureManager_AppStore.h"
+#import "BSPangaturKeluwihan.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSUserInterfaceDefaults.h"
@@ -185,10 +185,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 -(void) featureValidation:(NSNotification*) notification
 {
     NSDictionary* userInfo = notification.userInfo;
-    NSString* featureID = userInfo[BSFeatureIDKey];
+    NSString* featureID = userInfo[BSFMFeatureIDKey];
     if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            if ([userInfo[BSFeatureValidKey] boolValue]) {
+            if ([userInfo[BSFMFeatureEnabledKey] boolValue]) {
                 [[BSAdvertisingManager defaultInstance] stopAdvertising];
             } else {
                 [[BSAdvertisingManager defaultInstance] startAdvertising];
@@ -360,7 +360,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     [self applicationWillFinishLaunching];
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(featureValidation:) name:BSFeatureValidationNotification object:nil];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
 
 
     return YES;
@@ -436,9 +436,10 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     return NO;
 #endif
 
+
     if (!poseForLaunchImage) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            [[BSFeatureManager defaultInstance] validateFeature:BSSpeechTimerInAppCustomSpeechTypesProductID purchaseInteractionOption:BSPurchaseInteractionOptionNone completionHandler:^(BOOL featureValid){
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid){
 #ifndef BETA_VERSION
                 dispatch_async(dispatch_get_main_queue(), ^{
                     BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];
@@ -449,7 +450,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                     }
                 });
 #endif
-            }];
+            });
         });
     }
 

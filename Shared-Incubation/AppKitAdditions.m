@@ -16,6 +16,8 @@
 #import "NSError+BasilSaladCommons.h"
 
 
+NSString* const BSAppStoreReceiptsFolderName = @"App Store Receipts";
+
 
 void BSRectSnapWithin(NSRect *myFrame_p,NSRect constraintsFrame)
 {

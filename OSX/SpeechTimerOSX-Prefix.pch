@@ -5,3 +5,15 @@
 #ifdef __OBJC__
     #import <Cocoa/Cocoa.h>
 #endif
+
+
+#ifdef __OBJC__
+#import <DDLog.h>
+
+#ifndef NDEBUG
+static const int ddLogLevel = LOG_LEVEL_VERBOSE;
+#else
+static const int ddLogLevel = LOG_LEVEL_WARN;
+#endif
+#endif
+

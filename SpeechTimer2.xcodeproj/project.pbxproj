@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		55DDC041741F488F9DBAC9D4 /* libPods-SpeechTimer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E9A89B6DF6734D5186F4AA78 /* libPods-SpeechTimer.a */; };
+		5F1FBB89D6DD48C5928F3CF3 /* libPods-SpeechTimerHDbeta.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C902B0201534473B24C3BF3 /* libPods-SpeechTimerHDbeta.a */; };
+		A4643E7907EF4BC1B3C61831 /* libPods-SpeechTimerHD.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 968548986B5049B29359D0F6 /* libPods-SpeechTimerHD.a */; };
+		A5F8FDA3BE174463954D8740 /* libPods-SpeechTimerScaffold.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA32373D482E4F0497425FFC /* libPods-SpeechTimerScaffold.a */; };
 		C00232FE189929600073766D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
 		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
@@ -521,6 +525,7 @@
 		C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C701788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
+		D826D2E640BE4EA3B1C320D4 /* libPods-SpeechTimerBeta.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 912F4E7782B34AC1994A0BA5 /* libPods-SpeechTimerBeta.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -583,6 +588,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1C902B0201534473B24C3BF3 /* libPods-SpeechTimerHDbeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerHDbeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F374003A4484EDABDDA4C48 /* Pods-SpeechTimer.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimer.xcconfig"; path = "Pods/Pods-SpeechTimer.xcconfig"; sourceTree = "<group>"; };
+		8BE60D7527954F78BAE2DEC3 /* Pods-SpeechTimerScaffold.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerScaffold.xcconfig"; path = "Pods/Pods-SpeechTimerScaffold.xcconfig"; sourceTree = "<group>"; };
+		90D7335F4B3E4773847B2F69 /* Pods-SpeechTimerBeta.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerBeta.xcconfig"; path = "Pods/Pods-SpeechTimerBeta.xcconfig"; sourceTree = "<group>"; };
+		912F4E7782B34AC1994A0BA5 /* libPods-SpeechTimerBeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerBeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		968548986B5049B29359D0F6 /* libPods-SpeechTimerHD.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerHD.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B892FAF4E61144C08CA9091E /* Pods-SpeechTimerHD.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerHD.xcconfig"; path = "Pods/Pods-SpeechTimerHD.xcconfig"; sourceTree = "<group>"; };
 		C00232FD189929600073766D /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
 		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
@@ -898,6 +910,9 @@
 		C0FE9C571788055300834A15 /* _BSManagedObject.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = _BSManagedObject.m; sourceTree = "<group>"; };
 		C0FE9C581788055300834A15 /* _BSManagedObject.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = _BSManagedObject.h; sourceTree = "<group>"; };
 		C0FE9C7417880A1600834A15 /* SpeechTimerMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = SpeechTimerMac.entitlements; path = ../SpeechTimerMac.entitlements; sourceTree = "<group>"; };
+		E9A89B6DF6734D5186F4AA78 /* libPods-SpeechTimer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimer.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA32373D482E4F0497425FFC /* libPods-SpeechTimerScaffold.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerScaffold.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FC236DC11F004EC9A2F9514A /* Pods-SpeechTimerHDbeta.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerHDbeta.xcconfig"; path = "Pods/Pods-SpeechTimerHDbeta.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -924,6 +939,7 @@
 				C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */,
 				C0A8949D188D3B9A0082CE08 /* Foundation.framework in Frameworks */,
 				C0A8949E188D3B9A0082CE08 /* CoreGraphics.framework in Frameworks */,
+				5F1FBB89D6DD48C5928F3CF3 /* libPods-SpeechTimerHDbeta.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -950,6 +966,7 @@
 				C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */,
 				C0B903CF1773349C002694E4 /* Foundation.framework in Frameworks */,
 				C0B903D11773349C002694E4 /* CoreGraphics.framework in Frameworks */,
+				A4643E7907EF4BC1B3C61831 /* libPods-SpeechTimerHD.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -970,6 +987,7 @@
 				C0B903ED177335D6002694E4 /* Cocoa.framework in Frameworks */,
 				C06F7CC8186ABDCA0027E9BB /* libssl.a in Frameworks */,
 				C04EAE56184E3166004A9193 /* Crashlytics.framework in Frameworks */,
+				55DDC041741F488F9DBAC9D4 /* libPods-SpeechTimer.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -985,6 +1003,7 @@
 				C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */,
 				C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */,
 				C0C06F471775617B004FF4B4 /* Cocoa.framework in Frameworks */,
+				A5F8FDA3BE174463954D8740 /* libPods-SpeechTimerScaffold.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1006,6 +1025,7 @@
 				C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */,
 				C0DA7D91188D34A200D6FE40 /* libssl.a in Frameworks */,
 				C0DA7D92188D34A200D6FE40 /* Crashlytics.framework in Frameworks */,
+				D826D2E640BE4EA3B1C320D4 /* libPods-SpeechTimerBeta.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1249,6 +1269,11 @@
 				C0B903CB1773349C002694E4 /* Frameworks */,
 				C0B903CA1773349C002694E4 /* Products */,
 				C0A894C5188D3B9A0082CE08 /* SpeechTimerHDbeta-Info.plist */,
+				3F374003A4484EDABDDA4C48 /* Pods-SpeechTimer.xcconfig */,
+				90D7335F4B3E4773847B2F69 /* Pods-SpeechTimerBeta.xcconfig */,
+				B892FAF4E61144C08CA9091E /* Pods-SpeechTimerHD.xcconfig */,
+				FC236DC11F004EC9A2F9514A /* Pods-SpeechTimerHDbeta.xcconfig */,
+				8BE60D7527954F78BAE2DEC3 /* Pods-SpeechTimerScaffold.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -1294,6 +1319,11 @@
 				C0B903D01773349C002694E4 /* CoreGraphics.framework */,
 				C0B903EC177335D6002694E4 /* Cocoa.framework */,
 				C0B903EE177335D6002694E4 /* Other Frameworks */,
+				E9A89B6DF6734D5186F4AA78 /* libPods-SpeechTimer.a */,
+				912F4E7782B34AC1994A0BA5 /* libPods-SpeechTimerBeta.a */,
+				968548986B5049B29359D0F6 /* libPods-SpeechTimerHD.a */,
+				1C902B0201534473B24C3BF3 /* libPods-SpeechTimerHDbeta.a */,
+				FA32373D482E4F0497425FFC /* libPods-SpeechTimerScaffold.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1680,11 +1710,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0A894C1188D3B9A0082CE08 /* Build configuration list for PBXNativeTarget "SpeechTimerHDbeta" */;
 			buildPhases = (
+				7AE760A20441416483F8A878 /* Check Pods Manifest.lock */,
 				C0A89442188D3B9A0082CE08 /* ShellScript */,
 				C0A89443188D3B9A0082CE08 /* Sources */,
 				C0A8948A188D3B9A0082CE08 /* Frameworks */,
 				C0A8949F188D3B9A0082CE08 /* Resources */,
 				C0A894C0188D3B9A0082CE08 /* ShellScript */,
+				7E5CE26119FC4C2AA24BAF81 /* Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1700,11 +1732,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0B903E41773349D002694E4 /* Build configuration list for PBXNativeTarget "SpeechTimerHD" */;
 			buildPhases = (
+				D6A1394FE3284632A016F8FE /* Check Pods Manifest.lock */,
 				C06F7CD2186AC7E00027E9BB /* ShellScript */,
 				C0B903C51773349C002694E4 /* Sources */,
 				C0B903C61773349C002694E4 /* Frameworks */,
 				C0B903C71773349C002694E4 /* Resources */,
 				C033AFD8184E2F080023E313 /* ShellScript */,
+				818FF827307E44CE87817982 /* Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1719,11 +1753,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0B90404177335D6002694E4 /* Build configuration list for PBXNativeTarget "SpeechTimer" */;
 			buildPhases = (
+				55D925DBF52E44FE9B9705B6 /* Check Pods Manifest.lock */,
 				C06F7CC9186ABEC70027E9BB /* ShellScript */,
 				C0B903E7177335D6002694E4 /* Sources */,
 				C0B903E8177335D6002694E4 /* Frameworks */,
 				C0B903E9177335D6002694E4 /* Resources */,
 				C033AFD7184E2CE00023E313 /* ShellScript */,
+				72103023F7AF4F0DBCD14990 /* Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1739,9 +1775,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0C06F5C1775617C004FF4B4 /* Build configuration list for PBXNativeTarget "SpeechTimerScaffold" */;
 			buildPhases = (
+				A70BD4C636944DDAB74B9FBC /* Check Pods Manifest.lock */,
 				C0C06F421775617B004FF4B4 /* Sources */,
 				C0C06F431775617B004FF4B4 /* Frameworks */,
 				C0C06F441775617B004FF4B4 /* Resources */,
+				68EF021E87074CF5B23EE26A /* Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -1756,10 +1794,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0DA7DB4188D34A200D6FE40 /* Build configuration list for PBXNativeTarget "SpeechTimerBeta" */;
 			buildPhases = (
+				38F638CDC2D6487695F0D02A /* Check Pods Manifest.lock */,
 				C0DA7D4F188D34A200D6FE40 /* Sources */,
 				C0DA7D85188D34A200D6FE40 /* Frameworks */,
 				C0DA7D93188D34A200D6FE40 /* Resources */,
 				C0DA7DB3188D34A200D6FE40 /* ShellScript */,
+				101DD7B4BC7C4C468D93CAEF /* Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -2080,16 +2120,151 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		C033AFD7184E2CE00023E313 /* ShellScript */ = {
+		101DD7B4BC7C4C468D93CAEF /* Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
 			);
+			name = "Copy Pods Resources";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Pods-SpeechTimerBeta-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		38F638CDC2D6487695F0D02A /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		55D925DBF52E44FE9B9705B6 /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		68EF021E87074CF5B23EE26A /* Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Pods-SpeechTimerScaffold-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		72103023F7AF4F0DBCD14990 /* Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Pods-SpeechTimer-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7AE760A20441416483F8A878 /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		7E5CE26119FC4C2AA24BAF81 /* Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Pods-SpeechTimerHDbeta-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		818FF827307E44CE87817982 /* Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Pods Resources";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/Pods/Pods-SpeechTimerHD-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A70BD4C636944DDAB74B9FBC /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
+		};
+		C033AFD7184E2CE00023E313 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 8;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
 			shellScript = "./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
 		};
@@ -2160,16 +2335,31 @@
 		};
 		C0DA7DB3188D34A200D6FE40 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
+			buildActionMask = 8;
 			files = (
 			);
 			inputPaths = (
 			);
 			outputPaths = (
 			);
-			runOnlyForDeploymentPostprocessing = 0;
+			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
 			shellScript = "./Externals/CrashLytics-OSX/Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+		};
+		D6A1394FE3284632A016F8FE /* Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Check Pods Manifest.lock";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_ROOT}/../Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [[ $? != 0 ]] ; then\n    cat << EOM\nerror: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\nEOM\n    exit 1\nfi\n";
+			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -2600,6 +2790,7 @@
 /* Begin XCBuildConfiguration section */
 		C0A894C2188D3B9A0082CE08 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = FC236DC11F004EC9A2F9514A /* Pods-SpeechTimerHDbeta.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2650,6 +2841,7 @@
 		};
 		C0A894C3188D3B9A0082CE08 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = FC236DC11F004EC9A2F9514A /* Pods-SpeechTimerHDbeta.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2739,6 +2931,7 @@
 		};
 		C0B903E51773349D002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B892FAF4E61144C08CA9091E /* Pods-SpeechTimerHD.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2786,6 +2979,7 @@
 		};
 		C0B903E61773349D002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B892FAF4E61144C08CA9091E /* Pods-SpeechTimerHD.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -2820,7 +3014,10 @@
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/openssl-1.0.1e/lib",
 					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/Flurry-iOS-4.3.0/Flurry",
 				);
-				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DNS_BLOCK_ASSERTIONS=1",
+				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2831,8 +3028,8 @@
 		};
 		C0B90405177335D6002694E4 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3F374003A4484EDABDDA4C48 /* Pods-SpeechTimer.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2843,12 +3040,14 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/CrashLytics-OSX",
+					"$(SRCROOT)/Externals/CrashLytics-OSX",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -2870,7 +3069,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
+				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
@@ -2878,8 +3077,8 @@
 		};
 		C0B90406177335D6002694E4 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3F374003A4484EDABDDA4C48 /* Pods-SpeechTimer.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -2890,12 +3089,14 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/CrashLytics-OSX",
+					"$(SRCROOT)/Externals/CrashLytics-OSX",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
@@ -2913,7 +3114,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "451E7749-3A7A-4849-999F-F2922ECE928F";
+				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
@@ -2921,6 +3122,7 @@
 		};
 		C0C06F5A1775617C004FF4B4 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8BE60D7527954F78BAE2DEC3 /* Pods-SpeechTimerScaffold.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -2959,6 +3161,7 @@
 		};
 		C0C06F5B1775617C004FF4B4 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8BE60D7527954F78BAE2DEC3 /* Pods-SpeechTimerScaffold.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -2990,6 +3193,7 @@
 		};
 		C0DA7DB5188D34A200D6FE40 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 90D7335F4B3E4773847B2F69 /* Pods-SpeechTimerBeta.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
@@ -3007,7 +3211,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/CrashLytics-OSX",
+					"$(SRCROOT)/Externals/CrashLytics-OSX",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -3040,6 +3244,7 @@
 		};
 		C0DA7DB6188D34A200D6FE40 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 90D7335F4B3E4773847B2F69 /* Pods-SpeechTimerBeta.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
@@ -3057,7 +3262,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"/Users/adib/Dropbox/Projects/SpeechTimer2/Externals/CrashLytics-OSX",
+					"$(SRCROOT)/Externals/CrashLytics-OSX",
 				);
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;

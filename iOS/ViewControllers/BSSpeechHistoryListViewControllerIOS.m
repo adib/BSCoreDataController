@@ -149,14 +149,14 @@ enum {
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
     NSInteger count =  self.speechHistoryLogic.countOfHistoryLabels;
-    BSDebugLog(@"section count: %d",(int)count);
+    DDLogDebug(@"section count: %d",(int)count);
     return count;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     NSInteger rows = [self.speechHistoryLogic countOfSpeechTimersAtHistoryIndex:section];
-    BSDebugLog(@"section: %d rows: %d",(int) section,(int) rows);
+    DDLogDebug(@"section: %d rows: %d",(int) section,(int) rows);
     return rows;
 }
 

@@ -33,7 +33,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
     NSError* fetchError = nil;
     NSArray* result = [context executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching data: %@",fetchError);
+        DDLogWarn(@"Error fetching data: %@",fetchError);
     }
     return result;
 }
@@ -48,7 +48,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
     NSError* fetchError = nil;
     NSArray* result = [context executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching entity having %@ == %qd error is: %@",attribute,value,fetchError);
+        DDLogWarn(@"Error fetching entity having %@ == %qd error is: %@",attribute,value,fetchError);
         return nil;
     }
     return [result lastObject];
@@ -64,7 +64,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
     NSError* fetchError = nil;
     NSArray* result = [context executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching entity having %@ == %@ error is: %@",attribute,value,fetchError);
+        DDLogWarn(@"Error fetching entity having %@ == %@ error is: %@",attribute,value,fetchError);
         return nil;
     }
     return [result lastObject];
@@ -80,7 +80,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
     NSError* fetchError = nil;
     NSArray* result = [context executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching object with predicate: %@ error is: %@",predicate,fetchError);
+        DDLogWarn(@"Error fetching object with predicate: %@ error is: %@",predicate,fetchError);
     }
     return [result lastObject];
 
@@ -97,7 +97,7 @@ NSString* const BSManagedObjectContextKey = @"com.basilsalad.BSManagedObjectCont
 {
     NSPredicate* cleanupPredicate = [self cleanupPredicateForCutoffDate:cutoffDate];
     if (!cleanupPredicate) {
-        BSDebugLog(@"Class %@ has empty cleanup predicate.",self);
+        DDLogDebug(@"Class %@ has empty cleanup predicate.",self);
         return;
     }
     NSFetchRequest* fetch = [NSFetchRequest new];

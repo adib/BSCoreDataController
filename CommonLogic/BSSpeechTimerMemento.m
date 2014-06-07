@@ -52,7 +52,7 @@
     NSError __autoreleasing* permanentIDError = nil;
     [self.delegate.managedObjectContext obtainPermanentIDsForObjects:managedObjects error:&permanentIDError];
     if (permanentIDError) {
-        BSErrorLog(@"Error obtaining permanent ID: %@",permanentIDError);
+        DDLogWarn(@"Error obtaining permanent ID: %@",permanentIDError);
     }
     
     if (_speechLog) {
@@ -93,7 +93,7 @@
         NSError* fetchError = nil;
         _speechLog = (BSSpeechLog*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechLogObjectURI error:&fetchError];
         if (fetchError) {
-            BSErrorLog(@"Error fetching %@ error is %@",_speechLogObjectURI,fetchError);
+            DDLogWarn(@"Error fetching %@ error is %@",_speechLogObjectURI,fetchError);
         }
     }
     return _speechLog;

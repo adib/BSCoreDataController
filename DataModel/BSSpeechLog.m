@@ -134,7 +134,7 @@ NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
     NSError* fetchError = nil;
     NSArray* items = [objectContext executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching speech history: %@",fetchError);
+        DDLogWarn(@"Error fetching speech history: %@",fetchError);
     }
     return items;
 }
@@ -150,7 +150,7 @@ NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
     NSError* fetchError = nil;
     NSArray* items = [objectContext executeFetchRequest:fetch error:&fetchError];
     if (fetchError) {
-        BSErrorLog(@"Error fetching speech history: %@",fetchError);
+        DDLogWarn(@"Error fetching speech history: %@",fetchError);
     }
     return items.count > 0;
 }

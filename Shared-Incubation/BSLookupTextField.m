@@ -42,7 +42,7 @@
 {
     //    [NSMenu popUpContextMenu:self.lookupMenu withEvent:nil forView:self withFont:[NSFont systemFontOfSize:[NSFont smallSystemFontSize]]];
     NSRect bounds = self.bounds;
-    BSDebugLog(@"Lookup");
+    DDLogDebug(@"Lookup");
     [self.lookupMenu popUpMenuPositioningItem:nil atLocation:NSMakePoint(0, bounds.size.height) inView:self];
 }
 

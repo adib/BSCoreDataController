@@ -409,7 +409,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 - (void)paymentQueue:(SKPaymentQueue *)queue updatedTransactions:(NSArray *)transactions
 {
     // this may be called in a background thread.
-    BSDebugLog(@"Updated transactions: %@",transactions);
+    DDLogDebug(@"Updated transactions: %@",transactions);
     NSMutableDictionary* completionStatus = [NSMutableDictionary dictionaryWithCapacity:transactions.count];
     for (SKPaymentTransaction* transaction in transactions) {
         NSString* productID = nil;
@@ -417,7 +417,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
             case SKPaymentTransactionStateRestored:
                 productID = transaction.originalTransaction.payment.productIdentifier;
                 if (productID) {
-                    BSDebugLog(@"Restored: %@",productID);
+                    DDLogDebug(@"Restored: %@",productID);
                     completionStatus[productID] = @YES;
                     [queue finishTransaction:transaction];
                 }
@@ -425,7 +425,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
             case SKPaymentTransactionStatePurchased:
                 productID = transaction.payment.productIdentifier;
                 if (productID) {
-                    BSDebugLog(@"Purchased: %@",productID);
+                    DDLogDebug(@"Purchased: %@",productID);
                     completionStatus[productID] = @YES;
                     [queue finishTransaction:transaction];
                 }
@@ -433,7 +433,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
             case SKPaymentTransactionStateFailed: {
                 productID = transaction.payment.productIdentifier;
                 if (productID) {
-                    BSDebugLog(@"Failed: %@",productID);
+                    DDLogDebug(@"Failed: %@",productID);
                     NSError* error = transaction.error;
                     completionStatus[productID] = error ? error : @NO;
                     [queue finishTransaction:transaction];
@@ -451,7 +451,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 NSMutableDictionary* requestCompletionBlocksByProductID = BSFMGetRequestCompletionBlocksByProductID();
                 NSMutableArray* completionBlocks = requestCompletionBlocksByProductID[productID];
                 if (completionBlocks) {
-                    BSDebugLog(@"Running %d completion blocks for product ID %@",(int)completionBlocks.count,productID);
+                    DDLogDebug(@"Running %d completion blocks for product ID %@",(int)completionBlocks.count,productID);
                     for (void (^completionBlock)(BOOL) in completionBlocks) {
                         dispatch_async(dispatch_get_main_queue(), ^{
                             completionBlock(valid);
@@ -514,13 +514,13 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 
 - (void)paymentQueueRestoreCompletedTransactionsFinished:(SKPaymentQueue *)queue
 {
-    BSDebugLog(@"Restore transactions finshed: %@",queue);
+    DDLogDebug(@"Restore transactions finshed: %@",queue);
     [self postPaymentQueueRestoreCompletedTransactions];
 }
 
 - (void)paymentQueue:(SKPaymentQueue *)paymentQueue restoreCompletedTransactionsFailedWithError:(NSError *)error
 {
-    BSDebugLog(@"Restore failed: %@",error);
+    DDLogDebug(@"Restore failed: %@",error);
     NSString* messageText = NSLocalizedString(@"Failed to restore purchases", @"Purchase Alert");
     NSString* cancelButtonText = NSLocalizedString(@"Don't Restore Purchases",@"Purchase Alert");
     NSString* retryButtonText = NSLocalizedString(@"Try Again", @"Purchase Alert");
@@ -561,13 +561,13 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 
 -(void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response
 {
-    BSDebugLog(@" products count: %d invalid products count: %d",(int)response.products.count,(int)response.invalidProductIdentifiers.count);
+    DDLogDebug(@" products count: %d invalid products count: %d",(int)response.products.count,(int)response.invalidProductIdentifiers.count);
     
     NSArray* products = [response.products copy];
     dispatch_async(BSFMGetBackgroundQueue(), ^{
         NSMutableDictionary* availableProductsByProductID = BSFMGetAvailableProductByProductID();
         for (SKProduct* product in products) {
-            BSDebugLog(@"product response: %@",product.productIdentifier);
+            DDLogDebug(@"product response: %@",product.productIdentifier);
             availableProductsByProductID[product.productIdentifier] = product;
         }
     });
@@ -591,7 +591,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 NSArray* productIDs = [BSFMGetAvailableProductByProductID() allKeys];
                 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
                     InAppFirstRefresh_CheckInAppPurchases(productIDs,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
-                        BSDebugLog(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
+                        DDLogDebug(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
                         BSFMEnableFeature(identifier,isPresent);
                     });
                 });
@@ -603,7 +603,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error
 {
-    BSDebugLog(@"Request %@ failed: %@",request,error);
+    DDLogDebug(@"Request %@ failed: %@",request,error);
     void(^completionBlock)() = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     dispatch_async(BSFMGetBackgroundQueue(), ^{

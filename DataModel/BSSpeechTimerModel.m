@@ -202,7 +202,7 @@
 {
 	if (self.stopTime == nil && self.startTime != nil ) {
 		// double start
-        BSDebugLog(@"Double start");
+        DDLogDebug(@"Double start");
 		return;
 	}
 	
@@ -218,7 +218,7 @@
 {
 	if(self.stopTime != nil) {
 		// double pause
-		BSDebugLog(@"double pause.");
+		DDLogDebug(@"double pause.");
 		return;
 	}
 	self.stopTime = [NSDate date];

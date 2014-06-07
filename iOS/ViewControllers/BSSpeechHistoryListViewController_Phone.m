@@ -35,7 +35,7 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    BSDebugLog(@"View appear animated: %d",animated);
+    DDLogDebug(@"View appear animated: %d",animated);
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
 

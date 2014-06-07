@@ -124,7 +124,7 @@
     self.bannerModeLayoutConstraints = layoutConstraints;
     self.adViewBottomConstraint = adViewBottomConstraint;
 
-    BSDebugLog(@"Added constraints: %@",layoutConstraints);
+    DDLogDebug(@"Added constraints: %@",layoutConstraints);
     
     void(^positionInitialLocation)() =  ^{
         adViewBottomConstraint.constant = [bottomLayoutGuide length];

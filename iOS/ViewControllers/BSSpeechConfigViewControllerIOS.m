@@ -173,13 +173,13 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    BSDebugLog(@"animated: %d",animated);
+    DDLogDebug(@"animated: %d",animated);
     NSIndexPath* editingIndexPath = self.editingIndexPath;
     if (editingIndexPath) {
         [self.tableView reloadRowsAtIndexPaths:@[editingIndexPath] withRowAnimation:UITableViewRowAnimationNone];
         self.editingIndexPath = nil;
     }
-    BSDebugLog(@"object context: %@",self.speechConfigLogic.managedObjectContext);
+    DDLogDebug(@"object context: %@",self.speechConfigLogic.managedObjectContext);
 }
 
 -(void)encodeRestorableStateWithCoder:(NSCoder *)coder
@@ -239,7 +239,7 @@
         NSArray* speechTypes = self.speechTypes;
         if (row < speechTypes.count) {
             BSSpeechType* model = speechTypes[row];
-            BSDebugLog(@"selected: %@",model);
+            DDLogDebug(@"selected: %@",model);
         }
 #endif
         [tableView deselectRowAtIndexPath:indexPath animated:YES];

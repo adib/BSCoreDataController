@@ -315,7 +315,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 -(void)setOratorName:(NSString *)oratorName addressBookRecordID:(id)recordID
 {
-    BSDebugLog(@"orator name: %@ address book ID: %@",oratorName,recordID);
+    DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,recordID);
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     BSSpeechTimerMemento* memento = self.memento;
@@ -329,7 +329,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 #endif
         
         if (person) {
-            BSDebugLog(@"orator record: %@",person);
+            DDLogDebug(@"orator record: %@",person);
             // we're selecting a phonebook record.
             
 #if TARGET_OS_IPHONE
@@ -348,7 +348,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
                     [emailAddresses addObject:CFBridgingRelease(ABMultiValueCopyValueAtIndex(personEmailAddresses, i))];
                 }
 #endif
-                BSDebugLog(@"emailAddresses: %@",emailAddresses);
+                DDLogDebug(@"emailAddresses: %@",emailAddresses);
                 speechLog.oratorEmailAddresses = emailAddresses;
                 memento.lastOratorEmailAddresses = emailAddresses;
                 
@@ -373,7 +373,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
     
     if (memento.speechType == nil) {
         // TODO: select speech type.
-        BSDebugLog(@"Selecting speech type");
+        DDLogDebug(@"Selecting speech type");
         return NO;
     }
     switch (self.speechLog.timerState) {
@@ -469,7 +469,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 -(void) applicationDidEnterBackground:(NSNotification*) notification
 {
-    BSDebugLog(@"Enter background");
+    DDLogDebug(@"Enter background");
     BSSpeechTimerModel* model = self.currentTimerModel;
     if (model.timerState == BSSpeechTimerStateRunning) {
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
@@ -501,7 +501,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
             self.timeNotificationsScheduled = YES;
         };
         if (!self.timeNotificationsScheduled) {
-            BSDebugLog(@"Scheduling timer notification.");
+            DDLogDebug(@"Scheduling timer notification.");
             NSDate* greenTime = [model nextGreenTime];
             if (greenTime) {
                 scheduleLocalNotification(greenTime,NSLocalizedString(@"Green time elapsed", @"Speech time flag notification"));
@@ -539,7 +539,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 -(void) applicationWillEnterForeground:(NSNotification*) notification
 {
-    BSDebugLog(@"Enter foreground");
+    DDLogDebug(@"Enter foreground");
     [self clearTimerNotifications];
 }
 
@@ -709,7 +709,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
         }
         return speechLog;
     } else {
-        BSDebugLog(@"Empty object context");
+        DDLogDebug(@"Empty object context");
     }
     return nil;
 }

@@ -18,7 +18,7 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    BSDebugLog(@"View appear animated: %d",animated);
+    DDLogDebug(@"View appear animated: %d",animated);
     // the iPad versions doesn't show ads since it is not tab bar based.
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }

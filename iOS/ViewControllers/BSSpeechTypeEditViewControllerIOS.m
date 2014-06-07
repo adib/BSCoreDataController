@@ -106,7 +106,7 @@ enum BSSpeechTypeEditViewTag {
     [self indexPathForContentIndexPath:[NSIndexPath indexPathForRow:BSSpeechTypeEditSpeechTimingOvertimeBlink inSection:BSSpeechTypeEditSectionSpeechTimingOvertime]],
     [self indexPathForContentIndexPath:[NSIndexPath indexPathForRow:BSSpeechTypeEditSpeechTimingOvertimeStop inSection:BSSpeechTypeEditSectionSpeechTimingOvertime]]
                                   ];
-    BSDebugLog(@"reloadIndexPaths: %@",reloadIndexPaths);
+    DDLogDebug(@"reloadIndexPaths: %@",reloadIndexPaths);
     [self.tableView reloadRowsAtIndexPaths:reloadIndexPaths withRowAnimation:UITableViewRowAnimationNone];
 }
 
@@ -373,7 +373,7 @@ enum BSSpeechTypeEditViewTag {
 
 - (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSDebugLog(@"indexPath: %@",indexPath);
+    DDLogDebug(@"indexPath: %@",indexPath);
     NSIndexPath* selectIndexPath = indexPath;
     NSArray* reloadIndexPaths = nil;
     switch (indexPath.section) {
@@ -415,20 +415,20 @@ enum BSSpeechTypeEditViewTag {
 
 - (NSIndexPath *)tableView:(UITableView *)tableView willDeselectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSDebugLog(@"indexPath: %@",indexPath);
+    DDLogDebug(@"indexPath: %@",indexPath);
     return indexPath;
 }
 
 
 - (void)tableView:(UITableView *)tableView didDeselectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSDebugLog(@"indexPath: %@",indexPath);
+    DDLogDebug(@"indexPath: %@",indexPath);
 }
 
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    BSDebugLog(@"indexPath: %@",indexPath);
+    DDLogDebug(@"indexPath: %@",indexPath);
     if (self.timerPickerCellIndexPath && [indexPath isEqual:self.timerPickerCellIndexPath]) {
         [tableView scrollToNearestSelectedRowAtScrollPosition:UITableViewScrollPositionNone animated:YES];
     }
@@ -477,7 +477,7 @@ enum BSSpeechTypeEditViewTag {
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
     if (textField.tag == BSSpeechTypeEditViewTagSpeechTypeTextField) {
-        BSDebugLog(@"End editing of speech type");
+        DDLogDebug(@"End editing of speech type");
         self.speechType.speechTypeName = textField.text;
         self.dirty = YES;
     }

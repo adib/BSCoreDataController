@@ -86,7 +86,7 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 	NSDictionary* const infoDictionary = [mainBundle infoDictionary];
 	NSString* const appName = [infoDictionary objectForKey:@"CFBundleName"];
 	if (!appName) {
-		BSErrorLog(@"No application bundle");
+		DDLogCError(@"No application bundle");
 		return nil;
 	}
 	NSFileManager* const fileManager = [NSFileManager defaultManager];
@@ -112,13 +112,13 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 				break;
 			}
 			if (lastError) {
-				BSErrorLog(@"Error creating folder \"%@\" %@",supportFolder,lastError);
+				DDLogCError(@"Error creating folder \"%@\" %@",supportFolder,lastError);
 			}
 		}
 	}
 	
 	if (!applicationSupportFolderName) {
-		BSErrorLog(@"Could not find application support folder: %@",supportFolder);
+		DDLogCError(@"Could not find application support folder: %@",supportFolder);
 		if (errorReturn) {
 			NSMutableDictionary* userInfo = [NSMutableDictionary dictionaryWithCapacity:7];
 			[userInfo setObject:[NSString localizedStringWithFormat:@"Could not find application support folder."] forKey:NSLocalizedDescriptionKey];
@@ -176,7 +176,7 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 - (void) errorModalAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo
 {
-    BSDebugLog(@"Error modal alert did end");
+    DDLogDebug(@"Error modal alert did end");
 }
 
 

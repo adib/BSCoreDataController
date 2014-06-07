@@ -177,7 +177,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 -(void) handleShouldSave:(NSNotification*) notification
 {
     [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
-        BSDebugLog(@"Autosave success: %@",@(success));
+        DDLogDebug(@"Autosave success: %@",@(success));
     }];
 }
 
@@ -405,7 +405,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         } else {
             dataOpenTryCount--;
             if (dataOpenTryCount > 0) {
-                BSDebugLog(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
+                DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
                 [Flurry logEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
@@ -432,7 +432,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [self setupUserInterface];
     
 #ifdef BETA_VERSION
-    BSDebugLog(@"Not showing advertisement for beta version");
+    DDLogDebug(@"Not showing advertisement for beta version");
     return NO;
 #endif
 
@@ -545,7 +545,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 - (UIViewController *)application:(UIApplication *)application viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
 {
-    BSDebugLog(@"restorationIdentifierPath: %@",identifierComponents);
+    DDLogDebug(@"restorationIdentifierPath: %@",identifierComponents);
     
     NSString* restorationIdentifier = [identifierComponents lastObject];
     if ([BSSpeechTimerViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {

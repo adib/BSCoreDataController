@@ -156,7 +156,7 @@
             NSURL* saveURL = savePanel.URL;
             [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
                 if (errorOrNil) {
-                    BSErrorLog(@"Error generating report: %@",errorOrNil);
+                    DDLogWarn(@"Error generating report: %@",errorOrNil);
                     NSAlert* alert = [NSAlert alertWithError:errorOrNil];
                     [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
                         cleanup();

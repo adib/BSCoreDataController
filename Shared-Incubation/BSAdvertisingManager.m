@@ -136,7 +136,7 @@
 
 - (void)bannerViewDidLoadAd:(ADBannerView *)banner
 {
-    BSDebugLog(@"ad loaded: %@",banner);
+    DDLogDebug(@"ad loaded: %@",banner);
     _iAdReady = YES;
     if (_isAdvertising) {
         UIView* curView = self.currentBannerView;
@@ -149,7 +149,7 @@
 
 - (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error
 {
-    BSDebugLog(@"failed to receive ad: %@",error);
+    DDLogDebug(@"failed to receive ad: %@",error);
     _iAdReady = NO;
     
     // switch to another advertisement provider if there's any

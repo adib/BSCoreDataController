@@ -49,15 +49,15 @@
     CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
     
     void (^performLookup)() = ^{
-        BSDebugLog(@"Searching for: %@",searchString);
+        DDLogDebug(@"Searching for: %@",searchString);
         
         if (addressBookError) {
-            BSDebugLog(@"Address book error: %@",(__bridge id) addressBookError);
+            DDLogDebug(@"Address book error: %@",(__bridge id) addressBookError);
         }
         if (addressBook) {
             [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
                 NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook, (__bridge  CFStringRef)searchString));
-                BSDebugLog(@"Searched for: '%@' found %d records",searchString,(int) people.count);
+                DDLogDebug(@"Searched for: '%@' found %d records",searchString,(int) people.count);
                 
                 [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                     if (people.count > 0) {
@@ -75,7 +75,7 @@
         self.requestingAddressBookAuth = YES;
         ABAddressBookRequestAccessWithCompletion(addressBook,^(bool granted,CFErrorRef addressBookError) {
             if (addressBookError) {
-                BSErrorLog(@"error requesting address book: %@",(__bridge id)addressBookError);
+                DDLogWarn(@"error requesting address book: %@",(__bridge id)addressBookError);
             }
             if (granted) {
                 [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -257,7 +257,7 @@
     }
 
     [self updateSpeechTypePickerSelectionAnimated:animated];
-    BSDebugLog(@"object context: %@",self.speechTimerLogic.managedObjectContext);
+    DDLogDebug(@"object context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 -(void)viewWillDisappear:(BOOL)animated

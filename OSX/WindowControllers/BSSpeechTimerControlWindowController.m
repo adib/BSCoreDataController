@@ -105,14 +105,14 @@
 
 -(void) loadSpeechTypesSelection
 {
-    BSDebugLog(@"load speech types");
+    DDLogDebug(@"load speech types");
     if (_speechTypesForSelection) {
         return;
     }
     
     NSManagedObjectContext* objectContext = [self managedObjectContext];
     if (!objectContext) {
-        BSDebugLog(@"Nil object context");
+        DDLogDebug(@"Nil object context");
         return;
     }
 
@@ -785,7 +785,7 @@
 
 - (void)controlTextDidChange:(NSNotification *)aNotification
 {
-    BSDebugLog(@"%@",aNotification);
+    DDLogDebug(@"%@",aNotification);
 }
 
 
@@ -805,7 +805,7 @@
 
 - (BOOL)control:(NSControl *)control textView:(NSTextView *)textView doCommandBySelector:(SEL)command
 {
-    BSDebugLog(@"control: %@ command: %@",control,NSStringFromSelector(command));
+    DDLogDebug(@"control: %@ command: %@",control,NSStringFromSelector(command));
     return NO;
 }
 
@@ -813,7 +813,7 @@
 - (NSArray *)control:(NSControl *)control textView:(NSTextView *)textView completions:(NSArray *)words forPartialWordRange:(NSRange)charRange indexOfSelectedItem:(NSInteger *)index
 {
     if (control == self.oratorNameTextField) {
-        BSDebugLog(@"words: %@",words);
+        DDLogDebug(@"words: %@",words);
         if (index) {
             *index = -1;
         }
@@ -844,20 +844,20 @@
 
 -(void) greenButtonPressed:(id) sender
 {
-    BSDebugLog(@"Green button: %@",sender);
+    DDLogDebug(@"Green button: %@",sender);
     [self ensureSelectedSpeechType];
     if (![self.speechTimerLogic greenButtonPressed:sender]) {
-        BSDebugLog(@"Speech Type Unselected");
+        DDLogDebug(@"Speech Type Unselected");
     }
 }
 
 
 -(void) redButtonPressed:(id) sender
 {
-    BSDebugLog(@"Red Button: %@",sender);
+    DDLogDebug(@"Red Button: %@",sender);
     [self ensureSelectedSpeechType];
     if (![self.speechTimerLogic redButtonPressed:sender]) {
-        BSDebugLog(@"Speech Type Unselected");
+        DDLogDebug(@"Speech Type Unselected");
     }
 }
 

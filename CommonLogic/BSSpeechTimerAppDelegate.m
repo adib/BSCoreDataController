@@ -7,17 +7,23 @@
 //
 
 #import <Crashlytics/Crashlytics.h>
+#import <DDFileLogger.h>
+#import <DDTTYLogger.h>
 
 #import "BSSpeechTimerAppDelegate.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
+#import "BSLineNumberLogFormatter.h"
+#import "BSCrashLyticsLogger.h"
 
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
 
 @end
 
-@implementation BSSpeechTimerAppDelegate
+@implementation BSSpeechTimerAppDelegate {
+    DDFileLogger* _fileLogger;
+}
 
 -(void) setupRetentionNotification
 {
@@ -97,6 +103,20 @@
 -(void)applicationWillFinishLaunching
 {
     srandomdev();
+    
+    DDFileLogger* fileLogger = [[DDFileLogger alloc] init];
+    fileLogger.rollingFrequency = 60 * 60 * 24; // 24 hour rolling
+    fileLogger.logFileManager.maximumNumberOfLogFiles = 7;
+    [fileLogger setLogFormatter:[BSLineNumberLogFormatter new]];
+    [DDLog addLogger:fileLogger];
+    _fileLogger = fileLogger;
+    
+#ifndef NDEBUG
+    DDTTYLogger* ttyLogger = [DDTTYLogger sharedInstance];
+    [ttyLogger setLogFormatter:[BSLineNumberLogFormatter new]];
+    [DDLog addLogger:ttyLogger];
+#endif
+
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
 
@@ -109,6 +129,10 @@
 -(void) applicationDidFinishLaunching
 {
     [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
+    
+    BSCrashLyticsLogger* clsLogger = [BSCrashLyticsLogger new];
+    [clsLogger setLogFormatter:[BSLineNumberLogFormatter new]];
+    [DDLog addLogger:clsLogger];
 }
 
 

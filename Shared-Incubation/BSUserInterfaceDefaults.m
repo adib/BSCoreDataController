@@ -64,7 +64,7 @@
                 if (value) {
                     parameterValues[key] = value;
                 } else {
-                    BSDebugLog(@"Unable to create color object for key %@ value %@",key,value);
+                    DDLogDebug(@"Unable to create color object for key %@ value %@",key,value);
                 }
             }
         } else if([key hasSuffix:@"Rect"] && [value isKindOfClass:[NSString class]]) {

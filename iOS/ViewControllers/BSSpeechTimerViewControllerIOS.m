@@ -531,7 +531,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
     
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
-    BSDebugLog(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
+    DDLogDebug(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 
@@ -633,7 +633,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)applicationFinishedRestoringState
 {
     [super applicationFinishedRestoringState];
-    BSDebugLog(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
+    DDLogDebug(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 
@@ -1065,7 +1065,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) selectSpeechTypeDone:(id) sender
 {
-    BSDebugLog(@"sender: %@",sender);
+    DDLogDebug(@"sender: %@",sender);
     // TODO: get data from speechTypeSelectionViewController
     [self dismissViewControllerAnimated:YES completion:^{
         [self updateSpeechTypeSelection];

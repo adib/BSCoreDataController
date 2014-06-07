@@ -79,7 +79,7 @@ NSString* const BSSpeechTypeModifiedNotification = @"BSSpeechTypeModifiedNotific
 +(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext
 {
     if (!objectContext) {
-        BSDebugLog(@"Nil object context");
+        DDLogDebug(@"Nil object context");
         return nil;
     }
     NSFetchRequest* fetch = [NSFetchRequest new];

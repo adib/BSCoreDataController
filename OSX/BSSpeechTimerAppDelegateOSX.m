@@ -130,7 +130,7 @@ enum {
 -(void) handleShouldSave:(NSNotification*) notification
 {
     [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
-        BSDebugLog(@"Autosave success: %@",@(success));
+        DDLogDebug(@"Autosave success: %@",@(success));
     }];
 }
 
@@ -188,7 +188,7 @@ enum {
     int __block dataOpenTryCount = 3;
     void __block (^dataControllerOpenCompletionBlock)(BOOL) = nil;
     void (^dataControllerOpenCompletionHandler)(BOOL) = ^(BOOL success) {
-        BSDebugLog(@"Open success: %@",@(success));
+        DDLogDebug(@"Open success: %@",@(success));
         if(success) {
             dataControllerOpenCompletionBlock  = nil;
             [ctrl.speechConfigLogic setupSpeechTypes];
@@ -202,7 +202,7 @@ enum {
         } else {
             dataOpenTryCount--;
             if (dataOpenTryCount > 0) {
-                BSDebugLog(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
+                DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
                 [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconDataOpenFailOnLaunch content:nil term:nil];
@@ -273,7 +273,7 @@ enum {
 
 - (BOOL)applicationShouldHandleReopen:(NSApplication *)theApplication hasVisibleWindows:(BOOL)flag
 {
-    BSDebugLog(@"handling reopen, visible windows: %@",@(flag));
+    DDLogDebug(@"handling reopen, visible windows: %@",@(flag));
     if (flag) {
         return YES;
     }
@@ -418,7 +418,7 @@ enum {
         NSError* setupError = nil;
         _applicationSupportFolderName = BSSetupApplicationSupportFolder(&setupError);
         if (setupError) {
-            BSErrorLog(@"Error creating application support folder: %@",setupError);
+            DDLogWarn(@"Error creating application support folder: %@",setupError);
         }
 	}
 	return _applicationSupportFolderName;
@@ -462,7 +462,7 @@ enum {
 
 -(IBAction) flagButtonPressed:(id) sender
 {
-    BSDebugLog(@"Flag button: %@",sender);
+    DDLogDebug(@"Flag button: %@",sender);
     BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
     if (!timerLogic) {
         return;
@@ -485,7 +485,7 @@ enum {
 {
     BSSpeechHistoryLogic* speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
     if (!speechHistoryLogic) {
-        BSDebugLog(@"Empty speech history logic.");
+        DDLogDebug(@"Empty speech history logic.");
         return;
     }
 
@@ -501,7 +501,7 @@ enum {
     };
     [speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
         if (errorOrNil) {
-            BSErrorLog(@"Error generating report: %@",errorOrNil);
+            DDLogWarn(@"Error generating report: %@",errorOrNil);
             NSAlert* alert = [NSAlert alertWithError:errorOrNil];
             
             NSWindow* window = nil;

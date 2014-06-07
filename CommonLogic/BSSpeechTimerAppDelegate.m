@@ -177,19 +177,65 @@
 #endif
 }
 
+
 -(IBAction) showAppFeedbackScreen:(id)sender
 {
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSString* appVersion = infoDictionary[@"CFBundleShortVersionString"];
     NSString* appBuild = infoDictionary[@"CFBundleVersion"];
     NSString* subject = [NSString stringWithFormat:NSLocalizedString(@"Feedback: %@ %@ (%@)",@"Feedback Subject"),[self appDisplayName],appVersion,appBuild];
-    NSString* email = @"support@basil-salad.com";
-    NSString* urlString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",email,[subject stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-    NSURL* mailURL = [NSURL URLWithString:urlString];
+    NSString* defaultRecipient = @"support@basil-salad.com";
+    
 #if TARGET_OS_IPHONE
     [[UIApplication sharedApplication] openURL:mailURL];
 #else
-    [[NSWorkspace sharedWorkspace] openURL:mailURL];
+    BOOL archiveTaskLaunched = NO;
+    if ([NSSharingService instancesRespondToSelector:@selector(recipients)]) {
+        // 10.9 only, allows to specify recipients
+        NSString* logsDirectory = [_fileLogger.logFileManager logsDirectory];
+        DDLogDebug(@"Sharing on 10.9");
+        if(logsDirectory) {
+            NSFileManager* fileManager = [NSFileManager defaultManager];
+            NSString* tempDir = [NSTemporaryDirectory() stringByAppendingPathComponent:[[NSUUID UUID] UUIDString]];
+            [fileManager createDirectoryAtPath:tempDir withIntermediateDirectories:YES attributes:nil error:nil];
+            NSString* logArchiveFile = [tempDir stringByAppendingPathComponent:@"logs.tar.bz2"];
+            NSTask* task = [NSTask new];
+            task.launchPath = @"/usr/bin/tar";
+            task.currentDirectoryPath = logsDirectory;
+            task.arguments = @[@"-cjf",logArchiveFile,@"."];
+            NSArray* programArguments = nil;
+            @try {
+                [task launch];
+                archiveTaskLaunched = YES;
+            }
+            @catch (NSException * e) {
+                DDLogError(@"Failed launching %@ arguments: %@ exception is: %@ ",task.launchPath,programArguments,e);
+            }
+            @finally {
+                // nothing yet
+            }
+            dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
+                NSBundle* bundle = [NSBundle mainBundle];
+                NSURL* templateResource = [bundle URLForResource:@"feedback-template" withExtension:@"txt"];
+                NSString* mailBody = [NSString stringWithContentsOfURL:templateResource encoding:NSUTF8StringEncoding error:nil];
+                
+                [task waitUntilExit];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];
+                    mailShare.subject = subject;
+                    mailShare.recipients = @[defaultRecipient];
+                    [mailShare performWithItems:@[mailBody,[NSURL fileURLWithPath:logArchiveFile]]];
+                });
+            });
+        }
+    }
+    
+    // if 'tar' failed to launch or not on 10.9
+    if (!archiveTaskLaunched) {
+        NSString* urlString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+        NSURL* mailURL = [NSURL URLWithString:urlString];
+        [[NSWorkspace sharedWorkspace] openURL:mailURL];
+    }
 #endif
 }
 

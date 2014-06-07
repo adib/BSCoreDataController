@@ -1,0 +1,41 @@
+
+Title
+
+ Enter a brief and clear title that expresses the problem.
+ 
+
+Description
+
+ Provide a descriptive summary of the issue.
+
+
+Steps to reproduce
+
+ 1. Describe any setup or pre-work.
+ 2. Detail the exact steps taken to reproduce the problem.
+ 3. Number each step.
+
+
+Expected results
+
+ Describe what you expected to happen after completing the steps above.
+
+
+Actual Results
+ 
+ Describe what actually happened after completing the steps above.
+
+
+Configuration
+ 
+ Describe the circumstances where this does or does not occur, including hardware and software configuration.
+
+
+Additional Notes
+
+ Provide additional information, such as references to related problems or workarounds.
+
+
+---
+
+The attachment should contain a copy of the application log file – please include this with your feedback e-mail.

@@ -368,6 +368,10 @@
 		C0C84DBE1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
 		C0C84DBF1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
 		C0C84DC01942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
+		C0C84DC21942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
+		C0C84DC31942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
+		C0C84DC41942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
+		C0C84DC51942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
 		C0CB7D8D17C9237A00697001 /* libTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0CB7D8A17C9201700697001 /* libTemplateEngine.a */; };
 		C0D08DB01877E82300EDEAE1 /* BSBannerHostingTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */; };
 		C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
@@ -850,6 +854,7 @@
 		C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLineNumberLogFormatter.m; sourceTree = "<group>"; };
 		C0C84DBB1942B4C300AF4C00 /* BSCrashLyticsLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSCrashLyticsLogger.h; sourceTree = "<group>"; };
 		C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSCrashLyticsLogger.m; sourceTree = "<group>"; };
+		C0C84DC11942B82700AF4C00 /* feedback-template.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "feedback-template.txt"; sourceTree = "<group>"; };
 		C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSBannerHostingTableViewController.h; sourceTree = "<group>"; };
 		C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSBannerHostingTableViewController.m; sourceTree = "<group>"; };
 		C0D36A831893876E00DB4BD6 /* SpeechTimerBeta.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = SpeechTimerBeta.entitlements; sourceTree = SOURCE_ROOT; };
@@ -1258,6 +1263,7 @@
 		C0A677CF177EB0BB00A5AB68 /* CommonResources */ = {
 			isa = PBXGroup;
 			children = (
+				C0C84DC11942B82700AF4C00 /* feedback-template.txt */,
 				C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */,
 				C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */,
 				C0F269CD17B8BADC004AE113 /* mark-yellow.wav */,
@@ -1974,6 +1980,7 @@
 				C0A894AD188D3B9A0082CE08 /* mark-red.wav in Resources */,
 				C0A894AE188D3B9A0082CE08 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0A894AF188D3B9A0082CE08 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
+				C0C84DC51942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0A894B0188D3B9A0082CE08 /* Default.png in Resources */,
 				C0A894B1188D3B9A0082CE08 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C0A894B2188D3B9A0082CE08 /* alarm.aif in Resources */,
@@ -2017,6 +2024,7 @@
 				C0F269D217B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0A677D1177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0A677CE177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
+				C0C84DC21942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
 				C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
@@ -2069,6 +2077,7 @@
 				C00FDDC418E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */,
+				C0C84DC31942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C026975417C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
 				C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0F362131850DD6900AAF19F /* BSResumeButtonTemplate.pdf in Resources */,
@@ -2126,6 +2135,7 @@
 				C00FDDC518E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0DA7DA8188D34A200D6FE40 /* BSRemoveAllTemplate.pdf in Resources */,
 				C0DA7DA9188D34A200D6FE40 /* BSUserInterfaceDefaults.plist in Resources */,
+				C0C84DC41942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0DA7DAA188D34A200D6FE40 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
 				C0DA7DAB188D34A200D6FE40 /* mark-red.wav in Resources */,
 				C0DA7DAC188D34A200D6FE40 /* BSResumeButtonTemplate.pdf in Resources */,

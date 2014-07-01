@@ -187,7 +187,8 @@
     NSString* defaultRecipient = @"support@basil-salad.com";
     
 #if TARGET_OS_IPHONE
-    [[UIApplication sharedApplication] openURL:mailURL];
+    NSString* mailURLString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet alphanumericCharacterSet]]];
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:mailURLString]];
 #else
     BOOL archiveTaskLaunched = NO;
     if ([NSSharingService instancesRespondToSelector:@selector(recipients)]) {

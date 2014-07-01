@@ -407,8 +407,14 @@
 {
     
     UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate settingsViewController]];
-    self.activePopoverController = popover;
+    UIPopoverController* activePopoverController = self.activePopoverController;
+    
+    if (activePopoverController.isPopoverVisible) {
+        [activePopoverController dismissPopoverAnimated:YES];
+    }    
     [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    self.activePopoverController = popover;
+
 }
 
 

@@ -23,7 +23,9 @@
 @end
 
 
-@implementation BSSpeechConfigViewControllerIOS
+@implementation BSSpeechConfigViewControllerIOS {
+    BOOL _tableViewSwipeToDeleteInProgress;
+}
 
 
 -(void) reloadData
@@ -262,7 +264,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    if (tableView.editing) {
+    if (tableView.editing && !_tableViewSwipeToDeleteInProgress) {
         // Return the number of rows in the section.
         return self.speechTypes.count + 1;
     }
@@ -332,10 +334,14 @@
         NSInteger row = [indexPath row];
         if (editingStyle == UITableViewCellEditingStyleDelete) {
             // Delete the row from the data source
+            _tableViewSwipeToDeleteInProgress = YES;
             BSSpeechType* speechType = speechTypes[row];
-            [speechType.managedObjectContext deleteObject:speechType];
             [speechTypes removeObjectAtIndex:row];
             [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
+            _tableViewSwipeToDeleteInProgress = NO;
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [speechType.managedObjectContext deleteObject:speechType];
+            });
         }
         else if (editingStyle == UITableViewCellEditingStyleInsert) {
             [self addSpeechTypeAtRow:row];

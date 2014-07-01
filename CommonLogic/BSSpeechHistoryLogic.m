@@ -162,19 +162,17 @@
 -(void) deleteAllHistoryItems
 {
 #if TARGET_OS_IPHONE
+    NSMutableArray* objectsToRemove = [NSMutableArray arrayWithCapacity:self.dailySpeechHistory.count];
     for (NSArray* buckets in self.dailySpeechHistory) {
         for (NSManagedObject* obj in buckets) {
-            [obj.managedObjectContext deleteObject:obj];
+            [objectsToRemove addObject:obj];
         }
     }
     [self.dailySpeechHistory removeAllObjects];
     [self.historyLabels removeAllObjects];
 #else
     NSManagedObjectContext* objectContext = self.managedObjectContext;
-    NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:objectContext];
-    for (NSManagedObject* obj in items) {
-        [objectContext deleteObject:obj];
-    }
+    NSArray* objectsToRemove = [BSSpeechLog completedItemsInManagedObjectContext:objectContext];
 #endif
     [self clearData];
     
@@ -185,6 +183,10 @@
     [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconClearSpeechHistory content:@"" term:@""];
 #endif
 
+    for (NSManagedObject* obj in objectsToRemove) {
+        NSManagedObjectContext* context = obj.managedObjectContext;
+        [context deleteObject:obj];
+    }
 }
 
 

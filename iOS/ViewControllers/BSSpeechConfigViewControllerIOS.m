@@ -336,8 +336,10 @@
             // Delete the row from the data source
             _tableViewSwipeToDeleteInProgress = YES;
             BSSpeechType* speechType = speechTypes[row];
+            [tableView beginUpdates];
             [speechTypes removeObjectAtIndex:row];
             [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
+            [tableView endUpdates];
             _tableViewSwipeToDeleteInProgress = NO;
             dispatch_async(dispatch_get_main_queue(), ^{
                 [speechType.managedObjectContext deleteObject:speechType];

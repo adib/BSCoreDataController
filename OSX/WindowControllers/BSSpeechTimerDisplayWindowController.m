@@ -362,7 +362,10 @@
 -(void)mouseDown:(NSEvent *)theEvent
 {
     if ([theEvent clickCount] == 2) {
-        [self.window toggleFullScreen:self];
+        NSWindow* window = [self window];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [window toggleFullScreen:self];
+        });
         return;
     }
     [super mouseDown:theEvent];

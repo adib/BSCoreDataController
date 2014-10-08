@@ -7,8 +7,6 @@
 //
 #import <Foundation/Foundation.h>
 #import "FoundationAdditions.h"
-#import "JSONSupport.h"
-#import "ScuttlebuttLicense.h"
 
 #include "../External/AquaticPrime/Source/CoreFoundation/AquaticPrime.c"
 

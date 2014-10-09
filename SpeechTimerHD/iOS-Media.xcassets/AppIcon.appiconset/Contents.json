@@ -35,6 +35,12 @@
       "scale" : "2x"
     },
     {
+      "size" : "60x60",
+      "idiom" : "iphone",
+      "filename" : "Speech Timer 2 iOS Icon 60x60@3x.png",
+      "scale" : "3x"
+    },
+    {
       "size" : "29x29",
       "idiom" : "ipad",
       "filename" : "Speech Timer 2 iOS Icon 29x29-1.png",

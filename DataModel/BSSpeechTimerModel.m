@@ -64,6 +64,29 @@
     });
     return fmt;
 }
+
+#pragma mark Queries
+
++(instancetype) objectWithSpeechTypeName:(NSString*) speechTypeName inManagedObjectContext:(NSManagedObjectContext*) objectContext
+{
+    NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
+    NSEntityDescription *entity = [self entityInManagedObjectContext:objectContext];
+    [fetchRequest setEntity:entity];
+    // Specify criteria for filtering which objects to fetch
+    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"%K == %@",BSSpeechTimerModelAttributes.speechTypeName,speechTypeName];
+    [fetchRequest setPredicate:predicate];
+    [fetchRequest setFetchLimit:1];
+    // Specify how the fetched objects should be sorted
+    
+    NSError *error = nil;
+    NSArray *fetchedObjects = [objectContext executeFetchRequest:fetchRequest error:&error];
+    if (fetchedObjects == nil) {
+        DDLogError(@"Could not run fetch %@ error is %@",predicate,error);
+    }
+    
+    return [fetchedObjects firstObject];
+}
+
 #pragma mark Interface Implementation
 
 

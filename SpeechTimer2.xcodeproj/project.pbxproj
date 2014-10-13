@@ -390,6 +390,8 @@
 		C0D41649182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */; };
+		C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
+		C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
 		C0DA7D50188D34A200D6FE40 /* BSOratorNameTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */; };
 		C0DA7D51188D34A200D6FE40 /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
@@ -861,6 +863,7 @@
 		C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDataController.m; sourceTree = "<group>"; };
 		C0D7DF4C184B35B4004E3D68 /* BSOratorNameTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOratorNameTextView.h; sourceTree = "<group>"; };
 		C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOratorNameTextView.m; sourceTree = "<group>"; };
+		C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = ScreenshotDataPreload.plist; sourceTree = "<group>"; };
 		C0DA7DB7188D34A200D6FE40 /* SpeechTimerBeta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerBeta.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0DA7DB8188D34A200D6FE40 /* SpeechTimerBeta-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SpeechTimerBeta-Info.plist"; path = "/Users/adib/Dropbox/Projects/SpeechTimer2/OSX/SpeechTimerBeta-Info.plist"; sourceTree = "<absolute>"; };
 		C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/usr/lib/libicucore.dylib; sourceTree = DEVELOPER_DIR; };
@@ -1270,6 +1273,7 @@
 				C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */,
 				C0D3EE7A178ADDFD00F591F6 /* Preload.plist */,
 				C027E60918589A3F0073C2B3 /* UserDefaults.plist */,
+				C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */,
 			);
 			path = CommonResources;
 			sourceTree = "<group>";
@@ -1970,6 +1974,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
 				C0A894A0188D3B9A0082CE08 /* BSSpeechTypesTabBarIcon@2x.png in Resources */,
 				C0A894A1188D3B9A0082CE08 /* UserDefaults.plist in Resources */,
 				C0A894A2188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon.png in Resources */,
@@ -2125,6 +2130,7 @@
 				C0DA7D99188D34A200D6FE40 /* MacImages.xcassets in Resources */,
 				C0DA7D9A188D34A200D6FE40 /* BSPauseButtonTemplate.pdf in Resources */,
 				C0DA7D9B188D34A200D6FE40 /* alarm.aif in Resources */,
+				C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
 				C0DA7D9C188D34A200D6FE40 /* HistoryMailTemplate.csv in Resources */,
 				C0DA7D9D188D34A200D6FE40 /* InfoPlist.strings in Resources */,
 				C0DA7D9E188D34A200D6FE40 /* BSStopButtonTemplate.pdf in Resources */,
@@ -2848,7 +2854,7 @@
 				GCC_PREFIX_HEADER = "iOS/SpeechTimerIOS-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
-					BETA_VERSION,
+					"BETA_VERSION=1",
 					"DEBUG=1",
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
@@ -3303,7 +3309,7 @@
 				GCC_PREFIX_HEADER = "OSX/SpeechTimerOSX-Prefix.pch";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
-					BETA_VERSION,
+					"BETA_VERSION=1",
 					"DEBUG=1",
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;

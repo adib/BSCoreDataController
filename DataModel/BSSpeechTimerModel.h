@@ -63,6 +63,8 @@ typedef enum  {
 -(NSDate*) nextStopTime;
 
 
++(instancetype) objectWithSpeechTypeName:(NSString*) speechTypeName inManagedObjectContext:(NSManagedObjectContext*) objectContext;
+
 
 @end
 

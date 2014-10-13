@@ -16,7 +16,8 @@
 #import "BSSpeechHistoryLogic.h"
 #import "SpeechTimerConstants.h"
 #import "BSSpeechHistoryReport.h"
-
+#import "BSUserInterfaceDefaults.h"
+#import "BSSpeechType.h"
 #import "MGTemplateEngine.h"
 
 @interface BSSpeechHistoryLogic ()
@@ -54,8 +55,45 @@
     if (!objectContext) {
         return _loaded;
     }
-    
     NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:objectContext];
+#if BETA_VERSION
+    BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
+    if ([defaults[@"poseForScreenshot"] boolValue]) {
+        [speechLog enumerateObjectsUsingBlock:^(BSSpeechLog* log, NSUInteger idx, BOOL *stop) {
+            [objectContext deleteObject:log];
+        }];
+        NSMutableArray* speechLogPreloaded = [NSMutableArray new];
+        NSBundle* mainBundle = [NSBundle mainBundle];
+        NSURL* setupFile = [mainBundle URLForResource:@"ScreenshotDataPreload" withExtension:@"plist"];
+        NSDictionary* preloadDict = [NSDictionary dictionaryWithContentsOfURL:setupFile];
+        NSArray* preloadList = [preloadDict objectForKey:@"preload"];
+        
+        NSTimeInterval __block startTime = [NSDate timeIntervalSinceReferenceDate];
+        [preloadList enumerateObjectsUsingBlock:^(NSDictionary* dict, NSUInteger idx, BOOL *stop) {
+            if([@"BSSpeechLog" isEqual:dict[@"className"]]) {
+                NSArray* items = dict[@"items"];
+                [items enumerateObjectsUsingBlock:^(NSDictionary* entry, NSUInteger idx, BOOL *stop) {
+                    NSString* speechTypeName = entry[@"speechTypeName"];
+                    BSSpeechLog* log = [BSSpeechLog insertInManagedObjectContext:objectContext];
+                    BSSpeechType* speechType = [BSSpeechType objectWithSpeechTypeName:speechTypeName inManagedObjectContext:objectContext];
+                    [log setTimeMarkFromSpeechTimerModel:speechType];
+
+                    log.oratorName = entry[@"oratorName"];
+                    log.startTime = [NSDate dateWithTimeIntervalSinceReferenceDate:startTime];
+                    startTime += [entry[@"elapsedTime"] doubleValue];
+                    log.stopTime = [NSDate dateWithTimeIntervalSinceReferenceDate:startTime];
+                    log.completed = NSBOOL(YES);
+                    
+                    startTime += 10 * 60;
+                    [speechLogPreloaded addObject:log];
+                }];
+                *stop = YES;
+            }
+        }];
+        speechLog = speechLogPreloaded;
+    }
+#endif
+    
     if (speechLog.count > 0) {
         for (BSSpeechTimerModel* model in speechLog) {
             [self addSpeechTimer:model];

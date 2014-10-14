@@ -17,6 +17,38 @@
 					<key>elapsedTime</key>
 					<integer>140</integer>
 				</dict>
+				<dict>
+					<key>speechTypeName</key>
+					<string>Table Topic</string>
+					<key>oratorName</key>
+					<string>Naomi Wildman</string>
+					<key>elapsedTime</key>
+					<integer>72</integer>
+				</dict>
+				<dict>
+					<key>speechTypeName</key>
+					<string>Ice Breaker</string>
+					<key>oratorName</key>
+					<string>Cameron Phillips</string>
+					<key>elapsedTime</key>
+					<integer>268</integer>
+				</dict>
+				<dict>
+					<key>speechTypeName</key>
+					<string>Project</string>
+					<key>oratorName</key>
+					<string>Sarah Connor</string>
+					<key>elapsedTime</key>
+					<integer>381</integer>
+				</dict>
+				<dict>
+					<key>speechTypeName</key>
+					<string>Evaluation</string>
+					<key>oratorName</key>
+					<string>John Henry</string>
+					<key>elapsedTime</key>
+					<integer>196</integer>
+				</dict>
 			</array>
 		</dict>
 	</array>

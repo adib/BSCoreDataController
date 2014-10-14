@@ -19,7 +19,7 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewControllerIOS.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
-#import "BSSpeechTypeSelectionViewControllerIOS.h"
+#import "BSSpeechTypeSelectionViewControllerIOS_Phone.h"
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
 #import "UIExtras.h"
@@ -179,7 +179,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController
 {
     BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl;
+    UIUserInterfaceIdiom idiom = [[UIDevice currentDevice] userInterfaceIdiom];
+    if (idiom == UIUserInterfaceIdiomPhone) {
+        selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS_Phone new];
+    } else {
+        selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
+    }
     selectionCtrl.speechTimerLogic = self.speechTimerLogic;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
     selectionCtrl.selectedSpeechType = timerLogic.speechType;

@@ -15,6 +15,13 @@
 
 @implementation BSSpeechConfigViewController_Phone
 
+-(void)viewDidLoad
+{
+    [super viewDidLoad];
+    
+
+}
+
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
@@ -22,6 +29,5 @@
     // the iPad versions doesn't show ads since it is not tab bar based.
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
-
 
 @end

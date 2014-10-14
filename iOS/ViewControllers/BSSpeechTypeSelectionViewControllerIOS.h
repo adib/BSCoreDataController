@@ -27,4 +27,7 @@
 @property (nonatomic,readonly) BOOL selectedSpeechTypeChanged;
 @property (nonatomic,readonly) BOOL selectedOratorNameChanged;
 
+
+@property (weak, nonatomic) UIPickerView *speechTypePicker;
+
 @end

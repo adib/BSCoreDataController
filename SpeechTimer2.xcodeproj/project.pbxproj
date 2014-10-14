@@ -142,6 +142,8 @@
 		C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */ = {isa = PBXBuildFile; fileRef = C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */; };
 		C07285D519EC068E008D31A8 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C011F6B219E56F7A00E03C7C /* Crashlytics.framework */; };
+		C075E41619ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C075E41519ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m */; };
+		C075E41719ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C075E41519ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m */; };
 		C078656F17973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657017973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
 		C078657117973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */; };
@@ -711,6 +713,8 @@
 		C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreKitExtras.m; sourceTree = "<group>"; };
 		C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayGrabHandleView.h; sourceTree = "<group>"; };
 		C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOverlayGrabHandleView.m; sourceTree = "<group>"; };
+		C075E41419ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeSelectionViewControllerIOS_Phone.h; sourceTree = "<group>"; };
+		C075E41519ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeSelectionViewControllerIOS_Phone.m; sourceTree = "<group>"; };
 		C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic.h; sourceTree = "<group>"; };
 		C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryLogic.m; sourceTree = "<group>"; };
 		C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigLogic.h; sourceTree = "<group>"; };
@@ -1468,6 +1472,8 @@
 				C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */,
 				C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */,
 				C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */,
+				C075E41419ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.h */,
+				C075E41519ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -2447,6 +2453,7 @@
 				C0A89463188D3B9A0082CE08 /* BSSpeechTimerViewController_Ext.m in Sources */,
 				C0A89464188D3B9A0082CE08 /* BSSpeechLogMemo.m in Sources */,
 				C0A89465188D3B9A0082CE08 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
+				C075E41719ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m in Sources */,
 				C0A89466188D3B9A0082CE08 /* _BSManagedObject.m in Sources */,
 				C0A89467188D3B9A0082CE08 /* BSOverlayGrabHandleView.m in Sources */,
 				C0A89469188D3B9A0082CE08 /* BSTimeIntervalFormatter.m in Sources */,
@@ -2527,6 +2534,7 @@
 				C0FB68B3177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m in Sources */,
 				C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */,
 				C0FE9C591788055300834A15 /* BSSpeechLogMemo.m in Sources */,
+				C075E41619ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m in Sources */,
 				C0C631161789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
 				C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */,

@@ -18,14 +18,14 @@
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 
 @interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate,UITextFieldDelegate>
-@property (weak, nonatomic) UIPickerView *speechTypePicker;
-@property (weak, nonatomic) UITableView *oratorNameSelectionTableView;
-@property (weak, nonatomic) UITextField* oratorNameTextField;
 
 @property (nonatomic,readonly) NSArray* speechTypeList;
-@property (nonatomic,strong) NSArray* oratorNameLookup;
 @property (nonatomic) ABAddressBookRef addressBook;
+@property (weak, nonatomic) UITextField* oratorNameTextField;
 
+@property (weak, nonatomic) UITableView *oratorNameSelectionTableView;
+
+@property (nonatomic,strong) NSArray* oratorNameLookup;
 
 @property (nonatomic) BOOL requestingAddressBookAuth;
 

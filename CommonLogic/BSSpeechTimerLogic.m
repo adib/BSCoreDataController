@@ -384,7 +384,12 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
             memento.lastTimeMark = BSSpeechTimeMarkNone;
             // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
+        {
+            NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];            
+            NSMutableDictionary* eventParams = [NSMutableDictionary new];
+            eventParams[BSAnalyticsParameterTimeLightEnabled] = NSBOOL([userDefaults boolForKey:BSAudioLightEnabledPrefKey]);
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:eventParams timed:YES];
+        }
 #else
             [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-start"];
 #endif

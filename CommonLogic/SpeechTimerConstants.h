@@ -58,6 +58,8 @@ extern NSString* const BSAnalyticsParameterFeatureValidated;
 extern NSString* const BSAnalyticsParameterSpeechTypeEditMode;
 extern NSString* const BSAnalyticsParameterProductIDKey;
 
+extern NSString* const BSAnalyticsParameterTimeLightEnabled;
+
 
 #if !TARGET_OS_IPHONE
 

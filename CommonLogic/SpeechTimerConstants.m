@@ -65,6 +65,8 @@ NSString* const BSAnalyticsParameterFeatureValidated = @"Feature validated";
 NSString* const BSAnalyticsParameterSpeechTypeEditMode = @"Edit Mode";
 NSString* const BSAnalyticsParameterProductIDKey = @"Product ID";
 
+NSString* const BSAnalyticsParameterTimeLightEnabled = @"Time-a-light enabled";
+
 
 // TODO: update this URL to Speech Timer Free and change for the mac version
 #if TARGET_OS_IPHONE

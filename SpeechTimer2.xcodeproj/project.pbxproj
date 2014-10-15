@@ -1865,6 +1865,9 @@
 				LastUpgradeCheck = 0510;
 				ORGANIZATIONNAME = "Basil Salad Software";
 				TargetAttributes = {
+					C0A89441188D3B9A0082CE08 = {
+						DevelopmentTeam = F3VP86DSRS;
+					};
 					C0B903C81773349C002694E4 = {
 						DevelopmentTeam = F3VP86DSRS;
 						SystemCapabilities = {
@@ -2948,7 +2951,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 33;
 				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
 				HEADER_SEARCH_PATHS = "$(inherited)";
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
@@ -2963,7 +2966,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 32;
+				CURRENT_PROJECT_VERSION = 33;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					NS_BLOCK_ASSERTIONS,
 					NDEBUG,

@@ -66,5 +66,8 @@
 
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
+@property (nonatomic,strong) NSLayoutConstraint* topLayoutConstraint;
+
+-(CGFloat) initialTopLayoutConstraintHeight;
 
 @end

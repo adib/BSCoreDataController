@@ -56,6 +56,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 @implementation BSSpeechTimerViewControllerIOS {
     BOOL _overlayViewTriggeredByMotion;
+    BOOL _rotateInProgress;
+    CGRect _lastStatusBarFrame;
 }
 
 -(void) showSelectSpeechTypeAlert
@@ -173,6 +175,41 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 
 
+-(void) handleStatusBarFrameChanged:(CGRect) statusBarFrame animated:(BOOL) animated
+{
+    NSLayoutConstraint* topLayoutConstraint = self.topLayoutConstraint;
+    UIView* view = self.containerView;
+    UIWindow* window = [view window];
+    if ([window screen] != [UIScreen mainScreen]) {
+        // only the main screen has status bars
+        return;
+    }
+    
+    statusBarFrame = [window convertRect:statusBarFrame fromWindow:nil];
+    statusBarFrame = [view convertRect:statusBarFrame fromView:nil];
+    
+    CGFloat statusBarHeight = statusBarFrame.size.height;
+    if (statusBarHeight != topLayoutConstraint.constant) {
+        void (^updateBlock)() = ^{
+            topLayoutConstraint.constant = statusBarHeight;
+            [view setNeedsLayout];
+        };
+        
+        if (animated) {
+            BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+            [UIView animateWithDuration:[params[@"statusBarAnimationInterval"] doubleValue] animations:updateBlock completion:nil];
+        } else {
+            updateBlock();
+        }
+    }
+}
+
+-(CGFloat) initialTopLayoutConstraintHeight
+{
+    UIApplication* application = [UIApplication sharedApplication];
+    CGRect statusBarFrame = [application statusBarFrame];
+    return statusBarFrame.size.height;
+}
 
 #pragma mark Factories
 
@@ -218,6 +255,16 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 
 #pragma mark Notification Handlers
+
+-(void) applicationWillChangeStatusBarFrame:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    if (!_rotateInProgress) {
+        NSValue* statusBarFrameValue = userInfo[UIApplicationStatusBarFrameUserInfoKey];
+        CGRect statusBarFrame = [statusBarFrameValue CGRectValue];
+        [self handleStatusBarFrameChanged:statusBarFrame animated:YES];
+    }
+}
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
@@ -507,9 +554,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     view.translatesAutoresizingMaskIntoConstraints = NO;
     [rootView addSubview:view];
     
+    NSLayoutConstraint* topLayoutConstraint = [NSLayoutConstraint constraintWithItem:view attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:rootView attribute:NSLayoutAttributeTop multiplier:1 constant:[self initialTopLayoutConstraintHeight]];
+    self.topLayoutConstraint = topLayoutConstraint;
+
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view);
     [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[view]|" options:0 metrics:nil views:viewBindings]];
-    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[view]|" options:0 metrics:nil views:viewBindings]];
+    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[view]|" options:0 metrics:nil views:viewBindings]];
+    [rootView addConstraint:topLayoutConstraint];
     
     view.backgroundColor = params[@"defaultBackgroundColor"];
 
@@ -535,9 +586,12 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
     [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
     [nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
-    
+    [nc addObserver:self selector:@selector(applicationWillChangeStatusBarFrame:) name:
+     UIApplicationWillChangeStatusBarFrameNotification object:nil];
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
     DDLogDebug(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
+    
+    _lastStatusBarFrame = [[UIApplication sharedApplication] statusBarFrame];
 }
 
 
@@ -645,6 +699,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
 {
+    _rotateInProgress = YES;
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
     BOOL currentIsPortrait = UIInterfaceOrientationIsPortrait(self.interfaceOrientation);
     BOOL nextIsPortrait = UIInterfaceOrientationIsPortrait(toInterfaceOrientation);
@@ -657,11 +712,21 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
 {
+    _rotateInProgress = NO;
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     [self.timeIntervalView setNeedsDisplay];
     if (_overlayView) {
         [_overlayView recacheBackgroundView];
     }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if ([self prefersStatusBarHidden]) {
+            [self handleStatusBarFrameChanged:CGRectZero animated:YES];
+        } else {
+            UIApplication* app = [UIApplication sharedApplication];
+            CGRect statusBarFrame = [app statusBarFrame];
+            [self handleStatusBarFrameChanged:statusBarFrame animated:YES];
+        }
+    });
 }
 
 

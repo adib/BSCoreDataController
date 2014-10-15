@@ -22,6 +22,11 @@
 
 @implementation BSSpeechTimerViewController_Ext
 
+-(CGFloat) initialTopLayoutConstraintHeight
+{
+    return 0;
+}
+
 #pragma mark Notification Handlers
 
 -(void) updateButtonTexts:(NSNotification*) notification

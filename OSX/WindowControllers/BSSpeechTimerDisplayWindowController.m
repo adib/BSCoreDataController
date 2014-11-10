@@ -185,23 +185,30 @@
         NSView* contentView = [window contentView];
         NSRect bounds = [contentView bounds];
         
-        CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
-        NSBox* box = [[NSBox alloc] initWithFrame:bounds];
-        box.boxType = NSBoxCustom;
-        box.borderType = NSNoBorder;
-        box.borderWidth = 0;
-        box.cornerRadius = cornerRadius;
-        box.borderColor = [NSColor clearColor];
-        box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        box.fillColor = params[@"timerWindowBackgroundColor"];
-        //box.contentViewMargins = NSMakeSize(cornerRadius/2, cornerRadius/2);
-        box.contentViewMargins = NSZeroSize;
-        [contentView addSubview:box];
-        
+        NSView* view = nil;
+        if ([NSVisualEffectView class] != nil) {
+            NSVisualEffectView* fxView = [[NSVisualEffectView alloc] initWithFrame:bounds];
+            fxView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            fxView.blendingMode = NSVisualEffectBlendingModeBehindWindow;
+            view = fxView;
+        } else {
+            CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+            NSBox* box = [[NSBox alloc] initWithFrame:bounds];
+            box.boxType = NSBoxCustom;
+            box.borderType = NSNoBorder;
+            box.borderWidth = 0;
+            box.cornerRadius = cornerRadius;
+            box.borderColor = [NSColor clearColor];
+            box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            box.fillColor = params[@"timerWindowBackgroundColor"];
+            box.contentViewMargins = NSZeroSize;
+            view = box;
+            window.opaque = NO;
+            window.backgroundColor = [NSColor clearColor];
+        }
+        [contentView addSubview:view];
+
         NSDictionary* layoutMetrics = [params layoutMetrics];
-        NSView* view = box;
-        //NSView* view = window.contentView;
-       // view.wantsLayer = YES;
         if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {
             [view setLayerUsesCoreImageFilters:YES];
         }
@@ -340,6 +347,7 @@
         
         view.menu = windowMenu;
 
+        [window invalidateShadow];
     }
     return self;
 }
@@ -354,11 +362,9 @@
     const NSUInteger styleMask = [self defaultWindowStyleMask];
     NSRect contentRect = [NSWindow contentRectForFrameRect:timerDisplayFrame styleMask:styleMask];
     NSWindow* window = [[BSSpeechTimerDisplayWindow alloc] initWithContentRect:contentRect styleMask:styleMask backing:NSBackingStoreBuffered defer:YES];
-    window.opaque = NO;
     window.acceptsMouseMovedEvents = YES;
-    window.backgroundColor = [NSColor clearColor];
     window.collectionBehavior |= NSWindowCollectionBehaviorFullScreenPrimary;
-    
+    window.hasShadow = YES;
     window.movableByWindowBackground = YES;
     window.releasedWhenClosed = NO;
     

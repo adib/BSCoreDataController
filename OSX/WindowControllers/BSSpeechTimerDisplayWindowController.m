@@ -182,9 +182,26 @@
     if (self) {
         
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+        NSView* contentView = [window contentView];
+        NSRect bounds = [contentView bounds];
+        
+        CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+        NSBox* box = [[NSBox alloc] initWithFrame:bounds];
+        box.boxType = NSBoxCustom;
+        box.borderType = NSNoBorder;
+        box.borderWidth = 0;
+        box.cornerRadius = cornerRadius;
+        box.borderColor = [NSColor clearColor];
+        box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        box.fillColor = params[@"timerWindowBackgroundColor"];
+        //box.contentViewMargins = NSMakeSize(cornerRadius/2, cornerRadius/2);
+        box.contentViewMargins = NSZeroSize;
+        [contentView addSubview:box];
+        
         NSDictionary* layoutMetrics = [params layoutMetrics];
-        NSView* view = window.contentView;
-        view.wantsLayer = YES;
+        NSView* view = box;
+        //NSView* view = window.contentView;
+       // view.wantsLayer = YES;
         if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {
             [view setLayerUsesCoreImageFilters:YES];
         }
@@ -241,7 +258,7 @@
         // timer indicator widths
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-0-[timeIndicatorGap1]-0-[timerIndicatorYellowLabel]-0-[timeIndicatorGap2]-0-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-1-[timerIndicatorGreenLabel]-0-[timeIndicatorGap1]-0-[timerIndicatorYellowLabel]-0-[timeIndicatorGap2]-0-[timerIndicatorRedLabel]-1-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
         // time view
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[currentTimeView]|" options:0 metrics:layoutMetrics views:viewBindings]];

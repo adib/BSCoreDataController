@@ -721,10 +721,10 @@
 {
     if (!_flagButton) {
         _flagButton = [self newActionButton];
-        _flagButton.title = NSLocalizedString(@"Flag", @"Flag button");
+        _flagButton.title = NSLocalizedString(@"Signal", @"Flag button");
         _flagButton.target = nil; // first responder
         _flagButton.action = @selector(flagButtonPressed:);
-        [_flagButton setImage:[NSImage imageNamed:@"BSFlagButtonTemplate"]];
+        [_flagButton setImage:[NSImage imageNamed:@"BSSignalButtonTemplate"]];
         [_flagButton setImagePosition:NSImageLeft];
         [_flagButton bind:@"enabled" toObject:self withKeyPath:@"speechTimerLogic.speechTimerControlWindow.visible" options:@{NSAllowsNullArgumentBindingOption: @YES}];
     }

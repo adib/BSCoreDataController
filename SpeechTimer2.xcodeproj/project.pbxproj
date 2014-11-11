@@ -192,6 +192,8 @@
 		C0A677D2177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
 		C0A677D3177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
 		C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D4177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist */; };
+		C0A6965C1A124C3B00752A5D /* BSSignalButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0A696561A124C1500752A5D /* BSSignalButtonTemplate.pdf */; };
+		C0A6965D1A124C3C00752A5D /* BSSignalButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0A696561A124C1500752A5D /* BSSignalButtonTemplate.pdf */; };
 		C0A89444188D3B9A0082CE08 /* main-ios.m in Sources */ = {isa = PBXBuildFile; fileRef = C0B903D81773349D002694E4 /* main-ios.m */; };
 		C0A89445188D3B9A0082CE08 /* BSSpeechType.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE7E178AE69E00F591F6 /* BSSpeechType.m */; };
 		C0A89447188D3B9A0082CE08 /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
@@ -481,7 +483,6 @@
 		C0DA7DAB188D34A200D6FE40 /* mark-red.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CE17B8BADC004AE113 /* mark-red.wav */; };
 		C0DA7DAC188D34A200D6FE40 /* BSResumeButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362101850DD6900AAF19F /* BSResumeButtonTemplate.pdf */; };
 		C0DA7DAD188D34A200D6FE40 /* BSPlayButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362081850D9ED00AAF19F /* BSPlayButtonTemplate.pdf */; };
-		C0DA7DAE188D34A200D6FE40 /* BSFlagButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362171850E44700AAF19F /* BSFlagButtonTemplate.pdf */; };
 		C0DA7DAF188D34A200D6FE40 /* BSExportCSVTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */; };
 		C0DA7DB0188D34A200D6FE40 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = C0B90401177335D6002694E4 /* MainMenu.xib */; };
 		C0DA7DB1188D34A200D6FE40 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */ = {isa = PBXBuildFile; fileRef = C026974817C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib */; };
@@ -503,7 +504,6 @@
 		C0F362131850DD6900AAF19F /* BSResumeButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362101850DD6900AAF19F /* BSResumeButtonTemplate.pdf */; };
 		C0F362141850DD6900AAF19F /* BSStopButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362111850DD6900AAF19F /* BSStopButtonTemplate.pdf */; };
 		C0F362161850DF9100AAF19F /* BSResetButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362151850DF9100AAF19F /* BSResetButtonTemplate.pdf */; };
-		C0F362181850E44700AAF19F /* BSFlagButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362171850E44700AAF19F /* BSFlagButtonTemplate.pdf */; };
 		C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */; };
 		C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
 		C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565261873F938009233F7 /* SystemConfiguration.framework */; };
@@ -773,6 +773,7 @@
 		C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSUserInterfaceDefaults-iPad.plist"; sourceTree = "<group>"; };
 		C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = BSUserInterfaceDefaults.plist; sourceTree = "<group>"; };
 		C0A677D4177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "BSUserInterfaceDefaults-OSX.plist"; sourceTree = "<group>"; };
+		C0A696561A124C1500752A5D /* BSSignalButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSSignalButtonTemplate.pdf; sourceTree = "<group>"; };
 		C0A894C4188D3B9A0082CE08 /* SpeechTimerHDbeta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerHDbeta.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0A894C5188D3B9A0082CE08 /* SpeechTimerHDbeta-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SpeechTimerHDbeta-Info.plist"; path = "/Users/adib/Dropbox/Projects/SpeechTimer2/SpeechTimerHDbeta-Info.plist"; sourceTree = "<absolute>"; };
 		C0A894CE188D480F0082CE08 /* BSSpeechTimerAppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerAppDelegate.h; sourceTree = "<group>"; };
@@ -885,7 +886,6 @@
 		C0F362101850DD6900AAF19F /* BSResumeButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSResumeButtonTemplate.pdf; sourceTree = "<group>"; };
 		C0F362111850DD6900AAF19F /* BSStopButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSStopButtonTemplate.pdf; sourceTree = "<group>"; };
 		C0F362151850DF9100AAF19F /* BSResetButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSResetButtonTemplate.pdf; sourceTree = "<group>"; };
-		C0F362171850E44700AAF19F /* BSFlagButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSFlagButtonTemplate.pdf; sourceTree = "<group>"; };
 		C0F3DADD17CF93BB00A141AE /* MIT-License.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = "MIT-License.rtf"; sourceTree = "<group>"; };
 		C0F3DADE17CF93BB00A141AE /* Red Sweater Blog – What a Difference a Cell Makes.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "Red Sweater Blog – What a Difference a Cell Makes.pdf"; sourceTree = "<group>"; };
 		C0F3DADF17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RSVerticallyCenteredTextFieldCell.h; sourceTree = "<group>"; };
@@ -1063,8 +1063,8 @@
 		C022088E181272C800D2DEA4 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C0A696561A124C1500752A5D /* BSSignalButtonTemplate.pdf */,
 				C0334D6918853D09006F2C0A /* MacImages.xcassets */,
-				C0F362171850E44700AAF19F /* BSFlagButtonTemplate.pdf */,
 				C0F3620F1850DD6900AAF19F /* BSPauseButtonTemplate.pdf */,
 				C0F362151850DF9100AAF19F /* BSResetButtonTemplate.pdf */,
 				C0F362101850DD6900AAF19F /* BSResumeButtonTemplate.pdf */,
@@ -2093,6 +2093,7 @@
 				C022089D18127ED700D2DEA4 /* BSAddTemplate.pdf in Resources */,
 				C022089A18127DA600D2DEA4 /* BSEditTemplate.pdf in Resources */,
 				C022089E18127ED700D2DEA4 /* BSRemoveTemplate.pdf in Resources */,
+				C0A6965C1A124C3B00752A5D /* BSSignalButtonTemplate.pdf in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
 				C00FDDC418E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
 				C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */,
@@ -2102,7 +2103,6 @@
 				C0F269D317B8BADC004AE113 /* mark-red.wav in Resources */,
 				C0F362131850DD6900AAF19F /* BSResumeButtonTemplate.pdf in Resources */,
 				C0F3620E1850D9F800AAF19F /* BSPlayButtonTemplate.pdf in Resources */,
-				C0F362181850E44700AAF19F /* BSFlagButtonTemplate.pdf in Resources */,
 				C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */,
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
 				C00FDDC018E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
@@ -2142,6 +2142,7 @@
 				C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
 				C0DA7D9C188D34A200D6FE40 /* HistoryMailTemplate.csv in Resources */,
 				C0DA7D9D188D34A200D6FE40 /* InfoPlist.strings in Resources */,
+				C0A6965D1A124C3C00752A5D /* BSSignalButtonTemplate.pdf in Resources */,
 				C0DA7D9E188D34A200D6FE40 /* BSStopButtonTemplate.pdf in Resources */,
 				C0DA7D9F188D34A200D6FE40 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0DA7DA0188D34A200D6FE40 /* mark-yellow.wav in Resources */,
@@ -2161,7 +2162,6 @@
 				C0DA7DAB188D34A200D6FE40 /* mark-red.wav in Resources */,
 				C0DA7DAC188D34A200D6FE40 /* BSResumeButtonTemplate.pdf in Resources */,
 				C0DA7DAD188D34A200D6FE40 /* BSPlayButtonTemplate.pdf in Resources */,
-				C0DA7DAE188D34A200D6FE40 /* BSFlagButtonTemplate.pdf in Resources */,
 				C0DA7DAF188D34A200D6FE40 /* BSExportCSVTemplate.pdf in Resources */,
 				C0DA7DB0188D34A200D6FE40 /* MainMenu.xib in Resources */,
 				C00FDDC118E7C61C00B1CBCA /* timelight_red.aiff in Resources */,

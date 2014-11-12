@@ -33,6 +33,7 @@
 @end
 
 @implementation BSSpeechTimerDisplayWindowController {
+    NSView __weak* _flagView;
 }
 
 +(NSUInteger) defaultWindowStyleMask
@@ -94,7 +95,7 @@
         return;
     }
     
-    NSView* view = self.window.contentView;
+    NSView* view = _flagView;
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     NSColor* flagColor;
@@ -184,42 +185,44 @@
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         NSView* contentView = [window contentView];
         NSRect bounds = [contentView bounds];
-        
+ 
         NSView* view = nil;
-        if ([NSVisualEffectView class] != nil) {
-            NSVisualEffectView* fxView = [[NSVisualEffectView alloc] initWithFrame:bounds];
-            fxView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-            fxView.blendingMode = NSVisualEffectBlendingModeBehindWindow;
-            view = fxView;
-        } else {
-            CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
-            NSBox* box = [[NSBox alloc] initWithFrame:bounds];
-            box.boxType = NSBoxCustom;
-            box.borderType = NSNoBorder;
-            box.borderWidth = 0;
-            box.cornerRadius = cornerRadius;
-            box.borderColor = [NSColor clearColor];
-            box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-            box.fillColor = params[@"timerWindowBackgroundColor"];
-            box.contentViewMargins = NSZeroSize;
-            view = box;
-            window.opaque = NO;
-            window.backgroundColor = [NSColor clearColor];
-        }
-        [contentView addSubview:view];
+        //              http://inessential.com/2014/10/13/mac_vibrancy_tips
+        // Can't get NSVisualEffectView to work with layer-backed views
+        // thus just don't use it.
+        CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+        NSBox* box = [[NSBox alloc] initWithFrame:bounds];
+        box.boxType = NSBoxCustom;
+        box.borderType = NSNoBorder;
+        box.borderWidth = 0;
+        box.cornerRadius = cornerRadius;
+        box.borderColor = [NSColor clearColor];
+        box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        box.fillColor = params[@"timerWindowBackgroundColor"];
+        box.contentViewMargins = NSZeroSize;
+        [contentView addSubview:box];
+        view = box;
+        
+        window.opaque = NO;
+        window.backgroundColor = [NSColor clearColor];
+        _flagView = box;
+        
+        if (_flagView) {
+            _flagView.wantsLayer = YES;
+            BSTranslucentColorFilter* translucentFilter = [BSTranslucentColorFilter new];
+            [translucentFilter setDefaults];
+            [translucentFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
+            [translucentFilter setValue:@(0) forKey:kCIInputRadiusKey];
+            translucentFilter.name = @"translucent";
+            
+            _flagView.layer.filters = @[translucentFilter];
 
+        }
+        
         NSDictionary* layoutMetrics = [params layoutMetrics];
         if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {
             [view setLayerUsesCoreImageFilters:YES];
         }
-        
-        BSTranslucentColorFilter* translucentFilter = [BSTranslucentColorFilter new];
-        [translucentFilter setDefaults];
-        [translucentFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
-        [translucentFilter setValue:@(0) forKey:kCIInputRadiusKey];
-        translucentFilter.name = @"translucent";
-
-        view.layer.filters = @[translucentFilter];
 
         
         BSTimeIntervalView* currentTimeView = self.currentTimeView;
@@ -348,6 +351,7 @@
         view.menu = windowMenu;
 
         [window invalidateShadow];
+
     }
     return self;
 }

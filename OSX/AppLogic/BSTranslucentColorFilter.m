@@ -9,8 +9,8 @@
 #import "BSTranslucentColorFilter.h"
 
 @implementation BSTranslucentColorFilter {
-    CIFilter* _screenBlendFilter;
     CIFilter* _blurFilter;
+    CIFilter* _softLightFilter;
 }
 
 /*
@@ -40,15 +40,6 @@
 
 #pragma mark -
 
--(CIFilter*) screenBlendFilter
-{
-    if (!_screenBlendFilter) {
-        _screenBlendFilter = [CIFilter filterWithName:@"CIScreenBlendMode"];
-        [_screenBlendFilter setDefaults];
-    }
-    return _screenBlendFilter;
-}
-
 -(CIFilter*) blurFilter
 {
     if (!_blurFilter) {
@@ -58,15 +49,23 @@
     return _blurFilter;
 }
 
+-(CIFilter*) softLightFilter
+{
+    if (!_softLightFilter) {
+        _softLightFilter = [CIFilter filterWithName:@"CISoftLightBlendMode"];
+        [_softLightFilter setDefaults];
+    }
+    return _softLightFilter;
+}
 
 -(CIImage*) outputImage
 {
-    CIFilter* screenBlendFilter = [self screenBlendFilter];
     CIFilter* blurFilter = [self blurFilter];
-
-    [screenBlendFilter setValue:inputImage forKey:kCIInputImageKey];
-    [screenBlendFilter setValue:[CIImage imageWithColor:inputColor] forKey:@"inputBackgroundImage"];
-    CIImage* coloredImage = [screenBlendFilter valueForKey:kCIOutputImageKey];
+    CIFilter* softLightFilter = [self softLightFilter];
+    [softLightFilter setValue:inputImage forKey:kCIInputImageKey];
+    [softLightFilter setValue:[CIImage imageWithColor:inputColor] forKey:kCIInputBackgroundImageKey];
+    
+    CIImage* coloredImage = [softLightFilter valueForKey:kCIOutputImageKey];
 
     [blurFilter setValue:coloredImage forKey:kCIInputImageKey];
     [blurFilter setValue:inputRadius forKey:kCIInputRadiusKey];

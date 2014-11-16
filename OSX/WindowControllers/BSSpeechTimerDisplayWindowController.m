@@ -115,6 +115,7 @@
             flagColor = [NSColor whiteColor];
             break;
     }
+    
     flagColor = [flagColor colorWithAlphaComponent:[params[@"timerFlagAlphaValue"] floatValue]];
     
     static CAMediaTimingFunction* animationTiming;

@@ -51,9 +51,7 @@
 -(BSTimeIntervalView*) newTimerIndicatorLabel
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-
     BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
-    
     label.wantsLayer = YES;
     label.separatorDisplayed = YES;
     

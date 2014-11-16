@@ -64,7 +64,7 @@
 #if TARGET_OS_IPHONE
             self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
 #else
-            self.displayFont = [NSFont boldSystemFontOfSize:myBounds.size.height];
+            self.displayFont = [NSFont systemFontOfSize:myBounds.size.height];
 #endif
         }
 #if TARGET_OS_IPHONE

@@ -25,6 +25,12 @@
 #import <CoreData/CoreData.h>
 #import "BSCoreDataController.h"
 
+@interface BSCoreDataController ()
+
+@property (nonatomic,readonly) dispatch_queue_t backgroundQueue;
+
+@end
+
 NSString* const BSCoreDataControllerErrorDomain = @"BSCoreDataControllerErrorDomain";
 
 NSString* const BSCoreDataControllerDidMergeFromUbiquitousContentChanges = @"BSCoreDataControllerDidMergeFromUbiquitousContentChanges";
@@ -36,11 +42,13 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
     NSManagedObjectModel* _managedObjectModel;
     NSPersistentStore* _persistentStore;
     NSManagedObjectContext* _managedObjectContext;
-    dispatch_queue_t _backgroundQueue;
 }
 
 -(void) coreDataController_commonInit
 {
+    // use an internal serial queue for any lengthy operations so that we don't need to synchronize with ourselves.
+    _backgroundQueue = dispatch_queue_create("com.basilsalad.CoreDataController",DISPATCH_QUEUE_SERIAL);
+
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(managedObjectContextDidSave:) name:NSManagedObjectContextDidSaveNotification object:nil];
     
@@ -75,14 +83,6 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
 }
 
 
--(dispatch_queue_t) backgroundQueue
-{
-    if (!_backgroundQueue) {
-        // use an internal serial queue for any lengthy operations so that we don't need to synchronize with ourselves.
-        _backgroundQueue = dispatch_queue_create("com.basilsalad.CoreDataController",DISPATCH_QUEUE_SERIAL);
-    }
-    return _backgroundQueue;
-}
 
 #pragma mark NSCoding
 
@@ -483,5 +483,8 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
     return (persistentStore != nil);
 }
 
+#pragma mark Property Access
+
+@synthesize backgroundQueue = _backgroundQueue;
 
 @end

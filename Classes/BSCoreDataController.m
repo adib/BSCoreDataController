@@ -18,6 +18,10 @@
 //  THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 //
 
+#if TARGET_OS_IPHONE
+#import <UIKit/UIKit.h>
+#endif
+
 #import <CoreData/CoreData.h>
 #import "BSCoreDataController.h"
 
@@ -40,16 +44,6 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(managedObjectContextDidSave:) name:NSManagedObjectContextDidSaveNotification object:nil];
     
-#if TARGET_OS_IPHONE
-    UIApplication* app = [UIApplication sharedApplication];
-    [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:UIApplicationDidEnterBackgroundNotification object:app];
-    [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:UIApplicationWillResignActiveNotification object:app];
-    
-#else
-    NSApplication* app = [NSApplication sharedApplication];
-    [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:NSApplicationDidResignActiveNotification object:app];
-    [nc addObserver:self selector:@selector(applicationDidDeactivate:) name:NSApplicationDidHideNotification object:app];
-#endif // TARGET_OS_IPHONE
 }
 
 +(NSString*) filePackageName { return @"Default.data"; }
@@ -174,26 +168,6 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
 }
 
 
--(void) applicationDidDeactivate:(NSNotification*) notification
-{
-#if TARGET_OS_IPHONE
-    UIApplication* app = [UIApplication sharedApplication];
-    UIBackgroundTaskIdentifier autosaveTaskID = [app beginBackgroundTaskWithExpirationHandler:nil];
-    if (autosaveTaskID != UIBackgroundTaskInvalid) {
-        [self autosaveWithCompletionHandler:^(BOOL success) {
-            [app endBackgroundTask:autosaveTaskID];
-        }];
-    }
-#else
-    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
-    id<NSObject> activityToken = [processInfo beginActivityWithOptions:NSActivityBackground reason:@"Autosave"];
-    [self autosaveWithCompletionHandler:^(BOOL success) {
-        if (activityToken) {
-            [processInfo endActivity:activityToken];
-        }
-    }];
-#endif
-}
 
 
 -(void) managedObjectContextDidSave:(NSNotification*) notification

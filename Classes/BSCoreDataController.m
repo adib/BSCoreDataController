@@ -314,33 +314,37 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
                 returnSuccess();
                 return;
             }
-            [context performBlock:^{
-                NSError* mainContextSaveError = nil;
-                if([context hasChanges]) {
-                    [context save:&mainContextSaveError];
-                }
-                if (!mainContextSaveError) {
-                    NSManagedObjectContext* parentContext = [context parentContext];
-                    [parentContext performBlock:^{
-                        if ([parentContext hasChanges]) {
-                            NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
-                            [fc coordinateWritingItemAtURL:_filePackageURL options:0 error:nil byAccessor:^(NSURL *newURL) {
-                                NSError* parentSaveError = nil;
-                                success = [parentContext save:&parentSaveError];
-                                if (parentSaveError) {
-                                    [self handleError:parentSaveError userInteractionPermitted:NO];
-                                }
-                            }];
-                        }
-                        returnSuccess();
-                    }];
-                    // call completion handler in the above performBlock.
-                    return;
-                } else {
-                    [self handleError:mainContextSaveError userInteractionPermitted:YES];
-                    success = NO;
-                }
-                returnSuccess();
+            // flush the  parent context's queue first before saving the child
+            NSManagedObjectContext* parentContext = [context parentContext];
+            [parentContext performBlock:^{
+                [context performBlock:^{
+                    NSError* mainContextSaveError = nil;
+                    if([context hasChanges]) {
+                        [context save:&mainContextSaveError];
+                    }
+                    if (!mainContextSaveError) {
+                        NSManagedObjectContext* parentContext = [context parentContext];
+                        [parentContext performBlock:^{
+                            if ([parentContext hasChanges]) {
+                                NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
+                                [fc coordinateWritingItemAtURL:_filePackageURL options:0 error:nil byAccessor:^(NSURL *newURL) {
+                                    NSError* parentSaveError = nil;
+                                    success = [parentContext save:&parentSaveError];
+                                    if (parentSaveError) {
+                                        [self handleError:parentSaveError userInteractionPermitted:NO];
+                                    }
+                                }];
+                            }
+                            returnSuccess();
+                        }];
+                        // call completion handler in the above performBlock.
+                        return;
+                    } else {
+                        [self handleError:mainContextSaveError userInteractionPermitted:YES];
+                        success = NO;
+                    }
+                    returnSuccess();
+                }];
             }];
         } else {
             NSDictionary* errorInfo = @{NSLocalizedDescriptionKey: NSLocalizedString(@"Persistent store coordinator not configured", @"Core Data Controller Error")};

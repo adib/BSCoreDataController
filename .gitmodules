@@ -9,7 +9,7 @@
 	url = https://github.com/adib/BSManagedDocument
 [submodule "Externals/BSCoreDataController"]
 	path = Externals/BSCoreDataController
-	url = https://github.com/adib/BSCoreDataController.git
+url=ssh://adib@alexandria.yishun.cutecoder.org/shares/githome/BSCoreDataController.git
 [submodule "Externals/WebTracker"]
 	path = Externals/WebTracker
 	url = adib@alexandria.local:/shares/githome/WebTracker.git

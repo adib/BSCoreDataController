@@ -12,6 +12,12 @@
 #import "BSSpeechTimerModel.h"
 
 
+@interface BSSpeechTypeCellViewIOS()
+
+@property (nonatomic,weak) NSLayoutConstraint* redTimeLabelTrailingConstraint;
+
+@end
+
 @implementation BSSpeechTypeCellViewIOS {
 }
 
@@ -61,6 +67,18 @@
     self.redTimeLabel.text = timerModel.timeMarkRedLabel;
 }
 
+-(void)updateConstraints {
+    [super updateConstraints];
+    NSLayoutConstraint* redTimeLabelTrailingConstraint = self.redTimeLabelTrailingConstraint;
+    if (redTimeLabelTrailingConstraint) {
+        if(self.editing) {
+            // move away from the "i" control
+            redTimeLabelTrailingConstraint.constant = -8;
+        } else {
+            redTimeLabelTrailingConstraint.constant = 0;
+        }
+    }
+}
 
 -(void) setupContentView
 {
@@ -90,7 +108,11 @@
     
     // horizontal layout
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    NSLayoutConstraint* redTimeLabelTrailingConstraint = [NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeTrailingMargin multiplier:1 constant:0];
+    [view addConstraint:redTimeLabelTrailingConstraint];
+    self.redTimeLabelTrailingConstraint = redTimeLabelTrailingConstraint;
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:yellowTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:greenTimeLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
@@ -148,6 +170,10 @@
     return self;
 }
 
+-(void)setEditing:(BOOL)editing animated:(BOOL)animated {
+    [super setEditing:editing animated:animated];
+    [self setNeedsUpdateConstraints];
+}
 
 -(void)dealloc
 {

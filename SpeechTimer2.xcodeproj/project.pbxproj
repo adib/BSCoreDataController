@@ -2986,7 +2986,7 @@
 				CURRENT_PROJECT_VERSION = 35;
 				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
 				HEADER_SEARCH_PATHS = "$(inherited)";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = "-ObjC";
 				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine $(SRCROOT)/Externals/openssl-1.0.1e/include";
@@ -3004,7 +3004,7 @@
 					NDEBUG,
 				);
 				HEADER_SEARCH_PATHS = "$(inherited)";
-				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				OTHER_LDFLAGS = "-ObjC";
 				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine $(SRCROOT)/Externals/openssl-1.0.1e/include";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -3054,7 +3054,6 @@
 					"$(SRCROOT)/Externals/openssl-1.0.2g-iOS/include",
 				);
 				INFOPLIST_FILE = "iOS/SpeechTimerIOS-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
@@ -3112,7 +3111,6 @@
 					"$(SRCROOT)/Externals/openssl-1.0.2g-iOS/include",
 				);
 				INFOPLIST_FILE = "iOS/SpeechTimerIOS-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
@@ -3180,7 +3178,6 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -3233,7 +3230,6 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";

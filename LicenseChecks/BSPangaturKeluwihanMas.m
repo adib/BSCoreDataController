@@ -59,6 +59,23 @@ const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProduc
 
 #if !TARGET_OS_IPHONE
 static NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
+#else 
+
+/**
+ Creates a blank UIWindow for alert view controller.
+ */
+static UIWindow* BSNewAlertWindow() {
+    // UIAlertView is deprecated on iOS 9.
+    // we use UIAlertController instead with a blank parent view controller.
+    // http://stackoverflow.com/a/34960609/199360
+    UIScreen* screen = [UIScreen mainScreen];
+    UIWindow __block* alertWindow = [[UIWindow alloc] initWithFrame:[screen bounds]];
+    alertWindow.screen = screen;
+    alertWindow.rootViewController = [UIViewController new];
+    alertWindow.windowLevel = UIWindowLevelAlert + 1;
+    return alertWindow;
+}
+
 #endif
 // ---
 
@@ -173,6 +190,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
     BSFMFeatureManager* featureManager = [BSFMFeatureManager defaultInstance];
     const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
     
+    
     dispatch_async(backgroundQueue, ^{
         NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
         if([enabledFeatures containsObject:featureID]) {
@@ -249,24 +267,33 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         });
 #else
                         dispatch_async(dispatch_get_main_queue(), ^{
-                            UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:[NSString stringWithFormat:@"%@",product.localizedDescription] delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:buyButtonTitle, restorePurchaseButtonTitle, nil];
-                            BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-                            alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                                switch (buttonIndex) {
-                                    case 1: // buy
-                                        purchaseProduct(product);
-                                        break;
-                                    case 2:
-                                        restorePurchase(product);
-                                        break;
-                                    default:
-                                        if (completionHandler) {
-                                            completionHandler(NO);
-                                        }
-                                        break;
-                                }
+                            UIWindow __block* alertWindow = BSNewAlertWindow();
+                            dispatch_block_t alertCleanup = ^{
+                                alertWindow.hidden = YES;
+                                alertWindow = nil;
                             };
-                            [alert show];
+                            
+                            UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:messageText message:[NSString stringWithFormat:@"%@",product.localizedDescription] preferredStyle:UIAlertControllerStyleAlert];
+                            // cancel
+                            [alertCtrl addAction:[UIAlertAction actionWithTitle:cancelButtonTitle style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+                                if (completionHandler) {
+                                    completionHandler(NO);
+                                }
+                                dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                            }]];
+                            // buy
+                            [alertCtrl addAction:[UIAlertAction actionWithTitle:buyButtonTitle style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                                purchaseProduct(product);
+                                dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                            }]];
+                            // restore
+                            [alertCtrl addAction:[UIAlertAction actionWithTitle:restorePurchaseButtonTitle style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                                restorePurchase(product);
+                                dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                            }]];
+                            
+                            [alertWindow makeKeyAndVisible];
+                            [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
                         });
 #endif
                     }
@@ -288,21 +315,29 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 #else
                     dispatch_async(dispatch_get_main_queue(), ^{
                         NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this device. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
-                        UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:restorePurchaseButtonTitle, nil];
-                        BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-                        alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                            switch (buttonIndex) {
-                                case 1: // restore purchase
-                                    restorePurchase(product);
-                                    break;
-                                default:
-                                    if (completionHandler) {
-                                        completionHandler(NO);
-                                    }
-                                    break;
-                            }
+                        
+                        UIWindow __block* alertWindow = BSNewAlertWindow();
+                        dispatch_block_t alertCleanup = ^{
+                            alertWindow.hidden = YES;
+                            alertWindow = nil;
                         };
-                        [alert show];
+                        
+                        UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:messageText message:informativeText preferredStyle:UIAlertControllerStyleAlert];
+                        // cancel
+                        [alertCtrl addAction:[UIAlertAction actionWithTitle:cancelButtonTitle style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+                            if (completionHandler) {
+                                completionHandler(NO);
+                            }
+                            dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                        }]];
+                        // restore
+                        [alertCtrl addAction:[UIAlertAction actionWithTitle:restorePurchaseButtonTitle style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+                            restorePurchase(product);
+                            dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                        }]];
+                        
+                        [alertWindow makeKeyAndVisible];
+                        [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
                     });
 #endif
                 }
@@ -316,15 +351,27 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 });
 #else
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    
                     // TODO: test iOS case
                     NSString* informativeText = NSLocalizedString(@"This feature requires an in-app purchase but the App Store could not be contacted at this time.", @"Purchase Alert");
-                    UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles:nil, nil];
-                    BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-                    alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                        completionHandler(NO);
+                    
+                    UIWindow __block* alertWindow = BSNewAlertWindow();
+                    dispatch_block_t alertCleanup = ^{
+                        alertWindow.hidden = YES;
+                        alertWindow = nil;
                     };
-                    [alert show];
+                    
+                    UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:messageText message:informativeText preferredStyle:UIAlertControllerStyleAlert];
+                    // cancel
+                    [alertCtrl addAction:[UIAlertAction actionWithTitle:cancelButtonTitle style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+                        if (completionHandler) {
+                            completionHandler(NO);
+                        }
+                        dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                    }]];
+                    
+                    [alertWindow makeKeyAndVisible];
+                    [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
+                    
                 });
 #endif
             }
@@ -495,6 +542,8 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         NSString* informativeText = product ?
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription] :
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
+                        
+                        /*
                         UIAlertView* alert = [[UIAlertView alloc] initWithTitle:alertMessage message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles: nil];
                         BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
                         alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
@@ -503,6 +552,24 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                             });
                         };
                         [alert show];
+                         */
+                        UIWindow __block* alertWindow = BSNewAlertWindow();
+                        dispatch_block_t alertCleanup = ^{
+                            alertWindow.hidden = YES;
+                            alertWindow = nil;
+                        };
+                        
+                        UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:alertMessage message:informativeText preferredStyle:UIAlertControllerStyleAlert];
+                        // cancel
+                        [alertCtrl addAction:[UIAlertAction actionWithTitle:cancelButtonTitle style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+                            dispatch_async(backgroundQueue, ^{
+                                runCompletionBlock(productID,NO);
+                            });
+                            dispatch_async(dispatch_get_main_queue(), alertCleanup);
+                        }]];
+                        
+                        [alertWindow makeKeyAndVisible];
+                        [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
                     });
 #endif
                 }
@@ -539,18 +606,27 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 #else
     dispatch_async(dispatch_get_main_queue(), ^{
         NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
-        UIAlertView* alert = [[UIAlertView alloc] initWithTitle:messageText message:informativeText delegate:nil cancelButtonTitle:cancelButtonText otherButtonTitles:retryButtonText, nil];
-        BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-        alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-            switch (buttonIndex) {
-                case 1: // retry
-                    [paymentQueue restoreCompletedTransactions];
-                    break;
-                default:
-                    [self postPaymentQueueRestoreCompletedTransactions];
-            }
+        
+        UIWindow __block* alertWindow = BSNewAlertWindow();
+        dispatch_block_t alertCleanup = ^{
+            alertWindow.hidden = YES;
+            alertWindow = nil;
         };
-        [alert show];
+        
+        UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:messageText message:informativeText preferredStyle:UIAlertControllerStyleAlert];
+        // cancel
+        [alertCtrl addAction:[UIAlertAction actionWithTitle:cancelButtonText style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+            [self postPaymentQueueRestoreCompletedTransactions];
+            dispatch_async(dispatch_get_main_queue(), alertCleanup);
+        }]];
+        // retry
+        [alertCtrl addAction:[UIAlertAction actionWithTitle:retryButtonText style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+            [paymentQueue restoreCompletedTransactions];
+            dispatch_async(dispatch_get_main_queue(), alertCleanup);
+        }]];
+        
+        [alertWindow makeKeyAndVisible];
+        [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
     });
     
 #endif

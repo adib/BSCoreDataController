@@ -44,6 +44,8 @@
 		C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C01928271D028E68006A94FC /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
 		C019282D1D029221006A94FC /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928291D029217006A94FC /* Fabric.framework */; };
+		C019282F1D02A1E0006A94FC /* libFlurry_7.6.3.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */; };
+		C01928301D02A1E3006A94FC /* libFlurry_7.6.3.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
@@ -275,7 +277,6 @@
 		C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A89C29179C1C0D006EC71F /* AddressBook.framework */; };
 		C0A89496188D3B9A0082CE08 /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C06F7CC3186ABDCA0027E9BB /* libcrypto.a */; };
 		C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
-		C0A89498188D3B9A0082CE08 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
 		C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0C7B4561787B66D0077043B /* CoreData.framework */; };
 		C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A677C1177E89C600A5AB68 /* StoreKit.framework */; };
 		C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
@@ -503,7 +504,6 @@
 		C0F362141850DD6900AAF19F /* BSStopButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362111850DD6900AAF19F /* BSStopButtonTemplate.pdf */; };
 		C0F362161850DF9100AAF19F /* BSResetButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C0F362151850DF9100AAF19F /* BSResetButtonTemplate.pdf */; };
 		C0F3DAE517CF93C800A141AE /* RSVerticallyCenteredTextFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F3DAE017CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell.m */; };
-		C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */; };
 		C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F565261873F938009233F7 /* SystemConfiguration.framework */; };
 		C0F5653118743622009233F7 /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0F5653018743622009233F7 /* iAd.framework */; };
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
@@ -612,6 +612,7 @@
 		C01928251D028E68006A94FC /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = "Externals/CrashLytics-iOS/Fabric.framework"; sourceTree = "<group>"; };
 		C01928291D029217006A94FC /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = "Externals/CrashLytics-OSX/Fabric.framework"; sourceTree = "<group>"; };
 		C019282A1D029217006A94FC /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = "Externals/CrashLytics-OSX/Crashlytics.framework"; sourceTree = "<group>"; };
+		C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_7.6.3.a; path = Flurry/libFlurry_7.6.3.a; sourceTree = "<group>"; };
 		C01B546B17D62B0B00088E8E /* NSError+BasilSaladCommons.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSError+BasilSaladCommons.h"; sourceTree = "<group>"; };
 		C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSError+BasilSaladCommons.m"; sourceTree = "<group>"; };
 		C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
@@ -894,7 +895,6 @@
 		C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppKitAdditions.m; sourceTree = "<group>"; };
 		C0F4EC0617CA3BFD0079A083 /* AppKitAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppKitAdditions.h; sourceTree = "<group>"; };
 		C0F565231873F8C1009233F7 /* Flurry.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Flurry.h; path = Flurry/Flurry.h; sourceTree = "<group>"; };
-		C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_4.3.0.a; path = Flurry/libFlurry_4.3.0.a; sourceTree = "<group>"; };
 		C0F565261873F938009233F7 /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/SystemConfiguration.framework; sourceTree = DEVELOPER_DIR; };
 		C0F5653018743622009233F7 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/iAd.framework; sourceTree = DEVELOPER_DIR; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
@@ -945,9 +945,9 @@
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
 				C0A89494188D3B9A0082CE08 /* libssl.a in Frameworks */,
 				C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */,
+				C01928301D02A1E3006A94FC /* libFlurry_7.6.3.a in Frameworks */,
 				C0A89496188D3B9A0082CE08 /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
-				C0A89498188D3B9A0082CE08 /* libFlurry_4.3.0.a in Frameworks */,
 				C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */,
 				C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */,
 				C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */,
@@ -965,6 +965,7 @@
 				C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */,
 				C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */,
 				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
+				C019282F1D02A1E0006A94FC /* libFlurry_7.6.3.a in Frameworks */,
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
 				C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */,
@@ -974,7 +975,6 @@
 				C0A89C2A179C1C0D006EC71F /* AddressBook.framework in Frameworks */,
 				C06F7CC5186ABDCA0027E9BB /* libcrypto.a in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
-				C0F565251873F8C1009233F7 /* libFlurry_4.3.0.a in Frameworks */,
 				C01928271D028E68006A94FC /* Fabric.framework in Frameworks */,
 				C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */,
 				C0A677C2177E89C600A5AB68 /* StoreKit.framework in Frameworks */,
@@ -1717,11 +1717,11 @@
 		C0F5651E1873F825009233F7 /* FlurryAnalytics */ = {
 			isa = PBXGroup;
 			children = (
+				C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */,
 				C0F565231873F8C1009233F7 /* Flurry.h */,
-				C0F565241873F8C1009233F7 /* libFlurry_4.3.0.a */,
 			);
 			name = FlurryAnalytics;
-			path = "Flurry-iOS-4.3.0";
+			path = "Flurry-iOS-7.6.3";
 			sourceTree = "<group>";
 		};
 		C0FB689F177EC88900E1A217 /* CommonLogic */ = {
@@ -2903,6 +2903,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
+					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_NAME = SpeechTimerHDbeta;
@@ -2958,6 +2959,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
+					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_NAME = SpeechTimerHDbeta;
@@ -3049,6 +3051,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
+					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -3105,6 +3108,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
+					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
 				OTHER_CFLAGS = (
 					"$(inherited)",

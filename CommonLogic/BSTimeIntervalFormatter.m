@@ -9,21 +9,31 @@
 #import "TimeUtilities.h"
 #import "BSTimeIntervalFormatter.h"
 
+@interface BSTimeIntervalFormatter ()
+
+@property (nonatomic,strong,readonly) NSDateComponentsFormatter* minutesFormatter;
+
+@property (nonatomic,strong,readonly) NSDateComponentsFormatter* hoursFormatter;
+
+@end
+
 @implementation BSTimeIntervalFormatter
 
 - (NSString *)stringForObjectValue:(id)anObject
 {
     NSTimeInterval timeInterval = [anObject doubleValue];
-    int hours,mins;
-    float secs;
-    NSString* separator = [NSLocale timeComponentSeparator];
-	BSSplitTimeInterval(timeInterval, &hours, &mins, &secs);
-	if (hours == 0) {
-		return [NSString stringWithFormat:@"%02d%@%02d", mins,separator, (int) roundf(secs)];
-	} else {
-		return [NSString stringWithFormat:@"%02d%@%02d%@%02d",hours,separator,mins,separator,(int) roundf(secs)];
-	}
+    return [self stringFromTimeInterval:timeInterval];
 }
+
+- (NSString *)stringFromTimeInterval:(NSTimeInterval)timeInterval {
+    if (timeInterval < 60 * 60) {
+        // less than one hour
+        return [self.minutesFormatter stringFromTimeInterval:timeInterval];
+    } else {
+        return [self.hoursFormatter stringFromTimeInterval:timeInterval];
+    }
+}
+
 
 
 - (BOOL)getObjectValue:(id *)anObject forString:(NSString *)string errorDescription:(NSString **)error
@@ -60,6 +70,40 @@
         *anObject = @((NSTimeInterval) hours * 60 * 60 + minutes * 60 + seconds);
     }
     return YES;
+}
+
+#pragma mark Property Access
+
+@synthesize hoursFormatter = _hoursFormatter;
+
+-(NSDateComponentsFormatter *)hoursFormatter {
+    if (!_hoursFormatter) {
+        NSDateComponentsFormatter* f = [NSDateComponentsFormatter new];
+        f.allowedUnits = NSCalendarUnitHour | NSCalendarUnitMinute | NSCalendarUnitSecond;
+        f.allowsFractionalUnits = NO;
+        f.unitsStyle = NSDateComponentsFormatterUnitsStylePositional;
+        f.zeroFormattingBehavior = NSDateComponentsFormatterZeroFormattingBehaviorPad;
+        f.includesApproximationPhrase = NO;
+        f.includesTimeRemainingPhrase = NO;
+        _hoursFormatter = f;
+    }
+    return _hoursFormatter;
+}
+
+@synthesize minutesFormatter = _minutesFormatter;
+
+-(NSDateComponentsFormatter *)minutesFormatter {
+    if (!_minutesFormatter) {
+        NSDateComponentsFormatter* f = [NSDateComponentsFormatter new];
+        f.allowedUnits = NSCalendarUnitMinute | NSCalendarUnitSecond;
+        f.allowsFractionalUnits = NO;
+        f.unitsStyle = NSDateComponentsFormatterUnitsStylePositional;
+        f.zeroFormattingBehavior = NSDateComponentsFormatterZeroFormattingBehaviorPad;
+        f.includesApproximationPhrase = NO;
+        f.includesTimeRemainingPhrase = NO;
+        _minutesFormatter = f;
+    }
+    return _minutesFormatter;
 }
 
 @end

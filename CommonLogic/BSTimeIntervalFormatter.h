@@ -12,6 +12,8 @@
 
 @interface BSTimeIntervalFormatter : NSFormatter
 
+- (NSString *)stringFromTimeInterval:(NSTimeInterval)ti;
+
 @end
 
 

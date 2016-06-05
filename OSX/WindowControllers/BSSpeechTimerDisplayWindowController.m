@@ -329,14 +329,7 @@
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(handleShowFlagNotification:) name:BSSpeechTimerShowFlagNotification object:nil];
         [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
-        
-        NSFont* timeIndicatorFont = params[@"timeIndicatorFont"];
-        
-        currentTimeView.displayFont = params[@"mainTimerFont"];
-        timerIndicatorGreenLabel.displayFont = timeIndicatorFont;
-        timerIndicatorYellowLabel.displayFont = timeIndicatorFont;
-        timerIndicatorRedLabel.displayFont = timeIndicatorFont;
-        
+                
         CGFloat timeIndicatorHorizontalInsetRatio = [params[@"timeIndicatorHorizontalInsetRatio"] floatValue];
         timerIndicatorGreenLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
         timerIndicatorYellowLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;

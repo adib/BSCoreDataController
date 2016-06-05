@@ -22,7 +22,6 @@
 
 
 @property (nonatomic) NSTimeInterval displayedTime;
-@property (nonatomic,strong) NSString* timeSeparator;
 @property (nonatomic) BOOL separatorDisplayed;
 #if TARGET_OS_IPHONE
 @property (nonatomic,strong) UIFont* displayFont;

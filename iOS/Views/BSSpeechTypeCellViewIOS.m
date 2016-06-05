@@ -107,7 +107,7 @@
     //const CGFloat timeLabelHeightRatio = [params[@"timeLabelHeightRatio"] floatValue];
     
     // horizontal layout
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[speechTypeLabel]-(>=0)-|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-[greenTimeLabel]-[yellowTimeLabel]-[redTimeLabel]" options:0 metrics:layoutMetrics views:viewBindings]];
     
     NSLayoutConstraint* redTimeLabelTrailingConstraint = [NSLayoutConstraint constraintWithItem:redTimeLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeTrailingMargin multiplier:1 constant:0];

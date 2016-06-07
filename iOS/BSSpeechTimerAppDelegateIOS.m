@@ -414,13 +414,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 UIApplication* app = [UIApplication sharedApplication];
                 [app ignoreSnapshotOnNextApplicationLaunch];
                 self.applicationWantsToCrash = YES;
-                UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") delegate:nil cancelButtonTitle:NSLocalizedString(@"Restart Application", @"Error") otherButtonTitles: nil];
-                BSAlertViewDelegateBlock* block = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-                block.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
+                
+                UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Data Load Failure", @"Error") message:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error") preferredStyle:UIAlertControllerStyleAlert];
+                
+                [alertCtrl addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Exit Application", @"Quit Button") style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
                     NSLog(@"Crashing due to data file open failure.");
                     exit(3);
-                };
-                [alert show];
+                }]];
+                [self.window.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
             }
         }
     };

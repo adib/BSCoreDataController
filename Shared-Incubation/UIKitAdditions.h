@@ -13,3 +13,8 @@
 -(BOOL) recurseSubviewsWithBlock:(BOOL (^)(UIView* currentView)) visitor;
 
 @end
+
+/**
+ Creates a blank UIWindow for alert view controller.
+ */
+UIWindow* BSNewAlertWindow();

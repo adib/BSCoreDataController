@@ -24,3 +24,16 @@
 }
 
 @end
+
+
+UIWindow* BSNewAlertWindow() {
+    // UIAlertView is deprecated on iOS 9.
+    // we use UIAlertController instead with a blank parent view controller.
+    // http://stackoverflow.com/a/34960609/199360
+    UIScreen* screen = [UIScreen mainScreen];
+    UIWindow* alertWindow = [[UIWindow alloc] initWithFrame:[screen bounds]];
+    alertWindow.screen = screen;
+    alertWindow.rootViewController = [UIViewController new];
+    alertWindow.windowLevel = UIWindowLevelAlert + 1;
+    return alertWindow;
+}

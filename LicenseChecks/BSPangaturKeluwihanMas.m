@@ -61,20 +61,6 @@ const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProduc
 static NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
 #else 
 
-/**
- Creates a blank UIWindow for alert view controller.
- */
-static UIWindow* BSNewAlertWindow() {
-    // UIAlertView is deprecated on iOS 9.
-    // we use UIAlertController instead with a blank parent view controller.
-    // http://stackoverflow.com/a/34960609/199360
-    UIScreen* screen = [UIScreen mainScreen];
-    UIWindow __block* alertWindow = [[UIWindow alloc] initWithFrame:[screen bounds]];
-    alertWindow.screen = screen;
-    alertWindow.rootViewController = [UIViewController new];
-    alertWindow.windowLevel = UIWindowLevelAlert + 1;
-    return alertWindow;
-}
 
 #endif
 // ---
@@ -547,16 +533,6 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription] :
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
                         
-                        /*
-                        UIAlertView* alert = [[UIAlertView alloc] initWithTitle:alertMessage message:informativeText delegate:nil cancelButtonTitle:cancelButtonTitle otherButtonTitles: nil];
-                        BSAlertViewDelegateBlock* alertDelegate = [[BSAlertViewDelegateBlock alloc] initWithAlertView:alert];
-                        alertDelegate.didDismissWithButtonIndexBlock = ^(UIAlertView* alertView,NSInteger buttonIndex) {
-                            dispatch_async(backgroundQueue, ^{
-                                runCompletionBlock(productID,NO);
-                            });
-                        };
-                        [alert show];
-                         */
                         UIWindow __block* alertWindow = BSNewAlertWindow();
                         dispatch_block_t alertCleanup = ^{
                             alertWindow.hidden = YES;

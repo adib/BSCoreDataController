@@ -121,7 +121,7 @@
     NSDate* dateTitle = [self objectInHistoryLabelsAtIndex:historyIndex];
     
     NSCalendar* cal = [NSCalendar currentCalendar];
-    const unsigned unitFlags = NSYearCalendarUnit | NSMonthCalendarUnit |  NSDayCalendarUnit;
+    const unsigned unitFlags = NSCalendarUnitYear | NSCalendarUnitMonth |  NSCalendarUnitDay;
     NSDateComponents* todayComps = [cal components:unitFlags fromDate:[NSDate date]];
     NSDateComponents* titleComps = [cal components:unitFlags fromDate:dateTitle];
     
@@ -152,7 +152,7 @@
 	//BSSpeechTimerModel* item = [[model copy] autorelease];
     BSSpeechTimerModel* item = model; // todo: should copy?
 	NSCalendar* cal = [NSCalendar currentCalendar];
-	const unsigned unitFlags = NSYearCalendarUnit | NSMonthCalendarUnit |  NSDayCalendarUnit;
+	const unsigned unitFlags = NSCalendarUnitYear | NSCalendarUnitMonth |  NSCalendarUnitDay;
 	NSDateComponents* bucketComponents = [cal components:unitFlags fromDate:bucketLabel];
 	NSUInteger count = [historyLabels count];
 	NSMutableArray* bucket = nil;

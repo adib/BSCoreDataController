@@ -117,7 +117,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
     }
     BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
-    newScreen.overscanCompensation = UIScreenOverscanCompensationInsetApplicationFrame;
+    newScreen.overscanCompensation = UIScreenOverscanCompensationInsetBounds;
     UIWindow* secondWindow = [self newWindowForScreen:newScreen];
     BSSpeechTimerViewController_Ext* ctrl = [BSSpeechTimerViewController_Ext new];
     // TODO: test this

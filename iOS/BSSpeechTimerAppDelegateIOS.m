@@ -35,8 +35,6 @@
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
 
-#import "BSAlertViewDelegateBlock.h"
-
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
 
 

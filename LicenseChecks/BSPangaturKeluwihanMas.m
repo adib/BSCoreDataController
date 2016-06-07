@@ -24,7 +24,6 @@
 #import "AppKitAdditions.h"
 #else
 #import "UIKitAdditions.h"
-#import "BSAlertViewDelegateBlock.h"
 #endif
 
 // TODO: use preprocessor defines to rename the methods to javanese and simply keep the english ones.

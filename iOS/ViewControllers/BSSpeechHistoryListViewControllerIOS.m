@@ -18,10 +18,9 @@
 
 enum {
     BSSpeechHistoryListViewControllerViewTagNone,
-    BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt
 };
 
-@interface BSSpeechHistoryListViewControllerIOS ()<UIActionSheetDelegate,MFMailComposeViewControllerDelegate>
+@interface BSSpeechHistoryListViewControllerIOS ()<MFMailComposeViewControllerDelegate>
     @property (nonatomic,weak) UIBarButtonItem* clearButton;
     @property (nonatomic,weak) UIBarButtonItem* composeButton;
 
@@ -246,22 +245,29 @@ enum {
 
 -(void) onClearButtonTapped:(id) sender
 {
-    UIActionSheet* sheet = [[UIActionSheet alloc]
-                             initWithTitle:NSLocalizedString(@"Clear speech history?",@"Speech History clear prompt")
-                             delegate:self
-                             cancelButtonTitle:NSLocalizedString(@"No, don't clear.",@"Speech History clear prompt")
-                             destructiveButtonTitle:NSLocalizedString(@"Remove all records.",@"Speech History clear prompt")
-                             otherButtonTitles:nil];
-    sheet.tag = BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt;
-    [sheet showInView:self.view];
+    UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Clear speech history?",@"Speech History clear prompt") message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    [alertCtrl addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"No, don't clear.",@"Speech History clear prompt") style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+        // nothing
+    }]];
+    [alertCtrl addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"Remove all records.",@"Speech History clear prompt") style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
+        UITableView* tableView = self.tableView;
+        id<UITableViewDataSource> dataSource = tableView.dataSource;
+        NSInteger sections = [dataSource numberOfSectionsInTableView:tableView];
+        [self.speechHistoryLogic deleteAllHistoryItems];
+        [tableView deleteSections:[NSIndexSet indexSetWithIndexesInRange:NSMakeRange(0, sections)] withRowAnimation:UITableViewRowAnimationAutomatic];
+    }]];
+    [self presentViewController:alertCtrl animated:YES completion:nil];
 }
 
 
 -(void) onExportButtonTapped:(id) sender
 {
     if (![MFMailComposeViewController canSendMail]) {
-        UIAlertView* alert = [[UIAlertView alloc] initWithTitle:NSLocalizedString(@"Cannot send e-mail",@"Speech history export") message:NSLocalizedString(@"You will need to configure e-mail in your device.",@"Speech history export") delegate:nil cancelButtonTitle:NSLocalizedString(@"OK",@"Speech history export") otherButtonTitles:nil];
-        [alert show];
+        UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"Cannot send e-mail",@"Speech history export") message:NSLocalizedString(@"You will need to configure e-mail in your device.",@"Speech history export") preferredStyle:UIAlertControllerStyleAlert];
+        [alertCtrl addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"OK",@"Speech history export") style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+            // nothing
+        }]];
+        [self presentViewController:alertCtrl animated:YES completion:nil];
         return;
     }
 
@@ -288,23 +294,6 @@ enum {
 
 }
 
-
-#pragma mark UIActionSheetDelegate
-
-- (void)actionSheet:(UIActionSheet *)actionSheet didDismissWithButtonIndex:(NSInteger)buttonIndex {
-	switch (actionSheet.tag) {
-		case BSSpeechHistoryListViewControllerViewTagClearHistoryPrompt:
-			if (buttonIndex == 0) {
-                UITableView* tableView = self.tableView;
-                id<UITableViewDataSource> dataSource = tableView.dataSource;
-                NSInteger sections = [dataSource numberOfSectionsInTableView:tableView];
-                [self.speechHistoryLogic deleteAllHistoryItems];
-                [tableView deleteSections:[NSIndexSet indexSetWithIndexesInRange:NSMakeRange(0, sections)] withRowAnimation:UITableViewRowAnimationAutomatic];
-                
-            }
-            break;
-    }
-}
 
 #pragma mark MFMailComposeViewControllerDelegate
 

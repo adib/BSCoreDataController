@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 18-07-13.
 //
 //
+#import <Contacts/Contacts.h>
 
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
@@ -20,12 +21,12 @@
 @interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate,UITextFieldDelegate>
 
 @property (nonatomic,readonly) NSArray* speechTypeList;
-@property (nonatomic) ABAddressBookRef addressBook;
+@property (nonatomic) CNContactStore* addressBook;
 @property (weak, nonatomic) UITextField* oratorNameTextField;
 
 @property (weak, nonatomic) UITableView *oratorNameSelectionTableView;
 
-@property (nonatomic,strong) NSArray* oratorNameLookup;
+@property (nonatomic,strong) NSArray<CNContact *> * oratorNameLookup;
 
 @property (nonatomic) BOOL requestingAddressBookAuth;
 
@@ -33,6 +34,8 @@
 @property (nonatomic,readwrite) BOOL selectedOratorNameChanged;
 
 @end
+
+static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterStyleFullName;
 
 @implementation BSSpeechTypeSelectionViewControllerIOS {
     NSString* _previousOratorText;
@@ -45,67 +48,67 @@
         return;
     }
     NSString* searchString = [self.oratorNameTextField.text copy];
-    CFErrorRef addressBookError = NULL;
-    CFTypeRef addressBook = ABAddressBookCreateWithOptions(NULL,&addressBookError);
+    if (!searchString) {
+        return;
+    }
+
+    CNContactStore* addressBook = self.addressBook;
+    if (!addressBook) {
+        addressBook = [CNContactStore new];
+    }
     
     void (^performLookup)() = ^{
         DDLogDebug(@"Searching for: %@",searchString);
-        
-        if (addressBookError) {
-            DDLogDebug(@"Address book error: %@",(__bridge id) addressBookError);
-        }
         if (addressBook) {
-            [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
-                NSArray* people = CFBridgingRelease(ABAddressBookCopyPeopleWithName(addressBook, (__bridge  CFStringRef)searchString));
+            
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
+                NSArray* keysToFetch = @[[CNContactFormatter descriptorForRequiredKeysForStyle:kContactDisplayStyle], CNContactEmailAddressesKey];
+                NSPredicate* contactPredicate = [CNContact predicateForContactsMatchingName:searchString];
+                NSError* addressBookError = nil;
+                NSArray<CNContact *> * people = [addressBook unifiedContactsMatchingPredicate:contactPredicate keysToFetch:keysToFetch error:&addressBookError];
                 DDLogDebug(@"Searched for: '%@' found %d records",searchString,(int) people.count);
-                
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+
+                dispatch_async(dispatch_get_main_queue(), ^{
                     if (people.count > 0) {
                         self.addressBook = addressBook;
                         self.oratorNameLookup = people;
                         [self.oratorNameSelectionTableView reloadData];
                     }
-                    CFRelease(addressBook);
-                }];
-            }];
+                });
+            });
         }
     };
-    ABAuthorizationStatus status = ABAddressBookGetAuthorizationStatus();
-    if (status == kABAuthorizationStatusNotDetermined) {
+    
+    CNAuthorizationStatus status = [CNContactStore authorizationStatusForEntityType:CNEntityTypeContacts];
+    if (status == CNAuthorizationStatusNotDetermined) {
         self.requestingAddressBookAuth = YES;
-        ABAddressBookRequestAccessWithCompletion(addressBook,^(bool granted,CFErrorRef addressBookError) {
+        [addressBook requestAccessForEntityType:CNEntityTypeContacts completionHandler:^(BOOL granted, NSError * _Nullable addressBookError) {
             if (addressBookError) {
-                DDLogWarn(@"error requesting address book: %@",(__bridge id)addressBookError);
+                DDLogWarn(@"error requesting address book: %@",addressBookError);
             }
             if (granted) {
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                dispatch_async(dispatch_get_main_queue(), ^{
                     self.requestingAddressBookAuth = NO;
                     performLookup();
-                }];
+                });
             } else {
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                dispatch_async(dispatch_get_main_queue(), ^{
                     self.requestingAddressBookAuth = NO;
-                }];
-                CFRelease(addressBook);
+                });
             }
-        });
-    } else {
+        }];
+    } else if(status == CNAuthorizationStatusAuthorized) {
         performLookup();
     }
 }
-
 
 -(void) updateOratorSuggestions:(NSTimer*) timer
 {
     UITextField* oratorTextField = self.oratorNameTextField;
 	NSString* newText = oratorTextField.text;
 	if (![_previousOratorText isEqualToString:newText]) {
-        self.selectedOratorRecordID = (ABRecordID) kABRecordInvalidID;
+        self.selectedOratorUnifiedContactIdentifier = nil;
         self.selectedOratorName = nil;
-        /*
-		currentTimerModel.oratorPersonRecordID = kABRecordInvalidID;
-		currentTimerModel.oratorEmailAddresses = nil;
-         */
         
 		if (newText.length >= 2) {
 			[self updateLookup];
@@ -303,15 +306,7 @@
 
 #pragma mark PropertyAccess
 
--(void)setAddressBook:(ABAddressBookRef)addressBook
-{
-    if (_addressBook != addressBook) {
-        if (_addressBook) {
-            CFRelease(_addressBook);
-        }
-        _addressBook = addressBook ? CFRetain(addressBook) : NULL;
-    }
-}
+@synthesize addressBook = _addressBook;
 
 #pragma mark UIPickerViewDataSource
 
@@ -351,14 +346,16 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     NSString* const nameLookupCellID = @"nameLookupCell";
-    ABRecordRef person = (__bridge CFTypeRef) self.oratorNameLookup[indexPath.row];
+    CNContact* person = self.oratorNameLookup[indexPath.row];
     if (person) {
-        NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
+        NSString* displayName = [CNContactFormatter stringFromContact:person style:kContactDisplayStyle];
+        NSString* email = [[[person emailAddresses] firstObject] value];
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:nameLookupCellID];
         if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nameLookupCellID];
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nameLookupCellID];
         }
         cell.textLabel.text = displayName;
+        cell.detailTextLabel.text = email;
         return cell;
     }
     return nil;
@@ -369,15 +366,17 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    ABRecordRef person = (__bridge CFTypeRef) self.oratorNameLookup[indexPath.row];
+    CNContact* person = self.oratorNameLookup[indexPath.row];
     if (person) {
-        NSString* displayName = CFBridgingRelease(ABRecordCopyCompositeName(person));
+        // http://stackoverflow.com/a/32489978/199360
+        NSString* displayName = [CNContactFormatter stringFromContact:person style:CNContactFormatterStyleFullName];
+
         self.oratorNameTextField.text = displayName;
         self.selectedOratorName = displayName;
         self.selectedOratorNameChanged = YES;
 
         // we're selecting a phonebook record.
-        self.selectedOratorRecordID = ABRecordGetRecordID(person);
+        self.selectedOratorUnifiedContactIdentifier = [person identifier];
 
         // make sure the phonebook record is not cleared by [self updateOratorSuggestions:]
         _previousOratorText = displayName;

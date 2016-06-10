@@ -6,7 +6,7 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
-#import <AddressBook/AddressBook.h>
+#import <Contacts/Contacts.h>
 
 #import "FoundationAdditions.h"
 #import "AppKitAdditions.h"
@@ -52,11 +52,16 @@
 @property (nonatomic,copy) NSString* previousOratorText;
 @property (nonatomic,copy) NSString* selectedOratorRecordID;
 @property (nonatomic) BOOL oratorNameLookupInProgress;
+@property (nonatomic) BOOL requestingAddressBookAuth;
+
+@property (nonatomic,strong) CNContactStore* addressBook;
 
 // this may point to NSTextView which doesn't support weak references
 @property (nonatomic,strong) NSControl* oratorNameFieldEditor;
 
 @end
+
+static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterStyleFullName;
 
 
 @implementation BSSpeechTimerControlWindowController {
@@ -164,108 +169,90 @@
 
 -(void) updateLookup
 {
-    if (self.oratorNameLookupInProgress) {
+    if (self.oratorNameLookupInProgress || self.requestingAddressBookAuth) {
         return;
     }
-    self.oratorNameLookupInProgress = YES;
     NSString* searchString = [self.oratorNameTextField.stringValue copy];
-    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
-        ABSearchElement* (^searchElementForToken)() = ^(NSString* token){
-            ABSearchElement* firstNameLookup = [ABPerson searchElementForProperty:kABFirstNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
-            ABSearchElement* lastNameLookup = [ABPerson searchElementForProperty:kABLastNameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
-            ABSearchElement* nickNameLookup = [ABPerson searchElementForProperty:kABNicknameProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
+    if (!searchString) {
+        return;
+    }
+    
+    CNContactStore* addressBook = self.addressBook;
+    if (!addressBook) {
+        addressBook = [CNContactStore new];
+    }
 
-            ABSearchElement* firstNamePhoneticLookup = [ABPerson searchElementForProperty:kABFirstNamePhoneticProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
-            ABSearchElement* lastNamePhoneticLookup = [ABPerson searchElementForProperty:kABLastNamePhoneticProperty label:nil key:nil value:token comparison:kABPrefixMatchCaseInsensitive];
-            
-            ABSearchElement* elem = [ABSearchElement searchElementForConjunction:kABSearchOr children:@[firstNameLookup,lastNameLookup,nickNameLookup,firstNamePhoneticLookup,lastNamePhoneticLookup]];
-            return elem;
-        };
-        ABSearchElement* search = nil;
-        NSArray* tokens = [searchString componentsSeparatedByCharactersInSet:[[self class] nameSeparatorCharacterSet]];
-        if(tokens.count > 1) {
-            NSMutableArray* childSearchElements = [NSMutableArray arrayWithCapacity:tokens.count];
-            for(NSString* token in tokens) {
-                if (token.length == 0) {
-                    continue;
-                }
-                [childSearchElements addObject:searchElementForToken(token)];
-            }
-            if (childSearchElements.count > 0) {
-                search = [ABSearchElement searchElementForConjunction:kABSearchAnd children:childSearchElements];
-            }
-        }
-        if (!search) {
-            search = searchElementForToken(searchString);
-        }
-        
-        ABAddressBook* addressBook = [ABAddressBook addressBook];
-        NSArray* records = [addressBook recordsMatchingSearchElement:search];
-        NSUInteger recordsCount = records.count;
-        if (recordsCount > 0) {
-            NSMutableDictionary* namesMapping = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
-            NSMutableDictionary* namesToRecord = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
-            for (ABPerson* person in records) {
-                if (![person isKindOfClass:[ABPerson class]]) {
-                    continue;
-                }
-                UInt32 flags = (UInt32) [[person valueForProperty:kABPersonFlags] integerValue];
-                if (flags & kABShowAsMask) {
-                    // not really a person
-                    continue;
-                }
-                NSMutableString* personName = [NSMutableString new];
-                NSString* name1 = [person valueForProperty:kABFirstNameProperty];
-                NSString* name2 = [person valueForProperty:kABLastNameProperty];
-                if (flags & kABLastNameFirst) {
-                    // swap names
-                    id tmp = name2;
-                    name2 = name1;
-                    name1 = tmp;
-                }
-                if (name1.length > 0) {
-                    [personName appendString:name1];
-                }
-                if (name2.length > 0) {
-                    if (personName.length > 0) {
-                        [personName appendString:@" "];
-                    }
-                    [personName appendString:name2];
-                }
-                NSString* recordID = person.uniqueId;
-                if (recordID.length > 0) {
-                    NSString* name = [personName copy];
-                    ABPerson* existingPerson = namesToRecord[name];
-                    if (existingPerson) {
-                        if ([existingPerson valueForKey:kABEmailProperty]) {
-                            continue; // already have email, don't overwrite.
-                        }
-                    }
+    void (^performLookup)() = ^{
+        DDLogDebug(@"Searching for: %@",searchString);
+        if (addressBook) {
+            self.oratorNameLookupInProgress = YES;
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
+                NSArray* keysToFetch = @[[CNContactFormatter descriptorForRequiredKeysForStyle:kContactDisplayStyle]];
+                NSPredicate* contactPredicate = [CNContact predicateForContactsMatchingName:searchString];
+                NSError* addressBookError = nil;
+                NSArray<CNContact *> * people = [addressBook unifiedContactsMatchingPredicate:contactPredicate keysToFetch:keysToFetch error:&addressBookError];
+                NSUInteger recordsCount = people.count;
+                DDLogDebug(@"Searched for: '%@' found %d records",searchString,(int) people.count);
+                
+
+                if (recordsCount > 0) {
+                    NSMutableDictionary* namesMapping = [NSMutableDictionary dictionaryWithCapacity:recordsCount];
                     
-                    // make into one object
-                    namesMapping[name] = recordID;
-                    namesToRecord[name] = person;
-                }
-            }
-            const NSUInteger namesCount = namesMapping.count;
-            NSArray* names = [[namesMapping allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                self.oratorNameLookupInProgress = NO;
-                if (namesCount > 0) {
-                    self.oratorNamesCompletion = names;
-                    [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];
-                    if (!(namesCount == 1 && [searchString isEqualToString:[names firstObject]])) {
-                        [self.oratorNameFieldEditor complete:self];
+                    for (CNContact* person in people) {
+                        NSString* personName = [CNContactFormatter stringFromContact:person style:kContactDisplayStyle];
+                        if (!personName) {
+                            continue;
+                        }
+                        if (![personName localizedStandardContainsString:searchString]) {
+                            // skip matches to company names etc.
+                            continue;
+                        }
+                        namesMapping[personName] = [person identifier];
                     }
+                    NSArray* names = [[namesMapping allKeys] sortedArrayUsingSelector:@selector(localizedStandardCompare:)];
+
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        self.addressBook = addressBook;
+                        self.oratorNamesCompletion = names;
+                        [self.oratorNamesCompletionToAddressBookID addEntriesFromDictionary:namesMapping];
+                        if (!(names.count == 1 && [searchString isEqualToString:[names firstObject]])) {
+                            [self.oratorNameFieldEditor complete:self];
+                        }
+                        self.oratorNameLookupInProgress = NO;
+                    });
+                } else {
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        self.oratorNameLookupInProgress = NO;
+                    });
                 }
-            }];
-        } else {
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                self.oratorNameLookupInProgress = NO;
-            }];
+            });
         }
-    });
+    };
+    
+    CNAuthorizationStatus status = [CNContactStore authorizationStatusForEntityType:CNEntityTypeContacts];
+    if (status == CNAuthorizationStatusNotDetermined) {
+        self.requestingAddressBookAuth = YES;
+        [addressBook requestAccessForEntityType:CNEntityTypeContacts completionHandler:^(BOOL granted, NSError * _Nullable addressBookError) {
+            if (addressBookError) {
+                DDLogWarn(@"error requesting address book: %@",addressBookError);
+            }
+            if (granted) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    self.requestingAddressBookAuth = NO;
+                    performLookup();
+                });
+            } else {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    self.requestingAddressBookAuth = NO;
+                });
+            }
+        }];
+    } else if(status == CNAuthorizationStatusAuthorized) {
+        performLookup();
+    }
+
 }
+
 
 
 -(void) updateOratorSuggestions:(NSTimer*) timer
@@ -293,7 +280,7 @@
 {
     NSString* oratorName = self.oratorNameTextField.stringValue;
     if (oratorName) {
-        [self.speechTimerLogic setOratorName:oratorName addressBookRecordID:self.oratorNamesCompletionToAddressBookID[oratorName]];
+        [self.speechTimerLogic setOratorName:oratorName  unifiedContactIdentifier:self.oratorNamesCompletionToAddressBookID[oratorName]];
     }
 }
 

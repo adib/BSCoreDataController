@@ -107,7 +107,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
             timerLogic.speechType = selectedSpeechType;
         }
         if (ctrl.selectedOratorNameChanged) {
-            [timerLogic setOratorName:ctrl.selectedOratorName addressBookRecordID:@(ctrl.selectedOratorRecordID)];
+            [timerLogic setOratorName:ctrl.selectedOratorName unifiedContactIdentifier:ctrl.selectedOratorUnifiedContactIdentifier];
         }
         self.speechTypeSelectionViewController = nil;
     }

@@ -9,10 +9,6 @@
 #import <Foundation/Foundation.h>
 #import <AddressBook/AddressBook.h>
 
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-#import <AddressBook/ABAddressBookC.h>
-#endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
-
 #import "BSSpeechTimerModel.h"
 
 
@@ -59,7 +55,7 @@ typedef enum {
 @property (nonatomic,readonly) float currentProgress;
 
 
--(void) setOratorName:(NSString *)oratorName addressBookRecordID:(id) recordID;
+-(void)setOratorName:(NSString *)oratorName unifiedContactIdentifier:(NSString*)contactIdentifier;
 
 #if TARGET_OS_IPHONE
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;

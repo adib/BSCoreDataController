@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 20-07-13.
 //
 //
+#import <Contacts/Contacts.h>
 #import <AudioToolbox/AudioToolbox.h>
 
 #if !TARGET_OS_IPHONE
@@ -41,7 +42,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic,weak) NSTimer* updateTimer;
 
 @property (nonatomic) BOOL timeNotificationsScheduled;
-@property (nonatomic) ABAddressBookRef addressBook;
+@property (nonatomic,strong,readonly) CNContactStore* contactStore;
 
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
 
@@ -53,6 +54,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic, strong) NSData* archivedMemento;
 
 @end
+
 
 const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
@@ -313,58 +315,42 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 }
 
 
--(void)setOratorName:(NSString *)oratorName addressBookRecordID:(id)recordID
+
+-(void)setOratorName:(NSString *)oratorName unifiedContactIdentifier:(NSString*)contactIdentifier
 {
-    DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,recordID);
+    DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,contactIdentifier);
     BSSpeechLog* speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     BSSpeechTimerMemento* memento = self.memento;
-
+    
     memento.lastOratorName = oratorName;
-    if (recordID) {
-#if TARGET_OS_IPHONE
-        ABRecordRef person = (ABRecordRef) ABAddressBookGetPersonWithRecordID(self.addressBook,[recordID intValue]);
-#else
-        ABRecordRef person = (ABRecordRef) ABCopyRecordForUniqueId(self.addressBook,(__bridge CFTypeRef)recordID);
-#endif
-        
-        if (person) {
-            DDLogDebug(@"orator record: %@",person);
-            // we're selecting a phonebook record.
-            
-#if TARGET_OS_IPHONE
-            ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, kABPersonEmailProperty);
-#else
-            ABMultiValueRef personEmailAddresses = ABRecordCopyValue(person, (__bridge CFTypeRef) kABEmailProperty);
-#endif
-            
-            if (personEmailAddresses) {
-#if TARGET_OS_IPHONE
-                NSSet* emailAddresses = [NSSet setWithArray:CFBridgingRelease(ABMultiValueCopyArrayOfAllValues(personEmailAddresses))];
-#else
-                const CFIndex emailAddressesCount = ABMultiValueCount(personEmailAddresses);
-                NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:emailAddressesCount];
-                for (CFIndex i =0; i<emailAddressesCount; i++) {
-                    [emailAddresses addObject:CFBridgingRelease(ABMultiValueCopyValueAtIndex(personEmailAddresses, i))];
+    if (contactIdentifier) {
+        NSArray* keysToFetch = @[CNContactEmailAddressesKey];
+        CNContactStore* contactStore = self.contactStore;
+        NSError* contactFetchError = nil;
+        CNContact* contact = [contactStore unifiedContactWithIdentifier:contactIdentifier keysToFetch:keysToFetch error:&contactFetchError];
+        if (contact) {
+            NSArray <CNLabeledValue<NSString *> *> *emailAddressValues = contact.emailAddresses;
+            if (emailAddressValues) {
+                NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:[emailAddressValues count]];
+                for (CNLabeledValue* value in emailAddressValues) {
+                    NSString* str = [value value];
+                    if ([str isKindOfClass:[NSString class]]) {
+                        [emailAddresses addObject:str];
+                    }
                 }
-#endif
                 DDLogDebug(@"emailAddresses: %@",emailAddresses);
                 speechLog.oratorEmailAddresses = emailAddresses;
                 memento.lastOratorEmailAddresses = emailAddresses;
-                
-                CFRelease(personEmailAddresses);
             }
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-            // on OS X, the person record is copied.
-            CFRelease(person);
-#endif
+        } else if (contactFetchError) {
+            DDLogWarn(@"Error fetching contact: %@",contactFetchError);
         }
     }
     
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
 }
-
 
 
 -(BOOL) greenButtonPressed:(id) sender;
@@ -630,10 +616,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 -(void) cleanupAddressBook
 {
-    if (_addressBook) {
-        CFRelease(_addressBook);
-        _addressBook = NULL;
-    }
+    _contactStore = nil;
 }
 
 -(BOOL)timerStarted
@@ -830,20 +813,15 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
     return _markBlinkSound;
 }
 
-@synthesize addressBook = _addressBook;
 
--(ABAddressBookRef)addressBook
-{
-    if (!_addressBook) {
-#if TARGET_OS_IPHONE
-        _addressBook = ABAddressBookCreateWithOptions(NULL, NULL);
-#else
-        _addressBook = (ABAddressBookRef) CFBridgingRetain([ABAddressBook addressBook]);
-#endif
+@synthesize contactStore = _contactStore;
+
+-(CNContactStore *)contactStore {
+    if (!_contactStore) {
+        _contactStore = [CNContactStore new];
     }
-    return _addressBook;
+    return _contactStore;
 }
-
 
 #pragma mark NSCoding
 

@@ -21,7 +21,7 @@
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
 @property (nonatomic,strong) BSSpeechType* selectedSpeechType;
-@property (nonatomic) ABRecordID selectedOratorRecordID;
+@property (nonatomic) NSString* selectedOratorUnifiedContactIdentifier;
 @property (nonatomic,strong) NSString* selectedOratorName;
 
 @property (nonatomic,readonly) BOOL selectedSpeechTypeChanged;

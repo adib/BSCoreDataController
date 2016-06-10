@@ -516,9 +516,16 @@ NSString* BSTrackingURLString(NSString* baseString, NSString* term)
 {
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSString* appDisplayName = [BSGetAppDelegate() appDisplayName];
-    NSString* appNameEscaped=[appDisplayName stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-    NSString* termEscaped = [term stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-    NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
+    static NSCharacterSet* urlValueCharacterSet;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSMutableCharacterSet* charSet = [[NSCharacterSet URLQueryAllowedCharacterSet] mutableCopy];
+        [charSet removeCharactersInString:@"="];
+        urlValueCharacterSet = [charSet copy];
+    });
+    NSString* appNameEscaped=[appDisplayName stringByAddingPercentEncodingWithAllowedCharacters:urlValueCharacterSet];
+    NSString* termEscaped = [term stringByAddingPercentEncodingWithAllowedCharacters:urlValueCharacterSet];
+    NSString* appVersionEscaped = [infoDictionary[@"CFBundleShortVersionString"] stringByAddingPercentEncodingWithAllowedCharacters:urlValueCharacterSet];
     NSString* url = [NSString stringWithFormat:@"%@?utm_campaign=Application&utm_source=%@&utm_medium=Application&utm_content=%@-%@&utm_term=%@",baseString,appNameEscaped,appNameEscaped,appVersionEscaped,termEscaped];
     return url;
 }

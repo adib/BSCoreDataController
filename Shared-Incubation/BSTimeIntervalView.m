@@ -38,7 +38,7 @@
 
 - (void)drawRect:(CGRect)rect
 {
-
+    
 #if TARGET_OS_IPHONE
     const CGContextRef context = UIGraphicsGetCurrentContext();
 #else
@@ -67,8 +67,9 @@
         // 23 hours 59 minutes 59 seconds
         NSTimeInterval standardLongTime = 23 * 60*60 + standardShortTime;
         timeComponentSeparator = [NSLocale timeComponentSeparator];
-        standardShortTimeString = [timeIntervalFormatter stringFromTimeInterval:standardShortTime];
-        standardLongTimeString = [timeIntervalFormatter stringFromTimeInterval:standardLongTime];
+        /// use the time component separator as left/right margin buffers for the time display
+        standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
+        standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
     });
     
     const NSTimeInterval oneHour = 60*60;
@@ -90,6 +91,8 @@
         NSFont* baseFont = self.displayFont;
 #endif
         
+        CGSize maxSize = myBounds.size;
+
         NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
         int fontSize = ceilf(myBounds.size.height); // we only use integral font sizes here.
         CGSize standardSize;
@@ -104,11 +107,11 @@
             } else {
                 standardSize = [standardShortTimeString sizeWithAttributes:measuredAttributes];
             }
-            standardSize.width = ceilf(standardSize.width);
-            standardSize.height = ceilf(standardSize.height);
+            standardSize.width = ceilf(standardSize.width/2) * 2;
+            standardSize.height = ceilf(standardSize.height/2) * 2;
 
             fontSize--;
-        } while(fontSize > 0 && (standardSize.width >= myBounds.size.width || standardSize.height >= myBounds.size.height));
+        } while(fontSize > 0 && (standardSize.width >= maxSize.width || standardSize.height >= maxSize.height));
         _measuredAttributes = measuredAttributes;
         
 #if TARGET_OS_IPHONE
@@ -129,7 +132,7 @@
                 NSCharacterSet* delimiterCharset = [NSCharacterSet characterSetWithCharactersInString:[timeComponentSeparator substringWithRange:firstCharRange]];
                 NSDictionary* tabOptions =@{NSTabColumnTerminatorsAttributeName:delimiterCharset};
                 if (displayedTime >= oneHour) {
-                    NSTextTab* tab1 = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentRight location:myBounds.size.width / 4 options:tabOptions];
+                    NSTextTab* tab1 = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentCenter location:myBounds.size.width / 3 options:tabOptions];
 
                     paragraphStyle.tabStops = @[tab1];
                 } else {
@@ -179,7 +182,7 @@
     [attributedTimeString endEditing];
 
     NSStringDrawingContext* timeStringDrawingContext = [NSStringDrawingContext new];
-    const NSStringDrawingOptions stringDrawingOptions = NSStringDrawingUsesLineFragmentOrigin| NSStringDrawingUsesFontLeading;
+    const NSStringDrawingOptions stringDrawingOptions = NSStringDrawingUsesLineFragmentOrigin ;
     CGRect timeStringRect = [attributedTimeString boundingRectWithSize:myBounds.size options:stringDrawingOptions context:timeStringDrawingContext];
     
     CGRect drawingRect;

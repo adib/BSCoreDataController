@@ -62,13 +62,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) showSelectSpeechTypeAlert
 {
-	UIAlertView* alert = [[UIAlertView alloc]
-						   initWithTitle:nil
-						   message:NSLocalizedString(@"Please configure the timer by tapping the Speech Type button.",@"Speech Type button")
-						   delegate:nil
-						   cancelButtonTitle:@"OK"
-						   otherButtonTitles:nil];
-	[alert show];
+    UIAlertController* alertCtrl = [UIAlertController alertControllerWithTitle:NSLocalizedString(@"No Speech Type Configured", @"Speech Type button") message:NSLocalizedString(@"Please configure the timer by tapping the Speech Type button.",@"Speech Type button") preferredStyle:UIAlertControllerStyleAlert];
+    [alertCtrl addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"OK", @"Default confirm") style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+        // nothing
+    }]];
+    [self presentViewController:alertCtrl animated:YES completion:nil];
 }
 
 

@@ -87,6 +87,7 @@
 -(void)loadView
 {
     [super loadView];
+    
     UIView* view = self.containerView;
 
     UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
@@ -100,6 +101,10 @@
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
     
+    [view addSubview:timerIndicatorGreenLabel];
+    [view addSubview:timerIndicatorYellowLabel];
+    [view addSubview:timerIndicatorRedLabel];
+
     // The TV-Out view controller doesn't have these subviews.
     [view addSubview:timerProgressView];
     [view addSubview:timerProgressStopLabel];

@@ -562,9 +562,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     
     view.backgroundColor = params[@"defaultBackgroundColor"];
 
-    [view addSubview:self.timerIndicatorGreenLabel];
-    [view addSubview:self.timerIndicatorYellowLabel];
-    [view addSubview:self.timerIndicatorRedLabel];
     [view addSubview:self.timeIntervalView];
 
     self.containerView = view;

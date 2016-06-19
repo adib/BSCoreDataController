@@ -26,21 +26,6 @@
 
 #if TARGET_OS_IPHONE
 
-@implementation UIPopoverController (UIExtras)
-
--(void) presentPopoverFromSender:(id)sender  permittedArrowDirections:(UIPopoverArrowDirection)arrowDirections animated:(BOOL) animated;
-{
-    CGRect rect = CGRectZero;
-    if ([sender isKindOfClass:[UIButton class]]) {
-        rect = [[(UIButton*) sender titleLabel] frame];
-    } else if([sender isKindOfClass:[UIView class]]) {
-        rect = [(UIView*) sender bounds];
-    }
-    [self presentPopoverFromRect:rect inView:sender permittedArrowDirections:arrowDirections animated:animated];
-}
-
-@end
-
 #endif //TARGET_OS_IPHONE
 
 

@@ -25,13 +25,12 @@
 
 
 
-@interface BSSpeechTimerViewController_Pad ()<UIPopoverControllerDelegate>
+@interface BSSpeechTimerViewController_Pad ()<UIPopoverPresentationControllerDelegate>
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
-@property (nonatomic,strong) UIPopoverController* activePopoverController;
 
-@property (nonatomic,strong) UIPopoverController* selectSpeechTypePopover;
+@property (nonatomic,weak) UIPopoverPresentationController* selectSpeechTypePopover;
 
 @property (nonatomic,strong) NSArray* adViewLayoutConstraints;
 
@@ -40,11 +39,18 @@
 @implementation BSSpeechTimerViewController_Pad
 
 
--(UIPopoverController*) newPopoverControllerWithContentViewController:(UIViewController*) contentCtrl
+-(void) presentInPopover:(UIViewController*) contentCtrl fromSender:(id) sender
 {
-    UIPopoverController* popover = [[UIPopoverController alloc] initWithContentViewController:contentCtrl];
-    popover.delegate = self;
-    return popover;
+    contentCtrl.modalPresentationStyle = UIModalPresentationPopover;
+    if([sender isKindOfClass:[UIView class]]) {
+        UIView* sourceView = sender;
+        UIPopoverPresentationController* popoverCtrl = contentCtrl.popoverPresentationController;
+        popoverCtrl.sourceView = sourceView;
+        popoverCtrl.sourceRect = [sourceView bounds];
+        popoverCtrl.delegate = self;
+    }
+    [self  presentViewController:contentCtrl animated:YES completion:nil];
+
 }
 
 #pragma mark UIViewController
@@ -371,12 +377,12 @@
 }
 
 
-#pragma mark UIPopoverControllerDelegate
+#pragma mark UIPopoverPresentationControllerDelegate
 
 
-- (void)popoverControllerDidDismissPopover:(UIPopoverController *)popoverController
+- (void)popoverPresentationControllerDidDismissPopover:(UIPopoverPresentationController *)popoverPresentationController;
 {
-    if (popoverController == self.selectSpeechTypePopover) {
+    if (popoverPresentationController == self.selectSpeechTypePopover) {
         [self updateSpeechTypeSelection];
         self.selectSpeechTypePopover = nil;
     }
@@ -387,44 +393,29 @@
 -(void) onSpeechHistoryButton:(id) sender
 {
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:[self.delegate speechHistoryListViewController]];
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:navCtrl];
-    self.activePopoverController = popover;
-    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    [self presentInPopover:navCtrl fromSender:sender];
 }
-
 
 
 -(void) onSpeechTypeListButton:(id) sender
 {
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:self.delegate.speechConfigViewController];
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:navCtrl];
-    self.activePopoverController = popover;
-    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    [self presentInPopover:navCtrl fromSender:sender];
 }
-
 
 -(void) onSettingsButton:(id) sender
 {
-    
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:[self.delegate settingsViewController]];
-    UIPopoverController* activePopoverController = self.activePopoverController;
-    
-    if (activePopoverController.isPopoverVisible) {
-        [activePopoverController dismissPopoverAnimated:YES];
-    }    
-    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
-    self.activePopoverController = popover;
-
+    UIViewController* contentCtrl = [self.delegate settingsViewController];
+    [self presentInPopover:contentCtrl fromSender:sender];
 }
 
 
 -(void) selectSpeechType:(id) sender
 {
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
-    UIPopoverController* popover = [self newPopoverControllerWithContentViewController:selectionCtrl];
-    self.selectSpeechTypePopover = popover;
-    [popover presentPopoverFromSender:sender permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+    [self presentInPopover:selectionCtrl fromSender:sender];
     self.speechTypeSelectionViewController = selectionCtrl;
+    self.selectSpeechTypePopover = selectionCtrl.popoverPresentationController;
 }
 
 

@@ -7,6 +7,7 @@
 //
 #import <iAd/iAd.h>
 #import "FoundationAdditions.h"
+#import "UIExtras.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
@@ -26,19 +27,20 @@
 
 
 @implementation BSSpeechTimerViewController_Phone {
-    UIInterfaceOrientation _lastInterfaceOrientation;
+    //UIInterfaceOrientation _lastInterfaceOrientation;
+    BOOL _lastOrientationIsLandscape;
 }
 
--(void) layoutForInterfaceOrientation:(UIInterfaceOrientation) toInterfaceOrientation fromInterfaceOrientation:(UIInterfaceOrientation) currentInterfaceOrientation
+-(void) layoutForInterfaceIsLandscape:(BOOL) toLandscape fromInterfaceWasLandscape:(UIInterfaceOrientation) currentIsLandscape
 {
     UIView* view = self.containerView;
-    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+    if (!currentIsLandscape && toLandscape) {
         // from portrait to landscape
         [view removeConstraints:self.portraitSpecificLayoutConstraints];
         [view addConstraints:self.landscapeSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeAll;
         [self.tabBarController.tabBar setHidden:YES];
-    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
+    } else if(currentIsLandscape && !toLandscape) {
         [view removeConstraints:self.landscapeSpecificLayoutConstraints];
         [view addConstraints:self.portraitSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeNone;
@@ -46,9 +48,9 @@
     }
 }
 
--(void) setupControlsForInterfaceOrientation:(UIInterfaceOrientation) interfaceOrientation
+-(void) setupControlsForInterfaceIsLandscape:(BOOL) interfaceIsLandscape
 {
-    if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
+    if (interfaceIsLandscape) {
         self.startButton.alpha = 0;
         self.stopButton.alpha = 0;
         self.speechTypeSelectionButton.alpha = 0;
@@ -173,7 +175,7 @@
         self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:YES];
     }
-    _lastInterfaceOrientation = interfaceOrientation;
+    _lastOrientationIsLandscape = [self isLandscape];
     
     if ([params[@"poseForLaunchImage"] boolValue]) {
         timeIntervalView.hidden = YES;
@@ -192,35 +194,37 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    UIInterfaceOrientation interfaceOrientation = self.interfaceOrientation;
-    if (interfaceOrientation != _lastInterfaceOrientation) {
-        [self setupControlsForInterfaceOrientation:interfaceOrientation];
-        [self layoutForInterfaceOrientation:interfaceOrientation fromInterfaceOrientation:_lastInterfaceOrientation];
+    BOOL isLandscape = [self isLandscape];
+    if (isLandscape != _lastOrientationIsLandscape) {
+        [self setupControlsForInterfaceIsLandscape:isLandscape];
+        [self layoutForInterfaceIsLandscape:isLandscape fromInterfaceWasLandscape:_lastOrientationIsLandscape];
     }
-    _lastInterfaceOrientation = interfaceOrientation;
+    _lastOrientationIsLandscape = isLandscape;
     
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
 
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+- (void)viewWillTransitionToSize:(CGSize)size
+       withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
 {
-    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-    UIInterfaceOrientation currentInterfaceOrientation = self.interfaceOrientation;
-    [self layoutForInterfaceOrientation:toInterfaceOrientation fromInterfaceOrientation:currentInterfaceOrientation];
-    
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    BOOL isLandscape = size.width > size.height;
+    [self layoutForInterfaceIsLandscape:isLandscape fromInterfaceWasLandscape:_lastOrientationIsLandscape];
+    [coordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
+        [self setNeedsStatusBarAppearanceUpdate];
+        [self setupControlsForInterfaceIsLandscape:isLandscape];
+        [self.view layoutIfNeeded];
+        [self.view setNeedsDisplay];
+    } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
+        _lastOrientationIsLandscape = [self isLandscape];
+    }];
 }
 
-- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
-{
-    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
-    [self setNeedsStatusBarAppearanceUpdate];
-    [self setupControlsForInterfaceOrientation:interfaceOrientation];
-}
 
 -(BOOL)prefersStatusBarHidden
 {
-    return UIInterfaceOrientationIsLandscape(self.interfaceOrientation);
+    return [self isLandscape];
 }
 
 #pragma mark BSAdvertisingManagerDelegate

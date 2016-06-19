@@ -201,8 +201,8 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
 
-    
-    if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
+    BOOL isLandscape = [self isLandscape];
+    if (!isLandscape) {
         [view addConstraints:portraitSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeNone;
         [self.tabBarController.tabBar setHidden:NO];
@@ -213,7 +213,7 @@
         [self.tabBarController.tabBar setHidden:YES];
     }
 
-    if (UIInterfaceOrientationIsPortrait([UIApplication sharedApplication].statusBarOrientation)) {
+    if (!isLandscape) {
         [view addConstraints:portraitSpecificLayoutConstraints];
     } else {
         // landscape
@@ -241,33 +241,57 @@
 }
 
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+//- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
+//{
+//    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+//    UIInterfaceOrientation currentInterfaceOrientation = self.interfaceOrientation;
+//    UIView* view = self.view;
+//    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+//        // from portrait to landscape
+//        [view removeConstraints:self.portraitSpecificLayoutConstraints];
+//        [view addConstraints:self.landscapeSpecificLayoutConstraints];
+//    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
+//        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
+//        [view addConstraints:self.portraitSpecificLayoutConstraints];
+//    }
+//}
+//
+//- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
+//{
+//    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
+//    [self setNeedsStatusBarAppearanceUpdate];
+//}
+//
+//-(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
+//{
+//    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+//    UIView* view = self.view;
+//    [view setNeedsUpdateConstraints];
+//    [view setNeedsLayout];
+//}
+
+- (void)viewWillTransitionToSize:(CGSize)size
+       withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
 {
-    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-    UIInterfaceOrientation currentInterfaceOrientation = self.interfaceOrientation;
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    BOOL currentIsLandscape = [self isLandscape];
+    BOOL nextIsLandscape = size.width > size.height;
     UIView* view = self.view;
-    if (UIInterfaceOrientationIsPortrait(currentInterfaceOrientation) && UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+    if (!currentIsLandscape && nextIsLandscape) {
         // from portrait to landscape
         [view removeConstraints:self.portraitSpecificLayoutConstraints];
         [view addConstraints:self.landscapeSpecificLayoutConstraints];
-    } else if(UIInterfaceOrientationIsLandscape(currentInterfaceOrientation) && UIInterfaceOrientationIsPortrait(toInterfaceOrientation)) {
+    } else if(currentIsLandscape && !nextIsLandscape) {
         [view removeConstraints:self.landscapeSpecificLayoutConstraints];
         [view addConstraints:self.portraitSpecificLayoutConstraints];
     }
-}
-
-- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
-{
-    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
-    [self setNeedsStatusBarAppearanceUpdate];
-}
-
--(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
-{
-    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
-    UIView* view = self.view;
     [view setNeedsUpdateConstraints];
     [view setNeedsLayout];
+    [coordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
+        [view layoutIfNeeded];
+        [self setNeedsStatusBarAppearanceUpdate];
+    } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
+    }];
 }
 
 #pragma mark Properties

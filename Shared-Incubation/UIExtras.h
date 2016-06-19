@@ -22,7 +22,11 @@
 
 #if TARGET_OS_IPHONE
 
+@interface UIViewController (UIExtras)
 
+-(BOOL) isLandscape;
+
+@end
 
 #endif //TARGET_OS_IPHONE
 

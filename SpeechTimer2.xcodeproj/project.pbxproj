@@ -240,7 +240,6 @@
 		C0A89467188D3B9A0082CE08 /* BSOverlayGrabHandleView.m in Sources */ = {isa = PBXBuildFile; fileRef = C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */; };
 		C0A89469188D3B9A0082CE08 /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C0A8946A188D3B9A0082CE08 /* UIImage+ImageEffects.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E84516187926000021E821 /* UIImage+ImageEffects.m */; };
-		C0A8946B188D3B9A0082CE08 /* BSAlertViewDelegateBlock.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F909F4186AF70700EED72D /* BSAlertViewDelegateBlock.m */; };
 		C0A8946C188D3B9A0082CE08 /* BSSpeechTimerViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */; };
 		C0A8946D188D3B9A0082CE08 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A8946E188D3B9A0082CE08 /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
@@ -509,7 +508,6 @@
 		C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
 		C0F661CF17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */; };
-		C0F909F5186AF70700EED72D /* BSAlertViewDelegateBlock.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F909F4186AF70700EED72D /* BSAlertViewDelegateBlock.m */; };
 		C0FB68B3177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FB68B2177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m */; };
 		C0FB68B4177ED45900E1A217 /* BSSpeechTimerViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */; };
 		C0FE9C591788055300834A15 /* BSSpeechLogMemo.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C491788055300834A15 /* BSSpeechLogMemo.m */; };
@@ -901,8 +899,6 @@
 		C0F5653018743622009233F7 /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/iAd.framework; sourceTree = DEVELOPER_DIR; };
 		C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeechTimerConstants.h; sourceTree = "<group>"; };
 		C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeechTimerConstants.m; sourceTree = "<group>"; };
-		C0F909F3186AF70700EED72D /* BSAlertViewDelegateBlock.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSAlertViewDelegateBlock.h; sourceTree = "<group>"; };
-		C0F909F4186AF70700EED72D /* BSAlertViewDelegateBlock.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSAlertViewDelegateBlock.m; sourceTree = "<group>"; };
 		C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewControllerIOS.h; sourceTree = "<group>"; };
 		C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewControllerIOS.m; sourceTree = "<group>"; };
 		C0FB68B1177ED31200E1A217 /* BSSpeechTimerViewController_Phone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Phone.h; sourceTree = "<group>"; };
@@ -1275,8 +1271,6 @@
 				C0379B5117983563004F15B3 /* UIKitAdditions.m */,
 				C0AEEF3617DB664B00A9FB31 /* BSLookupTextField.h */,
 				C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */,
-				C0F909F3186AF70700EED72D /* BSAlertViewDelegateBlock.h */,
-				C0F909F4186AF70700EED72D /* BSAlertViewDelegateBlock.m */,
 				C09EB46C1874515F00A63485 /* BSAdvertisingManager.h */,
 				C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */,
 				C0C84DBB1942B4C300AF4C00 /* BSCrashLyticsLogger.h */,
@@ -2485,7 +2479,6 @@
 				C0A89467188D3B9A0082CE08 /* BSOverlayGrabHandleView.m in Sources */,
 				C0A89469188D3B9A0082CE08 /* BSTimeIntervalFormatter.m in Sources */,
 				C0A8946A188D3B9A0082CE08 /* UIImage+ImageEffects.m in Sources */,
-				C0A8946B188D3B9A0082CE08 /* BSAlertViewDelegateBlock.m in Sources */,
 				C0A8946C188D3B9A0082CE08 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C0A8946D188D3B9A0082CE08 /* BSUserInterfaceDefaults.m in Sources */,
 				C0A8946E188D3B9A0082CE08 /* BSSpeechTimerViewController_Pad.m in Sources */,
@@ -2566,7 +2559,6 @@
 				C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */,
 				C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
 				C0E84517187926000021E821 /* UIImage+ImageEffects.m in Sources */,
-				C0F909F5186AF70700EED72D /* BSAlertViewDelegateBlock.m in Sources */,
 				C0FB68B4177ED45900E1A217 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */,
@@ -3063,7 +3055,7 @@
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
+				PROVISIONING_PROFILE = "d7ac89ac-3af6-4eb1-aebf-37fa25c5169f";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -3123,7 +3115,7 @@
 					"-DNS_BLOCK_ASSERTIONS=1",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "";
+				PROVISIONING_PROFILE = "d7ac89ac-3af6-4eb1-aebf-37fa25c5169f";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;

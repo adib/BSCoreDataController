@@ -12,8 +12,6 @@
 		A4643E7907EF4BC1B3C61831 /* libPods-SpeechTimerHD.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 968548986B5049B29359D0F6 /* libPods-SpeechTimerHD.a */; };
 		A5F8FDA3BE174463954D8740 /* libPods-SpeechTimerScaffold.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA32373D482E4F0497425FFC /* libPods-SpeechTimerScaffold.a */; };
 		C00232FE189929600073766D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
-		C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
 		C00E5FE618EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
 		C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
@@ -70,10 +68,6 @@
 		C01C1BD61791407600B17495 /* TimeUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD31791407600B17495 /* TimeUtilities.m */; };
 		C01C1BD91791448100B17495 /* BSTimerPickerCellIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */; };
 		C01D6F0D18E7F758004FA65B /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCE17C9258000F16CA7 /* CoreAudio.framework */; };
-		C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */; };
-		C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */; };
-		C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */; };
-		C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
 		C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01F8DA418708F74000D6BC2 /* CoreMotion.framework */; };
 		C0220890181272C800D2DEA4 /* BSRemoveAllTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */; };
 		C02208961812753700D2DEA4 /* BSExportCSVTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */; };
@@ -281,12 +275,8 @@
 		C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
 		C0A8949D188D3B9A0082CE08 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CE1773349C002694E4 /* Foundation.framework */; };
 		C0A8949E188D3B9A0082CE08 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903D01773349C002694E4 /* CoreGraphics.framework */; };
-		C0A894A0188D3B9A0082CE08 /* BSSpeechTypesTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187D17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png */; };
 		C0A894A1188D3B9A0082CE08 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
-		C0A894A2188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */; };
 		C0A894A3188D3B9A0082CE08 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
-		C0A894A4188D3B9A0082CE08 /* BSTimerTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187217BF93B70068DB03 /* BSTimerTabBarIcon.png */; };
-		C0A894A7188D3B9A0082CE08 /* BSSpeechTypesTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187E17BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png */; };
 		C0A894A8188D3B9A0082CE08 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
 		C0A894AA188D3B9A0082CE08 /* iOS-Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0A677BE177E897500A5AB68 /* iOS-Media.xcassets */; };
 		C0A894AB188D3B9A0082CE08 /* BSUserInterfaceDefaults-iOS.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */; };
@@ -295,19 +285,13 @@
 		C0A894AE188D3B9A0082CE08 /* BSUserInterfaceDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677D0177EB0DA00A5AB68 /* BSUserInterfaceDefaults.plist */; };
 		C0A894AF188D3B9A0082CE08 /* BSUserInterfaceDefaults-iPad.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */; };
 		C0A894B0188D3B9A0082CE08 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = C0B903DE1773349D002694E4 /* Default.png */; };
-		C0A894B1188D3B9A0082CE08 /* BSTimerFlagGrabHandle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */; };
 		C0A894B2188D3B9A0082CE08 /* alarm.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634E179ABF8C00823647 /* alarm.aif */; };
-		C0A894B4188D3B9A0082CE08 /* BSTimerFlagGrabHandle.png in Resources */ = {isa = PBXBuildFile; fileRef = C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */; };
-		C0A894B5188D3B9A0082CE08 /* BSTimerTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187317BF93B70068DB03 /* BSTimerTabBarIcon@2x.png */; };
 		C0A894B6188D3B9A0082CE08 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0B903E01773349D002694E4 /* Default@2x.png */; };
 		C0A894B7188D3B9A0082CE08 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
-		C0A894B8188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */; };
-		C0A894B9188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */; };
 		C0A894BA188D3B9A0082CE08 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0B903E21773349D002694E4 /* Default-568h@2x.png */; };
 		C0A894BB188D3B9A0082CE08 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
 		C0A894BC188D3B9A0082CE08 /* doorbell.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634D179ABF8C00823647 /* doorbell.aif */; };
 		C0A894BD188D3B9A0082CE08 /* mark-green.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CF17B8BADC004AE113 /* mark-green.wav */; };
-		C0A894BE188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */; };
 		C0A894BF188D3B9A0082CE08 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
 		C0A894D0188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A894CF188D480F0082CE08 /* BSSpeechTimerAppDelegate.m */; };
 		C0A894D1188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A894CF188D480F0082CE08 /* BSSpeechTimerAppDelegate.m */; };
@@ -345,10 +329,6 @@
 		C0BF5A5417870EA800E66199 /* BSSettingsViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A5317870EA800E66199 /* BSSettingsViewControllerIOS.m */; };
 		C0BF5A5717870EBD00E66199 /* BSSettingsViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A5617870EBD00E66199 /* BSSettingsViewController_Phone.m */; };
 		C0BF5A5A17870ED100E66199 /* BSSettingsViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C0BF5A5917870ED100E66199 /* BSSettingsViewController_Pad.m */; };
-		C0C0187417BF93B70068DB03 /* BSTimerTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187217BF93B70068DB03 /* BSTimerTabBarIcon.png */; };
-		C0C0187517BF93B70068DB03 /* BSTimerTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187317BF93B70068DB03 /* BSTimerTabBarIcon@2x.png */; };
-		C0C0187F17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187D17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png */; };
-		C0C0188017BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = C0C0187E17BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png */; };
 		C0C06F471775617B004FF4B4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903EC177335D6002694E4 /* Cocoa.framework */; };
 		C0C06F4D1775617B004FF4B4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F4B1775617B004FF4B4 /* InfoPlist.strings */; };
 		C0C06F4F1775617B004FF4B4 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C06F4E1775617B004FF4B4 /* main.m */; };
@@ -586,8 +566,6 @@
 		A5A55B461B2192AE8B83A371 /* Pods-SpeechTimerBeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerBeta.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SpeechTimerBeta/Pods-SpeechTimerBeta.debug.xcconfig"; sourceTree = "<group>"; };
 		BFA9263CE7DF5E29F5602B16 /* Pods-SpeechTimerScaffold.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerScaffold.release.xcconfig"; path = "Pods/Target Support Files/Pods-SpeechTimerScaffold/Pods-SpeechTimerScaffold.release.xcconfig"; sourceTree = "<group>"; };
 		C00232FD189929600073766D /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerFlagGrabHandle.png; sourceTree = "<group>"; };
-		C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerFlagGrabHandle@2x.png"; sourceTree = "<group>"; };
 		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
 		C00E5FE418EFE27300F83758 /* BSToolbar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSToolbar.h; sourceTree = "<group>"; };
 		C00E5FE518EFE27300F83758 /* BSToolbar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSToolbar.m; sourceTree = "<group>"; };
@@ -625,10 +603,6 @@
 		C01C1BD31791407600B17495 /* TimeUtilities.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TimeUtilities.m; sourceTree = "<group>"; };
 		C01C1BD71791448100B17495 /* BSTimerPickerCellIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimerPickerCellIOS.h; sourceTree = "<group>"; };
 		C01C1BD81791448100B17495 /* BSTimerPickerCellIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimerPickerCellIOS.m; sourceTree = "<group>"; };
-		C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
-		C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerSelectedTabBarIcon.png; sourceTree = "<group>"; };
-		C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSpeechTypesSelectedTabBarIcon@2x.png"; sourceTree = "<group>"; };
-		C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSpeechTypesSelectedTabBarIcon.png; sourceTree = "<group>"; };
 		C01F8DA418708F74000D6BC2 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreMotion.framework; sourceTree = DEVELOPER_DIR; };
 		C022088F181272C800D2DEA4 /* BSRemoveAllTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSRemoveAllTemplate.pdf; sourceTree = "<group>"; };
 		C02208951812753700D2DEA4 /* BSExportCSVTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSExportCSVTemplate.pdf; sourceTree = "<group>"; };
@@ -820,10 +794,6 @@
 		C0BF5A5617870EBD00E66199 /* BSSettingsViewController_Phone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSettingsViewController_Phone.m; sourceTree = "<group>"; };
 		C0BF5A5817870ED100E66199 /* BSSettingsViewController_Pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSettingsViewController_Pad.h; sourceTree = "<group>"; };
 		C0BF5A5917870ED100E66199 /* BSSettingsViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSettingsViewController_Pad.m; sourceTree = "<group>"; };
-		C0C0187217BF93B70068DB03 /* BSTimerTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSTimerTabBarIcon.png; sourceTree = "<group>"; };
-		C0C0187317BF93B70068DB03 /* BSTimerTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSTimerTabBarIcon@2x.png"; sourceTree = "<group>"; };
-		C0C0187D17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BSSpeechTypesTabBarIcon@2x.png"; sourceTree = "<group>"; };
-		C0C0187E17BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BSSpeechTypesTabBarIcon.png; sourceTree = "<group>"; };
 		C0C06F461775617B004FF4B4 /* SpeechTimerScaffold.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerScaffold.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0C06F4A1775617B004FF4B4 /* SpeechTimerScaffold-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "SpeechTimerScaffold-Info.plist"; sourceTree = "<group>"; };
 		C0C06F4C1775617B004FF4B4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -1558,16 +1528,6 @@
 		C0C0187117BF93B70068DB03 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				C00561AF18713DE300EC3E38 /* BSTimerFlagGrabHandle.png */,
-				C00561B018713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png */,
-				C01D85A317C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png */,
-				C01D85A417C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png */,
-				C01D85A517C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png */,
-				C01D85A617C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png */,
-				C0C0187D17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png */,
-				C0C0187E17BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png */,
-				C0C0187217BF93B70068DB03 /* BSTimerTabBarIcon.png */,
-				C0C0187317BF93B70068DB03 /* BSTimerTabBarIcon@2x.png */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1987,12 +1947,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
-				C0A894A0188D3B9A0082CE08 /* BSSpeechTypesTabBarIcon@2x.png in Resources */,
 				C0A894A1188D3B9A0082CE08 /* UserDefaults.plist in Resources */,
-				C0A894A2188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon.png in Resources */,
 				C0A894A3188D3B9A0082CE08 /* pop.aif in Resources */,
-				C0A894A4188D3B9A0082CE08 /* BSTimerTabBarIcon.png in Resources */,
-				C0A894A7188D3B9A0082CE08 /* BSSpeechTypesTabBarIcon.png in Resources */,
 				C0A894A8188D3B9A0082CE08 /* Preload.plist in Resources */,
 				C0A894AA188D3B9A0082CE08 /* iOS-Media.xcassets in Resources */,
 				C0A894AB188D3B9A0082CE08 /* BSUserInterfaceDefaults-iOS.plist in Resources */,
@@ -2002,23 +1958,17 @@
 				C0A894AF188D3B9A0082CE08 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
 				C0C84DC51942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0A894B0188D3B9A0082CE08 /* Default.png in Resources */,
-				C0A894B1188D3B9A0082CE08 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C0A894B2188D3B9A0082CE08 /* alarm.aif in Resources */,
 				C00FDDC618E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
-				C0A894B4188D3B9A0082CE08 /* BSTimerFlagGrabHandle.png in Resources */,
-				C0A894B5188D3B9A0082CE08 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0A894B6188D3B9A0082CE08 /* Default@2x.png in Resources */,
 				C0A894B7188D3B9A0082CE08 /* HistoryMailTemplate.csv in Resources */,
 				C00FDDC218E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
-				C0A894B8188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */,
 				C00FDDBA18E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
-				C0A894B9188D3B9A0082CE08 /* BSTimerSelectedTabBarIcon@2x.png in Resources */,
 				C0A894BA188D3B9A0082CE08 /* Default-568h@2x.png in Resources */,
 				C0A894BB188D3B9A0082CE08 /* HistoryMailTemplate.html in Resources */,
 				C0A894BC188D3B9A0082CE08 /* doorbell.aif in Resources */,
 				C0A894BD188D3B9A0082CE08 /* mark-green.wav in Resources */,
 				C00FDDBE18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
-				C0A894BE188D3B9A0082CE08 /* BSSpeechTypesSelectedTabBarIcon.png in Resources */,
 				C0A894BF188D3B9A0082CE08 /* mark-yellow.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2027,12 +1977,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C0C0187F17BFBC730068DB03 /* BSSpeechTypesTabBarIcon@2x.png in Resources */,
 				C027E60A18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
-				C01D85AA17C8E8250074C3CF /* BSTimerSelectedTabBarIcon.png in Resources */,
 				C09D634F179ABF8C00823647 /* pop.aif in Resources */,
-				C0C0187417BF93B70068DB03 /* BSTimerTabBarIcon.png in Resources */,
-				C0C0188017BFBC730068DB03 /* BSSpeechTypesTabBarIcon.png in Resources */,
 				C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */,
 				C0A677BF177E897500A5AB68 /* iOS-Media.xcassets in Resources */,
 				C0BF5A451786FB5F00E66199 /* BSUserInterfaceDefaults-iOS.plist in Resources */,
@@ -2042,23 +1988,17 @@
 				C0A677CE177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
 				C0C84DC21942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0B903DF1773349D002694E4 /* Default.png in Resources */,
-				C00561B218713DE300EC3E38 /* BSTimerFlagGrabHandle@2x.png in Resources */,
 				C09D6355179ABF8C00823647 /* alarm.aif in Resources */,
 				C00FDDC318E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */,
-				C00561B118713DE300EC3E38 /* BSTimerFlagGrabHandle.png in Resources */,
-				C0C0187517BF93B70068DB03 /* BSTimerTabBarIcon@2x.png in Resources */,
 				C0B903E11773349D002694E4 /* Default@2x.png in Resources */,
 				C05843E317BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C00FDDBF18E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
-				C01D85AB17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon@2x.png in Resources */,
 				C00FDDB718E7C61C00B1CBCA /* timelight_buzzer.aiff in Resources */,
-				C01D85A917C8E8250074C3CF /* BSTimerSelectedTabBarIcon@2x.png in Resources */,
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
 				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
 				C00FDDBB18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
-				C01D85AC17C8E8250074C3CF /* BSSpeechTypesSelectedTabBarIcon.png in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

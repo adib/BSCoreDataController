@@ -97,6 +97,7 @@
 		C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C027E60A18589A3F0073C2B3 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
 		C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
+		C0289F711D1AD23E00CE52D3 /* LaunchStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */; };
 		C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC217758634001F3F23 /* QuartzCore.framework */; };
 		C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC41775863D001F3F23 /* CoreGraphics.framework */; };
 		C0334D6A18853D09006F2C0A /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0334D6918853D09006F2C0A /* MacImages.xcassets */; };
@@ -627,6 +628,7 @@
 		C026975F17C9ED5800DE36B7 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		C026976117C9ED6100DE36B7 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		C027E60918589A3F0073C2B3 /* UserDefaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = UserDefaults.plist; sourceTree = "<group>"; };
+		C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchStoryboard.storyboard; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 		C0334D6918853D09006F2C0A /* MacImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = MacImages.xcassets; path = ../../SpeechTimer/MacImages.xcassets; sourceTree = "<group>"; };
@@ -1528,6 +1530,7 @@
 		C0C0187117BF93B70068DB03 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1825,7 +1828,7 @@
 			isa = PBXProject;
 			attributes = {
 				CLASSPREFIX = BS;
-				LastUpgradeCheck = 0510;
+				LastUpgradeCheck = 0730;
 				ORGANIZATIONNAME = "Basil Salad Software";
 				TargetAttributes = {
 					C0A89441188D3B9A0082CE08 = {
@@ -1999,6 +2002,7 @@
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
 				C00FDDBB18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
+				C0289F711D1AD23E00CE52D3 /* LaunchStoryboard.storyboard in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2820,6 +2824,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
@@ -2878,6 +2883,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
 				SDKROOT = iphoneos;
@@ -2891,7 +2897,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 37;
+				ENABLE_TESTABILITY = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1";
 				HEADER_SEARCH_PATHS = "$(inherited)";
 				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
@@ -2906,7 +2913,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_MODULES = YES;
-				CURRENT_PROJECT_VERSION = 36;
+				CURRENT_PROJECT_VERSION = 37;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					NS_BLOCK_ASSERTIONS,
 					NDEBUG,
@@ -2970,6 +2977,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "d7ac89ac-3af6-4eb1-aebf-37fa25c5169f";
 				SDKROOT = iphoneos;
@@ -3030,8 +3038,9 @@
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",
 				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "d7ac89ac-3af6-4eb1-aebf-37fa25c5169f";
+				PROVISIONING_PROFILE = "0d001df5-91bd-455c-bf13-12b7e0142910";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -3088,6 +3097,7 @@
 				);
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CODE_SIGN_FLAGS = "--deep";
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -3139,6 +3149,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
 				OTHER_CODE_SIGN_FLAGS = "--deep";
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -3188,6 +3199,7 @@
 				INFOPLIST_FILE = "OSX-Scaffold/SpeechTimerScaffold-Info.plist";
 				MACOSX_DEPLOYMENT_TARGET = 10.8;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				WRAPPER_EXTENSION = app;
@@ -3229,6 +3241,7 @@
 				);
 				INFOPLIST_FILE = "OSX-Scaffold/SpeechTimerScaffold-Info.plist";
 				MACOSX_DEPLOYMENT_TARGET = 10.8;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				WRAPPER_EXTENSION = app;
@@ -3288,6 +3301,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
@@ -3344,6 +3358,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
 				PROVISIONING_PROFILE = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;

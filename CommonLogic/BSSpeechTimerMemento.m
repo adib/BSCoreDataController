@@ -56,13 +56,13 @@
     }
     
     if (_speechLog) {
-        _speechLogObjectURI = _speechLog.objectID.URIRepresentation;
+        _speechLogObjectURI = [[_speechLog objectID] URIRepresentation];
     }
     if (_speechLogObjectURI) {
         [encoder encodeObject:_speechLogObjectURI forKey:@"speechLogObjectURI"];
     }
     if (_speechType) {
-        _speechTypeObjectURI = _speechType.objectID.URIRepresentation;
+        _speechTypeObjectURI = [[_speechType objectID] URIRepresentation];
     }
     if (_speechTypeObjectURI) {
         [encoder encodeObject:_speechTypeObjectURI forKey:@"speechTypeObjectURI"];

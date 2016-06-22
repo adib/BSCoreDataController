@@ -68,7 +68,7 @@
 	<string>Helvetica Neue</string>
 	<key>flagBlurRadius</key>
 	<integer>30</integer>
-	<key>poseForScreenshot</key>
+	<key>poseForLaunchImage</key>
 	<false/>
 </dict>
 </plist>

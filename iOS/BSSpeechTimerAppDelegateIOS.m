@@ -429,6 +429,15 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     
     self.window = [self newWindowForScreen:[UIScreen mainScreen]];
     [self setupUserInterface];
+    if (poseForLaunchImage) {
+        UIViewController* mainCtrl = self.window.rootViewController;
+        if ([mainCtrl isKindOfClass:[UITabBarController class]]) {
+            UITabBarController* tabCtrl = (id) mainCtrl;
+            for(UITabBarItem* barItem in tabCtrl.tabBar.items) {
+                barItem.title = @"";
+            }
+        }
+    }
     
 #ifdef BETA_VERSION
     DDLogDebug(@"Not showing advertisement for beta version");

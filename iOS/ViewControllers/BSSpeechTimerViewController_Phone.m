@@ -192,6 +192,8 @@
         timerIndicatorGreenLabel.text = @"";
         timerIndicatorYellowLabel.text = @"";
         timerIndicatorRedLabel.text = @"";
+        
+        [flagTriggerButton setTitle:@"" forState:UIControlStateNormal];
     }
 }
 

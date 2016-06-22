@@ -58,7 +58,7 @@
     NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:objectContext];
 #if BETA_VERSION
     BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
-    if ([defaults[@"poseForScreenshot"] boolValue]) {
+    if ([defaults[@"poseForLaunchImage"] boolValue]) {
         [speechLog enumerateObjectsUsingBlock:^(BSSpeechLog* log, NSUInteger idx, BOOL *stop) {
             [objectContext deleteObject:log];
         }];

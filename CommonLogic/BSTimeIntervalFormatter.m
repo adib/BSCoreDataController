@@ -38,6 +38,7 @@
 
 - (BOOL)getObjectValue:(id *)anObject forString:(NSString *)string errorDescription:(NSString **)error
 {
+    // TODO: update the reverse transform in OS X
     NSString* timeMarkLabel = string;
     NSString* separator = [NSLocale timeComponentSeparator];
     NSArray* components = [timeMarkLabel componentsSeparatedByString:separator];

@@ -128,6 +128,8 @@
 		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
+		C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
+		C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
@@ -166,6 +168,7 @@
 		C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */ = {isa = PBXBuildFile; fileRef = C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */; };
 		C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = C09A2B6A18A62B710071C9FD /* BSLabel.m */; };
 		C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; };
+		C09C418E1D1B6E96005F9A7F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C07370691CFDF857008C42B2 /* BSCoreDataController.m */; };
 		C09D634F179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
 		C09D6350179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
 		C09D6351179ABF8C00823647 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
@@ -899,6 +902,7 @@
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
 				C0A8948D188D3B9A0082CE08 /* CoreImage.framework in Frameworks */,
 				C0A8948E188D3B9A0082CE08 /* CoreMotion.framework in Frameworks */,
+				C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */,
 				C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */,
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
@@ -906,6 +910,7 @@
 				C01928301D02A1E3006A94FC /* libFlurry_7.6.3.a in Frameworks */,
 				C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
+				C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */,
 				C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */,
 				C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */,
 				C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */,
@@ -2400,6 +2405,7 @@
 				C0A89469188D3B9A0082CE08 /* BSTimeIntervalFormatter.m in Sources */,
 				C0A8946A188D3B9A0082CE08 /* UIImage+ImageEffects.m in Sources */,
 				C0A8946C188D3B9A0082CE08 /* BSSpeechTimerViewControllerIOS.m in Sources */,
+				C09C418E1D1B6E96005F9A7F /* BSCoreDataController.m in Sources */,
 				C0A8946D188D3B9A0082CE08 /* BSUserInterfaceDefaults.m in Sources */,
 				C0A8946E188D3B9A0082CE08 /* BSSpeechTimerViewController_Pad.m in Sources */,
 				C0A8946F188D3B9A0082CE08 /* BSSpeechConfigViewController_Pad.m in Sources */,
@@ -2817,10 +2823,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
-					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				ONLY_ACTIVE_ARCH = NO;
@@ -2876,10 +2879,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
-					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				ONLY_ACTIVE_ARCH = NO;

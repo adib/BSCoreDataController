@@ -61,6 +61,7 @@
     label.textAlignment = NSTextAlignmentCenter;
     label.numberOfLines = 1;
     label.adjustsFontSizeToFitWidth = YES;
+    label.minimumScaleFactor = 0.25;
     label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorExternalDisplayFontHeight"] floatValue]];
     return label;
 }
@@ -94,7 +95,9 @@
     [view addSubview:oratorNameLabel];
     [view addSubview:speechTypeLabel];
     
-
+    [view addSubview:timerIndicatorGreenLabel];
+    [view addSubview:timerIndicatorYellowLabel];
+    [view addSubview:timerIndicatorRedLabel];
     
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,oratorNameLabel,speechTypeLabel);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {

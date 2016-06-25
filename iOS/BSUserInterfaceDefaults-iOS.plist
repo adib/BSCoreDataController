@@ -27,11 +27,11 @@
 	<key>timerProgressViewHeightMetric</key>
 	<integer>12</integer>
 	<key>timerIndicatorExternalDisplayFontHeight</key>
-	<integer>66</integer>
+	<integer>250</integer>
 	<key>timerIndicatorExternalDisplayHeightRatio</key>
 	<real>0.34</real>
 	<key>defaultExternalDisplayFontHeight</key>
-	<integer>60</integer>
+	<integer>88</integer>
 	<key>speechTypeSelectionButtonHeightMetric</key>
 	<integer>52</integer>
 	<key>speechTypeSelectionButtonHeightPriority</key>

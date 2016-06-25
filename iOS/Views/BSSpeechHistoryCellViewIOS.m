@@ -192,6 +192,11 @@
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechStartTimeLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechDurationLabel]-defaultVerticalGapMetric@defaultVerticalGapPriority-|" options:0 metrics:layoutMetrics views:viewBindings]];
 
+    // square label or longer
+    NSLayoutConstraint* squareLabelConstraint = [NSLayoutConstraint constraintWithItem:speechDurationLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:speechDurationLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0];
+    squareLabelConstraint.priority = UILayoutPriorityDefaultHigh;
+    [view addConstraint:squareLabelConstraint];
+    
     NSMutableArray* oratorNamePresentConstraints = [NSMutableArray new];
     [oratorNamePresentConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[speechTypeLabel]-0-[oratorNameLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [oratorNamePresentConstraints addObject:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];

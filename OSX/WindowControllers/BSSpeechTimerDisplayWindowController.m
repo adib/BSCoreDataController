@@ -38,7 +38,7 @@
 
 +(NSUInteger) defaultWindowStyleMask
 {
-    return NSResizableWindowMask|NSClosableWindowMask|NSMiniaturizableWindowMask;
+    return NSWindowStyleMaskResizable|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable;
 }
 
 

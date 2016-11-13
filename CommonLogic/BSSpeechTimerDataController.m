@@ -61,6 +61,8 @@
 {
     NSMutableDictionary* mutableOptions = [NSMutableDictionary dictionaryWithDictionary:storeOptions];
     if ([[self class] usesUbiquitousStorage]) {
+        // Core Data on iCloud is deprecated without replacement.
+        // ref: https://forums.developer.apple.com/thread/48869
         mutableOptions[NSPersistentStoreUbiquitousContentNameKey] = @"Default";
         mutableOptions[NSPersistentStoreUbiquitousContainerIdentifierKey] = BSSpeechTimerCommonUbiquityContainerIdentifier;        
     }

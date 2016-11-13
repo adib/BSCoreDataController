@@ -72,7 +72,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 +(NSUInteger) defaultWindowStyleMask
 {
-    return NSTitledWindowMask|NSUtilityWindowMask|NSClosableWindowMask|NSResizableWindowMask| NSMiniaturizableWindowMask;
+    return NSWindowStyleMaskTitled|NSWindowStyleMaskUtilityWindow|NSWindowStyleMaskClosable|NSWindowStyleMaskResizable| NSWindowStyleMaskMiniaturizable;
 }
 
 

@@ -165,23 +165,6 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 
 // ---
 
-@implementation  NSViewController (AppKitAdditions)
-
--(void) showModalError:(NSError*) error
-{
-    NSAlert* alert = [NSAlert alertWithError:error];
-    [alert beginSheetModalForWindow:self.view.window modalDelegate:self didEndSelector:@selector(errorModalAlertDidEnd:returnCode:contextInfo:) contextInfo:nil];
-}
-
-
-- (void) errorModalAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo
-{
-    DDLogDebug(@"Error modal alert did end");
-}
-
-
-@end
-
 
 @implementation NSView (AppKitAdditions)
 

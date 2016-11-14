@@ -32,15 +32,6 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType);
 
 
-@interface  NSViewController (AppKitAdditions)
-
--(void) showModalError:(NSError*) error;
-
-
-- (void) errorModalAlertDidEnd:(NSAlert *)alert returnCode:(NSInteger)returnCode contextInfo:(void *)contextInfo;
-
-@end
-
 @interface NSView (AppKitAdditions)
 
 

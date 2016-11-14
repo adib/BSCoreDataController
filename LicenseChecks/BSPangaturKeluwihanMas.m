@@ -239,12 +239,18 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         NSString* messageText = [NSString stringWithFormat:NSLocalizedString(@"Activate %@ for %@?",@"Purchase Alert"),product.localizedTitle,product.localizedPrice];
 #if !TARGET_OS_IPHONE
                         dispatch_async(dispatch_get_main_queue(), ^{
-                            NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:buyButtonTitle alternateButton:restorePurchaseButtonTitle otherButton:cancelButtonTitle informativeTextWithFormat:@"%@",product.localizedDescription];
+                            NSAlert* alert = [NSAlert new];
+                            alert.alertStyle = NSAlertStyleInformational;
+                            alert.messageText = messageText;
+                            alert.informativeText = product.localizedDescription;
+                            [alert addButtonWithTitle:buyButtonTitle];
+                            [alert addButtonWithTitle:restorePurchaseButtonTitle];
+                            [alert addButtonWithTitle:cancelButtonTitle];
                             switch ([alert runModal]) {
-                                case NSAlertDefaultReturn:
+                                case NSAlertFirstButtonReturn:
                                     purchaseProduct(product);
                                     break;
-                                case NSAlertAlternateReturn:
+                                case NSAlertSecondButtonReturn:
                                     restorePurchase(product);
                                     break;
                                 default:
@@ -288,11 +294,17 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                     }
                 } else {
                     NSString* messageText = NSLocalizedString(@"Activate Feature",@"Purchase Alert");
-#if !TARGET_OS_IPHONE
+                    NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this device. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
                     dispatch_async(dispatch_get_main_queue(), ^{
-                        NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:restorePurchaseButtonTitle alternateButton:cancelButtonTitle otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this computer. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
+
+#if !TARGET_OS_IPHONE
+                        NSAlert* alert = [NSAlert new];
+                        alert.alertStyle = NSAlertStyleInformational;
+                        alert.messageText = messageText;
+                        alert.informativeText = informativeText;
+                        [alert addButtonWithTitle:cancelButtonTitle];
                         switch ([alert runModal]) {
-                            case NSAlertDefaultReturn:
+                            case NSAlertFirstButtonReturn:
                                 restorePurchase(product);
                                 break;
                             default:
@@ -300,11 +312,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                                     completionHandler(NO);
                                 };
                         }
-                    });
 #else
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"Feature %@ requires activation but currently you are not able make purchases from this device. Would you like to try restoring previous purchases?", @"Purchase alert"),product.localizedTitle];
-                        
                         UIWindow __block* alertWindow = BSNewAlertWindow();
                         dispatch_block_t alertCleanup = ^{
                             alertWindow.hidden = YES;
@@ -327,21 +335,27 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         
                         [alertWindow makeKeyAndVisible];
                         [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
-                    });
 #endif
+                    });
                 }
             } else {
                 NSString* messageText = NSLocalizedString(@"Optional feature requires purchase",@"Purchase Alert");
+                NSString* informativeText = NSLocalizedString(@"This feature requires an in-app purchase but the App Store could not be contacted at this time.", @"Purchase Alert");
+
 #if !TARGET_OS_IPHONE
                 dispatch_async(dispatch_get_main_queue(), ^{
-                    NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"This feature requires an in-app purchase but the Mac App Store could not be contacted at this time.", @"Purchase Alert")];
+                    NSAlert* alert = [NSAlert new];
+                    alert.alertStyle = NSAlertStyleWarning;
+                    alert.messageText = messageText;
+                    alert.informativeText = informativeText;
+                    [alert addButtonWithTitle:cancelButtonTitle];
+
                     [alert runModal];
                     completionHandler(NO);
                 });
 #else
                 dispatch_async(dispatch_get_main_queue(), ^{
                     // TODO: test iOS case
-                    NSString* informativeText = NSLocalizedString(@"This feature requires an in-app purchase but the App Store could not be contacted at this time.", @"Purchase Alert");
                     
                     UIWindow __block* alertWindow = BSNewAlertWindow();
                     dispatch_block_t alertCleanup = ^{
@@ -512,25 +526,21 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                     
                     NSError* error = status;
                     SKProduct* product = BSFMGetAvailableProductByProductID()[productID];
-#if !TARGET_OS_IPHONE
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        
-                        NSAlert* alert = nil;
-                        if (product) {
-                            alert = [NSAlert alertWithMessageText:alertMessage defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription];
-                        } else {
-                            alert = [NSAlert alertWithMessageText:alertMessage defaultButton:cancelButtonTitle alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
-                        }
-                        [alert runModal];
-                        dispatch_async(backgroundQueue, ^{
-                            runCompletionBlock(productID,NO);
-                        });
-                    });
-#else
                     dispatch_async(dispatch_get_main_queue(), ^{
                         NSString* informativeText = product ?
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable %@.\nError is: %@", @"Purchase Alert"),product.localizedTitle,error.localizedDescription] :
                         [NSString stringWithFormat:NSLocalizedString(@"Failed to enable product with error: %@", @"Purchase Alert"),error.localizedDescription];
+#if !TARGET_OS_IPHONE
+                        NSAlert* alert = [NSAlert new];
+                        alert.alertStyle = NSAlertStyleCritical;
+                        alert.messageText = alertMessage;
+                        alert.informativeText = informativeText;
+                        [alert addButtonWithTitle:cancelButtonTitle];
+                        [alert runModal];
+                        dispatch_async(backgroundQueue, ^{
+                            runCompletionBlock(productID,NO);
+                        });
+#else
                         
                         UIWindow __block* alertWindow = BSNewAlertWindow();
                         dispatch_block_t alertCleanup = ^{
@@ -549,8 +559,8 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         
                         [alertWindow makeKeyAndVisible];
                         [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
-                    });
 #endif
+                    }); // dispatch_async
                 }
             }];
             // any leftovers will be handled paymentQueueRestoreCompletedTransactionsFinished
@@ -570,22 +580,23 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
     NSString* messageText = NSLocalizedString(@"Failed to restore purchases", @"Purchase Alert");
     NSString* cancelButtonText = NSLocalizedString(@"Don't Restore Purchases",@"Purchase Alert");
     NSString* retryButtonText = NSLocalizedString(@"Try Again", @"Purchase Alert");
-    
-#if !TARGET_OS_IPHONE
+    NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
     dispatch_async(dispatch_get_main_queue(), ^{
-        NSAlert* alert = [NSAlert alertWithMessageText:messageText defaultButton:cancelButtonText alternateButton:retryButtonText otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Mac App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
+#if !TARGET_OS_IPHONE
+        NSAlert* alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleCritical;
+        alert.messageText = messageText;
+        alert.informativeText = informativeText;
+        [alert addButtonWithTitle:cancelButtonText];
+        [alert addButtonWithTitle:retryButtonText];
         switch ([alert runModal]) {
-            case NSAlertAlternateReturn:
+            case NSAlertSecondButtonReturn:
                 [paymentQueue restoreCompletedTransactions];
                 break;
             default:
                 [self postPaymentQueueRestoreCompletedTransactions];
         }
-    });
 #else
-    dispatch_async(dispatch_get_main_queue(), ^{
-        NSString* informativeText = [NSString stringWithFormat:NSLocalizedString(@"App Store failed to restored transactions with error: %@", @"Purchase Alert"),error.localizedDescription];
-        
         UIWindow __block* alertWindow = BSNewAlertWindow();
         dispatch_block_t alertCleanup = ^{
             alertWindow.hidden = YES;
@@ -606,9 +617,9 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
         
         [alertWindow makeKeyAndVisible];
         [alertWindow.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
-    });
-    
 #endif
+    });
+
 }
 
 #pragma mark SKProductsRequestDelegate

@@ -179,9 +179,15 @@
 -(IBAction)removeAllHistoryItems:(id)sender
 {
     BSSpeechHistoryLogic* logic = self.speechHistoryLogic;
-    NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Remove all completed speech records?", @"Remove Records") defaultButton:NSLocalizedString(@"Keep records", @"Remove records") alternateButton:NSLocalizedString(@"Delete records",@"Remove records")  otherButton:nil informativeTextWithFormat:NSLocalizedString(@"You cannot undo this removal",@"Delete records")];
+    NSAlert* alert = [NSAlert new];
+    alert.alertStyle = NSAlertStyleWarning;
+    alert.messageText = NSLocalizedString(@"Remove all completed speech records?", @"Remove records alert");
+    alert.informativeText = NSLocalizedString(@"You cannot undo this removal",@"Remove records alert");
+    [alert addButtonWithTitle:NSLocalizedString(@"Keep records", @"Remove records alert")];
+    [alert addButtonWithTitle:NSLocalizedString(@"Delete records", @"Remove records alert")];
+    
     [alert beginSheetModalForWindow:self.window completionHandler:^(NSModalResponse returnCode) {
-        if (returnCode == NSAlertAlternateReturn) {
+        if (returnCode == NSAlertSecondButtonReturn) {
             [logic deleteAllHistoryItems];
         }
     }];

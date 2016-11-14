@@ -206,10 +206,16 @@ enum {
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
                 [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconDataOpenFailOnLaunch content:nil term:nil];
+                DDLogWarn(@"Error opening data file.");
 
                 dataControllerOpenCompletionBlock  = nil;
-                NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Data Load Failure", @"Error")  defaultButton:NSLocalizedString(@"Quit Speech Timer", @"Error") alternateButton:nil otherButton:nil informativeTextWithFormat:NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Error")];
+                NSAlert* alert = [NSAlert new];
+                alert.alertStyle = NSAlertStyleCritical;
+                alert.messageText = NSLocalizedString(@"Data Load Failure", @"Error");
+                alert.informativeText = NSLocalizedString(@"Speech Timer failed to open its data storage. If this persists, please re-install Speech Timer.", @"Data open error");
+                [alert addButtonWithTitle:NSLocalizedString(@"Quit Speech Timer", @"Data open error")];
                 [alert runModal];
+                [[NSApplication sharedApplication] terminate:self];
             }
         };
     };
@@ -247,10 +253,10 @@ enum {
         NSWindow* keyWindow = [app keyWindow];
         NSString* otherButtonMessage = nil;
         void (^alertHandler)(NSModalResponse) = ^(NSModalResponse returnCode) {
-            if (returnCode == NSAlertAlternateReturn) {
+            if (returnCode == NSAlertSecondButtonReturn) {
                 saveAndQuit();
                 return;
-            } else if(returnCode == NSAlertOtherReturn) {
+            } else if(returnCode == NSAlertThirdButtonReturn) {
                 [self.speechTimerControlWindowController.window makeKeyAndOrderFront:nil];
             }
             [app replyToApplicationShouldTerminate:NO];
@@ -258,7 +264,16 @@ enum {
         if (keyWindow != self.speechTimerControlWindowController.window) {
             otherButtonMessage = NSLocalizedString(@"Show Timer Controls", @"Quit Message");
         }
-        NSAlert* alert = [NSAlert alertWithMessageText:NSLocalizedString(@"Timing in Progress", @"Quit Message") defaultButton:NSLocalizedString(@"Keep Timing", @"Quit Alert") alternateButton:NSLocalizedString(@"Abandon and Quit", @"Quit Alert") otherButton:otherButtonMessage informativeTextWithFormat:NSLocalizedString(@"Quitting will abandon your current timing session.", @"Quit alert")];
+        NSAlert* alert = [NSAlert new];
+        alert.alertStyle = NSAlertStyleInformational;
+        alert.messageText = NSLocalizedString(@"Timing in Progress", @"Quit Message");
+        alert.informativeText = NSLocalizedString(@"Quitting will abandon your current timing session.", @"Quit alert");
+        [alert addButtonWithTitle:NSLocalizedString(@"Keep Timing", @"Quit Alert")];
+        [alert addButtonWithTitle:NSLocalizedString(@"Abandon and Quit", @"Quit Alert")];
+        if(otherButtonMessage) {
+            [alert addButtonWithTitle:otherButtonMessage];
+        }
+
         if (keyWindow) {
             [alert beginSheetModalForWindow:keyWindow completionHandler:alertHandler];
         } else {

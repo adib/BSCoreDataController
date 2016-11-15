@@ -3,7 +3,7 @@
 //
 // Platform                   : OSX
 // CFBundleIdentifier         : com.basilsalad.SpeechTimer
-// CFBundleShortVersionString : 2.1.0
+// CFBundleShortVersionString : 2.1.1
 // Prefix                     : AppStart
 // Success Behavior           : RunApplication
 // Failure Behavior           : ExitWith173
@@ -132,7 +132,7 @@ typedef enum _AppStart_ReceiptAttributeType {
     AppStart_InAppAttributeTypeCancellationDate = 1712,
 
     // Storage key base value
-    AppStart_StoreNone = 1492,
+    AppStart_StoreNone = 2892,
     // Bundle identifier
     AppStart_StoreReceiptAttributeTypeBundleId = AppStart_StoreNone + (AppStart_ReceiptAttributeTypeBundleId << 1),
     AppStart_StoreReceiptAttributeTypeBundleIdData = AppStart_StoreNone + (AppStart_ReceiptAttributeTypeBundleId << 1) + 1,
@@ -189,41 +189,33 @@ typedef enum _AppStart_ReceiptAttributeType {
 
 // Shared context for receipt validation
 typedef struct _AppStart_CheckingContext {
-    CFTypeRef dummy000C;
-    CFTypeRef dummy0009;
-    CFTypeRef dummy0002;
-    CFTypeRef dummy0000;
-    CFTypeRef dummy0006;
-    long argc;
-    CFTypeRef dummy0003;
-    CFTypeRef dummy0008;
     CFTypeRef receipt_dict;
-    CFTypeRef dummy000B;
-    CFTypeRef main_bundle;
-    CFTypeRef ca_data;
-    CFTypeRef receipt_data;
-    CFTypeRef guid_data;
-    CFTypeRef dummy0007;
-    CFTypeRef dummy000A;
-    CFTypeRef dummy000D;
-    CFTypeRef dummy0005;
-    CFTypeRef dummy0001;
-    CFTypeRef dummy0004;
+    CFTypeRef dummy0002;
+    long argc;
     const char ** argv;
+    CFTypeRef ca_data;
+    CFTypeRef guid_data;
+    CFTypeRef dummy0001;
+    CFTypeRef dummy0005;
+    CFTypeRef main_bundle;
+    CFTypeRef dummy0000;
+    CFTypeRef receipt_data;
+    CFTypeRef dummy0003;
+    CFTypeRef dummy0004;
 } AppStart_CheckingContext;
 
 // Shared context for receipt parsing
 typedef struct _AppStart_ParsingContext {
-    CFTypeRef dictionary;
-    CFTypeRef dummy0004;
-    CFTypeRef dummy0001;
     CFTypeRef dummy0003;
+    CFTypeRef dummy0000;
+    CFTypeRef dummy0001;
     struct _AppStart_ParsingContext * parent;
     CFTypeRef dummy0002;
-    CFTypeRef dummy0005;
+    CFTypeRef dummy0004;
     const unsigned char * ptr;
+    CFTypeRef dummy0005;
     const unsigned char * end;
-    CFTypeRef dummy0000;
+    CFTypeRef dictionary;
 } AppStart_ParsingContext;
 
 // Symbol ASN1_get_object
@@ -464,1246 +456,1356 @@ typedef X509_STORE *(*__AppStart_X509_STORE_new)();
 
 // Table for storing strings
 static const char *AppStart_Strings[608] = {
-    // "SecItemCopyMatching" / M(Rot) / S(162) / L(19)
-    "\xf5\x07\x05\xeb\x16\x07\x0f\xe5\x11\x12\x1b\xef\x03\x16\x05\x0a\x0b\x10\x09\xa2",
+    // "EVP_DigestInit" / M(Rot) / S(196) / L(14)
+    "\x09\x1a\x14\x23\x08\x2d\x2b\x29\x37\x38\x0d\x32\x2d\x38\xc4\xfb",
+    // "X509_free" / M(Xor3) / S(82) / L(9)
+    "\x3a\x57\x52\x5b\x3d\x04\x10\x07\x07\x62\xf9\x7b\xb4\xb4\xf1\x72",
+    // "CFDictionaryCreateMutable" / M(Xor4) / S(58) / L(25)
+    "\xf7\xf2\xf0\xdd\xd7\xc0\xdd\xdb\xda\xd5\xc6\xcd\xf7\xc6\xd1\xd5\xc0\xd1\xf9\xc1\xc0\xd5\xd6\xd8\xd1\xb4\xc1\xab\xc7\xe9\xdb\x5c\xaa\x97",
     // "" / M(None) / S(0) / L(0)
-    "\x12\x63\x57\x3e\x70\xe4\xb1\x62\x2c\x7a\xe1\xea\x7a\xb8\x39\x00\x11\x1e\xf2\x57\xc2\xa2\x1a\xe6\xf9\xc8\xb1\x17\x8c\xb3\xc0\x51",
-    // "CFBundleGetMainBundle" / M(Xor3) / S(242) / L(21)
-    "\x4b\x4e\x4a\x7d\x66\x6c\x64\x6d\x4f\x6d\x7c\x45\x69\x61\x66\x4a\x7d\x66\x6c\x64\x6d\x08",
+    "\x60\xb5\x50\xb9\x11\x73\x87\x21\xaf\x68\x36\x50\x8e\xde\x01\x5c\x7e\x80\x4b\x1c\x3c\x5f\x5f\x99\x58\xcd\xc3\x0f\xad\x5e\xcd\xb6",
+    // "/usr/lib/libobjc.dylib" / M(Xor1) / S(190) / L(22)
+    "\x91\xcb\xcd\xcc\x91\xd2\xd7\xdc\x91\xd2\xd7\xdc\xd1\xdc\xd4\xdd\x90\xda\xc7\xd2\xd7\xdc\xbe",
     // "" / M(None) / S(0) / L(0)
-    "\x0e\xff\xc6\x0d\x67\x4b\x43\x2b\xd3\xd5\x80\xeb\xc5\x71\x15\xcb\xad\x8a\x9f\x88\xf9\x84\xb4\xa1\xa4\x0a\x3c\x67\x65\xbc\x57\xfd",
-    // "CFBundleUnloadExecutable" / M(Xor2) / S(0) / L(24)
-    "\x62\x67\x63\x54\x4f\x45\x4d\x44\x74\x4f\x4d\x4e\x40\x45\x64\x59\x44\x42\x54\x55\x40\x43\x4d\x44\x21\x83\xd6\x9c\x17\x0a\x74\xec\x15",
-    // "X509_STORE_free" / M(Xor4) / S(183) / L(15)
-    "\x28\x45\x40\x49\x2f\x23\x24\x3f\x22\x35\x2f\x16\x02\x15\x15\x70",
-    // "IOObjectRelease" / M(Xor4) / S(201) / L(15)
-    "\xd9\xdf\xdf\xf2\xfa\xf5\xf3\xe4\xc2\xf5\xfc\xf5\xf1\xe3\xf5\x90",
-    // "NSApplicationMain" / M(Xor1) / S(126) / L(17)
-    "\x30\x2d\x3f\x0e\x0e\x12\x17\x1d\x1f\x0a\x17\x11\x10\x33\x1f\x17\x10\x7e",
-    // "BIO_write" / M(Xor1) / S(232) / L(9)
-    "\xaa\xa1\xa7\xb7\x9f\x9a\x81\x9c\x8d\xe8\xfa\x38\xe6\x3d\x90\x7e",
-    // "X509_NAME_get_text_by_NID" / M(Xor3) / S(191) / L(25)
-    "\xb9\xd4\xd1\xd8\xbe\xaf\xa0\xac\xa4\xbe\x86\x84\x95\xbe\x95\x84\x99\x95\xbe\x83\x98\xbe\xaf\xa8\xa5\xe1\x18\x05\xad\x7f\x13\x4a\xaf\x51",
-    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor3) / S(6) / L(43)
-    "\x79\x7c\x6f\x68\x76\x79\x48\x5f\x5b\x4e\x5f\x6d\x53\x4e\x52\x7c\x53\x56\x5f\x69\x43\x49\x4e\x5f\x57\x6a\x5b\x4e\x52\x68\x5f\x56\x5b\x4e\x53\x4c\x5f\x6e\x55\x78\x5b\x49\x5f\x3a\x6b\x04\xf6\x98\x73\x46\xb8\x4a",
-    // "." / M(Xor2) / S(67) / L(1)
-    "\x7d\x53\xaf\xf9\x3e\x48\x1e\xe9\x11\x4a\x83\x27\xf5\x16\x7f\x24",
-    // "kSecMatchSubjectContains" / M(Xor4) / S(156) / L(24)
-    "\x77\x4f\x79\x7f\x51\x7d\x68\x7f\x74\x4f\x69\x7e\x76\x79\x7f\x68\x5f\x73\x72\x68\x7d\x75\x72\x6f\x1c\x79\x66\x0b\x8a\xa7\xb8\x7f\x37",
-    // "CFDictionaryCreateMutable" / M(Xor4) / S(35) / L(25)
-    "\xe5\xe0\xe2\xcf\xc5\xd2\xcf\xc9\xc8\xc7\xd4\xdf\xe5\xd4\xc3\xc7\xd2\xc3\xeb\xd3\xd2\xc7\xc4\xca\xc3\xa6\x77\x96\x48\x5a\x1f\x1b\xed\x5b",
+    "\x20\x1c\x02\xeb\x35\xfa\x34\x8a\x2d\x6a\x7c\xf0\xf6\xaa\x8f\x3c\x17\x19\xb5\x84\xbd\xc6\x96\xab\xad\x68\x10\xe9\x19\x17\x18\x4f",
+    // "CFURLCreateCopyAppendingPathComponent" / M(Xor1) / S(154) / L(37)
+    "\xd9\xdc\xcf\xc8\xd6\xd9\xe8\xff\xfb\xee\xff\xd9\xf5\xea\xe3\xdb\xea\xea\xff\xf4\xfe\xf3\xf4\xfd\xca\xfb\xee\xf2\xd9\xf5\xf7\xea\xf5\xf4\xff\xf4\xee\x9a",
+    // "CFNumberCreate" / M(Xor3) / S(184) / L(14)
+    "\x8b\x8e\x86\xbd\xa5\xaa\xad\xba\x8b\xba\xad\xa9\xbc\xad\xc8\x4d",
+    // "kCFTypeDictionaryValueCallBacks" / M(Rot) / S(122) / L(31)
+    "\xe5\xbd\xc0\xce\xf3\xea\xdf\xbe\xe3\xdd\xee\xe3\xe9\xe8\xdb\xec\xf3\xd0\xdb\xe6\xef\xdf\xbd\xdb\xe6\xe6\xbc\xdb\xdd\xe5\xed\x7a",
+    // "CFBundleGetIdentifier" / M(Xor3) / S(16) / L(21)
+    "\x65\x60\x64\x53\x48\x42\x4a\x43\x61\x43\x52\x6f\x42\x43\x48\x52\x4f\x40\x4f\x43\x54\x26",
     // "" / M(None) / S(0) / L(0)
-    "\x69\xfb\x10\x87\x1e\x56\x6a\x4c\xdc\x1c\x49\x48\x5f\x69\xee\x3c\xa8\xed\xcb\x93\xde\xd1\x01\xd4\x8d\x54\x2d\x80\x72\xea\x2d\x64",
-    // "strncmp" / M(Xor3) / S(134) / L(7)
-    "\xe5\xe2\xe4\xf8\xf5\xfb\xe6\x96\x5c\xee\xf3\x49\x3a\xcc\x12\x08",
-    // "IOMasterPort" / M(Xor1) / S(75) / L(12)
-    "\x02\x04\x06\x2a\x38\x3f\x2e\x39\x1b\x24\x39\x3f\x4b\xc5\xf2\xc0",
-    // "glob" / M(Xor4) / S(248) / L(4)
-    "\xe7\xec\xef\xe2\x80\xd6\x9d\x88\x55\xe8\x7b\x49\x91\xd2\x9c\x47",
+    "\x4c\xed\x54\xc4\x68\x41\x56\x5f\x51\x8b\x5a\xb1\x87\x11\xd0\xfd\xce\xd2\xa9\x8f\xd6\xdf\x18\x87\x5d\xdc\x8e\x0a\xaa\xdd\x79\x01",
+    // "CFReadStreamCreateWithFile" / M(Xor4) / S(75) / L(26)
+    "\x02\x07\x13\x24\x20\x25\x12\x35\x33\x24\x20\x2c\x02\x33\x24\x20\x35\x24\x16\x28\x35\x29\x07\x28\x2d\x24\x41\x84\x2b\x52\x3f\xed\xa5\xc3\xa3",
+    // "strlen" / M(Xor3) / S(157) / L(6)
+    "\xde\xd9\xdf\xc1\xc8\xc3\xad\x7c\x16\xb6\xe7\xab\x08\x7a\xfb\xd8",
+    // "CC_SHA1_Init" / M(Xor3) / S(27) / L(12)
+    "\x68\x68\x74\x78\x63\x6a\x1a\x74\x62\x45\x42\x5f\x2b\xf4\x70\x62",
+    // "SHA1_Final" / M(Xor2) / S(250) / L(10)
+    "\xb9\xa2\xab\xdb\xb5\xac\x83\x84\x8b\x86\xea\x82\x8c\x71\x9e\x84",
     // "" / M(None) / S(0) / L(0)
-    "\xec\xa3\xc4\x17\x16\xb6\xfd\x4f\xb4\x7e\xe1\x4d\x2c\xb7\xc0\xc9\xf1\x10\x1c\xfe\x82\x4a\x76\x0b\x07\x91\xb1\xc7\x46\x0f\x62\x66",
-    // "d2i_X509_bio" / M(Xor2) / S(101) / L(12)
-    "\x11\x47\x1c\x2a\x2d\x40\x45\x4c\x2a\x17\x1c\x1a\x75\xc1\xfe\xf9",
-    // "kSecClass" / M(Rot) / S(71) / L(9)
-    "\xb2\x9a\xac\xaa\x8a\xb3\xa8\xba\xba\x47\x2b\x7e\x7c\x1d\xec\xee",
-    // "CFStringGetFileSystemRepresentation" / M(Xor3) / S(230) / L(35)
-    "\x49\x4c\x59\x7e\x78\x63\x64\x6d\x4d\x6f\x7e\x4c\x63\x66\x6f\x59\x73\x79\x7e\x6f\x67\x58\x6f\x7a\x78\x6f\x79\x6f\x64\x7e\x6b\x7e\x63\x65\x64\x0a",
-    // "CFBundleIdentifier" / M(Xor1) / S(78) / L(18)
-    "\x0d\x08\x0c\x3b\x20\x2a\x22\x2b\x07\x2a\x2b\x20\x3a\x27\x28\x27\x2b\x3c\x4e",
-    // "IOMACAddress" / M(Xor2) / S(208) / L(12)
-    "\x89\x8f\x8d\x81\x83\x81\xa4\xa4\xb2\xa5\xb3\xb3\xc0\xad\xac\x2e",
-    // "setDelegate:" / M(Rot) / S(167) / L(12)
-    "\x1a\x0c\x1b\xeb\x0c\x13\x0c\x0e\x08\x1b\x0c\xe1\xa7\xed\x71\x38",
+    "\x37\xab\xe8\x3a\xaa\x78\x07\xd9\x05\x91\x31\x66\xed\xf2\xd3\x07\xf9\x99\xf2\x87\xc5\xf2\x40\xfb\xd7\x65\xf4\x4d\xc4\xee\x76\xf0",
+    // "PKCS7_get0_signers" / M(Xor2) / S(183) / L(18)
+    "\xf4\xef\xe7\xf7\x93\xfb\xc3\xc1\xd0\x94\xfb\xd7\xcd\xc3\xca\xc1\xd6\xd7\xa4",
+    // "1.2.840.113635.100.6.11.1" / M(Xor3) / S(216) / L(25)
+    "\xcb\xd4\xc8\xd4\xc2\xce\xca\xd4\xcb\xcb\xc9\xcc\xc9\xcf\xd4\xcb\xca\xca\xd4\xcc\xd4\xcb\xcb\xd4\xcb\xfa\x97\xd4\x27\x7d\x4e\xaf\xb2\xdb",
+    // "ASN1_OBJECT_free" / M(Xor2) / S(188) / L(16)
+    "\xec\xfe\xe3\x9c\xf2\xe2\xef\xe7\xe8\xee\xf9\xf2\xcb\xdf\xc8\xc8\xad",
+    // "CFDateFormatterCreateDateFromString" / M(Rot) / S(34) / L(35)
+    "\x65\x68\x66\x83\x96\x87\x68\x91\x94\x8f\x83\x96\x96\x87\x94\x65\x94\x87\x83\x96\x87\x66\x83\x96\x87\x68\x94\x91\x8f\x75\x96\x94\x8b\x90\x89\x22",
+    // "dlopen" / M(Xor3) / S(234) / L(6)
+    "\x9e\x96\x95\x8a\x9f\x94\xfa\x25\x03\xe6\x22\xb4\x82\xf5\xa9\x22",
+    // "CFBundleGetValueForInfoDictionaryKey" / M(Xor4) / S(210) / L(36)
+    "\x19\x1c\x18\x2f\x34\x3e\x36\x3f\x1d\x3f\x2e\x0c\x3b\x36\x2f\x3f\x1c\x35\x28\x13\x34\x3c\x35\x1e\x33\x39\x2e\x33\x35\x34\x3b\x28\x23\x11\x3f\x23\x5a",
+    // "SKReceiptRefreshRequest" / M(Xor4) / S(31) / L(23)
+    "\xb3\xab\xb2\x85\x83\x85\x89\x90\x94\xb2\x85\x86\x92\x85\x93\x88\xb2\x85\x91\x95\x85\x93\x94\xe0\xe5\x3a\xff\x40\xc1\xf2\xfd\x32",
     // "" / M(None) / S(0) / L(0)
-    "\xe9\x29\x1c\x02\x37\x5e\x1b\x92\xe7\x72\xab\xa6\x0a\xda\x2e\x36\xe3\xf5\x1e\x28\x62\x6b\xed\xbc\x7f\x5b\x3f\x3d\x8d\x5c\xa3\xb6",
-    // "CFURLCreateCopyAppendingPathComponent" / M(Xor3) / S(193) / L(37)
-    "\xa4\xa1\xb2\xb5\xab\xa4\x95\x82\x86\x93\x82\xa4\x88\x97\x9e\xa6\x97\x97\x82\x89\x83\x8e\x89\x80\xb7\x86\x93\x8f\xa4\x88\x8a\x97\x88\x89\x82\x89\x93\xe7",
-    // "EVP_DigestUpdate" / M(Xor2) / S(238) / L(16)
-    "\xba\xa9\xaf\xa0\xbb\x96\x98\x9a\x8c\x8b\xaa\x8f\x9b\x9e\x8b\x9a\xff",
-    // "sha1" / M(Xor3) / S(85) / L(4)
-    "\x16\x0d\x04\x54\x65\x6b\x9e\x8c\x59\x55\x67\x46\xa2\x11\x6c\x3f",
-    // "IORegistryEntryGetParentEntry" / M(Xor3) / S(56) / L(29)
-    "\x17\x11\x0c\x3b\x39\x37\x2d\x2a\x2c\x27\x1b\x30\x2a\x2c\x27\x19\x3b\x2a\x0e\x3f\x2c\x3b\x30\x2a\x1b\x30\x2a\x2c\x27\x5e\xe8\x41\xa1\xa2\xb0\xb7\xcd\xab",
-    // "init" / M(Rot) / S(119) / L(4)
-    "\xe0\xe5\xe0\xeb\x77\x55\x1c\x91\xa5\x67\xf1\x6e\xce\x37\x1d\x84",
-    // "receipt" / M(Xor3) / S(54) / L(7)
-    "\x34\x23\x25\x23\x2f\x36\x32\x46\xa8\x1a\xef\x48\xa7\xdb\x6b\x2e",
-    // "kSecClassCertificate" / M(Xor3) / S(81) / L(20)
-    "\x0d\x35\x03\x05\x25\x0a\x07\x15\x15\x25\x03\x14\x12\x0f\x00\x0f\x05\x07\x12\x03\x66",
-    // "CFStringGetFileSystemRepresentation" / M(Xor2) / S(87) / L(35)
-    "\x30\x35\x20\x07\x01\x1a\x1d\x14\x34\x16\x07\x35\x1a\x1f\x16\x20\x0a\x00\x07\x16\x1e\x21\x16\x03\x01\x16\x00\x16\x1d\x07\x12\x07\x1a\x1c\x1d\x73",
+    "\x18\x8c\xa9\x9b\x6c\xf3\xef\x78\xa8\xae\x85\xae\xe0\x82\x34\x76\x38\xd2\xfc\x70\xa1\x7b\x87\x9c\x81\xa8\xaa\x38\x5a\x63\x28\xc1",
+    // "CFStringCreateWithCString" / M(Xor3) / S(194) / L(25)
+    "\xa7\xa2\xb7\x90\x96\x8d\x8a\x83\xa7\x96\x81\x85\x90\x81\xb3\x8d\x90\x8c\xa7\xb7\x90\x96\x8d\x8a\x83\xe4\x9d\x8d\x53\x9f\x49\x87\x5d\xb4",
+    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Xor2) / S(0) / L(48)
+    "\x1e\x62\x48\x42\x45\x54\x5c\x1e\x7d\x58\x53\x43\x50\x43\x48\x1e\x77\x43\x50\x5c\x54\x46\x5e\x43\x5a\x42\x1e\x78\x7e\x7a\x58\x45\x1f\x57\x43\x50\x5c\x54\x46\x5e\x43\x5a\x1e\x78\x7e\x7a\x58\x45\x31",
+    // "EVP_DigestUpdate" / M(Rot) / S(49) / L(16)
+    "\x76\x87\x81\x90\x75\x9a\x98\x96\xa4\xa5\x86\xa1\x95\x92\xa5\x96\x31",
+    // "CFStringCreateWithCString" / M(Xor2) / S(191) / L(25)
+    "\xde\xdb\xce\xe9\xef\xf4\xf3\xfa\xde\xef\xf8\xfc\xe9\xf8\xca\xf4\xe9\xf5\xde\xce\xe9\xef\xf4\xf3\xfa\x9d\x4d\xfd\xe9\xd6\x7c\xa4\xcd\x49",
+    // "EVP_MD_CTX_init" / M(Rot) / S(28) / L(15)
+    "\x61\x72\x6c\x7b\x69\x60\x7b\x5f\x70\x74\x7b\x85\x8a\x85\x90\x1c",
+    // "kSecClassCertificate" / M(Xor4) / S(68) / L(20)
+    "\xff\xc7\xf1\xf7\xd7\xf8\xf5\xe7\xe7\xd7\xf1\xe6\xe0\xfd\xf2\xfd\xf7\xf5\xe0\xf1\x94",
+    // "CFDataGetLength" / M(Xor3) / S(73) / L(15)
+    "\x1a\x1f\x1d\x38\x2d\x38\x1e\x3c\x2d\x15\x3c\x37\x3e\x2d\x31\x59",
+    // "EVP_DigestFinal" / M(Rot) / S(231) / L(15)
+    "\x2c\x3d\x37\x46\x2b\x50\x4e\x4c\x5a\x5b\x2d\x50\x55\x48\x53\xe7",
+    // "CFDateFormatterCreateDateFromString" / M(Rot) / S(157) / L(35)
+    "\xe0\xe3\xe1\xfe\x11\x02\xe3\x0c\x0f\x0a\xfe\x11\x11\x02\x0f\xe0\x0f\x02\xfe\x11\x02\xe1\xfe\x11\x02\xe3\x0f\x0c\x0a\xf0\x11\x0f\x06\x0b\x04\x9d",
+    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor3) / S(57) / L(50)
+    "\x43\x3f\x15\x1f\x18\x09\x01\x43\x20\x05\x0e\x1e\x0d\x1e\x15\x43\x2a\x1e\x0d\x01\x09\x1b\x03\x1e\x07\x1f\x43\x2d\x1c\x1c\x27\x05\x18\x42\x0a\x1e\x0d\x01\x09\x1b\x03\x1e\x07\x43\x2d\x1c\x1c\x27\x05\x18\x6c",
     // "" / M(None) / S(0) / L(0)
-    "\xe8\x77\xc1\xaa\x30\xc6\xcb\xd2\xf8\x56\xe7\xe3\x38\x55\xa9\xd1\x4e\x62\x5b\x6a\x51\x94\x4e\x8c\x61\xa3\x2c\x2f\x97\x93\x9b\x68",
+    "\x6d\xa8\x85\x76\x53\xb4\xc4\x68\x01\x40\x10\x7a\xf2\x36\x35\x90\x62\x81\x4f\xb1\xcd\x18\xdb\x99\xd4\xe5\xaf\xc9\x05\x0a\x5d\x6c",
     // "" / M(None) / S(0) / L(0)
-    "\xa3\x2f\xd3\xfe\x72\xe4\xc6\xa8\xd6\x9e\xfa\x01\x1f\x94\xeb\x02\x6a\x1a\x89\x60\x12\xd3\x89\x46\x07\x25\x69\xfe\x0d\x6e\xb3\x86",
-    // "CFArrayGetCount" / M(Xor4) / S(64) / L(15)
-    "\x43\x46\x41\x72\x72\x61\x79\x47\x65\x74\x43\x6f\x75\x6e\x74\x00",
-    // "IOIteratorNext" / M(Xor3) / S(164) / L(14)
-    "\xfd\xfb\xfd\xc0\xd1\xc6\xd5\xc0\xdb\xc6\xfa\xd1\xcc\xc0\xb4\x02",
+    "\xd9\x3f\x08\xc9\xa2\x05\x23\x21\x6f\x33\x6d\x01\x80\x6b\xe3\xc0\x4a\x6a\x42\xd4\x30\xfc\x63\x3e\x13\x6a\x83\x76\xdc\x42\x3b\x77",
     // "" / M(None) / S(0) / L(0)
-    "\xd9\x28\x35\xa4\xa9\xdf\xf0\xb4\xc3\x4c\xe2\x03\x5c\x5f\xcf\xd9\xc4\xc6\x5c\x9f\x39\x88\x0d\x2a\x45\xe4\x96\x8d\xd9\xbb\xff\x83",
-    // "%02x" / M(Xor2) / S(143) / L(4)
-    "\xba\xaf\xad\xe7\x9f\x88\xe3\x99\x08\x48\xa0\x72\xa6\x39\xa1\x53",
-    // "CFBundleGetValueForInfoDictionaryKey" / M(Xor4) / S(139) / L(36)
-    "\x54\x51\x55\x62\x79\x73\x7b\x72\x50\x72\x63\x41\x76\x7b\x62\x72\x51\x78\x65\x5e\x79\x71\x78\x53\x7e\x74\x63\x7e\x78\x79\x76\x65\x6e\x5c\x72\x6e\x17",
-    // "sk_num" / M(Xor2) / S(104) / L(6)
-    "\x0b\x13\x27\x16\x0d\x15\x78\x3e\x7a\x1a\xaa\x25\x84\x18\x16\x0a",
-    // "SecCertificateCopyData" / M(Rot) / S(88) / L(22)
-    "\xab\xbd\xbb\x9b\xbd\xca\xcc\xc1\xbe\xc1\xbb\xb9\xcc\xbd\x9b\xc7\xc8\xd1\x9c\xb9\xcc\xb9\x58",
+    "\x41\x90\x27\x20\xcc\x9a\xb9\x08\x49\x3b\x3d\x23\xa6\xf0\xfa\x4b\x51\xe3\x75\x37\x02\xae\x01\x37\xea\xbf\x46\x03\xfa\x34\xcd\x41",
     // "" / M(None) / S(0) / L(0)
-    "\xc3\x85\x9f\x1d\x17\xf2\x05\x18\x53\xef\x91\x25\x27\xfc\xc6\x87\x9f\x8c\x2b\xde\x38\x53\xd2\xe4\x17\xb5\xc0\x80\x29\x8a\x6c\x88",
-    // "CFDictionarySetValue" / M(Xor1) / S(214) / L(20)
-    "\x95\x90\x92\xbf\xb5\xa2\xbf\xb9\xb8\xb7\xa4\xaf\x85\xb3\xa2\x80\xb7\xba\xa3\xb3\xd6",
-    // "IOObjectRelease" / M(Xor4) / S(89) / L(15)
-    "\xd9\xdf\xdf\xf2\xfa\xf5\xf3\xe4\xc2\xf5\xfc\xf5\xf1\xe3\xf5\x90",
-    // "kSecMatchLimitAll" / M(Xor2) / S(9) / L(17)
-    "\x70\x48\x7e\x78\x56\x7a\x6f\x78\x73\x57\x72\x76\x72\x6f\x5a\x77\x77\x1b",
-    // "CFReadStreamCreateWithFile" / M(Xor3) / S(110) / L(26)
-    "\xd2\xd7\xc3\xf4\xf0\xf5\xc2\xe5\xe3\xf4\xf0\xfc\xd2\xe3\xf4\xf0\xe5\xf4\xc6\xf8\xe5\xf9\xd7\xf8\xfd\xf4\x91\x75\x38\x9b\x97\xd4\x4b\x95\xe2",
-    // "SecItemCopyMatching" / M(Xor3) / S(82) / L(19)
-    "\x35\x03\x05\x2f\x12\x03\x0b\x25\x09\x16\x1f\x2b\x07\x12\x05\x0e\x0f\x08\x01\x66",
+    "\x8b\xe3\x3c\xf1\xd9\xe8\x7c\x1e\x25\x38\xad\x93\xb7\xe0\xa2\x93\x6d\x1c\x6d\x97\xbc\xaf\x75\x14\x8d\x40\xea\xbe\x64\x5e\x1f\x23",
+    // "IOBSDNameMatching" / M(Xor3) / S(56) / L(17)
+    "\x03\x05\x08\x19\x0e\x04\x2b\x27\x2f\x07\x2b\x3e\x29\x22\x23\x24\x2d\x4a",
     // "" / M(None) / S(0) / L(0)
-    "\x75\xab\x1c\x42\xa9\x43\xdf\x83\xb5\xf3\xe3\x8f\x8e\x16\x03\x27\x16\x36\x3b\xf5\xa6\x08\xa4\x7b\x4c\x14\x25\xd1\x97\xf2\x5d\x77",
-    // "PKCS7_verify" / M(Xor2) / S(59) / L(12)
-    "\x7b\x60\x68\x78\x1c\x74\x5d\x4e\x59\x42\x4d\x52\x2b\xce\x5c\xc6",
-    // "setjmp" / M(Xor4) / S(16) / L(6)
-    "\x73\x65\x74\x6a\x6d\x70\x00\xe2\xf2\x62\xa5\x91\xb0\xeb\x20\x47",
-    // "CFDateFormatterSetProperty" / M(Xor3) / S(217) / L(26)
-    "\xbf\xba\xb8\x9d\x88\x99\xba\x93\x8e\x91\x9d\x88\x88\x99\x8e\xaf\x99\x88\xac\x8e\x93\x8c\x99\x8e\x88\x85\xfc\x84\x9f\x3b\x3a\x73\xf3\x49\xca",
-    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Xor4) / S(130) / L(66)
-    "\x29\x55\x7f\x75\x72\x63\x6b\x29\x4a\x6f\x64\x74\x67\x74\x7f\x29\x40\x74\x67\x6b\x63\x71\x69\x74\x6d\x75\x29\x45\x69\x74\x63\x40\x69\x73\x68\x62\x67\x72\x6f\x69\x68\x28\x60\x74\x67\x6b\x63\x71\x69\x74\x6d\x29\x45\x69\x74\x63\x40\x69\x73\x68\x62\x67\x72\x6f\x69\x68\x06",
-    // "X509_STORE_free" / M(Rot) / S(125) / L(15)
-    "\xd5\xb2\xad\xb6\xdc\xd0\xd1\xcc\xcf\xc2\xdc\xe3\xef\xe2\xe2\x7d",
-    // "SecKeychainOpen" / M(Xor2) / S(36) / L(15)
-    "\x67\x51\x57\x7f\x51\x4d\x57\x5c\x55\x5d\x5a\x7b\x44\x51\x5a\x34",
+    "\xc3\xb3\xaf\xe1\x81\xcb\x42\xb0\xae\x6d\xe8\x65\x3e\x99\x7b\x87\xfb\x0d\x64\x8d\xeb\xa6\xa2\xd2\x6f\x02\xa9\x0f\x33\xc7\x65\xb9",
     // "" / M(None) / S(0) / L(0)
-    "\x8f\xb4\x86\x52\x5a\x21\x2e\x84\x19\xb4\x9e\x7f\xc4\xbf\xbd\x38\x8f\x82\x01\x69\x18\xc9\xc9\xc2\xe6\x04\xbd\xff\x29\xcc\x6b\xbd",
-    // "X509_STORE_free" / M(Xor3) / S(78) / L(15)
-    "\x06\x6b\x6e\x67\x01\x0d\x0a\x11\x0c\x1b\x01\x38\x2c\x3b\x3b\x5e",
-    // "sha1" / M(Xor4) / S(80) / L(4)
-    "\x73\x68\x61\x31\x00\xe2\xda\x6c\xa0\xe3\xa6\x25\xe9\x38\x24\x85",
-    // "strlen" / M(Xor1) / S(71) / L(6)
-    "\x34\x33\x35\x2b\x22\x29\x47\x4e\x85\xe2\xee\x59\x67\x84\x6a\x5f",
-    // "CFArrayGetValueAtIndex" / M(Xor3) / S(237) / L(22)
-    "\x47\x42\x45\x76\x76\x65\x7d\x43\x61\x70\x52\x65\x68\x71\x61\x45\x70\x4d\x6a\x60\x61\x7c\x04",
-    // "CFDataGetLength" / M(Rot) / S(194) / L(15)
-    "\x05\x08\x06\x23\x36\x23\x09\x27\x36\x0e\x27\x30\x29\x36\x2a\xc2",
-    // "CFDictionaryCreateMutable" / M(Xor3) / S(97) / L(25)
-    "\xc0\xc5\xc7\xea\xe0\xf7\xea\xec\xed\xe2\xf1\xfa\xc0\xf1\xe6\xe2\xf7\xe6\xce\xf6\xf7\xe2\xe1\xef\xe6\x83\x95\x4f\x3a\xf6\x36\x5c\xad\x42",
-    // "kCFBundleIdentifierKey" / M(Xor2) / S(129) / L(22)
-    "\xfd\xd5\xd0\xd4\xe3\xf8\xf2\xfa\xf3\xdf\xf2\xf3\xf8\xe2\xff\xf0\xff\xf3\xe4\xdd\xf3\xef\x96",
-    // "CFDateFormatterCreateDateFromString" / M(Xor1) / S(234) / L(35)
-    "\xa9\xac\xae\x8b\x9e\x8f\xac\x85\x98\x87\x8b\x9e\x9e\x8f\x98\xa9\x98\x8f\x8b\x9e\x8f\xae\x8b\x9e\x8f\xac\x98\x85\x87\xb9\x9e\x98\x83\x84\x8d\xea",
-    // "kSecMatchSearchList" / M(Rot) / S(225) / L(19)
-    "\x4c\x34\x46\x44\x2e\x42\x55\x44\x49\x34\x46\x42\x53\x44\x49\x2d\x4a\x54\x55\xe1",
-    // "_MASReceipt" / M(Xor3) / S(249) / L(11)
-    "\x56\x44\x48\x5a\x5b\x6c\x6a\x6c\x60\x79\x7d\x09\xf7\xfb\x75\xd1",
+    "\x39\x7d\xf0\xbb\x92\xf9\x7e\x1f\xf0\xe5\xd7\xa3\x21\x40\xe7\xcd\x64\x32\xbe\xb9\xad\xd8\x0a\x74\x7d\x44\xdf\x06\xe5\xef\xd5\x98",
+    // "IOMasterPort" / M(Xor1) / S(84) / L(12)
+    "\x1d\x1b\x19\x35\x27\x20\x31\x26\x04\x3b\x26\x20\x54\x0c\x43\x42",
+    // "CFDataAppendBytes" / M(Xor1) / S(251) / L(17)
+    "\xb8\xbd\xbf\x9a\x8f\x9a\xba\x8b\x8b\x9e\x95\x9f\xb9\x82\x8f\x9e\x88\xfb",
+    // "PKCS7_get0_signers" / M(Xor3) / S(205) / L(18)
+    "\xb0\xab\xa3\xb3\xd7\xbf\x87\x85\x94\xd0\xbf\x93\x89\x87\x8e\x85\x92\x93\xe0",
     // "" / M(None) / S(0) / L(0)
-    "\x3b\xe8\x8a\x3a\xbd\x37\xf5\x5c\x42\xf8\x04\x31\xe5\xad\x74\xe6\xbf\xf6\x73\x48\x3e\xca\xaa\x42\x8d\xa7\x66\xb6\x3c\x87\xa2\x3e",
-    // "sel_registerName" / M(Xor1) / S(21) / L(16)
-    "\x66\x70\x79\x4a\x67\x70\x72\x7c\x66\x61\x70\x67\x5b\x74\x78\x70\x15",
+    "\x24\x5c\xee\xbf\x3e\x80\x4c\x4e\x13\x8f\x0e\xc0\x9c\xda\x1f\xe6\xd6\x6a\xb7\x3d\x90\x25\x1d\x36\xfc\x96\x7a\xd4\x66\x64\x45\x77",
+    // "com.basilsalad.SpeechTimer" / M(Xor2) / S(7) / L(26)
+    "\x47\x4b\x49\x0a\x46\x45\x57\x4d\x48\x57\x45\x48\x45\x40\x0a\x77\x54\x41\x41\x47\x4c\x70\x4d\x49\x41\x56\x24\x4f\x99\xe1\x60\x59\x77\x3d\x1e",
+    // "CFArrayGetCount" / M(Xor4) / S(231) / L(15)
+    "\x33\x36\x31\x02\x02\x11\x09\x37\x15\x04\x33\x1f\x05\x1e\x04\x70",
+    // "CFArrayCreateMutable" / M(Xor2) / S(151) / L(20)
+    "\xc1\xc4\xc3\xf0\xf0\xe3\xfb\xc1\xf0\xe7\xe3\xf6\xe7\xcf\xf7\xf6\xe3\xe0\xee\xe7\x82",
+    // "RTLD_MAIN_ONLY" / M(Xor2) / S(106) / L(14)
+    "\x28\x2e\x36\x3e\x25\x37\x3b\x33\x34\x25\x35\x34\x36\x23\x7a\x3b",
+    // "NSApplicationMain" / M(Xor3) / S(178) / L(17)
+    "\x8a\x97\x85\xb4\xb4\xa8\xad\xa7\xa5\xb0\xad\xab\xaa\x89\xa5\xad\xaa\xc4",
+    // "X509_digest" / M(Xor4) / S(95) / L(11)
+    "\xa8\xc5\xc0\xc9\xaf\x94\x99\x97\x95\x83\x84\xf0\x66\x83\x1e\xce",
+    // "SecKeychainSearchCreateFromAttributes" / M(Rot) / S(44) / L(37)
+    "\x7f\x91\x8f\x77\x91\xa5\x8f\x94\x8d\x95\x9a\x7f\x91\x8d\x9e\x8f\x94\x6f\x9e\x91\x8d\xa0\x91\x72\x9e\x9b\x99\x6d\xa0\xa0\x9e\x95\x8e\xa1\xa0\x91\x9f\x2c",
+    // "BIO_s_mem" / M(Xor3) / S(108) / L(9)
+    "\x3e\x35\x33\x23\x0f\x23\x11\x19\x11\x7c\x09\xb0\x87\x0e\xa1\x36",
+    // "ASN1_INTEGER_free" / M(Xor4) / S(185) / L(17)
+    "\x43\x51\x4c\x33\x5d\x4b\x4c\x56\x47\x45\x47\x50\x5d\x64\x70\x67\x67\x02",
     // "" / M(None) / S(0) / L(0)
-    "\x5b\x00\x80\x59\x87\x09\x35\x61\x90\x6e\xc9\xb3\x03\x44\xc1\xec\x9d\xd1\xb5\xa2\xda\x8b\x8e\x92\xdb\xba\x16\x9f\xf9\x7f\x85\x88",
+    "\xb2\xff\x22\x99\xb8\x4f\x3b\xe1\x6a\x68\xfa\xe5\x70\x36\xaf\xab\xfa\xd2\xa9\xc8\xeb\x5d\x37\x40\x6f\xba\x30\x94\x1f\xe5\x7a\x2e",
+    // "kCFTypeArrayCallBacks" / M(Rot) / S(251) / L(21)
+    "\x66\x3e\x41\x4f\x74\x6b\x60\x3c\x6d\x6d\x5c\x74\x3e\x5c\x67\x67\x3d\x5c\x5e\x66\x6e\xfb",
+    // "OBJ_txt2obj" / M(Xor4) / S(233) / L(11)
+    "\xdf\xd2\xda\xcf\xe4\xe8\xe4\xa2\xff\xf2\xfa\x90\xb1\x1e\x88\x5a",
+    // "SHA1_Final" / M(Xor3) / S(163) / L(10)
+    "\xe0\xfb\xf2\x82\xec\xf5\xda\xdd\xd2\xdf\xb3\x2d\xca\x83\xce\x6a",
+    // "IOServiceGetMatchingServices" / M(Xor4) / S(69) / L(28)
+    "\xb0\xb6\xaa\x9c\x8b\x8f\x90\x9a\x9c\xbe\x9c\x8d\xb4\x98\x8d\x9a\x91\x90\x97\x9e\xaa\x9c\x8b\x8f\x90\x9a\x9c\x8a\xf9\x4e\xc3\xc7\xf6\x30\x61\x14\xe2",
+    // "CFArrayCreateMutable" / M(Xor1) / S(178) / L(20)
+    "\xf1\xf4\xf3\xc0\xc0\xd3\xcb\xf1\xc0\xd7\xd3\xc6\xd7\xff\xc7\xc6\xd3\xd0\xde\xd7\xb2",
     // "" / M(None) / S(0) / L(0)
-    "\x34\xfa\x2a\x24\x28\x72\xb9\x23\x34\x63\x1b\x6e\x60\x55\x5d\x6a\x3d\x55\x66\x47\x6e\xd7\x5c\xc2\xf5\xcd\xcd\xec\x86\xaa\x48\xf9",
+    "\x92\x92\xd6\x50\x23\x0c\x0a\xd2\xf4\x4c\x7e\xf4\x98\x70\xf0\x5b\x3d\xfa\xc4\xe9\xa9\x4d\x9d\xd0\xe1\xac\xb7\xc5\x96\xb7\x68\x42",
+    // "BIO_s_mem" / M(Rot) / S(102) / L(9)
+    "\xa8\xaf\xb5\xc5\xd9\xc5\xd3\xcb\xd3\x66\xa7\xcc\xca\xc4\x8e\xd1",
+    // "CFReadStreamOpen" / M(Xor3) / S(7) / L(16)
+    "\x5b\x5e\x4a\x7d\x79\x7c\x4b\x6c\x6a\x7d\x79\x75\x57\x68\x7d\x76\x18",
+    // "CFReadStreamClose" / M(Rot) / S(87) / L(17)
+    "\x9a\x9d\xa9\xbc\xb8\xbb\xaa\xcb\xc9\xbc\xb8\xc4\x9a\xc3\xc6\xca\xbc\x57",
+    // "kSecMatchSearchList" / M(Xor1) / S(132) / L(19)
+    "\xef\xd7\xe1\xe7\xc9\xe5\xf0\xe7\xec\xd7\xe1\xe5\xf6\xe7\xec\xc8\xed\xf7\xf0\x84",
+    // "CFStringCompare" / M(Xor1) / S(231) / L(15)
+    "\xa4\xa1\xb4\x93\x95\x8e\x89\x80\xa4\x88\x8a\x97\x86\x95\x82\xe7",
+    // "%02x:" / M(Xor3) / S(34) / L(5)
+    "\x17\x02\x00\x4a\x08\x32\x5c\x31\xf9\xb5\x25\x99\xf5\xcd\x46\x73",
+    // "CFRelease" / M(Xor3) / S(40) / L(9)
+    "\x7b\x7e\x6a\x5d\x54\x5d\x59\x4b\x5d\x38\xb8\x7c\xc4\xa6\xaa\xbf",
+    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Xor3) / S(7) / L(40)
+    "\x0e\x09\x09\x7d\x0d\x7a\x0e\x0e\x0a\x7b\x0d\x01\x0b\x79\x08\x00\x7e\x7e\x0d\x00\x7c\x09\x0c\x79\x7d\x0a\x0a\x0c\x0d\x0a\x7c\x09\x01\x00\x7c\x7e\x0e\x7b\x0e\x08\x38\x86\x16\x81\xb1\x2f\xa4\x46\xde",
+    // "start" / M(Xor2) / S(111) / L(5)
+    "\x0c\x0b\x1e\x0d\x0b\x7f\xa0\x5e\xfc\xda\xf2\xfd\x06\xe5\xcd\x35",
+    // "Contents" / M(Rot) / S(114) / L(8)
+    "\xb5\xe1\xe0\xe6\xd7\xe0\xe6\xe5\x72\x33\xda\xc5\x25\x8d\x51\x59",
     // "" / M(None) / S(0) / L(0)
-    "\x56\x29\xbf\x86\x72\x05\xb1\xdf\xc4\x9e\x29\xc1\x7e\x9b\x43\xfc\x39\x8e\x10\xda\xee\xe9\xd1\xd5\xee\x4b\xb1\xa2\xc6\x00\xd1\x4c",
-    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Xor2) / S(24) / L(59)
-    "\x6a\x6d\x66\x6d\x39\x66\x69\x3e\x66\x6a\x6a\x66\x6e\x3f\x66\x69\x65\x66\x6f\x3d\x66\x6c\x64\x66\x3a\x3a\x66\x69\x64\x66\x38\x6d\x66\x68\x3d\x66\x39\x6e\x66\x6e\x68\x66\x69\x6e\x66\x38\x6d\x66\x65\x64\x66\x38\x3a\x66\x6a\x3f\x66\x6a\x6c\x5c\x6c\xe5\x27\x54\x72\x7f\xcb\x5f",
-    // "CFStringCompare" / M(Rot) / S(137) / L(15)
-    "\xcc\xcf\xdc\xfd\xfb\xf2\xf7\xf0\xcc\xf8\xf6\xf9\xea\xfb\xee\x89",
+    "\x4b\xe7\xd1\xb7\x67\xf6\x30\xa0\xe8\xa2\xb4\x5a\x98\x5e\x0e\xe3\x78\x25\x8b\xe1\x6f\x3f\x13\x22\xd0\xda\x10\x93\xd5\x77\x86\xc1",
     // "" / M(None) / S(0) / L(0)
-    "\xd2\x01\xe2\x00\xf6\x38\xb1\xa6\x08\x00\x5d\x50\xfb\x46\xbd\x73\x36\xae\x50\xee\x24\x96\xb6\xb8\x65\xd0\xc9\xa5\xe3\x26\x47\xe2",
-    // "CFReadStreamOpen" / M(Xor3) / S(187) / L(16)
-    "\x8f\x8a\x9e\xa9\xad\xa8\x9f\xb8\xbe\xa9\xad\xa1\x83\xbc\xa9\xa2\xcc",
+    "\x1e\x2d\xfc\x57\x62\x78\x0a\xf7\x78\x3b\x25\xfb\x2e\xd5\xe3\xa2\xda\xb8\x80\x06\x7f\x74\xcc\x44\xb6\x30\x52\xb9\x0b\x0a\x79\xbb",
+    // "ASN1_INTEGER_free" / M(Rot) / S(94) / L(17)
+    "\x9f\xb1\xac\x8f\xbd\xa7\xac\xb2\xa3\xa5\xa3\xb0\xbd\xc4\xd0\xc3\xc3\x5e",
     // "" / M(None) / S(0) / L(0)
-    "\x9c\xc2\x17\xcf\xd2\x9d\x9d\xe2\xa8\xbd\x4f\xef\x33\x62\x14\x2f\xd9\x89\xbc\x7f\x92\x10\x83\x34\x13\x5d\xa3\x80\x87\xfb\x9d\xd9",
-    // "CFDateFormatterSetProperty" / M(Xor3) / S(57) / L(26)
-    "\x1f\x1a\x18\x3d\x28\x39\x1a\x33\x2e\x31\x3d\x28\x28\x39\x2e\x0f\x39\x28\x0c\x2e\x33\x2c\x39\x2e\x28\x25\x5c\x86\xdd\x69\x92\x66\x44\x18\x1f",
+    "\xfd\x32\x1e\xc7\x25\xaa\x10\x80\x52\xa1\xd8\x65\xd1\x84\xb0\x0d\x2c\xc5\xeb\xe8\x0b\xdb\x75\x9f\xee\xd7\xb7\x57\x50\xe8\x5f\x00",
+    // "IOIteratorNext" / M(Xor2) / S(252) / L(14)
+    "\xa5\xa3\xa5\x98\x89\x9e\x8d\x98\x83\x9e\xa2\x89\x94\x98\xec\xcf",
+    // "CFBundleGetMainBundle" / M(Xor3) / S(126) / L(21)
+    "\xd7\xd2\xd6\xe1\xfa\xf0\xf8\xf1\xd3\xf1\xe0\xd9\xf5\xfd\xfa\xd6\xe1\xfa\xf0\xf8\xf1\x94",
+    // "CC_SHA1_Init" / M(Xor4) / S(23) / L(12)
+    "\x33\x33\x2f\x23\x38\x31\x41\x2f\x39\x1e\x19\x04\x70\x73\xa4\xb2",
     // "" / M(None) / S(0) / L(0)
-    "\xd7\xef\xc4\x84\x7e\x91\xd2\x4e\x96\x2d\xd0\xe0\xa5\xd6\xa4\xd9\xdf\x3f\x14\x59\x71\x12\x7c\x76\xab\x41\xc7\x95\xf8\xc9\xe7\xca",
+    "\x7f\x5b\x9f\x17\xd2\x87\xc1\x6d\x28\xcd\x7e\xf6\x93\xfd\x2c\x0f\x50\x63\x80\xc4\x1f\xee\xbf\x92\xbc\xb4\xbb\x09\x3d\xe4\x42\x33",
+    // "CFDateCompare" / M(Xor1) / S(215) / L(13)
+    "\x94\x91\x93\xb6\xa3\xb2\x94\xb8\xba\xa7\xb6\xa5\xb2\xd7\x58\x1f",
     // "" / M(None) / S(0) / L(0)
-    "\x74\x70\x2b\x1c\x82\xa3\x97\x92\xdd\x87\xbb\x8b\xd9\x8c\xcc\x37\xe1\x6d\x6b\x3f\x8e\x69\xc5\x9b\x2d\x6e\xc6\xc9\x0f\x03\x1a\xec",
+    "\x0f\xd2\xba\x4a\x71\xf4\xc2\xc3\xfe\x87\x7e\x69\xb4\x80\x79\x29\xc6\xdc\x50\xab\x08\x51\x92\xc1\x54\xf0\x25\xa0\xd2\x87\x3e\xe7",
+    // "OpenSSL_add_all_digests" / M(Xor1) / S(33) / L(23)
+    "\x6e\x51\x44\x4f\x72\x72\x6d\x7e\x40\x45\x45\x7e\x40\x4d\x4d\x7e\x45\x48\x46\x44\x52\x55\x52\x21\x26\xb9\x7d\xea\x1c\xbc\xb2\xf7",
+    // "Contents/_MASReceipt" / M(Xor3) / S(60) / L(20)
+    "\x12\x3e\x3f\x25\x34\x3f\x25\x22\x7e\x0e\x1c\x10\x02\x03\x34\x32\x34\x38\x21\x25\x51",
     // "" / M(None) / S(0) / L(0)
-    "\x97\xc6\xcd\xcd\x6e\xe2\x98\x19\xc5\x10\x36\x4b\xbc\x78\xe8\xbc\x7e\x67\x07\x39\x5e\x85\x6b\x7a\xad\x96\xee\x61\xf6\xa7\x53\xaa",
-    // "CFDateFormatterCreate" / M(Xor1) / S(74) / L(21)
-    "\x09\x0c\x0e\x2b\x3e\x2f\x0c\x25\x38\x27\x2b\x3e\x3e\x2f\x38\x09\x38\x2f\x2b\x3e\x2f\x4a",
-    // "CFDateCreate" / M(Xor1) / S(174) / L(12)
-    "\xed\xe8\xea\xcf\xda\xcb\xed\xdc\xcb\xcf\xda\xcb\xae\x0a\xd9\x76",
-    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor3) / S(29) / L(57)
-    "\x70\x0c\x26\x2c\x2b\x3a\x32\x70\x13\x36\x3d\x2d\x3e\x2d\x26\x70\x14\x3a\x26\x3c\x37\x3e\x36\x31\x2c\x70\x0c\x26\x2c\x2b\x3a\x32\x0d\x30\x30\x2b\x1c\x3a\x2d\x2b\x36\x39\x36\x3c\x3e\x2b\x3a\x2c\x71\x34\x3a\x26\x3c\x37\x3e\x36\x31\x5f\x12\x69\xc1\x3d\x9c\xa5\xb0\x39",
-    // "CFBundleShortVersionString" / M(Xor3) / S(68) / L(26)
-    "\x24\x21\x25\x12\x09\x03\x0b\x02\x34\x0f\x08\x15\x13\x31\x02\x15\x14\x0e\x08\x09\x34\x13\x15\x0e\x09\x00\x67\x14\xc8\xa2\x9a\x03\x79\x22\x64",
-    // "SecKeychainSearchCopyNext" / M(Xor1) / S(166) / L(25)
-    "\xf5\xc3\xc5\xed\xc3\xdf\xc5\xce\xc7\xcf\xc8\xf5\xc3\xc7\xd4\xc5\xce\xe5\xc9\xd6\xdf\xe8\xc3\xde\xd2\xa6\xb7\x92\x61\x72\x3d\x78\xc2\xde",
-    // "EVP_get_digestbyname" / M(Xor2) / S(189) / L(20)
+    "\x16\xa7\xb9\x4d\x50\x18\x9c\x66\x8a\x13\x80\x1f\x7f\xac\x9d\x98\xdb\xe6\xc1\x07\xdf\x0a\x09\x00\xf6\x5c\xc1\x7c\x1a\x8b\x6b\x18",
+    // "SHA1" / M(Rot) / S(139) / L(4)
+    "\xde\xd3\xcc\xbc\x8b\x16\x0e\xa0\x4c\xb0\x41\x31\x92\x85\x6e\x6a",
+    // "BIO_free" / M(Xor3) / S(55) / L(8)
+    "\x05\x0e\x08\x18\x21\x35\x22\x22\x47\x84\x59\xa4\xc2\x20\x2a\x1c",
+    // "" / M(None) / S(0) / L(0)
+    "\xdc\x99\x93\xe9\x7e\x8e\x5b\xe1\x7a\xc2\xf5\x36\x66\xf5\x7c\xed\x16\x54\xad\x93\x07\x53\x71\x91\xfd\x7c\x6b\x46\x2e\x86\x07\x92",
+    // "init" / M(Xor4) / S(27) / L(4)
+    "\xd9\xde\xd9\xc4\xb0\x52\x3f\xc6\xdf\x58\x81\xc3\x5a\x5d\xf3\x9f",
+    // "IOServiceGetMatchingServices" / M(Xor3) / S(11) / L(28)
+    "\x79\x7f\x63\x55\x42\x46\x59\x53\x55\x77\x55\x44\x7d\x51\x44\x53\x58\x59\x5e\x57\x63\x55\x42\x46\x59\x53\x55\x43\x30\x57\x7b\xd8\x5e\x9b\xd0\x82\x4d",
+    // "" / M(None) / S(0) / L(0)
+    "\xcc\x40\x0f\x4b\xf5\x50\x09\x96\xe7\x1f\x72\x47\xac\xbe\xda\x25\xd1\x78\xde\xf7\x60\x56\x27\xdc\xbc\x9f\xff\xc4\x22\x1c\xa7\x18",
+    // "" / M(None) / S(0) / L(0)
+    "\xcf\x94\xce\x90\x5b\x09\xb6\x6a\xd9\xab\x6c\x89\x13\x9a\xb7\x76\x55\x77\x7f\x9e\xfa\x59\xd2\x3c\x0c\xf4\x5d\x69\x96\x38\x0f\xb2",
+    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Xor2) / S(197) / L(40)
+    "\xc2\xc5\xc5\xb1\xc1\xb6\xc2\xc2\xc6\xb7\xc1\xcd\xc7\xb5\xc4\xcc\xb2\xb2\xc1\xcc\xb0\xc5\xc0\xb5\xb1\xc6\xc6\xc0\xc1\xc6\xb0\xc5\xcd\xcc\xb0\xb2\xc2\xb7\xc2\xc4\xf4\x48\xfb\xc8\x97\x43\x2e\x63\x2d",
+    // "CFReadStreamClose" / M(Xor4) / S(159) / L(17)
+    "\x6d\x68\x7c\x4b\x4f\x4a\x7d\x5a\x5c\x4b\x4f\x43\x6d\x42\x41\x5d\x4b\x2e",
+    // "kSecMatchLimit" / M(Xor1) / S(235) / L(14)
+    "\x80\xb8\x8e\x88\xa6\x8a\x9f\x88\x83\xa7\x82\x86\x82\x9f\xeb\x88",
+    // "init" / M(Xor1) / S(166) / L(4)
+    "\xcf\xc8\xcf\xd2\xa6\x8e\xcc\xee\x7c\x13\x1e\xd7\x61\x54\x19\xc9",
+    // "CC_SHA1_Final" / M(Xor1) / S(79) / L(13)
+    "\x0c\x0c\x10\x1c\x07\x0e\x7e\x10\x09\x26\x21\x2e\x23\x4f\x52\x1d",
+    // "CFArrayAppendValue" / M(Xor2) / S(165) / L(18)
+    "\xf5\xf0\xf7\xc4\xc4\xd7\xcf\xf7\xc6\xc6\xd3\xd8\xd2\xe0\xd7\xda\xc3\xd3\xb6",
+    // "" / M(None) / S(0) / L(0)
+    "\x26\x83\x5e\x8f\x87\x38\x2f\xa2\xe0\x47\x80\x67\x83\x55\x63\x65\x62\xe2\x33\xa8\x43\xb5\x48\xa2\x17\x27\x43\xbf\xb4\x96\xf0\x75",
+    // "CFDateFormatterSetFormat" / M(Xor1) / S(157) / L(24)
+    "\xde\xdb\xd9\xfc\xe9\xf8\xdb\xf2\xef\xf0\xfc\xe9\xe9\xf8\xef\xce\xf8\xe9\xdb\xf2\xef\xf0\xfc\xe9\x9d\x81\x1c\xca\xa1\x7c\x1c\x62\xd6",
+    // "kCFTypeDictionaryKeyCallBacks" / M(Rot) / S(42) / L(29)
+    "\x95\x6d\x70\x7e\xa3\x9a\x8f\x6e\x93\x8d\x9e\x93\x99\x98\x8b\x9c\xa3\x75\x8f\xa3\x6d\x8b\x96\x96\x6c\x8b\x8d\x95\x9d\x2a\xb6\xc5\x7f\x8f\x90\xab\x6a\xba",
+    // "CFBundleVersion" / M(Xor3) / S(198) / L(15)
+    "\x95\x90\x94\xa3\xb8\xb2\xba\xb3\x80\xb3\xa4\xa5\xbf\xb9\xb8\xd6",
+    // "" / M(None) / S(0) / L(0)
+    "\x17\x1e\x87\xee\xf1\x83\xd7\xb7\xfd\x63\xf0\xe4\x51\xcf\x64\xb0\x6b\x55\x58\x3b\x84\x99\x79\x4c\x08\xa9\x55\x0b\xf2\xa1\xa5\x1c",
+    // "EVP_DigestFinal" / M(Xor3) / S(56) / L(15)
+    "\x0d\x1e\x18\x17\x0c\x21\x2f\x2d\x3b\x3c\x0e\x21\x26\x29\x24\x48",
+    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Xor4) / S(245) / L(66)
+    "\x30\x4c\x66\x6c\x6b\x7a\x72\x30\x53\x76\x7d\x6d\x7e\x6d\x66\x30\x59\x6d\x7e\x72\x7a\x68\x70\x6d\x74\x6c\x30\x5c\x70\x6d\x7a\x59\x70\x6a\x71\x7b\x7e\x6b\x76\x70\x71\x31\x79\x6d\x7e\x72\x7a\x68\x70\x6d\x74\x30\x5c\x70\x6d\x7a\x59\x70\x6a\x71\x7b\x7e\x6b\x76\x70\x71\x1f",
+    // "kCFTypeDictionaryKeyCallBacks" / M(Xor2) / S(33) / L(29)
+    "\x6c\x44\x41\x53\x7e\x77\x62\x43\x6e\x64\x73\x6e\x68\x69\x66\x75\x7e\x4c\x62\x7e\x44\x66\x6b\x6b\x45\x66\x64\x6c\x74\x07\x4e\xfa\xe7\x9b\xd2\x68\x04\x79",
+    // "strncmp" / M(Rot) / S(87) / L(7)
+    "\xca\xcb\xc9\xc5\xba\xc4\xc7\x57\x96\x85\xf2\x25\x2d\xea\xc6\x80",
+    // "BIO_write" / M(Xor2) / S(228) / L(9)
+    "\xb6\xbd\xbb\xab\x83\x86\x9d\x80\x91\xf4\x70\xb9\xc3\x3c\x5f\x39",
+    // "kCFDateFormatterTimeZone" / M(Xor1) / S(39) / L(24)
+    "\x4c\x64\x61\x63\x46\x53\x42\x61\x48\x55\x4a\x46\x53\x53\x42\x55\x73\x4e\x4a\x42\x7d\x48\x49\x42\x27\x25\xb7\x19\x04\x68\x40\xd5\xb9",
+    // "kSecMatchSubjectContains" / M(Xor4) / S(131) / L(24)
+    "\x88\xb0\x86\x80\xae\x82\x97\x80\x8b\xb0\x96\x81\x89\x86\x80\x97\xa0\x8c\x8d\x97\x82\x8a\x8d\x90\xe3\x9f\xd2\xb7\x5b\xe0\xb5\xe8\x9c",
+    // "" / M(None) / S(0) / L(0)
+    "\x53\xfc\x08\x55\x38\xe5\x76\x1d\x6f\xfb\xb4\xf8\xc2\x0f\x85\x5b\x88\x7d\xa1\x1a\xbd\x82\xa7\x0b\x6a\x8e\x0e\xd6\xd1\xc6\xf0\x2a",
+    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor3) / S(139) / L(43)
+    "\xfc\xf9\xea\xed\xf3\xfc\xcd\xda\xde\xcb\xda\xe8\xd6\xcb\xd7\xf9\xd6\xd3\xda\xec\xc6\xcc\xcb\xda\xd2\xef\xde\xcb\xd7\xed\xda\xd3\xde\xcb\xd6\xc9\xda\xeb\xd0\xfd\xde\xcc\xda\xbf\x34\x0c\x6e\x10\x7d\xe7\x69\xeb",
+    // "setDelegate:" / M(Rot) / S(49) / L(12)
+    "\xa4\x96\xa5\x75\x96\x9d\x96\x98\x92\xa5\x96\x6b\x31\x10\x1e\x80",
+    // "" / M(None) / S(0) / L(0)
+    "\x59\xf9\x7f\x40\x3b\x33\x25\x31\xa0\x2a\x88\x7a\x9e\xb5\x66\x89\xdd\x0c\x9c\x36\x37\xe5\x98\x43\xcf\x53\xac\xd5\x17\xd3\x29\x03",
+    // "IOBSDNameMatching" / M(Rot) / S(217) / L(17)
+    "\x22\x28\x1b\x2c\x1d\x27\x3a\x46\x3e\x26\x3a\x4d\x3c\x41\x42\x47\x40\xd9",
+    // "" / M(None) / S(0) / L(0)
+    "\x99\xff\x06\x30\x12\x2b\x88\xaa\xfc\x1c\xb4\x7e\xbc\xbd\x32\x49\xd2\xc5\xbb\x97\x31\x5e\x0c\x43\xb1\x0d\xb4\xd2\x17\xd8\x52\xae",
+    // "kSecMatchSubjectContains" / M(Xor2) / S(181) / L(24)
+    "\xff\xc7\xf1\xf7\xd9\xf5\xe0\xf7\xfc\xc7\xe1\xf6\xfe\xf1\xf7\xe0\xd7\xfb\xfa\xe0\xf5\xfd\xfa\xe7\x94\x81\x85\xde\xe8\x77\x73\x49\xb0",
+    // "glob_b" / M(Rot) / S(128) / L(6)
+    "\xe7\xec\xef\xe2\xdf\xe2\x80\x7e\x4f\xfe\xf8\x17\x4d\xb0\xdc\xf3",
+    // "SecItemCopyMatching" / M(Xor1) / S(20) / L(19)
+    "\x47\x71\x77\x5d\x60\x71\x79\x57\x7b\x64\x6d\x59\x75\x60\x77\x7c\x7d\x7a\x73\x14",
+    // "SecKeychainSearchCopyNext" / M(Xor4) / S(45) / L(25)
+    "\xa9\x9f\x99\xb1\x9f\x83\x99\x92\x9b\x93\x94\xa9\x9f\x9b\x88\x99\x92\xb9\x95\x8a\x83\xb4\x9f\x82\x8e\xfa\x4c\x63\x2b\xea\x37\x85\x1b\x07",
+    // "" / M(None) / S(0) / L(0)
+    "\xc8\xd4\x8c\xb4\x21\x94\xc6\x7d\x60\x82\x28\xfe\x61\x98\x48\xf3\x2f\x0f\x5e\x07\x07\xd5\x46\x8a\xb0\x09\x0d\x62\xf2\x35\x03\x02",
+    // "" / M(None) / S(0) / L(0)
+    "\x15\x1c\x88\x04\x67\x10\x2f\x61\xc5\x30\x62\x4b\xf5\x9d\xed\x14\x5f\xc8\xcf\xd7\xbe\xe8\x75\xaf\x07\x56\x46\x95\xd8\xd9\xa5\x7e",
+    // "" / M(None) / S(0) / L(0)
+    "\x11\x55\x3e\x4f\x72\x3b\x25\x1b\x42\xd2\x69\x56\x53\x89\xe3\x5d\x0b\x8f\x34\xb6\xc0\xbd\xce\xab\xa6\x98\xcd\x61\xcc\x04\x3c\x4b",
+    // "Contents/_MASReceipt" / M(Xor1) / S(154) / L(20)
+    "\xd9\xf5\xf4\xee\xff\xf4\xee\xe9\xb5\xc5\xd7\xdb\xc9\xc8\xff\xf9\xff\xf3\xea\xee\x9a",
+    // "/usr/lib/libobjc.dylib" / M(Xor1) / S(20) / L(22)
+    "\x3b\x61\x67\x66\x3b\x78\x7d\x76\x3b\x78\x7d\x76\x7b\x76\x7e\x77\x3a\x70\x6d\x78\x7d\x76\x14",
+    // "" / M(None) / S(0) / L(0)
+    "\x29\xcf\x59\x13\x08\x00\x91\x5e\x70\x4a\xb4\xf9\x3c\xaf\x85\x93\xa6\xb0\xf6\x64\x36\x73\x89\x25\x67\xb6\xf7\x7c\x5d\x0a\x2c\x20",
+    // "" / M(None) / S(0) / L(0)
+    "\xdb\xbd\x2e\x45\x7b\xa8\xa1\x3b\xf3\x3d\xb0\x63\xe3\x72\xda\x39\x8f\x8e\xa1\x27\x40\x03\xf6\xdb\x3b\xbb\xd6\xb3\x28\x01\xed\xfe",
+    // "" / M(None) / S(0) / L(0)
+    "\xfa\x77\xec\x61\x6a\x90\xe2\xb2\xd0\xa3\x79\xe0\xa5\x38\x74\x7a\xcd\xb0\xb2\xf5\xa8\xa6\xd9\x9b\x26\x43\xe9\x56\x4f\xed\xa0\x79",
+    // "kCFBundleIdentifierKey" / M(Xor4) / S(152) / L(22)
+    "\xc3\xeb\xee\xea\xdd\xc6\xcc\xc4\xcd\xe1\xcc\xcd\xc6\xdc\xc1\xce\xc1\xcd\xda\xe3\xcd\xd1\xa8",
+    // "ASN1_INTEGER_get" / M(Xor3) / S(12) / L(16)
+    "\x5c\x4e\x53\x2c\x42\x54\x53\x49\x58\x5a\x58\x4f\x42\x7a\x78\x69\x1d",
+    // "CFNumberCreate" / M(Xor1) / S(235) / L(14)
+    "\xa8\xad\xa5\x9e\x86\x89\x8e\x99\xa8\x99\x8e\x8a\x9f\x8e\xeb\x0f",
+    // "CFDataAppendBytes" / M(Xor3) / S(174) / L(17)
+    "\x83\x86\x84\xa1\xb4\xa1\x81\xb0\xb0\xa5\xae\xa4\x82\xb9\xb4\xa5\xb3\xc0",
+    // "kCFDateFormatterTimeZone" / M(Rot) / S(235) / L(24)
+    "\x56\x2e\x31\x2f\x4c\x5f\x50\x31\x5a\x5d\x58\x4c\x5f\x5f\x50\x5d\x3f\x54\x58\x50\x45\x5a\x59\x50\xeb\x86\x3a\xb7\xf6\xe3\x67\xd2\xc6",
+    // "CFURLCreateCopyAppendingPathComponent" / M(Xor2) / S(145) / L(37)
+    "\xf4\xf1\xe2\xe5\xfb\xf4\xc5\xd2\xd6\xc3\xd2\xf4\xd8\xc7\xce\xf6\xc7\xc7\xd2\xd9\xd3\xde\xd9\xd0\xe7\xd6\xc3\xdf\xf4\xd8\xda\xc7\xd8\xd9\xd2\xd9\xc3\xb7",
+    // "CFDateFormatterSetFormat" / M(Xor1) / S(9) / L(24)
+    "\x4a\x4f\x4d\x68\x7d\x6c\x4f\x66\x7b\x64\x68\x7d\x7d\x6c\x7b\x5a\x6c\x7d\x4f\x66\x7b\x64\x68\x7d\x09\x8f\x11\x6a\x57\xdf\x10\xd2\x42",
+    // "" / M(None) / S(0) / L(0)
+    "\xbb\xa6\x7d\x54\x78\xc6\xe6\x5c\x01\x67\xb6\x97\xd2\xe0\x62\xb3\x66\xa8\x62\x1d\xce\xd6\xd8\x89\xc0\x4d\x03\xa1\x21\x28\x54\x59",
+    // "kSecMatchSubjectContains" / M(Xor2) / S(127) / L(24)
+    "\x35\x0d\x3b\x3d\x13\x3f\x2a\x3d\x36\x0d\x2b\x3c\x34\x3b\x3d\x2a\x1d\x31\x30\x2a\x3f\x37\x30\x2d\x5e\x6d\x26\x24\xab\x5b\x54\xb4\x18",
+    // "CFDateFormatterCreate" / M(Xor1) / S(15) / L(21)
+    "\x4c\x49\x4b\x6e\x7b\x6a\x49\x60\x7d\x62\x6e\x7b\x7b\x6a\x7d\x4c\x7d\x6a\x6e\x7b\x6a\x0f",
+    // "EVP_DigestUpdate" / M(Xor2) / S(67) / L(16)
+    "\x17\x04\x02\x0d\x16\x3b\x35\x37\x21\x26\x07\x22\x36\x33\x26\x37\x52",
+    // "SecKeychainSearchCreateFromAttributes" / M(Xor1) / S(93) / L(37)
+    "\x0e\x38\x3e\x16\x38\x24\x3e\x35\x3c\x34\x33\x0e\x38\x3c\x2f\x3e\x35\x1e\x2f\x38\x3c\x29\x38\x1b\x2f\x32\x30\x1c\x29\x29\x2f\x34\x3f\x28\x29\x38\x2e\x5d",
+    // "kSecMatchLimitAll" / M(Xor2) / S(148) / L(17)
+    "\xed\xd5\xe3\xe5\xcb\xe7\xf2\xe5\xee\xca\xef\xeb\xef\xf2\xc7\xea\xea\x86",
+    // "Apple Root CA" / M(Xor1) / S(196) / L(13)
+    "\x85\xb4\xb4\xa8\xa1\xe4\x96\xab\xab\xb0\xe4\x87\x85\xc4\x80\xf4",
+    // "CC_SHA1" / M(Rot) / S(40) / L(7)
+    "\x6b\x6b\x87\x7b\x70\x69\x59\x28\x97\x2b\x8e\x2e\x75\xe7\x43\xcc",
+    // "CFBundleShortVersionString" / M(Xor3) / S(139) / L(26)
+    "\xed\xe8\xec\xdb\xc0\xca\xc2\xcb\xfd\xc6\xc1\xdc\xda\xf8\xcb\xdc\xdd\xc7\xc1\xc0\xfd\xda\xdc\xc7\xc0\xc9\xae\xf1\xed\x72\x14\xec\x3e\xf6\xf2",
+    // "CFBundleUnloadExecutable" / M(Xor2) / S(47) / L(24)
+    "\x4d\x48\x4c\x7b\x60\x6a\x62\x6b\x5b\x60\x62\x61\x6f\x6a\x4b\x76\x6b\x6d\x7b\x7a\x6f\x6c\x62\x6b\x0e\xd0\x40\xf9\x39\xfb\x98\x72\x37",
+    // "%02x" / M(Xor1) / S(18) / L(4)
+    "\x37\x22\x20\x6a\x12\x17\xe8\xe0\x64\xbb\xce\xf3\xb3\x2d\x41\x30",
+    // "alloc" / M(Xor4) / S(147) / L(5)
+    "\x51\x5c\x5c\x5f\x53\x30\x48\x91\x37\xa3\x3a\xb4\xa9\x19\xd0\xe9",
+    // "" / M(None) / S(0) / L(0)
+    "\xb1\xac\x5d\x70\xe8\xec\xd9\xad\xc0\xe4\xc6\xb9\x4e\xfe\x9a\xd2\x61\x2e\xe0\x57\xa1\x8e\x4d\xcb\x98\x76\x13\xe1\x64\xa8\x14\x70",
+    // "SHA1_Init" / M(Xor1) / S(161) / L(9)
+    "\xf2\xe9\xe0\x90\xfe\xe8\xcf\xc8\xd5\xa1\x9e\x69\x14\x13\x65\xc3",
+    // "X509_digest" / M(Xor3) / S(248) / L(11)
+    "\x50\x3d\x38\x31\x57\x6c\x61\x6f\x6d\x7b\x7c\x08\x31\x2a\xbe\xe8",
+    // "CFBundleGetValueForInfoDictionaryKey" / M(Rot) / S(134) / L(36)
+    "\xc9\xcc\xc8\xfb\xf4\xea\xf2\xeb\xcd\xeb\xfa\xdc\xe7\xf2\xfb\xeb\xcc\xf5\xf8\xcf\xf4\xec\xf5\xca\xef\xe9\xfa\xef\xf5\xf4\xe7\xf8\xff\xd1\xeb\xff\x86",
+    // "SecKeychainSearchCopyNext" / M(Xor1) / S(132) / L(25)
+    "\xd7\xe1\xe7\xcf\xe1\xfd\xe7\xec\xe5\xed\xea\xd7\xe1\xe5\xf6\xe7\xec\xc7\xeb\xf4\xfd\xca\xe1\xfc\xf0\x84\xee\x3c\x0e\x6a\xb8\x08\x94\x17",
+    // "sk_value" / M(Xor4) / S(104) / L(8)
+    "\xf3\xeb\xdf\xf6\xe1\xec\xf5\xe5\x80\x6c\x15\x0f\xdf\xc1\x34\x6a",
+    // "" / M(None) / S(0) / L(0)
+    "\xa1\xa9\x1b\x25\x3d\x18\x40\xa4\x21\x75\xfe\xd3\x1e\x8b\xe9\x96\xbc\xbe\x26\x4d\x7a\xc8\x85\x3c\xf1\xf5\x08\xfd\x9e\xc7\xe9\x8c",
+    // "" / M(None) / S(0) / L(0)
+    "\x76\x1a\xda\x22\x69\xd8\x57\x29\x38\x7c\x8b\x24\xac\x03\x56\xb4\x6c\x34\xff\xbd\x23\xe9\x76\x86\x51\xb0\x06\x2c\x47\x93\xd8\x6f",
+    // "_MASReceipt/receipt" / M(Xor4) / S(204) / L(19)
+    "\xaf\xbd\xb1\xa3\xa2\x95\x93\x95\x99\x80\x84\xdf\x82\x95\x93\x95\x99\x80\x84\xf0",
+    // "kSecClassCertificate" / M(Xor3) / S(4) / L(20)
+    "\x72\x4a\x7c\x7a\x5a\x75\x78\x6a\x6a\x5a\x7c\x6b\x6d\x70\x7f\x70\x7a\x78\x6d\x7c\x19",
+    // "" / M(None) / S(0) / L(0)
+    "\xfe\x87\xcf\xc3\xb7\x4b\xaa\x11\x2d\x67\x91\xde\xd4\x61\x3b\xae\xdc\x38\x53\x15\x60\x3a\x40\x60\x0a\x5e\xbb\x86\x96\xfb\x0d\x8b",
+    // "2.1.1" / M(Xor3) / S(79) / L(5)
+    "\x6d\x71\x6e\x71\x6e\x5f\x87\x30\xd3\x4a\x87\x87\x4e\x91\x1c\x67",
+    // "objc_getClass" / M(Xor4) / S(220) / L(13)
+    "\xaf\xa2\xaa\xa3\x9f\xa7\xa5\xb4\x83\xac\xa1\xb3\xb3\xc0\x5c\x35",
+    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor1) / S(100) / L(59)
+    "\x52\x55\x5e\x55\x21\x5e\x51\x26\x5e\x52\x52\x5e\x56\x27\x5e\x51\x5d\x5e\x57\x25\x5e\x54\x5c\x5e\x22\x22\x5e\x51\x5c\x5e\x20\x55\x5e\x50\x25\x5e\x21\x56\x5e\x56\x50\x5e\x51\x56\x5e\x20\x55\x5e\x5d\x5c\x5e\x20\x22\x5e\x52\x27\x5e\x52\x54\x64\xd8\xe9\xab\x8d\xa5\x63\xd6\x9f",
+    // "" / M(None) / S(0) / L(0)
+    "\x89\xdd\x2d\xbe\x76\x00\x44\xb8\xe8\x0c\x54\x46\xda\xe6\x67\xf5\xfe\x15\x8b\x04\xdd\xf0\x6c\xfe\x29\x44\xac\x46\xeb\x94\x70\x98",
+    // "" / M(None) / S(0) / L(0)
+    "\xf3\x0d\x90\x1f\xb6\x89\x3c\x9b\x49\xe7\xb7\x02\x25\xca\x78\x27\x48\x89\xed\xec\x8f\x50\xdb\x86\x1a\x54\xfd\xbb\x98\xa1\x7b\xf2",
+    // "" / M(None) / S(0) / L(0)
+    "\xa3\xc6\xa5\xfa\x56\x9a\x34\x3f\x2b\x26\xff\x4a\xa5\x64\x42\xbf\xde\x01\x7e\xb2\xd4\xd6\x22\xee\x60\x07\xc7\x8d\x97\x62\x64\x1a",
+    // "" / M(None) / S(0) / L(0)
+    "\x00\x5c\x05\x92\x59\x7d\x47\x72\x91\xde\xb2\xa0\x5a\x1c\xa4\x41\xfb\x65\xdd\x23\x8b\x88\xb2\x07\x7f\x27\xc8\xc2\x98\xaf\x48\x1b",
+    // "glob_b" / M(Xor3) / S(98) / L(6)
+    "\x15\x1e\x1d\x10\x2d\x10\x72\x31\xa7\xbc\x0a\xd5\x56\x3d\xeb\x95",
+    // "" / M(None) / S(0) / L(0)
+    "\x24\x00\xfd\x72\x1f\xe2\x97\x4a\x32\xd5\xb0\xe0\x39\x76\x26\xc9\xc0\x0b\xc0\xd5\x13\x5e\x88\x49\x9a\xf5\xa6\x64\x92\x05\xca\x73",
+    // "" / M(None) / S(0) / L(0)
+    "\xf6\x14\xa3\x7c\xe0\xe0\x00\xc3\x31\x17\x85\x56\x4b\x1c\xd9\xfe\xfd\x0c\xe9\xef\x42\x57\x57\xa8\x13\xbd\x55\x2a\x3f\xa5\x57\x37",
+    // "CFBundleIdentifier" / M(Xor4) / S(249) / L(18)
+    "\x38\x3d\x39\x0e\x15\x1f\x17\x1e\x32\x1f\x1e\x15\x0f\x12\x1d\x12\x1e\x09\x7b",
+    // "2.1.1" / M(Xor1) / S(55) / L(5)
+    "\x05\x19\x06\x19\x06\x37\x7e\x30\x23\x0f\x13\x4b\xb3\x05\xfc\x16",
+    // "com.basilsalad.SpeechTimer" / M(Rot) / S(107) / L(26)
+    "\xce\xda\xd8\x99\xcd\xcc\xde\xd4\xd7\xde\xcc\xd7\xcc\xcf\x99\xbe\xdb\xd0\xd0\xce\xd3\xbf\xd4\xd8\xd0\xdd\x6b\xe9\x02\xb1\x19\x60\xe4\xad\xab",
+    // "ASN1_get_object" / M(Xor2) / S(47) / L(15)
+    "\x7e\x6c\x71\x0e\x60\x58\x5a\x4b\x60\x50\x5d\x55\x5a\x5c\x4b\x3f",
+    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor3) / S(118) / L(57)
+    "\x97\xeb\xc1\xcb\xcc\xdd\xd5\x97\xf4\xd1\xda\xca\xd9\xca\xc1\x97\xf3\xdd\xc1\xdb\xd0\xd9\xd1\xd6\xcb\x97\xeb\xc1\xcb\xcc\xdd\xd5\xea\xd7\xd7\xcc\xfb\xdd\xca\xcc\xd1\xde\xd1\xdb\xd9\xcc\xdd\xcb\x96\xd3\xdd\xc1\xdb\xd0\xd9\xd1\xd6\xb8\x34\xe7\x11\x37\x5b\x88\xa5\x04",
+    // "CFStringCreateWithBytes" / M(Xor2) / S(98) / L(23)
+    "\x01\x04\x11\x36\x30\x2b\x2c\x25\x01\x30\x27\x23\x36\x27\x15\x2b\x36\x2a\x00\x3b\x36\x27\x31\x42\xb9\x30\x4d\x14\x32\x39\xfc\x32",
+    // "CFDateCreate" / M(Xor4) / S(208) / L(12)
+    "\x43\x46\x44\x61\x74\x65\x43\x72\x65\x61\x74\x65\x00\xe0\x8e\x71",
+    // "CFDataGetBytePtr" / M(Xor1) / S(151) / L(16)
+    "\xd4\xd1\xd3\xf6\xe3\xf6\xd0\xf2\xe3\xd5\xee\xe3\xf2\xc7\xe3\xe5\x97",
+    // "X509_STORE_new" / M(Xor1) / S(109) / L(14)
+    "\x35\x58\x5d\x54\x32\x3e\x39\x22\x3f\x28\x32\x03\x08\x1a\x6d\x6c",
+    // "PKCS7_verify" / M(Xor2) / S(146) / L(12)
+    "\xd2\xc9\xc1\xd1\xb5\xdd\xf4\xe7\xf0\xeb\xe4\xfb\x82\x1d\x47\x3f",
+    // "" / M(None) / S(0) / L(0)
+    "\x57\x8d\x43\xf0\x92\x61\xd3\x98\x39\xb9\x24\x2e\xd2\x5d\xc2\xf1\xf7\xe9\x65\xf1\xfc\xa7\x77\x48\x55\xa7\x0a\x57\xb9\x12\x94\x9e",
+    // "" / M(None) / S(0) / L(0)
+    "\x65\x8b\x42\x8a\x03\xf6\xb2\x68\x54\x91\x2e\x3f\xec\x75\xae\xd5\xbd\x82\x9d\x0c\x16\x6a\x3e\x92\x4a\x8c\x6e\xcf\xd9\x67\xc4\x96",
+    // "" / M(None) / S(0) / L(0)
+    "\x12\x4d\x1c\xa7\xcd\xbd\xa1\xff\x92\x21\x0f\x43\xd0\x01\x72\xec\xf5\x0a\xd0\xa2\x7f\xbf\xfa\x4c\xba\x4e\xff\x10\x85\xf1\xb4\x83",
+    // "kSecClass" / M(Xor1) / S(155) / L(9)
+    "\xf0\xc8\xfe\xf8\xd8\xf7\xfa\xe8\xe8\x9b\x3b\x8e\x61\x51\xa0\xe9",
+    // "" / M(None) / S(0) / L(0)
+    "\x7a\x10\x4c\xcd\xdc\x88\xeb\x0b\xa5\xde\x88\x56\xc5\x3c\xd1\xff\x3d\xf1\x7e\x9a\x0e\xac\x08\xde\xea\xd7\x91\x44\xda\x2c\x9d\x8a",
+    // "_MASReceipt/receipt" / M(Xor2) / S(240) / L(19)
+    "\xbb\xa9\xa5\xb7\xb6\x81\x87\x81\x8d\x94\x90\xcb\x96\x81\x87\x81\x8d\x94\x90\xe4",
+    // "longjmp" / M(Xor2) / S(227) / L(7)
+    "\x9f\x9c\x9d\x94\x99\x9e\x83\xf3\xf4\x00\x29\x7f\xdc\x44\x7f\xeb",
+    // "CFEqual" / M(Rot) / S(74) / L(7)
+    "\x8d\x90\x8f\xbb\xbf\xab\xb6\x4a\x2b\x87\x97\x74\xc5\x80\x2a\x3f",
+    // "CC_SHA1_Update" / M(Xor3) / S(108) / L(14)
+    "\x3f\x3f\x23\x2f\x34\x3d\x4d\x23\x29\x0c\x18\x1d\x08\x19\x7c\x43",
+    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor3) / S(92) / L(57)
+    "\xb1\xcd\xe7\xed\xea\xfb\xf3\xb1\xd2\xf7\xfc\xec\xff\xec\xe7\xb1\xd5\xfb\xe7\xfd\xf6\xff\xf7\xf0\xed\xb1\xcd\xe7\xed\xea\xfb\xf3\xcc\xf1\xf1\xea\xdd\xfb\xec\xea\xf7\xf8\xf7\xfd\xff\xea\xfb\xed\xb0\xf5\xfb\xe7\xfd\xf6\xff\xf7\xf0\x9e\xec\xec\x6c\xf9\x98\x32\x9c\x44",
+    // "" / M(None) / S(0) / L(0)
+    "\xa4\xed\x53\x29\x13\xa4\xfc\x60\x37\x61\x0e\xa4\x78\xf5\xaa\x98\x7b\xec\x4a\x31\x0a\xbc\x49\x72\x8d\x27\xa3\x07\x13\x48\xee\xce",
+    // "CFDateFormatterCreateDateFromString" / M(Xor2) / S(157) / L(35)
+    "\xfa\xff\xfd\xd8\xcd\xdc\xff\xd6\xcb\xd4\xd8\xcd\xcd\xdc\xcb\xfa\xcb\xdc\xd8\xcd\xdc\xfd\xd8\xcd\xdc\xff\xcb\xd6\xd4\xea\xcd\xcb\xd0\xd7\xde\xb9",
+    // "CFDataGetBytePtr" / M(Xor2) / S(191) / L(16)
+    "\xed\xe8\xea\xcf\xda\xcf\xe9\xcb\xda\xec\xd7\xda\xcb\xfe\xda\xdc\xae",
+    // "d2i_PKCS7_bio" / M(Rot) / S(231) / L(13)
+    "\x4b\x19\x50\x46\x37\x32\x2a\x3a\x1e\x46\x49\x50\x56\xe7\xe7\x9c",
+    // "setDelegate:" / M(Xor1) / S(234) / L(12)
+    "\x99\x8f\x9e\xae\x8f\x86\x8f\x8d\x8b\x9e\x8f\xd0\xea\x94\xb4\x29",
+    // "CFBundleGetMainBundle" / M(Xor2) / S(66) / L(21)
+    "\x17\x12\x16\x21\x3a\x30\x38\x31\x13\x31\x20\x19\x35\x3d\x3a\x16\x21\x3a\x30\x38\x31\x54",
+    // "com.basilsalad.SpeechTimer" / M(Xor4) / S(125) / L(26)
+    "\x74\x78\x7a\x39\x75\x76\x64\x7e\x7b\x64\x76\x7b\x76\x73\x39\x44\x67\x72\x72\x74\x7f\x43\x7e\x7a\x72\x65\x17\x92\xee\x52\x36\x64\x2b\xea\x85",
+    // "CFBundleGetValueForInfoDictionaryKey" / M(Xor3) / S(134) / L(36)
+    "\xe8\xed\xe9\xde\xc5\xcf\xc7\xce\xec\xce\xdf\xfd\xca\xc7\xde\xce\xed\xc4\xd9\xe2\xc5\xcd\xc4\xef\xc2\xc8\xdf\xc2\xc4\xc5\xca\xd9\xd2\xe0\xce\xd2\xab",
+    // "CFDataCreate" / M(Xor4) / S(55) / L(12)
+    "\x33\x36\x34\x11\x04\x11\x33\x02\x15\x11\x04\x15\x70\xf7\x37\x4c",
+    // "" / M(None) / S(0) / L(0)
+    "\x74\xb9\xfe\x9e\x7d\x14\x85\xea\xba\x5a\x0c\x87\x14\x9e\x72\xc3\x7d\x71\xa9\xdf\xd1\x8e\x28\xf0\x20\xd4\x04\x5f\xe5\x93\x74\x94",
+    // "%02x" / M(Xor4) / S(50) / L(4)
+    "\x05\x10\x12\x58\x20\xb7\x56\x86\x70\xb3\xce\x2b\x3f\xdf\xc4\xa8",
+    // "" / M(None) / S(0) / L(0)
+    "\x81\xde\xad\xb7\x15\x10\x3e\xd1\x46\x4a\xe6\xb3\x75\x5f\x3e\x56\x4c\x8d\xe7\x26\x45\xc5\xa7\xec\xc7\x13\xaa\xe7\xe3\x82\xbf\xf9",
+    // "kCFTypeDictionaryKeyCallBacks" / M(Xor4) / S(75) / L(29)
+    "\x49\x61\x64\x76\x5b\x52\x47\x66\x4b\x41\x56\x4b\x4d\x4c\x43\x50\x5b\x69\x47\x5b\x61\x43\x4e\x4e\x60\x43\x41\x49\x51\x22\x79\x89\x2b\x21\xff\xeb\xad\x3e",
+    // "CFReadStreamOpen" / M(Xor1) / S(183) / L(16)
+    "\xf4\xf1\xe5\xd2\xd6\xd3\xe4\xc3\xc5\xd2\xd6\xda\xf8\xc7\xd2\xd9\xb7",
+    // "PKCS7_free" / M(Xor3) / S(82) / L(10)
+    "\x32\x29\x21\x31\x55\x3d\x04\x10\x07\x07\x62\x38\x9c\xb8\x8f\x7a",
+    // "CFStringCreateWithBytes" / M(Xor3) / S(122) / L(23)
+    "\xd9\xdc\xc9\xee\xe8\xf3\xf4\xfd\xd9\xe8\xff\xfb\xee\xff\xcd\xf3\xee\xf2\xd8\xe3\xee\xff\xe9\x9a\xed\x12\x60\x9d\xe5\x31\x55\x0f",
+    // "" / M(None) / S(0) / L(0)
+    "\x2f\x9e\x93\x4f\x60\x45\x0e\x7b\xc5\xb7\x71\x92\xfa\xa2\xce\x6a\x92\xac\x38\x7f\x48\x99\x74\xe9\xaf\xef\x52\x5f\x9e\x9a\xc8\xd9",
+    // "X509_NAME_get_text_by_NID" / M(Xor1) / S(65) / L(25)
+    "\x19\x74\x71\x78\x1e\x0f\x00\x0c\x04\x1e\x26\x24\x35\x1e\x35\x24\x39\x35\x1e\x23\x38\x1e\x0f\x08\x05\x41\x61\x76\xb7\x04\x37\x68\x41\x35",
+    // "SecItemCopyMatching" / M(Xor2) / S(77) / L(19)
+    "\x0a\x3c\x3a\x10\x2d\x3c\x34\x1a\x36\x29\x20\x14\x38\x2d\x3a\x31\x30\x37\x3e\x59",
+    // "%02x:" / M(Xor2) / S(192) / L(5)
+    "\xf5\xe0\xe2\xa8\xea\xd0\xb4\xe4\x49\x18\x96\x7e\xda\x06\x65\x93",
+    // "X509_NAME_get_text_by_NID" / M(Xor3) / S(63) / L(25)
+    "\x39\x54\x51\x58\x3e\x2f\x20\x2c\x24\x3e\x06\x04\x15\x3e\x15\x04\x19\x15\x3e\x03\x18\x3e\x2f\x28\x25\x61\x31\x34\xc6\x3e\xa9\x8a\xa8\xf5",
+    // "" / M(None) / S(0) / L(0)
+    "\xb6\x28\x0b\x85\x4a\x4a\x8c\x4a\xbd\x2c\x91\x0a\x59\xfd\xee\xf7\xd6\xec\x8b\x5c\x60\xbd\x0f\x8a\x6e\x62\x3e\x22\x68\x6c\x10\xf5",
+    // "" / M(None) / S(0) / L(0)
+    "\x7a\xa4\xb1\x06\x0c\xbe\xd4\xd2\x36\xb1\x3a\x6d\x6b\xd6\xdc\x7b\x2b\x91\x29\x8f\x4f\xe0\xf7\x58\x58\x5d\xad\x7b\x98\x90\xc0\x79",
+    // "NSApplicationMain" / M(Xor1) / S(25) / L(17)
+    "\x57\x4a\x58\x69\x69\x75\x70\x7a\x78\x6d\x70\x76\x77\x54\x78\x70\x77\x19",
+    // "SHA1_Update" / M(Xor4) / S(17) / L(11)
+    "\x43\x58\x51\x21\x4f\x45\x60\x74\x71\x64\x75\x10\xec\xc6\x38\x93",
+    // "ASN1_get_object" / M(Rot) / S(230) / L(15)
+    "\x27\x39\x34\x17\x45\x4d\x4b\x5a\x45\x55\x48\x50\x4b\x49\x5a\xe6",
+    // "1.2.840.113635.100.6.11.1" / M(Xor1) / S(95) / L(25)
+    "\x6e\x71\x6d\x71\x67\x6b\x6f\x71\x6e\x6e\x6c\x69\x6c\x6a\x71\x6e\x6f\x6f\x71\x69\x71\x6e\x6e\x71\x6e\x5f\xcb\xfc\xec\x56\x9a\xa7\x84\xa9",
+    // "" / M(None) / S(0) / L(0)
+    "\x1b\xf0\x15\x54\x71\xd8\x36\xa4\x25\x94\x52\x5b\x27\x09\xd5\xc8\x6d\x3f\xf2\x83\xce\x50\x50\xd7\xe7\xb6\x93\xff\xb4\xeb\xe4\x23",
+    // "" / M(None) / S(0) / L(0)
+    "\xa6\xa1\xac\x3a\x04\x87\x60\x81\x14\x72\x32\xc0\xb3\x75\xb1\x34\x4f\xd1\x8f\x07\x25\xbf\x7f\xc8\x0e\xe2\xd5\xc8\x00\xe6\x22\xb8",
+    // "CFDictionaryGetValue" / M(Xor4) / S(229) / L(20)
+    "\x8a\x8f\x8d\xa0\xaa\xbd\xa0\xa6\xa7\xa8\xbb\xb0\x8e\xac\xbd\x9f\xa8\xa5\xbc\xac\xc9",
+    // "start" / M(Rot) / S(131) / L(5)
+    "\xf6\xf7\xe4\xf5\xf7\x83\x6f\x01\x2f\x79\x07\xa3\xa7\x7c\x99\x27",
+    // "" / M(None) / S(0) / L(0)
+    "\xc5\xcd\x3c\x0b\xdb\x3f\x0d\x61\xd1\xad\x3e\xa3\x80\x88\x29\xc0\x43\xe5\x10\xc6\x8d\x7f\xf8\x5d\xec\x4e\x1f\x63\x23\xe3\xa7\x9c",
+    // "CFDictionaryGetValue" / M(Xor4) / S(162) / L(20)
+    "\x09\x0c\x0e\x23\x29\x3e\x23\x25\x24\x2b\x38\x33\x0d\x2f\x3e\x1c\x2b\x26\x3f\x2f\x4a",
+    // "globfree" / M(Xor2) / S(39) / L(8)
+    "\x50\x5b\x58\x55\x51\x45\x52\x52\x37\x08\x7a\x4a\x21\xac\xc9\xe0",
+    // "BIO_new" / M(Xor4) / S(183) / L(7)
+    "\x32\x39\x3f\x2f\x1e\x15\x07\x70\xf9\x6e\xbd\xec\xad\xe2\x98\xfd",
+    // "CFDataCreateMutable" / M(Xor1) / S(191) / L(19)
+    "\xfc\xf9\xfb\xde\xcb\xde\xfc\xcd\xda\xde\xcb\xda\xf2\xca\xcb\xde\xdd\xd3\xda\xbf",
+    // "" / M(None) / S(0) / L(0)
+    "\x78\xc5\x3e\x5c\x01\x23\x0b\x26\x97\x29\xce\x0f\x44\x82\xb1\xae\xee\x0f\xad\x62\x43\x60\xc2\xd0\x46\xcf\x3e\xc0\xfc\x6d\x10\xd9",
+    // "sel_registerName" / M(Xor2) / S(172) / L(16)
+    "\xce\xd8\xd1\xe2\xcf\xd8\xda\xd4\xce\xc9\xd8\xcf\xf3\xdc\xd0\xd8\xbd",
+    // "" / M(None) / S(0) / L(0)
+    "\xa9\xae\x19\x36\x43\xed\x68\xe7\xa9\xd3\x0a\x8d\x6c\x75\x77\xbf\x8a\x85\x8e\x9d\x43\x22\x87\x3c\xf7\xc4\x69\x49\xd5\xa4\xe1\x79",
+    // "" / M(None) / S(0) / L(0)
+    "\x7f\xf0\xb8\x18\xe1\x20\xb6\x73\xa0\xaa\xae\x7e\x48\xa1\x30\x31\x89\x13\x97\xd5\x6a\x4c\xab\xe6\xb4\x2e\x8b\xd7\xc7\x92\xb0\x8d",
+    // "" / M(None) / S(0) / L(0)
+    "\x40\xf4\x1e\xf9\xe7\x2a\x4d\x40\xfe\xb3\x03\x68\xce\xb6\xcf\x70\xa2\x89\x93\x11\x7d\xa0\x72\x92\x8f\x6f\x32\x1e\xfb\xc5\xe2\x1e",
+    // "X509_NAME_get_text_by_NID" / M(Xor1) / S(6) / L(25)
+    "\x5e\x33\x36\x3f\x59\x48\x47\x4b\x43\x59\x61\x63\x72\x59\x72\x63\x7e\x72\x59\x64\x7f\x59\x48\x4f\x42\x06\xcc\x42\x06\x48\x25\x13\xd4\xd0",
+    // "BIO_free" / M(Rot) / S(238) / L(8)
+    "\x30\x37\x3d\x4d\x54\x60\x53\x53\xee\x60\x68\x7b\xe2\x1a\xc1\x34",
+    // "IORegistryEntryGetParentEntry" / M(Xor4) / S(47) / L(29)
+    "\xb3\xb5\xa8\x9f\x9d\x93\x89\x8e\x88\x83\xbf\x94\x8e\x88\x83\xbd\x9f\x8e\xaa\x9b\x88\x9f\x94\x8e\xbf\x94\x8e\x88\x83\xfa\xa6\xa8\x38\xc7\x59\x48\x91\x61",
+    // "CFDictionaryAddValue" / M(Rot) / S(128) / L(20)
+    "\xc3\xc6\xc4\xe9\xe3\xf4\xe9\xef\xee\xe1\xf2\xf9\xc1\xe4\xe4\xd6\xe1\xec\xf5\xe5\x80",
+    // "X509_STORE_add_cert" / M(Xor1) / S(127) / L(19)
+    "\x27\x4a\x4f\x46\x20\x2c\x2b\x30\x2d\x3a\x20\x1e\x1b\x1b\x20\x1c\x1a\x0d\x0b\x7f",
+    // "CFArrayGetValueAtIndex" / M(Xor1) / S(128) / L(22)
+    "\xc3\xc6\xc1\xf2\xf2\xe1\xf9\xc7\xe5\xf4\xd6\xe1\xec\xf5\xe5\xc1\xf4\xc9\xee\xe4\xe5\xf8\x80",
+    // "sel_registerName" / M(Xor4) / S(132) / L(16)
+    "\xb7\xa1\xa8\x9b\xb6\xa1\xa3\xad\xb7\xb0\xa1\xb6\x8a\xa5\xa9\xa1\xc4",
+    // "." / M(Xor4) / S(18) / L(1)
+    "\x0e\x20\xaa\xd8\xb7\xec\x2f\xe2\xab\x80\x98\x25\x8c\xd5\x20\x32",
+    // "" / M(None) / S(0) / L(0)
+    "\xa5\x3e\x90\x47\x7f\xe8\xe8\x0b\x61\xeb\x14\x6f\xc7\x04\xbc\x87\x7f\x98\x85\xa8\x9e\x5b\x50\xc6\xa9\xd8\x6e\x98\x8a\x6f\x73\x95",
+    // "." / M(Xor1) / S(235) / L(1)
+    "\xc5\xeb\x68\xde\x99\x0a\x00\xef\xf5\x1d\xaa\x0f\x0e\x1b\xe7\x9e",
+    // "CFDictionarySetValue" / M(Rot) / S(199) / L(20)
+    "\x0a\x0d\x0b\x30\x2a\x3b\x30\x36\x35\x28\x39\x40\x1a\x2c\x3b\x1d\x28\x33\x3c\x2c\xc7",
+    // "" / M(None) / S(0) / L(0)
+    "\x43\x4a\x35\x5b\xbc\x80\x5a\x8b\x6e\x69\x55\x25\x2d\xed\x90\x41\x24\xdd\xb8\xfd\x4f\x97\xbe\xdc\xee\x9f\xe3\x0f\x05\x15\xd1\xe2",
+    // "CFReadStreamRead" / M(Xor1) / S(156) / L(16)
+    "\xdf\xda\xce\xf9\xfd\xf8\xcf\xe8\xee\xf9\xfd\xf1\xce\xf9\xfd\xf8\x9c",
+    // "SecKeychainOpen" / M(Xor4) / S(111) / L(15)
+    "\xa3\x95\x93\xbb\x95\x89\x93\x98\x91\x99\x9e\xbf\x80\x95\x9e\xf0",
+    // "CFReadStreamRead" / M(Xor4) / S(203) / L(16)
+    "\x38\x3d\x29\x1e\x1a\x1f\x28\x0f\x09\x1e\x1a\x16\x29\x1e\x1a\x1f\x7b",
+    // "SecKeychainOpen" / M(Xor1) / S(10) / L(15)
+    "\x59\x6f\x69\x41\x6f\x73\x69\x62\x6b\x63\x64\x45\x7a\x6f\x64\x0a",
+    // "" / M(None) / S(0) / L(0)
+    "\x1f\xb1\xd3\x0c\xeb\x76\x8c\x3f\x79\x2a\x16\xed\x8c\x85\x7d\x59\x43\xfa\x49\xb6\x12\x44\x85\x22\x40\xaf\x53\x74\xe1\x49\xda\x41",
+    // "CC_SHA1_Final" / M(Xor3) / S(135) / L(13)
+    "\xd4\xd4\xc8\xc4\xdf\xd6\xa6\xc8\xd1\xfe\xf9\xf6\xfb\x97\xd1\x9a",
+    // "" / M(None) / S(0) / L(0)
+    "\x9f\x21\xfc\x00\x26\xb7\x20\x66\xb8\x25\xc1\x48\x13\x10\xf8\xd3\x33\x92\xaf\x41\xb2\xe7\x9f\x52\xe4\x6b\xd8\x1f\xaa\xc3\xaa\x07",
+    // "X509_STORE_free" / M(Xor3) / S(14) / L(15)
+    "\x46\x2b\x2e\x27\x41\x4d\x4a\x51\x4c\x5b\x41\x78\x6c\x7b\x7b\x1e",
+    // "IOBSDNameMatching" / M(Xor4) / S(156) / L(17)
+    "\xb1\xb7\xba\xab\xbc\xb6\x99\x95\x9d\xb5\x99\x8c\x9b\x90\x91\x96\x9f\xf8",
+    // "CFReadStreamCreateWithFile" / M(Xor3) / S(237) / L(26)
+    "\x53\x56\x42\x75\x71\x74\x43\x64\x62\x75\x71\x7d\x53\x62\x75\x71\x64\x75\x47\x79\x64\x78\x56\x79\x7c\x75\x10\xb2\x41\xb1\xf5\x9d\x70\x30\x14",
+    // "IOIteratorNext" / M(Xor1) / S(243) / L(14)
+    "\xba\xbc\xba\x87\x96\x81\x92\x87\x9c\x81\xbd\x96\x8b\x87\xf3\x23",
+    // "EVP_DigestFinal" / M(Xor1) / S(247) / L(15)
+    "\xb2\xa1\xa7\xa8\xb3\x9e\x90\x92\x84\x83\xb1\x9e\x99\x96\x9b\xf7",
+    // "X509_STORE_add_cert" / M(Xor4) / S(89) / L(19)
+    "\xac\xc1\xc4\xcd\xab\xa7\xa0\xbb\xa6\xb1\xab\x95\x90\x90\xab\x97\x91\x86\x80\xf4",
+    // "CFDateCreate" / M(Rot) / S(6) / L(12)
+    "\x49\x4c\x4a\x67\x7a\x6b\x49\x78\x6b\x67\x7a\x6b\x06\x89\x2e\x4c",
+    // "dlsym" / M(Rot) / S(124) / L(5)
+    "\xe0\xe8\xef\xf5\xe9\x7c\x6a\x4e\xd9\xaa\x60\xa3\x70\x12\x06\xa5",
+    // "CFReadStreamRead" / M(Xor2) / S(134) / L(16)
+    "\xd4\xd1\xc5\xf2\xf6\xf3\xc4\xe3\xe5\xf2\xf6\xfa\xc5\xf2\xf6\xf3\x97",
+    // "_MASReceipt" / M(Xor4) / S(37) / L(11)
+    "\x0f\x1d\x11\x03\x02\x35\x33\x35\x39\x20\x24\x50\xbc\xbe\x39\x68",
+    // "%02x" / M(Xor3) / S(125) / L(4)
+    "\xa8\xbd\xbf\xf5\x8d\x76\x19\x03\x06\xee\x82\x0e\x05\xa4\xa6\xaa",
+    // "" / M(None) / S(0) / L(0)
+    "\x0f\x88\x16\x88\xfa\xed\x53\xb7\xc3\x78\x5b\x70\xa4\xbc\x80\x48\x14\xac\xf7\x3f\x1c\xe3\xa7\x7d\xaa\x17\x46\x57\x48\x5b\xfd\xb5",
+    // "BIO_new" / M(Xor4) / S(129) / L(7)
+    "\x52\x59\x5f\x4f\x7e\x75\x67\x10\xa8\x82\x74\x4c\x20\x00\xbd\xc8",
+    // "" / M(None) / S(0) / L(0)
+    "\x23\x5e\xe7\xcb\x87\x81\x33\x24\xdb\xbb\x6e\x5e\xf9\x05\x26\xe7\x3d\x76\x72\xd4\x55\xed\xf6\x58\x57\xbc\xb1\x2b\x1b\x3b\x16\x95",
+    // "kCFTypeArrayCallBacks" / M(Xor3) / S(26) / L(21)
+    "\x5b\x73\x76\x64\x49\x40\x55\x71\x42\x42\x51\x49\x73\x51\x5c\x5c\x72\x51\x53\x5b\x43\x30",
+    // "kSecReturnRef" / M(Xor2) / S(150) / L(13)
+    "\xed\xd5\xe3\xe5\xd4\xe3\xf2\xf3\xf4\xe8\xd4\xe3\xe0\x86\x19\x09",
+    // "" / M(None) / S(0) / L(0)
+    "\xa2\x9d\x37\xab\x4a\x11\xc5\xd7\x74\x23\xa1\x4b\xbe\xc9\x73\x93\xcb\x40\x1d\x18\xe9\x6c\x0e\x08\xb4\x91\x67\xb2\x77\xcc\xc5\x14",
+    // "receipt" / M(Xor4) / S(245) / L(7)
+    "\x22\x35\x33\x35\x39\x20\x24\x50\xed\x9a\xfb\x3d\xc0\xe8\xd1\xcf",
+    // "CFBundleIdentifier" / M(Xor1) / S(237) / L(18)
+    "\xae\xab\xaf\x98\x83\x89\x81\x88\xa4\x89\x88\x83\x99\x84\x8b\x84\x88\x9f\xed",
+    // "CFBundleUnloadExecutable" / M(Rot) / S(247) / L(24)
+    "\x3a\x3d\x39\x6c\x65\x5b\x63\x5c\x4c\x65\x63\x66\x58\x5b\x3c\x6f\x5c\x5a\x6c\x6b\x58\x59\x63\x5c\xf7\x3d\xdd\x79\x7b\xe7\xde\xd5\xda",
+    // "" / M(None) / S(0) / L(0)
+    "\x23\x76\x5b\x9e\x5c\xdf\x88\xee\xb9\xa0\x90\x7d\xd8\xca\x2d\x56\x3b\x49\x6b\xa5\x98\x43\x28\x01\xf5\xa6\x43\x4b\x52\xac\xd5\x90",
+    // "" / M(None) / S(0) / L(0)
+    "\x35\x5d\x5c\x07\x38\xa6\x72\x93\xd0\x9d\x12\xc8\xe7\x48\x48\x46\xcf\x4a\xb1\x12\xc3\x04\xa3\x71\x82\xf7\x0c\xf6\x44\xb8\x6d\xd4",
+    // "X509_get_ext_by_OBJ" / M(Xor4) / S(48) / L(19)
+    "\x98\xf5\xf0\xf9\x9f\xa7\xa5\xb4\x9f\xa5\xb8\xb4\x9f\xa2\xb9\x9f\x8f\x82\x8a\xc0",
+    // "en0" / M(Xor2) / S(7) / L(3)
+    "\x72\x79\x27\x17\xee\xc3\x4e\x0d\x4e\x4a\x7f\x54\x7b\x36\xc5\x90",
+    // "" / M(None) / S(0) / L(0)
+    "\x80\xaa\x15\x15\xae\x73\xb5\xac\x27\x74\x05\xff\xe2\xf7\x14\xb0\xc6\xee\xbd\x8e\x8f\x64\x8a\xc5\xef\xc8\x0d\xc1\xf8\xa4\x88\xfc",
+    // "CFStringCompare" / M(Xor4) / S(184) / L(15)
+    "\xc3\xc6\xd3\xf4\xf2\xe9\xee\xe7\xc3\xef\xed\xf0\xe1\xf2\xe5\x80",
+    // "" / M(None) / S(0) / L(0)
+    "\x7e\x93\x68\xa9\x1a\x6c\x04\x13\x7f\x95\x64\xfe\x10\x77\x11\xae\x04\x62\x61\xf2\x93\x21\x7e\x60\x99\x2f\x30\x3a\x7e\x01\x42\x26",
+    // "X509_STORE_free" / M(Xor2) / S(252) / L(15)
+    "\xb4\xd9\xdc\xd5\xb3\xbf\xb8\xa3\xbe\xa9\xb3\x8a\x9e\x89\x89\xec",
+    // "OpenSSL_add_all_digests" / M(Rot) / S(53) / L(23)
+    "\x84\xa5\x9a\xa3\x88\x88\x81\x94\x96\x99\x99\x94\x96\xa1\xa1\x94\x99\x9e\x9c\x9a\xa8\xa9\xa8\x35\x0f\x19\xdc\xd0\x25\xcd\x77\xa4",
+    // "CFRelease" / M(Xor1) / S(40) / L(9)
+    "\x6b\x6e\x7a\x4d\x44\x4d\x49\x5b\x4d\x28\x04\xb5\x36\xcd\xe9\x2a",
+    // "IORegistryEntryCreateCFProperty" / M(Rot) / S(217) / L(31)
+    "\x22\x28\x2b\x3e\x40\x42\x4c\x4d\x4b\x52\x1e\x47\x4d\x4b\x52\x1c\x4b\x3e\x3a\x4d\x3e\x1c\x1f\x29\x4b\x48\x49\x3e\x4b\x4d\x52\xd9",
+    // "/usr/lib/libSystem.dylib" / M(Xor4) / S(131) / L(24)
+    "\xcc\x96\x90\x91\xcc\x8f\x8a\x81\xcc\x8f\x8a\x81\xb0\x9a\x90\x97\x86\x8e\xcd\x87\x9a\x8f\x8a\x81\xe3\xf9\xe2\xf0\x4e\xf2\x56\x37\x81",
+    // "SHA1_Final" / M(Xor2) / S(99) / L(10)
+    "\x20\x3b\x32\x42\x2c\x35\x1a\x1d\x12\x1f\x73\xd3\xad\xbe\x4a\x70",
+    // "IOObjectRelease" / M(Xor3) / S(5) / L(15)
+    "\x5c\x5a\x5a\x77\x7f\x70\x76\x61\x47\x70\x79\x70\x74\x66\x70\x15",
+    // "BIO_write" / M(Xor3) / S(195) / L(9)
+    "\x91\x9a\x9c\x8c\xa4\xa1\xba\xa7\xb6\xd3\x83\x41\x5b\x34\x49\xe3",
+    // "CFDateFormatterCreate" / M(Xor4) / S(161) / L(21)
+    "\x95\x90\x92\xb7\xa2\xb3\x90\xb9\xa4\xbb\xb7\xa2\xa2\xb3\xa4\x95\xa4\xb3\xb7\xa2\xb3\xd6",
+    // "EVP_get_digestbyname" / M(Xor3) / S(147) / L(20)
     "\xed\xfe\xf8\xf7\xcf\xcd\xdc\xf7\xcc\xc1\xcf\xcd\xdb\xdc\xca\xd1\xc6\xc9\xc5\xcd\xa8",
-    // "" / M(None) / S(0) / L(0)
-    "\xb7\x21\x7b\x1c\x04\x7b\xf8\x03\x1f\x0b\x99\x11\xfa\x40\x39\xf2\xaa\xc4\x17\x5c\xab\xab\xb6\xb9\xc8\x88\x20\xd6\x0d\x76\x55\x07",
-    // "CFDateCreate" / M(Rot) / S(245) / L(12)
-    "\x38\x3b\x39\x56\x69\x5a\x38\x67\x5a\x56\x69\x5a\xf5\xdd\xb5\x9c",
-    // "" / M(None) / S(0) / L(0)
-    "\x16\x32\x39\xc7\xcc\x57\x94\x76\xab\x88\x52\x1b\xff\x7a\xe2\x1e\x8a\x36\x77\x63\xba\x55\xe5\x00\xf1\x50\xa5\x9c\x58\xea\x95\xfb",
-    // "CFBundleUnloadExecutable" / M(Xor2) / S(220) / L(24)
-    "\xbe\xbb\xbf\x88\x93\x99\x91\x98\xa8\x93\x91\x92\x9c\x99\xb8\x85\x98\x9e\x88\x89\x9c\x9f\x91\x98\xfd\x4c\xa0\xf8\x33\xf7\x27\xf5\x2e",
-    // "IORegistryEntryCreateCFProperty" / M(Xor1) / S(162) / L(31)
-    "\xeb\xed\xf0\xc7\xc5\xcb\xd1\xd6\xd0\xdb\xe7\xcc\xd6\xd0\xdb\xe1\xd0\xc7\xc3\xd6\xc7\xe1\xe4\xf2\xd0\xcd\xd2\xc7\xd0\xd6\xdb\xa2",
-    // "OpenSSL_add_all_digests" / M(Xor1) / S(138) / L(23)
-    "\xc5\xfa\xef\xe4\xd9\xd9\xc6\xd5\xeb\xee\xee\xd5\xeb\xe6\xe6\xd5\xee\xe3\xed\xef\xf9\xfe\xf9\x8a\x71\xa3\xae\x11\x8a\x4a\xc0\xbe",
-    // "alloc" / M(Xor1) / S(33) / L(5)
-    "\x40\x4d\x4d\x4e\x42\x21\x25\x06\x33\x40\x40\x94\x48\x1f\x65\x61",
-    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Xor1) / S(246) / L(40)
-    "\xc0\xc7\xc7\xb3\xc3\xb4\xc0\xc0\xc4\xb5\xc3\xcf\xc5\xb7\xc6\xce\xb0\xb0\xc3\xce\xb2\xc7\xc2\xb7\xb3\xc4\xc4\xc2\xc3\xc4\xb2\xc7\xcf\xce\xb2\xb0\xc0\xb5\xc0\xc6\xf6\x2f\xed\x87\x4f\x13\xe8\xa6\xe4",
-    // "CFStringCreateWithCString" / M(Xor4) / S(132) / L(25)
-    "\xcb\xce\xdb\xfc\xfa\xe1\xe6\xef\xcb\xfa\xed\xe9\xfc\xed\xdf\xe1\xfc\xe0\xcb\xdb\xfc\xfa\xe1\xe6\xef\x88\x3f\xd0\x96\x6c\x80\xab\x38\x71",
-    // "Contents/_MASReceipt" / M(Xor1) / S(31) / L(20)
-    "\x5c\x70\x71\x6b\x7a\x71\x6b\x6c\x30\x40\x52\x5e\x4c\x4d\x7a\x7c\x7a\x76\x6f\x6b\x1f",
-    // "CFReadStreamRead" / M(Xor4) / S(187) / L(16)
-    "\x28\x2d\x39\x0e\x0a\x0f\x38\x1f\x19\x0e\x0a\x06\x39\x0e\x0a\x0f\x6b",
-    // "CFBundleCopyBundleURL" / M(Xor2) / S(57) / L(21)
-    "\x6c\x69\x6d\x5a\x41\x4b\x43\x4a\x6c\x40\x5f\x56\x6d\x5a\x41\x4b\x43\x4a\x7a\x7d\x63\x2f",
-    // "" / M(None) / S(0) / L(0)
-    "\x3c\x41\x53\xd2\x2c\x1d\xa1\x35\x9c\xd0\x24\x3a\x5e\x93\xde\xc9\x05\xe6\x69\xd1\x24\xf5\x15\xcb\x0e\xcc\x17\x10\xe0\xcf\x52\x5d",
-    // "CFDataCreate" / M(Xor3) / S(76) / L(12)
-    "\x1f\x1a\x18\x3d\x28\x3d\x1f\x2e\x39\x3d\x28\x39\x5c\xc2\x79\xc7",
-    // "CFStringCreateWithCString" / M(Xor2) / S(253) / L(25)
-    "\x9c\x99\x8c\xab\xad\xb6\xb1\xb8\x9c\xad\xba\xbe\xab\xba\x88\xb6\xab\xb7\x9c\x8c\xab\xad\xb6\xb1\xb8\xdf\x4f\x5f\x4d\x8c\x26\xb5\xaa\x4a",
-    // "SecKeychainSearchCopyNext" / M(Xor2) / S(229) / L(25)
-    "\x94\xa2\xa4\x8c\xa2\xbe\xa4\xaf\xa6\xae\xa9\x94\xa2\xa6\xb5\xa4\xaf\x84\xa8\xb7\xbe\x89\xa2\xbf\xb3\xc7\x4c\x1f\x38\x54\x7f\xdf\x8f\xdb",
-    // "SHA1_Final" / M(Xor2) / S(111) / L(10)
-    "\x2c\x37\x3e\x4e\x20\x39\x16\x11\x1e\x13\x7f\xd9\xd1\x84\x07\xff",
-    // "strlen" / M(Xor3) / S(198) / L(6)
-    "\xa5\xa2\xa4\xba\xb3\xb8\xd6\xe4\xb2\xb3\x70\x45\xf4\xfd\xaf\x22",
-    // "/usr/lib/libSystem.dylib" / M(Xor2) / S(194) / L(24)
-    "\xcc\x96\x90\x91\xcc\x8f\x8a\x81\xcc\x8f\x8a\x81\xb0\x9a\x90\x97\x86\x8e\xcd\x87\x9a\x8f\x8a\x81\xe3\x29\xbb\xf7\xcc\xb2\x2a\xe5\xc4",
-    // "/usr/lib/libSystem.dylib" / M(Xor2) / S(206) / L(24)
-    "\xc0\x9a\x9c\x9d\xc0\x83\x86\x8d\xc0\x83\x86\x8d\xbc\x96\x9c\x9b\x8a\x82\xc1\x8b\x96\x83\x86\x8d\xef\xa1\x85\x8a\x76\x1d\x12\xf5\xd6",
-    // "sha1" / M(Rot) / S(35) / L(4)
-    "\x96\x8b\x84\x54\x23\xde\x84\xbe\xb7\xd2\x91\x8b\x95\x71\xb1\x93",
-    // "" / M(None) / S(0) / L(0)
-    "\x44\x9f\xea\x60\xa5\x2b\x2c\x31\x8e\x15\x55\xd2\x4b\x90\xeb\xa8\x9a\xc9\xc6\x0a\x43\xb4\xe2\x9b\xbe\xae\x98\xe9\xba\x30\x53\x41",
-    // "en0" / M(Rot) / S(236) / L(3)
-    "\x51\x5a\x1c\xec\x42\x6b\x17\xc0\xa8\xcc\xeb\xbb\x8d\x9e\xe3\xdb",
-    // "kSecReturnRef" / M(Xor2) / S(185) / L(13)
-    "\xc2\xfa\xcc\xca\xfb\xcc\xdd\xdc\xdb\xc7\xfb\xcc\xcf\xa9\x4a\xae",
-    // "EVP_DigestInit" / M(Xor2) / S(1) / L(14)
-    "\x54\x47\x41\x4e\x55\x78\x76\x74\x62\x65\x58\x7f\x78\x65\x11\xa2",
-    // "" / M(None) / S(0) / L(0)
-    "\xd7\x6b\xa7\x80\xb0\x9f\x27\x72\x54\xa1\x26\x32\x08\x3d\x0e\x85\xf8\x8c\x0f\x15\x7a\x50\xba\xff\x69\xa3\xd1\x1c\x5d\xcd\x08\xa1",
-    // "Contents/_MASReceipt/receipt" / M(Rot) / S(121) / L(28)
-    "\xbc\xe8\xe7\xed\xde\xe7\xed\xec\xa8\xd8\xc6\xba\xcc\xcb\xde\xdc\xde\xe2\xe9\xed\xa8\xeb\xde\xdc\xde\xe2\xe9\xed\x79\x87\x31\x8d\x57\xe9\x4c\x65\xef",
-    // "setjmp" / M(Rot) / S(77) / L(6)
-    "\xc0\xb2\xc1\xb7\xba\xbd\x4d\x2d\xff\xae\xc6\x45\x7d\xbb\xdc\x81",
-    // "_MASReceipt" / M(Xor2) / S(94) / L(11)
-    "\x11\x03\x0f\x1d\x1c\x2b\x2d\x2b\x27\x3e\x3a\x4e\xae\xd0\x9a\x67",
-    // "BIO_write" / M(Xor1) / S(200) / L(9)
-    "\x8a\x81\x87\x97\xbf\xba\xa1\xbc\xad\xc8\xd3\x26\x3b\xed\x5f\x41",
-    // "BIO_new" / M(Xor1) / S(190) / L(7)
-    "\xfc\xf7\xf1\xe1\xd0\xdb\xc9\xbe\x00\x6b\x21\xe3\xe4\x85\xb0\x83",
-    // "CFArrayAppendValue" / M(Xor4) / S(14) / L(18)
-    "\x49\x4c\x4b\x78\x78\x6b\x73\x4b\x7a\x7a\x6f\x64\x6e\x5c\x6b\x66\x7f\x6f\x0a",
-    // "dlsym" / M(Xor1) / S(17) / L(5)
-    "\x75\x7d\x62\x68\x7c\x11\xde\x1d\xd7\x77\x9c\xb6\xa8\x3b\x4b\xec",
-    // "exit" / M(Xor1) / S(18) / L(4)
-    "\x77\x6a\x7b\x66\x12\x09\x40\xd9\x71\x2c\x8e\x4c\x9a\x99\xb6\x21",
-    // "" / M(None) / S(0) / L(0)
-    "\xc5\xa7\x6b\x8a\x31\xeb\x71\xc2\x11\xfa\x58\xd9\x70\xcc\xad\xf5\x57\x95\x5a\xc9\x2c\x0e\x94\x2f\x59\x22\x90\x60\x02\xba\x6e\xce",
-    // "CFEqual" / M(Xor2) / S(53) / L(7)
-    "\x66\x63\x60\x54\x50\x44\x49\x25\x6c\x81\x18\xb6\xbc\xf4\x7c\x19",
-    // "exit" / M(Xor3) / S(121) / L(4)
-    "\xec\xf1\xe0\xfd\x89\x57\x49\xcd\x5c\xfe\xc1\xee\xb2\x69\x96\x3f",
-    // "CFReadStreamRead" / M(Rot) / S(72) / L(16)
-    "\x8b\x8e\x9a\xad\xa9\xac\x9b\xbc\xba\xad\xa9\xb5\x9a\xad\xa9\xac\x48",
-    // "" / M(None) / S(0) / L(0)
-    "\xb1\xab\xf9\x0b\xe1\xaa\xd7\x72\x5f\x4b\x9c\x5e\x7e\x67\xda\x08\x93\x4f\x94\xa5\x23\xc0\x34\x5a\x35\x8d\xb8\x7a\x12\x13\x0e\xb9",
-    // "CC_SHA1_Init" / M(Xor3) / S(208) / L(12)
-    "\xa3\xa3\xbf\xb3\xa8\xa1\xd1\xbf\xa9\x8e\x89\x94\xe0\xd5\x96\xd1",
-    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Xor1) / S(87) / L(59)
-    "\x61\x66\x6d\x66\x32\x6d\x62\x35\x6d\x61\x61\x6d\x65\x34\x6d\x62\x6e\x6d\x64\x36\x6d\x67\x6f\x6d\x31\x31\x6d\x62\x6f\x6d\x33\x66\x6d\x63\x36\x6d\x32\x65\x6d\x65\x63\x6d\x62\x65\x6d\x33\x66\x6d\x6e\x6f\x6d\x33\x31\x6d\x61\x34\x6d\x61\x67\x57\x0f\x24\x18\x8b\xd2\x75\xe1\x20",
-    // "strncmp" / M(Xor4) / S(247) / L(7)
-    "\x03\x04\x02\x1e\x13\x1d\x00\x70\xaa\xe2\x8e\x1a\x4e\x00\x62\x16",
-    // "Contents/_MASReceipt" / M(Xor1) / S(57) / L(20)
-    "\x7a\x56\x57\x4d\x5c\x57\x4d\x4a\x16\x66\x74\x78\x6a\x6b\x5c\x5a\x5c\x50\x49\x4d\x39",
-    // "PKCS7_free" / M(Xor3) / S(120) / L(10)
-    "\xd8\xc3\xcb\xdb\xbf\xd7\xee\xfa\xed\xed\x88\xcb\x9e\xc5\x45\xf3",
-    // "SHA1" / M(Rot) / S(228) / L(4)
-    "\x37\x2c\x25\x15\xe4\x29\x14\x13\x45\x7a\xda\x58\x5f\x67\x66\x75",
-    // "ASN1_get_object" / M(Xor1) / S(214) / L(15)
-    "\x97\x85\x98\xe7\x89\xb1\xb3\xa2\x89\xb9\xb4\xbc\xb3\xb5\xa2\xd6",
-    // "CFStringCompare" / M(Xor4) / S(76) / L(15)
-    "\x83\x86\x93\xb4\xb2\xa9\xae\xa7\x83\xaf\xad\xb0\xa1\xb2\xa5\xc0",
-    // "kCFTypeDictionaryKeyCallBacks" / M(Rot) / S(36) / L(29)
-    "\x8f\x67\x6a\x78\x9d\x94\x89\x68\x8d\x87\x98\x8d\x93\x92\x85\x96\x9d\x6f\x89\x9d\x67\x85\x90\x90\x66\x85\x87\x8f\x97\x24\x1e\xf0\x41\x61\xf3\x36\x4c\x7a",
-    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor1) / S(199) / L(43)
-    "\x84\x81\x92\x95\x8b\x84\xb5\xa2\xa6\xb3\xa2\x90\xae\xb3\xaf\x81\xae\xab\xa2\x94\xbe\xb4\xb3\xa2\xaa\x97\xa6\xb3\xaf\x95\xa2\xab\xa6\xb3\xae\xb1\xa2\x93\xa8\x85\xa6\xb4\xa2\xc7\x21\x2f\x87\x68\x48\x2f\x50\x6e",
-    // "CFAbsoluteTimeGetCurrent" / M(Xor4) / S(54) / L(24)
-    "\xb5\xb0\xb7\x94\x85\x99\x9a\x83\x82\x93\xa2\x9f\x9b\x93\xb1\x93\x82\xb5\x83\x84\x84\x93\x98\x82\xf6\x93\x33\xbc\x67\x01\xe8\x84\x5a",
-    // "CFDictionaryGetValue" / M(Rot) / S(243) / L(20)
-    "\x36\x39\x37\x5c\x56\x67\x5c\x62\x61\x54\x65\x6c\x3a\x58\x67\x49\x54\x5f\x68\x58\xf3",
-    // "Apple Root CA" / M(Rot) / S(152) / L(13)
-    "\xd9\x08\x08\x04\xfd\xb8\xea\x07\x07\x0c\xb8\xdb\xd9\x98\x91\xb1",
-    // "" / M(None) / S(0) / L(0)
-    "\x14\xa6\x94\xb4\xbb\xe5\xfc\x31\x74\x38\xa5\xba\x2e\xf9\x7f\xb4\x7c\xe2\x3e\xd2\x47\xb9\xc4\xfe\xef\x85\xb3\x1d\xb2\x58\xdf\x3c",
-    // "dlopen" / M(Xor4) / S(227) / L(6)
-    "\x54\x5c\x5f\x40\x55\x5e\x30\x44\xc2\x9e\x85\xd7\xaf\x16\x01\x39",
-    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor3) / S(69) / L(59)
-    "\xbf\xb8\xb3\xb8\xcc\xb3\xbc\xcb\xb3\xbf\xbf\xb3\xbb\xca\xb3\xbc\xb0\xb3\xba\xc8\xb3\xb9\xb1\xb3\xcf\xcf\xb3\xbc\xb1\xb3\xcd\xb8\xb3\xbd\xc8\xb3\xcc\xbb\xb3\xbb\xbd\xb3\xbc\xbb\xb3\xcd\xb8\xb3\xb0\xb1\xb3\xcd\xcf\xb3\xbf\xca\xb3\xbf\xb9\x89\x46\x04\xc4\x64\x09\xcb\x27\x9a",
-    // "CFBundleIdentifier" / M(Rot) / S(138) / L(18)
-    "\xcd\xd0\xcc\xff\xf8\xee\xf6\xef\xd3\xee\xef\xf8\xfe\xf3\xf0\xf3\xef\xfc\x8a",
-    // "BIO_s_mem" / M(Xor3) / S(27) / L(9)
-    "\x69\x62\x64\x74\x58\x74\x46\x4e\x46\x2b\x23\x97\xc5\xe3\x70\xf0",
-    // "strlen" / M(Xor2) / S(2) / L(6)
-    "\x61\x66\x60\x7e\x77\x7c\x12\x4b\x89\x54\x2f\xbe\x41\xfa\x1d\x1f",
-    // "PKCS7_get0_signers" / M(Xor4) / S(164) / L(18)
-    "\x7c\x67\x6f\x7f\x1b\x73\x4b\x49\x58\x1c\x73\x5f\x45\x4b\x42\x49\x5e\x5f\x2c",
-    // "%02X" / M(Rot) / S(185) / L(4)
-    "\xde\xe9\xeb\x11\xb9\x26\x2b\x1b\xca\x33\xb2\x57\x96\x4b\xf8\xba",
-    // "CFDataGetBytePtr" / M(Xor2) / S(21) / L(16)
-    "\x47\x42\x40\x65\x70\x65\x43\x61\x70\x46\x7d\x70\x61\x54\x70\x76\x04",
-    // "init" / M(Xor4) / S(148) / L(4)
-    "\x29\x2e\x29\x34\x40\xbe\x2d\x8d\xd8\xd2\xcb\xee\xbe\x56\x9a\x9e",
-    // "c2i_ASN1_INTEGER" / M(Rot) / S(231) / L(16)
-    "\x4a\x19\x50\x46\x28\x3a\x35\x18\x46\x30\x35\x3b\x2c\x2e\x2c\x39\xe7",
-    // "CFDictionaryAddValue" / M(Xor2) / S(221) / L(20)
-    "\x8b\x8e\x8c\xa1\xab\xbc\xa1\xa7\xa6\xa9\xba\xb1\x89\xac\xac\x9e\xa9\xa4\xbd\xad\xc8",
-    // "" / M(None) / S(0) / L(0)
-    "\x28\xcc\x18\x4a\x33\x06\xc9\xbf\xa5\x4d\x2c\x94\x48\xdf\x74\xaf\xf3\xfc\x3e\x07\xce\xe1\x1c\x10\x1e\xf8\x2d\x5a\x45\xff\xcb\x86",
-    // "CFRelease" / M(Xor1) / S(49) / L(9)
-    "\x72\x77\x63\x54\x5d\x54\x50\x42\x54\x31\x63\xfc\xbc\x8e\x9e\xd5",
-    // "CC_SHA1_Final" / M(Rot) / S(139) / L(13)
-    "\xce\xce\xea\xde\xd3\xcc\xbc\xea\xd1\xf4\xf9\xec\xf7\x8b\x4f\xbb",
-    // "" / M(None) / S(0) / L(0)
-    "\xa9\xd2\x0a\x50\xaa\x39\x4c\x62\x81\xe1\x02\xaa\xd5\xcc\x4a\xc6\x76\x7d\x8b\x45\x43\xf2\xe8\x0c\x84\xd8\x35\x31\x69\xff\x71\xe3",
-    // "/usr/lib/libobjc.dylib" / M(Xor2) / S(45) / L(22)
-    "\x15\x4f\x49\x48\x15\x56\x53\x58\x15\x56\x53\x58\x55\x58\x50\x59\x14\x5e\x43\x56\x53\x58\x3a",
-    // "longjmp" / M(Xor3) / S(250) / L(7)
-    "\x66\x65\x64\x6d\x60\x67\x7a\x0a\x31\x08\x27\x88\xd7\x6a\x0c\xde",
-    // "." / M(Xor2) / S(76) / L(1)
-    "\x72\x5c\xb1\xfd\xa9\x1c\x65\x12\xb9\x80\x7f\x26\x6f\x1e\x23\xd9",
-    // "" / M(None) / S(0) / L(0)
-    "\x84\xde\x7d\xf1\x52\x81\x82\x10\x2e\x79\x69\xca\x2c\x34\x00\x49\x72\xa1\xc5\x20\x0f\xa9\x92\xdf\x4d\xb8\xdb\x3b\xf8\x72\xf7\x7a",
-    // "CFDateFormatterCreateDateFromString" / M(Xor4) / S(182) / L(35)
-    "\xdb\xde\xdc\xf9\xec\xfd\xde\xf7\xea\xf5\xf9\xec\xec\xfd\xea\xdb\xea\xfd\xf9\xec\xfd\xdc\xf9\xec\xfd\xde\xea\xf7\xf5\xcb\xec\xea\xf1\xf6\xff\x98",
-    // "kSecReturnRef" / M(Rot) / S(191) / L(13)
-    "\x2a\x12\x24\x22\x11\x24\x33\x34\x31\x2d\x11\x24\x25\xbf\x22\xd8",
-    // "CFURLCreateCopyAppendingPathComponent" / M(Rot) / S(183) / L(37)
-    "\xfa\xfd\x0c\x09\x03\xfa\x29\x1c\x18\x2b\x1c\xfa\x26\x27\x30\xf8\x27\x27\x1c\x25\x1b\x20\x25\x1e\x07\x18\x2b\x1f\xfa\x26\x24\x27\x26\x25\x1c\x25\x2b\xb7",
-    // "EVP_DigestFinal" / M(Rot) / S(168) / L(15)
-    "\xed\xfe\xf8\x07\xec\x11\x0f\x0d\x1b\x1c\xee\x11\x16\x09\x14\xa8",
-    // "BIO_free" / M(Xor2) / S(132) / L(8)
-    "\xd6\xdd\xdb\xcb\xf2\xe6\xf1\xf1\x94\x4a\x93\x8f\x94\x58\xe1\xdb",
-    // "globfree" / M(Xor4) / S(194) / L(8)
-    "\x47\x4c\x4f\x42\x46\x52\x45\x45\x20\x29\xb5\x82\x59\xf5\x2f\x9d",
-    // "" / M(None) / S(0) / L(0)
-    "\x57\x03\x01\x8a\x5d\x9c\x21\x18\xb2\xce\x89\x18\x40\x1b\xe9\x74\x7f\x6d\x7c\x60\xb1\x2c\x18\xdb\xef\xb1\xcc\xec\x85\x14\x3c\x7c",
-    // "setjmp" / M(Xor2) / S(174) / L(6)
-    "\xcd\xdb\xca\xd4\xd3\xce\xbe\x7e\xda\xc1\x41\xa9\x30\x06\x20\xcb",
-    // "%02X" / M(Xor3) / S(249) / L(4)
-    "\x2c\x39\x3b\x51\x09\x12\x5b\xe6\x6d\xdb\x67\x91\xb4\x05\xf5\x78",
-    // "ASN1_INTEGER_get" / M(Rot) / S(124) / L(16)
-    "\xbd\xcf\xca\xad\xdb\xc5\xca\xd0\xc1\xc3\xc1\xce\xdb\xe3\xe1\xf0\x7c",
-    // "_MASReceipt/receipt" / M(Xor2) / S(1) / L(19)
-    "\x4a\x58\x54\x46\x47\x70\x76\x70\x7c\x65\x61\x3a\x67\x70\x76\x70\x7c\x65\x61\x15",
-    // "CFStringCreateWithBytes" / M(Xor2) / S(135) / L(23)
-    "\xe4\xe1\xf4\xd3\xd5\xce\xc9\xc0\xe4\xd5\xc2\xc6\xd3\xc2\xf0\xce\xd3\xcf\xe5\xde\xd3\xc2\xd4\xa7\xd5\xa1\x2c\xac\x5f\xe0\xa8\x62",
-    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor3) / S(52) / L(43)
-    "\x2b\x2e\x3d\x3a\x24\x2b\x1a\x0d\x09\x1c\x0d\x3f\x01\x1c\x00\x2e\x01\x04\x0d\x3b\x11\x1b\x1c\x0d\x05\x38\x09\x1c\x00\x3a\x0d\x04\x09\x1c\x01\x1e\x0d\x3c\x07\x2a\x09\x1b\x0d\x68\xa8\xe8\x76\x0b\xea\x1a\xbf\x7a",
-    // "kCFTypeDictionaryValueCallBacks" / M(Xor4) / S(64) / L(31)
-    "\x6b\x43\x46\x54\x79\x70\x65\x44\x69\x63\x74\x69\x6f\x6e\x61\x72\x79\x56\x61\x6c\x75\x65\x43\x61\x6c\x6c\x42\x61\x63\x6b\x73\x00",
-    // "Contents" / M(Xor4) / S(27) / L(8)
-    "\xf3\xdf\xde\xc4\xd5\xde\xc4\xc3\xb0\x61\x6f\x50\x00\xef\x49\x38",
-    // "kSecMatchSubjectContains" / M(Xor1) / S(196) / L(24)
-    "\xaf\x97\xa1\xa7\x89\xa5\xb0\xa7\xac\x97\xb1\xa6\xae\xa1\xa7\xb0\x87\xab\xaa\xb0\xa5\xad\xaa\xb7\xc4\x9e\x9c\x1a\x87\x14\xfb\x3f\x17",
-    // "CFReadStreamOpen" / M(Rot) / S(8) / L(16)
-    "\x4b\x4e\x5a\x6d\x69\x6c\x5b\x7c\x7a\x6d\x69\x75\x57\x78\x6d\x76\x08",
-    // "en0" / M(Xor1) / S(38) / L(3)
-    "\x43\x48\x16\x26\xcd\xd0\x5f\x74\xc7\x73\xf4\x8d\x51\xda\xe6\xce",
-    // "objc_getClass" / M(Rot) / S(113) / L(13)
-    "\xe0\xd3\xdb\xd4\xd0\xd8\xd6\xe5\xb4\xdd\xd2\xe4\xe4\x71\xe7\xcc",
-    // "" / M(None) / S(0) / L(0)
-    "\x81\x75\x0b\x09\x9f\x1d\xdb\x32\x1d\x08\x3a\xba\x91\x5a\x74\x94\x05\xf0\x3b\xd7\x92\x0d\x88\x70\xd1\x3e\x0e\x43\xdf\xce\x15\x76",
-    // "/System/Library/Frameworks/Security.framework/Security" / M(Xor3) / S(229) / L(54)
-    "\x33\x4f\x65\x6f\x68\x79\x71\x33\x50\x75\x7e\x6e\x7d\x6e\x65\x33\x5a\x6e\x7d\x71\x79\x6b\x73\x6e\x77\x6f\x33\x4f\x79\x7f\x69\x6e\x75\x68\x65\x32\x7a\x6e\x7d\x71\x79\x6b\x73\x6e\x77\x33\x4f\x79\x7f\x69\x6e\x75\x68\x65\x1c",
-    // "dlopen" / M(Xor1) / S(85) / L(6)
-    "\x31\x39\x3a\x25\x30\x3b\x55\x5a\x56\x37\xdf\x53\x33\x89\xd9\x4b",
-    // "" / M(None) / S(0) / L(0)
-    "\xf0\x3e\xe7\x2d\xe2\x0c\x29\x08\x42\x3f\x4a\x8b\x38\x8d\x10\x90\x96\x0e\x8c\x53\xb6\xef\x85\x4d\x42\x42\x5b\x28\xee\xc1\x2e\xa7",
-    // "" / M(None) / S(0) / L(0)
-    "\x53\x5d\x1d\xab\x01\x81\x56\x58\x68\xe5\x30\x35\x82\x31\x60\x9f\xf4\xcd\xf2\x96\xfd\x2b\xc4\xce\xe3\x22\xc0\x70\x2b\x4c\x2e\x41",
-    // "kSecClassCertificate" / M(Xor1) / S(73) / L(20)
-    "\x22\x1a\x2c\x2a\x0a\x25\x28\x3a\x3a\x0a\x2c\x3b\x3d\x20\x2f\x20\x2a\x28\x3d\x2c\x49",
-    // "" / M(None) / S(0) / L(0)
-    "\xe1\xbd\x88\x05\x4d\x0d\xc9\x90\x39\x40\x8a\x6f\x48\xc6\x94\xd9\x7e\x87\x1b\x12\xf3\x32\xf8\xa9\x9f\xa2\xc9\x77\x7e\x63\xd5\x89",
-    // "kSecMatchLimitAll" / M(Xor3) / S(57) / L(17)
-    "\x20\x18\x2e\x28\x06\x2a\x3f\x28\x23\x07\x22\x26\x22\x3f\x0a\x27\x27\x4b",
-    // "ASN1_INTEGER_free" / M(Xor4) / S(238) / L(17)
-    "\xfd\xef\xf2\x8d\xe3\xf5\xf2\xe8\xf9\xfb\xf9\xee\xe3\xda\xce\xd9\xd9\xbc",
-    // "" / M(None) / S(0) / L(0)
-    "\xc3\x02\x75\xac\x31\x9a\x6d\x5f\xd4\x74\x63\x6d\x6f\x87\xb0\x79\xe3\xaa\x6d\x7f\xe3\x2b\x3c\xea\x6c\x7b\x0b\xba\x67\xd4\x89\x25",
-    // "longjmp" / M(Xor1) / S(20) / L(7)
-    "\x78\x7b\x7a\x73\x7e\x79\x64\x14\xcf\x9f\x03\x91\x58\x98\xa9\xff",
-    // "CFBundleIdentifier" / M(Xor2) / S(226) / L(18)
-    "\xb2\xb7\xb3\x84\x9f\x95\x9d\x94\xb8\x95\x94\x9f\x85\x98\x97\x98\x94\x83\xf1",
-    // "" / M(None) / S(0) / L(0)
-    "\x02\x35\x03\x3e\x98\x30\x08\x27\x13\xa3\x1a\x55\xd4\x8f\x58\xce\x0c\xc2\xe4\x39\x93\xa5\xc0\xa5\x1a\x74\xa9\xbe\xa9\x4b\x0e\x4d",
-    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor3) / S(247) / L(59)
-    "\x0d\x0a\x01\x0a\x7e\x01\x0e\x79\x01\x0d\x0d\x01\x09\x78\x01\x0e\x02\x01\x08\x7a\x01\x0b\x03\x01\x7d\x7d\x01\x0e\x03\x01\x7f\x0a\x01\x0f\x7a\x01\x7e\x09\x01\x09\x0f\x01\x0e\x09\x01\x7f\x0a\x01\x02\x03\x01\x7f\x7d\x01\x0d\x78\x01\x0d\x0b\x3b\x16\xd6\xf3\xbd\x78\x22\x62\x0c",
-    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Xor4) / S(108) / L(48)
-    "\x83\xff\xd5\xdf\xd8\xc9\xc1\x83\xe0\xc5\xce\xde\xcd\xde\xd5\x83\xea\xde\xcd\xc1\xc9\xdb\xc3\xde\xc7\xdf\x83\xe5\xe3\xe7\xc5\xd8\x82\xca\xde\xcd\xc1\xc9\xdb\xc3\xde\xc7\x83\xe5\xe3\xe7\xc5\xd8\xac",
-    // "BIO_free" / M(Xor1) / S(132) / L(8)
-    "\xc6\xcd\xcb\xdb\xe2\xf6\xe1\xe1\x84\x44\xa9\x1d\xd2\x1b\xd2\x0f",
-    // "CFDateFormatterCreate" / M(Xor3) / S(21) / L(21)
-    "\x68\x6d\x6f\x4a\x5f\x4e\x6d\x44\x59\x46\x4a\x5f\x5f\x4e\x59\x68\x59\x4e\x4a\x5f\x4e\x2b",
-    // "CFStringGetFileSystemRepresentation" / M(Rot) / S(108) / L(35)
-    "\xaf\xb2\xbf\xe0\xde\xd5\xda\xd3\xb3\xd1\xe0\xb2\xd5\xd8\xd1\xbf\xe5\xdf\xe0\xd1\xd9\xbe\xd1\xdc\xde\xd1\xdf\xd1\xda\xe0\xcd\xe0\xd5\xdb\xda\x6c",
-    // "" / M(None) / S(0) / L(0)
-    "\xea\xed\x87\x36\x2a\x36\x1c\xcd\x58\x14\xc6\x1d\x16\xad\x25\x80\xa1\xca\x33\xc1\x31\x89\x9a\x1d\x34\xdf\x3f\x51\xeb\x8b\x6a\x83",
-    // "PKCS7_get0_signers" / M(Xor2) / S(232) / L(18)
-    "\xab\xb0\xb8\xa8\xcc\xa4\x9c\x9e\x8f\xcb\xa4\x88\x92\x9c\x95\x9e\x89\x88\xfb",
-    // "X509_digest" / M(Xor2) / S(193) / L(11)
-    "\x89\xe4\xe1\xe8\x8e\xb5\xb8\xb6\xb4\xa2\xa5\xd1\x2a\x37\x2f\x2d",
-    // "" / M(None) / S(0) / L(0)
-    "\x45\x46\x5e\x18\x9e\x41\xcb\x1e\xff\x8f\x55\x96\x4f\x33\x55\x95\xb1\xc1\xfb\x22\x4a\x4d\x97\xdd\x7f\x60\x6d\x89\x6d\x3b\xfd\xa3",
-    // "com.basilsalad.SpeechTimer" / M(Rot) / S(128) / L(26)
-    "\xe3\xef\xed\xae\xe2\xe1\xf3\xe9\xec\xf3\xe1\xec\xe1\xe4\xae\xd3\xf0\xe5\xe5\xe3\xe8\xd4\xe9\xed\xe5\xf2\x80\x72\xee\x79\x2a\x70\xb2\x1a\x8c",
-    // "CFDataGetLength" / M(Xor4) / S(242) / L(15)
-    "\x63\x66\x64\x41\x54\x41\x67\x45\x54\x6c\x45\x4e\x47\x54\x48\x20",
-    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor3) / S(26) / L(59)
-    "\x68\x6f\x64\x6f\x1b\x64\x6b\x1c\x64\x68\x68\x64\x6c\x1d\x64\x6b\x67\x64\x6d\x1f\x64\x6e\x66\x64\x18\x18\x64\x6b\x66\x64\x1a\x6f\x64\x6a\x1f\x64\x1b\x6c\x64\x6c\x6a\x64\x6b\x6c\x64\x1a\x6f\x64\x67\x66\x64\x1a\x18\x64\x68\x1d\x64\x68\x6e\x5e\x6c\xc3\xfd\xee\x3f\x9f\x97\x33",
-    // "" / M(None) / S(0) / L(0)
-    "\xb0\xe3\x92\x00\x1e\x03\x4a\xb0\x90\xb6\x48\x38\x3c\x1a\x0e\x17\x95\xc1\x5c\xda\xdf\x44\x4f\xc7\x74\xf3\x91\x62\xb0\x77\xd2\xf9",
-    // "glob" / M(Xor3) / S(57) / L(4)
-    "\x2e\x25\x26\x2b\x49\xd9\xb3\x75\x86\xe6\x24\xd1\x7b\x1e\x96\xc4",
-    // "X509_NAME_get_text_by_NID" / M(Xor3) / S(10) / L(25)
-    "\x74\x19\x1c\x15\x73\x62\x6d\x61\x69\x73\x4b\x49\x58\x73\x58\x49\x54\x58\x73\x4e\x55\x73\x62\x65\x68\x2c\x86\x31\x45\xde\x96\xb7\xd4\x6e",
-    // "" / M(None) / S(0) / L(0)
-    "\xf8\x02\xb2\x95\x73\x9f\xdb\xaa\x94\x26\xcf\xf7\x2c\x94\xc3\xbd\x89\x11\x44\xfe\x51\x07\x8e\x1b\xf6\x5a\x7a\x97\x44\x93\x5e\xb1",
-    // "" / M(None) / S(0) / L(0)
-    "\x2e\xf2\x44\xe8\xea\x53\x0b\x8c\xd2\xa2\xc3\xf7\xdd\xe3\x2b\xca\x13\xaf\xd9\xc5\x20\x0b\x36\x95\xea\xe9\x4b\xc7\x04\xd4\xc1\xa2",
-    // "CFDateFormatterSetFormat" / M(Xor4) / S(142) / L(24)
-    "\x0d\x08\x0a\x2f\x3a\x2b\x08\x21\x3c\x23\x2f\x3a\x3a\x2b\x3c\x1d\x2b\x3a\x08\x21\x3c\x23\x2f\x3a\x4e\x31\x97\x89\x10\x84\xbb\xa5\x8d",
-    // "CFDictionarySetValue" / M(Xor1) / S(248) / L(20)
-    "\xbb\xbe\xbc\x91\x9b\x8c\x91\x97\x96\x99\x8a\x81\xab\x9d\x8c\xae\x99\x94\x8d\x9d\xf8",
-    // "CFStringCreateWithCString" / M(Xor1) / S(79) / L(25)
-    "\x0c\x09\x1c\x3b\x3d\x26\x21\x28\x0c\x3d\x2a\x2e\x3b\x2a\x18\x26\x3b\x27\x0c\x1c\x3b\x3d\x26\x21\x28\x4f\xef\xc4\x45\xfe\x9e\x62\x4c\x93",
-    // "kCFTypeDictionaryValueCallBacks" / M(Xor1) / S(111) / L(31)
-    "\x04\x2c\x29\x3b\x16\x1f\x0a\x2b\x06\x0c\x1b\x06\x00\x01\x0e\x1d\x16\x39\x0e\x03\x1a\x0a\x2c\x0e\x03\x03\x2d\x0e\x0c\x04\x1c\x6f",
-    // "d2i_X509_bio" / M(Xor2) / S(67) / L(12)
-    "\x37\x61\x3a\x0c\x0b\x66\x63\x6a\x0c\x31\x3a\x3c\x53\x54\xda\xf4",
-    // "CFArrayAppendValue" / M(Xor2) / S(72) / L(18)
-    "\x18\x1d\x1a\x29\x29\x3a\x22\x1a\x2b\x2b\x3e\x35\x3f\x0d\x3a\x37\x2e\x3e\x5b",
-    // "." / M(Xor4) / S(139) / L(1)
-    "\x9e\xb0\x41\x33\x92\x4e\x0a\x51\xa8\x5b\xf0\x58\xf3\x8c\x21\x19",
-    // "EVP_DigestFinal" / M(Xor3) / S(77) / L(15)
-    "\x18\x0b\x0d\x02\x19\x34\x3a\x38\x2e\x29\x1b\x34\x33\x3c\x31\x5d",
-    // "sk_num" / M(Rot) / S(17) / L(6)
-    "\x84\x7c\x70\x7f\x86\x7e\x11\x93\xff\xb0\xec\x83\xf3\x4e\x51\x86",
-    // "OBJ_txt2obj" / M(Xor1) / S(224) / L(11)
-    "\xaf\xa2\xaa\xbf\x94\x98\x94\xd2\x8f\x82\x8a\xe0\xe9\x02\x4b\xfd",
-    // "setDelegate:" / M(Xor3) / S(158) / L(12)
-    "\xdd\xcb\xda\xea\xcb\xc2\xcb\xc9\xcf\xda\xcb\x94\xae\x2b\x46\x8e",
-    // "CFReadStreamCreateWithFile" / M(Rot) / S(78) / L(26)
-    "\x91\x94\xa0\xb3\xaf\xb2\xa1\xc2\xc0\xb3\xaf\xbb\x91\xc0\xb3\xaf\xc2\xb3\xa5\xb7\xc2\xb6\x94\xb7\xba\xb3\x4e\x17\xce\x96\x0d\xae\x2b\xed\x4d",
-    // "SHA1_Update" / M(Xor1) / S(167) / L(11)
-    "\xf4\xef\xe6\x96\xf8\xf2\xd7\xc3\xc6\xd3\xc2\xa7\x0a\x0b\x54\xe4",
-    // "kSecMatchLimitAll" / M(Rot) / S(7) / L(17)
-    "\x72\x5a\x6c\x6a\x54\x68\x7b\x6a\x6f\x53\x70\x74\x70\x7b\x48\x73\x73\x07",
-    // "kSecClass" / M(Xor4) / S(4) / L(9)
-    "\x2b\x13\x25\x23\x03\x2c\x21\x33\x33\x40\x3d\x41\x8c\x5b\x65\x50",
-    // "OBJ_txt2obj" / M(Xor1) / S(58) / L(11)
-    "\x75\x78\x70\x65\x4e\x42\x4e\x08\x55\x58\x50\x3a\x2b\x8e\x26\x1d",
-    // "RTLD_MAIN_ONLY" / M(Xor3) / S(29) / L(14)
-    "\x7f\x79\x61\x69\x72\x60\x6c\x64\x63\x72\x62\x63\x61\x74\x2d\x4c",
-    // "PKCS7_free" / M(Rot) / S(156) / L(10)
-    "\xec\xe7\xdf\xef\xd3\xfb\x02\x0e\x01\x01\x9c\xe7\x0d\x89\x77\xaf",
-    // "CFDataGetBytePtr" / M(Xor3) / S(128) / L(16)
-    "\xd2\xd7\xd5\xf0\xe5\xf0\xd6\xf4\xe5\xd3\xe8\xe5\xf4\xc1\xe5\xe3\x91",
-    // "" / M(None) / S(0) / L(0)
-    "\x08\x60\x96\x2c\x7f\x69\xc2\x87\x9c\xc2\xfb\xa1\xbb\x26\x6f\x22\x08\xa0\xdd\x1d\xc3\x91\x46\x92\x75\x74\x89\xbe\xf4\x5c\xe7\x86",
-    // "dlopen" / M(Rot) / S(2) / L(6)
-    "\x66\x6e\x71\x72\x67\x70\x02\x72\xad\x49\xfb\x9c\x33\xd5\x63\xe7",
-    // "CFDateCompare" / M(Xor1) / S(65) / L(13)
-    "\x02\x07\x05\x20\x35\x24\x02\x2e\x2c\x31\x20\x33\x24\x41\x4c\x9c",
-    // "BIO_s_mem" / M(Xor3) / S(53) / L(9)
-    "\x07\x0c\x0a\x1a\x36\x1a\x28\x20\x28\x45\x5c\x77\x55\xa5\x3c\x61",
-    // "SecKeychainOpen" / M(Rot) / S(120) / L(15)
-    "\xcb\xdd\xdb\xc3\xdd\xf1\xdb\xe0\xd9\xe1\xe6\xc7\xe8\xdd\xe6\x78",
-    // "IOMasterPort" / M(Rot) / S(61) / L(12)
-    "\x86\x8c\x8a\x9e\xb0\xb1\xa2\xaf\x8d\xac\xaf\xb1\x3d\x9c\x4e\x81",
-    // "" / M(None) / S(0) / L(0)
-    "\x8a\xcb\xfb\xa3\x53\x31\xc1\xfd\x1d\x15\x43\xbb\xcb\xb7\x8a\x43\x22\x8a\x9c\x6a\xfc\x8a\xb8\x98\x86\x73\xfd\x2a\xc6\x71\x11\x79",
-    // "objc_msgSend" / M(Xor1) / S(231) / L(12)
-    "\x88\x85\x8d\x84\xb8\x8a\x94\x80\xb4\x82\x89\x83\xe7\x1b\xc0\x84",
-    // "RTLD_MAIN_ONLY" / M(Rot) / S(99) / L(14)
-    "\xb5\xb7\xaf\xa7\xc2\xb0\xa4\xac\xb1\xc2\xb2\xb1\xaf\xbc\x63\xfe",
-    // "CFAbsoluteTimeGetCurrent" / M(Xor2) / S(25) / L(24)
-    "\x7b\x7e\x79\x5a\x4b\x57\x54\x4d\x4c\x5d\x6c\x51\x55\x5d\x7f\x5d\x4c\x7b\x4d\x4a\x4a\x5d\x56\x4c\x38\x0e\xc2\x43\x0d\xb8\x94\xb1\xb2",
-    // "CFBundleGetValueForInfoDictionaryKey" / M(Xor4) / S(3) / L(36)
-    "\x2c\x29\x2d\x1a\x01\x0b\x03\x0a\x28\x0a\x1b\x39\x0e\x03\x1a\x0a\x29\x00\x1d\x26\x01\x09\x00\x2b\x06\x0c\x1b\x06\x00\x01\x0e\x1d\x16\x24\x0a\x16\x6f",
-    // "_MASReceipt/receipt" / M(Rot) / S(165) / L(19)
-    "\x04\xf2\xe6\xf8\xf7\x0a\x08\x0a\x0e\x15\x19\xd4\x17\x0a\x08\x0a\x0e\x15\x19\xa5",
-    // "SHA1_Init" / M(Rot) / S(18) / L(9)
-    "\x65\x5a\x53\x43\x71\x5b\x80\x7b\x86\x12\x7b\xf7\x59\xd0\x7a\xe8",
-    // "BIO_new" / M(Xor3) / S(80) / L(7)
-    "\x22\x29\x2f\x3f\x0e\x05\x17\x60\xfb\x5c\xbf\x47\x68\x6a\xb2\x6c",
-    // "CFBundleGetIdentifier" / M(Xor4) / S(45) / L(21)
-    "\x9d\x98\x9c\xab\xb0\xba\xb2\xbb\x99\xbb\xaa\x97\xba\xbb\xb0\xaa\xb7\xb8\xb7\xbb\xac\xde",
-    // "CFStringCompare" / M(Xor1) / S(220) / L(15)
-    "\x9f\x9a\x8f\xa8\xae\xb5\xb2\xbb\x9f\xb3\xb1\xac\xbd\xae\xb9\xdc",
-    // "" / M(None) / S(0) / L(0)
-    "\x3e\xc1\xb8\x16\x64\xe6\x07\xd5\x07\xfa\x7a\xad\xa1\x26\xd3\x57\x45\xb2\xd0\xd1\x55\x73\x8c\xd4\x43\xc9\x94\xdf\xdd\xa8\x34\xa7",
-    // "start" / M(Xor2) / S(0) / L(5)
-    "\x63\x64\x71\x62\x64\x10\x86\x75\x23\xcf\x7c\x38\x00\x34\x3f\x04",
-    // "SKReceiptRefreshRequest" / M(Xor1) / S(109) / L(23)
-    "\x3e\x26\x3f\x08\x0e\x08\x04\x1d\x19\x3f\x08\x0b\x1f\x08\x1e\x05\x3f\x08\x1c\x18\x08\x1e\x19\x6d\x4a\x9c\x5e\x9f\x89\x77\xe4\x54",
-    // "SHA1" / M(Rot) / S(127) / L(4)
-    "\xd2\xc7\xc0\xb0\x7f\x5f\x0d\x10\xad\x34\x42\xab\xdb\x9f\x85\xf6",
-    // "CFDateCompare" / M(Xor4) / S(73) / L(13)
-    "\xd3\xd6\xd4\xf1\xe4\xf5\xd3\xff\xfd\xe0\xf1\xe2\xf5\x90\x59\xb6",
-    // "SHA1_Init" / M(Rot) / S(166) / L(9)
-    "\xf9\xee\xe7\xd7\x05\xef\x14\x0f\x1a\xa6\xa4\x97\x61\x6d\x6d\xd5",
-    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor3) / S(41) / L(50)
-    "\x73\x0f\x25\x2f\x28\x39\x31\x73\x10\x35\x3e\x2e\x3d\x2e\x25\x73\x1a\x2e\x3d\x31\x39\x2b\x33\x2e\x37\x2f\x73\x1d\x2c\x2c\x17\x35\x28\x72\x3a\x2e\x3d\x31\x39\x2b\x33\x2e\x37\x73\x1d\x2c\x2c\x17\x35\x28\x5c",
-    // "CFNumberCreate" / M(Xor4) / S(37) / L(14)
-    "\x13\x16\x1e\x25\x3d\x32\x35\x22\x13\x22\x35\x31\x24\x35\x50\xe8",
-    // "IOBSDNameMatching" / M(Xor2) / S(66) / L(17)
-    "\x19\x1f\x12\x03\x14\x1e\x31\x3d\x35\x1d\x31\x24\x33\x38\x39\x3e\x37\x50",
-    // "CFBundleCopyBundleURL" / M(Xor4) / S(244) / L(21)
-    "\xbb\xbe\xba\x8d\x96\x9c\x94\x9d\xbb\x97\x88\x81\xba\x8d\x96\x9c\x94\x9d\xad\xaa\xb4\xf8",
-    // "OpenSSL_add_all_digests" / M(Xor1) / S(94) / L(23)
-    "\x11\x2e\x3b\x30\x0d\x0d\x12\x01\x3f\x3a\x3a\x01\x3f\x32\x32\x01\x3a\x37\x39\x3b\x2d\x2a\x2d\x5e\x32\xb5\x9e\x5d\x0c\xc9\x7b\x1e",
-    // "exit" / M(Xor2) / S(148) / L(4)
-    "\xe1\xfc\xed\xf0\x84\xf8\x0a\x6c\x71\x50\x87\x1a\x85\xa1\xba\x5f",
-    // "X509_STORE_new" / M(Xor2) / S(179) / L(14)
-    "\xfb\x96\x93\x9a\xfc\xf0\xf7\xec\xf1\xe6\xfc\xcd\xc6\xd4\xa3\x6c",
-    // "CFStringCreateWithBytes" / M(Xor2) / S(192) / L(23)
-    "\xa3\xa6\xb3\x94\x92\x89\x8e\x87\xa3\x92\x85\x81\x94\x85\xb7\x89\x94\x88\xa2\x99\x94\x85\x93\xe0\x03\xb9\xe5\x44\x68\x0c\x36\x2a",
-    // "kSecMatchSubjectContains" / M(Xor1) / S(138) / L(24)
-    "\xe1\xd9\xef\xe9\xc7\xeb\xfe\xe9\xe2\xd9\xff\xe8\xe0\xef\xe9\xfe\xc9\xe5\xe4\xfe\xeb\xe3\xe4\xf9\x8a\x8b\xd8\x21\x21\x33\x8e\x00\x0b",
-    // "globfree" / M(Rot) / S(84) / L(8)
-    "\xbb\xc0\xc3\xb6\xba\xc6\xb9\xb9\x54\xbf\xc8\x5d\x7b\xc0\xd9\x27",
-    // "kCFDateFormatterTimeZone" / M(Xor2) / S(168) / L(24)
-    "\xe2\xca\xcf\xcd\xe8\xfd\xec\xcf\xe6\xfb\xe4\xe8\xfd\xfd\xec\xfb\xdd\xe0\xe4\xec\xd3\xe6\xe7\xec\x89\xbb\x4a\x2c\xa0\x94\x01\x1c\x64",
-    // "2.1.0" / M(Xor1) / S(228) / L(5)
-    "\xd6\xca\xd5\xca\xd4\xe4\xa6\xef\x60\x10\xa8\x8e\x0e\x6d\xcd\xcd",
-    // "" / M(None) / S(0) / L(0)
-    "\x77\xd1\x2a\x0f\xfc\xb7\xb7\x4c\xcd\x4d\xff\xa1\x52\x4d\x47\xfa\x41\x83\x69\x75\x8e\x35\x12\x29\xbe\xfd\x80\xc9\x91\xe3\x3b\x6a",
-    // "ASN1_INTEGER_free" / M(Xor1) / S(139) / L(17)
-    "\xca\xd8\xc5\xba\xd4\xc2\xc5\xdf\xce\xcc\xce\xd9\xd4\xed\xf9\xee\xee\x8b",
-    // "BIO_free" / M(Xor3) / S(175) / L(8)
-    "\xfd\xf6\xf0\xe0\xd9\xcd\xda\xda\xbf\x67\x3f\xe2\x99\x9b\x1e\x7f",
-    // "1.2.840.113635.100.6.11.1" / M(Rot) / S(64) / L(25)
-    "\x71\x6e\x72\x6e\x78\x74\x70\x6e\x71\x71\x73\x76\x73\x75\x6e\x71\x70\x70\x6e\x76\x6e\x71\x71\x6e\x71\x40\xec\x6b\xdc\x4f\x20\xda\x6b\x20",
-    // "kSecMatchLimit" / M(Xor1) / S(68) / L(14)
-    "\x2f\x17\x21\x27\x09\x25\x30\x27\x2c\x08\x2d\x29\x2d\x30\x44\xfb",
-    // "" / M(None) / S(0) / L(0)
-    "\x22\x9e\x47\x9a\x30\x48\xc6\xda\xa2\xea\xbf\x7f\xac\xc7\x38\x32\xbb\xf2\xb2\x9b\xb6\xfb\x27\x22\x06\xbd\xf8\x10\x36\x03\x0a\x76",
-    // "" / M(None) / S(0) / L(0)
-    "\x71\xf2\xa4\x8d\xd1\x81\x00\x01\x19\xa2\x3a\xdb\x96\x03\x19\x9a\xee\x90\xbd\x60\x42\x7c\x7e\x9a\xc3\x1d\x62\x1a\x35\x1a\xf6\x35",
-    // "OBJ_txt2obj" / M(Xor4) / S(238) / L(11)
-    "\xaf\xa2\xaa\xbf\x94\x98\x94\xd2\x8f\x82\x8a\xe0\xd7\xf9\x0a\x5f",
-    // "%02x:" / M(Xor3) / S(101) / L(5)
-    "\x50\x45\x47\x0d\x4f\x75\xdc\xb7\x53\xbe\xf8\x85\xad\x1f\x72\xfe",
-    // "" / M(None) / S(0) / L(0)
-    "\xe3\x4a\x82\x01\x30\x57\x19\x3a\x7c\xc8\xa0\x38\xc6\x71\x27\xf2\xdd\x6b\x01\xa0\xce\x0a\xf4\xb0\xda\x08\xd6\x49\x87\x77\x62\x8d",
-    // "_MASReceipt" / M(Xor4) / S(7) / L(11)
-    "\x2f\x3d\x31\x23\x22\x15\x13\x15\x19\x00\x04\x70\x98\x9e\x71\x73",
-    // "CC_SHA1_Final" / M(Xor3) / S(8) / L(13)
-    "\x5b\x5b\x47\x4b\x50\x59\x29\x47\x5e\x71\x76\x79\x74\x18\xe3\xcd",
-    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Rot) / S(155) / L(40)
-    "\xd1\xcc\xcc\x00\xd0\xfd\xd1\xd1\xcd\xfe\xd0\xd4\xce\xfc\xcb\xd3\x01\x01\xd0\xd3\xff\xcc\xcf\xfc\x00\xcd\xcd\xcf\xd0\xcd\xff\xcc\xd4\xd3\xff\x01\xd1\xfe\xd1\xcb\x9b\x01\xca\xeb\x29\x23\x46\x62\x8b",
-    // "SecItemCopyMatching" / M(Xor4) / S(173) / L(19)
-    "\xd7\xe1\xe7\xcd\xf0\xe1\xe9\xc7\xeb\xf4\xfd\xc9\xe5\xf0\xe7\xec\xed\xea\xe3\x84",
-    // "" / M(None) / S(0) / L(0)
-    "\x08\xbc\x2b\xee\x77\x26\x7f\xf7\x1f\x1e\xef\x39\x2b\xa4\x26\x95\xee\x0b\x81\x1c\xf7\xa3\xa4\x11\xdc\x63\xf1\x31\x0c\x0e\xc4\xd0",
-    // "CFDataCreateMutable" / M(Xor2) / S(76) / L(19)
-    "\x1b\x1e\x1c\x39\x2c\x39\x1b\x2a\x3d\x39\x2c\x3d\x15\x2d\x2c\x39\x3a\x34\x3d\x58",
-    // "IOBSDNameMatching" / M(Xor1) / S(25) / L(17)
-    "\x50\x56\x5b\x4a\x5d\x57\x78\x74\x7c\x54\x78\x6d\x7a\x71\x70\x77\x7e\x19",
-    // "CFDataAppendBytes" / M(Xor1) / S(116) / L(17)
-    "\x37\x32\x30\x15\x00\x15\x35\x04\x04\x11\x1a\x10\x36\x0d\x00\x11\x07\x74",
-    // "glob_b" / M(Xor1) / S(84) / L(6)
-    "\x33\x38\x3b\x36\x0b\x36\x54\xea\x85\xbf\x87\x7e\xda\x47\xf1\x32",
-    // "longjmp" / M(Xor4) / S(96) / L(7)
-    "\x6c\x6f\x6e\x67\x6a\x6d\x70\x00\x9f\x9b\xe1\x96\x47\xfd\x93\x26",
-    // "sel_registerName" / M(Xor1) / S(153) / L(16)
-    "\xea\xfc\xf5\xc6\xeb\xfc\xfe\xf0\xea\xed\xfc\xeb\xd7\xf8\xf4\xfc\x99",
-    // "sk_free" / M(Xor3) / S(216) / L(7)
-    "\x9b\x83\xb7\x8e\x9a\x8d\x8d\xe8\x2d\x47\x2b\x5c\x6e\xfc\x3d\xeb",
-    // "" / M(None) / S(0) / L(0)
-    "\x0b\x9f\x5e\xd2\x36\x1c\xfe\x0a\x56\x53\x27\x67\x16\x54\xd4\xce\xc3\x75\xe4\x00\xa8\xa5\x9e\x3f\x8e\x9a\x81\x63\x1a\x4f\x81\x9e",
-    // "CC_SHA1" / M(Rot) / S(57) / L(7)
-    "\x7c\x7c\x98\x8c\x81\x7a\x6a\x39\x6a\x45\xc0\x94\x08\x9f\x19\xf6",
-    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Xor1) / S(103) / L(59)
-    "\x51\x56\x5d\x56\x02\x5d\x52\x05\x5d\x51\x51\x5d\x55\x04\x5d\x52\x5e\x5d\x54\x06\x5d\x57\x5f\x5d\x01\x01\x5d\x52\x5f\x5d\x03\x56\x5d\x53\x06\x5d\x02\x55\x5d\x55\x53\x5d\x52\x55\x5d\x03\x56\x5d\x5e\x5f\x5d\x03\x01\x5d\x51\x04\x5d\x51\x57\x67\x87\xcc\x5b\x29\xbb\xf6\x1a\x35",
-    // "kCFDateFormatterTimeZone" / M(Xor3) / S(132) / L(24)
-    "\xce\xe6\xe3\xe1\xc4\xd1\xc0\xe3\xca\xd7\xc8\xc4\xd1\xd1\xc0\xd7\xf1\xcc\xc8\xc0\xff\xca\xcb\xc0\xa5\x64\xcb\xd6\x04\x0a\xf3\xf5\xdd",
-    // "CFDictionaryAddValue" / M(Xor3) / S(249) / L(20)
-    "\x4d\x48\x4a\x67\x6d\x7a\x67\x61\x60\x6f\x7c\x77\x4f\x6a\x6a\x58\x6f\x62\x7b\x6b\x0e",
-    // "SHA1_Update" / M(Xor2) / S(101) / L(11)
-    "\x26\x3d\x34\x44\x2a\x20\x05\x11\x14\x01\x10\x75\x5a\x43\x6c\xec",
-    // "CFDataGetLength" / M(Xor2) / S(146) / L(15)
-    "\xc1\xc4\xc6\xe3\xf6\xe3\xc5\xe7\xf6\xce\xe7\xec\xe5\xf6\xea\x82",
-    // "IOObjectRelease" / M(Xor1) / S(218) / L(15)
-    "\x93\x95\x95\xb8\xb0\xbf\xb9\xae\x88\xbf\xb6\xbf\xbb\xa9\xbf\xda",
-    // "" / M(None) / S(0) / L(0)
-    "\x1e\x31\xd9\x7f\x40\x7b\xf2\xde\x5c\x9d\xed\x46\x29\x4f\xa6\x32\xbc\x66\xb7\x0a\x47\xdb\xd7\x05\x1e\xc2\xb5\xa0\x1e\x25\x72\xe3",
-    // "PKCS7_get0_signers" / M(Rot) / S(106) / L(18)
-    "\xba\xb5\xad\xbd\xa1\xc9\xd1\xcf\xde\x9a\xc9\xdd\xd3\xd1\xd8\xcf\xdc\xdd\x6a",
-    // "ASN1_get_object" / M(Xor3) / S(160) / L(15)
-    "\xf1\xe3\xfe\x81\xef\xd7\xd5\xc4\xef\xdf\xd2\xda\xd5\xd3\xc4\xb0",
-    // "CFDataCreate" / M(Xor2) / S(70) / L(12)
-    "\x15\x10\x12\x37\x22\x37\x15\x24\x33\x37\x22\x33\x56\xef\xbb\x1e",
-    // "sk_value" / M(Xor4) / S(31) / L(8)
-    "\x83\x9b\xaf\x86\x91\x9c\x85\x95\xf0\x98\xeb\xf7\x1c\xd8\x71\xbc",
-    // "Contents" / M(Rot) / S(170) / L(8)
-    "\xed\x19\x18\x1e\x0f\x18\x1e\x1d\xaa\x41\x1c\x0b\x36\x99\xae\x68",
-    // "CFDictionaryCreateMutable" / M(Xor2) / S(85) / L(25)
-    "\x34\x31\x33\x1e\x14\x03\x1e\x18\x19\x16\x05\x0e\x34\x05\x12\x16\x03\x12\x3a\x02\x03\x16\x15\x1b\x12\x77\x17\x70\x7a\x38\x3a\x4e\x16\xbf",
-    // "IOMACAddress" / M(Xor1) / S(102) / L(12)
-    "\x2f\x29\x2b\x27\x25\x27\x02\x02\x14\x03\x15\x15\x66\x48\x2f\xac",
-    // "CFBundleVersion" / M(Xor2) / S(195) / L(15)
-    "\x90\x95\x91\xa6\xbd\xb7\xbf\xb6\x85\xb6\xa1\xa0\xba\xbc\xbd\xd3",
-    // "kSecClassCertificate" / M(Xor4) / S(24) / L(20)
-    "\x93\xab\x9d\x9b\xbb\x94\x99\x8b\x8b\xbb\x9d\x8a\x8c\x91\x9e\x91\x9b\x99\x8c\x9d\xf8",
-    // "" / M(None) / S(0) / L(0)
-    "\xc4\x23\xf2\x4b\x17\x67\x87\x42\xd1\x91\x24\x97\xfc\x31\xfe\xdb\x98\x90\x20\xff\xa8\x3d\x94\xb6\xb5\x64\xc8\xe0\xf2\x72\x7b\xa6",
-    // "EVP_DigestInit" / M(Xor4) / S(104) / L(14)
-    "\xc5\xd6\xd0\xdf\xc4\xe9\xe7\xe5\xf3\xf4\xc9\xee\xe9\xf4\x80\x47",
-    // "X509_get_ext_by_OBJ" / M(Xor1) / S(217) / L(19)
-    "\x81\xec\xe9\xe0\x86\xbe\xbc\xad\x86\xbc\xa1\xad\x86\xbb\xa0\x86\x96\x9b\x93\xd9",
-    // "kCFTypeArrayCallBacks" / M(Rot) / S(136) / L(21)
-    "\xf3\xcb\xce\xdc\x01\xf8\xed\xc9\xfa\xfa\xe9\x01\xcb\xe9\xf4\xf4\xca\xe9\xeb\xf3\xfb\x88",
-    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor3) / S(41) / L(57)
-    "\x44\x38\x12\x18\x1f\x0e\x06\x44\x27\x02\x09\x19\x0a\x19\x12\x44\x20\x0e\x12\x08\x03\x0a\x02\x05\x18\x44\x38\x12\x18\x1f\x0e\x06\x39\x04\x04\x1f\x28\x0e\x19\x1f\x02\x0d\x02\x08\x0a\x1f\x0e\x18\x45\x00\x0e\x12\x08\x03\x0a\x02\x05\x6b\x8d\xe3\x31\xc7\x60\xcd\x4b\xa8",
-    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Xor4) / S(202) / L(40)
-    "\x9c\x9b\x9b\xcf\x9f\xc8\x9c\x9c\x98\xc9\x9f\x93\x99\xcb\x9a\x92\xcc\xcc\x9f\x92\xce\x9b\x9e\xcb\xcf\x98\x98\x9e\x9f\x98\xce\x9b\x93\x92\xce\xcc\x9c\xc9\x9c\x9a\xaa\xbc\xc7\x03\x42\x44\xc3\x39\x8a",
-    // "SecKeychainSearchCreateFromAttributes" / M(Xor3) / S(65) / L(37)
-    "\x34\x02\x04\x2c\x02\x1e\x04\x0f\x06\x0e\x09\x34\x02\x06\x15\x04\x0f\x24\x15\x02\x06\x13\x02\x21\x15\x08\x0a\x26\x13\x13\x15\x0e\x05\x12\x13\x02\x14\x67",
-    // "" / M(None) / S(0) / L(0)
-    "\xdf\x24\xe4\x37\xed\x7a\x4c\xe1\xbc\x4b\xc1\x8c\xdc\xbf\x0b\x56\xf5\x0f\xcd\x43\x3c\xb0\xd0\xe7\x64\xaa\x09\x05\x76\xca\x73\xf2",
-    // "" / M(None) / S(0) / L(0)
-    "\x64\x27\xa1\x85\xfb\xf4\xf9\x5d\x0a\x5a\x4c\x5f\x19\x55\x19\x93\xb5\x97\xd9\xe0\xec\x9d\x71\xa1\x3c\x42\x05\x26\x5c\xf8\x05\x50",
-    // "IORegistryEntryGetParentEntry" / M(Xor3) / S(172) / L(29)
-    "\x9b\x9d\x80\xb7\xb5\xbb\xa1\xa6\xa0\xab\x97\xbc\xa6\xa0\xab\x95\xb7\xa6\x82\xb3\xa0\xb7\xbc\xa6\x97\xbc\xa6\xa0\xab\xd2\x6e\xfb\x5e\x7c\x19\xcf\x7c\x93",
-    // "" / M(None) / S(0) / L(0)
-    "\x41\x5d\xd8\xf6\x84\x67\x36\x78\x6d\x2a\xed\x2b\xf9\x09\xde\xfc\x8f\xe4\x49\xe0\x64\x5f\xe2\x63\xfc\x94\xcd\x12\x5e\x0c\x6a\x21",
-    // "CFReadStreamClose" / M(Xor4) / S(52) / L(17)
-    "\xeb\xee\xfa\xcd\xc9\xcc\xfb\xdc\xda\xcd\xc9\xc5\xeb\xc4\xc7\xdb\xcd\xa8",
-    // "" / M(None) / S(0) / L(0)
-    "\xc0\x99\xbe\xc8\xca\xa9\x67\x90\x63\xe2\x8a\x35\xd2\xc5\xc8\x6a\x82\x06\x34\x54\xb4\x02\xa7\x24\x3d\xe5\x3a\x3f\x82\x49\x6b\xeb",
-    // "CFArrayCreateMutable" / M(Xor1) / S(220) / L(20)
-    "\x9f\x9a\x9d\xae\xae\xbd\xa5\x9f\xae\xb9\xbd\xa8\xb9\x91\xa9\xa8\xbd\xbe\xb0\xb9\xdc",
-    // "CFDateFormatterSetFormat" / M(Rot) / S(62) / L(24)
-    "\x81\x84\x82\x9f\xb2\xa3\x84\xad\xb0\xab\x9f\xb2\xb2\xa3\xb0\x91\xa3\xb2\x84\xad\xb0\xab\x9f\xb2\x3e\xbd\xc9\xb5\x16\x3b\x7d\x71\xe5",
-    // "start" / M(Xor2) / S(244) / L(5)
-    "\x97\x90\x85\x96\x90\xe4\x03\x78\x9d\x58\xb5\xbe\x00\x42\x0c\x56",
-    // "X509_get_ext_by_OBJ" / M(Xor1) / S(29) / L(19)
-    "\x45\x28\x2d\x24\x42\x7a\x78\x69\x42\x78\x65\x69\x42\x7f\x64\x42\x52\x5f\x57\x1d",
-    // "IOServiceGetMatchingServices" / M(Xor3) / S(78) / L(28)
-    "\x3a\x3c\x20\x16\x01\x05\x1a\x10\x16\x34\x16\x07\x3e\x12\x07\x10\x1b\x1a\x1d\x14\x20\x16\x01\x05\x1a\x10\x16\x00\x73\xb7\x37\x92\xbd\xd5\x5b\x33\x05",
-    // "X509_STORE_add_cert" / M(Xor1) / S(174) / L(19)
-    "\xf6\x9b\x9e\x97\xf1\xfd\xfa\xe1\xfc\xeb\xf1\xcf\xca\xca\xf1\xcd\xcb\xdc\xda\xae",
-    // "" / M(None) / S(0) / L(0)
-    "\x3f\x8d\xc7\x67\x48\x46\xd6\xac\xe6\xcf\xe5\x41\x9e\x01\xe1\x91\xed\x06\x7d\x45\x22\x5f\x82\x52\x40\xd7\x87\x6a\xbe\x1d\x95\xd2",
-    // "CFBundleVersion" / M(Xor1) / S(32) / L(15)
-    "\x63\x66\x62\x55\x4e\x44\x4c\x45\x76\x45\x52\x53\x49\x4f\x4e\x20",
-    // "sk_free" / M(Xor2) / S(252) / L(7)
-    "\x9f\x87\xb3\x8a\x9e\x89\x89\xec\xa9\x21\x6e\x88\x33\x49\xc7\x40",
-    // "X509_free" / M(Xor4) / S(81) / L(9)
-    "\x48\x25\x20\x29\x4f\x76\x62\x75\x75\x10\x37\xa9\x5a\xd5\xd8\xed",
-    // "" / M(None) / S(0) / L(0)
-    "\x12\xf9\xd9\xde\x31\x5c\x09\x23\x42\xad\xf3\xd5\x6f\x57\xbc\xeb\x07\xff\xa2\x1c\xd5\xf4\x1d\x46\x00\x45\x08\x4a\x0b\x3e\xdb\x68",
-    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor4) / S(157) / L(32)
-    "\x44\x44\x44\x44\x1a\x10\x1a\x70\x70\x1a\x10\x1a\x59\x59\x1a\x69\x1a\x75\x75\x1a\x07\x1a\x50\x50\x1a\x07\x1a\x4e\x4e\x1a\x67\x1a\x3d",
-    // "IORegistryEntryCreateCFProperty" / M(Xor2) / S(39) / L(31)
-    "\x4e\x48\x55\x62\x60\x6e\x74\x73\x75\x7e\x42\x69\x73\x75\x7e\x44\x75\x62\x66\x73\x62\x44\x41\x57\x75\x68\x77\x62\x75\x73\x7e\x07",
-    // "" / M(None) / S(0) / L(0)
-    "\x5e\x22\x0e\xf8\x7e\xa1\xc8\x58\x44\x04\xae\x4b\xc4\x74\x7c\x42\xc0\xd1\x8f\xc9\x63\x0e\xbc\xd7\x8d\x59\x24\x5e\x01\x79\x0e\x10",
-    // "receipt" / M(Xor4) / S(253) / L(7)
-    "\xa2\xb5\xb3\xb5\xb9\xa0\xa4\xd0\x35\x3c\x05\x2c\x60\xa9\x35\xaf",
-    // "EVP_MD_CTX_init" / M(Xor2) / S(108) / L(15)
-    "\x39\x2a\x2c\x23\x31\x38\x23\x3f\x28\x24\x23\x15\x12\x15\x08\x7c",
-    // "" / M(None) / S(0) / L(0)
-    "\xa1\x6c\x19\x70\x9c\x84\xb0\xf1\xb9\x20\x5c\xf1\xfe\xe9\x63\x87\x3c\xd6\xa3\x88\x7b\xbf\x73\xab\x63\x94\xfe\xe5\xb4\xc4\x15\x4b",
-    // "" / M(None) / S(0) / L(0)
-    "\xca\xdd\xee\x4a\x81\x24\xba\x5c\x65\xd4\x7b\x81\xdb\xf3\x0b\x12\xe1\x00\x7a\xae\xf7\x07\x28\x13\x96\x29\x54\x96\xa4\x6b\x78\x53",
-    // "" / M(None) / S(0) / L(0)
-    "\xf7\xd5\x8b\x1f\xaf\xb3\x72\x3a\x3c\xc1\x24\x0c\x6c\xda\xc8\x2a\x2c\xd1\x51\xbc\x8a\x24\x1f\x36\x35\xf3\xb2\x63\x2f\x68\x40\x21",
-    // "X509_free" / M(Xor2) / S(219) / L(9)
-    "\x93\xfe\xfb\xf2\x94\xad\xb9\xae\xae\xcb\xfb\xbd\x50\x81\xcd\xcb",
-    // "CFNumberCreate" / M(Xor1) / S(243) / L(14)
-    "\xb0\xb5\xbd\x86\x9e\x91\x96\x81\xb0\x81\x96\x92\x87\x96\xf3\x71",
-    // "" / M(None) / S(0) / L(0)
-    "\x0c\x71\x83\x1e\x41\x39\xa9\xaf\x80\xc9\x2f\x47\x0e\xe3\x2d\xde\x2f\x8a\xe9\xfc\x77\x80\xa0\xf6\x22\xf8\x9f\x76\x0c\x7e\x93\xee",
-    // "init" / M(Rot) / S(168) / L(4)
-    "\x11\x16\x11\x1c\xa8\x16\x42\x6f\xbc\xa8\x95\x95\x76\xbd\x00\xaa",
-    // "" / M(None) / S(0) / L(0)
-    "\x0c\xa1\xdd\x2a\xd4\x93\xdb\xd3\x16\x6f\x9f\x57\xc4\xa9\x0b\x45\x17\x22\x93\xdb\x05\x73\x82\xc9\x10\xce\x18\xed\x7f\x5d\x90\x00",
-    // "SHA1_Final" / M(Rot) / S(208) / L(10)
-    "\x23\x18\x11\x01\x2f\x16\x39\x3e\x31\x3c\xd0\x46\x7a\x64\x3d\x97",
-    // "EVP_MD_CTX_init" / M(Xor4) / S(33) / L(15)
-    "\x55\x46\x40\x4f\x5d\x54\x4f\x53\x44\x48\x4f\x79\x7e\x79\x64\x10",
-    // "X509_STORE_new" / M(Xor1) / S(242) / L(14)
-    "\xaa\xc7\xc2\xcb\xad\xa1\xa6\xbd\xa0\xb7\xad\x9c\x97\x85\xf2\xdf",
-    // "CFDataCreateMutable" / M(Xor2) / S(144) / L(19)
-    "\xc7\xc2\xc0\xe5\xf0\xe5\xc7\xf6\xe1\xe5\xf0\xe1\xc9\xf1\xf0\xe5\xe6\xe8\xe1\x84",
-    // "setDelegate:" / M(Xor3) / S(78) / L(12)
-    "\x2d\x3b\x2a\x1a\x3b\x32\x3b\x39\x3f\x2a\x3b\x64\x5e\x36\xe4\xef",
-    // "CFNumberCreate" / M(Xor1) / S(144) / L(14)
-    "\xd3\xd6\xde\xe5\xfd\xf2\xf5\xe2\xd3\xe2\xf5\xf1\xe4\xf5\x90\xd6",
-    // "sk_free" / M(Xor1) / S(107) / L(7)
-    "\x18\x00\x34\x0d\x19\x0e\x0e\x6b\x64\x1b\x5b\x51\x9b\xd9\x25\x05",
-    // "" / M(None) / S(0) / L(0)
-    "\x4e\xa8\xe0\x4d\x45\x3c\xfe\x40\xd9\xa7\x2d\xb0\xb0\xd4\xb9\xbe\xb3\x2d\x9b\xb7\x27\x43\x4d\x12\xce\x75\x94\xf2\x04\x5f\x8b\x2b",
-    // "%02X:" / M(Xor4) / S(47) / L(5)
-    "\xd5\xc0\xc2\xa8\xca\xf0\xda\x28\xec\x25\xa8\x7f\x44\x03\xb1\x54",
-    // "EVP_DigestUpdate" / M(Xor1) / S(184) / L(16)
-    "\xfd\xee\xe8\xe7\xfc\xd1\xdf\xdd\xcb\xcc\xed\xc8\xdc\xd9\xcc\xdd\xb8",
-    // "" / M(None) / S(0) / L(0)
-    "\xba\xb9\x00\x9d\xed\xd8\xe3\x8d\x6d\xfe\xb9\x80\xa9\x29\x82\x49\x0e\xf2\xa7\x5b\xda\xcb\x5c\x00\x86\x31\xc6\x6b\xd0\xfe\xe3\x42",
-    // "CFDictionarySetValue" / M(Xor4) / S(79) / L(20)
-    "\x38\x3d\x3f\x12\x18\x0f\x12\x14\x15\x1a\x09\x02\x28\x1e\x0f\x2d\x1a\x17\x0e\x1e\x7b",
-    // "" / M(None) / S(0) / L(0)
-    "\xdb\xe7\x0e\x67\x7f\xad\xdb\xe9\x8a\x17\xcd\x34\xbc\xe3\x2d\xf4\x35\x00\x31\xe3\xde\x76\x11\x74\xf6\x4c\xdf\x32\xca\xfb\x13\x21",
-    // "" / M(None) / S(0) / L(0)
-    "\x09\xa5\x08\xc5\x05\x34\x38\x2d\x88\x8e\x89\x2f\x21\x3f\x27\x4d\x98\x2f\xd6\x6d\xe4\x7d\x67\x8e\x7c\xba\x50\x88\x87\xc9\xdc\xa1",
-    // "CC_SHA1_Update" / M(Xor1) / S(138) / L(14)
-    "\xc9\xc9\xd5\xd9\xc2\xcb\xbb\xd5\xdf\xfa\xee\xeb\xfe\xef\x8a\x1a",
-    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor3) / S(36) / L(39)
-    "\x17\x12\x00\x3d\x39\x31\x0e\x3b\x3a\x31\x17\x26\x31\x35\x20\x31\x03\x3d\x20\x3c\x00\x3d\x39\x31\x1d\x3a\x20\x31\x26\x22\x35\x38\x12\x26\x3b\x39\x13\x19\x00\x54\x7c\x9d\xaa\x36\xc4\x60\x3b\x61",
-    // "" / M(None) / S(0) / L(0)
-    "\x2c\x94\x9e\x32\x27\x97\x57\x01\x7f\xe2\xf0\xdc\x6d\x0a\xb2\xf7\x50\xb0\x48\x17\x9c\xf4\x66\x2b\x2b\x7a\xa4\xbd\x2a\x1e\x5f\xb1",
-    // "kSecReturnRef" / M(Rot) / S(170) / L(13)
-    "\x15\xfd\x0f\x0d\xfc\x0f\x1e\x1f\x1c\x18\xfc\x0f\x10\xaa\xa4\xd3",
-    // "" / M(None) / S(0) / L(0)
-    "\x6c\x71\xf8\x9d\xa1\x16\xb8\x55\x1c\xb3\xa3\xfe\xd0\x95\x18\x35\xeb\xdd\x2a\x7f\x79\xb8\x57\x03\x72\x01\x20\xa2\x05\x9b\x22\x09",
-    // "CFURLCreateCopyAppendingPathComponent" / M(Xor3) / S(50) / L(37)
-    "\x1b\x1e\x0d\x0a\x14\x1b\x2a\x3d\x39\x2c\x3d\x1b\x37\x28\x21\x19\x28\x28\x3d\x36\x3c\x31\x36\x3f\x08\x39\x2c\x30\x1b\x37\x35\x28\x37\x36\x3d\x36\x2c\x58",
-    // "PKCS7_verify" / M(Xor4) / S(190) / L(12)
-    "\xb0\xab\xa3\xb3\xd7\xbf\x96\x85\x92\x89\x86\x99\xe0\x47\xa9\x01",
-    // "" / M(None) / S(0) / L(0)
-    "\x83\x80\x5e\x6c\xb9\xcf\xff\x2b\xe4\x03\x77\x14\x49\x24\x1b\x1d\xbd\xf4\x14\x0b\x36\xa9\x5f\x28\x63\x33\xe3\x70\x2d\x9e\x6d\x3a",
-    // "alloc" / M(Xor3) / S(128) / L(5)
-    "\xf1\xfc\xfc\xff\xf3\x90\xbc\x00\x2c\xfb\x47\xe7\x68\x45\x32\xd0",
-    // "" / M(None) / S(0) / L(0)
-    "\x46\xdf\x58\x31\x2d\x0b\xca\x00\x24\x0f\x2f\x6a\xf1\xa5\x51\xff\xbb\xb2\x41\x1b\x39\xad\xb2\xa6\xe3\x6d\xf1\x8e\x6e\x22\xaf\xff",
-    // "PKCS7_free" / M(Xor2) / S(27) / L(10)
-    "\x5b\x40\x48\x58\x3c\x54\x6d\x79\x6e\x6e\x0b\x9b\xc2\x89\xe9\xd1",
-    // "CFBundleCopyBundleURL" / M(Xor2) / S(136) / L(21)
-    "\xdd\xd8\xdc\xeb\xf0\xfa\xf2\xfb\xdd\xf1\xee\xe7\xdc\xeb\xf0\xfa\xf2\xfb\xcb\xcc\xd2\x9e",
-    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Xor3) / S(254) / L(66)
-    "\x6e\x12\x38\x32\x35\x24\x2c\x6e\x0d\x28\x23\x33\x20\x33\x38\x6e\x07\x33\x20\x2c\x24\x36\x2e\x33\x2a\x32\x6e\x02\x2e\x33\x24\x07\x2e\x34\x2f\x25\x20\x35\x28\x2e\x2f\x6f\x27\x33\x20\x2c\x24\x36\x2e\x33\x2a\x6e\x02\x2e\x33\x24\x07\x2e\x34\x2f\x25\x20\x35\x28\x2e\x2f\x41",
-    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Xor2) / S(244) / L(40)
-    "\xf3\xf4\xf4\xa0\xf0\xa7\xf3\xf3\xf7\xa6\xf0\xfc\xf6\xa4\xf5\xfd\xa3\xa3\xf0\xfd\xa1\xf4\xf1\xa4\xa0\xf7\xf7\xf1\xf0\xf7\xa1\xf4\xfc\xfd\xa1\xa3\xf3\xa6\xf3\xf5\xc5\xa6\x39\x15\xf4\xec\x4d\x14\x93",
-    // "" / M(None) / S(0) / L(0)
-    "\xa6\xe6\x70\x23\x6e\x21\x10\x25\x47\xbc\x0d\x8b\x56\x61\x03\xf2\x1f\xef\x1f\xff\xb2\xe3\x94\x24\x4f\x73\x33\xa5\xbe\x3f\xe0\x5b",
-    // "CFBundleVersion" / M(Xor1) / S(75) / L(15)
-    "\x08\x0d\x09\x3e\x25\x2f\x27\x2e\x1d\x2e\x39\x38\x22\x24\x25\x4b",
-    // "" / M(None) / S(0) / L(0)
-    "\x4c\x10\xe0\x75\x5d\xdb\x37\x0a\x64\x48\xeb\x4f\x85\xae\x18\x89\x4d\x00\xf9\xec\x4b\xb7\x50\xdc\x5a\xcd\xec\xe5\x89\x1c\xb8\xbd",
-    // "" / M(None) / S(0) / L(0)
-    "\xc1\x5b\x57\x75\xa8\x29\x31\x04\x50\xf9\x21\x19\x68\x1d\x80\x09\x47\x3b\xa6\x4e\x7a\x1d\x25\xe2\xfb\xd3\x97\xd2\x89\x9d\x2c\x76",
-    // "NSApplicationMain" / M(Xor2) / S(67) / L(17)
-    "\x1f\x02\x10\x21\x21\x3d\x38\x32\x30\x25\x38\x3e\x3f\x1c\x30\x38\x3f\x51",
-    // "CFDateCreate" / M(Xor1) / S(163) / L(12)
-    "\xe0\xe5\xe7\xc2\xd7\xc6\xe0\xd1\xc6\xc2\xd7\xc6\xa3\x46\x91\xe3",
-    // "objc_msgSend" / M(Xor1) / S(207) / L(12)
-    "\xa0\xad\xa5\xac\x90\xa2\xbc\xa8\x9c\xaa\xa1\xab\xcf\x68\x81\xc6",
-    // "ASN1_OBJECT_free" / M(Xor3) / S(5) / L(16)
-    "\x57\x45\x58\x27\x49\x59\x54\x5c\x53\x55\x42\x49\x70\x64\x73\x73\x16",
-    // "d2i_PKCS7_bio" / M(Xor1) / S(108) / L(13)
-    "\x08\x5e\x05\x33\x3c\x27\x2f\x3f\x5b\x33\x0e\x05\x03\x6c\x0f\xdb",
-    // "kCFBundleIdentifierKey" / M(Xor2) / S(237) / L(22)
-    "\x91\xb9\xbc\xb8\x8f\x94\x9e\x96\x9f\xb3\x9e\x9f\x94\x8e\x93\x9c\x93\x9f\x88\xb1\x9f\x83\xfa",
-    // "com.basilsalad.SpeechTimer" / M(Xor2) / S(92) / L(26)
-    "\x1c\x10\x12\x51\x1d\x1e\x0c\x16\x13\x0c\x1e\x13\x1e\x1b\x51\x2c\x0f\x1a\x1a\x1c\x17\x2b\x16\x12\x1a\x0d\x7f\xf8\x40\x88\xc6\xb3\x6b\x3f\x12",
-    // "CFReadStreamCreateWithFile" / M(Xor1) / S(32) / L(26)
-    "\x63\x66\x72\x45\x41\x44\x73\x54\x52\x45\x41\x4d\x63\x52\x45\x41\x54\x45\x77\x49\x54\x48\x66\x49\x4c\x45\x20\x6f\xbf\x00\xb3\xac\xe8\xf7\x7e",
-    // "_MASReceipt/receipt" / M(Xor4) / S(189) / L(19)
-    "\x9b\x89\x85\x97\x96\xa1\xa7\xa1\xad\xb4\xb0\xeb\xb6\xa1\xa7\xa1\xad\xb4\xb0\xc4",
-    // "" / M(None) / S(0) / L(0)
-    "\x06\x04\x86\x74\xc4\xd9\xcb\x3c\x09\xae\xf7\x7c\x6d\x71\x0d\x31\x7e\x1d\x15\xed\x2f\x83\xd1\x82\x3b\xa8\x48\x93\x26\x79\x63\x0d",
-    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Xor4) / S(93) / L(48)
-    "\xe2\x9e\xb4\xbe\xb9\xa8\xa0\xe2\x81\xa4\xaf\xbf\xac\xbf\xb4\xe2\x8b\xbf\xac\xa0\xa8\xba\xa2\xbf\xa6\xbe\xe2\x84\x82\x86\xa4\xb9\xe3\xab\xbf\xac\xa0\xa8\xba\xa2\xbf\xa6\xe2\x84\x82\x86\xa4\xb9\xcd",
-    // "en0" / M(Xor2) / S(53) / L(3)
-    "\x40\x4b\x15\x25\x9d\xa0\xe4\x44\xd2\x95\x2d\x69\x18\x40\x28\x04",
-    // "CFBundleShortVersionString" / M(Xor1) / S(241) / L(26)
-    "\xb2\xb7\xb3\x84\x9f\x95\x9d\x94\xa2\x99\x9e\x83\x85\xa7\x94\x83\x82\x98\x9e\x9f\xa2\x85\x83\x98\x9f\x96\xf1\x48\x5b\x06\xca\xf8\x45\xa4\xfd",
-    // "CFBundleGetMainBundle" / M(Xor4) / S(3) / L(21)
-    "\x01\x04\x00\x37\x2c\x26\x2e\x27\x05\x27\x36\x0f\x23\x2b\x2c\x00\x37\x2c\x26\x2e\x27\x42",
-    // "CFBundleGetMainBundle" / M(Rot) / S(67) / L(21)
-    "\x86\x89\x85\xb8\xb1\xa7\xaf\xa8\x8a\xa8\xb7\x90\xa4\xac\xb1\x85\xb8\xb1\xa7\xaf\xa8\x43",
-    // "" / M(None) / S(0) / L(0)
-    "\xde\x5b\x8e\xd6\xde\x0f\x94\xf7\xc2\x0b\x34\xfe\xdf\xb1\xfa\x27\x9f\xaf\xc7\xbd\x28\x8b\x74\xd1\x2b\xa3\x96\x47\xd2\xd5\xce\x28",
-    // "SecKeychainSearchCreateFromAttributes" / M(Rot) / S(186) / L(37)
-    "\x0d\x1f\x1d\x05\x1f\x33\x1d\x22\x1b\x23\x28\x0d\x1f\x1b\x2c\x1d\x22\xfd\x2c\x1f\x1b\x2e\x1f\x00\x2c\x29\x27\xfb\x2e\x2e\x2c\x23\x1c\x2f\x2e\x1f\x2d\xba",
-    // "CFArrayCreateMutable" / M(Rot) / S(141) / L(20)
-    "\xd0\xd3\xce\xff\xff\xee\x06\xd0\xff\xf2\xee\x01\xf2\xda\x02\x01\xee\xef\xf9\xf2\x8d",
-    // "kCFTypeDictionaryKeyCallBacks" / M(Xor3) / S(179) / L(29)
-    "\xb2\x9a\x9f\x8d\xa0\xa9\xbc\x9d\xb0\xba\xad\xb0\xb6\xb7\xb8\xab\xa0\x92\xbc\xa0\x9a\xb8\xb5\xb5\x9b\xb8\xba\xb2\xaa\xd9\x7b\x98\x44\xea\x9b\xb2\xd5\x4c",
-    // "d2i_PKCS7_bio" / M(Xor1) / S(202) / L(13)
-    "\xae\xf8\xa3\x95\x9a\x81\x89\x99\xfd\x95\xa8\xa3\xa5\xca\xb0\x74",
-    // "CFDataGetBytePtr" / M(Rot) / S(84) / L(16)
-    "\x97\x9a\x98\xb5\xc8\xb5\x9b\xb9\xc8\x96\xcd\xc8\xb9\xa4\xc8\xc6\x54",
-    // "CFArrayGetValueAtIndex" / M(Xor1) / S(158) / L(22)
-    "\xdd\xd8\xdf\xec\xec\xff\xe7\xd9\xfb\xea\xc8\xff\xf2\xeb\xfb\xdf\xea\xd7\xf0\xfa\xfb\xe6\x9e",
-    // "" / M(None) / S(0) / L(0)
-    "\xdb\x7b\x52\x25\x41\x63\xb0\x07\xa1\x7b\x09\xc2\xa4\x2e\xf6\x43\x3a\xae\x5b\x0c\x77\x3d\x92\xb7\x5f\xea\xef\xaa\x2e\x74\x1e\xcc",
-    // "" / M(None) / S(0) / L(0)
-    "\x6a\x71\x36\x45\x0a\x2a\x5b\x5f\x4d\x04\xea\xd5\x54\x36\x6c\x25\xb4\x9f\xa2\x24\x2e\x5b\x20\x60\xee\xbd\xf3\x4f\xa9\xec\x20\x25",
-    // "" / M(None) / S(0) / L(0)
-    "\x2e\xa6\xaa\xd1\x4f\xa6\x11\x71\x6b\x1f\x86\x1d\x5e\xce\x53\x92\xe2\x8a\xf2\xcb\x06\x6f\xa9\x94\xf2\xd0\x2c\xe9\x13\xc4\x21\xec",
-    // "kSecClass" / M(Xor4) / S(148) / L(9)
-    "\x2b\x13\x25\x23\x03\x2c\x21\x33\x33\x40\x03\x04\x15\xdb\x46\x0c",
-    // "alloc" / M(Xor1) / S(61) / L(5)
-    "\x5c\x51\x51\x52\x5e\x3d\xab\x8a\x5e\x36\xde\x8f\x49\x95\xd2\x93",
-    // "" / M(None) / S(0) / L(0)
-    "\x95\x5a\xfc\xe4\x43\x23\xe5\x0c\xf6\x78\x4e\x98\x75\x61\x02\xc7\x06\xe7\x4c\xe6\x86\x2d\x5b\x15\x51\x30\x25\x39\xaf\x0f\xfb\x31",
-    // "" / M(None) / S(0) / L(0)
-    "\x36\xdc\xb6\x36\x12\xbf\xe0\x60\xc7\x5d\xb9\xdc\xdf\xe1\xb6\x7f\x19\xf6\xe4\x17\xba\x00\x0c\xa2\x07\xea\x5e\xbe\x8e\x24\xc9\x1c",
-    // "kCFTypeDictionaryValueCallBacks" / M(Xor3) / S(242) / L(31)
-    "\x79\x51\x54\x46\x6b\x62\x77\x56\x7b\x71\x66\x7b\x7d\x7c\x73\x60\x6b\x44\x73\x7e\x67\x77\x51\x73\x7e\x7e\x50\x73\x71\x79\x61\x12",
-    // "CFAbsoluteTimeGetCurrent" / M(Xor3) / S(46) / L(24)
-    "\x0c\x09\x0e\x2d\x3c\x20\x23\x3a\x3b\x2a\x1b\x26\x22\x2a\x08\x2a\x3b\x0c\x3a\x3d\x3d\x2a\x21\x3b\x4f\x78\xfd\xff\xf5\x93\x16\x8d\x10",
-    // "objc_getClass" / M(Xor1) / S(140) / L(13)
-    "\xe3\xee\xe6\xef\xd3\xeb\xe9\xf8\xcf\xe0\xed\xff\xff\x8c\x31\xaf",
-    // "" / M(None) / S(0) / L(0)
-    "\x8d\x06\x46\x3e\x23\xb7\x20\xba\xe8\x48\xd9\x3e\x39\x58\xf9\x1d\xba\x3c\xbb\xf2\x17\xc9\x32\x45\x4b\x23\xd3\x6a\x32\xca\x3c\xb3",
-    // "CFReadStreamClose" / M(Xor4) / S(172) / L(17)
-    "\x5b\x5e\x4a\x7d\x79\x7c\x4b\x6c\x6a\x7d\x79\x75\x5b\x74\x77\x6b\x7d\x18",
-    // "EVP_DigestUpdate" / M(Xor4) / S(2) / L(16)
-    "\x67\x74\x72\x7d\x66\x4b\x45\x47\x51\x56\x77\x52\x46\x43\x56\x47\x22",
-    // "kSecMatchLimit" / M(Xor4) / S(130) / L(14)
-    "\x4b\x73\x45\x43\x6d\x41\x54\x43\x48\x6c\x49\x4d\x49\x54\x20\x06",
-    // "/usr/lib/libSystem.dylib" / M(Xor2) / S(236) / L(24)
-    "\xe2\xb8\xbe\xbf\xe2\xa1\xa4\xaf\xe2\xa1\xa4\xaf\x9e\xb4\xbe\xb9\xa8\xa0\xe3\xa9\xb4\xa1\xa4\xaf\xcd\x3a\xad\xcf\x3c\x5c\x15\x1a\x58",
-    // "" / M(None) / S(0) / L(0)
-    "\xb1\x2b\xbc\x1b\x9c\xa7\x6a\xe3\x70\x28\xd9\x4f\x9c\x32\x51\xaa\xd1\x40\x42\xea\xeb\xc9\xc5\x72\xe9\x58\x40\xe6\x60\xd9\x09\xda",
-    // "1.2.840.113635.100.6.11.1" / M(Xor1) / S(236) / L(25)
-    "\xdd\xc2\xde\xc2\xd4\xd8\xdc\xc2\xdd\xdd\xdf\xda\xdf\xd9\xc2\xdd\xdc\xdc\xc2\xda\xc2\xdd\xdd\xc2\xdd\xec\x65\x51\x9e\x9c\x3c\x6f\x21\xd6",
-    // "" / M(None) / S(0) / L(0)
-    "\xca\x46\x26\xcc\xdc\x2f\x25\x03\x2d\xde\x6b\x1e\x75\x9e\xc0\x08\xa5\xd1\x1e\xba\xa2\xce\x1a\x43\x78\x8f\xe0\x64\x73\x19\x9d\x11",
-    // "IORegistryEntryGetParentEntry" / M(Xor2) / S(41) / L(29)
-    "\x46\x40\x5d\x6a\x68\x66\x7c\x7b\x7d\x76\x4a\x61\x7b\x7d\x76\x48\x6a\x7b\x5f\x6e\x7d\x6a\x61\x7b\x4a\x61\x7b\x7d\x76\x0f\x0f\x54\xde\x54\x01\xef\x37\x64",
-    // "1.2.840.113635.100.6.11.1" / M(Rot) / S(241) / L(25)
-    "\x22\x1f\x23\x1f\x29\x25\x21\x1f\x22\x22\x24\x27\x24\x26\x1f\x22\x21\x21\x1f\x27\x1f\x22\x22\x1f\x22\xf1\x7f\xdf\x61\xbc\x0c\x0e\x15\x03",
-    // "" / M(None) / S(0) / L(0)
-    "\x8a\x9d\x57\xf7\x4b\x36\x38\xe8\x63\xda\xf5\x63\x04\x47\x62\x3f\x91\xb9\xb2\x83\xdb\xc0\xaf\xb3\xcb\xd5\xb8\x94\xea\xe5\x6a\x98",
-    // "NSApplicationMain" / M(Xor1) / S(250) / L(17)
-    "\xb4\xa9\xbb\x8a\x8a\x96\x93\x99\x9b\x8e\x93\x95\x94\xb7\x9b\x93\x94\xfa",
-    // "" / M(None) / S(0) / L(0)
-    "\xa7\x87\x34\x9d\x24\xe8\x1e\x79\x26\x49\x1b\x82\x6b\x12\x7b\x06\x17\x95\x33\x43\x25\x37\xe2\xa9\x67\xe6\x45\x40\x8e\xbb\xa2\xe4",
-    // "" / M(None) / S(0) / L(0)
-    "\x23\xb5\x34\x99\x63\x0a\xe9\x99\x28\x9b\xb5\x54\xca\x2a\x35\xda\x0e\xa8\xf6\xbd\x92\x19\xf4\xc2\x4d\x2f\x2d\x06\x6a\x92\xfa\xa8",
-    // "CFDateFormatterCreate" / M(Xor4) / S(220) / L(21)
-    "\xab\xae\xac\x89\x9c\x8d\xae\x87\x9a\x85\x89\x9c\x9c\x8d\x9a\xab\x9a\x8d\x89\x9c\x8d\xe8",
-    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Xor3) / S(111) / L(48)
-    "\x8f\xf3\xd9\xd3\xd4\xc5\xcd\x8f\xec\xc9\xc2\xd2\xc1\xd2\xd9\x8f\xe6\xd2\xc1\xcd\xc5\xd7\xcf\xd2\xcb\xd3\x8f\xe9\xef\xeb\xc9\xd4\x8e\xc6\xd2\xc1\xcd\xc5\xd7\xcf\xd2\xcb\x8f\xe9\xef\xeb\xc9\xd4\xa0",
-    // "" / M(None) / S(0) / L(0)
-    "\xdf\xe3\xaf\xd3\xaa\x51\x89\xbb\xcb\xd0\x13\x8b\x3c\xa5\x0e\xba\xbf\xfe\xc2\xcf\xb8\x77\xfb\x71\x0f\xc3\xcb\x5b\x79\x25\x63\x72",
-    // "" / M(None) / S(0) / L(0)
-    "\x2c\x3a\x0d\x41\xf7\xb6\x06\x78\x2b\xb8\x9f\x3a\x04\x6f\x73\x9c\x3a\xb3\x40\x28\xbf\x94\x72\x78\xa7\x14\x7a\x19\x3c\x2c\x48\x75",
-    // "SKReceiptRefreshRequest" / M(Xor4) / S(35) / L(23)
-    "\x33\x2b\x32\x05\x03\x05\x09\x10\x14\x32\x05\x06\x12\x05\x13\x08\x32\x05\x11\x15\x05\x13\x14\x60\x5c\x43\x99\x2a\xdb\xa4\x7c\x14",
-    // "" / M(None) / S(0) / L(0)
-    "\x73\xe0\x76\x38\xc0\x45\xab\xe3\xe7\x6f\x76\x3a\x74\x33\x78\x3e\xf4\x74\x2a\x9d\x67\xd9\x59\xae\xc9\x13\xc6\xe9\x35\xfc\xf9\x3d",
-    // "CFDataCreate" / M(Xor3) / S(3) / L(12)
-    "\x50\x55\x57\x72\x67\x72\x50\x61\x76\x72\x67\x76\x13\xc6\xb7\x5c",
-    // "kCFTypeDictionaryKeyCallBacks" / M(Xor3) / S(130) / L(29)
-    "\xc3\xeb\xee\xfc\xd1\xd8\xcd\xec\xc1\xcb\xdc\xc1\xc7\xc6\xc9\xda\xd1\xe3\xcd\xd1\xeb\xc9\xc4\xc4\xea\xc9\xcb\xc3\xdb\xa8\x88\xd9\x89\x77\xc4\x4b\xdb\x84",
-    // "%02x:" / M(Xor1) / S(103) / L(5)
-    "\x42\x57\x55\x1f\x5d\x67\x2c\x24\x2d\xd4\x9f\x40\xc0\xc8\xdc\xfe",
-    // "X509_STORE_new" / M(Xor2) / S(204) / L(14)
-    "\x84\xe9\xec\xe5\x83\x8f\x88\x93\x8e\x99\x83\xb2\xb9\xab\xdc\x49",
-    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Rot) / S(100) / L(66)
-    "\x93\xb7\xdd\xd7\xd8\xc9\xd1\x93\xb0\xcd\xc6\xd6\xc5\xd6\xdd\x93\xaa\xd6\xc5\xd1\xc9\xdb\xd3\xd6\xcf\xd7\x93\xa7\xd3\xd6\xc9\xaa\xd3\xd9\xd2\xc8\xc5\xd8\xcd\xd3\xd2\x92\xca\xd6\xc5\xd1\xc9\xdb\xd3\xd6\xcf\x93\xa7\xd3\xd6\xc9\xaa\xd3\xd9\xd2\xc8\xc5\xd8\xcd\xd3\xd2\x64",
-    // "sk_num" / M(Rot) / S(123) / L(6)
-    "\xee\xe6\xda\xe9\xf0\xe8\x7b\xe4\x38\x59\xbc\x6b\x9d\xf2\x25\xe9",
-    // "sk_value" / M(Xor1) / S(217) / L(8)
-    "\xaa\xb2\x86\xaf\xb8\xb5\xac\xbc\xd9\xd9\x1c\x56\xcf\x3c\xf2\x15",
-    // "IOMACAddress" / M(Xor4) / S(5) / L(12)
-    "\x19\x1f\x1d\x11\x13\x11\x34\x34\x22\x35\x23\x23\x50\x0c\x76\xa1",
-    // "" / M(None) / S(0) / L(0)
-    "\x0d\xa3\xc3\x43\x14\xae\x28\xd0\x27\x66\x40\xc8\xf6\x2f\x28\xc9\x87\x3a\xcc\x0d\x2c\x4b\xc3\xed\x87\x73\x24\x3f\xd7\x5a\x05\x36",
-    // "" / M(None) / S(0) / L(0)
-    "\xda\x91\x26\xc3\x88\x5a\xcc\x5a\x07\x1c\x15\x97\x45\xdc\xba\x44\xdf\xaa\xa3\x15\xe4\xa1\x3e\x08\x95\x5a\x38\x47\x68\xa2\x1d\xe5",
-    // "com.basilsalad.SpeechTimer" / M(Xor3) / S(22) / L(26)
-    "\x5a\x56\x54\x17\x5b\x58\x4a\x50\x55\x4a\x58\x55\x58\x5d\x17\x6a\x49\x5c\x5c\x5a\x51\x6d\x50\x54\x5c\x4b\x39\xd5\x22\x1e\x4e\x1b\x86\xae\x1f",
-    // "" / M(None) / S(0) / L(0)
-    "\xe3\x26\x6f\xe8\x49\xe3\x7d\xbb\x03\x88\x10\x26\x68\xc1\xec\x6c\xa8\xca\xce\xb8\x0a\x20\xe9\x2a\x01\xd4\x2c\x3a\xe9\x4a\xf3\x43",
-    // "CFArrayGetValueAtIndex" / M(Rot) / S(91) / L(22)
-    "\x9e\xa1\x9c\xcd\xcd\xbc\xd4\xa2\xc0\xcf\xb1\xbc\xc7\xd0\xc0\x9c\xcf\xa4\xc9\xbf\xc0\xd3\x5b",
-    // "EVP_DigestFinal" / M(Xor1) / S(4) / L(15)
-    "\x41\x52\x54\x5b\x40\x6d\x63\x61\x77\x70\x42\x6d\x6a\x65\x68\x04",
-    // "SHA1_Update" / M(Xor3) / S(222) / L(11)
-    "\xbd\xa6\xaf\xdf\xb1\xbb\x9e\x8a\x8f\x9a\x8b\xee\x0d\x14\xf3\xf6",
-    // "2.1.0" / M(Xor1) / S(75) / L(5)
-    "\x79\x65\x7a\x65\x7b\x4b\x3b\x8d\x6c\xc9\x50\x0b\xa2\x80\x14\x2c",
-    // "BIO_new" / M(Xor3) / S(37) / L(7)
-    "\x77\x7c\x7a\x6a\x5b\x50\x42\x35\x0a\x0a\xd9\x83\xac\xea\x81\x50",
-    // "%02x" / M(Xor3) / S(207) / L(4)
-    "\xfa\xef\xed\xa7\xdf\xe2\x01\xd3\x09\x82\xed\x9a\xfe\x94\x68\xbb",
-    // "SecKeychainSearchCopyNext" / M(Xor4) / S(43) / L(25)
-    "\xe5\xd3\xd5\xfd\xd3\xcf\xd5\xde\xd7\xdf\xd8\xe5\xd3\xd7\xc4\xd5\xde\xf5\xd9\xc6\xcf\xf8\xd3\xce\xc2\xb6\xc7\xe5\xf0\xcb\xbd\x51\xc3\x6d",
-    // "CFReadStreamRead" / M(Xor1) / S(37) / L(16)
-    "\x66\x63\x77\x40\x44\x41\x76\x51\x57\x40\x44\x48\x77\x40\x44\x41\x25",
-    // "" / M(None) / S(0) / L(0)
-    "\x4b\xbd\xde\xf5\x1d\xf2\x70\x8d\x3d\x8f\x59\xe0\x0a\x31\x13\x58\xd9\xc2\xef\x2a\xb0\x43\x8b\x39\x3d\xb4\xf9\x32\xc0\x6c\x0e\x29",
-    // "CC_SHA1_Update" / M(Xor1) / S(245) / L(14)
-    "\xb6\xb6\xaa\xa6\xbd\xb4\xc4\xaa\xa0\x85\x91\x94\x81\x90\xf5\x56",
-    // "" / M(None) / S(0) / L(0)
-    "\x94\xab\x54\x77\x43\xc4\x62\xdc\x58\x07\x23\x0a\x12\xc8\x1b\xc9\xee\x35\xe0\xf5\x56\x9a\x5a\x54\xfc\xdb\x37\x78\x57\x98\x9f\xdf",
-    // "EVP_DigestInit" / M(Rot) / S(160) / L(14)
-    "\xe5\xf6\xf0\xff\xe4\x09\x07\x05\x13\x14\xe9\x0e\x09\x14\xa0\xc2",
-    // "X509_digest" / M(Xor3) / S(244) / L(11)
-    "\x5c\x31\x34\x3d\x5b\x60\x6d\x63\x61\x77\x70\x04\x95\xdf\x7f\xc9",
-    // "" / M(None) / S(0) / L(0)
-    "\xf9\x91\xa4\x25\xb7\x75\xff\x03\x5f\x90\x23\x0a\xae\x02\x34\xdc\x46\xaf\xc1\xde\x80\x19\xd4\x2a\xab\x57\x2f\xbd\xc9\x0a\x96\xae",
-    // "" / M(None) / S(0) / L(0)
-    "\x70\x0b\xfc\x60\x38\x17\x7e\xa9\xd0\x57\x51\x66\xfd\x40\xa5\x69\x1e\x85\xff\x10\xaa\x1b\x62\xda\x0a\x09\xc2\x45\x8c\xbf\x60\x05",
-    // "" / M(None) / S(0) / L(0)
-    "\x90\x70\xc2\x0e\xf2\xc6\x49\x00\xc3\x2d\x9f\xb8\x48\xb5\xde\x76\x8a\x22\x00\xdd\x28\xc4\xa8\xeb\xd9\xcd\xe4\xa4\xed\xc5\x6a\xa0",
-    // "" / M(None) / S(0) / L(0)
-    "\x6a\xe9\x3d\x07\x46\x40\x88\x02\xde\x0e\x58\xc7\xa8\x2f\x72\xb1\x2f\x30\x5a\x0d\xda\x5c\x33\x11\xe2\x70\xce\x61\xd2\x38\xdd\x9a",
-    // "kCFTypeArrayCallBacks" / M(Xor2) / S(23) / L(21)
-    "\x6a\x42\x47\x55\x78\x71\x64\x40\x73\x73\x60\x78\x42\x60\x6d\x6d\x43\x60\x62\x6a\x72\x01",
-    // "CFBundleGetIdentifier" / M(Rot) / S(10) / L(21)
-    "\x4d\x50\x4c\x7f\x78\x6e\x76\x6f\x51\x6f\x7e\x53\x6e\x6f\x78\x7e\x73\x70\x73\x6f\x7c\x0a",
-    // "X509_NAME_get_text_by_NID" / M(Xor2) / S(224) / L(25)
-    "\x9a\xf7\xf2\xfb\x9d\x8c\x83\x8f\x87\x9d\xa5\xa7\xb6\x9d\xb6\xa7\xba\xb6\x9d\xa0\xbb\x9d\x8c\x8b\x86\xc2\x5c\x9b\x3e\xb0\x0a\xd5\x47\xe7",
-    // "CC_SHA1_Init" / M(Xor4) / S(236) / L(12)
-    "\x83\x83\x9f\x93\x88\x81\xf1\x9f\x89\xae\xa9\xb4\xc0\xb8\x91\x11",
-    // "X509_STORE_add_cert" / M(Xor1) / S(246) / L(19)
-    "\xae\xc3\xc6\xcf\xa9\xa5\xa2\xb9\xa4\xb3\xa9\x97\x92\x92\xa9\x95\x93\x84\x82\xf6",
-    // "d2i_X509_bio" / M(Xor4) / S(5) / L(12)
-    "\x34\x62\x39\x0f\x08\x65\x60\x69\x0f\x32\x39\x3f\x50\xc9\x9a\x4d",
-    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Rot) / S(240) / L(40)
-    "\x26\x21\x21\x35\x25\x32\x26\x26\x22\x33\x25\x29\x23\x31\x20\x28\x36\x36\x25\x28\x34\x21\x24\x31\x35\x22\x22\x24\x25\x22\x34\x21\x29\x28\x34\x36\x26\x33\x26\x20\xf0\x0d\xbf\x1c\x19\xc2\x67\xf5\x51",
-    // "CFDictionaryAddValue" / M(Rot) / S(226) / L(20)
-    "\x25\x28\x26\x4b\x45\x56\x4b\x51\x50\x43\x54\x5b\x23\x46\x46\x38\x43\x4e\x57\x47\xe2",
-    // "" / M(None) / S(0) / L(0)
-    "\x5c\xa4\xf1\x53\x63\x24\x3d\x22\x6e\x84\x44\xfd\x9e\x4c\xd5\x2d\xf8\x83\x22\x05\xda\x0f\x5e\xe9\x17\x02\xb5\x72\xe4\xa9\xb7\x60",
-    // "CFDateCompare" / M(Xor3) / S(120) / L(13)
-    "\xcb\xce\xcc\xe9\xfc\xed\xcb\xe7\xe5\xf8\xe9\xfa\xed\x88\x05\x86",
-    // "kSecMatchSearchList" / M(Xor1) / S(62) / L(19)
-    "\x55\x6d\x5b\x5d\x73\x5f\x4a\x5d\x56\x6d\x5b\x5f\x4c\x5d\x56\x72\x57\x4d\x4a\x3e",
-    // "EVP_MD_CTX_init" / M(Rot) / S(45) / L(15)
-    "\x72\x83\x7d\x8c\x7a\x71\x8c\x70\x81\x85\x8c\x96\x9b\x96\xa1\x2d",
-    // "" / M(None) / S(0) / L(0)
-    "\x86\xad\xe2\x69\xf4\x27\x97\x28\xfb\x4a\x81\x7f\xf8\x38\xc0\x5d\x0b\xc0\xbf\xe3\x78\x58\x48\xc2\x96\x0c\x66\x7c\xdd\xaa\x30\xdc",
-    // "Contents/_MASReceipt/receipt" / M(Xor2) / S(112) / L(28)
-    "\x16\x3a\x3b\x21\x30\x3b\x21\x26\x7a\x0a\x18\x14\x06\x07\x30\x36\x30\x3c\x25\x21\x7a\x27\x30\x36\x30\x3c\x25\x21\x55\x0e\x25\x09\x4a\x61\xbe\xba\x09",
-    // "CFArrayAppendValue" / M(Xor2) / S(95) / L(18)
-    "\x0f\x0a\x0d\x3e\x3e\x2d\x35\x0d\x3c\x3c\x29\x22\x28\x1a\x2d\x20\x39\x29\x4c",
-    // "" / M(None) / S(0) / L(0)
-    "\xa6\xde\xe1\x91\xf7\x0d\xf2\x38\x62\xfa\x43\x06\x11\x07\x4d\x56\xe6\xda\xf8\x10\xd8\x72\xa6\x17\x66\xd5\xf8\xc4\x0f\xc4\x82\xf7",
-    // "CFStringCreateWithBytes" / M(Xor2) / S(75) / L(23)
-    "\x28\x2d\x38\x1f\x19\x02\x05\x0c\x28\x19\x0e\x0a\x1f\x0e\x3c\x02\x1f\x03\x29\x12\x1f\x0e\x18\x6b\xb5\xf3\xf0\x07\x69\xf9\x7c\xd9",
-    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor4) / S(172) / L(32)
-    "\x55\x55\x55\x55\x0b\x01\x0b\x61\x61\x0b\x01\x0b\x48\x48\x0b\x78\x0b\x64\x64\x0b\x16\x0b\x41\x41\x0b\x16\x0b\x5f\x5f\x0b\x76\x0b\x2c",
-    // "ASN1_INTEGER_get" / M(Xor4) / S(88) / L(16)
-    "\x99\x8b\x96\xe9\x87\x91\x96\x8c\x9d\x9f\x9d\x8a\x87\xbf\xbd\xac\xd8",
-    // "" / M(None) / S(0) / L(0)
-    "\xee\x51\x66\x9f\xbd\x0a\x1c\x0b\xc6\xe8\x2f\xf1\x87\x3d\x8d\xb6\xaf\x17\xa8\x05\xd1\xab\x3f\x93\x25\x74\x83\x03\x5c\x59\xc4\x26",
-    // "" / M(None) / S(0) / L(0)
-    "\xe7\x9a\x55\xbb\xfa\xe4\x12\xf8\x75\x30\x9b\x55\x9d\xb3\xb6\x20\x93\xa3\x2c\xd0\x7b\xa7\x8f\xfc\x29\xcb\x40\x35\x71\x53\x51\xe5",
-    // "CFBundleShortVersionString" / M(Xor3) / S(240) / L(26)
-    "\x50\x55\x51\x66\x7d\x77\x7f\x76\x40\x7b\x7c\x61\x67\x45\x76\x61\x60\x7a\x7c\x7d\x40\x67\x61\x7a\x7d\x74\x13\x02\xec\xd2\x22\x26\x32\xea\x49",
-    // "CFDataAppendBytes" / M(Xor2) / S(37) / L(17)
-    "\x74\x71\x73\x56\x43\x56\x76\x47\x47\x52\x59\x53\x75\x4e\x43\x52\x44\x37",
-    // "BIO_write" / M(Xor2) / S(209) / L(9)
-    "\x83\x88\x8e\x9e\xb6\xb3\xa8\xb5\xa4\xc1\x63\xc4\x92\xe1\x7b\x98",
-    // "" / M(None) / S(0) / L(0)
-    "\x47\xe2\x06\xb1\xda\x04\x28\x5b\x10\x4e\xf0\xb0\x0a\x6a\xa1\x18\xe0\x41\x3a\xbb\x95\x7d\x70\x67\xb9\xe9\x34\xa5\x70\x57\x6c\xd6",
-    // "CFBundleGetValueForInfoDictionaryKey" / M(Xor2) / S(195) / L(36)
-    "\xa5\xa0\xa4\x93\x88\x82\x8a\x83\xa1\x83\x92\xb0\x87\x8a\x93\x83\xa0\x89\x94\xaf\x88\x80\x89\xa2\x8f\x85\x92\x8f\x89\x88\x87\x94\x9f\xad\x83\x9f\xe6",
-    // "" / M(None) / S(0) / L(0)
-    "\xfb\x54\xa7\x6a\xd2\xfc\x6f\xc2\x03\x27\x3b\xbe\xa8\x48\xd1\xc1\x8a\xd6\xdc\x5c\xdd\xb2\xce\x0c\x5b\xf3\xec\x10\x06\x4b\x20\x8d",
-    // "glob_b" / M(Xor4) / S(123) / L(6)
-    "\xd7\xdc\xdf\xd2\xef\xd2\xb0\x44\xbc\x4a\x00\x1c\xba\x2d\xdf\x40",
-    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor2) / S(144) / L(39)
-    "\xe3\xe6\xf4\xc9\xcd\xc5\xfa\xcf\xce\xc5\xe3\xd2\xc5\xc1\xd4\xc5\xf7\xc9\xd4\xc8\xf4\xc9\xcd\xc5\xe9\xce\xd4\xc5\xd2\xd6\xc1\xcc\xe6\xd2\xcf\xcd\xe7\xed\xf4\xa0\xac\x91\x5b\xa0\x83\x60\xbb\x7c",
-    // "SHA1" / M(Xor4) / S(143) / L(4)
-    "\xa3\xb8\xb1\xc1\xf0\x2e\xc4\xc2\xe7\x7a\x99\x39\x2b\x31\x0b\x4d",
-    // "CFReadStreamClose" / M(Xor2) / S(216) / L(17)
-    "\x89\x8c\x98\xaf\xab\xae\x99\xbe\xb8\xaf\xab\xa7\x89\xa6\xa5\xb9\xaf\xca",
-    // "SecKeychainOpen" / M(Xor3) / S(139) / L(15)
-    "\xc8\xfe\xf8\xd0\xfe\xe2\xf8\xf3\xfa\xf2\xf5\xd4\xeb\xfe\xf5\x9b",
-    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor2) / S(222) / L(50)
-    "\xc2\xbe\x94\x9e\x99\x88\x80\xc2\xa1\x84\x8f\x9f\x8c\x9f\x94\xc2\xab\x9f\x8c\x80\x88\x9a\x82\x9f\x86\x9e\xc2\xac\x9d\x9d\xa6\x84\x99\xc3\x8b\x9f\x8c\x80\x88\x9a\x82\x9f\x86\xc2\xac\x9d\x9d\xa6\x84\x99\xed",
-    // "kCFDateFormatterTimeZone" / M(Xor3) / S(147) / L(24)
-    "\xdf\xf7\xf2\xf0\xd5\xc0\xd1\xf2\xdb\xc6\xd9\xd5\xc0\xc0\xd1\xc6\xe0\xdd\xd9\xd1\xee\xdb\xda\xd1\xb4\x0f\x1b\xe9\xfd\xf1\x79\x2a\x9d",
-    // "BIO_s_mem" / M(Xor2) / S(131) / L(9)
-    "\xd1\xda\xdc\xcc\xe0\xcc\xfe\xf6\xfe\x93\xa4\xba\x3a\xb8\xd2\x70",
-    // "" / M(None) / S(0) / L(0)
-    "\x3e\xf9\xb3\x12\x71\xd5\x3c\x88\x49\x6a\x86\x81\xf3\x0f\x4d\xe9\xa6\x18\xa0\xad\x08\x39\x9a\x3e\xe0\x3d\x4c\x78\xf5\x6a\x4d\x53",
-    // "%02X:" / M(Xor1) / S(95) / L(5)
-    "\x7a\x6f\x6d\x07\x65\x5f\xc3\xa7\x1d\x7f\x3f\x13\x0a\x15\x39\xae",
-    // "Contents/_MASReceipt/receipt" / M(Xor1) / S(160) / L(28)
-    "\xe3\xcf\xce\xd4\xc5\xce\xd4\xd3\x8f\xff\xed\xe1\xf3\xf2\xc5\xc3\xc5\xc9\xd0\xd4\x8f\xd2\xc5\xc3\xc5\xc9\xd0\xd4\xa0\xb6\x7e\x86\xfa\x45\x12\x94\x16",
-    // "IOMasterPort" / M(Xor3) / S(248) / L(12)
-    "\x41\x47\x45\x69\x7b\x7c\x6d\x7a\x58\x67\x7a\x7c\x08\x1b\x67\x72",
-    // "PKCS7_verify" / M(Xor4) / S(58) / L(12)
-    "\xf0\xeb\xe3\xf3\x97\xff\xd6\xc5\xd2\xc9\xc6\xd9\xa0\x12\x0a\x49",
-    // "X509_STORE_add_cert" / M(Xor4) / S(164) / L(19)
-    "\x88\xe5\xe0\xe9\x8f\x83\x84\x9f\x82\x95\x8f\xb1\xb4\xb4\x8f\xb3\xb5\xa2\xa4\xd0",
-    // "X509_get_ext_by_OBJ" / M(Xor3) / S(111) / L(19)
-    "\xdb\xb6\xb3\xba\xdc\xe4\xe6\xf7\xdc\xe6\xfb\xf7\xdc\xe1\xfa\xdc\xcc\xc1\xc9\x83",
-    // "SecCertificateCopyData" / M(Xor1) / S(29) / L(22)
-    "\x4e\x78\x7e\x5e\x78\x6f\x69\x74\x7b\x74\x7e\x7c\x69\x78\x5e\x72\x6d\x64\x59\x7c\x69\x7c\x1d",
-    // "" / M(None) / S(0) / L(0)
-    "\x96\x2e\xb9\x1e\xfa\x33\xad\x0b\xa8\xd9\x1c\xf2\xda\x0c\x85\x20\x42\x01\x90\x0f\xa9\xd5\x0e\xd8\xa2\x8a\x8a\xfd\xe8\x6c\x91\x0b",
-    // "CFDataAppendBytes" / M(Rot) / S(219) / L(17)
-    "\x1e\x21\x1f\x3c\x4f\x3c\x1c\x4b\x4b\x40\x49\x3f\x1d\x54\x4f\x40\x4e\xdb",
-    // "%02X:" / M(Xor2) / S(212) / L(5)
-    "\xe1\xf4\xf6\x9c\xfe\xc4\x1d\xbc\x2e\x17\x9c\xb2\x2a\xb8\x41\x91",
-    // "CFBundleGetIdentifier" / M(Xor4) / S(251) / L(21)
-    "\xd1\xd4\xd0\xe7\xfc\xf6\xfe\xf7\xd5\xf7\xe6\xdb\xf6\xf7\xfc\xe6\xfb\xf4\xfb\xf7\xe0\x92",
-    // "IOServiceGetMatchingServices" / M(Xor4) / S(196) / L(28)
-    "\x1d\x1b\x07\x31\x26\x22\x3d\x37\x31\x13\x31\x20\x19\x35\x20\x37\x3c\x3d\x3a\x33\x07\x31\x26\x22\x3d\x37\x31\x27\x54\x2f\xe1\x5f\x31\xb8\x93\x6d\x0c",
-    // "kSecMatchLimit" / M(Rot) / S(253) / L(14)
-    "\x68\x50\x62\x60\x4a\x5e\x71\x60\x65\x49\x66\x6a\x66\x71\xfd\xdb",
-    // "d2i_PKCS7_bio" / M(Xor3) / S(174) / L(13)
-    "\xda\x8c\xd7\xe1\xee\xf5\xfd\xed\x89\xe1\xdc\xd7\xd1\xbe\x7d\x9a",
-    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor2) / S(47) / L(50)
-    "\x33\x4f\x65\x6f\x68\x79\x71\x33\x50\x75\x7e\x6e\x7d\x6e\x65\x33\x5a\x6e\x7d\x71\x79\x6b\x73\x6e\x77\x6f\x33\x5d\x6c\x6c\x57\x75\x68\x32\x7a\x6e\x7d\x71\x79\x6b\x73\x6e\x77\x33\x5d\x6c\x6c\x57\x75\x68\x1c",
-    // "" / M(None) / S(0) / L(0)
-    "\xd0\xf2\x88\xe4\xff\x0f\x07\xd2\x18\x4b\xb7\x32\x36\x89\x37\xf9\x1b\x38\x89\x9a\xaa\x24\xf7\xec\x08\xf0\x1b\xd7\x9c\x72\x1a\xbb",
-    // "" / M(None) / S(0) / L(0)
-    "\x02\x7d\x7c\xff\x4b\x12\x99\xab\x5a\x25\xf6\xdd\x9b\xf4\x4d\xce\xd8\x54\xd8\xce\x87\x2d\x7f\x77\xfa\x99\x9e\x61\x23\x62\x89\xba",
-    // "" / M(None) / S(0) / L(0)
-    "\x5b\x63\x1f\xed\x69\xac\x09\x64\x42\x2e\xae\xff\x83\x00\x37\x78\xfa\xd4\x4c\xf5\x58\xaf\xb8\xb5\xfd\xa5\xf3\x6f\x1f\x75\xb0\x88",
-    // "CFBundleUnloadExecutable" / M(Xor2) / S(75) / L(24)
-    "\x29\x2c\x28\x1f\x04\x0e\x06\x0f\x3f\x04\x06\x05\x0b\x0e\x2f\x12\x0f\x09\x1f\x1e\x0b\x08\x06\x0f\x6a\x5a\x0b\x97\x48\x9e\xf2\xfe\x6c",
-    // "" / M(None) / S(0) / L(0)
-    "\x78\xcd\x85\x32\x16\x7b\xfe\xb1\xac\x8f\x63\xd0\xed\x57\x04\x82\x6d\x1e\xeb\x2f\xd4\xe6\x39\x38\x78\xc3\xba\x67\x57\x24\x4f\x50",
-    // "sk_value" / M(Xor1) / S(153) / L(8)
-    "\xea\xf2\xc6\xef\xf8\xf5\xec\xfc\x99\xd6\x2c\x08\x2f\x81\xd5\x99",
-    // "" / M(None) / S(0) / L(0)
-    "\xfe\x22\x89\x32\x82\xb2\x8d\x1c\xbb\x24\x6b\xf7\xae\x43\x9e\xea\xee\x1e\x60\x87\xdb\x56\x8f\x55\x63\xd3\x01\x72\x01\x06\xab\x48",
-    // "" / M(None) / S(0) / L(0)
-    "\xef\xc4\x68\xf4\x92\x21\x3f\xc6\x6e\xbe\x8c\xcc\x56\x2f\x5c\x0d\x6f\x75\x02\xc1\xc3\x55\x28\x85\x96\x97\xdf\xf1\x0f\x61\x92\xcb",
-    // "CFDataCreateMutable" / M(Xor2) / S(183) / L(19)
-    "\xe0\xe5\xe7\xc2\xd7\xc2\xe0\xd1\xc6\xc2\xd7\xc6\xee\xd6\xd7\xc2\xc1\xcf\xc6\xa3",
-    // "" / M(None) / S(0) / L(0)
-    "\x46\x7f\x43\x7f\x25\xe4\x0e\xf5\xd5\x35\xfe\x1e\x7e\xcc\x5d\x52\x93\xb0\x54\x81\x59\x93\x13\xfd\xec\x17\xe2\xed\xe9\x1e\x87\xdd",
-    // "" / M(None) / S(0) / L(0)
-    "\xe9\xe7\xec\xd5\xbe\xe6\xfe\xce\x33\xe0\x53\x56\x23\x94\x4f\x96\x9d\x40\x9f\xc1\xb2\x5d\xa1\xb1\x40\x30\x99\xc0\x3a\x80\xd0\x54",
-    // "kSecMatchSearchList" / M(Xor2) / S(189) / L(19)
-    "\xc2\xfa\xcc\xca\xe4\xc8\xdd\xca\xc1\xfa\xcc\xc8\xdb\xca\xc1\xe5\xc0\xda\xdd\xa9",
-    // "" / M(None) / S(0) / L(0)
-    "\x66\xcd\x9d\xc0\x47\x4e\xc2\x6c\x9c\x54\x46\x53\x4c\xcb\xe5\x2f\xb0\x66\x70\x3d\xe9\x59\x8b\x21\x5b\x06\xd1\xed\x92\x14\xac\x80",
-    // "ASN1_INTEGER_get" / M(Xor2) / S(237) / L(16)
-    "\xbd\xaf\xb2\xcd\xa3\xb5\xb2\xa8\xb9\xbb\xb9\xae\xa3\x9b\x99\x88\xfc",
-    // "CC_SHA1" / M(Xor4) / S(109) / L(7)
-    "\x93\x93\x8f\x83\x98\x91\xe1\xd0\x0c\xcc\x52\x01\x13\x05\xd1\xd3",
-    // "" / M(None) / S(0) / L(0)
-    "\x89\xfc\xc9\x78\x47\x2d\x3e\x00\x37\x42\x50\x3b\x5f\xb7\x32\xbe\x45\xb7\xcd\xf6\x60\xba\x68\x23\x3e\x4d\x59\x03\x04\x55\x83\x5d",
-    // "" / M(None) / S(0) / L(0)
-    "\x3b\x6e\x4d\xc4\x5a\x0f\x53\x6a\x64\x76\x2c\x56\x9a\x9a\x99\x4a\x9f\x8e\x75\xf2\xbc\xd3\x20\x45\x0c\xe8\x36\xbb\xf2\x6c\x0f\xce",
-    // "CFDateFormatterSetProperty" / M(Xor3) / S(142) / L(26)
-    "\xf2\xf7\xf5\xd0\xc5\xd4\xf7\xde\xc3\xdc\xd0\xc5\xc5\xd4\xc3\xe2\xd4\xc5\xe1\xc3\xde\xc1\xd4\xc3\xc5\xc8\xb1\x7c\xd8\xdd\x0d\xe1\x0f\x77\x55",
-    // "Contents" / M(Xor2) / S(192) / L(8)
-    "\x93\xbf\xbe\xa4\xb5\xbe\xa4\xa3\xd0\xf9\x77\x46\x64\x38\x14\x00",
-    // "SecKeychainSearchCreateFromAttributes" / M(Xor3) / S(43) / L(37)
-    "\x02\x34\x32\x1a\x34\x28\x32\x39\x30\x38\x3f\x02\x34\x30\x23\x32\x39\x12\x23\x34\x30\x25\x34\x17\x23\x3e\x3c\x10\x25\x25\x23\x38\x33\x24\x25\x34\x22\x51",
-    // "/usr/lib/libobjc.dylib" / M(Rot) / S(163) / L(22)
-    "\xd2\x18\x16\x15\xd2\x0f\x0c\x05\xd2\x0f\x0c\x05\x12\x05\x0d\x06\xd1\x07\x1c\x0f\x0c\x05\xa3",
-    // "IOIteratorNext" / M(Rot) / S(142) / L(14)
-    "\xd7\xdd\xd7\x02\xf3\x00\xef\x02\xfd\x00\xdc\xf3\x06\x02\x8e\x3d",
-    // "2.1.0" / M(Xor3) / S(100) / L(5)
-    "\x46\x5a\x45\x5a\x44\x74\xbd\x43\xba\xb2\xde\xce\x03\xc2\xea\x12",
-    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor2) / S(71) / L(32)
-    "\x1f\x1f\x1f\x1f\x41\x4b\x41\x2b\x2b\x41\x4b\x41\x02\x02\x41\x32\x41\x2e\x2e\x41\x5c\x41\x0b\x0b\x41\x5c\x41\x15\x15\x41\x3c\x41\x66",
-    // "" / M(None) / S(0) / L(0)
-    "\xeb\x51\x82\x0e\x88\xcc\x38\xae\x4f\x5c\x33\x9b\x0a\xf6\xf7\x6b\x5e\xa4\xda\xa8\xd8\x55\x3a\xd7\x16\x02\xb2\xfa\xa7\xd7\xdc\x81",
-    // "CFEqual" / M(Xor3) / S(55) / L(7)
-    "\x04\x01\x02\x36\x32\x26\x2b\x47\xc7\x60\x8b\xf3\x03\x98\x3c\x42",
-    // "CFDateFormatterSetFormat" / M(Xor4) / S(34) / L(24)
-    "\x21\x24\x26\x03\x16\x07\x24\x0d\x10\x0f\x03\x16\x16\x07\x10\x31\x07\x16\x24\x0d\x10\x0f\x03\x16\x62\x55\x09\x8f\xe5\xdd\xdc\x92\xe7",
-    // "CFArrayGetCount" / M(Xor2) / S(30) / L(15)
-    "\x4d\x48\x4f\x7c\x7c\x6f\x77\x49\x6b\x7a\x4d\x61\x7b\x60\x7a\x0e",
-    // "glob" / M(Xor1) / S(86) / L(4)
-    "\x31\x3a\x39\x34\x56\x92\x00\x48\x15\xd0\xa3\xa2\x2d\x96\x67\x33",
-    // "X509_digest" / M(Xor4) / S(189) / L(11)
-    "\x88\xe5\xe0\xe9\x8f\xb4\xb9\xb7\xb5\xa3\xa4\xd0\xe1\x60\x0c\xeb",
-    // "IORegistryEntryCreateCFProperty" / M(Xor3) / S(178) / L(31)
-    "\x9b\x9d\x80\xb7\xb5\xbb\xa1\xa6\xa0\xab\x97\xbc\xa6\xa0\xab\x91\xa0\xb7\xb3\xa6\xb7\x91\x94\x82\xa0\xbd\xa2\xb7\xa0\xa6\xab\xd2",
-    // "" / M(None) / S(0) / L(0)
-    "\x3e\xcd\x37\x7b\x8e\x03\x61\xae\x83\xcb\xea\x71\xa6\x2e\xb9\xca\x0d\xdf\x71\x9d\xbb\x09\xe9\x74\x26\xbc\x7f\x34\x02\xfe\x32\x31",
-    // "CFDateFormatterCreateDateFromString" / M(Xor4) / S(167) / L(35)
-    "\x3f\x3a\x38\x1d\x08\x19\x3a\x13\x0e\x11\x1d\x08\x08\x19\x0e\x3f\x0e\x19\x1d\x08\x19\x38\x1d\x08\x19\x3a\x0e\x13\x11\x2f\x08\x0e\x15\x12\x1b\x7c",
-    // "CFDictionaryGetValue" / M(Xor3) / S(170) / L(20)
-    "\xfc\xf9\xfb\xd6\xdc\xcb\xd6\xd0\xd1\xde\xcd\xc6\xf8\xda\xcb\xe9\xde\xd3\xca\xda\xbf",
-    // "ASN1_OBJECT_free" / M(Rot) / S(205) / L(16)
-    "\x0e\x20\x1b\xfe\x2c\x1c\x0f\x17\x12\x10\x21\x2c\x33\x3f\x32\x32\xcd",
-    // "%02x:" / M(Xor2) / S(77) / L(5)
-    "\x78\x6d\x6f\x25\x67\x5d\x49\x2c\x54\xee\xf2\x5e\x65\x97\x7f\xa4",
-    // "strncmp" / M(Xor3) / S(168) / L(7)
-    "\xcb\xcc\xca\xd6\xdb\xd5\xc8\xb8\x2a\xb8\xfe\x28\xaa\xd5\x93\xf7",
-    // "sel_registerName" / M(Xor3) / S(197) / L(16)
-    "\xa5\xb3\xba\x89\xa4\xb3\xb1\xbf\xa5\xa2\xb3\xa4\x98\xb7\xbb\xb3\xd6",
-    // "" / M(None) / S(0) / L(0)
-    "\x0e\x68\x23\xec\xbb\x9c\x36\x0f\xbf\x60\xb5\x47\x92\xf5\xa5\x8a\xbf\xef\x66\x5b\x24\x87\x38\x7d\x0f\x44\x17\x3c\xf4\x99\xe8\xec",
-    // "" / M(None) / S(0) / L(0)
-    "\x9d\x2b\x85\x5d\x94\xd6\x9c\x18\x63\xfb\x57\xf4\x3f\x23\x4b\x43\xa2\xef\x1d\x10\x3e\x26\xcf\xf0\x01\xec\x71\x2f\x10\x29\x65\x3d",
-    // "CFURLCreateFromFileSystemRepresentation" / M(Rot) / S(27) / L(39)
-    "\x5e\x61\x70\x6d\x67\x5e\x8d\x80\x7c\x8f\x80\x61\x8d\x8a\x88\x61\x84\x87\x80\x6e\x94\x8e\x8f\x80\x88\x6d\x80\x8b\x8d\x80\x8e\x80\x89\x8f\x7c\x8f\x84\x8a\x89\x1b\x38\x03\x0c\xd4\xee\x1d\x4b\x37",
-    // "start" / M(Xor1) / S(206) / L(5)
-    "\xbd\xba\xaf\xbc\xba\xce\x75\x0e\xd1\x0f\x03\x5b\x31\x05\x27\x11",
-    // "" / M(None) / S(0) / L(0)
-    "\x35\x99\x79\x38\xbe\x36\x0b\xef\x46\xd3\x23\x43\x41\xf5\xf1\x97\x43\x3e\xc2\xbe\x08\x02\xbe\x67\x37\xc1\xa8\xde\xb1\x7f\xfc\xde",
-    // "EVP_get_digestbyname" / M(Xor2) / S(92) / L(20)
-    "\x0c\x1f\x19\x16\x2e\x2c\x3d\x16\x2d\x20\x2e\x2c\x3a\x3d\x2b\x30\x27\x28\x24\x2c\x49",
-    // "" / M(None) / S(0) / L(0)
-    "\x6e\x6e\xb3\xce\x68\x9d\xf6\x89\xb9\x28\x1c\xfd\x2b\xe9\x5c\x6c\x58\xbb\x1c\x3b\x8b\xdd\x03\x61\x8c\x8b\xa2\x45\xb5\xa0\xfc\x35",
-    // "ASN1_get_object" / M(Xor3) / S(123) / L(15)
-    "\xca\xd8\xc5\xba\xd4\xec\xee\xff\xd4\xe4\xe9\xe1\xee\xe8\xff\x8b",
-    // "IOBSDNameMatching" / M(Rot) / S(149) / L(17)
-    "\xde\xe4\xd7\xe8\xd9\xe3\xf6\x02\xfa\xe2\xf6\x09\xf8\xfd\xfe\x03\xfc\x95",
-    // "%02X" / M(Xor3) / S(61) / L(4)
-    "\x68\x7d\x7f\x15\x4d\x5d\x52\x73\xe7\x73\x02\x3c\x82\xb5\xfd\x13",
-    // "CFArrayCreateMutable" / M(Xor1) / S(191) / L(20)
-    "\xfc\xf9\xfe\xcd\xcd\xde\xc6\xfc\xcd\xda\xde\xcb\xda\xf2\xca\xcb\xde\xdd\xd3\xda\xbf",
-    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor1) / S(216) / L(39)
-    "\x9b\x9e\x8c\xb1\xb5\xbd\x82\xb7\xb6\xbd\x9b\xaa\xbd\xb9\xac\xbd\x8f\xb1\xac\xb0\x8c\xb1\xb5\xbd\x91\xb6\xac\xbd\xaa\xae\xb9\xb4\x9e\xaa\xb7\xb5\x9f\x95\x8c\xd8\x94\x9f\xb9\xe5\x27\x08\xc4\x93",
-    // "SKReceiptRefreshRequest" / M(Rot) / S(196) / L(23)
-    "\x17\x0f\x16\x29\x27\x29\x2d\x34\x38\x16\x29\x2a\x36\x29\x37\x2c\x16\x29\x35\x39\x29\x37\x38\xc4\x67\xb5\x6b\x0b\x6b\xde\x0f\x51",
-    // "IOServiceGetMatchingServices" / M(Rot) / S(181) / L(28)
-    "\xfe\x04\x08\x1a\x27\x2b\x1e\x18\x1a\xfc\x1a\x29\x02\x16\x29\x18\x1d\x1e\x23\x1c\x08\x1a\x27\x2b\x1e\x18\x1a\x28\xb5\x08\xc9\x8c\x4a\xed\x2f\xd6\x8e",
-    // "Apple Root CA" / M(Rot) / S(157) / L(13)
-    "\xde\x0d\x0d\x09\x02\xbd\xef\x0c\x0c\x11\xbd\xe0\xde\x9d\x8e\xab",
-    // "SHA1_Final" / M(Xor4) / S(72) / L(10)
-    "\xd3\xc8\xc1\xb1\xdf\xc6\xe9\xee\xe1\xec\x80\x2c\xc0\x08\x30\xed",
-    // "c2i_ASN1_INTEGER" / M(Rot) / S(51) / L(16)
-    "\x96\x65\x9c\x92\x74\x86\x81\x64\x92\x7c\x81\x87\x78\x7a\x78\x85\x33",
-    // "globfree" / M(Xor4) / S(191) / L(8)
-    "\x97\x9c\x9f\x92\x96\x82\x95\x95\xf0\x79\x18\x9f\xb9\x0f\x7d\x6e",
-    // "/System/Library/Frameworks/Security.framework/Security" / M(Rot) / S(115) / L(54)
-    "\xa2\xc6\xec\xe6\xe7\xd8\xe0\xa2\xbf\xdc\xd5\xe5\xd4\xe5\xec\xa2\xb9\xe5\xd4\xe0\xd8\xea\xe2\xe5\xde\xe6\xa2\xc6\xd8\xd6\xe8\xe5\xdc\xe7\xec\xa1\xd9\xe5\xd4\xe0\xd8\xea\xe2\xe5\xde\xa2\xc6\xd8\xd6\xe8\xe5\xdc\xe7\xec\x73",
-    // "SecCertificateCopyData" / M(Xor2) / S(169) / L(22)
-    "\xed\xdb\xdd\xfd\xdb\xcc\xca\xd7\xd8\xd7\xdd\xdf\xca\xdb\xfd\xd1\xce\xc7\xfa\xdf\xca\xdf\xbe",
-    // "CFArrayGetCount" / M(Xor3) / S(237) / L(15)
-    "\xbe\xbb\xbc\x8f\x8f\x9c\x84\xba\x98\x89\xbe\x92\x88\x93\x89\xfd",
-    // "" / M(None) / S(0) / L(0)
-    "\x49\x84\x72\xba\x79\xb9\x82\x11\xfe\x16\x8c\x5d\x2c\x34\x96\x7d\x3d\x0b\xc3\x6c\xb7\x83\x8e\xe2\xa4\xcf\x71\xa0\x44\xae\x60\x4e",
-    // "" / M(None) / S(0) / L(0)
-    "\x4e\xbb\x65\xcb\xc9\x25\x7c\x17\xf1\x19\x83\x23\xca\x9b\x46\xcd\xa6\x81\x89\x6f\xf3\xd9\x97\x0b\xf2\x40\x34\xe3\x9d\x86\xef\x82",
-    // "CFEqual" / M(Xor1) / S(103) / L(7)
-    "\x24\x21\x22\x16\x12\x06\x0b\x67\x9f\xa4\xf5\xaa\x24\x4d\x8c\x79",
-    // "%02x" / M(Xor1) / S(146) / L(4)
-    "\xb7\xa2\xa0\xea\x92\x85\x0c\x22\x14\x55\xe8\x31\x8b\x29\x75\xc1",
-    // "CC_SHA1" / M(Xor2) / S(119) / L(7)
-    "\x24\x24\x38\x34\x2f\x26\x56\x67\x92\x9b\x67\x2a\xc4\x06\xe3\xc9",
-    // "CC_SHA1_Update" / M(Xor2) / S(129) / L(14)
-    "\xd2\xd2\xce\xc2\xd9\xd0\xa0\xce\xc4\xe1\xf5\xf0\xe5\xf4\x91\x98",
-    // "OpenSSL_add_all_digests" / M(Xor3) / S(30) / L(23)
-    "\x71\x4e\x5b\x50\x6d\x6d\x72\x61\x5f\x5a\x5a\x61\x5f\x52\x52\x61\x5a\x57\x59\x5b\x4d\x4a\x4d\x3e\x1e\x1d\x4a\x7f\xb0\x51\xb6\x17",
-    // "/System/Library/Frameworks/Security.framework/Security" / M(Xor3) / S(243) / L(54)
-    "\x05\x79\x53\x59\x5e\x4f\x47\x05\x66\x43\x48\x58\x4b\x58\x53\x05\x6c\x58\x4b\x47\x4f\x5d\x45\x58\x41\x59\x05\x79\x4f\x49\x5f\x58\x43\x5e\x53\x04\x4c\x58\x4b\x47\x4f\x5d\x45\x58\x41\x05\x79\x4f\x49\x5f\x58\x43\x5e\x53\x2a",
-    // "" / M(None) / S(0) / L(0)
-    "\xab\x9c\x29\x7a\x9d\x14\x08\x2f\xf3\x12\x58\xe9\xd8\xaa\xa6\x04\x72\x59\xc6\xa1\x67\x11\x82\x94\x04\xe7\xe3\xb2\xa4\xb2\xb2\x68",
-    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor2) / S(27) / L(57)
-    "\x76\x0a\x20\x2a\x2d\x3c\x34\x76\x15\x30\x3b\x2b\x38\x2b\x20\x76\x12\x3c\x20\x3a\x31\x38\x30\x37\x2a\x76\x0a\x20\x2a\x2d\x3c\x34\x0b\x36\x36\x2d\x1a\x3c\x2b\x2d\x30\x3f\x30\x3a\x38\x2d\x3c\x2a\x77\x32\x3c\x20\x3a\x31\x38\x30\x37\x59\xf0\x9a\x48\x4d\xf1\xef\xf0\xa4",
-    // "IOIteratorNext" / M(Rot) / S(145) / L(14)
-    "\xda\xe0\xda\x05\xf6\x03\xf2\x05\x00\x03\xdf\xf6\x09\x05\x91\x5a",
-    // "CFURLCreateFromFileSystemRepresentation" / M(Xor3) / S(107) / L(39)
-    "\xd8\xdd\xce\xc9\xd7\xd8\xe9\xfe\xfa\xef\xfe\xdd\xe9\xf4\xf6\xdd\xf2\xf7\xfe\xc8\xe2\xe8\xef\xfe\xf6\xc9\xfe\xeb\xe9\xfe\xe8\xfe\xf5\xef\xfa\xef\xf2\xf4\xf5\x9b\x06\xca\x2b\x70\x3a\x89\x24\x4b",
-    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Rot) / S(240) / L(40)
-    "\x26\x21\x21\x35\x25\x32\x26\x26\x22\x33\x25\x29\x23\x31\x20\x28\x36\x36\x25\x28\x34\x21\x24\x31\x35\x22\x22\x24\x25\x22\x34\x21\x29\x28\x34\x36\x26\x33\x26\x20\xf0\x68\x74\xd7\x15\x8e\x74\x8c\xa4",
-    // "objc_getClass" / M(Xor4) / S(5) / L(13)
-    "\x3f\x32\x3a\x33\x0f\x37\x35\x24\x13\x3c\x31\x23\x23\x50\x0e\x65",
-    // "dlsym" / M(Rot) / S(180) / L(5)
-    "\x18\x20\x27\x2d\x21\xb4\xf6\xbb\x6e\x36\xde\x24\x3d\xc7\xc2\x32",
-    // "" / M(None) / S(0) / L(0)
-    "\x6c\xba\x09\xce\xa1\xa2\xa6\xd0\xd7\x3f\xf4\x61\xcf\xb1\xe6\xf8\x12\xb7\x91\x1c\xcb\xfe\x53\xa0\x70\x18\xd3\x28\x76\xcc\x10\x63",
-    // "Apple Root CA" / M(Xor1) / S(153) / L(13)
-    "\xd8\xe9\xe9\xf5\xfc\xb9\xcb\xf6\xf6\xed\xb9\xda\xd8\x99\xc6\x35",
-    // "Contents/_MASReceipt" / M(Xor2) / S(154) / L(20)
-    "\xcc\xe0\xe1\xfb\xea\xe1\xfb\xfc\xa0\xd0\xc2\xce\xdc\xdd\xea\xec\xea\xe6\xff\xfb\x8f",
-    // "SHA1_Init" / M(Xor2) / S(218) / L(9)
-    "\x99\x82\x8b\xfb\x95\x83\xa4\xa3\xbe\xca\xd7\xcc\x54\x89\x5b\x1a",
-    // "CFDictionaryGetValue" / M(Rot) / S(11) / L(20)
-    "\x4e\x51\x4f\x74\x6e\x7f\x74\x7a\x79\x6c\x7d\x84\x52\x70\x7f\x61\x6c\x77\x80\x70\x0b",
-    // "ASN1_INTEGER_free" / M(Rot) / S(174) / L(17)
-    "\xef\x01\xfc\xdf\x0d\xf7\xfc\x02\xf3\xf5\xf3\x00\x0d\x14\x20\x13\x13\xae",
-    // "kCFBundleIdentifierKey" / M(Xor4) / S(166) / L(22)
-    "\x81\xa9\xac\xa8\x9f\x84\x8e\x86\x8f\xa3\x8e\x8f\x84\x9e\x83\x8c\x83\x8f\x98\xa1\x8f\x93\xea",
-    // "" / M(None) / S(0) / L(0)
-    "\x2a\x4d\x10\xce\xfd\x1d\x48\xb0\xec\x52\xc2\x5a\x06\xe3\x9c\xbd\x3b\x05\xde\x6a\x1a\xd9\x53\x5a\xa3\xa7\x20\xfb\xaa\x64\xe6\x26",
-    // "X509_free" / M(Rot) / S(131) / L(9)
-    "\xdb\xb8\xb3\xbc\xe2\xe9\xf5\xe8\xe8\x83\x77\xaa\x97\xc5\x3e\x65",
-    // "glob_b" / M(Xor3) / S(241) / L(6)
-    "\x66\x6d\x6e\x63\x5e\x63\x01\x9d\xe4\x69\xcd\x3a\xa3\x92\xdf\x0a",
-    // "ASN1_OBJECT_free" / M(Xor3) / S(229) / L(16)
-    "\xb7\xa5\xb8\xc7\xa9\xb9\xb4\xbc\xb3\xb5\xa2\xa9\x90\x84\x93\x93\xf6",
-    // "CFReadStreamOpen" / M(Xor3) / S(180) / L(16)
-    "\x86\x83\x97\xa0\xa4\xa1\x96\xb1\xb7\xa0\xa4\xa8\x8a\xb5\xa0\xab\xc5",
-    // "" / M(None) / S(0) / L(0)
-    "\x33\xa3\x06\x62\xd9\x5e\x27\x42\x92\x4a\xbd\xc4\x91\xfb\x1e\xdc\xc5\xd0\x85\xab\x24\x27\x76\x39\x65\x44\xca\xa5\xac\x9a\xfa\x73",
-    // "dlsym" / M(Xor2) / S(124) / L(5)
-    "\x08\x00\x1f\x15\x01\x6c\xf3\x78\x49\xec\xcc\x7c\xb9\x2b\x6e\x2b",
-    // "kCFTypeArrayCallBacks" / M(Xor1) / S(145) / L(21)
-    "\xfa\xd2\xd7\xc5\xe8\xe1\xf4\xd0\xe3\xe3\xf0\xe8\xd2\xf0\xfd\xfd\xd3\xf0\xf2\xfa\xe2\x91",
-    // "" / M(None) / S(0) / L(0)
-    "\x78\xc9\x01\xe5\xae\x75\xe2\x08\x02\x61\x4f\x05\xdc\xe4\x7d\x57\xc0\x10\x82\x22\xa2\x66\xe8\x61\xfe\xd3\x8a\x76\x8c\x55\x0a\x1e",
-    // "CFRelease" / M(Xor2) / S(15) / L(9)
-    "\x5c\x59\x4d\x7a\x73\x7a\x7e\x6c\x7a\x1f\xb3\x6d\xa0\xb2\xcb\xd7",
-    // "EVP_get_digestbyname" / M(Xor2) / S(180) / L(20)
-    "\xe4\xf7\xf1\xfe\xc6\xc4\xd5\xfe\xc5\xc8\xc6\xc4\xd2\xd5\xc3\xd8\xcf\xc0\xcc\xc4\xa1",
-    // "CFRelease" / M(Xor3) / S(9) / L(9)
-    "\x5a\x5f\x4b\x7c\x75\x7c\x78\x6a\x7c\x19\x1f\x9f\x9d\x0a\xf6\xd6",
-    // "/usr/lib/libobjc.dylib" / M(Xor1) / S(54) / L(22)
-    "\x19\x43\x45\x44\x19\x5a\x5f\x54\x19\x5a\x5f\x54\x59\x54\x5c\x55\x18\x52\x4f\x5a\x5f\x54\x36",
-    // "CC_SHA1_Final" / M(Rot) / S(188) / L(13)
-    "\xff\xff\x1b\x0f\x04\xfd\xed\x1b\x02\x25\x2a\x1d\x28\xbc\x42\xd8",
-    // "" / M(None) / S(0) / L(0)
-    "\x1d\x8c\x76\x42\x44\x62\x55\xba\xc8\x6d\x79\x40\xe4\x8d\xa1\x1a\x1a\x6e\xa7\xe6\xe7\xf0\x61\x60\xa1\x2b\x95\xd2\xa2\x4f\xdf\xbe",
-    // "RTLD_MAIN_ONLY" / M(Xor2) / S(224) / L(14)
-    "\xa2\xa4\xbc\xb4\xaf\xbd\xb1\xb9\xbe\xaf\xbf\xbe\xbc\xa9\xf0\xa8",
-    // "" / M(None) / S(0) / L(0)
-    "\xf2\xea\x45\xf9\x1b\xe2\x88\x80\xe3\x29\x67\x35\xbc\xea\xd5\x7f\x23\x42\x45\xc0\x56\x9f\xe1\xfd\x4f\xa6\xb5\xb0\x65\xae\x83\x40",
-    // "" / M(None) / S(0) / L(0)
-    "\x9e\x3e\xb8\x80\x3d\xbf\xc8\xee\x1a\xa0\xd9\xa5\x0b\x68\x16\x56\x84\x84\xd8\xf8\x60\x9d\x84\xc5\x33\x76\x80\x69\x27\xe6\x17\x51",
-    // "" / M(None) / S(0) / L(0)
-    "\xa8\x15\x38\x56\x29\xd0\xf2\x13\x99\x27\x78\xa0\x57\x0c\x3d\x3f\xb1\x2f\x36\x4d\xbc\x98\x73\x2c\x6c\xc2\xe8\xa7\xe6\x77\x89\xca",
-    // "c2i_ASN1_INTEGER" / M(Xor4) / S(179) / L(16)
-    "\x80\xd1\x8a\xbc\xa2\xb0\xad\xd2\xbc\xaa\xad\xb7\xa6\xa4\xa6\xb1\xe3",
-    // "" / M(None) / S(0) / L(0)
-    "\x67\xc1\xd7\x11\x35\x74\x69\x13\x30\x8a\xff\x5b\x0e\x25\x8a\xec\x10\x53\xdb\xeb\x83\x29\x7f\x1e\xc3\x4b\x0f\x99\xbb\x99\x15\xd5",
-    // "receipt" / M(Xor4) / S(244) / L(7)
-    "\x32\x25\x23\x25\x29\x30\x34\x40\x92\x29\xc7\x76\x03\x32\x2a\x8e",
-    // "CFURLCreateFromFileSystemRepresentation" / M(Xor4) / S(224) / L(39)
-    "\x43\x46\x55\x52\x4c\x43\x72\x65\x61\x74\x65\x46\x72\x6f\x6d\x46\x69\x6c\x65\x53\x79\x73\x74\x65\x6d\x52\x65\x70\x72\x65\x73\x65\x6e\x74\x61\x74\x69\x6f\x6e\x00\x0b\xc2\x03\xf9\x21\xaa\xb9\xc5",
-    // "objc_msgSend" / M(Xor1) / S(220) / L(12)
-    "\xb3\xbe\xb6\xbf\x83\xb1\xaf\xbb\x8f\xb9\xb2\xb8\xdc\x89\x42\x8d",
-    // "CC_SHA1_Init" / M(Rot) / S(237) / L(12)
-    "\x30\x30\x4c\x40\x35\x2e\x1e\x4c\x36\x5b\x56\x61\xed\x49\x7e\xee",
+    // "CFDataCreateMutable" / M(Rot) / S(251) / L(19)
+    "\x3e\x41\x3f\x5c\x6f\x5c\x3e\x6d\x60\x5c\x6f\x60\x48\x70\x6f\x5c\x5d\x67\x60\xfb",
+    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor2) / S(127) / L(32)
+    "\x27\x27\x27\x27\x79\x73\x79\x13\x13\x79\x73\x79\x3a\x3a\x79\x0a\x79\x16\x16\x79\x64\x79\x33\x33\x79\x64\x79\x2d\x2d\x79\x04\x79\x5e",
+    // "SecCertificateCopyData" / M(Xor3) / S(92) / L(22)
+    "\x20\x16\x10\x30\x16\x01\x07\x1a\x15\x1a\x10\x12\x07\x16\x30\x1c\x03\x0a\x37\x12\x07\x12\x73",
+    // "Apple Root CA" / M(Rot) / S(103) / L(13)
+    "\xa8\xd7\xd7\xd3\xcc\x87\xb9\xd6\xd6\xdb\x87\xaa\xa8\x67\x96\x5e",
+    // "kSecMatchSearchList" / M(Xor2) / S(204) / L(19)
+    "\xb3\x8b\xbd\xbb\x95\xb9\xac\xbb\xb0\x8b\xbd\xb9\xaa\xbb\xb0\x94\xb1\xab\xac\xd8",
+    // "sk_free" / M(Xor3) / S(66) / L(7)
+    "\x21\x39\x0d\x34\x20\x37\x37\x52\xd1\x54\x1f\x6a\xbe\x7f\xb5\x3a",
+    // "PKCS7_verify" / M(Xor3) / S(41) / L(12)
+    "\x69\x72\x7a\x6a\x0e\x66\x4f\x5c\x4b\x50\x5f\x40\x39\x01\x91\xee",
+    // "" / M(None) / S(0) / L(0)
+    "\xee\x6f\xd0\xe3\xa9\x6d\x4f\x09\x3e\xf7\x71\x9e\xcf\x28\x6d\xbb\x33\xd5\x7c\xe6\x45\xee\x01\xad\xd3\xa2\x39\x04\xb0\x43\xcc\x70",
+    // "" / M(None) / S(0) / L(0)
+    "\x61\xbe\xd5\xa0\xe7\x72\xa0\xde\xdf\x9d\xcb\xce\x91\x15\xd2\xc6\x5f\xdc\x0e\x5a\x75\xab\x34\x6f\x54\xe8\xef\x62\x70\x9e\x4b\x78",
+    // "" / M(None) / S(0) / L(0)
+    "\xc2\x1a\x40\x98\x22\xf9\xbe\x63\x65\x4b\x79\x46\xb8\x61\x07\x35\xd0\x38\x39\x50\x62\xae\x6b\x25\xd9\x91\x97\x6a\xa1\xb4\xd5\xa4",
+    // "" / M(None) / S(0) / L(0)
+    "\xdb\x6e\xb6\xdd\xad\x03\x46\xd1\xfe\x4f\x43\x97\xe9\x98\x13\x9a\x91\x27\x1c\x45\xca\x96\xeb\x1b\x27\xa2\x47\x6c\xeb\x3b\x27\x54",
+    // "CFBundleCopyBundleURL" / M(Xor4) / S(0) / L(21)
+    "\x43\x46\x42\x75\x6e\x64\x6c\x65\x43\x6f\x70\x79\x42\x75\x6e\x64\x6c\x65\x55\x52\x4c\x00",
+    // "" / M(None) / S(0) / L(0)
+    "\xfd\xfe\xec\x7b\x41\x14\xbe\x8f\x4e\x64\x19\x7c\x16\x11\x02\x2c\x9a\x44\x2e\x8a\x95\xbc\x74\xdc\x54\x4b\xc6\x7f\x89\x8f\x2e\xd8",
+    // "" / M(None) / S(0) / L(0)
+    "\xa0\x95\xa4\x19\x26\x2c\x8e\x46\x73\x32\x70\xf8\x62\xd5\x8d\x1e\xa5\xef\x55\x8f\xfe\xe0\x62\x40\x06\x9d\x7c\x36\x99\x1d\xb5\x65",
+    // "CFDateFormatterCreate" / M(Xor2) / S(4) / L(21)
+    "\x51\x54\x56\x73\x66\x77\x54\x7d\x60\x7f\x73\x66\x66\x77\x60\x51\x60\x77\x73\x66\x77\x12",
+    // "c2i_ASN1_INTEGER" / M(Xor1) / S(162) / L(16)
+    "\xc1\x90\xcb\xfd\xe3\xf1\xec\x93\xfd\xeb\xec\xf6\xe7\xe5\xe7\xf0\xa2",
+    // "" / M(None) / S(0) / L(0)
+    "\xd1\x9b\xaa\xf1\xc7\x1f\x79\x26\x1f\x41\x84\x7a\xdd\x00\xe2\xbe\xf0\xfc\x03\xa9\x84\xd8\x8b\xaa\x41\xb0\xd8\xd6\x3a\xe1\x12\x67",
+    // "exit" / M(Xor1) / S(44) / L(4)
+    "\x49\x54\x45\x58\x2c\x60\xd4\x82\x5a\x0b\x0c\x4f\x69\x07\x37\x9c",
+    // "sk_free" / M(Xor3) / S(227) / L(7)
+    "\x80\x98\xac\x95\x81\x96\x96\xf3\x0d\xd9\xe9\x79\xb3\x98\x1e\xed",
+    // "" / M(None) / S(0) / L(0)
+    "\x8c\x51\xbe\x17\x98\x9d\x79\xb3\x87\xa5\xc7\x53\xd5\x80\x34\x5d\xdd\x6d\x86\x01\x67\x29\xb9\xad\xc3\xa0\x2f\x1e\x47\x8d\xb6\xa6",
+    // "kSecMatchLimit" / M(Xor1) / S(209) / L(14)
+    "\xba\x82\xb4\xb2\x9c\xb0\xa5\xb2\xb9\x9d\xb8\xbc\xb8\xa5\xd1\x07",
+    // "ASN1_INTEGER_get" / M(Rot) / S(131) / L(16)
+    "\xc4\xd6\xd1\xb4\xe2\xcc\xd1\xd7\xc8\xca\xc8\xd5\xe2\xea\xe8\xf7\x83",
+    // "IORegistryEntryGetParentEntry" / M(Xor4) / S(75) / L(29)
+    "\x6b\x6d\x70\x47\x45\x4b\x51\x56\x50\x5b\x67\x4c\x56\x50\x5b\x65\x47\x56\x72\x43\x50\x47\x4c\x56\x67\x4c\x56\x50\x5b\x22\x96\x92\xb7\x17\x1e\x44\xa6\x39",
+    // "CFDateCompare" / M(Xor3) / S(156) / L(13)
+    "\xef\xea\xe8\xcd\xd8\xc9\xef\xc3\xc1\xdc\xcd\xde\xc9\xac\xc5\x89",
+    // "alloc" / M(Xor3) / S(148) / L(5)
+    "\xc5\xc8\xc8\xcb\xc7\xa4\xda\xf7\xf4\xd8\x67\x41\x60\x93\x57\xda",
+    // "SHA1" / M(Xor3) / S(54) / L(4)
+    "\x15\x0e\x07\x77\x46\x11\xb3\x55\x66\xe0\x02\x5c\xa7\x72\x6f\x63",
+    // "SecKeychainOpen" / M(Xor4) / S(203) / L(15)
+    "\xe3\xd5\xd3\xfb\xd5\xc9\xd3\xd8\xd1\xd9\xde\xff\xc0\xd5\xde\xb0",
+    // "CFAbsoluteTimeGetCurrent" / M(Xor1) / S(52) / L(24)
+    "\x77\x72\x75\x56\x47\x5b\x58\x41\x40\x51\x60\x5d\x59\x51\x73\x51\x40\x77\x41\x46\x46\x51\x5a\x40\x34\x42\xf9\x14\x1d\x47\xa8\xbe\x0b",
+    // "setDelegate:" / M(Xor2) / S(41) / L(12)
+    "\x4a\x5c\x4d\x7d\x5c\x55\x5c\x5e\x58\x4d\x5c\x03\x39\xc8\x60\x83",
+    // "NSApplicationMain" / M(Xor4) / S(205) / L(17)
+    "\x24\x39\x2b\x1a\x1a\x06\x03\x09\x0b\x1e\x03\x05\x04\x27\x0b\x03\x04\x6a",
+    // "kSecClass" / M(Xor4) / S(247) / L(9)
+    "\x1b\x23\x15\x13\x33\x1c\x11\x03\x03\x70\x8b\xc1\x9a\x7b\x1a\x55",
+    // "EVP_DigestInit" / M(Xor3) / S(15) / L(14)
+    "\x5a\x49\x4f\x40\x5b\x76\x78\x7a\x6c\x6b\x56\x71\x76\x6b\x1f\x1c",
+    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor1) / S(133) / L(43)
+    "\xc6\xc3\xd0\xd7\xc9\xc6\xf7\xe0\xe4\xf1\xe0\xd2\xec\xf1\xed\xc3\xec\xe9\xe0\xd6\xfc\xf6\xf1\xe0\xe8\xd5\xe4\xf1\xed\xd7\xe0\xe9\xe4\xf1\xec\xf3\xe0\xd1\xea\xc7\xe4\xf6\xe0\x85\xdf\x25\xca\xf1\x1a\x11\x37\xbf",
+    // "objc_msgSend" / M(Xor2) / S(38) / L(12)
+    "\x59\x54\x5c\x55\x69\x5b\x45\x51\x65\x53\x58\x52\x36\x4d\x2f\xbd",
+    // "SHA1_Update" / M(Rot) / S(138) / L(11)
+    "\xdd\xd2\xcb\xbb\xe9\xdf\xfa\xee\xeb\xfe\xef\x8a\x5d\xba\x9f\x89",
+    // "CFDateFormatterSetProperty" / M(Xor4) / S(217) / L(26)
+    "\xe8\xed\xef\xca\xdf\xce\xed\xc4\xd9\xc6\xca\xdf\xdf\xce\xd9\xf8\xce\xdf\xfb\xd9\xc4\xdb\xce\xd9\xdf\xd2\xab\x35\xe2\xcf\x77\x36\x90\x75\x08",
+    // "" / M(None) / S(0) / L(0)
+    "\xa9\xc3\x1b\xd7\x23\x35\x24\x14\x12\x17\xe1\x0a\x3b\xe1\x23\x5f\xba\xea\xeb\xdc\x13\x27\x32\xcf\x4a\x9d\x39\x34\x4c\xf4\xa1\x16",
+    // "%02X:" / M(Rot) / S(126) / L(5)
+    "\xa3\xae\xb0\xd6\xb8\x7e\x10\x45\x46\x3b\x24\xa8\x7b\xe5\x21\x59",
+    // "/System/Library/Keychains/SystemRootCertificates.keychain" / M(Xor3) / S(176) / L(57)
+    "\xdd\xa1\x8b\x81\x86\x97\x9f\xdd\xbe\x9b\x90\x80\x93\x80\x8b\xdd\xb9\x97\x8b\x91\x9a\x93\x9b\x9c\x81\xdd\xa1\x8b\x81\x86\x97\x9f\xa0\x9d\x9d\x86\xb1\x97\x80\x86\x9b\x94\x9b\x91\x93\x86\x97\x81\xdc\x99\x97\x8b\x91\x9a\x93\x9b\x9c\xf2\xef\xd2\xbe\x61\x88\xea\x61\x27",
+    // "SecKeychainSearchCreateFromAttributes" / M(Xor1) / S(162) / L(37)
+    "\xf1\xc7\xc1\xe9\xc7\xdb\xc1\xca\xc3\xcb\xcc\xf1\xc7\xc3\xd0\xc1\xca\xe1\xd0\xc7\xc3\xd6\xc7\xe4\xd0\xcd\xcf\xe3\xd6\xd6\xd0\xcb\xc0\xd7\xd6\xc7\xd1\xa2",
+    // "ASN1_OBJECT_free" / M(Xor3) / S(8) / L(16)
+    "\x58\x4a\x57\x28\x46\x56\x5b\x53\x5c\x5a\x4d\x46\x7f\x6b\x7c\x7c\x19",
+    // "IOIteratorNext" / M(Xor3) / S(177) / L(14)
+    "\x88\x8e\x88\xb5\xa4\xb3\xa0\xb5\xae\xb3\x8f\xa4\xb9\xb5\xc1\xae",
+    // "setjmp" / M(Xor1) / S(241) / L(6)
+    "\x82\x94\x85\x9b\x9c\x81\xf1\x33\x50\x6f\x69\x0a\x45\xbc\xab\x28",
+    // "" / M(None) / S(0) / L(0)
+    "\xb2\x7c\x65\x46\x72\xb8\x8f\x68\x47\x8c\xc3\x45\xf0\x0d\x11\x4e\x59\xe1\xd7\x0c\x7a\x00\xa7\x33\x87\xef\x26\x70\x9a\x26\xf1\x05",
+    // "OBJ_txt2obj" / M(Xor4) / S(33) / L(11)
+    "\x5f\x52\x5a\x4f\x64\x68\x64\x22\x7f\x72\x7a\x10\x07\x25\xa5\x7c",
+    // "" / M(None) / S(0) / L(0)
+    "\x2a\xc3\x9d\x4c\x4a\xd7\xaa\x6b\xc6\x66\x9f\x09\x5b\x6f\xe4\x0e\x17\xcb\x06\x84\x74\x8f\x0b\xe6\xaa\xac\xe1\x72\xdf\x91\xf8\xbd",
+    // "CFArrayGetCount" / M(Xor3) / S(109) / L(15)
+    "\x3e\x3b\x3c\x0f\x0f\x1c\x04\x3a\x18\x09\x3e\x12\x08\x13\x09\x7d",
+    // "globfree" / M(Xor2) / S(141) / L(8)
+    "\xfa\xf1\xf2\xff\xfb\xef\xf8\xf8\x9d\x45\xd4\x0b\x20\x71\xe8\x82",
+    // "%02X" / M(Xor4) / S(120) / L(4)
+    "\xa5\xb0\xb2\xd8\x80\x33\x88\x4c\x6a\x68\x83\x44\xdc\x33\x0c\x73",
+    // "X509_free" / M(Xor3) / S(120) / L(9)
+    "\xd0\xbd\xb8\xb1\xd7\xee\xfa\xed\xed\x88\x62\xc6\xc2\xff\xf6\x16",
+    // "CFDataGetLength" / M(Xor1) / S(133) / L(15)
+    "\xc6\xc3\xc1\xe4\xf1\xe4\xc2\xe0\xf1\xc9\xe0\xeb\xe2\xf1\xed\x85",
+    // "strlen" / M(Rot) / S(106) / L(6)
+    "\xdd\xde\xdc\xd6\xcf\xd8\x6a\x83\xb2\xa5\x94\x3a\xab\x44\xb9\x3c",
+    // "" / M(None) / S(0) / L(0)
+    "\x3f\xe6\x39\x15\x20\x6c\x93\xb0\xf8\xad\xbf\x82\x95\x61\x8b\x3a\xaf\x5d\x74\xb6\x61\x2b\x8e\xce\x33\x74\xe1\xff\xb1\xb3\x8e\x04",
+    // "BIO_s_mem" / M(Xor4) / S(82) / L(9)
+    "\x62\x69\x6f\x7f\x53\x7f\x4d\x45\x4d\x20\xb0\x1f\x7c\x56\xf2\xc1",
+    // "1.2.840.113635.100.6.11.1" / M(Rot) / S(235) / L(25)
+    "\x1c\x19\x1d\x19\x23\x1f\x1b\x19\x1c\x1c\x1e\x21\x1e\x20\x19\x1c\x1b\x1b\x19\x21\x19\x1c\x1c\x19\x1c\xeb\x8e\x42\x16\x3b\x8a\x1c\x9a\xd3",
+    // "X509_get_ext_by_OBJ" / M(Xor3) / S(228) / L(19)
+    "\xa0\xcd\xc8\xc1\xa7\x9f\x9d\x8c\xa7\x9d\x80\x8c\xa7\x9a\x81\xa7\xb7\xba\xb2\xf8",
+    // "IOServiceGetMatchingServices" / M(Xor1) / S(164) / L(28)
+    "\xed\xeb\xf7\xc1\xd6\xd2\xcd\xc7\xc1\xe3\xc1\xd0\xe9\xc5\xd0\xc7\xcc\xcd\xca\xc3\xf7\xc1\xd6\xd2\xcd\xc7\xc1\xd7\xa4\x3d\xf3\x29\x57\x06\x91\x7f\x13",
+    // "CFDictionaryAddValue" / M(Xor3) / S(0) / L(20)
+    "\x56\x53\x51\x7c\x76\x61\x7c\x7a\x7b\x74\x67\x6c\x54\x71\x71\x43\x74\x79\x60\x70\x15",
+    // "" / M(None) / S(0) / L(0)
+    "\xaf\x4c\x44\x69\xd5\xd5\x56\xea\xf3\x28\xf4\x69\x00\x9f\xd3\xed\x38\xaa\xb4\x71\xd0\x76\x22\xe9\x53\x19\xfe\x54\xb1\x09\x30\xbf",
+    // "objc_msgSend" / M(Xor1) / S(242) / L(12)
+    "\x9d\x90\x98\x91\xad\x9f\x81\x95\xa1\x97\x9c\x96\xf2\xa0\x16\x33",
+    // "." / M(Xor2) / S(2) / L(1)
+    "\x3c\x12\xd3\x7a\x89\x34\xc4\xe6\x3c\x79\x9f\xb0\xb0\x39\x3e\x09",
+    // "SHA1_Init" / M(Xor2) / S(129) / L(9)
+    "\xc2\xd9\xd0\xa0\xce\xd8\xff\xf8\xe5\x91\x67\x48\x40\x2d\xb1\x75",
+    // "%02X" / M(Rot) / S(244) / L(4)
+    "\x19\x24\x26\x4c\xf4\x43\x6f\x90\x4a\x8b\x49\x65\x75\x64\x8c\x18",
+    // "kSecMatchLimitAll" / M(Xor4) / S(192) / L(17)
+    "\xeb\xd3\xe5\xe3\xcd\xe1\xf4\xe3\xe8\xcc\xe9\xed\xe9\xf4\xc1\xec\xec\x80",
+    // "SecCertificateCopyData" / M(Rot) / S(211) / L(22)
+    "\x26\x38\x36\x16\x38\x45\x47\x3c\x39\x3c\x36\x34\x47\x38\x16\x42\x43\x4c\x17\x34\x47\x34\xd3",
+    // "" / M(None) / S(0) / L(0)
+    "\x70\xd4\x6c\x0a\xfa\xda\xfc\xda\x1d\xfc\x94\xce\xf6\x87\xc7\xdf\x2d\xe3\x4f\xe5\xa8\xbf\xbd\xcd\x70\xc7\xf3\x2c\x3c\x6b\x94\x90",
+    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Xor1) / S(50) / L(59)
+    "\x04\x03\x08\x03\x57\x08\x07\x50\x08\x04\x04\x08\x00\x51\x08\x07\x0b\x08\x01\x53\x08\x02\x0a\x08\x54\x54\x08\x07\x0a\x08\x56\x03\x08\x06\x53\x08\x57\x00\x08\x00\x06\x08\x07\x00\x08\x56\x03\x08\x0b\x0a\x08\x56\x54\x08\x04\x51\x08\x04\x02\x32\x8b\xfb\x3e\x06\x3a\xa2\xf0\x1e",
+    // "" / M(None) / S(0) / L(0)
+    "\x30\x67\x07\xb7\xd5\x54\x87\xff\x61\x5e\x3d\xd9\x07\x92\x56\x87\x07\xa8\xe4\x5f\x54\x93\xf0\xcf\x58\x8f\xca\xea\x0b\x84\x3d\x0b",
+    // "sha1" / M(Xor1) / S(250) / L(4)
+    "\x89\x92\x9b\xcb\xfa\x7f\x37\xd7\xa8\xe8\xd4\xc0\x20\xdc\x12\x74",
+    // "BIO_new" / M(Xor4) / S(96) / L(7)
+    "\x42\x49\x4f\x5f\x6e\x65\x77\x00\xf2\x27\xf0\x58\x1d\x2c\x37\x51",
+    // "" / M(None) / S(0) / L(0)
+    "\x33\xb2\x0b\x7a\x78\x41\x72\x4b\xd7\xc6\x20\x90\x83\x42\x0f\x04\x69\x4d\xb6\xa8\xb7\x04\x68\x80\x19\xb5\x8c\x97\xbd\x91\x18\xa3",
+    // "CFDateFormatterSetProperty" / M(Rot) / S(248) / L(26)
+    "\x3b\x3e\x3c\x59\x6c\x5d\x3e\x67\x6a\x65\x59\x6c\x6c\x5d\x6a\x4b\x5d\x6c\x48\x6a\x67\x68\x5d\x6a\x6c\x71\xf8\x85\xc0\xee\x13\xf0\xfc\x8b\x58",
+    // "CFDataCreate" / M(Xor4) / S(178) / L(12)
+    "\x63\x66\x64\x41\x54\x41\x63\x52\x45\x41\x54\x45\x20\x4b\xd1\x2d",
+    // "%02X:" / M(Xor3) / S(139) / L(5)
+    "\xbe\xab\xa9\xc3\xa1\x9b\x96\x8d\x39\x18\xea\xbf\x18\x72\x6d\xea",
+    // "X509_get_ext_by_OBJ" / M(Rot) / S(50) / L(19)
+    "\x8a\x67\x62\x6b\x91\x99\x97\xa6\x91\x97\xaa\xa6\x91\x94\xab\x91\x81\x74\x7c\x32",
+    // "CFArrayAppendValue" / M(Xor4) / S(142) / L(18)
+    "\xc9\xcc\xcb\xf8\xf8\xeb\xf3\xcb\xfa\xfa\xef\xe4\xee\xdc\xeb\xe6\xff\xef\x8a",
+    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Rot) / S(39) / L(48)
+    "\x56\x7a\xa0\x9a\x9b\x8c\x94\x56\x73\x90\x89\x99\x88\x99\xa0\x56\x6d\x99\x88\x94\x8c\x9e\x96\x99\x92\x9a\x56\x70\x76\x72\x90\x9b\x55\x8d\x99\x88\x94\x8c\x9e\x96\x99\x92\x56\x70\x76\x72\x90\x9b\x27",
+    // "2.1.1" / M(Xor3) / S(150) / L(5)
+    "\x94\x88\x97\x88\x97\xa6\x45\x5a\x76\x9c\x29\x24\x0d\xf2\xe5\x61",
+    // "" / M(None) / S(0) / L(0)
+    "\x09\x12\xf0\xc7\x62\x07\xf9\x67\xf2\x8d\x70\xd7\xf0\x4e\x80\x55\x79\x74\xac\xe8\x31\x24\x55\xef\xcc\x12\xb8\x15\x15\xa8\x4d\x13",
+    // "CFDateCompare" / M(Rot) / S(128) / L(13)
+    "\xc3\xc6\xc4\xe1\xf4\xe5\xc3\xef\xed\xf0\xe1\xf2\xe5\x80\x9a\xfb",
+    // "d2i_PKCS7_bio" / M(Rot) / S(177) / L(13)
+    "\x15\xe3\x1a\x10\x01\xfc\xf4\x04\xe8\x10\x13\x1a\x20\xb1\xe3\x9f",
+    // "d2i_X509_bio" / M(Xor1) / S(22) / L(12)
+    "\x72\x24\x7f\x49\x4e\x23\x26\x2f\x49\x74\x7f\x79\x16\x26\x21\x0d",
+    // "" / M(None) / S(0) / L(0)
+    "\x53\xc2\x8b\xb8\x23\xaa\xd6\x85\x60\xcd\x1b\x2e\xd4\x4d\xfc\x20\xd6\x5a\x30\xed\xf7\xa7\x9f\xd4\x40\xc8\xeb\x6c\x1a\x6a\xbd\x7c",
+    // "CC_SHA1_Init" / M(Xor4) / S(240) / L(12)
+    "\x43\x43\x5f\x53\x48\x41\x31\x5f\x49\x6e\x69\x74\x00\x96\x3e\xcb",
+    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Xor3) / S(255) / L(66)
+    "\x6d\x11\x3b\x31\x36\x27\x2f\x6d\x0e\x2b\x20\x30\x23\x30\x3b\x6d\x04\x30\x23\x2f\x27\x35\x2d\x30\x29\x31\x6d\x01\x2d\x30\x27\x04\x2d\x37\x2c\x26\x23\x36\x2b\x2d\x2c\x6c\x24\x30\x23\x2f\x27\x35\x2d\x30\x29\x6d\x01\x2d\x30\x27\x04\x2d\x37\x2c\x26\x23\x36\x2b\x2d\x2c\x42",
+    // "" / M(None) / S(0) / L(0)
+    "\x9f\x67\xdb\x48\x90\x3f\x90\x55\x70\xff\x13\xd5\xb5\x74\xe7\x66\xbf\xce\x3a\x9e\x4b\x0b\x69\x93\x87\x06\xe9\x53\xd5\xda\x1e\xdc",
+    // "" / M(None) / S(0) / L(0)
+    "\x1f\xa5\xbc\x5e\x2b\x9d\x22\xa1\x41\x93\x0b\x41\x2e\xe3\x3a\x02\xa5\x8b\x5d\xde\x5f\x25\x0b\x05\xb7\x0f\x5d\x47\x6b\x32\x46\xf6",
+    // "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" / M(Xor3) / S(129) / L(66)
+    "\xeb\x97\xbd\xb7\xb0\xa1\xa9\xeb\x88\xad\xa6\xb6\xa5\xb6\xbd\xeb\x82\xb6\xa5\xa9\xa1\xb3\xab\xb6\xaf\xb7\xeb\x87\xab\xb6\xa1\x82\xab\xb1\xaa\xa0\xa5\xb0\xad\xab\xaa\xea\xa2\xb6\xa5\xa9\xa1\xb3\xab\xb6\xaf\xeb\x87\xab\xb6\xa1\x82\xab\xb1\xaa\xa0\xa5\xb0\xad\xab\xaa\xc4",
+    // "kCFTypeDictionaryValueCallBacks" / M(Xor2) / S(91) / L(31)
+    "\x10\x38\x3d\x2f\x02\x0b\x1e\x3f\x12\x18\x0f\x12\x14\x15\x1a\x09\x02\x2d\x1a\x17\x0e\x1e\x38\x1a\x17\x17\x39\x1a\x18\x10\x08\x7b",
+    // "" / M(None) / S(0) / L(0)
+    "\x86\xbe\xf0\x97\x2e\x5b\xb4\x07\x13\x40\x36\x25\x8b\x53\xcb\xdc\xf5\x89\x0a\x20\xc3\x64\x54\xdc\xe1\xe1\x43\x47\x5e\x03\x7b\xa8",
+    // "SKReceiptRefreshRequest" / M(Xor3) / S(104) / L(23)
+    "\xdb\xc3\xda\xed\xeb\xed\xe1\xf8\xfc\xda\xed\xee\xfa\xed\xfb\xe0\xda\xed\xf9\xfd\xed\xfb\xfc\x88\x89\x97\x33\xf4\xd1\x07\x9e\xd5",
+    // "" / M(None) / S(0) / L(0)
+    "\x86\x71\x0d\x66\x17\xc9\x1f\xfc\x84\x51\x06\x0f\xa0\x7c\x83\xea\xeb\x55\xc6\xfd\x0a\x1e\x30\x2b\x6f\x21\x89\x49\x50\x80\xe5\xa1",
+    // "" / M(None) / S(0) / L(0)
+    "\x9f\xfb\x0e\x8d\x37\xa0\x40\x5a\xfa\xdf\x66\x32\x04\xa4\x0b\x81\x11\xe3\x60\x88\x6a\xff\x3a\xcb\x79\x02\xc3\x0b\x4d\xfe\xc0\xb6",
+    // "" / M(None) / S(0) / L(0)
+    "\x2e\x13\x73\xe3\x03\x2e\x22\xca\x30\x71\x26\x1a\xa9\x45\xbb\x2c\x09\x14\x05\x95\xe3\x1b\x9c\xf9\x85\x1b\x7c\xb6\x72\xac\xd6\xc6",
+    // "kCFDateFormatterTimeZone" / M(Xor4) / S(66) / L(24)
+    "\xe9\xc1\xc4\xc6\xe3\xf6\xe7\xc4\xed\xf0\xef\xe3\xf6\xf6\xe7\xf0\xd6\xeb\xef\xe7\xd8\xed\xec\xe7\x82\x05\xf9\x42\xf7\x0e\x5d\x9f\xbe",
+    // "PKCS7_get0_signers" / M(Xor2) / S(127) / L(18)
+    "\x3c\x27\x2f\x3f\x5b\x33\x0b\x09\x18\x5c\x33\x1f\x05\x0b\x02\x09\x1e\x1f\x6c",
+    // "glob" / M(Xor2) / S(243) / L(4)
+    "\x84\x8f\x8c\x81\xe3\x28\xd8\x19\xb4\x8b\x64\x16\xcb\x11\x58\x60",
+    // "CFDictionaryCreateMutable" / M(Xor4) / S(248) / L(25)
+    "\xb3\xb6\xb4\x99\x93\x84\x99\x9f\x9e\x91\x82\x89\xb3\x82\x95\x91\x84\x95\xbd\x85\x84\x91\x92\x9c\x95\xf0\xee\x9d\xfe\xf9\x5b\x47\xab\xa8",
+    // "CFDateFormatterSetProperty" / M(Xor4) / S(140) / L(26)
+    "\x67\x62\x60\x45\x50\x41\x62\x4b\x56\x49\x45\x50\x50\x41\x56\x77\x41\x50\x74\x56\x4b\x54\x41\x56\x50\x5d\x24\x63\xf2\x2d\xa1\x4f\x09\x30\x5a",
+    // "IORegistryEntryCreateCFProperty" / M(Xor3) / S(129) / L(31)
+    "\xe8\xee\xf3\xc4\xc6\xc8\xd2\xd5\xd3\xd8\xe4\xcf\xd5\xd3\xd8\xe2\xd3\xc4\xc0\xd5\xc4\xe2\xe7\xf1\xd3\xce\xd1\xc4\xd3\xd5\xd8\xa1",
+    // "CFReadStreamCreateWithFile" / M(Xor4) / S(129) / L(26)
+    "\xe0\xe5\xf1\xc6\xc2\xc7\xf0\xd7\xd1\xc6\xc2\xce\xe0\xd1\xc6\xc2\xd7\xc6\xf4\xca\xd7\xcb\xe5\xca\xcf\xc6\xa3\xc0\x1b\x3f\x9a\x33\x1c\x1a\x3c",
+    // "CFBundleCopyBundleURL" / M(Xor2) / S(235) / L(21)
+    "\xbe\xbb\xbf\x88\x93\x99\x91\x98\xbe\x92\x8d\x84\xbf\x88\x93\x99\x91\x98\xa8\xaf\xb1\xfd",
+    // "" / M(None) / S(0) / L(0)
+    "\xc8\x5b\xd0\x42\xec\x8e\xb9\xc0\x71\xc9\x55\x33\x83\xad\x45\x4c\x4e\xd7\x85\x3f\xf8\xa4\xed\x68\xb0\x0e\x6b\x51\x43\xf5\x26\x6e",
+    // "" / M(None) / S(0) / L(0)
+    "\x67\x76\x30\x7d\x22\x64\x2b\x68\x1a\x17\x25\x02\x74\x26\xf9\x11\x79\x9a\x46\xc0\xc3\x54\xc7\x97\xd8\x59\xce\x99\x86\x35\x4e\xb1",
+    // "strlen" / M(Xor4) / S(153) / L(6)
+    "\xe3\xe4\xe2\xfc\xf5\xfe\x90\xe1\xf0\x86\xdc\xce\xd3\x5b\x7e\x07",
+    // "Contents/_MASReceipt/receipt" / M(Xor2) / S(207) / L(28)
+    "\xa9\x85\x84\x9e\x8f\x84\x9e\x99\xc5\xb5\xa7\xab\xb9\xb8\x8f\x89\x8f\x83\x9a\x9e\xc5\x98\x8f\x89\x8f\x83\x9a\x9e\xea\x4c\x8b\xbf\x84\x32\x57\x69\x17",
+    // "" / M(None) / S(0) / L(0)
+    "\x6b\xe6\x35\xbf\x04\x44\x20\xfb\x44\x70\xc5\x80\xc4\x6b\x96\xbe\x95\x2a\xfd\xb2\x08\xe2\xd4\xf1\x6c\x18\x7a\xa5\x74\x7b\x6f\xc3",
+    // "" / M(None) / S(0) / L(0)
+    "\x98\xb1\x25\xee\x22\x9d\x13\x93\x8e\x5e\x3f\x86\x31\xbd\x7e\xe0\xa9\x3a\xe8\x21\x35\x06\xc5\xbb\xb2\x80\xdc\x36\xe2\xe0\xe6\x2e",
+    // "" / M(None) / S(0) / L(0)
+    "\x27\x44\xb7\x29\x59\xf8\x1b\x79\x04\xb3\x44\x5c\x56\x3e\x05\x2e\xdd\xab\x30\x68\x9b\x53\xd1\x5b\xc3\x76\xa2\x69\xc8\xf8\x4f\xb7",
+    // "CC_SHA1" / M(Xor4) / S(34) / L(7)
+    "\x63\x63\x7f\x73\x68\x61\x11\x20\x75\xd9\x1c\x6b\xcf\x4b\xb4\x86",
+    // "" / M(None) / S(0) / L(0)
+    "\xe0\xc1\xe7\x1f\xc2\x20\x01\x5e\x63\xba\x42\x4b\xf1\x96\xd8\x09\xa2\xa0\x90\x2e\x16\xf9\x6f\x57\x6c\x93\x94\x16\xa1\xad\x99\x89",
+    // "/usr/lib/libSystem.dylib" / M(Xor1) / S(137) / L(24)
+    "\xa6\xfc\xfa\xfb\xa6\xe5\xe0\xeb\xa6\xe5\xe0\xeb\xda\xf0\xfa\xfd\xec\xe4\xa7\xed\xf0\xe5\xe0\xeb\x89\xff\x2f\x00\x85\x95\x26\x4a\x15",
+    // "exit" / M(Xor3) / S(107) / L(4)
+    "\x1e\x03\x12\x0f\x7b\x0b\x66\xad\xc8\x17\xe2\xd7\xed\xa7\x95\xa8",
+    // "CFArrayGetValueAtIndex" / M(Xor1) / S(186) / L(22)
+    "\xf9\xfc\xfb\xc8\xc8\xdb\xc3\xfd\xdf\xce\xec\xdb\xd6\xcf\xdf\xfb\xce\xf3\xd4\xde\xdf\xc2\xba",
+    // "IORegistryEntryCreateCFProperty" / M(Xor4) / S(38) / L(31)
+    "\x89\x8f\x92\xa5\xa7\xa9\xb3\xb4\xb2\xb9\x85\xae\xb4\xb2\xb9\x83\xb2\xa5\xa1\xb4\xa5\x83\x86\x90\xb2\xaf\xb0\xa5\xb2\xb4\xb9\xc0",
+    // "glob_b" / M(Xor2) / S(159) / L(6)
+    "\xe8\xe3\xe0\xed\xd0\xed\x8f\xbf\x2a\x0e\x9b\x7f\xc9\xe4\x05\xaf",
+    // "X509_STORE_add_cert" / M(Xor2) / S(89) / L(19)
+    "\x15\x78\x7d\x74\x12\x1e\x19\x02\x1f\x08\x12\x2c\x29\x29\x12\x2e\x28\x3f\x39\x4d",
+    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor2) / S(235) / L(39)
+    "\x98\x9d\x8f\xb2\xb6\xbe\x81\xb4\xb5\xbe\x98\xa9\xbe\xba\xaf\xbe\x8c\xb2\xaf\xb3\x8f\xb2\xb6\xbe\x92\xb5\xaf\xbe\xa9\xad\xba\xb7\x9d\xa9\xb4\xb6\x9c\x96\x8f\xdb\xa8\x2f\x37\x4a\x33\xa3\x8e\xe4",
+    // "" / M(None) / S(0) / L(0)
+    "\xd6\xfe\x9f\xef\x04\xc0\x25\x86\x96\x51\x26\xc2\x5b\xbc\xdc\x57\xbd\x9c\xee\xa5\x11\xdb\x11\x49\xd4\x12\xa2\x43\x13\x90\xab\xf6",
+    // "EVP_get_digestbyname" / M(Xor1) / S(152) / L(20)
+    "\xdd\xce\xc8\xc7\xff\xfd\xec\xc7\xfc\xf1\xff\xfd\xeb\xec\xfa\xe1\xf6\xf9\xf5\xfd\x98",
+    // "_MASReceipt" / M(Xor1) / S(238) / L(11)
+    "\xb1\xa3\xaf\xbd\xbc\x8b\x8d\x8b\x87\x9e\x9a\xee\x5c\xd9\x91\x14",
+    // "init" / M(Xor4) / S(79) / L(4)
+    "\x99\x9e\x99\x84\xf0\x96\xd8\x48\x45\x2c\x90\x8a\xd4\x66\x1a\x4b",
+    // "CFURLCreateFromFileSystemRepresentation" / M(Xor3) / S(198) / L(39)
+    "\xb5\xb0\xa3\xa4\xba\xb5\x84\x93\x97\x82\x93\xb0\x84\x99\x9b\xb0\x9f\x9a\x93\xa5\x8f\x85\x82\x93\x9b\xa4\x93\x86\x84\x93\x85\x93\x98\x82\x97\x82\x9f\x99\x98\xf6\x89\xd9\xee\xb1\x18\x81\xa4\x20",
+    // "CFBundleCopyBundleURL" / M(Xor2) / S(211) / L(21)
+    "\x86\x83\x87\xb0\xab\xa1\xa9\xa0\x86\xaa\xb5\xbc\x87\xb0\xab\xa1\xa9\xa0\x90\x97\x89\xc5",
+    // "CC_SHA1_Update" / M(Xor3) / S(41) / L(14)
+    "\x7a\x7a\x66\x6a\x71\x78\x08\x66\x6c\x49\x5d\x58\x4d\x5c\x39\xfb",
+    // "CFDataGetLength" / M(Xor3) / S(253) / L(15)
+    "\x4e\x4b\x49\x6c\x79\x6c\x4a\x68\x79\x41\x68\x63\x6a\x79\x65\x0d",
+    // "" / M(None) / S(0) / L(0)
+    "\x42\xed\x04\x20\x02\x8d\xfd\x85\x3d\x36\xe0\x7d\x24\x07\xd9\xf0\xaf\x12\xf5\xc7\x8f\x16\x81\xf8\xd3\x99\xdf\x9e\x93\x04\x99\xc6",
+    // "X509_free" / M(Rot) / S(26) / L(9)
+    "\x72\x4f\x4a\x53\x79\x80\x8c\x7f\x7f\x1a\xe9\xb6\x42\x92\xd0\x60",
+    // "" / M(None) / S(0) / L(0)
+    "\x79\xf0\x20\x66\x14\x41\x40\xe2\xc9\x08\x16\x97\xf0\x65\xd4\xdc\x34\xa5\x27\x07\x9f\x69\x09\xce\x85\x71\x3f\x3a\x40\x21\xfa\x5e",
+    // "" / M(None) / S(0) / L(0)
+    "\x22\xa1\xd2\x5e\xa8\xe4\xa5\x93\x35\xa5\x47\x7d\x3e\x2f\x50\x92\x13\x5e\x31\x2d\x8c\xd0\x45\xf0\x56\x3b\xfb\x8a\x46\x65\xb4\xdc",
+    // "PKCS7_free" / M(Xor4) / S(215) / L(10)
+    "\x20\x3b\x33\x23\x47\x2f\x16\x02\x15\x15\x70\x1c\x87\xe5\x43\x80",
+    // "CFBundleVersion" / M(Xor1) / S(203) / L(15)
+    "\x88\x8d\x89\xbe\xa5\xaf\xa7\xae\x9d\xae\xb9\xb8\xa2\xa4\xa5\xcb",
+    // "d2i_X509_bio" / M(Xor2) / S(116) / L(12)
+    "\x00\x56\x0d\x3b\x3c\x51\x54\x5d\x3b\x06\x0d\x0b\x64\x84\x4d\x0a",
+    // "" / M(None) / S(0) / L(0)
+    "\xef\x38\xb6\x57\x00\x0b\x78\x3d\x25\xc1\x2c\x19\xc5\x1d\x9e\x5a\x52\xa5\xf0\x5d\xd3\x37\xeb\x17\xba\x56\xad\xa3\xa4\x28\x0d\xa9",
+    // "CC_SHA1_Final" / M(Xor3) / S(242) / L(13)
+    "\x41\x41\x5d\x51\x4a\x43\x33\x5d\x44\x6b\x6c\x63\x6e\x02\x9a\xfc",
+    // "" / M(None) / S(0) / L(0)
+    "\x3c\xfd\x01\xcc\xe1\x18\x50\x25\x80\xd6\x7d\x54\x17\xb8\xb6\x08\xde\xa3\xb2\x50\x25\x57\x1f\xa2\x95\x5e\xe7\x23\x63\xa5\x62\x3e",
+    // "kSecMatchSearchList" / M(Xor2) / S(29) / L(19)
+    "\x62\x5a\x6c\x6a\x44\x68\x7d\x6a\x61\x5a\x6c\x68\x7b\x6a\x61\x45\x60\x7a\x7d\x09",
+    // "CFBundleGetIdentifier" / M(Xor1) / S(97) / L(21)
+    "\x22\x27\x23\x14\x0f\x05\x0d\x04\x26\x04\x15\x28\x05\x04\x0f\x15\x08\x07\x08\x04\x13\x61",
+    // "CFAbsoluteTimeGetCurrent" / M(Xor3) / S(37) / L(24)
+    "\x05\x00\x07\x24\x35\x29\x2a\x33\x32\x23\x12\x2f\x2b\x23\x01\x23\x32\x05\x33\x34\x34\x23\x28\x32\x46\x06\x64\xd0\x0a\xae\x9a\x9a\x69",
+    // "SecItemCopyMatching" / M(Rot) / S(97) / L(19)
+    "\xb4\xc6\xc4\xaa\xd5\xc6\xce\xa4\xd0\xd1\xda\xae\xc2\xd5\xc4\xc9\xca\xcf\xc8\x61",
+    // "BIO_write" / M(Xor2) / S(103) / L(9)
+    "\x35\x3e\x38\x28\x00\x05\x1e\x03\x12\x77\x39\xeb\xf3\x1a\x1d\x72",
+    // "CFDictionaryCreateMutable" / M(Xor2) / S(76) / L(25)
+    "\x2d\x28\x2a\x07\x0d\x1a\x07\x01\x00\x0f\x1c\x17\x2d\x1c\x0b\x0f\x1a\x0b\x23\x1b\x1a\x0f\x0c\x02\x0b\x6e\x67\x70\x9a\x86\x20\x79\xd6\xa2",
+    // "exit" / M(Xor4) / S(129) / L(4)
+    "\x75\x68\x79\x64\x10\xd8\x8b\xa6\xca\xb7\x24\x65\x60\xd3\xd0\x56",
+    // "glob" / M(Xor2) / S(160) / L(4)
+    "\xd7\xdc\xdf\xd2\xb0\x07\x28\xba\xd9\x38\xf7\x82\x33\x75\xc7\x31",
+    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor2) / S(38) / L(50)
+    "\x3a\x46\x6c\x66\x61\x70\x78\x3a\x59\x7c\x77\x67\x74\x67\x6c\x3a\x53\x67\x74\x78\x70\x62\x7a\x67\x7e\x66\x3a\x54\x65\x65\x5e\x7c\x61\x3b\x73\x67\x74\x78\x70\x62\x7a\x67\x7e\x3a\x54\x65\x65\x5e\x7c\x61\x15",
+    // "" / M(None) / S(0) / L(0)
+    "\x37\x97\xfd\x68\x81\x4a\xc4\x04\xba\x06\xd1\xa3\x93\x93\xfb\xc4\x7a\x63\xf5\x5d\xb0\xbc\xb6\xa6\x8d\x15\x5c\xad\x27\x90\x8f\xa9",
+    // "ASN1_get_object" / M(Xor4) / S(189) / L(15)
+    "\x91\x83\x9e\xe1\x8f\xb7\xb5\xa4\x8f\xbf\xb2\xba\xb5\xb3\xa4\xd0",
+    // "ASN1_INTEGER_free" / M(Xor3) / S(113) / L(17)
+    "\xc2\xd0\xcd\xb2\xdc\xca\xcd\xd7\xc6\xc4\xc6\xd1\xdc\xe5\xf1\xe6\xe6\x83",
+    // "OpenSSL_add_all_digests" / M(Xor3) / S(149) / L(23)
+    "\xfa\xc5\xd0\xdb\xe6\xe6\xf9\xea\xd4\xd1\xd1\xea\xd4\xd9\xd9\xea\xd1\xdc\xd2\xd0\xc6\xc1\xc6\xb5\x50\x8e\x62\x12\x19\xe3\xf5\x3b",
+    // "EVP_DigestInit" / M(Xor2) / S(95) / L(14)
+    "\x0a\x19\x1f\x10\x0b\x26\x28\x2a\x3c\x3b\x06\x21\x26\x3b\x4f\x13",
+    // "setjmp" / M(Xor4) / S(8) / L(6)
+    "\xf3\xe5\xf4\xea\xed\xf0\x80\xde\xa1\x60\x51\xb2\x9d\x52\x00\xba",
+    // "" / M(None) / S(0) / L(0)
+    "\xe7\x5b\xa3\xf1\x24\xc0\x8e\xd6\x9f\xcc\x06\x82\x7c\x66\x47\x5a\xf2\xe3\x8a\xe0\xdf\x66\x9b\xa1\x0a\x33\x68\xc5\xa7\xc3\xca\x34",
+    // "" / M(None) / S(0) / L(0)
+    "\x5a\x5a\x4e\x7c\x0a\xd3\x34\xe6\xd5\x2c\xdc\x93\x92\x7a\x46\xb3\x5b\x99\x06\x67\xa5\xcb\x5a\x4f\x5c\x28\x0e\x8e\xe8\xca\x9c\x75",
+    // "CFBundleShortVersionString" / M(Xor3) / S(80) / L(26)
+    "\x30\x35\x31\x06\x1d\x17\x1f\x16\x20\x1b\x1c\x01\x07\x25\x16\x01\x00\x1a\x1c\x1d\x20\x07\x01\x1a\x1d\x14\x73\x01\x6b\x27\xb0\x4d\xc6\x2e\x23",
+    // "/usr/lib/libSystem.dylib" / M(Xor2) / S(29) / L(24)
+    "\x13\x49\x4f\x4e\x13\x50\x55\x5e\x13\x50\x55\x5e\x6f\x45\x4f\x48\x59\x51\x12\x58\x45\x50\x55\x5e\x3c\x3a\x86\xd7\x27\xad\xc5\x8e\x8b",
+    // "EVP_MD_CTX_init" / M(Xor2) / S(124) / L(15)
+    "\x29\x3a\x3c\x33\x21\x28\x33\x2f\x38\x34\x33\x05\x02\x05\x18\x6c",
+    // "globfree" / M(Xor1) / S(94) / L(8)
+    "\x39\x32\x31\x3c\x38\x2c\x3b\x3b\x5e\xfd\xf6\xf0\xaf\xd8\x5a\xfb",
+    // "sk_num" / M(Xor4) / S(12) / L(6)
+    "\xb3\xab\x9f\xae\xb5\xad\xc0\x70\x9c\x3b\x72\x6c\xf7\xa1\x84\x4b",
+    // "objc_getClass" / M(Xor1) / S(208) / L(13)
+    "\xbf\xb2\xba\xb3\x8f\xb7\xb5\xa4\x93\xbc\xb1\xa3\xa3\xd0\x4f\x8a",
+    // "%02x:" / M(Xor4) / S(144) / L(5)
+    "\x25\x30\x32\x78\x3a\x00\x2f\xad\xd5\xaf\xcf\x5b\x33\x95\x77\x2d",
+    // "EVP_get_digestbyname" / M(Xor4) / S(19) / L(20)
+    "\xca\xd9\xdf\xd0\xe8\xea\xfb\xd0\xeb\xe6\xe8\xea\xfc\xfb\xed\xf6\xe1\xee\xe2\xea\x8f",
+    // "CFStringCreateWithCString" / M(Xor3) / S(164) / L(25)
+    "\x85\x80\x95\xb2\xb4\xaf\xa8\xa1\x85\xb4\xa3\xa7\xb2\xa3\x91\xaf\xb2\xae\x85\x95\xb2\xb4\xaf\xa8\xa1\xc6\x96\xf0\x65\x63\x68\x82\xc3\x7b",
+    // "/usr/lib/libobjc.dylib" / M(Xor3) / S(85) / L(22)
+    "\x43\x19\x1f\x1e\x43\x00\x05\x0e\x43\x00\x05\x0e\x03\x0e\x06\x0f\x42\x08\x15\x00\x05\x0e\x6c",
+    // "receipt" / M(Xor4) / S(164) / L(7)
+    "\x32\x25\x23\x25\x29\x30\x34\x40\x8c\x6a\x49\x35\xcc\x3a\x3e\x14",
+    // "CFReadStreamClose" / M(Xor3) / S(163) / L(17)
+    "\xf6\xf3\xe7\xd0\xd4\xd1\xe6\xc1\xc7\xd0\xd4\xd8\xf6\xd9\xda\xc6\xd0\xb5",
+    // "IOMasterPort" / M(Xor2) / S(191) / L(12)
+    "\xe6\xe0\xe2\xce\xdc\xdb\xca\xdd\xff\xc0\xdd\xdb\xaf\x88\xd1\xcf",
+    // "IOMACAddress" / M(Xor1) / S(89) / L(12)
+    "\x10\x16\x14\x18\x1a\x18\x3d\x3d\x2b\x3c\x2a\x2a\x59\xc4\x33\x81",
+    // "X509_digest" / M(Xor1) / S(52) / L(11)
+    "\x6c\x01\x04\x0d\x6b\x50\x5d\x53\x51\x47\x40\x34\x17\x19\x06\x86",
+    // "sk_value" / M(Xor1) / S(184) / L(8)
+    "\xcb\xd3\xe7\xce\xd9\xd4\xcd\xdd\xb8\x2d\x1a\x99\xa5\xb0\xa2\x66",
+    // "EVP_DigestUpdate" / M(Rot) / S(57) / L(16)
+    "\x7e\x8f\x89\x98\x7d\xa2\xa0\x9e\xac\xad\x8e\xa9\x9d\x9a\xad\x9e\x39",
+    // "CFBundleIdentifier" / M(Xor2) / S(157) / L(18)
+    "\xcd\xc8\xcc\xfb\xe0\xea\xe2\xeb\xc7\xea\xeb\xe0\xfa\xe7\xe8\xe7\xeb\xfc\x8e",
+    // "SecCertificateCopyData" / M(Xor2) / S(100) / L(22)
+    "\x20\x16\x10\x30\x16\x01\x07\x1a\x15\x1a\x10\x12\x07\x16\x30\x1c\x03\x0a\x37\x12\x07\x12\x73",
+    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor3) / S(152) / L(32)
+    "\xc0\xc0\xc0\xc0\x9e\x94\x9e\xf4\xf4\x9e\x94\x9e\xdd\xdd\x9e\xed\x9e\xf1\xf1\x9e\x83\x9e\xd4\xd4\x9e\x83\x9e\xca\xca\x9e\xe3\x9e\xb9",
+    // "BIO_free" / M(Xor3) / S(155) / L(8)
+    "\xe9\xe2\xe4\xf4\xcd\xd9\xce\xce\xab\x99\xc8\x62\x9d\xec\xa6\xc0",
+    // "kSecMatchLimit" / M(Xor2) / S(80) / L(14)
+    "\x2b\x13\x25\x23\x0d\x21\x34\x23\x28\x0c\x29\x2d\x29\x34\x40\x3c",
+    // "IORegistryEntryGetParentEntry" / M(Rot) / S(4) / L(29)
+    "\x4d\x53\x56\x69\x6b\x6d\x77\x78\x76\x7d\x49\x72\x78\x76\x7d\x4b\x69\x78\x54\x65\x76\x69\x72\x78\x49\x72\x78\x76\x7d\x04\xba\x29\x8a\x06\xfb\xf0\xb4\xc6",
+    // "sha1" / M(Xor2) / S(7) / L(4)
+    "\x64\x7f\x76\x26\x17\xa9\xc1\xe5\xef\x9f\x7c\x3a\x41\x81\x3c\xc6",
+    // "SKReceiptRefreshRequest" / M(Rot) / S(6) / L(23)
+    "\x59\x51\x58\x6b\x69\x6b\x6f\x76\x7a\x58\x6b\x6c\x78\x6b\x79\x6e\x58\x6b\x77\x7b\x6b\x79\x7a\x06\x7e\x27\x56\x73\xee\x75\xb8\xb9",
+    // "_MASReceipt/receipt" / M(Xor3) / S(208) / L(19)
+    "\xbb\xa9\xa5\xb7\xb6\x81\x87\x81\x8d\x94\x90\xcb\x96\x81\x87\x81\x8d\x94\x90\xe4",
+    // "" / M(None) / S(0) / L(0)
+    "\xfe\x66\x6a\x41\xba\x02\xc1\xf1\xfb\x3e\xdf\x6a\xf6\x85\xf4\xfb\x74\xc1\x3b\x4d\x65\x3e\x7c\xb2\xe7\x0c\xd3\xd6\x98\x90\x15\x66",
+    // "PKCS7_verify" / M(Xor1) / S(209) / L(12)
+    "\x81\x9a\x92\x82\xe6\x8e\xa7\xb4\xa3\xb8\xb7\xa8\xd1\x0f\x87\x4a",
+    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor3) / S(155) / L(39)
+    "\x88\x8d\x9f\xa2\xa6\xae\x91\xa4\xa5\xae\x88\xb9\xae\xaa\xbf\xae\x9c\xa2\xbf\xa3\x9f\xa2\xa6\xae\x82\xa5\xbf\xae\xb9\xbd\xaa\xa7\x8d\xb9\xa4\xa6\x8c\x86\x9f\xcb\x56\x3c\x33\x41\xf2\x4d\x55\x19",
+    // "" / M(None) / S(0) / L(0)
+    "\xd9\x0e\x68\x93\x44\x0b\x9b\xf9\x8d\x3e\x6f\x50\x29\x25\x61\xa7\x31\x85\xc7\xf0\x7f\x32\xce\xc3\xe8\x58\xa8\x2d\x18\xd5\xbd\x68",
+    // "c2i_ASN1_INTEGER" / M(Xor4) / S(122) / L(16)
+    "\x79\x28\x73\x45\x5b\x49\x54\x2b\x45\x53\x54\x4e\x5f\x5d\x5f\x48\x1a",
+    // "CFDictionarySetValue" / M(Xor2) / S(145) / L(20)
+    "\xc7\xc2\xc0\xed\xe7\xf0\xed\xeb\xea\xe5\xf6\xfd\xd7\xe1\xf0\xd2\xe5\xe8\xf1\xe1\x84",
+    // "strncmp" / M(Xor2) / S(141) / L(7)
+    "\xee\xe9\xef\xf3\xfe\xf0\xed\x9d\x61\x45\x24\xa2\x5b\xb4\xfa\x7d",
+    // "IOMACAddress" / M(Rot) / S(187) / L(12)
+    "\x04\x0a\x08\xfc\xfe\xfc\x1f\x1f\x2d\x20\x2e\x2e\xbb\xb2\x5f\x7f",
+    // "CFDataCreateMutable" / M(Xor2) / S(118) / L(19)
+    "\x21\x24\x26\x03\x16\x03\x21\x10\x07\x03\x16\x07\x2f\x17\x16\x03\x00\x0e\x07\x62",
+    // "CFDictionaryGetValue" / M(Xor4) / S(178) / L(20)
+    "\xd9\xdc\xde\xf3\xf9\xee\xf3\xf5\xf4\xfb\xe8\xe3\xdd\xff\xee\xcc\xfb\xf6\xef\xff\x9a",
+    // "yyyy'-'MM'-'dd'T'HH':'mm':'ss'Z'" / M(Xor4) / S(122) / L(32)
+    "\xc3\xc3\xc3\xc3\x9d\x97\x9d\xf7\xf7\x9d\x97\x9d\xde\xde\x9d\xee\x9d\xf2\xf2\x9d\x80\x9d\xd7\xd7\x9d\x80\x9d\xc9\xc9\x9d\xe0\x9d\xba",
+    // "CFDictionaryAddValue" / M(Xor1) / S(129) / L(20)
+    "\xc2\xc7\xc5\xe8\xe2\xf5\xe8\xee\xef\xe0\xf3\xf8\xc0\xe5\xe5\xd7\xe0\xed\xf4\xe4\x81",
+    // "Contents/_MASReceipt/receipt" / M(Xor2) / S(127) / L(28)
+    "\x19\x35\x34\x2e\x3f\x34\x2e\x29\x75\x05\x17\x1b\x09\x08\x3f\x39\x3f\x33\x2a\x2e\x75\x28\x3f\x39\x3f\x33\x2a\x2e\x5a\x52\x92\xa2\x61\x32\x12\x6f\x6a",
+    // "objc_getClass" / M(Rot) / S(255) / L(13)
+    "\x6e\x61\x69\x62\x5e\x66\x64\x73\x42\x6b\x60\x72\x72\xff\x28\xfc",
+    // "CFDataAppendBytes" / M(Xor3) / S(192) / L(17)
+    "\x91\x94\x96\xb3\xa6\xb3\x93\xa2\xa2\xb7\xbc\xb6\x90\xab\xa6\xb7\xa1\xd2",
+    // "IOMACAddress" / M(Xor2) / S(144) / L(12)
+    "\xc9\xcf\xcd\xc1\xc3\xc1\xe4\xe4\xf2\xe5\xf3\xf3\x80\x75\x5c\x92",
+    // "/System/Library/Frameworks/Security.framework/Security" / M(Xor3) / S(68) / L(54)
+    "\x54\x28\x02\x08\x0f\x1e\x16\x54\x37\x12\x19\x09\x1a\x09\x02\x54\x3d\x09\x1a\x16\x1e\x0c\x14\x09\x10\x08\x54\x28\x1e\x18\x0e\x09\x12\x0f\x02\x55\x1d\x09\x1a\x16\x1e\x0c\x14\x09\x10\x54\x28\x1e\x18\x0e\x09\x12\x0f\x02\x7b",
+    // "CFReadStreamOpen" / M(Rot) / S(162) / L(16)
+    "\xe5\xe8\xf4\x07\x03\x06\xf5\x16\x14\x07\x03\x0f\xf1\x12\x07\x10\xa2",
+    // "sel_registerName" / M(Xor1) / S(200) / L(16)
+    "\xbb\xad\xa4\x97\xba\xad\xaf\xa1\xbb\xbc\xad\xba\x86\xa9\xa5\xad\xc8",
+    // "" / M(None) / S(0) / L(0)
+    "\xf5\x02\x03\x4d\x01\x2d\x78\x1e\x45\xb3\xaa\x28\x5b\x25\xdc\x0d\x71\xb2\x72\xd7\x56\x43\x88\xa3\x1f\x4c\xcc\x26\x98\x98\xf3\x93",
+    // "CFBundleVersion" / M(Xor4) / S(174) / L(15)
+    "\xa3\xa6\xa2\x95\x8e\x84\x8c\x85\xb6\x85\x92\x93\x89\x8f\x8e\xe0",
+    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor2) / S(17) / L(59)
+    "\x63\x64\x6f\x64\x10\x6f\x60\x17\x6f\x63\x63\x6f\x67\x16\x6f\x60\x6c\x6f\x66\x14\x6f\x65\x6d\x6f\x13\x13\x6f\x60\x6d\x6f\x11\x64\x6f\x61\x14\x6f\x10\x67\x6f\x67\x61\x6f\x60\x67\x6f\x11\x64\x6f\x6c\x6d\x6f\x11\x13\x6f\x63\x16\x6f\x63\x65\x55\x6d\x44\x42\x83\x38\xda\xa3\xf4",
+    // "" / M(None) / S(0) / L(0)
+    "\x96\x1d\x86\x81\xc9\x07\x4a\x98\x1a\x5f\x3e\xf8\xee\x1e\x3e\xc8\x4c\x17\x08\xd0\xc2\xa6\xcb\xee\x0f\x20\xa7\x1b\xfb\x57\x83\x67",
+    // "d2i_PKCS7_bio" / M(Xor1) / S(89) / L(13)
+    "\x3d\x6b\x30\x06\x09\x12\x1a\x0a\x6e\x06\x3b\x30\x36\x59\xf5\xbd",
+    // "d2i_X509_bio" / M(Xor2) / S(124) / L(12)
+    "\x08\x5e\x05\x33\x34\x59\x5c\x55\x33\x0e\x05\x03\x6c\x05\x93\xe2",
+    // "kSecReturnRef" / M(Xor3) / S(252) / L(13)
+    "\x67\x5f\x69\x6f\x5e\x69\x78\x79\x7e\x62\x5e\x69\x6a\x0c\x5a\xc3",
+    // "CFArrayAppendValue" / M(Rot) / S(247) / L(18)
+    "\x3a\x3d\x38\x69\x69\x58\x70\x38\x67\x67\x5c\x65\x5b\x4d\x58\x63\x6c\x5c\xf7",
+    // "CFNumberCreate" / M(Xor1) / S(58) / L(14)
+    "\x79\x7c\x74\x4f\x57\x58\x5f\x48\x79\x48\x5f\x5b\x4e\x5f\x3a\x7e",
+    // "CFBundleGetIdentifier" / M(Rot) / S(38) / L(21)
+    "\x69\x6c\x68\x9b\x94\x8a\x92\x8b\x6d\x8b\x9a\x6f\x8a\x8b\x94\x9a\x8f\x8c\x8f\x8b\x98\x26",
+    // "CFBundleGetMainBundle" / M(Xor3) / S(201) / L(21)
+    "\x9c\x99\x9d\xaa\xb1\xbb\xb3\xba\x98\xba\xab\x92\xbe\xb6\xb1\x9d\xaa\xb1\xbb\xb3\xba\xdf",
+    // "" / M(None) / S(0) / L(0)
+    "\x7e\xf1\x9c\x2c\x63\x5f\x32\xc2\x90\x99\x4d\x17\x18\x90\x94\x56\x39\x95\xb0\xa9\x72\x05\xeb\xb0\xdc\x1f\x29\xe5\xb4\x05\xbc\x2e",
+    // "CFStringGetFileSystemRepresentation" / M(Xor4) / S(126) / L(35)
+    "\xfb\xfe\xeb\xcc\xca\xd1\xd6\xdf\xff\xdd\xcc\xfe\xd1\xd4\xdd\xeb\xc1\xcb\xcc\xdd\xd5\xea\xdd\xc8\xca\xdd\xcb\xdd\xd6\xcc\xd9\xcc\xd1\xd7\xd6\xb8",
+    // "start" / M(Xor2) / S(165) / L(5)
+    "\xc6\xc1\xd4\xc7\xc1\xb5\x87\xdb\x03\x56\x41\x74\x17\xdd\x49\x46",
+    // "kSecClassCertificate" / M(Xor3) / S(147) / L(20)
+    "\xc3\xfb\xcd\xcb\xeb\xc4\xc9\xdb\xdb\xeb\xcd\xda\xdc\xc1\xce\xc1\xcb\xc9\xdc\xcd\xa8",
+    // "kSecMatchLimitAll" / M(Xor4) / S(154) / L(17)
+    "\xbf\x87\xb1\xb7\x99\xb5\xa0\xb7\xbc\x98\xbd\xb9\xbd\xa0\x95\xb8\xb8\xd4",
+    // "SHA1_Update" / M(Xor4) / S(144) / L(11)
+    "\x53\x48\x41\x31\x5f\x55\x70\x64\x61\x74\x65\x00\xa3\x7e\xe6\x65",
+    // "CFDataCreate" / M(Xor4) / S(77) / L(12)
+    "\x93\x96\x94\xb1\xa4\xb1\x93\xa2\xb5\xb1\xa4\xb5\xd0\xfc\x9e\x3b",
+    // "Contents/_MASReceipt/receipt" / M(Xor3) / S(240) / L(28)
+    "\x56\x7a\x7b\x61\x70\x7b\x61\x66\x3a\x4a\x58\x54\x46\x47\x70\x76\x70\x7c\x65\x61\x3a\x67\x70\x76\x70\x7c\x65\x61\x15\x0e\x22\xca\x02\xb3\x27\x2e\x14",
+    // "CFStringCreateWithBytes" / M(Xor2) / S(111) / L(23)
+    "\x0c\x09\x1c\x3b\x3d\x26\x21\x28\x0c\x3d\x2a\x2e\x3b\x2a\x18\x26\x3b\x27\x0d\x36\x3b\x2a\x3c\x4f\x18\x4b\xa4\x6d\x80\x8a\x5d\x2f",
+    // "IOMasterPort" / M(Xor4) / S(138) / L(12)
+    "\xe9\xef\xed\xc1\xd3\xd4\xc5\xd2\xf0\xcf\xd2\xd4\xa0\xb9\x29\xc5",
+    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Xor2) / S(54) / L(40)
+    "\x31\x36\x36\x62\x32\x65\x31\x31\x35\x64\x32\x3e\x34\x66\x37\x3f\x61\x61\x32\x3f\x63\x36\x33\x66\x62\x35\x35\x33\x32\x35\x63\x36\x3e\x3f\x63\x61\x31\x64\x31\x37\x07\xb3\xc8\x30\x61\xac\x81\x13\xf8",
+    // "kSecClass" / M(Rot) / S(118) / L(9)
+    "\xe1\xc9\xdb\xd9\xb9\xe2\xd7\xe9\xe9\x76\x7a\xe7\x9d\xb7\x83\x33",
+    // "/System/Library/Frameworks/AppKit.framework/AppKit" / M(Xor1) / S(184) / L(50)
+    "\x97\xeb\xc1\xcb\xcc\xdd\xd5\x97\xf4\xd1\xda\xca\xd9\xca\xc1\x97\xfe\xca\xd9\xd5\xdd\xcf\xd7\xca\xd3\xcb\x97\xf9\xc8\xc8\xf3\xd1\xcc\x96\xde\xca\xd9\xd5\xdd\xcf\xd7\xca\xd3\x97\xf9\xc8\xc8\xf3\xd1\xcc\xb8",
+    // "RTLD_MAIN_ONLY" / M(Xor2) / S(84) / L(14)
+    "\x16\x10\x08\x00\x1b\x09\x05\x0d\x0a\x1b\x0b\x0a\x08\x1d\x44\x55",
+    // "sk_num" / M(Xor1) / S(70) / L(6)
+    "\x35\x2d\x19\x28\x33\x2b\x46\xf9\x41\x45\x8c\xac\x9c\xaa\x25\xa6",
+    // "" / M(None) / S(0) / L(0)
+    "\x36\x1b\xd7\x8a\xdf\xfe\x91\x70\x4a\xda\x27\x05\x3f\x25\x70\x3b\x66\x93\x92\x16\x38\x7c\xec\x21\xe1\x5a\xe4\x0f\x7d\x12\x23\x08",
+    // "CC_SHA1" / M(Xor4) / S(236) / L(7)
+    "\x83\x83\x9f\x93\x88\x81\xf1\xc0\x8b\x6d\x5a\x19\x7d\x29\x9f\xe7",
+    // "CFURLCreateFromFileSystemRepresentation" / M(Xor4) / S(67) / L(39)
+    "\xd3\xd6\xc5\xc2\xdc\xd3\xe2\xf5\xf1\xe4\xf5\xd6\xe2\xff\xfd\xd6\xf9\xfc\xf5\xc3\xe9\xe3\xe4\xf5\xfd\xc2\xf5\xe0\xe2\xf5\xe3\xf5\xfe\xe4\xf1\xe4\xf9\xff\xfe\x90\xf8\x12\xd9\xb2\x3e\xf3\xe5\x1a",
+    // "IOObjectRelease" / M(Xor3) / S(140) / L(15)
+    "\xd5\xd3\xd3\xfe\xf6\xf9\xff\xe8\xce\xf9\xf0\xf9\xfd\xef\xf9\x9c",
+    // "objc_msgSend" / M(Xor1) / S(3) / L(12)
+    "\x6c\x61\x69\x60\x5c\x6e\x70\x64\x50\x66\x6d\x67\x03\xd0\x03\xea",
+    // "CFEqual" / M(Xor1) / S(182) / L(7)
+    "\xf5\xf0\xf3\xc7\xc3\xd7\xda\xb6\xcf\x2d\xdb\xe3\xe8\x9e\xc6\x4e",
+    // "CFStringGetFileSystemRepresentation" / M(Xor2) / S(113) / L(35)
+    "\x16\x13\x06\x21\x27\x3c\x3b\x32\x12\x30\x21\x13\x3c\x39\x30\x06\x2c\x26\x21\x30\x38\x07\x30\x25\x27\x30\x26\x30\x3b\x21\x34\x21\x3c\x3a\x3b\x55",
+    // "" / M(None) / S(0) / L(0)
+    "\x8d\x03\x4e\x2d\x52\x4e\x86\x08\x2e\xab\x0c\xed\xd8\x51\x2e\xdb\x1a\x55\x40\xa1\xe7\xea\xa3\xe8\x2b\x57\x3f\x97\x2d\xfc\xe5\x00",
+    // "%02X:" / M(Xor2) / S(206) / L(5)
+    "\xfb\xee\xec\x86\xe4\xde\x6b\xe4\x81\x01\x74\xdc\x94\x6f\x4c\xd3",
+    // "" / M(None) / S(0) / L(0)
+    "\xec\xaa\x0e\x6a\x3b\xf9\x9e\xb3\x82\x84\xc4\x05\x51\x14\x8d\x3d\x56\x10\xc7\x6b\xc3\x32\x58\x5d\xd5\x86\x11\xda\xc3\x8e\xd7\xda",
+    // "Apple Root CA" / M(Xor2) / S(224) / L(13)
+    "\xb1\x80\x80\x9c\x95\xd0\xa2\x9f\x9f\x84\xd0\xb3\xb1\xf0\x46\x1e",
+    // "en0" / M(Xor4) / S(121) / L(3)
+    "\xf5\xfe\xa0\x90\x20\xea\x86\xdd\x50\xe1\x02\xd2\x00\x0b\x6e\x7f",
+    // "CFDictionarySetValue" / M(Xor3) / S(146) / L(20)
+    "\xe4\xe1\xe3\xce\xc4\xd3\xce\xc8\xc9\xc6\xd5\xde\xf4\xc2\xd3\xf1\xc6\xcb\xd2\xc2\xa7",
+    // "receipt" / M(Xor1) / S(211) / L(7)
+    "\xa1\xb6\xb0\xb6\xba\xa3\xa7\xd3\x9a\x21\xec\x8b\x97\x9d\xd5\xcf",
+    // "" / M(None) / S(0) / L(0)
+    "\xa6\x31\x05\xba\xd5\x9e\x72\xd2\x4b\x5c\x9a\xa8\x6a\x6a\x2a\x68\xc1\x96\x9e\xba\xc6\x4e\xc1\x4f\x08\x71\xfc\x3f\xc8\x0b\xfe\x3a",
+    // "SHA1_Init" / M(Xor3) / S(133) / L(9)
+    "\xc6\xdd\xd4\xa4\xca\xdc\xfb\xfc\xe1\x95\xb8\x10\x40\xd0\xbf\xea",
+    // "kSecReturnRef" / M(Xor1) / S(169) / L(13)
+    "\xc2\xfa\xcc\xca\xfb\xcc\xdd\xdc\xdb\xc7\xfb\xcc\xcf\xa9\xcf\x08",
+    // "CC_SHA1_Update" / M(Xor1) / S(128) / L(14)
+    "\xc3\xc3\xdf\xd3\xc8\xc1\xb1\xdf\xd5\xf0\xe4\xe1\xf4\xe5\x80\x89",
+    // "_MASReceipt" / M(Rot) / S(104) / L(11)
+    "\xc7\xb5\xa9\xbb\xba\xcd\xcb\xcd\xd1\xd8\xdc\x68\xf9\xe3\x50\x16",
+    // "611E5B662C593A08FF58D14AE22452D198DF6C60" / M(Xor1) / S(159) / L(40)
+    "\xa9\xae\xae\xda\xaa\xdd\xa9\xa9\xad\xdc\xaa\xa6\xac\xde\xaf\xa7\xd9\xd9\xaa\xa7\xdb\xae\xab\xde\xda\xad\xad\xab\xaa\xad\xdb\xae\xa6\xa7\xdb\xd9\xa9\xdc\xa9\xaf\x9f\x91\x5e\x78\x17\xa9\xd8\x29\x4d",
+    // "/System/Library/Frameworks/IOKit.framework/IOKit" / M(Xor2) / S(2) / L(48)
+    "\x1c\x60\x4a\x40\x47\x56\x5e\x1c\x7f\x5a\x51\x41\x52\x41\x4a\x1c\x75\x41\x52\x5e\x56\x44\x5c\x41\x58\x40\x1c\x7a\x7c\x78\x5a\x47\x1d\x55\x41\x52\x5e\x56\x44\x5c\x41\x58\x1c\x7a\x7c\x78\x5a\x47\x33",
+    // "kCFTypeDictionaryValueCallBacks" / M(Xor3) / S(149) / L(31)
+    "\xde\xf6\xf3\xe1\xcc\xc5\xd0\xf1\xdc\xd6\xc1\xdc\xda\xdb\xd4\xc7\xcc\xe3\xd4\xd9\xc0\xd0\xf6\xd4\xd9\xd9\xf7\xd4\xd6\xde\xc6\xb5",
+    // "CFAbsoluteTimeGetCurrent" / M(Xor1) / S(217) / L(24)
+    "\x9a\x9f\x98\xbb\xaa\xb6\xb5\xac\xad\xbc\x8d\xb0\xb4\xbc\x9e\xbc\xad\x9a\xac\xab\xab\xbc\xb7\xad\xd9\xda\x29\x11\xe0\xbd\x43\x05\x57",
+    // "CFEqual" / M(Xor3) / S(236) / L(7)
+    "\xbf\xba\xb9\x8d\x89\x9d\x90\xfc\x11\xe3\xed\x13\x5b\xf6\x3d\x82",
+    // "OBJ_txt2obj" / M(Xor2) / S(231) / L(11)
+    "\xb8\xb5\xbd\xa8\x83\x8f\x83\xc5\x98\x95\x9d\xf7\x0c\x04\xf6\x96",
+    // "X509_STORE_new" / M(Xor4) / S(207) / L(14)
+    "\xa8\xc5\xc0\xc9\xaf\xa3\xa4\xbf\xa2\xb5\xaf\x9e\x95\x87\xf0\x4a",
+    // "setjmp" / M(Xor4) / S(3) / L(6)
+    "\x43\x55\x44\x5a\x5d\x40\x30\x5f\xfb\x1f\x0f\x9a\x94\xc4\xb6\xac",
+    // "glob" / M(Rot) / S(137) / L(4)
+    "\xf0\xf5\xf8\xeb\x89\x06\x2d\x25\xb1\x72\x9b\x8b\x21\xfc\x43\xf8",
+    // "" / M(None) / S(0) / L(0)
+    "\x32\x65\xc3\x52\x6c\x2d\x0f\x6e\x57\x9c\x92\xda\x3d\xa5\x5a\x5e\x2f\xd7\x4a\xb3\x2a\xc7\xf2\x27\x44\x3d\x2b\xa3\x6c\x2b\x22\x1a",
+    // "" / M(None) / S(0) / L(0)
+    "\x86\x02\x17\x26\xd8\x7d\x83\xe1\xa1\xd8\x72\x71\x3c\xe3\xd5\xe9\x8a\x4b\xfe\x71\x96\x77\x24\xc4\x3d\xa4\xd2\x5c\x33\x03\x4f\x36",
+    // "dlopen" / M(Xor3) / S(85) / L(6)
+    "\x01\x09\x0a\x15\x00\x0b\x65\x0b\xa7\xb7\xd5\x51\xf7\x8c\x41\x48",
+    // "/System/Library/Frameworks/Security.framework/Security" / M(Xor4) / S(130) / L(54)
+    "\xc1\xbd\x97\x9d\x9a\x8b\x83\xc1\xa2\x87\x8c\x9c\x8f\x9c\x97\xc1\xa8\x9c\x8f\x83\x8b\x99\x81\x9c\x85\x9d\xc1\xbd\x8b\x8d\x9b\x9c\x87\x9a\x97\xc0\x88\x9c\x8f\x83\x8b\x99\x81\x9c\x85\xc1\xbd\x8b\x8d\x9b\x9c\x87\x9a\x97\xee",
+    // "CFStringCompare" / M(Xor1) / S(255) / L(15)
+    "\xbc\xb9\xac\x8b\x8d\x96\x91\x98\xbc\x90\x92\x8f\x9e\x8d\x9a\xff",
+    // "CFDateCreate" / M(Xor2) / S(29) / L(12)
+    "\x4e\x4b\x49\x6c\x79\x68\x4e\x7f\x68\x6c\x79\x68\x0d\xd1\xde\x73",
+    // "longjmp" / M(Rot) / S(177) / L(7)
+    "\x1d\x20\x1f\x18\x1b\x1e\x21\xb1\x4e\x13\x80\xd1\x51\x52\x75\x83",
+    // "" / M(None) / S(0) / L(0)
+    "\x93\x67\x3a\xb6\x24\xbf\x1d\xae\xbf\xbc\xf9\xbd\x57\xd0\x90\x41\x67\xab\x1e\x25\x40\x5f\x52\x4c\xa0\x35\x85\x0b\x0e\x91\x0d\x8f",
+    // "dlopen" / M(Rot) / S(112) / L(6)
+    "\xd4\xdc\xdf\xe0\xd5\xde\x70\x97\x1e\xf0\xd8\x1c\xc3\x91\x23\x70",
+    // "ASN1_INTEGER_get" / M(Xor2) / S(51) / L(16)
+    "\x63\x71\x6c\x13\x7d\x6b\x6c\x76\x67\x65\x67\x70\x7d\x45\x47\x56\x22",
+    // "CFArrayGetValueAtIndex" / M(Xor3) / S(41) / L(22)
+    "\x03\x06\x01\x32\x32\x21\x39\x07\x25\x34\x16\x21\x2c\x35\x25\x01\x34\x09\x2e\x24\x25\x38\x40",
+    // "Contents/_MASReceipt" / M(Xor4) / S(181) / L(20)
+    "\x9a\xb6\xb7\xad\xbc\xb7\xad\xaa\xf6\x86\x94\x98\x8a\x8b\xbc\xba\xbc\xb0\xa9\xad\xd9",
+    // "SecKeychainSearchCopyNext" / M(Xor2) / S(46) / L(25)
+    "\x5f\x69\x6f\x47\x69\x75\x6f\x64\x6d\x65\x62\x5f\x69\x6d\x7e\x6f\x64\x4f\x63\x7c\x75\x42\x69\x74\x78\x0c\xdc\x06\xd4\x42\xe1\x6e\xec\x1f",
+    // "CFBundleShortVersionString" / M(Rot) / S(111) / L(26)
+    "\xb2\xb5\xb1\xe4\xdd\xd3\xdb\xd4\xc2\xd7\xde\xe1\xe3\xc5\xd4\xe1\xe2\xd8\xde\xdd\xc2\xe3\xe1\xd8\xdd\xd6\x6f\x5b\xd0\xde\xfc\x9b\x53\x25\x20",
+    // "" / M(None) / S(0) / L(0)
+    "\x8b\xd5\x45\xd8\xd3\xbf\x2a\x64\x97\xb6\x0f\xba\xa0\xd2\xe7\x2d\x23\x76\x0b\xaf\x2a\xae\xb6\x07\x3c\x4c\x24\xb7\xbf\x24\x9a\x2b",
+    // "sha1" / M(Xor2) / S(52) / L(4)
+    "\x57\x4c\x45\x15\x24\x43\x89\x29\x2f\x37\x05\xef\xd4\xe7\xb4\xc4",
+    // "CFStringGetFileSystemRepresentation" / M(Xor1) / S(59) / L(35)
+    "\x78\x7d\x68\x4f\x49\x52\x55\x5c\x7c\x5e\x4f\x7d\x52\x57\x5e\x68\x42\x48\x4f\x5e\x56\x69\x5e\x4b\x49\x5e\x48\x5e\x55\x4f\x5a\x4f\x52\x54\x55\x3b",
+    // "c2i_ASN1_INTEGER" / M(Xor3) / S(138) / L(16)
+    "\xf8\xa9\xf2\xc4\xda\xc8\xd5\xaa\xc4\xd2\xd5\xcf\xde\xdc\xde\xc9\x9b",
+    // "CFURLCreateWithFileSystemPathRelativeToBase" / M(Xor2) / S(194) / L(43)
+    "\xb5\xb0\xa3\xa4\xba\xb5\x84\x93\x97\x82\x93\xa1\x9f\x82\x9e\xb0\x9f\x9a\x93\xa5\x8f\x85\x82\x93\x9b\xa6\x97\x82\x9e\xa4\x93\x9a\x97\x82\x9f\x80\x93\xa2\x99\xb4\x97\x85\x93\xf6\x5a\xfc\x0d\x15\x50\xe5\xa5\xe7",
+    // "" / M(None) / S(0) / L(0)
+    "\x1c\xfb\xa0\x1a\x02\x8c\x31\xbc\x79\xac\xef\x4b\xc4\x18\xb2\x17\x19\xc8\x7d\x13\x11\x44\x28\xec\xef\x52\x0f\xf8\x91\xfe\xe7\x81",
+    // "CFArrayCreateMutable" / M(Xor1) / S(180) / L(20)
+    "\xf7\xf2\xf5\xc6\xc6\xd5\xcd\xf7\xc6\xd1\xd5\xc0\xd1\xf9\xc1\xc0\xd5\xd6\xd8\xd1\xb4",
+    // "dlsym" / M(Xor1) / S(3) / L(5)
+    "\x67\x6f\x70\x7a\x6e\x03\xf8\xe1\x8c\x6d\x40\xc1\xef\xb4\xc3\xdc",
+    // "" / M(None) / S(0) / L(0)
+    "\xe7\x38\x50\xcc\xed\x8b\xfb\x9b\x4e\xb1\xa3\x1e\xfe\x57\x42\x24\x0d\xd6\x66\x33\x98\x79\xaf\x62\xee\x62\x33\x77\x57\x1a\xeb\x16",
+    // "CFRelease" / M(Xor3) / S(42) / L(9)
+    "\x79\x7c\x68\x5f\x56\x5f\x5b\x49\x5f\x3a\x0d\x6e\x27\x39\x0e\x54",
+    // "longjmp" / M(Xor1) / S(15) / L(7)
+    "\x63\x60\x61\x68\x65\x62\x7f\x0f\xa0\x73\xd1\xe6\xbc\x66\xf9\x80",
+    // "" / M(None) / S(0) / L(0)
+    "\x36\x51\x09\x89\xfc\x28\xb9\x75\x13\x89\xf3\xee\xa5\x33\xcd\x35\x71\x6b\xae\xb4\xf8\x7d\x2d\xd8\x81\xb8\xd4\x57\xa8\xd0\x50\x74",
+    // "SHA1" / M(Xor1) / S(222) / L(4)
+    "\x8d\x96\x9f\xef\xde\xd2\xbf\xc3\x6e\xbb\x78\xb6\x03\xf8\x3b\x56",
+    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Xor4) / S(23) / L(40)
+    "\x51\x56\x56\x02\x52\x05\x51\x51\x55\x04\x52\x5e\x54\x06\x57\x5f\x01\x01\x52\x5f\x03\x56\x53\x06\x02\x55\x55\x53\x52\x55\x03\x56\x5e\x5f\x03\x01\x51\x04\x51\x57\x67\xc9\x37\xae\xd4\xb9\x6d\xc9\xf4",
+    // "" / M(None) / S(0) / L(0)
+    "\x8e\x28\x56\xb2\x3f\xeb\x67\x1d\x6a\x21\x39\xc9\x28\x66\x11\x46\xa0\xfc\xbc\xdd\x89\xd1\xe8\x25\xcc\x86\x03\x30\x69\x6f\xfb\xc9",
+    // "X509_STORE_free" / M(Xor3) / S(61) / L(15)
+    "\x15\x78\x7d\x74\x12\x1e\x19\x02\x1f\x08\x12\x2b\x3f\x28\x28\x4d",
+    // "EVP_MD_CTX_init" / M(Xor2) / S(79) / L(15)
+    "\x1a\x09\x0f\x00\x12\x1b\x00\x1c\x0b\x07\x00\x36\x31\x36\x2b\x5f",
+    // "X509_STORE_new" / M(Rot) / S(102) / L(14)
+    "\xbe\x9b\x96\x9f\xc5\xb9\xba\xb5\xb8\xab\xc5\xd4\xcb\xdd\x66\x15",
+    // "CFDateFormatterSetFormat" / M(Xor2) / S(137) / L(24)
+    "\xeb\xee\xec\xc9\xdc\xcd\xee\xc7\xda\xc5\xc9\xdc\xdc\xcd\xda\xfb\xcd\xdc\xee\xc7\xda\xc5\xc9\xdc\xa8\x39\xe9\x5c\xa9\x82\x33\xab\x1c",
+    // "" / M(None) / S(0) / L(0)
+    "\x9e\xb4\x60\x45\x0d\x91\x7a\xb0\x7b\xf6\x59\x3a\xb8\xae\xab\xc1\xb5\x91\x88\xd4\xee\x61\xaf\x14\xa1\x30\x86\xa4\x30\x20\x9a\x17",
+    // "alloc" / M(Rot) / S(120) / L(5)
+    "\xd9\xe4\xe4\xe7\xdb\x78\xc4\x7f\x5e\x31\x9e\x30\xee\x06\xb4\x30",
+    // "" / M(None) / S(0) / L(0)
+    "\x32\xfb\xb4\xdc\x1b\xa1\x8f\xff\xb1\xad\x27\xfb\xd6\x98\xd0\xf7\x11\xe2\x03\x8e\xb4\x2f\x08\x6e\x83\x2c\xa2\x99\x80\x15\x70\x34",
+    // "" / M(None) / S(0) / L(0)
+    "\x25\xfc\xd3\xf6\xd8\x6e\x0b\x06\x3d\xe9\x72\x72\xfb\x5c\x3e\x83\xec\xbd\xd3\x36\xa5\x28\xbb\x6e\xbe\x79\xe1\xca\xe8\xdc\x98\x05",
+    // "" / M(None) / S(0) / L(0)
+    "\x3f\x12\x2d\x97\x8a\x16\x80\x01\xf9\x3d\xb5\xab\x7d\xc8\x24\x34\x30\x36\x45\x5c\x87\xac\x59\xd4\xd3\x74\x6b\x3a\xab\x3d\x62\xa8",
+    // "" / M(None) / S(0) / L(0)
+    "\x0a\xfb\x77\xe0\x8c\xf8\x8c\xe4\x7f\xc9\x37\xff\xbb\xe3\x9e\x83\xd8\x41\xfd\x94\x65\x8d\xbb\x3a\x5a\x11\xf7\x91\xad\x7b\xa8\x7a",
+    // "ASN1_OBJECT_free" / M(Xor3) / S(112) / L(16)
+    "\xc0\xd2\xcf\xb0\xde\xce\xc3\xcb\xc4\xc2\xd5\xde\xe7\xf3\xe4\xe4\x81",
+    // "" / M(None) / S(0) / L(0)
+    "\xa0\x17\x99\x89\x1e\xd8\xa9\x53\x52\x24\x82\x05\x9e\x50\x79\x77\x0c\x12\xfc\x55\x13\x0e\x46\x52\x91\xda\x39\xa5\x53\x50\xff\x95",
+    // "sk_value" / M(Xor2) / S(22) / L(8)
+    "\x75\x6d\x59\x70\x67\x6a\x73\x63\x06\x20\x3c\xd4\xa8\x12\xfd\xa5",
+    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Xor3) / S(155) / L(59)
+    "\xe9\xee\xe5\xee\xba\xe5\xea\xbd\xe5\xe9\xe9\xe5\xed\xbc\xe5\xea\xe6\xe5\xec\xbe\xe5\xef\xe7\xe5\xb9\xb9\xe5\xea\xe7\xe5\xbb\xee\xe5\xeb\xbe\xe5\xba\xed\xe5\xed\xeb\xe5\xea\xed\xe5\xbb\xee\xe5\xe6\xe7\xe5\xbb\xb9\xe5\xe9\xbc\xe5\xe9\xef\xdf\x1e\x69\x8a\x0d\x29\x04\xcf\xb4",
+    // "%02X" / M(Xor2) / S(144) / L(4)
+    "\xa5\xb0\xb2\xd8\x80\x23\x7a\xe3\xf3\xa9\x99\x1a\x10\x65\xf5\x5d",
+    // "IOObjectRelease" / M(Rot) / S(148) / L(15)
+    "\xdd\xe3\xe3\xf6\xfe\xf9\xf7\x08\xe6\xf9\x00\xf9\xf5\x07\xf9\x94",
+    // "kCFBundleIdentifierKey" / M(Xor3) / S(52) / L(22)
+    "\x20\x08\x0d\x09\x3e\x25\x2f\x27\x2e\x02\x2f\x2e\x25\x3f\x22\x2d\x22\x2e\x39\x00\x2e\x32\x4b",
+    // "en0" / M(Xor2) / S(40) / L(3)
+    "\x5d\x56\x08\x38\x7a\xfa\xcd\x4d\x80\x05\xc6\xce\x84\x85\x9e\x55",
+    // "sk_free" / M(Xor4) / S(215) / L(7)
+    "\x03\x1b\x2f\x16\x02\x15\x15\x70\x3d\xd2\xed\x19\x05\xc7\xe7\x34",
+    // "CFArrayGetCount" / M(Xor1) / S(248) / L(15)
+    "\xbb\xbe\xb9\x8a\x8a\x99\x81\xbf\x9d\x8c\xbb\x97\x8d\x96\x8c\xf8",
+    // "" / M(None) / S(0) / L(0)
+    "\x37\xb6\x14\xb5\xfd\xd3\xaa\x69\x39\xca\x7b\x20\xce\xe5\x3f\x17\x94\x59\xb2\x55\x11\xf0\xe7\xeb\x0a\x08\x44\x8a\xd4\x4e\xdd\x83",
+    // "sk_num" / M(Xor2) / S(235) / L(6)
+    "\x88\x90\xa4\x95\x8e\x96\xfb\xcf\x68\xdd\xd8\xf2\x6c\xf9\x00\x23",
+    // "/System/Library/Frameworks/Security.framework/Security" / M(Xor2) / S(74) / L(54)
+    "\x52\x2e\x04\x0e\x09\x18\x10\x52\x31\x14\x1f\x0f\x1c\x0f\x04\x52\x3b\x0f\x1c\x10\x18\x0a\x12\x0f\x16\x0e\x52\x2e\x18\x1e\x08\x0f\x14\x09\x04\x53\x1b\x0f\x1c\x10\x18\x0a\x12\x0f\x16\x52\x2e\x18\x1e\x08\x0f\x14\x09\x04\x7d",
+    // "" / M(None) / S(0) / L(0)
+    "\xd8\xdc\xb2\x8f\x3b\x98\x2d\xdc\x9c\xfd\x80\x03\xae\x1e\x37\x4b\x06\xa4\xd9\x07\x41\x58\x1a\xf5\x32\x2f\xef\xc9\x0b\xb7\x99\x64",
+    // "PKCS7_free" / M(Xor1) / S(215) / L(10)
+    "\x87\x9c\x94\x84\xe0\x88\xb1\xa5\xb2\xb2\xd7\x88\x09\xd2\xb7\x4c",
+    // "kCFTypeArrayCallBacks" / M(Xor4) / S(220) / L(21)
+    "\x83\xab\xae\xbc\x91\x98\x8d\xa9\x9a\x9a\x89\x91\xab\x89\x84\x84\xaa\x89\x8b\x83\x9b\xe8",
+    // "dlsym" / M(Rot) / S(227) / L(5)
+    "\x47\x4f\x56\x5c\x50\xe3\x03\x08\xe4\x88\xef\xbd\x8c\x81\x29\xe7",
+    // "CFDataGetBytePtr" / M(Rot) / S(60) / L(16)
+    "\x7f\x82\x80\x9d\xb0\x9d\x83\xa1\xb0\x7e\xb5\xb0\xa1\x8c\xb0\xae\x3c",
+    // "CFBundleUnloadExecutable" / M(Xor1) / S(218) / L(24)
+    "\x99\x9c\x98\xaf\xb4\xbe\xb6\xbf\x8f\xb4\xb6\xb5\xbb\xbe\x9f\xa2\xbf\xb9\xaf\xae\xbb\xb8\xb6\xbf\xda\xcd\x42\x50\x6c\x01\x7b\x53\xed",
+    // "CFURLCreateFromFileSystemRepresentation" / M(Xor3) / S(66) / L(39)
+    "\x31\x34\x27\x20\x3e\x31\x00\x17\x13\x06\x17\x34\x00\x1d\x1f\x34\x1b\x1e\x17\x21\x0b\x01\x06\x17\x1f\x20\x17\x02\x00\x17\x01\x17\x1c\x06\x13\x06\x1b\x1d\x1c\x72\xb3\xb8\xe2\x71\xe0\x07\xcf\xc8",
+    // "611e5b662c593a08ff58d14ae22452d198df6c60" / M(Rot) / S(5) / L(40)
+    "\x3b\x36\x36\x6a\x3a\x67\x3b\x3b\x37\x68\x3a\x3e\x38\x66\x35\x3d\x6b\x6b\x3a\x3d\x69\x36\x39\x66\x6a\x37\x37\x39\x3a\x37\x69\x36\x3e\x3d\x69\x6b\x3b\x68\x3b\x35\x05\x67\xaf\x68\x64\xb2\xcc\x8a\x17",
+    // "61:1E:5B:66:2C:59:3A:08:FF:58:D1:4A:E2:24:52:D1:98:DF:6C:60" / M(Xor3) / S(14) / L(59)
+    "\x64\x63\x68\x63\x17\x68\x67\x10\x68\x64\x64\x68\x60\x11\x68\x67\x6b\x68\x61\x13\x68\x62\x6a\x68\x14\x14\x68\x67\x6a\x68\x16\x63\x68\x66\x13\x68\x17\x60\x68\x60\x66\x68\x67\x60\x68\x16\x63\x68\x6b\x6a\x68\x16\x14\x68\x64\x11\x68\x64\x62\x52\xe3\x46\xb5\x72\x77\x47\x87\x6d",
+    // "RTLD_MAIN_ONLY" / M(Rot) / S(31) / L(14)
+    "\x71\x73\x6b\x63\x7e\x6c\x60\x68\x6d\x7e\x6e\x6d\x6b\x78\x1f\x05",
+    // "" / M(None) / S(0) / L(0)
+    "\x35\x2c\xe7\x8e\xf0\xc2\xb1\x26\x2d\x5b\xd7\x70\x46\xc6\xf9\x6e\xf2\x09\x8f\xed\xff\xaf\xc7\xd6\xe7\xe5\xcb\x64\xad\xca\xae\x7b",
+    // "CFURLCreateCopyAppendingPathComponent" / M(Xor1) / S(8) / L(37)
+    "\x4b\x4e\x5d\x5a\x44\x4b\x7a\x6d\x69\x7c\x6d\x4b\x67\x78\x71\x49\x78\x78\x6d\x66\x6c\x61\x66\x6f\x58\x69\x7c\x60\x4b\x67\x65\x78\x67\x66\x6d\x66\x7c\x08",
+    // "61:1e:5b:66:2c:59:3a:08:ff:58:d1:4a:e2:24:52:d1:98:df:6c:60" / M(Rot) / S(122) / L(59)
+    "\xb0\xab\xb4\xab\xdf\xb4\xaf\xdc\xb4\xb0\xb0\xb4\xac\xdd\xb4\xaf\xb3\xb4\xad\xdb\xb4\xaa\xb2\xb4\xe0\xe0\xb4\xaf\xb2\xb4\xde\xab\xb4\xae\xdb\xb4\xdf\xac\xb4\xac\xae\xb4\xaf\xac\xb4\xde\xab\xb4\xb3\xb2\xb4\xde\xe0\xb4\xb0\xdd\xb4\xb0\xaa\x7a\xfb\xd7\x4e\xe4\x35\x5a\x3a\x95",
+    // "kCFBundleIdentifierKey" / M(Rot) / S(65) / L(22)
+    "\xac\x84\x87\x83\xb6\xaf\xa5\xad\xa6\x8a\xa5\xa6\xaf\xb5\xaa\xa7\xaa\xa6\xb3\x8c\xa6\xba\x41",
+    // "Contents" / M(Xor4) / S(41) / L(8)
+    "\xd3\xff\xfe\xe4\xf5\xfe\xe4\xe3\x90\xc3\x9d\x94\x48\x04\xbe\x4d",
+    // "strncmp" / M(Xor2) / S(14) / L(7)
+    "\x6d\x6a\x6c\x70\x7d\x73\x6e\x1e\xcb\xbb\x54\x4b\x66\x57\x78\x03",
+    // "" / M(None) / S(0) / L(0)
+    "\x3c\x91\x5f\xd6\xe5\x2f\x6e\x97\x45\x1c\xbe\x3b\x2a\xfb\x78\x6b\x02\xda\x33\xbf\x3e\x11\x71\xb1\xe1\x90\x40\x47\x63\x07\x70\xdf",
+    // "Contents" / M(Xor3) / S(55) / L(8)
+    "\x04\x28\x29\x33\x22\x29\x33\x34\x47\xaf\xab\xdb\x71\xc9\x50\xc1",
+    // "" / M(None) / S(0) / L(0)
+    "\x8d\x1f\x52\xf5\xac\xc1\x1b\x93\x61\x1d\x7e\xfb\x77\x97\x16\xc2\xcd\x7a\x4a\xa5\x7a\x89\xc3\x46\xa6\x6c\x19\xcc\xec\x2b\xaf\x59",
+    // "CFTimeZoneCreateWithTimeIntervalFromGMT" / M(Xor1) / S(3) / L(39)
+    "\x40\x45\x57\x6a\x6e\x66\x59\x6c\x6d\x66\x40\x71\x66\x62\x77\x66\x54\x6a\x77\x6b\x57\x6a\x6e\x66\x4a\x6d\x77\x66\x71\x75\x62\x6f\x45\x71\x6c\x6e\x44\x4e\x57\x03\x73\x57\xfe\x5f\x24\x3f\x23\x66",
 };
 
 // Table for storing pointers
 static void *AppStart_Pointers[608] = {
+    ((void *) EVP_DigestInit),
+    ((void *) X509_free),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) X509_STORE_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_write),
-    ((void *) X509_NAME_get_text_by_NID),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) strlen),
+    ((void *) NULL),
+    ((void *) SHA1_Final),
+    ((void *) NULL),
+    ((void *) PKCS7_get0_signers),
+    ((void *) NULL),
+    ((void *) ASN1_OBJECT_free),
+    ((void *) NULL),
+    ((void *) dlopen),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) CFStringCreateWithCString),
+    ((void *) NULL),
+    ((void *) EVP_DigestUpdate),
+    ((void *) CFStringCreateWithCString),
+    ((void *) EVP_MD_CTX_init),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_DigestFinal),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) PKCS7_get0_signers),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) RTLD_MAIN_ONLY),
+    ((void *) NULL),
+    ((void *) X509_digest),
+    ((void *) NULL),
+    ((void *) BIO_s_mem),
+    ((void *) ASN1_INTEGER_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) OBJ_txt2obj),
+    ((void *) SHA1_Final),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) BIO_s_mem),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_INTEGER_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) OpenSSL_add_all_digests),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) SHA1),
+    ((void *) BIO_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_DigestFinal),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) strncmp),
+    ((void *) BIO_write),
     ((void *) NULL),
-    ((void *) glob),
     ((void *) NULL),
-    ((void *) d2i_X509_bio),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) glob_b),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_INTEGER_get),
+    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -1721,238 +1823,13 @@ static void *AppStart_Pointers[608] = {
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) sk_num),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) PKCS7_verify),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) X509_STORE_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) X509_STORE_free),
-    ((void *) NULL),
-    ((void *) strlen),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_get_digestbyname),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) OpenSSL_add_all_digests),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) CFStringCreateWithCString),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) CFStringCreateWithCString),
-    ((void *) NULL),
-    ((void *) SHA1_Final),
-    ((void *) strlen),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestInit),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_write),
-    ((void *) BIO_new),
-    ((void *) NULL),
-    ((void *) dlsym),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) strncmp),
-    ((void *) NULL),
-    ((void *) PKCS7_free),
-    ((void *) SHA1),
-    ((void *) ASN1_get_object),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) dlopen),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_s_mem),
-    ((void *) strlen),
-    ((void *) PKCS7_get0_signers),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) c2i_ASN1_INTEGER),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestFinal),
-    ((void *) BIO_free),
-    ((void *) globfree),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_INTEGER_get),
-    ((void *) NULL),
-    ((void *) CFStringCreateWithBytes),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) dlopen),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_INTEGER_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) PKCS7_get0_signers),
+    ((void *) SHA1_Init),
     ((void *) X509_digest),
     ((void *) NULL),
     ((void *) NULL),
+    ((void *) sk_value),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) glob),
-    ((void *) X509_NAME_get_text_by_NID),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) CFStringCreateWithCString),
-    ((void *) NULL),
-    ((void *) d2i_X509_bio),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestFinal),
-    ((void *) sk_num),
-    ((void *) OBJ_txt2obj),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) SHA1_Update),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) OBJ_txt2obj),
-    ((void *) RTLD_MAIN_ONLY),
-    ((void *) PKCS7_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) dlopen),
-    ((void *) NULL),
-    ((void *) BIO_s_mem),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) RTLD_MAIN_ONLY),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) SHA1_Init),
-    ((void *) BIO_new),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) SHA1),
-    ((void *) NULL),
-    ((void *) SHA1_Init),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) OpenSSL_add_all_digests),
-    ((void *) NULL),
-    ((void *) X509_STORE_new),
-    ((void *) CFStringCreateWithBytes),
-    ((void *) NULL),
-    ((void *) globfree),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_INTEGER_free),
-    ((void *) BIO_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) OBJ_txt2obj),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -1966,100 +1843,16 @@ static void *AppStart_Pointers[608] = {
     ((void *) glob_b),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) sk_free),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) SHA1_Update),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) PKCS7_get0_signers),
     ((void *) ASN1_get_object),
     ((void *) NULL),
-    ((void *) sk_value),
+    ((void *) CFStringCreateWithBytes),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestInit),
-    ((void *) X509_get_ext_by_OBJ),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) X509_get_ext_by_OBJ),
-    ((void *) NULL),
-    ((void *) X509_STORE_add_cert),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) sk_free),
-    ((void *) X509_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_MD_CTX_init),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) X509_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) SHA1_Final),
-    ((void *) EVP_MD_CTX_init),
     ((void *) X509_STORE_new),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) sk_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestUpdate),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
     ((void *) PKCS7_verify),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) PKCS7_free),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_OBJECT_free),
-    ((void *) d2i_PKCS7_bio),
-    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -2084,153 +1877,17 @@ static void *AppStart_Pointers[608] = {
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
+    ((void *) PKCS7_free),
+    ((void *) CFStringCreateWithBytes),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestUpdate),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) X509_STORE_new),
-    ((void *) NULL),
-    ((void *) sk_num),
-    ((void *) sk_value),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestFinal),
-    ((void *) SHA1_Update),
-    ((void *) NULL),
-    ((void *) BIO_new),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_DigestInit),
-    ((void *) X509_digest),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
+    ((void *) X509_NAME_get_text_by_NID),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) X509_NAME_get_text_by_NID),
     ((void *) NULL),
-    ((void *) X509_STORE_add_cert),
-    ((void *) d2i_X509_bio),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_MD_CTX_init),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) CFStringCreateWithBytes),
-    ((void *) NULL),
-    ((void *) ASN1_INTEGER_get),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_write),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) glob_b),
-    ((void *) NULL),
-    ((void *) SHA1),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) BIO_s_mem),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) PKCS7_verify),
-    ((void *) X509_STORE_add_cert),
-    ((void *) X509_get_ext_by_OBJ),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) d2i_PKCS7_bio),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) sk_value),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_INTEGER_get),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) glob),
-    ((void *) X509_digest),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) ASN1_OBJECT_free),
-    ((void *) NULL),
-    ((void *) strncmp),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) NULL),
-    ((void *) EVP_get_digestbyname),
-    ((void *) NULL),
+    ((void *) SHA1_Update),
     ((void *) ASN1_get_object),
     ((void *) NULL),
     ((void *) NULL),
@@ -2239,9 +1896,19 @@ static void *AppStart_Pointers[608] = {
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) SHA1_Final),
-    ((void *) c2i_ASN1_INTEGER),
     ((void *) globfree),
+    ((void *) BIO_new),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_NAME_get_text_by_NID),
+    ((void *) BIO_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_STORE_add_cert),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -2251,33 +1918,357 @@ static void *AppStart_Pointers[608] = {
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_STORE_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_DigestFinal),
+    ((void *) X509_STORE_add_cert),
+    ((void *) NULL),
+    ((void *) dlsym),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) BIO_new),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_get_ext_by_OBJ),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_STORE_free),
     ((void *) OpenSSL_add_all_digests),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
+    ((void *) SHA1_Final),
+    ((void *) NULL),
+    ((void *) BIO_write),
+    ((void *) NULL),
+    ((void *) EVP_get_digestbyname),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) dlsym),
+    ((void *) NULL),
+    ((void *) sk_free),
+    ((void *) PKCS7_verify),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) c2i_ASN1_INTEGER),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) sk_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_INTEGER_get),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) SHA1),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_DigestInit),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) SHA1_Update),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_OBJECT_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) OBJ_txt2obj),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) globfree),
+    ((void *) NULL),
+    ((void *) X509_free),
+    ((void *) NULL),
+    ((void *) strlen),
+    ((void *) NULL),
+    ((void *) BIO_s_mem),
+    ((void *) NULL),
+    ((void *) X509_get_ext_by_OBJ),
+    ((void *) NULL),
+    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) SHA1_Init),
     ((void *) NULL),
-    ((void *) ASN1_INTEGER_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) BIO_new),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_get_ext_by_OBJ),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) d2i_PKCS7_bio),
+    ((void *) d2i_X509_bio),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) PKCS7_get0_signers),
+    ((void *) glob),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) strlen),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) glob_b),
+    ((void *) X509_STORE_add_cert),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_get_digestbyname),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) X509_free),
-    ((void *) glob_b),
-    ((void *) ASN1_OBJECT_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) PKCS7_free),
+    ((void *) NULL),
+    ((void *) d2i_X509_bio),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) BIO_write),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) glob),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_get_object),
+    ((void *) ASN1_INTEGER_free),
+    ((void *) OpenSSL_add_all_digests),
+    ((void *) EVP_DigestInit),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_MD_CTX_init),
+    ((void *) globfree),
+    ((void *) sk_num),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) EVP_get_digestbyname),
+    ((void *) CFStringCreateWithCString),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_digest),
+    ((void *) sk_value),
+    ((void *) EVP_DigestUpdate),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) BIO_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) PKCS7_verify),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) c2i_ASN1_INTEGER),
+    ((void *) NULL),
+    ((void *) strncmp),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) d2i_PKCS7_bio),
+    ((void *) d2i_X509_bio),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) SHA1_Update),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) CFStringCreateWithBytes),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) RTLD_MAIN_ONLY),
+    ((void *) sk_num),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) SHA1_Init),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) OBJ_txt2obj),
+    ((void *) X509_STORE_new),
+    ((void *) NULL),
+    ((void *) glob),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) dlopen),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) dlopen),
+    ((void *) ASN1_INTEGER_get),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) c2i_ASN1_INTEGER),
+    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) dlsym),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) EVP_get_digestbyname),
+    ((void *) NULL),
+    ((void *) SHA1),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) X509_STORE_free),
+    ((void *) EVP_MD_CTX_init),
+    ((void *) X509_STORE_new),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) ASN1_OBJECT_free),
+    ((void *) NULL),
+    ((void *) sk_value),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) sk_free),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) sk_num),
+    ((void *) NULL),
+    ((void *) NULL),
+    ((void *) PKCS7_free),
+    ((void *) NULL),
+    ((void *) dlsym),
+    ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -2286,8 +2277,9 @@ static void *AppStart_Pointers[608] = {
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
-    ((void *) c2i_ASN1_INTEGER),
     ((void *) NULL),
+    ((void *) NULL),
+    ((void *) strncmp),
     ((void *) NULL),
     ((void *) NULL),
     ((void *) NULL),
@@ -2304,208 +2296,209 @@ static void *AppStart_Pointers[608] = {
 #pragma clang diagnostic ignored "-Wused-but-marked-unused"
 
 // Global variables
-static int AppStart_OQXVTRTLJNGB __unused;
-static int AppStart_BCUSHWQBQIYD __unused;
-static int AppStart_KHUCBBCKRRYI __unused;
-static int AppStart_BEPGINIPINAM __unused;
-static int AppStart_QURYUQYAXZDW __unused;
-static int AppStart_YJBSGWVGKBWU __unused;
-static int AppStart_OKHTNGGFLAEW __unused;
-static int AppStart_NZRTFEYXLZGX __unused;
+static int AppStart_MSPDDDBHHLST __unused;
+static int AppStart_TAYOLYAFCQUR __unused;
+static int AppStart_IZAWNPEWLRYK __unused;
+static int AppStart_RERUSLUPGJGO __unused;
+static int AppStart_KQRYOKKSXJZQ __unused;
+static int AppStart_AFVGOIDOAPEE __unused;
+static int AppStart_SWFDLSOJVACE __unused;
+static int AppStart_BNTZVUIXDFAJ __unused;
 
 
-#define AppStart_ASN1_get_object_02560084 ((__AppStart_ASN1_get_object) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction005, 132, 214, 16))
-#define AppStart_ASN1_INTEGER_free_00E000BA ((__AppStart_ASN1_INTEGER_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction00B, 186, 238, 18))
-#define AppStart_ASN1_INTEGER_get_00EB00A8 ((__AppStart_ASN1_INTEGER_get) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction004, 168, 124, 17))
-#define AppStart_ASN1_OBJECT_free_0256024A ((__AppStart_ASN1_OBJECT_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00A, 586, 229, 17))
-#define AppStart_BIO_free_00EB00A3 ((__AppStart_BIO_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction007, 163, 132, 16))
-#define AppStart_BIO_free_00EB0107 ((__AppStart_BIO_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction00A, 263, 175, 16))
-#define AppStart_BIO_new_02560075 ((__AppStart_BIO_new) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction005, 117, 190, 16))
-#define AppStart_BIO_new_025600F0 ((__AppStart_BIO_new) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00A, 240, 80, 16))
-#define AppStart_BIO_s_mem_00E001E5 ((__AppStart_BIO_s_mem) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction007, 485, 131, 16))
-#define AppStart_BIO_s_mem_0256008F ((__AppStart_BIO_s_mem) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00A, 143, 27, 16))
-#define AppStart_BIO_write_00E00074 ((__AppStart_BIO_write) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction006, 116, 200, 16))
-#define AppStart_BIO_write_00EB01DA ((__AppStart_BIO_write) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction007, 474, 209, 16))
-#define AppStart_c2i_ASN1_INTEGER_00EB025A ((__AppStart_c2i_ASN1_INTEGER) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction00B, 602, 179, 17))
-#define AppStart_CC_SHA1_00690235 ((__AppStart_CC_SHA1) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction008, 565, 119, 16))
-#define AppStart_CC_SHA1_Final_00690110 ((__AppStart_CC_SHA1_Final) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction00A, 272, 8, 16))
-#define AppStart_CFArrayCreateMutable_01AA0183 ((__AppStart_CFArrayCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction003, 387, 141, 21))
-#define AppStart_CFArrayGetValueAtIndex_016C003C ((__AppStart_CFArrayGetValueAtIndex) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00A, 60, 237, 23))
-#define AppStart_CFArrayGetValueAtIndex_016C01B2 ((__AppStart_CFArrayGetValueAtIndex) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction004, 434, 91, 23))
-#define AppStart_CFBundleGetMainBundle_01AA017F ((__AppStart_CFBundleGetMainBundle) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction00C, 383, 3, 22))
-#define AppStart_CFBundleUnloadExecutable_016C005A ((__AppStart_CFBundleUnloadExecutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, 90, 220, 33))
-#define AppStart_CFDataAppendBytes_016C01EF ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction004, 495, 219, 18))
-#define AppStart_CFDataCreate_003501A6 ((__AppStart_CFDataCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction009, 422, 3, 16))
-#define AppStart_CFDataCreateMutable_016C0114 ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, 276, 76, 20))
-#define AppStart_CFDataCreateMutable_016C0155 ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, 341, 144, 20))
-#define AppStart_CFDataCreateMutable_01AA0155 ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction007, 341, 144, 20))
-#define AppStart_CFDataGetBytePtr_016C0186 ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction004, 390, 84, 17))
-#define AppStart_CFDataGetLength_0035003D ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction003, 61, 194, 16))
-#define AppStart_CFDateFormatterCreate_003500C2 ((__AppStart_CFDateFormatterCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, 194, 21, 22))
-#define AppStart_CFDictionaryCreateMutable_01AA003E ((__AppStart_CFDictionaryCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, 62, 97, 34))
-#define AppStart_CFDictionaryGetValue_016C0089 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction003, 137, 243, 21))
-#define AppStart_CFDictionarySetValue_016C002C ((__AppStart_CFDictionarySetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, 44, 214, 21))
-#define AppStart_CFNumberCreate_01AA0157 ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction005, 343, 144, 16))
-#define AppStart_CFReadStreamRead_0035007C ((__AppStart_CFReadStreamRead) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction003, 124, 72, 17))
-#define AppStart_CFReadStreamRead_003501B9 ((__AppStart_CFReadStreamRead) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction006, 441, 37, 17))
-#define AppStart_CFRelease_00350098 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction006, 152, 49, 16))
-#define AppStart_CFRelease_00350250 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction008, 592, 15, 16))
-#define AppStart_CFRelease_00350252 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction009, 594, 9, 16))
-#define AppStart_CFRelease_016C0098 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, 152, 49, 16))
-#define AppStart_CFRelease_016C0250 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction008, 592, 15, 16))
-#define AppStart_CFRelease_01AA0098 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction006, 152, 49, 16))
-#define AppStart_CFRelease_01AA0250 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction008, 592, 15, 16))
-#define AppStart_CFRelease_01AA0252 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, 594, 9, 16))
-#define AppStart_CFStringGetFileSystemRepresentation_016C00C3 ((__AppStart_CFStringGetFileSystemRepresentation) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction003, 195, 108, 36))
-#define AppStart_d2i_PKCS7_bio_00EB01F4 ((__AppStart_d2i_PKCS7_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction009, 500, 174, 16))
-#define AppStart_d2i_PKCS7_bio_02560185 ((__AppStart_d2i_PKCS7_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction005, 389, 202, 16))
-#define AppStart_d2i_X509_bio_025600D4 ((__AppStart_d2i_X509_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction007, 212, 67, 16))
-#define AppStart_EVP_DigestFinal_025600D7 ((__AppStart_EVP_DigestFinal) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00A, 215, 77, 16))
-#define AppStart_EVP_DigestInit_00E0012E ((__AppStart_EVP_DigestInit) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction00B, 302, 104, 16))
-#define AppStart_EVP_DigestUpdate_00E0015B ((__AppStart_EVP_DigestUpdate) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction005, 347, 184, 17))
-#define AppStart_EVP_get_digestbyname_00E00221 ((__AppStart_EVP_get_digestbyname) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction007, 545, 92, 21))
-#define AppStart_EVP_MD_CTX_init_02560149 ((__AppStart_EVP_MD_CTX_init) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction008, 329, 108, 16))
-#define AppStart_exit_00690078 ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction006, 120, 18, 16))
-#define AppStart_exit_0069007B ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction00A, 123, 121, 16))
-#define AppStart_exit_006900FE ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction007, 254, 148, 16))
-#define AppStart_exit_006A007B ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction00A, 123, 121, 16))
-#define AppStart_exit_006A00FE ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction007, 254, 148, 16))
-#define AppStart_exit_0196007B ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction00A, 123, 121, 16))
-#define AppStart_exit_019600FE ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction007, 254, 148, 16))
-#define AppStart_OQXVTRTLJNGB_00350116 ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction006, AppStart_OQXVTRTLJNGB, 116, 18))
-#define AppStart_OQXVTRTLJNGB_016C0096 ((__AppStart_CFDictionaryAddValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction008, AppStart_OQXVTRTLJNGB, 221, 21))
-#define AppStart_OQXVTRTLJNGB_016C0230 ((__AppStart_CFArrayGetCount) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction009, AppStart_OQXVTRTLJNGB, 237, 16))
-#define AppStart_OQXVTRTLJNGB_01A10115 ((__AppStart_IOBSDNameMatching) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 417, 111, 49, AppStart_ObfuscationFunction005, AppStart_OQXVTRTLJNGB, 25, 18))
-#define AppStart_OQXVTRTLJNGB_01AA007A ((__AppStart_CFEqual) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction007, AppStart_OQXVTRTLJNGB, 53, 16))
-#define AppStart_BCUSHWQBQIYD_00350193 ((__AppStart_CFReadStreamClose) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00C, AppStart_BCUSHWQBQIYD, 172, 18))
-#define AppStart_BCUSHWQBQIYD_00350207 ((__AppStart_CFDateFormatterSetProperty) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, AppStart_BCUSHWQBQIYD, 142, 35))
-#define AppStart_BCUSHWQBQIYD_00350217 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction009, AppStart_BCUSHWQBQIYD, 170, 21))
-#define AppStart_BCUSHWQBQIYD_00C00214 ((__AppStart_IORegistryEntryCreateCFProperty) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 192, 108, 49, AppStart_ObfuscationFunction009, AppStart_BCUSHWQBQIYD, 178, 32))
-#define AppStart_BCUSHWQBQIYD_016C0089 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction003, AppStart_BCUSHWQBQIYD, 243, 21))
-#define AppStart_BCUSHWQBQIYD_016C00ED ((__AppStart_CFBundleGetValueForInfoDictionaryKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00B, AppStart_BCUSHWQBQIYD, 3, 37))
-#define AppStart_BCUSHWQBQIYD_016C014E ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction005, AppStart_BCUSHWQBQIYD, 243, 16))
-#define AppStart_BCUSHWQBQIYD_016C0226 ((__AppStart_CFArrayCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, AppStart_BCUSHWQBQIYD, 191, 21))
-#define AppStart_BCUSHWQBQIYD_01AA014E ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction005, AppStart_BCUSHWQBQIYD, 243, 16))
-#define AppStart_KHUCBBCKRRYI_0035009F ((__AppStart_CFDateFormatterCreateDateFromString) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00B, AppStart_KHUCBBCKRRYI, 182, 36))
-#define AppStart_KHUCBBCKRRYI_003500F2 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction006, AppStart_KHUCBBCKRRYI, 220, 16))
-#define AppStart_KHUCBBCKRRYI_00C001F2 ((__AppStart_IOServiceGetMatchingServices) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 192, 108, 49, AppStart_ObfuscationFunction00B, AppStart_KHUCBBCKRRYI, 196, 37))
-#define AppStart_KHUCBBCKRRYI_016C00AB ((__AppStart_CFURLCreateWithFileSystemPathRelativeToBase) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00A, AppStart_KHUCBBCKRRYI, 52, 52))
-#define AppStart_KHUCBBCKRRYI_016C01FE ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, AppStart_KHUCBBCKRRYI, 183, 20))
-#define AppStart_KHUCBBCKRRYI_01E30172 ((__AppStart_NSApplicationMain) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 483, 222, 51, AppStart_ObfuscationFunction008, AppStart_KHUCBBCKRRYI, 67, 18))
-#define AppStart_KHUCBBCKRRYI_022E0133 ((__AppStart_SecKeychainSearchCreateFromAttributes) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction009, AppStart_KHUCBBCKRRYI, 65, 38))
-#define AppStart_BEPGINIPINAM_003500F2 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction006, AppStart_BEPGINIPINAM, 220, 16))
-#define AppStart_BEPGINIPINAM_0035021E ((__AppStart_CFURLCreateFromFileSystemRepresentation) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction003, AppStart_BEPGINIPINAM, 27, 48))
-#define AppStart_BEPGINIPINAM_006A007E ((__AppStart_CC_SHA1_Init) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction009, AppStart_BEPGINIPINAM, 208, 16))
-#define AppStart_BEPGINIPINAM_016C00C9 ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00B, AppStart_BEPGINIPINAM, 242, 16))
-#define AppStart_BEPGINIPINAM_016C01CC ((__AppStart_CFDateCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction009, AppStart_BEPGINIPINAM, 120, 16))
-#define AppStart_BEPGINIPINAM_017C023B ((__AppStart_IOIteratorNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 380, 93, 49, AppStart_ObfuscationFunction004, AppStart_BEPGINIPINAM, 145, 16))
-#define AppStart_BEPGINIPINAM_01AA003E ((__AppStart_CFDictionaryCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, AppStart_BEPGINIPINAM, 97, 34))
-#define AppStart_QURYUQYAXZDW_003500E2 ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction009, AppStart_QURYUQYAXZDW, 128, 17))
-#define AppStart_QURYUQYAXZDW_003500ED ((__AppStart_CFBundleGetValueForInfoDictionaryKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00B, AppStart_QURYUQYAXZDW, 3, 37))
-#define AppStart_QURYUQYAXZDW_00350244 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction003, AppStart_QURYUQYAXZDW, 11, 21))
-#define AppStart_QURYUQYAXZDW_016C00DB ((__AppStart_CFReadStreamCreateWithFile) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction003, AppStart_QURYUQYAXZDW, 78, 35))
-#define AppStart_QURYUQYAXZDW_016C0210 ((__AppStart_CFDateFormatterSetFormat) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00B, AppStart_QURYUQYAXZDW, 34, 33))
-#define AppStart_QURYUQYAXZDW_01A1019A ((__AppStart_IORegistryEntryGetParentEntry) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 417, 111, 49, AppStart_ObfuscationFunction008, AppStart_QURYUQYAXZDW, 41, 38))
-#define AppStart_QURYUQYAXZDW_01AA0089 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction003, AppStart_QURYUQYAXZDW, 243, 21))
-#define AppStart_QURYUQYAXZDW_01AA014E ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction005, AppStart_QURYUQYAXZDW, 243, 16))
-#define AppStart_QURYUQYAXZDW_01AA01F1 ((__AppStart_CFBundleGetIdentifier) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction00B, AppStart_QURYUQYAXZDW, 251, 22))
-#define AppStart_QURYUQYAXZDW_022E01E2 ((__AppStart_SecKeychainOpen) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction00A, AppStart_QURYUQYAXZDW, 139, 16))
-#define AppStart_YJBSGWVGKBWU_00350064 ((__AppStart_CFDataCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, AppStart_YJBSGWVGKBWU, 76, 16))
-#define AppStart_YJBSGWVGKBWU_00350165 ((__AppStart_CFURLCreateCopyAppendingPathComponent) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, AppStart_YJBSGWVGKBWU, 50, 38))
-#define AppStart_YJBSGWVGKBWU_016C00F2 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, AppStart_YJBSGWVGKBWU, 220, 16))
-#define AppStart_YJBSGWVGKBWU_016C01D1 ((__AppStart_CFArrayAppendValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, AppStart_YJBSGWVGKBWU, 95, 19))
-#define AppStart_YJBSGWVGKBWU_016C0227 ((__AppStart_CFTimeZoneCreateWithTimeIntervalFromGMT) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, AppStart_YJBSGWVGKBWU, 216, 48))
-#define AppStart_YJBSGWVGKBWU_01A10010 ((__AppStart_IOMasterPort) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 417, 111, 49, AppStart_ObfuscationFunction005, AppStart_YJBSGWVGKBWU, 75, 16))
-#define AppStart_OKHTNGGFLAEW_00350121 ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction007, AppStart_OKHTNGGFLAEW, 146, 16))
-#define AppStart_OKHTNGGFLAEW_00350190 ((__AppStart_CFAbsoluteTimeGetCurrent) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction009, AppStart_OKHTNGGFLAEW, 46, 33))
-#define AppStart_OKHTNGGFLAEW_016C0093 ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction007, AppStart_OKHTNGGFLAEW, 21, 17))
-#define AppStart_OKHTNGGFLAEW_016C0116 ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction006, AppStart_OKHTNGGFLAEW, 116, 18))
-#define AppStart_OKHTNGGFLAEW_01AA014E ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction005, AppStart_OKHTNGGFLAEW, 243, 16))
-#define AppStart_OKHTNGGFLAEW_01AA024B ((__AppStart_CFReadStreamOpen) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, AppStart_OKHTNGGFLAEW, 180, 17))
-#define AppStart_OKHTNGGFLAEW_02380030 ((__AppStart_SecItemCopyMatching) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction00A, AppStart_OKHTNGGFLAEW, 82, 20))
-#define AppStart_NZRTFEYXLZGX_00350062 ((__AppStart_CFBundleCopyBundleURL) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction007, AppStart_NZRTFEYXLZGX, 57, 22))
-#define AppStart_NZRTFEYXLZGX_0035011F ((__AppStart_CFDictionaryAddValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, AppStart_NZRTFEYXLZGX, 249, 21))
-#define AppStart_NZRTFEYXLZGX_016C0058 ((__AppStart_CFDateCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction004, AppStart_NZRTFEYXLZGX, 245, 16))
-#define AppStart_NZRTFEYXLZGX_016C0076 ((__AppStart_CFArrayAppendValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00B, AppStart_NZRTFEYXLZGX, 14, 19))
-#define AppStart_NZRTFEYXLZGX_01960160 ((__AppStart_CC_SHA1_Update) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction006, AppStart_NZRTFEYXLZGX, 138, 16))
-#define AppStart_NZRTFEYXLZGX_01AA0085 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction00C, AppStart_NZRTFEYXLZGX, 76, 16))
-#define AppStart_IOObjectRelease_00C00122 ((__AppStart_IOObjectRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 192, 108, 49, AppStart_ObfuscationFunction005, 290, 218, 16))
-#define AppStart_kCFBundleIdentifierKey_016C0177 ((__AppStart_kCFBundleIdentifierKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction008, 375, 237, 23))
-#define AppStart_kCFDateFormatterTimeZone_01AA011E ((__AppStart_kCFDateFormatterTimeZone) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, 286, 132, 33))
-#define AppStart_kCFTypeArrayCallBacks_003501C3 ((__AppStart_kCFTypeArrayCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction007, 451, 23, 22))
-#define AppStart_kCFTypeArrayCallBacks_01AA0130 ((__AppStart_kCFTypeArrayCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction003, 304, 136, 22))
-#define AppStart_kCFTypeDictionaryKeyCallBacks_003501A7 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction00A, 423, 130, 38))
-#define AppStart_kCFTypeDictionaryKeyCallBacks_016C0086 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction003, 134, 36, 38))
-#define AppStart_kCFTypeDictionaryKeyCallBacks_01AA0184 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction009, 388, 179, 38))
-#define AppStart_kCFTypeDictionaryValueCallBacks_003500D3 ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 53, 130, 67, AppStart_ObfuscationFunction005, 211, 111, 32))
-#define AppStart_kCFTypeDictionaryValueCallBacks_016C00AC ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 364, 254, 67, AppStart_ObfuscationFunction00C, 172, 64, 32))
-#define AppStart_kCFTypeDictionaryValueCallBacks_01AA00D3 ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 426, 100, 67, AppStart_ObfuscationFunction005, 211, 111, 32))
-#define AppStart_kSecClass_00B300DE ((__AppStart_kSecClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction00B, 222, 4, 16))
-#define AppStart_kSecClass_0238018B ((__AppStart_kSecClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction00B, 395, 148, 16))
-#define AppStart_kSecClassCertificate_00B300B7 ((__AppStart_kSecClassCertificate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction006, 183, 73, 21))
-#define AppStart_kSecClassCertificate_0238012C ((__AppStart_kSecClassCertificate) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction00B, 300, 24, 21))
-#define AppStart_kSecMatchLimit_00B30109 ((__AppStart_kSecMatchLimit) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction006, 265, 68, 16))
-#define AppStart_kSecMatchLimit_022E01F3 ((__AppStart_kSecMatchLimit) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction003, 499, 253, 16))
-#define AppStart_kSecMatchLimitAll_00B300B9 ((__AppStart_kSecMatchLimitAll) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction00A, 185, 57, 18))
-#define AppStart_kSecMatchSearchList_00B30201 ((__AppStart_kSecMatchSearchList) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction007, 513, 189, 20))
-#define AppStart_kSecMatchSearchList_022E0201 ((__AppStart_kSecMatchSearchList) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction007, 513, 189, 20))
-#define AppStart_kSecMatchSubjectContains_022E0101 ((__AppStart_kSecMatchSubjectContains) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction005, 257, 138, 33))
-#define AppStart_kSecReturnRef_00B3006E ((__AppStart_kSecReturnRef) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction007, 110, 185, 16))
-#define AppStart_kSecReturnRef_02380163 ((__AppStart_kSecReturnRef) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction004, 355, 170, 16))
-#define AppStart_longjmp_0069009C ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction00A, 156, 250, 16))
-#define AppStart_longjmp_00690118 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 105, 194, 33, AppStart_ObfuscationFunction00B, 280, 96, 16))
-#define AppStart_longjmp_006A009C ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction00A, 156, 250, 16))
-#define AppStart_longjmp_006A00BC ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction005, 188, 20, 16))
-#define AppStart_longjmp_0196009C ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction00A, 156, 250, 16))
-#define AppStart_longjmp_019600BC ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction005, 188, 20, 16))
-#define AppStart_longjmp_01960118 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 406, 236, 33, AppStart_ObfuscationFunction00B, 280, 96, 16))
-#define AppStart_OBJ_txt2obj_0256010C ((__AppStart_OBJ_txt2obj) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00B, 268, 238, 16))
-#define AppStart_objc_getClass_009B0191 ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction005, 401, 140, 16))
-#define AppStart_objc_getClass_009B023E ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction00B, 574, 5, 16))
-#define AppStart_objc_getClass_020A00B1 ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction004, 177, 113, 16))
-#define AppStart_objc_getClass_020A0191 ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction005, 401, 140, 16))
-#define AppStart_objc_getClass_020A023E ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction00B, 574, 5, 16))
-#define AppStart_objc_getClass_02530191 ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 595, 54, 23, AppStart_ObfuscationFunction005, 401, 140, 16))
-#define AppStart_objc_msgSend_009B00EA ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction006, 234, 231, 16))
-#define AppStart_objc_msgSend_009B0174 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction006, 372, 207, 16))
-#define AppStart_objc_msgSend_009B025E ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction005, 606, 220, 16))
-#define AppStart_objc_msgSend_020A00EA ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction006, 234, 231, 16))
-#define AppStart_objc_msgSend_020A0174 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction006, 372, 207, 16))
-#define AppStart_objc_msgSend_020A025E ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction005, 606, 220, 16))
-#define AppStart_objc_msgSend_025300EA ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 595, 54, 23, AppStart_ObfuscationFunction006, 234, 231, 16))
-#define AppStart_objc_msgSend_0253025E ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 595, 54, 23, AppStart_ObfuscationFunction005, 606, 220, 16))
-#define AppStart_OpenSSL_add_all_digests_00EB005C ((__AppStart_OpenSSL_add_all_digests) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction005, 92, 138, 32))
-#define AppStart_OpenSSL_add_all_digests_0256005C ((__AppStart_OpenSSL_add_all_digests) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction005, 92, 138, 32))
-#define AppStart_PKCS7_free_00EB0082 ((__AppStart_PKCS7_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction009, 130, 120, 16))
-#define AppStart_PKCS7_free_0256016A ((__AppStart_PKCS7_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction007, 362, 27, 16))
-#define AppStart_PKCS7_get0_signers_02560124 ((__AppStart_PKCS7_get0_signers) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction003, 292, 106, 19))
-#define AppStart_PKCS7_verify_02560032 ((__AppStart_PKCS7_verify) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction008, 50, 59, 16))
-#define AppStart_SecCertificateCopyData_00B3002A ((__AppStart_SecCertificateCopyData) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 179, 229, 55, AppStart_ObfuscationFunction003, 42, 88, 23))
-#define AppStart_SecCertificateCopyData_023801ED ((__AppStart_SecCertificateCopyData) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction006, 493, 29, 23))
-#define AppStart_SecKeychainSearchCopyNext_022E0066 ((__AppStart_SecKeychainSearchCopyNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 558, 115, 55, AppStart_ObfuscationFunction007, 102, 229, 34))
-#define AppStart_SecKeychainSearchCopyNext_02380066 ((__AppStart_SecKeychainSearchCopyNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 568, 243, 55, AppStart_ObfuscationFunction007, 102, 229, 34))
-#define AppStart_sel_registerName_009B0119 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction006, 281, 153, 17))
-#define AppStart_sel_registerName_009B021B ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 155, 45, 23, AppStart_ObfuscationFunction009, 539, 197, 17))
-#define AppStart_sel_registerName_020A0044 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction005, 68, 21, 17))
-#define AppStart_sel_registerName_020A0119 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction006, 281, 153, 17))
-#define AppStart_sel_registerName_020A021B ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 522, 163, 23, AppStart_ObfuscationFunction009, 539, 197, 17))
-#define AppStart_sel_registerName_02530044 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 595, 54, 23, AppStart_ObfuscationFunction005, 68, 21, 17))
-#define AppStart_sel_registerName_02530119 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 595, 54, 23, AppStart_ObfuscationFunction006, 281, 153, 17))
-#define AppStart_setjmp_006A0072 ((__AppStart_setjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 106, 206, 33, AppStart_ObfuscationFunction003, 114, 77, 16))
-#define AppStart_SHA1_025600F6 ((__AppStart_SHA1) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction003, 246, 127, 16))
-#define AppStart_SHA1_Final_00E00067 ((__AppStart_SHA1_Final) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction008, 103, 111, 16))
-#define AppStart_SHA1_Init_00E00243 ((__AppStart_SHA1_Init) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction007, 579, 218, 16))
-#define AppStart_SHA1_Update_00EB00DC ((__AppStart_SHA1_Update) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction005, 220, 167, 16))
-#define AppStart_sk_free_0256011A ((__AppStart_sk_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00A, 282, 216, 16))
-#define AppStart_sk_num_025601AB ((__AppStart_sk_num) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction003, 427, 123, 16))
-#define AppStart_sk_value_02560127 ((__AppStart_sk_value) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction00C, 295, 31, 16))
-#define AppStart_X509_digest_025600C6 ((__AppStart_X509_digest) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction008, 198, 193, 16))
-#define AppStart_X509_free_00E00248 ((__AppStart_X509_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction003, 584, 131, 16))
-#define AppStart_X509_get_ext_by_OBJ_00EB013D ((__AppStart_X509_get_ext_by_OBJ) AppStart_LookupFunction015(AppStart_ObfuscationFunction003, 235, 99, 16, AppStart_ObfuscationFunction005, 317, 29, 20))
-#define AppStart_X509_NAME_get_text_by_NID_00E00009 ((__AppStart_X509_NAME_get_text_by_NID) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction009, 9, 191, 34))
-#define AppStart_X509_STORE_add_cert_00E001C7 ((__AppStart_X509_STORE_add_cert) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction006, 455, 246, 20))
-#define AppStart_X509_STORE_free_02560036 ((__AppStart_X509_STORE_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 598, 224, 16, AppStart_ObfuscationFunction004, 54, 125, 16))
-#define AppStart_X509_STORE_new_00E000FF ((__AppStart_X509_STORE_new) AppStart_LookupFunction015(AppStart_ObfuscationFunction009, 224, 29, 16, AppStart_ObfuscationFunction007, 255, 179, 16))
+#define AppStart_ASN1_get_object_003001AE ((__AppStart_ASN1_get_object) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction00B, 430, 189, 16))
+#define AppStart_ASN1_INTEGER_free_01FA0049 ((__AppStart_ASN1_INTEGER_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction003, 73, 94, 18))
+#define AppStart_ASN1_INTEGER_get_01FA0131 ((__AppStart_ASN1_INTEGER_get) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction003, 305, 131, 17))
+#define AppStart_ASN1_OBJECT_free_01FA0012 ((__AppStart_ASN1_OBJECT_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction007, 18, 188, 17))
+#define AppStart_BIO_free_00300055 ((__AppStart_BIO_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction009, 85, 55, 16))
+#define AppStart_BIO_free_02550055 ((__AppStart_BIO_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction009, 85, 55, 16))
+#define AppStart_BIO_new_01FA00DD ((__AppStart_BIO_new) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction00C, 221, 183, 16))
+#define AppStart_BIO_s_mem_01FA003D ((__AppStart_BIO_s_mem) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction003, 61, 102, 16))
+#define AppStart_BIO_s_mem_02550034 ((__AppStart_BIO_s_mem) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction00A, 52, 108, 16))
+#define AppStart_BIO_write_01FA01A8 ((__AppStart_BIO_write) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction008, 424, 103, 16))
+#define AppStart_BIO_write_0255006A ((__AppStart_BIO_write) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction008, 106, 228, 16))
+#define AppStart_c2i_ASN1_INTEGER_0030012B ((__AppStart_c2i_ASN1_INTEGER) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction005, 299, 162, 17))
+#define AppStart_CC_SHA1_018B008D ((__AppStart_CC_SHA1) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction004, 141, 40, 16))
+#define AppStart_CC_SHA1_Update_018B0198 ((__AppStart_CC_SHA1_Update) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction00A, 408, 41, 16))
+#define AppStart_CFArrayAppendValue_00670060 ((__AppStart_CFArrayAppendValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction008, 96, 165, 19))
+#define AppStart_CFArrayGetValueAtIndex_017000E9 ((__AppStart_CFArrayGetValueAtIndex) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction006, 233, 128, 23))
+#define AppStart_CFBundleGetMainBundle_006701EC ((__AppStart_CFBundleGetMainBundle) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction009, 492, 201, 22))
+#define AppStart_CFBundleUnloadExecutable_0067008F ((__AppStart_CFBundleUnloadExecutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction008, 143, 47, 33))
+#define AppStart_CFDataAppendBytes_0067002A ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, 42, 251, 18))
+#define AppStart_CFDataAppendBytes_006701DD ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, 477, 192, 18))
+#define AppStart_CFDataAppendBytes_01730082 ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00A, 130, 174, 18))
+#define AppStart_CFDataCreate_017000C3 ((__AppStart_CFDataCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00C, 195, 55, 16))
+#define AppStart_CFDataCreate_017001F3 ((__AppStart_CFDataCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00B, 499, 77, 16))
+#define AppStart_CFDataGetBytePtr_01730250 ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction004, 592, 60, 17))
+#define AppStart_CFDataGetLength_0170014E ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction005, 334, 133, 16))
+#define AppStart_CFDateFormatterCreate_00670088 ((__AppStart_CFDateFormatterCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, 136, 15, 22))
+#define AppStart_CFDateFormatterSetProperty_0067017E ((__AppStart_CFDateFormatterSetProperty) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, 382, 140, 35))
+#define AppStart_CFDictionarySetValue_017301D4 ((__AppStart_CFDictionarySetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction007, 468, 145, 21))
+#define AppStart_CFEqual_01730201 ((__AppStart_CFEqual) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction006, 513, 182, 16))
+#define AppStart_CFRelease_00670043 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, 67, 40, 16))
+#define AppStart_CFRelease_00670114 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction005, 276, 40, 16))
+#define AppStart_CFRelease_0067022F ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction009, 559, 42, 16))
+#define AppStart_CFRelease_01700043 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00A, 67, 40, 16))
+#define AppStart_CFRelease_01700114 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction005, 276, 40, 16))
+#define AppStart_CFRelease_0170022F ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction009, 559, 42, 16))
+#define AppStart_CFRelease_01730043 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00A, 67, 40, 16))
+#define AppStart_CFRelease_01730114 ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction005, 276, 40, 16))
+#define AppStart_CFRelease_0173022F ((__AppStart_CFRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction009, 559, 42, 16))
+#define AppStart_CFTimeZoneCreateWithTimeIntervalFromGMT_0067025F ((__AppStart_CFTimeZoneCreateWithTimeIntervalFromGMT) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, 607, 3, 48))
+#define AppStart_CFURLCreateFromFileSystemRepresentation_006701FE ((__AppStart_CFURLCreateFromFileSystemRepresentation) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00B, 510, 67, 48))
+#define AppStart_CFURLCreateFromFileSystemRepresentation_01700252 ((__AppStart_CFURLCreateFromFileSystemRepresentation) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00A, 594, 66, 48))
+#define AppStart_CFURLCreateWithFileSystemPathRelativeToBase_0067006E ((__AppStart_CFURLCreateWithFileSystemPathRelativeToBase) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, 110, 139, 52))
+#define AppStart_CFURLCreateWithFileSystemPathRelativeToBase_0067022A ((__AppStart_CFURLCreateWithFileSystemPathRelativeToBase) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction007, 554, 194, 52))
+#define AppStart_d2i_PKCS7_bio_0030016C ((__AppStart_d2i_PKCS7_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction004, 364, 177, 16))
+#define AppStart_d2i_PKCS7_bio_01FA00BE ((__AppStart_d2i_PKCS7_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction004, 190, 231, 16))
+#define AppStart_d2i_X509_bio_01FA01E7 ((__AppStart_d2i_X509_bio) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction007, 487, 124, 16))
+#define AppStart_EVP_DigestFinal_0255001F ((__AppStart_EVP_DigestFinal) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction004, 31, 231, 16))
+#define AppStart_EVP_DigestInit_02550000 ((__AppStart_EVP_DigestInit) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction003, 0, 196, 16))
+#define AppStart_EVP_DigestUpdate_00300089 ((__AppStart_EVP_DigestUpdate) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction007, 137, 67, 17))
+#define AppStart_EVP_get_digestbyname_00300193 ((__AppStart_EVP_get_digestbyname) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction005, 403, 152, 21))
+#define AppStart_EVP_MD_CTX_init_0030001C ((__AppStart_EVP_MD_CTX_init) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction004, 28, 28, 16))
+#define AppStart_exit_0116018C ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 278, 131, 33, AppStart_ObfuscationFunction009, 396, 107, 16))
+#define AppStart_exit_011601AA ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 278, 131, 33, AppStart_ObfuscationFunction00C, 426, 129, 16))
+#define AppStart_exit_018B012D ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction005, 301, 44, 16))
+#define AppStart_exit_018B018C ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction009, 396, 107, 16))
+#define AppStart_exit_018B01AA ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction00C, 426, 129, 16))
+#define AppStart_exit_01B6012D ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction005, 301, 44, 16))
+#define AppStart_exit_01B6018C ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction009, 396, 107, 16))
+#define AppStart_exit_01B601AA ((__AppStart_exit) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction00C, 426, 129, 16))
+#define AppStart_MSPDDDBHHLST_00670007 ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, AppStart_MSPDDDBHHLST, 184, 16))
+#define AppStart_MSPDDDBHHLST_00670110 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, AppStart_MSPDDDBHHLST, 184, 16))
+#define AppStart_MSPDDDBHHLST_017000C2 ((__AppStart_CFBundleGetValueForInfoDictionaryKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction009, AppStart_MSPDDDBHHLST, 134, 37))
+#define AppStart_MSPDDDBHHLST_0170022C ((__AppStart_CFArrayCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction005, AppStart_MSPDDDBHHLST, 180, 21))
+#define AppStart_MSPDDDBHHLST_01730127 ((__AppStart_CFBundleCopyBundleURL) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00C, AppStart_MSPDDDBHHLST, 0, 22))
+#define AppStart_MSPDDDBHHLST_01730199 ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00A, AppStart_MSPDDDBHHLST, 253, 16))
+#define AppStart_TAYOLYAFCQUR_006701C0 ((__AppStart_CFReadStreamClose) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, AppStart_TAYOLYAFCQUR, 163, 18))
+#define AppStart_TAYOLYAFCQUR_006701D8 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00B, AppStart_TAYOLYAFCQUR, 178, 21))
+#define AppStart_TAYOLYAFCQUR_017000E7 ((__AppStart_CFDictionaryAddValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, AppStart_TAYOLYAFCQUR, 128, 21))
+#define AppStart_TAYOLYAFCQUR_0170014A ((__AppStart_CFArrayGetCount) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00A, AppStart_TAYOLYAFCQUR, 109, 16))
+#define AppStart_TAYOLYAFCQUR_018B005F ((__AppStart_CC_SHA1_Final) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction006, AppStart_TAYOLYAFCQUR, 79, 16))
+#define AppStart_TAYOLYAFCQUR_02100058 ((__AppStart_IOServiceGetMatchingServices) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 528, 2, 49, AppStart_ObfuscationFunction00A, AppStart_TAYOLYAFCQUR, 11, 37))
+#define AppStart_IZAWNPEWLRYK_00670002 ((__AppStart_CFDictionaryCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, AppStart_IZAWNPEWLRYK, 58, 34))
+#define AppStart_IZAWNPEWLRYK_006701EA ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, AppStart_IZAWNPEWLRYK, 58, 16))
+#define AppStart_IZAWNPEWLRYK_01680029 ((__AppStart_IOMasterPort) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 360, 39, 49, AppStart_ObfuscationFunction006, AppStart_IZAWNPEWLRYK, 84, 16))
+#define AppStart_IZAWNPEWLRYK_01700007 ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00A, AppStart_IZAWNPEWLRYK, 184, 16))
+#define AppStart_IZAWNPEWLRYK_01700110 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00C, AppStart_IZAWNPEWLRYK, 184, 16))
+#define AppStart_IZAWNPEWLRYK_017301DD ((__AppStart_CFDataAppendBytes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00A, AppStart_IZAWNPEWLRYK, 192, 18))
+#define AppStart_IZAWNPEWLRYK_017301E0 ((__AppStart_CFReadStreamOpen) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction003, AppStart_IZAWNPEWLRYK, 162, 17))
+#define AppStart_IZAWNPEWLRYK_021B0075 ((__AppStart_SecItemCopyMatching) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction005, AppStart_IZAWNPEWLRYK, 20, 20))
+#define AppStart_RERUSLUPGJGO_017000BC ((__AppStart_CFDateFormatterCreateDateFromString) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction007, AppStart_RERUSLUPGJGO, 157, 36))
+#define AppStart_RERUSLUPGJGO_017000E7 ((__AppStart_CFDictionaryAddValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, AppStart_RERUSLUPGJGO, 128, 21))
+#define AppStart_RERUSLUPGJGO_017001EA ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction006, AppStart_RERUSLUPGJGO, 58, 16))
+#define AppStart_RERUSLUPGJGO_01730133 ((__AppStart_CFDateCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction009, AppStart_RERUSLUPGJGO, 156, 16))
+#define AppStart_RERUSLUPGJGO_01730202 ((__AppStart_CFStringGetFileSystemRepresentation) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction008, AppStart_RERUSLUPGJGO, 113, 36))
+#define AppStart_RERUSLUPGJGO_01F900D2 ((__AppStart_NSApplicationMain) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 505, 184, 51, AppStart_ObfuscationFunction005, AppStart_RERUSLUPGJGO, 25, 18))
+#define AppStart_RERUSLUPGJGO_02100145 ((__AppStart_IOIteratorNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 528, 2, 49, AppStart_ObfuscationFunction009, AppStart_RERUSLUPGJGO, 177, 16))
+#define AppStart_KQRYOKKSXJZQ_001900E6 ((__AppStart_IORegistryEntryGetParentEntry) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 25, 0, 49, AppStart_ObfuscationFunction00B, AppStart_KQRYOKKSXJZQ, 47, 38))
+#define AppStart_KQRYOKKSXJZQ_006700AD ((__AppStart_CFDateCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, AppStart_KQRYOKKSXJZQ, 208, 16))
+#define AppStart_KQRYOKKSXJZQ_006700DB ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, AppStart_KQRYOKKSXJZQ, 162, 21))
+#define AppStart_KQRYOKKSXJZQ_017001A9 ((__AppStart_CFDictionaryCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction008, AppStart_KQRYOKKSXJZQ, 76, 34))
+#define AppStart_KQRYOKKSXJZQ_017001D7 ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction008, AppStart_KQRYOKKSXJZQ, 118, 20))
+#define AppStart_KQRYOKKSXJZQ_017300C2 ((__AppStart_CFBundleGetValueForInfoDictionaryKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction009, AppStart_KQRYOKKSXJZQ, 134, 37))
+#define AppStart_KQRYOKKSXJZQ_01B6016F ((__AppStart_CC_SHA1_Init) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction00B, AppStart_KQRYOKKSXJZQ, 240, 16))
+#define AppStart_AFVGOIDOAPEE_0019017F ((__AppStart_IORegistryEntryCreateCFProperty) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 25, 0, 49, AppStart_ObfuscationFunction00A, AppStart_AFVGOIDOAPEE, 129, 32))
+#define AppStart_AFVGOIDOAPEE_00670006 ((__AppStart_CFURLCreateCopyAppendingPathComponent) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction005, AppStart_AFVGOIDOAPEE, 154, 38))
+#define AppStart_AFVGOIDOAPEE_0067001E ((__AppStart_CFDataGetLength) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction009, AppStart_AFVGOIDOAPEE, 73, 16))
+#define AppStart_AFVGOIDOAPEE_00670060 ((__AppStart_CFArrayAppendValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction008, AppStart_AFVGOIDOAPEE, 165, 19))
+#define AppStart_AFVGOIDOAPEE_006701EA ((__AppStart_CFNumberCreate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, AppStart_AFVGOIDOAPEE, 58, 16))
+#define AppStart_AFVGOIDOAPEE_00670212 ((__AppStart_CFAbsoluteTimeGetCurrent) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, AppStart_AFVGOIDOAPEE, 217, 33))
+#define AppStart_AFVGOIDOAPEE_01730085 ((__AppStart_CFDateFormatterSetFormat) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction005, AppStart_AFVGOIDOAPEE, 9, 33))
+#define AppStart_AFVGOIDOAPEE_0173011C ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction003, AppStart_AFVGOIDOAPEE, 251, 20))
+#define AppStart_SWFDLSOJVACE_001900F8 ((__AppStart_IOBSDNameMatching) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 25, 0, 49, AppStart_ObfuscationFunction00B, AppStart_SWFDLSOJVACE, 156, 18))
+#define AppStart_SWFDLSOJVACE_00670041 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction005, AppStart_SWFDLSOJVACE, 231, 16))
+#define AppStart_SWFDLSOJVACE_006700DB ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00C, AppStart_SWFDLSOJVACE, 162, 21))
+#define AppStart_SWFDLSOJVACE_006700F0 ((__AppStart_CFReadStreamRead) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction006, AppStart_SWFDLSOJVACE, 156, 17))
+#define AppStart_SWFDLSOJVACE_017000DE ((__AppStart_CFDataCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction005, AppStart_SWFDLSOJVACE, 191, 20))
+#define AppStart_SWFDLSOJVACE_01700110 ((__AppStart_CFStringCompare) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00C, AppStart_SWFDLSOJVACE, 184, 16))
+#define AppStart_SWFDLSOJVACE_01700250 ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, AppStart_SWFDLSOJVACE, 60, 17))
+#define AppStart_SWFDLSOJVACE_017300BD ((__AppStart_CFDataGetBytePtr) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction007, AppStart_SWFDLSOJVACE, 191, 17))
+#define AppStart_SWFDLSOJVACE_024B01C7 ((__AppStart_SecCertificateCopyData) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction007, AppStart_SWFDLSOJVACE, 100, 23))
+#define AppStart_BNTZVUIXDFAJ_006701D8 ((__AppStart_CFDictionaryGetValue) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00B, AppStart_BNTZVUIXDFAJ, 178, 21))
+#define AppStart_BNTZVUIXDFAJ_0170002F ((__AppStart_CFArrayCreateMutable) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction007, AppStart_BNTZVUIXDFAJ, 151, 21))
+#define AppStart_BNTZVUIXDFAJ_017001EB ((__AppStart_CFBundleGetIdentifier) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, AppStart_BNTZVUIXDFAJ, 38, 22))
+#define AppStart_BNTZVUIXDFAJ_01730180 ((__AppStart_CFReadStreamCreateWithFile) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00C, AppStart_BNTZVUIXDFAJ, 129, 35))
+#define AppStart_BNTZVUIXDFAJ_021B0033 ((__AppStart_SecKeychainSearchCreateFromAttributes) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction003, AppStart_BNTZVUIXDFAJ, 44, 38))
+#define AppStart_IOObjectRelease_02100118 ((__AppStart_IOObjectRelease) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 528, 2, 49, AppStart_ObfuscationFunction009, 280, 5, 16))
+#define AppStart_kCFBundleIdentifierKey_0067007F ((__AppStart_kCFBundleIdentifierKey) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00B, 127, 152, 23))
+#define AppStart_kCFDateFormatterTimeZone_01700083 ((__AppStart_kCFDateFormatterTimeZone) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, 131, 235, 33))
+#define AppStart_kCFTypeArrayCallBacks_00670105 ((__AppStart_kCFTypeArrayCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00A, 261, 26, 22))
+#define AppStart_kCFTypeArrayCallBacks_0067024E ((__AppStart_kCFTypeArrayCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction00B, 590, 220, 22))
+#define AppStart_kCFTypeArrayCallBacks_0170024E ((__AppStart_kCFTypeArrayCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction00B, 590, 220, 22))
+#define AppStart_kCFTypeDictionaryKeyCallBacks_00670063 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 103, 245, 67, AppStart_ObfuscationFunction003, 99, 42, 38))
+#define AppStart_kCFTypeDictionaryKeyCallBacks_01700063 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction003, 99, 42, 38))
+#define AppStart_kCFTypeDictionaryKeyCallBacks_017300C7 ((__AppStart_kCFTypeDictionaryKeyCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction00B, 199, 75, 38))
+#define AppStart_kCFTypeDictionaryValueCallBacks_01700008 ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction004, 8, 122, 32))
+#define AppStart_kCFTypeDictionaryValueCallBacks_01700174 ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 368, 255, 67, AppStart_ObfuscationFunction007, 372, 91, 32))
+#define AppStart_kCFTypeDictionaryValueCallBacks_01730174 ((__AppStart_kCFTypeDictionaryValueCallBacks) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 371, 129, 67, AppStart_ObfuscationFunction007, 372, 91, 32))
+#define AppStart_kSecClass_021B01F8 ((__AppStart_kSecClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction003, 504, 118, 16))
+#define AppStart_kSecClass_024B013A ((__AppStart_kSecClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction00C, 314, 247, 16))
+#define AppStart_kSecClassCertificate_021B01F0 ((__AppStart_kSecClassCertificate) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction009, 496, 147, 21))
+#define AppStart_kSecClassCertificate_024B009B ((__AppStart_kSecClassCertificate) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction009, 155, 4, 21))
+#define AppStart_kSecMatchLimit_01DF005D ((__AppStart_kSecMatchLimit) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction005, 93, 235, 16))
+#define AppStart_kSecMatchLimit_021B005D ((__AppStart_kSecMatchLimit) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction005, 93, 235, 16))
+#define AppStart_kSecMatchLimitAll_01DF015B ((__AppStart_kSecMatchLimitAll) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction00C, 347, 192, 18))
+#define AppStart_kSecMatchLimitAll_021B008B ((__AppStart_kSecMatchLimitAll) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction008, 139, 148, 18))
+#define AppStart_kSecMatchSearchList_01DF0120 ((__AppStart_kSecMatchSearchList) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction008, 288, 204, 20))
+#define AppStart_kSecMatchSearchList_01DF01A4 ((__AppStart_kSecMatchSearchList) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction008, 420, 29, 20))
+#define AppStart_kSecMatchSubjectContains_01DF0073 ((__AppStart_kSecMatchSubjectContains) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction008, 115, 181, 33))
+#define AppStart_kSecMatchSubjectContains_01DF0087 ((__AppStart_kSecMatchSubjectContains) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction008, 135, 127, 33))
+#define AppStart_kSecReturnRef_021B01E8 ((__AppStart_kSecReturnRef) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction00A, 488, 252, 16))
+#define AppStart_kSecReturnRef_024B020C ((__AppStart_kSecReturnRef) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction005, 524, 169, 16))
+#define AppStart_longjmp_01160230 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction00B, 278, 131, 33, AppStart_ObfuscationFunction005, 560, 15, 16))
+#define AppStart_longjmp_018B00B7 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction007, 183, 227, 16))
+#define AppStart_longjmp_018B021E ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction004, 542, 177, 16))
+#define AppStart_longjmp_018B0230 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction005, 395, 137, 33, AppStart_ObfuscationFunction005, 560, 15, 16))
+#define AppStart_longjmp_01B6021E ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction004, 542, 177, 16))
+#define AppStart_longjmp_01B60230 ((__AppStart_longjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction005, 560, 15, 16))
+#define AppStart_OBJ_txt2obj_02550214 ((__AppStart_OBJ_txt2obj) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction008, 532, 231, 16))
+#define AppStart_objc_getClass_0004009E ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction00C, 158, 220, 16))
+#define AppStart_objc_getClass_000401BA ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction005, 442, 208, 16))
+#define AppStart_objc_getClass_000401DC ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction004, 476, 255, 16))
+#define AppStart_objc_getClass_007B009E ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction00C, 158, 220, 16))
+#define AppStart_objc_getClass_007B01DC ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction004, 476, 255, 16))
+#define AppStart_objc_getClass_01BE009E ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction00C, 158, 220, 16))
+#define AppStart_objc_getClass_01BE01BA ((__AppStart_objc_getClass) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction005, 442, 208, 16))
+#define AppStart_objc_msgSend_0004013D ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction008, 317, 38, 16))
+#define AppStart_objc_msgSend_00040157 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction005, 343, 242, 16))
+#define AppStart_objc_msgSend_007B0157 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction005, 343, 242, 16))
+#define AppStart_objc_msgSend_007B0200 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction006, 512, 3, 16))
+#define AppStart_objc_msgSend_01BE013D ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction008, 317, 38, 16))
+#define AppStart_objc_msgSend_01BE0157 ((__AppStart_objc_msgSend) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction005, 343, 242, 16))
+#define AppStart_OpenSSL_add_all_digests_01FA0051 ((__AppStart_OpenSSL_add_all_digests) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction006, 81, 33, 32))
+#define AppStart_OpenSSL_add_all_digests_025501B0 ((__AppStart_OpenSSL_add_all_digests) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction009, 432, 149, 32))
+#define AppStart_PKCS7_free_003000C9 ((__AppStart_PKCS7_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction00A, 201, 82, 16))
+#define AppStart_PKCS7_free_025500C9 ((__AppStart_PKCS7_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction00A, 201, 82, 16))
+#define AppStart_PKCS7_get0_signers_01FA017B ((__AppStart_PKCS7_get0_signers) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction008, 379, 127, 19))
+#define AppStart_PKCS7_verify_01FA01D0 ((__AppStart_PKCS7_verify) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction006, 464, 209, 16))
+#define AppStart_SecKeychainOpen_024B00F3 ((__AppStart_SecKeychainOpen) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction005, 243, 10, 16))
+#define AppStart_SecKeychainOpen_024B0136 ((__AppStart_SecKeychainOpen) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 587, 74, 55, AppStart_ObfuscationFunction00C, 310, 203, 16))
+#define AppStart_SecKeychainSearchCopyNext_01DF0096 ((__AppStart_SecKeychainSearchCopyNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 479, 68, 55, AppStart_ObfuscationFunction005, 150, 132, 34))
+#define AppStart_SecKeychainSearchCopyNext_021B0076 ((__AppStart_SecKeychainSearchCopyNext) AppStart_LookupFunction015(AppStart_ObfuscationFunction00C, 539, 130, 55, AppStart_ObfuscationFunction00B, 118, 45, 34))
+#define AppStart_sel_registerName_000400EA ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction00C, 234, 132, 17))
+#define AppStart_sel_registerName_000401E1 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 4, 190, 23, AppStart_ObfuscationFunction006, 481, 200, 17))
+#define AppStart_sel_registerName_007B00E0 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction008, 224, 172, 17))
+#define AppStart_sel_registerName_007B00EA ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction006, 123, 20, 23, AppStart_ObfuscationFunction00C, 234, 132, 17))
+#define AppStart_sel_registerName_01BE00E0 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction008, 224, 172, 17))
+#define AppStart_sel_registerName_01BE00EA ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction00C, 234, 132, 17))
+#define AppStart_sel_registerName_01BE01E1 ((__AppStart_sel_registerName) AppStart_LookupFunction015(AppStart_ObfuscationFunction00A, 446, 85, 23, AppStart_ObfuscationFunction006, 481, 200, 17))
+#define AppStart_setjmp_01B601B2 ((__AppStart_setjmp) AppStart_LookupFunction015(AppStart_ObfuscationFunction007, 438, 29, 33, AppStart_ObfuscationFunction00C, 434, 8, 16))
+#define AppStart_SHA1_01FA0232 ((__AppStart_SHA1) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction005, 562, 222, 16))
+#define AppStart_SHA1_Final_0255000E ((__AppStart_SHA1_Final) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction008, 14, 250, 16))
+#define AppStart_SHA1_Init_0255020B ((__AppStart_SHA1_Init) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction00A, 523, 133, 16))
+#define AppStart_SHA1_Update_01FA01F2 ((__AppStart_SHA1_Update) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction00B, 498, 144, 16))
+#define AppStart_sk_free_0030012E ((__AppStart_sk_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction009, 302, 227, 16))
+#define AppStart_sk_num_01FA024A ((__AppStart_sk_num) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction007, 586, 235, 16))
+#define AppStart_sk_value_00300241 ((__AppStart_sk_value) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction008, 577, 22, 16))
+#define AppStart_X509_digest_02550032 ((__AppStart_X509_digest) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction00C, 50, 95, 16))
+#define AppStart_X509_free_01FA0001 ((__AppStart_X509_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction009, 1, 82, 16))
+#define AppStart_X509_get_ext_by_OBJ_01FA0153 ((__AppStart_X509_get_ext_by_OBJ) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 506, 84, 16, AppStart_ObfuscationFunction009, 339, 228, 20))
+#define AppStart_X509_NAME_get_text_by_NID_025500CF ((__AppStart_X509_NAME_get_text_by_NID) AppStart_LookupFunction015(AppStart_ObfuscationFunction004, 597, 31, 16, AppStart_ObfuscationFunction009, 207, 63, 34))
+#define AppStart_X509_STORE_add_cert_00300190 ((__AppStart_X509_STORE_add_cert) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction007, 400, 89, 20))
+#define AppStart_X509_STORE_free_00300235 ((__AppStart_X509_STORE_free) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction009, 565, 61, 16))
+#define AppStart_X509_STORE_new_00300237 ((__AppStart_X509_STORE_new) AppStart_LookupFunction015(AppStart_ObfuscationFunction008, 48, 106, 16, AppStart_ObfuscationFunction003, 567, 102, 16))
 
 
 // CodeBlock ObfuscationFunction / M(Rot)
@@ -2519,7 +2512,7 @@ __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction003CF(co
     char *AppStart_tmp2 = AppStart_tmp1;
     AppStart_ObfuscationFunction003(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
     while(*AppStart_tmp2) { AppStart_tmp2++; }
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[467])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[202])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
     return AppStart_str1;
 }
 
@@ -2533,7 +2526,7 @@ inline static void AppStart_ObfuscationFunction004(const char *AppStart_p1, char
 __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction004CF(const char *AppStart_p1, int AppStart_p3, int AppStart_p4) {
     char AppStart_tmp1[608];
     AppStart_ObfuscationFunction004(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[101])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[445])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
     return AppStart_str1;
 }
 
@@ -2549,7 +2542,7 @@ __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction005CF(co
     char *AppStart_tmp2 = AppStart_tmp1;
     AppStart_ObfuscationFunction005(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
     while(*AppStart_tmp2) { AppStart_tmp2++; }
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[170])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[202])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
     return AppStart_str1;
 }
 
@@ -2563,7 +2556,7 @@ inline static void AppStart_ObfuscationFunction006(const char *AppStart_p1, char
 __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction006CF(const char *AppStart_p1, int AppStart_p3, int AppStart_p4) {
     char AppStart_tmp1[608];
     AppStart_ObfuscationFunction006(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[210])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[27])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
     return AppStart_str1;
 }
 
@@ -2579,7 +2572,7 @@ __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction007CF(co
     char *AppStart_tmp2 = AppStart_tmp1;
     AppStart_ObfuscationFunction007(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
     while(*AppStart_tmp2) { AppStart_tmp2++; }
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
     return AppStart_str1;
 }
 
@@ -2593,7 +2586,7 @@ inline static void AppStart_ObfuscationFunction008(const char *AppStart_p1, char
 __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction008CF(const char *AppStart_p1, int AppStart_p3, int AppStart_p4) {
     char AppStart_tmp1[608];
     AppStart_ObfuscationFunction008(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[101])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[24])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
     return AppStart_str1;
 }
 
@@ -2609,7 +2602,7 @@ __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction009CF(co
     char *AppStart_tmp2 = AppStart_tmp1;
     AppStart_ObfuscationFunction009(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
     while(*AppStart_tmp2) { AppStart_tmp2++; }
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
     return AppStart_str1;
 }
 
@@ -2623,7 +2616,7 @@ inline static void AppStart_ObfuscationFunction00A(const char *AppStart_p1, char
 __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction00ACF(const char *AppStart_p1, int AppStart_p3, int AppStart_p4) {
     char AppStart_tmp1[608];
     AppStart_ObfuscationFunction00A(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[101])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[27])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
     return AppStart_str1;
 }
 
@@ -2639,7 +2632,7 @@ __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction00BCF(co
     char *AppStart_tmp2 = AppStart_tmp1;
     AppStart_ObfuscationFunction00B(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
     while(*AppStart_tmp2) { AppStart_tmp2++; }
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[170])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[172])(NULL, (const UInt8 *) AppStart_tmp1, (CFIndex) (AppStart_tmp2 - AppStart_tmp1), kCFStringEncodingUTF8, false);
     return AppStart_str1;
 }
 
@@ -2653,7 +2646,7 @@ inline static void AppStart_ObfuscationFunction00C(const char *AppStart_p1, char
 __RETURN_RETAINED inline static CFStringRef AppStart_ObfuscationFunction00CCF(const char *AppStart_p1, int AppStart_p3, int AppStart_p4) {
     char AppStart_tmp1[608];
     AppStart_ObfuscationFunction00C(AppStart_p1, AppStart_tmp1, AppStart_p3, AppStart_p4);
-    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[101])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
+    CFStringRef AppStart_str1 = ((__AppStart_CFStringCreateWithCString) AppStart_Pointers[27])(NULL, AppStart_tmp1, kCFStringEncodingUTF8);
     return AppStart_str1;
 }
 
@@ -2664,12 +2657,12 @@ inline static void *AppStart_LookupFunction015(AppStart_decrypt AppStart_func1, 
     // Load the library if needed
     if (AppStart_Pointers[AppStart_index1] == NULL) {
         AppStart_func1(AppStart_Strings[AppStart_index1], AppStart_tmp1, AppStart_val1, AppStart_len1);
-        AppStart_Pointers[AppStart_index1] = ((__AppStart_dlopen) AppStart_Pointers[180])(AppStart_tmp1, RTLD_NOW | RTLD_FIRST);
+        AppStart_Pointers[AppStart_index1] = ((__AppStart_dlopen) AppStart_Pointers[544])(AppStart_tmp1, RTLD_NOW | RTLD_FIRST);
     }
     // Load the function if needed
     if (AppStart_Pointers[AppStart_index2] == NULL) {
         AppStart_func2(AppStart_Strings[AppStart_index2], AppStart_tmp2, AppStart_val2, AppStart_len2);
-        AppStart_Pointers[AppStart_index2] = ((__AppStart_dlsym) AppStart_Pointers[575])(AppStart_Pointers[AppStart_index1], AppStart_tmp2);
+        AppStart_Pointers[AppStart_index2] = ((__AppStart_dlsym) AppStart_Pointers[254])(AppStart_Pointers[AppStart_index1], AppStart_tmp2);
     }
     return AppStart_Pointers[AppStart_index2];
 }
@@ -2682,46 +2675,46 @@ inline static void *AppStart_LookupFunction015(AppStart_decrypt AppStart_func1, 
 inline static void AppStart_GetMainBundle016(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Retrieving main bundle");
     // Retrieve the main bundle
-    AppStart_ctx->main_bundle = AppStart_CFBundleGetMainBundle_01AA017F();
+    AppStart_ctx->main_bundle = AppStart_CFBundleGetMainBundle_006701EC();
     if (!AppStart_ctx->main_bundle) {
         // Dead code
-        AppStart_CFRelease_01AA0098(AppStart_ctx->main_bundle);
-        AppStart_CFBundleUnloadExecutable_016C005A((CFBundleRef) AppStart_ctx->main_bundle);
+        AppStart_CFRelease_00670114(AppStart_ctx->main_bundle);
+        AppStart_CFBundleUnloadExecutable_0067008F((CFBundleRef) AppStart_ctx->main_bundle);
     }
     // Global variables computation
-    // Set to 278
-    AppStart_OQXVTRTLJNGB = 278;
-    // Set to 403
-    AppStart_BCUSHWQBQIYD = 403;
-    // Set to 171
-    AppStart_KHUCBBCKRRYI = 171;
-    // Set to 542
-    AppStart_BEPGINIPINAM = 542;
-    // Set to 219
-    AppStart_QURYUQYAXZDW = 219;
-    // Set to 357
-    AppStart_YJBSGWVGKBWU = 357;
-    // Set to 587
-    AppStart_OKHTNGGFLAEW = 587;
-    // Set to 98
-    AppStart_NZRTFEYXLZGX = 98;
+    // Set to 295
+    AppStart_MSPDDDBHHLST = 295;
+    // Set to 448
+    AppStart_TAYOLYAFCQUR = 448;
+    // Set to 480
+    AppStart_IZAWNPEWLRYK = 480;
+    // Set to 514
+    AppStart_RERUSLUPGJGO = 514;
+    // Set to 471
+    AppStart_KQRYOKKSXJZQ = 471;
+    // Set to 6
+    AppStart_AFVGOIDOAPEE = 6;
+    // Set to 240
+    AppStart_SWFDLSOJVACE = 240;
+    // Set to 384
+    AppStart_BNTZVUIXDFAJ = 384;
 }
 #else
 #define AppStart_GetMainBundle016(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Retrieving main bundle"); \
-    AppStart_ctx->main_bundle = AppStart_CFBundleGetMainBundle_01AA017F(); \
+    AppStart_ctx->main_bundle = AppStart_CFBundleGetMainBundle_006701EC(); \
     if (!AppStart_ctx->main_bundle) { \
-        AppStart_CFRelease_01AA0098(AppStart_ctx->main_bundle); \
-        AppStart_CFBundleUnloadExecutable_016C005A((CFBundleRef) AppStart_ctx->main_bundle); \
+        AppStart_CFRelease_00670114(AppStart_ctx->main_bundle); \
+        AppStart_CFBundleUnloadExecutable_0067008F((CFBundleRef) AppStart_ctx->main_bundle); \
     } \
-    AppStart_OQXVTRTLJNGB = 278; \
-    AppStart_BCUSHWQBQIYD = 403; \
-    AppStart_KHUCBBCKRRYI = 171; \
-    AppStart_BEPGINIPINAM = 542; \
-    AppStart_QURYUQYAXZDW = 219; \
-    AppStart_YJBSGWVGKBWU = 357; \
-    AppStart_OKHTNGGFLAEW = 587; \
-    AppStart_NZRTFEYXLZGX = 98; \
+    AppStart_MSPDDDBHHLST = 295; \
+    AppStart_TAYOLYAFCQUR = 448; \
+    AppStart_IZAWNPEWLRYK = 480; \
+    AppStart_RERUSLUPGJGO = 514; \
+    AppStart_KQRYOKKSXJZQ = 471; \
+    AppStart_AFVGOIDOAPEE = 6; \
+    AppStart_SWFDLSOJVACE = 240; \
+    AppStart_BNTZVUIXDFAJ = 384; \
 }
 #endif
 
@@ -2729,114 +2722,126 @@ inline static void AppStart_GetMainBundle016(AppStart_CheckingContext *AppStart_
 // CodeBlock LoadReceipt
 #ifndef RECEIGEN_EXTERNAL_RECEIPT
 #ifdef DEBUG
-inline static void AppStart_LoadReceipt023(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_LoadReceipt031(AppStart_CheckingContext *AppStart_ctx) {
     CFStringRef AppStart_str1;
     CFURLRef AppStart_url1, AppStart_url2;
     CFReadStreamRef AppStart_stream;
     CFMutableDataRef AppStart_data;
     CFIndex AppStart_count;
     uint8_t AppStart_buffer[608];
-    volatile int AppStart_code = 111; AppStart_code -= 54; AppStart_code *= 3; AppStart_code += 2; 
+    volatile int AppStart_code = 134; AppStart_code -= 77; AppStart_code *= 3; AppStart_code += 2; 
     __AppStart_RECEIPT_LOG("AppStart - Loading receipt");
     // Compute the path to the receipt
-    AppStart_url1 = AppStart_NZRTFEYXLZGX_00350062((CFBundleRef) AppStart_ctx->main_bundle);
-    AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[464]), 112, 37);
-    AppStart_url2 = AppStart_KHUCBBCKRRYI_016C00AB(NULL, AppStart_str1, kCFURLPOSIXPathStyle, false, AppStart_url1);
-    AppStart_CFRelease_00350252(AppStart_str1);
-    AppStart_CFRelease_00350252(AppStart_url1);
+    AppStart_url1 = AppStart_MSPDDDBHHLST_01730127((CFBundleRef) AppStart_ctx->main_bundle);
+    AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[82]), 60, 21);
+    AppStart_url2 = AppStart_AFVGOIDOAPEE_00670006(NULL, AppStart_url1, AppStart_str1, true);
+    AppStart_CFRelease_01730114(AppStart_str1);
+    AppStart_CFRelease_01730114(AppStart_url1);
+    AppStart_str1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[264]), 245, 16);
+    AppStart_url1 = AppStart_AFVGOIDOAPEE_00670006(NULL, AppStart_url2, AppStart_str1, true);
+    AppStart_CFRelease_01730114(AppStart_str1);
+    AppStart_CFRelease_01730114(AppStart_url2);
+    AppStart_url2 = AppStart_url1;
+    AppStart_url1 = NULL;
     // Create a stream from the receipt file
-    AppStart_stream = AppStart_QURYUQYAXZDW_016C00DB(kCFAllocatorDefault, AppStart_url2);
-    if (AppStart_stream == NULL || !AppStart_OKHTNGGFLAEW_01AA024B(AppStart_stream)) {
+    AppStart_stream = AppStart_BNTZVUIXDFAJ_01730180(kCFAllocatorDefault, AppStart_url2);
+    if (AppStart_stream == NULL || !AppStart_IZAWNPEWLRYK_017301E0(AppStart_stream)) {
         __AppStart_RECEIPT_LOG("AppStart - Error while opening receipt");
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_0069007B(AppStart_code);
+        AppStart_exit_018B018C(AppStart_code);
         // Dead code
-        AppStart_CFRelease_00350252(AppStart_str1);
-        AppStart_CFRelease_00350252(AppStart_url1);
-        AppStart_CFRelease_00350252(AppStart_str1);
-        goto AppStart_LoadReceipt023_AppStart_bail;
+        AppStart_CFRelease_01730114(AppStart_str1);
+        AppStart_CFRelease_01730114(AppStart_url1);
+        AppStart_CFRelease_01730114(AppStart_str1);
+        goto AppStart_LoadReceipt031_AppStart_bail;
     }
     // Create the data object that will contains receipt data
-    AppStart_data = AppStart_CFDataCreateMutable_01AA0155(kCFAllocatorDefault, 0);
+    AppStart_data = AppStart_KQRYOKKSXJZQ_017001D7(kCFAllocatorDefault, 0);
     // Read the receipt by chunks
     do {
-        AppStart_count = AppStart_CFReadStreamRead_0035007C(AppStart_stream, &AppStart_buffer[0], 608);
+        AppStart_count = AppStart_SWFDLSOJVACE_006700F0(AppStart_stream, &AppStart_buffer[0], 608);
         if (AppStart_count > 0) {
-            AppStart_OQXVTRTLJNGB_00350116(AppStart_data, AppStart_buffer, AppStart_count);
+            AppStart_CFDataAppendBytes_01730082(AppStart_data, AppStart_buffer, AppStart_count);
         }
     } while (AppStart_count > 0);
     // Close the stream
-    AppStart_BCUSHWQBQIYD_00350193(AppStart_stream);
-    if (AppStart_ctx->receipt_data) AppStart_CFRelease_00350252(AppStart_ctx->receipt_data);
+    AppStart_TAYOLYAFCQUR_006701C0(AppStart_stream);
+    if (AppStart_ctx->receipt_data) AppStart_CFRelease_01730114(AppStart_ctx->receipt_data);
     AppStart_ctx->receipt_data = AppStart_data;
     // Global variables computation
-    // From 278 to 277
-    AppStart_OQXVTRTLJNGB += 276; AppStart_OQXVTRTLJNGB /= 2; 
-    // From 403 to 532
-    AppStart_BCUSHWQBQIYD -= 226; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1; 
-    // From 171 to 498
-    AppStart_KHUCBBCKRRYI -= 47; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2; 
-    // From 542 to 571
-    AppStart_BEPGINIPINAM -= 352; AppStart_BEPGINIPINAM *= 3; AppStart_BEPGINIPINAM += 1; 
-    // From 219 to 410
-    AppStart_QURYUQYAXZDW -= 83; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2; 
-    // From 357 to 16
-    AppStart_YJBSGWVGKBWU += 27; AppStart_YJBSGWVGKBWU /= 24; 
-AppStart_LoadReceipt023_AppStart_bail:
-    if (AppStart_stream) AppStart_CFRelease_00350252(AppStart_stream);    
-    AppStart_CFRelease_00350252(AppStart_url2);
+    // From 448 to 88
+    AppStart_TAYOLYAFCQUR += 168; AppStart_TAYOLYAFCQUR /= 7; 
+    // From 480 to 41
+    AppStart_IZAWNPEWLRYK += 53; AppStart_IZAWNPEWLRYK /= 13; 
+    // From 514 to 325
+    AppStart_RERUSLUPGJGO += 461; AppStart_RERUSLUPGJGO /= 3; 
+    // From 471 to 230
+    AppStart_KQRYOKKSXJZQ += 449; AppStart_KQRYOKKSXJZQ /= 4; 
+    // From 6 to 383
+    AppStart_AFVGOIDOAPEE -= 1; AppStart_AFVGOIDOAPEE *= 65; AppStart_AFVGOIDOAPEE += 58; 
+    // Set to 248
+    AppStart_SWFDLSOJVACE = 248;
+AppStart_LoadReceipt031_AppStart_bail:
+    if (AppStart_stream) AppStart_CFRelease_01730114(AppStart_stream);    
+    AppStart_CFRelease_01730114(AppStart_url2);
 }
 #else
-#define AppStart_LoadReceipt023(AppStart_ctx) { \
+#define AppStart_LoadReceipt031(AppStart_ctx) { \
     CFStringRef AppStart_str1; \
     CFURLRef AppStart_url1, AppStart_url2; \
     CFReadStreamRef AppStart_stream; \
     CFMutableDataRef AppStart_data; \
     CFIndex AppStart_count; \
     uint8_t AppStart_buffer[608]; \
-    volatile int AppStart_code = 111; AppStart_code -= 54; AppStart_code *= 3; AppStart_code += 2;  \
+    volatile int AppStart_code = 134; AppStart_code -= 77; AppStart_code *= 3; AppStart_code += 2;  \
     __AppStart_RECEIPT_LOG("AppStart - Loading receipt"); \
-    AppStart_url1 = AppStart_NZRTFEYXLZGX_00350062((CFBundleRef) AppStart_ctx->main_bundle); \
-    AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[464]), 112, 37); \
-    AppStart_url2 = AppStart_KHUCBBCKRRYI_016C00AB(NULL, AppStart_str1, kCFURLPOSIXPathStyle, false, AppStart_url1); \
-    AppStart_CFRelease_00350252(AppStart_str1); \
-    AppStart_CFRelease_00350252(AppStart_url1); \
-    AppStart_stream = AppStart_QURYUQYAXZDW_016C00DB(kCFAllocatorDefault, AppStart_url2); \
-    if (AppStart_stream == NULL || !AppStart_OKHTNGGFLAEW_01AA024B(AppStart_stream)) { \
+    AppStart_url1 = AppStart_MSPDDDBHHLST_01730127((CFBundleRef) AppStart_ctx->main_bundle); \
+    AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[82]), 60, 21); \
+    AppStart_url2 = AppStart_AFVGOIDOAPEE_00670006(NULL, AppStart_url1, AppStart_str1, true); \
+    AppStart_CFRelease_01730114(AppStart_str1); \
+    AppStart_CFRelease_01730114(AppStart_url1); \
+    AppStart_str1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[264]), 245, 16); \
+    AppStart_url1 = AppStart_AFVGOIDOAPEE_00670006(NULL, AppStart_url2, AppStart_str1, true); \
+    AppStart_CFRelease_01730114(AppStart_str1); \
+    AppStart_CFRelease_01730114(AppStart_url2); \
+    AppStart_url2 = AppStart_url1; \
+    AppStart_url1 = NULL; \
+    AppStart_stream = AppStart_BNTZVUIXDFAJ_01730180(kCFAllocatorDefault, AppStart_url2); \
+    if (AppStart_stream == NULL || !AppStart_IZAWNPEWLRYK_017301E0(AppStart_stream)) { \
         __AppStart_RECEIPT_LOG("AppStart - Error while opening receipt"); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_0069007B(AppStart_code); \
-        AppStart_CFRelease_00350252(AppStart_str1); \
-        AppStart_CFRelease_00350252(AppStart_url1); \
-        AppStart_CFRelease_00350252(AppStart_str1); \
-        goto AppStart_LoadReceipt023_AppStart_bail; \
+        AppStart_exit_018B018C(AppStart_code); \
+        AppStart_CFRelease_01730114(AppStart_str1); \
+        AppStart_CFRelease_01730114(AppStart_url1); \
+        AppStart_CFRelease_01730114(AppStart_str1); \
+        goto AppStart_LoadReceipt031_AppStart_bail; \
     } \
-    AppStart_data = AppStart_CFDataCreateMutable_01AA0155(kCFAllocatorDefault, 0); \
+    AppStart_data = AppStart_KQRYOKKSXJZQ_017001D7(kCFAllocatorDefault, 0); \
     do { \
-        AppStart_count = AppStart_CFReadStreamRead_0035007C(AppStart_stream, &AppStart_buffer[0], 608); \
+        AppStart_count = AppStart_SWFDLSOJVACE_006700F0(AppStart_stream, &AppStart_buffer[0], 608); \
         if (AppStart_count > 0) { \
-            AppStart_OQXVTRTLJNGB_00350116(AppStart_data, AppStart_buffer, AppStart_count); \
+            AppStart_CFDataAppendBytes_01730082(AppStart_data, AppStart_buffer, AppStart_count); \
         } \
     } while (AppStart_count > 0); \
-    AppStart_BCUSHWQBQIYD_00350193(AppStart_stream); \
-    if (AppStart_ctx->receipt_data) AppStart_CFRelease_00350252(AppStart_ctx->receipt_data); \
+    AppStart_TAYOLYAFCQUR_006701C0(AppStart_stream); \
+    if (AppStart_ctx->receipt_data) AppStart_CFRelease_01730114(AppStart_ctx->receipt_data); \
     AppStart_ctx->receipt_data = AppStart_data; \
-    AppStart_OQXVTRTLJNGB += 276; AppStart_OQXVTRTLJNGB /= 2;  \
-    AppStart_BCUSHWQBQIYD -= 226; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1;  \
-    AppStart_KHUCBBCKRRYI -= 47; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_BEPGINIPINAM -= 352; AppStart_BEPGINIPINAM *= 3; AppStart_BEPGINIPINAM += 1;  \
-    AppStart_QURYUQYAXZDW -= 83; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2;  \
-    AppStart_YJBSGWVGKBWU += 27; AppStart_YJBSGWVGKBWU /= 24;  \
-AppStart_LoadReceipt023_AppStart_bail: \
-    if (AppStart_stream) AppStart_CFRelease_00350252(AppStart_stream);     \
-    AppStart_CFRelease_00350252(AppStart_url2); \
+    AppStart_TAYOLYAFCQUR += 168; AppStart_TAYOLYAFCQUR /= 7;  \
+    AppStart_IZAWNPEWLRYK += 53; AppStart_IZAWNPEWLRYK /= 13;  \
+    AppStart_RERUSLUPGJGO += 461; AppStart_RERUSLUPGJGO /= 3;  \
+    AppStart_KQRYOKKSXJZQ += 449; AppStart_KQRYOKKSXJZQ /= 4;  \
+    AppStart_AFVGOIDOAPEE -= 1; AppStart_AFVGOIDOAPEE *= 65; AppStart_AFVGOIDOAPEE += 58;  \
+    AppStart_SWFDLSOJVACE = 248; \
+AppStart_LoadReceipt031_AppStart_bail: \
+    if (AppStart_stream) AppStart_CFRelease_01730114(AppStart_stream);     \
+    AppStart_CFRelease_01730114(AppStart_url2); \
 }
 #endif
 #endif
 
 #ifdef RECEIGEN_EXTERNAL_RECEIPT
 #ifdef DEBUG
-inline static void AppStart_LoadReceipt023(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_LoadReceipt031(AppStart_CheckingContext *AppStart_ctx) {
     CFStringRef AppStart_str1;
     CFURLRef AppStart_url1 = NULL;
     CFReadStreamRef AppStart_stream = NULL;
@@ -2847,82 +2852,79 @@ inline static void AppStart_LoadReceipt023(AppStart_CheckingContext *AppStart_ct
     int AppStart_status;
     glob_t AppStart_glob_buffer;
     char *AppStart_expanded_path;
-    volatile int AppStart_code = 165; AppStart_code -= 108; AppStart_code *= 3; AppStart_code += 2; 
-    AppStart_str1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[214]), 139, 16);
+    volatile int AppStart_code = 12; AppStart_code -= 2; AppStart_code *= 16; AppStart_code += 13; 
+    AppStart_str1 = AppStart_ObfuscationFunction006CF((AppStart_Strings[237]), 235, 16);
     __AppStart_RECEIPT_LOG("AppStart - Loading external receipt at '%s'", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()));
     // Compute the path to the receipt
-    if (!AppStart_CFStringGetFileSystemRepresentation_016C00C3(AppStart_str1, AppStart_path, PATH_MAX)) {
+    if (!AppStart_RERUSLUPGJGO_01730202(AppStart_str1, AppStart_path, PATH_MAX)) {
         __AppStart_RECEIPT_LOG("AppStart - Cannot convert receipt path");
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_00690078(AppStart_code);
+        AppStart_exit_018B01AA(AppStart_code);
         // Dead code
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        AppStart_CFRelease_01AA0252(AppStart_str1);
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        goto AppStart_LoadReceipt023_AppStart_bail;
+        goto AppStart_LoadReceipt031_AppStart_bail;
     }
-    AppStart_status = ((__AppStart_glob) AppStart_Pointers[204])(AppStart_path, GLOB_TILDE | GLOB_ERR, NULL, &AppStart_glob_buffer);
+    AppStart_status = ((__AppStart_glob) AppStart_Pointers[535])(AppStart_path, GLOB_TILDE | GLOB_ERR, NULL, &AppStart_glob_buffer);
     if (AppStart_status != 0 || AppStart_glob_buffer.gl_pathc != 1) {
-        ((__AppStart_globfree) AppStart_Pointers[258])(&AppStart_glob_buffer);
+        ((__AppStart_globfree) AppStart_Pointers[440])(&AppStart_glob_buffer);
         __AppStart_RECEIPT_LOG("AppStart - Error while globbing receipt path");
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_00690078(AppStart_code);
+        AppStart_exit_018B01AA(AppStart_code);
         // Dead code
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        AppStart_CFRelease_01AA0252(AppStart_str1);
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        goto AppStart_LoadReceipt023_AppStart_bail;
+        AppStart_CFRelease_00670043(AppStart_str1);
+        AppStart_CFRelease_00670043(AppStart_url1);
+        AppStart_CFRelease_00670043(AppStart_str1);
+        goto AppStart_LoadReceipt031_AppStart_bail;
     }
     // Get the globbed path
     AppStart_expanded_path = AppStart_glob_buffer.gl_pathv[0];
     __AppStart_RECEIPT_LOG("AppStart - Receipt path resolved to '%s'", AppStart_expanded_path);
-    AppStart_url1 = AppStart_BEPGINIPINAM_0035021E(kCFAllocatorDefault, (const UInt8 *) AppStart_expanded_path, (CFIndex) ((__AppStart_strlen) AppStart_Pointers[59])(AppStart_expanded_path), false);
-    ((__AppStart_globfree) AppStart_Pointers[258])(&AppStart_glob_buffer);
+    AppStart_url1 = AppStart_CFURLCreateFromFileSystemRepresentation_01700252(kCFAllocatorDefault, (const UInt8 *) AppStart_expanded_path, (CFIndex) ((__AppStart_strlen) AppStart_Pointers[12])(AppStart_expanded_path), false);
+    ((__AppStart_globfree) AppStart_Pointers[440])(&AppStart_glob_buffer);
     // Create a stream from the receipt file
-    AppStart_stream = AppStart_QURYUQYAXZDW_016C00DB(kCFAllocatorDefault, AppStart_url1);
-    if (AppStart_stream == NULL || !AppStart_OKHTNGGFLAEW_01AA024B(AppStart_stream)) {
+    AppStart_stream = AppStart_BNTZVUIXDFAJ_01730180(kCFAllocatorDefault, AppStart_url1);
+    if (AppStart_stream == NULL || !AppStart_IZAWNPEWLRYK_017301E0(AppStart_stream)) {
         __AppStart_RECEIPT_LOG("AppStart - Error while opening receipt");
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_00690078(AppStart_code);
+        AppStart_exit_018B01AA(AppStart_code);
         // Dead code
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        AppStart_CFRelease_01AA0252(AppStart_str1);
-        AppStart_CFRelease_01AA0252(AppStart_url1);
-        goto AppStart_LoadReceipt023_AppStart_bail;
+        AppStart_CFRelease_00670043(AppStart_url1);
+        AppStart_CFRelease_00670043(AppStart_str1);
+        AppStart_CFRelease_00670043(AppStart_url1);
+        goto AppStart_LoadReceipt031_AppStart_bail;
     }
     // Create the data object that will contains receipt data
-    AppStart_data = AppStart_CFDataCreateMutable_016C0114(kCFAllocatorDefault, 0);
+    AppStart_data = AppStart_KQRYOKKSXJZQ_017001D7(kCFAllocatorDefault, 0);
     // Read the receipt by chunks
     do {
-        AppStart_count = AppStart_CFReadStreamRead_003501B9(AppStart_stream, &AppStart_buffer[0], 608);
+        AppStart_count = AppStart_SWFDLSOJVACE_006700F0(AppStart_stream, &AppStart_buffer[0], 608);
         if (AppStart_count > 0) {
-            AppStart_OQXVTRTLJNGB_00350116(AppStart_data, AppStart_buffer, AppStart_count);
+            AppStart_CFDataAppendBytes_0067002A(AppStart_data, AppStart_buffer, AppStart_count);
         }
     } while (AppStart_count > 0);
     // Close the stream
-    AppStart_BCUSHWQBQIYD_00350193(AppStart_stream);
-    if (AppStart_ctx->receipt_data) AppStart_CFRelease_01AA0252(AppStart_ctx->receipt_data);
+    AppStart_TAYOLYAFCQUR_006701C0(AppStart_stream);
+    if (AppStart_ctx->receipt_data) AppStart_CFRelease_00670043(AppStart_ctx->receipt_data);
     AppStart_ctx->receipt_data = AppStart_data;
     // Global variables computation
-    // From 278 to 277
-    AppStart_OQXVTRTLJNGB += 276; AppStart_OQXVTRTLJNGB /= 2; 
-    // From 403 to 532
-    AppStart_BCUSHWQBQIYD -= 226; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1; 
-    // From 171 to 498
-    AppStart_KHUCBBCKRRYI -= 47; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2; 
-    // From 542 to 571
-    AppStart_BEPGINIPINAM -= 352; AppStart_BEPGINIPINAM *= 3; AppStart_BEPGINIPINAM += 1; 
-    // From 219 to 410
-    AppStart_QURYUQYAXZDW -= 83; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2; 
-    // From 357 to 16
-    AppStart_YJBSGWVGKBWU += 27; AppStart_YJBSGWVGKBWU /= 24; 
-AppStart_LoadReceipt023_AppStart_bail:
-    if (AppStart_stream) AppStart_CFRelease_01AA0252(AppStart_stream);    
-    AppStart_CFRelease_01AA0252(AppStart_str1);
-    if (AppStart_url1) AppStart_CFRelease_01AA0252(AppStart_url1);
+    // From 448 to 88
+    AppStart_TAYOLYAFCQUR += 168; AppStart_TAYOLYAFCQUR /= 7; 
+    // From 480 to 41
+    AppStart_IZAWNPEWLRYK += 53; AppStart_IZAWNPEWLRYK /= 13; 
+    // From 514 to 325
+    AppStart_RERUSLUPGJGO += 461; AppStart_RERUSLUPGJGO /= 3; 
+    // From 471 to 230
+    AppStart_KQRYOKKSXJZQ += 449; AppStart_KQRYOKKSXJZQ /= 4; 
+    // From 6 to 383
+    AppStart_AFVGOIDOAPEE -= 1; AppStart_AFVGOIDOAPEE *= 65; AppStart_AFVGOIDOAPEE += 58; 
+    // Set to 248
+    AppStart_SWFDLSOJVACE = 248;
+AppStart_LoadReceipt031_AppStart_bail:
+    if (AppStart_stream) AppStart_CFRelease_00670043(AppStart_stream);    
+    AppStart_CFRelease_00670043(AppStart_str1);
+    if (AppStart_url1) AppStart_CFRelease_00670043(AppStart_url1);
 }
 #else
-#define AppStart_LoadReceipt023(AppStart_ctx) { \
+#define AppStart_LoadReceipt031(AppStart_ctx) { \
     CFStringRef AppStart_str1; \
     CFURLRef AppStart_url1 = NULL; \
     CFReadStreamRef AppStart_stream = NULL; \
@@ -2933,63 +2935,60 @@ AppStart_LoadReceipt023_AppStart_bail:
     int AppStart_status; \
     glob_t AppStart_glob_buffer; \
     char *AppStart_expanded_path; \
-    volatile int AppStart_code = 165; AppStart_code -= 108; AppStart_code *= 3; AppStart_code += 2;  \
-    AppStart_str1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[214]), 139, 16); \
+    volatile int AppStart_code = 12; AppStart_code -= 2; AppStart_code *= 16; AppStart_code += 13;  \
+    AppStart_str1 = AppStart_ObfuscationFunction006CF((AppStart_Strings[237]), 235, 16); \
     __AppStart_RECEIPT_LOG("AppStart - Loading external receipt at '%s'", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding())); \
-    if (!AppStart_CFStringGetFileSystemRepresentation_016C00C3(AppStart_str1, AppStart_path, PATH_MAX)) { \
+    if (!AppStart_RERUSLUPGJGO_01730202(AppStart_str1, AppStart_path, PATH_MAX)) { \
         __AppStart_RECEIPT_LOG("AppStart - Cannot convert receipt path"); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_00690078(AppStart_code); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        AppStart_CFRelease_01AA0252(AppStart_str1); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        goto AppStart_LoadReceipt023_AppStart_bail; \
+        AppStart_exit_018B01AA(AppStart_code); \
+        goto AppStart_LoadReceipt031_AppStart_bail; \
     } \
-    AppStart_status = ((__AppStart_glob) AppStart_Pointers[204])(AppStart_path, GLOB_TILDE | GLOB_ERR, NULL, &AppStart_glob_buffer); \
+    AppStart_status = ((__AppStart_glob) AppStart_Pointers[535])(AppStart_path, GLOB_TILDE | GLOB_ERR, NULL, &AppStart_glob_buffer); \
     if (AppStart_status != 0 || AppStart_glob_buffer.gl_pathc != 1) { \
-        ((__AppStart_globfree) AppStart_Pointers[258])(&AppStart_glob_buffer); \
+        ((__AppStart_globfree) AppStart_Pointers[440])(&AppStart_glob_buffer); \
         __AppStart_RECEIPT_LOG("AppStart - Error while globbing receipt path"); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_00690078(AppStart_code); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        AppStart_CFRelease_01AA0252(AppStart_str1); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        goto AppStart_LoadReceipt023_AppStart_bail; \
+        AppStart_exit_018B01AA(AppStart_code); \
+        AppStart_CFRelease_00670043(AppStart_str1); \
+        AppStart_CFRelease_00670043(AppStart_url1); \
+        AppStart_CFRelease_00670043(AppStart_str1); \
+        goto AppStart_LoadReceipt031_AppStart_bail; \
     } \
     AppStart_expanded_path = AppStart_glob_buffer.gl_pathv[0]; \
     __AppStart_RECEIPT_LOG("AppStart - Receipt path resolved to '%s'", AppStart_expanded_path); \
-    AppStart_url1 = AppStart_BEPGINIPINAM_0035021E(kCFAllocatorDefault, (const UInt8 *) AppStart_expanded_path, (CFIndex) ((__AppStart_strlen) AppStart_Pointers[59])(AppStart_expanded_path), false); \
-    ((__AppStart_globfree) AppStart_Pointers[258])(&AppStart_glob_buffer); \
-    AppStart_stream = AppStart_QURYUQYAXZDW_016C00DB(kCFAllocatorDefault, AppStart_url1); \
-    if (AppStart_stream == NULL || !AppStart_OKHTNGGFLAEW_01AA024B(AppStart_stream)) { \
+    AppStart_url1 = AppStart_CFURLCreateFromFileSystemRepresentation_01700252(kCFAllocatorDefault, (const UInt8 *) AppStart_expanded_path, (CFIndex) ((__AppStart_strlen) AppStart_Pointers[12])(AppStart_expanded_path), false); \
+    ((__AppStart_globfree) AppStart_Pointers[440])(&AppStart_glob_buffer); \
+    AppStart_stream = AppStart_BNTZVUIXDFAJ_01730180(kCFAllocatorDefault, AppStart_url1); \
+    if (AppStart_stream == NULL || !AppStart_IZAWNPEWLRYK_017301E0(AppStart_stream)) { \
         __AppStart_RECEIPT_LOG("AppStart - Error while opening receipt"); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_00690078(AppStart_code); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        AppStart_CFRelease_01AA0252(AppStart_str1); \
-        AppStart_CFRelease_01AA0252(AppStart_url1); \
-        goto AppStart_LoadReceipt023_AppStart_bail; \
+        AppStart_exit_018B01AA(AppStart_code); \
+        AppStart_CFRelease_00670043(AppStart_url1); \
+        AppStart_CFRelease_00670043(AppStart_str1); \
+        AppStart_CFRelease_00670043(AppStart_url1); \
+        goto AppStart_LoadReceipt031_AppStart_bail; \
     } \
-    AppStart_data = AppStart_CFDataCreateMutable_016C0114(kCFAllocatorDefault, 0); \
+    AppStart_data = AppStart_KQRYOKKSXJZQ_017001D7(kCFAllocatorDefault, 0); \
     do { \
-        AppStart_count = AppStart_CFReadStreamRead_003501B9(AppStart_stream, &AppStart_buffer[0], 608); \
+        AppStart_count = AppStart_SWFDLSOJVACE_006700F0(AppStart_stream, &AppStart_buffer[0], 608); \
         if (AppStart_count > 0) { \
-            AppStart_OQXVTRTLJNGB_00350116(AppStart_data, AppStart_buffer, AppStart_count); \
+            AppStart_CFDataAppendBytes_0067002A(AppStart_data, AppStart_buffer, AppStart_count); \
         } \
     } while (AppStart_count > 0); \
-    AppStart_BCUSHWQBQIYD_00350193(AppStart_stream); \
-    if (AppStart_ctx->receipt_data) AppStart_CFRelease_01AA0252(AppStart_ctx->receipt_data); \
+    AppStart_TAYOLYAFCQUR_006701C0(AppStart_stream); \
+    if (AppStart_ctx->receipt_data) AppStart_CFRelease_00670043(AppStart_ctx->receipt_data); \
     AppStart_ctx->receipt_data = AppStart_data; \
-    AppStart_OQXVTRTLJNGB += 276; AppStart_OQXVTRTLJNGB /= 2;  \
-    AppStart_BCUSHWQBQIYD -= 226; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1;  \
-    AppStart_KHUCBBCKRRYI -= 47; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_BEPGINIPINAM -= 352; AppStart_BEPGINIPINAM *= 3; AppStart_BEPGINIPINAM += 1;  \
-    AppStart_QURYUQYAXZDW -= 83; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2;  \
-    AppStart_YJBSGWVGKBWU += 27; AppStart_YJBSGWVGKBWU /= 24;  \
-AppStart_LoadReceipt023_AppStart_bail: \
-    if (AppStart_stream) AppStart_CFRelease_01AA0252(AppStart_stream);     \
-    AppStart_CFRelease_01AA0252(AppStart_str1); \
-    if (AppStart_url1) AppStart_CFRelease_01AA0252(AppStart_url1); \
+    AppStart_TAYOLYAFCQUR += 168; AppStart_TAYOLYAFCQUR /= 7;  \
+    AppStart_IZAWNPEWLRYK += 53; AppStart_IZAWNPEWLRYK /= 13;  \
+    AppStart_RERUSLUPGJGO += 461; AppStart_RERUSLUPGJGO /= 3;  \
+    AppStart_KQRYOKKSXJZQ += 449; AppStart_KQRYOKKSXJZQ /= 4;  \
+    AppStart_AFVGOIDOAPEE -= 1; AppStart_AFVGOIDOAPEE *= 65; AppStart_AFVGOIDOAPEE += 58;  \
+    AppStart_SWFDLSOJVACE = 248; \
+AppStart_LoadReceipt031_AppStart_bail: \
+    if (AppStart_stream) AppStart_CFRelease_00670043(AppStart_stream);     \
+    AppStart_CFRelease_00670043(AppStart_str1); \
+    if (AppStart_url1) AppStart_CFRelease_00670043(AppStart_url1); \
 }
 #endif
 #endif
@@ -2997,7 +2996,7 @@ AppStart_LoadReceipt023_AppStart_bail: \
 
 // CodeBlock GetGUID
 #ifdef DEBUG
-inline static void AppStart_GetGUID04B(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_GetGUID04A(AppStart_CheckingContext *AppStart_ctx) {
     kern_return_t AppStart_kernResult;
     mach_port_t AppStart_master_port;
     CFMutableDictionaryRef AppStart_matching_dict = NULL;
@@ -3005,71 +3004,71 @@ inline static void AppStart_GetGUID04B(AppStart_CheckingContext *AppStart_ctx) {
     io_object_t AppStart_service, AppStart_parent_service;
     char *AppStart_str1;
     CFStringRef AppStart_str2;
-    AppStart_str2 = AppStart_ObfuscationFunction005CF((AppStart_Strings[298]), 102, 16); 
+    AppStart_str2 = AppStart_ObfuscationFunction007CF((AppStart_Strings[478]), 144, 16); 
     __AppStart_RECEIPT_LOG("AppStart - Getting MAC address");
     // Open a MACH port
-    AppStart_kernResult = AppStart_YJBSGWVGKBWU_01A10010(MACH_PORT_NULL, &AppStart_master_port);
+    AppStart_kernResult = AppStart_IZAWNPEWLRYK_01680029(MACH_PORT_NULL, &AppStart_master_port);
     if (AppStart_kernResult != KERN_SUCCESS) {
         // Dead code
-        AppStart_CFRelease_00350252(AppStart_str2);
-        AppStart_CFRelease_00350252(AppStart_matching_dict);
-        AppStart_CFRelease_00350252(AppStart_str2);
-        goto AppStart_GetGUID04B_AppStart_bail;
+        AppStart_CFRelease_01700043(AppStart_str2);
+        AppStart_CFRelease_01700043(AppStart_matching_dict);
+        AppStart_CFRelease_01700043(AppStart_str2);
+        goto AppStart_GetGUID04A_AppStart_bail;
     }
     // Create a search for primary interface
     char AppStart_str1_[608];
-    AppStart_ObfuscationFunction007((AppStart_Strings[381]), AppStart_str1_, 53, 16);
+    AppStart_ObfuscationFunction007((AppStart_Strings[582]), AppStart_str1_, 40, 16);
     AppStart_str1 = AppStart_str1_;
-    AppStart_matching_dict = AppStart_OQXVTRTLJNGB_01A10115(AppStart_master_port, 0, AppStart_str1);
+    AppStart_matching_dict = AppStart_SWFDLSOJVACE_001900F8(AppStart_master_port, 0, AppStart_str1);
     if (!AppStart_matching_dict) {
         // Dead code
-        AppStart_CFRelease_00350252(AppStart_str2);
-        AppStart_CFRelease_00350252(AppStart_matching_dict);
-        AppStart_CFRelease_00350252(AppStart_str2);
-        goto AppStart_GetGUID04B_AppStart_bail;
+        AppStart_CFRelease_01700043(AppStart_matching_dict);
+        AppStart_CFRelease_01700043(AppStart_str2);
+        AppStart_CFRelease_01700043(AppStart_matching_dict);
+        goto AppStart_GetGUID04A_AppStart_bail;
     }
     // Perform the search
-    AppStart_kernResult = AppStart_KHUCBBCKRRYI_00C001F2(AppStart_master_port, AppStart_matching_dict, &AppStart_iterator);
+    AppStart_kernResult = AppStart_TAYOLYAFCQUR_02100058(AppStart_master_port, AppStart_matching_dict, &AppStart_iterator);
     if (AppStart_kernResult != KERN_SUCCESS) {
         // Dead code
-        AppStart_CFRelease_00350252(AppStart_matching_dict);
-        AppStart_CFRelease_00350252(AppStart_str2);
-        AppStart_CFRelease_00350252(AppStart_matching_dict);
-        goto AppStart_GetGUID04B_AppStart_bail;
+        AppStart_CFRelease_01700043(AppStart_str2);
+        AppStart_CFRelease_01700043(AppStart_matching_dict);
+        AppStart_CFRelease_01700043(AppStart_str2);
+        goto AppStart_GetGUID04A_AppStart_bail;
     }
     // Iterate over the result
-    while((AppStart_service = AppStart_BEPGINIPINAM_017C023B(AppStart_iterator)) != 0) {
-        AppStart_kernResult = AppStart_QURYUQYAXZDW_01A1019A(AppStart_service, kIOServicePlane, &AppStart_parent_service);
+    while((AppStart_service = AppStart_RERUSLUPGJGO_02100145(AppStart_iterator)) != 0) {
+        AppStart_kernResult = AppStart_KQRYOKKSXJZQ_001900E6(AppStart_service, kIOServicePlane, &AppStart_parent_service);
         if (AppStart_kernResult == KERN_SUCCESS) {
-            if (AppStart_ctx->guid_data) AppStart_CFRelease_00350252(AppStart_ctx->guid_data);
-            AppStart_ctx->guid_data = (CFDataRef) AppStart_BCUSHWQBQIYD_00C00214(AppStart_parent_service, AppStart_str2, NULL, 0);
-            AppStart_IOObjectRelease_00C00122(AppStart_parent_service);
+            if (AppStart_ctx->guid_data) AppStart_CFRelease_01700043(AppStart_ctx->guid_data);
+            AppStart_ctx->guid_data = (CFDataRef) AppStart_AFVGOIDOAPEE_0019017F(AppStart_parent_service, AppStart_str2, NULL, 0);
+            AppStart_IOObjectRelease_02100118(AppStart_parent_service);
         }
-        AppStart_IOObjectRelease_00C00122(AppStart_iterator);
-        AppStart_IOObjectRelease_00C00122(AppStart_service);
+        AppStart_IOObjectRelease_02100118(AppStart_iterator);
+        AppStart_IOObjectRelease_02100118(AppStart_service);
     }
     // Global variables computation
-    // From 277 to 560
-    AppStart_OQXVTRTLJNGB -= 137; AppStart_OQXVTRTLJNGB *= 4; 
-    // From 532 to 550
-    AppStart_BCUSHWQBQIYD -= 349; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1; 
-    // From 498 to 307
-    AppStart_KHUCBBCKRRYI += 423; AppStart_KHUCBBCKRRYI /= 3; 
-    // From 571 to 62
-    AppStart_BEPGINIPINAM += 111; AppStart_BEPGINIPINAM /= 11; 
-    // From 410 to 482
-    AppStart_QURYUQYAXZDW -= 250; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2; 
-    // From 16 to 465
-    AppStart_YJBSGWVGKBWU -= 1; AppStart_YJBSGWVGKBWU *= 31; 
-    // From 587 to 48
-    AppStart_OKHTNGGFLAEW += 85; AppStart_OKHTNGGFLAEW /= 14; 
-    // From 98 to 287
-    AppStart_NZRTFEYXLZGX -= 27; AppStart_NZRTFEYXLZGX *= 4; AppStart_NZRTFEYXLZGX += 3; 
-AppStart_GetGUID04B_AppStart_bail:
-    AppStart_CFRelease_00350252(AppStart_str2);
+    // From 295 to 556
+    AppStart_MSPDDDBHHLST -= 110; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1; 
+    // From 88 to 330
+    AppStart_TAYOLYAFCQUR -= 22; AppStart_TAYOLYAFCQUR *= 5; 
+    // Set to 117
+    AppStart_IZAWNPEWLRYK = 117;
+    // From 325 to 231
+    AppStart_RERUSLUPGJGO += 137; AppStart_RERUSLUPGJGO /= 2; 
+    // From 230 to 425
+    AppStart_KQRYOKKSXJZQ -= 89; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 2; 
+    // From 383 to 96
+    AppStart_AFVGOIDOAPEE += 97; AppStart_AFVGOIDOAPEE /= 5; 
+    // From 248 to 455
+    AppStart_SWFDLSOJVACE -= 97; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2; 
+    // From 384 to 51
+    AppStart_BNTZVUIXDFAJ += 75; AppStart_BNTZVUIXDFAJ /= 9; 
+AppStart_GetGUID04A_AppStart_bail:
+    AppStart_CFRelease_01700043(AppStart_str2);
 }
 #else
-#define AppStart_GetGUID04B(AppStart_ctx) { \
+#define AppStart_GetGUID04A(AppStart_ctx) { \
     kern_return_t AppStart_kernResult; \
     mach_port_t AppStart_master_port; \
     CFMutableDictionaryRef AppStart_matching_dict = NULL; \
@@ -3077,52 +3076,52 @@ AppStart_GetGUID04B_AppStart_bail:
     io_object_t AppStart_service, AppStart_parent_service; \
     char *AppStart_str1; \
     CFStringRef AppStart_str2; \
-    AppStart_str2 = AppStart_ObfuscationFunction005CF((AppStart_Strings[298]), 102, 16);  \
+    AppStart_str2 = AppStart_ObfuscationFunction007CF((AppStart_Strings[478]), 144, 16);  \
     __AppStart_RECEIPT_LOG("AppStart - Getting MAC address"); \
-    AppStart_kernResult = AppStart_YJBSGWVGKBWU_01A10010(MACH_PORT_NULL, &AppStart_master_port); \
+    AppStart_kernResult = AppStart_IZAWNPEWLRYK_01680029(MACH_PORT_NULL, &AppStart_master_port); \
     if (AppStart_kernResult != KERN_SUCCESS) { \
-        AppStart_CFRelease_00350252(AppStart_str2); \
-        AppStart_CFRelease_00350252(AppStart_matching_dict); \
-        AppStart_CFRelease_00350252(AppStart_str2); \
-        goto AppStart_GetGUID04B_AppStart_bail; \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        AppStart_CFRelease_01700043(AppStart_matching_dict); \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        goto AppStart_GetGUID04A_AppStart_bail; \
     } \
     char AppStart_str1_[608]; \
-    AppStart_ObfuscationFunction007((AppStart_Strings[381]), AppStart_str1_, 53, 16); \
+    AppStart_ObfuscationFunction007((AppStart_Strings[582]), AppStart_str1_, 40, 16); \
     AppStart_str1 = AppStart_str1_; \
-    AppStart_matching_dict = AppStart_OQXVTRTLJNGB_01A10115(AppStart_master_port, 0, AppStart_str1); \
+    AppStart_matching_dict = AppStart_SWFDLSOJVACE_001900F8(AppStart_master_port, 0, AppStart_str1); \
     if (!AppStart_matching_dict) { \
-        AppStart_CFRelease_00350252(AppStart_str2); \
-        AppStart_CFRelease_00350252(AppStart_matching_dict); \
-        AppStart_CFRelease_00350252(AppStart_str2); \
-        goto AppStart_GetGUID04B_AppStart_bail; \
+        AppStart_CFRelease_01700043(AppStart_matching_dict); \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        AppStart_CFRelease_01700043(AppStart_matching_dict); \
+        goto AppStart_GetGUID04A_AppStart_bail; \
     } \
-    AppStart_kernResult = AppStart_KHUCBBCKRRYI_00C001F2(AppStart_master_port, AppStart_matching_dict, &AppStart_iterator); \
+    AppStart_kernResult = AppStart_TAYOLYAFCQUR_02100058(AppStart_master_port, AppStart_matching_dict, &AppStart_iterator); \
     if (AppStart_kernResult != KERN_SUCCESS) { \
-        AppStart_CFRelease_00350252(AppStart_matching_dict); \
-        AppStart_CFRelease_00350252(AppStart_str2); \
-        AppStart_CFRelease_00350252(AppStart_matching_dict); \
-        goto AppStart_GetGUID04B_AppStart_bail; \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        AppStart_CFRelease_01700043(AppStart_matching_dict); \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        goto AppStart_GetGUID04A_AppStart_bail; \
     } \
-    while((AppStart_service = AppStart_BEPGINIPINAM_017C023B(AppStart_iterator)) != 0) { \
-        AppStart_kernResult = AppStart_QURYUQYAXZDW_01A1019A(AppStart_service, kIOServicePlane, &AppStart_parent_service); \
+    while((AppStart_service = AppStart_RERUSLUPGJGO_02100145(AppStart_iterator)) != 0) { \
+        AppStart_kernResult = AppStart_KQRYOKKSXJZQ_001900E6(AppStart_service, kIOServicePlane, &AppStart_parent_service); \
         if (AppStart_kernResult == KERN_SUCCESS) { \
-            if (AppStart_ctx->guid_data) AppStart_CFRelease_00350252(AppStart_ctx->guid_data); \
-            AppStart_ctx->guid_data = (CFDataRef) AppStart_BCUSHWQBQIYD_00C00214(AppStart_parent_service, AppStart_str2, NULL, 0); \
-            AppStart_IOObjectRelease_00C00122(AppStart_parent_service); \
+            if (AppStart_ctx->guid_data) AppStart_CFRelease_01700043(AppStart_ctx->guid_data); \
+            AppStart_ctx->guid_data = (CFDataRef) AppStart_AFVGOIDOAPEE_0019017F(AppStart_parent_service, AppStart_str2, NULL, 0); \
+            AppStart_IOObjectRelease_02100118(AppStart_parent_service); \
         } \
-        AppStart_IOObjectRelease_00C00122(AppStart_iterator); \
-        AppStart_IOObjectRelease_00C00122(AppStart_service); \
+        AppStart_IOObjectRelease_02100118(AppStart_iterator); \
+        AppStart_IOObjectRelease_02100118(AppStart_service); \
     } \
-    AppStart_OQXVTRTLJNGB -= 137; AppStart_OQXVTRTLJNGB *= 4;  \
-    AppStart_BCUSHWQBQIYD -= 349; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1;  \
-    AppStart_KHUCBBCKRRYI += 423; AppStart_KHUCBBCKRRYI /= 3;  \
-    AppStart_BEPGINIPINAM += 111; AppStart_BEPGINIPINAM /= 11;  \
-    AppStart_QURYUQYAXZDW -= 250; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2;  \
-    AppStart_YJBSGWVGKBWU -= 1; AppStart_YJBSGWVGKBWU *= 31;  \
-    AppStart_OKHTNGGFLAEW += 85; AppStart_OKHTNGGFLAEW /= 14;  \
-    AppStart_NZRTFEYXLZGX -= 27; AppStart_NZRTFEYXLZGX *= 4; AppStart_NZRTFEYXLZGX += 3;  \
-AppStart_GetGUID04B_AppStart_bail: \
-    AppStart_CFRelease_00350252(AppStart_str2); \
+    AppStart_MSPDDDBHHLST -= 110; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1;  \
+    AppStart_TAYOLYAFCQUR -= 22; AppStart_TAYOLYAFCQUR *= 5;  \
+    AppStart_IZAWNPEWLRYK = 117; \
+    AppStart_RERUSLUPGJGO += 137; AppStart_RERUSLUPGJGO /= 2;  \
+    AppStart_KQRYOKKSXJZQ -= 89; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 2;  \
+    AppStart_AFVGOIDOAPEE += 97; AppStart_AFVGOIDOAPEE /= 5;  \
+    AppStart_SWFDLSOJVACE -= 97; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2;  \
+    AppStart_BNTZVUIXDFAJ += 75; AppStart_BNTZVUIXDFAJ /= 9;  \
+AppStart_GetGUID04A_AppStart_bail: \
+    AppStart_CFRelease_01700043(AppStart_str2); \
 }
 #endif
 
@@ -3130,7 +3129,7 @@ AppStart_GetGUID04B_AppStart_bail: \
 // CodeBlock GetRootCA
 #if MAC_OS_X_VERSION_MIN_REQUIRED > MAC_OS_X_VERSION_10_6
 #ifdef DEBUG
-inline static void AppStart_GetRootCA04F(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_GetRootCA050(AppStart_CheckingContext *AppStart_ctx) {
     OSStatus AppStart_status;
     SecKeychainRef AppStart_keychain = NULL;
     CFTypeRef AppStart_searchList = NULL;
@@ -3141,68 +3140,71 @@ inline static void AppStart_GetRootCA04F(AppStart_CheckingContext *AppStart_ctx)
     CFTypeRef AppStart_results = NULL;
     SecCertificateRef AppStart_certificate = NULL;
     volatile CFIndex AppStart_count1 = 1; AppStart_count1 /= 1; 
-    volatile CFIndex AppStart_count2 = 4; AppStart_count2 -= 3; AppStart_count2 *= 3; AppStart_count2 += 2; 
+    volatile CFIndex AppStart_count2 = 3; AppStart_count2 -= 2; AppStart_count2 *= 3; AppStart_count2 += 2; 
     const void *AppStart_searchKeys[5];
     const void *AppStart_searchValues[5];
-    volatile int AppStart_code = 27; AppStart_code -= 6; AppStart_code *= 8; AppStart_code += 5; 
+    volatile int AppStart_code = 122; AppStart_code -= 65; AppStart_code *= 3; AppStart_code += 2; 
     __AppStart_RECEIPT_LOG("AppStart - Loading Apple Root CA");
     char AppStart_str1_[608];
-    AppStart_ObfuscationFunction009((AppStart_Strings[83]), AppStart_str1_, 29, 66);
+    AppStart_ObfuscationFunction009((AppStart_Strings[186]), AppStart_str1_, 92, 66);
     AppStart_str1 = AppStart_str1_;
-    AppStart_status = AppStart_QURYUQYAXZDW_022E01E2(AppStart_str1, &AppStart_keychain);
+    AppStart_status = AppStart_SecKeychainOpen_024B0136(AppStart_str1, &AppStart_keychain);
     if (AppStart_status != errSecSuccess) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         // Dead code
         // TODO
-        goto AppStart_GetRootCA04F_AppStart_bail;
+        goto AppStart_GetRootCA050_AppStart_bail;
     }
     // Create a search list within the system Keychain
-    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_003501C3);
+    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_0170024E);
     // Create the criteria dictionary to find the Apple Root CA certificate
-    AppStart_str2 = AppStart_ObfuscationFunction003CF((AppStart_Strings[138]), 152, 16);
-    AppStart_searchKeys[0] = *AppStart_kSecClass_00B300DE;
-    AppStart_searchValues[0] = *AppStart_kSecClassCertificate_0238012C;
-    AppStart_searchKeys[1] = *AppStart_kSecMatchSearchList_00B30201;
+    AppStart_str2 = AppStart_ObfuscationFunction004CF((AppStart_Strings[287]), 103, 16);
+    AppStart_searchKeys[0] = *AppStart_kSecClass_024B013A;
+    AppStart_searchValues[0] = *AppStart_kSecClassCertificate_024B009B;
+    AppStart_searchKeys[1] = *AppStart_kSecMatchSearchList_01DF01A4;
     AppStart_searchValues[1] = AppStart_searchList;
-    AppStart_searchKeys[2] = *AppStart_kSecMatchSubjectContains_022E0101;
+    AppStart_searchKeys[2] = *AppStart_kSecMatchSubjectContains_01DF0087;
     AppStart_searchValues[2] = AppStart_str2;
-    AppStart_searchKeys[3] = *AppStart_kSecMatchLimit_00B30109;
-    AppStart_searchValues[3] = *AppStart_kSecMatchLimitAll_00B300B9;
-    AppStart_searchKeys[4] = *AppStart_kSecReturnRef_00B3006E;
+    AppStart_searchKeys[3] = *AppStart_kSecMatchLimit_021B005D;
+    AppStart_searchValues[3] = *AppStart_kSecMatchLimitAll_021B008B;
+    AppStart_searchKeys[4] = *AppStart_kSecReturnRef_021B01E8;
     AppStart_searchValues[4] = kCFBooleanTrue;
-    AppStart_searchDict = CFDictionaryCreate(kCFAllocatorDefault, AppStart_searchKeys, AppStart_searchValues, AppStart_count2, NULL, NULL);
+    AppStart_searchDict = AppStart_KQRYOKKSXJZQ_017001A9(kCFAllocatorDefault, AppStart_count2, AppStart_kCFTypeDictionaryKeyCallBacks_01700063, AppStart_kCFTypeDictionaryValueCallBacks_01700008);
+    while(AppStart_count2-- > 0) {
+        AppStart_RERUSLUPGJGO_017000E7((CFMutableDictionaryRef) AppStart_searchDict, AppStart_searchKeys[AppStart_count2], AppStart_searchValues[AppStart_count2]);
+    }
     // Perform the actual search
-    AppStart_status = AppStart_OKHTNGGFLAEW_02380030(AppStart_searchDict, &AppStart_results);
+    AppStart_status = AppStart_IZAWNPEWLRYK_021B0075(AppStart_searchDict, &AppStart_results);
     if (AppStart_status != errSecSuccess) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         // Dead code
         // TODO
-        goto AppStart_GetRootCA04F_AppStart_bail;
+        goto AppStart_GetRootCA050_AppStart_bail;
     }
     // Iterate over the results and copy the certificate data
-    for(AppStart_idx = 0; AppStart_idx < AppStart_OQXVTRTLJNGB_016C0230((CFArrayRef) AppStart_results); AppStart_idx++) {
-        AppStart_certificate = (SecCertificateRef) AppStart_CFArrayGetValueAtIndex_016C003C((CFArrayRef) AppStart_results, AppStart_idx);
-        if (AppStart_ctx->ca_data) AppStart_CFRelease_01AA0252(AppStart_ctx->ca_data);
-        AppStart_ctx->ca_data = AppStart_SecCertificateCopyData_00B3002A(AppStart_certificate);
+    for(AppStart_idx = 0; AppStart_idx < AppStart_TAYOLYAFCQUR_0170014A((CFArrayRef) AppStart_results); AppStart_idx++) {
+        AppStart_certificate = (SecCertificateRef) AppStart_CFArrayGetValueAtIndex_017000E9((CFArrayRef) AppStart_results, AppStart_idx);
+        if (AppStart_ctx->ca_data) AppStart_CFRelease_01730043(AppStart_ctx->ca_data);
+        AppStart_ctx->ca_data = AppStart_SWFDLSOJVACE_024B01C7(AppStart_certificate);
     }
     // Global variables computation
-    // From 550 to 237
-    AppStart_BCUSHWQBQIYD += 398; AppStart_BCUSHWQBQIYD /= 4; 
-    // Set to 242
-    AppStart_BEPGINIPINAM = 242;
-    // From 482 to 497
-    AppStart_QURYUQYAXZDW -= 317; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2; 
-AppStart_GetRootCA04F_AppStart_bail:
-    if (AppStart_str2) AppStart_CFRelease_01AA0252(AppStart_str2);
-    if (AppStart_results) AppStart_CFRelease_01AA0252(AppStart_results);
-    if (AppStart_searchDict) AppStart_CFRelease_01AA0252(AppStart_searchDict);
-    if (AppStart_searchList) AppStart_CFRelease_01AA0252(AppStart_searchList);
-    if (AppStart_keychain) AppStart_CFRelease_01AA0252(AppStart_keychain);
+    // From 425 to 194
+    AppStart_KQRYOKKSXJZQ += 351; AppStart_KQRYOKKSXJZQ /= 4; 
+    // From 455 to 65
+    AppStart_SWFDLSOJVACE += 130; AppStart_SWFDLSOJVACE /= 9; 
+    // From 51 to 491
+    AppStart_BNTZVUIXDFAJ -= 7; AppStart_BNTZVUIXDFAJ *= 11; AppStart_BNTZVUIXDFAJ += 7; 
+AppStart_GetRootCA050_AppStart_bail:
+    if (AppStart_str2) AppStart_CFRelease_01730043(AppStart_str2);
+    if (AppStart_results) AppStart_CFRelease_01730043(AppStart_results);
+    if (AppStart_searchDict) AppStart_CFRelease_01730043(AppStart_searchDict);
+    if (AppStart_searchList) AppStart_CFRelease_01730043(AppStart_searchList);
+    if (AppStart_keychain) AppStart_CFRelease_01730043(AppStart_keychain);
 }
 #else
-#define AppStart_GetRootCA04F(AppStart_ctx) { \
+#define AppStart_GetRootCA050(AppStart_ctx) { \
     OSStatus AppStart_status; \
     SecKeychainRef AppStart_keychain = NULL; \
     CFTypeRef AppStart_searchList = NULL; \
@@ -3213,60 +3215,63 @@ AppStart_GetRootCA04F_AppStart_bail:
     CFTypeRef AppStart_results = NULL; \
     SecCertificateRef AppStart_certificate = NULL; \
     volatile CFIndex AppStart_count1 = 1; AppStart_count1 /= 1;  \
-    volatile CFIndex AppStart_count2 = 4; AppStart_count2 -= 3; AppStart_count2 *= 3; AppStart_count2 += 2;  \
+    volatile CFIndex AppStart_count2 = 3; AppStart_count2 -= 2; AppStart_count2 *= 3; AppStart_count2 += 2;  \
     const void *AppStart_searchKeys[5]; \
     const void *AppStart_searchValues[5]; \
-    volatile int AppStart_code = 27; AppStart_code -= 6; AppStart_code *= 8; AppStart_code += 5;  \
+    volatile int AppStart_code = 122; AppStart_code -= 65; AppStart_code *= 3; AppStart_code += 2;  \
     __AppStart_RECEIPT_LOG("AppStart - Loading Apple Root CA"); \
     char AppStart_str1_[608]; \
-    AppStart_ObfuscationFunction009((AppStart_Strings[83]), AppStart_str1_, 29, 66); \
+    AppStart_ObfuscationFunction009((AppStart_Strings[186]), AppStart_str1_, 92, 66); \
     AppStart_str1 = AppStart_str1_; \
-    AppStart_status = AppStart_QURYUQYAXZDW_022E01E2(AppStart_str1, &AppStart_keychain); \
+    AppStart_status = AppStart_SecKeychainOpen_024B0136(AppStart_str1, &AppStart_keychain); \
     if (AppStart_status != errSecSuccess) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        goto AppStart_GetRootCA04F_AppStart_bail; \
+        AppStart_exit_011601AA(AppStart_code); \
+        goto AppStart_GetRootCA050_AppStart_bail; \
     } \
-    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_003501C3); \
-    AppStart_str2 = AppStart_ObfuscationFunction003CF((AppStart_Strings[138]), 152, 16); \
-    AppStart_searchKeys[0] = *AppStart_kSecClass_00B300DE; \
-    AppStart_searchValues[0] = *AppStart_kSecClassCertificate_0238012C; \
-    AppStart_searchKeys[1] = *AppStart_kSecMatchSearchList_00B30201; \
+    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_0170024E); \
+    AppStart_str2 = AppStart_ObfuscationFunction004CF((AppStart_Strings[287]), 103, 16); \
+    AppStart_searchKeys[0] = *AppStart_kSecClass_024B013A; \
+    AppStart_searchValues[0] = *AppStart_kSecClassCertificate_024B009B; \
+    AppStart_searchKeys[1] = *AppStart_kSecMatchSearchList_01DF01A4; \
     AppStart_searchValues[1] = AppStart_searchList; \
-    AppStart_searchKeys[2] = *AppStart_kSecMatchSubjectContains_022E0101; \
+    AppStart_searchKeys[2] = *AppStart_kSecMatchSubjectContains_01DF0087; \
     AppStart_searchValues[2] = AppStart_str2; \
-    AppStart_searchKeys[3] = *AppStart_kSecMatchLimit_00B30109; \
-    AppStart_searchValues[3] = *AppStart_kSecMatchLimitAll_00B300B9; \
-    AppStart_searchKeys[4] = *AppStart_kSecReturnRef_00B3006E; \
+    AppStart_searchKeys[3] = *AppStart_kSecMatchLimit_021B005D; \
+    AppStart_searchValues[3] = *AppStart_kSecMatchLimitAll_021B008B; \
+    AppStart_searchKeys[4] = *AppStart_kSecReturnRef_021B01E8; \
     AppStart_searchValues[4] = kCFBooleanTrue; \
-    AppStart_searchDict = CFDictionaryCreate(kCFAllocatorDefault, AppStart_searchKeys, AppStart_searchValues, AppStart_count2, NULL, NULL); \
-    AppStart_status = AppStart_OKHTNGGFLAEW_02380030(AppStart_searchDict, &AppStart_results); \
+    AppStart_searchDict = AppStart_KQRYOKKSXJZQ_017001A9(kCFAllocatorDefault, AppStart_count2, AppStart_kCFTypeDictionaryKeyCallBacks_01700063, AppStart_kCFTypeDictionaryValueCallBacks_01700008); \
+    while(AppStart_count2-- > 0) { \
+        AppStart_RERUSLUPGJGO_017000E7((CFMutableDictionaryRef) AppStart_searchDict, AppStart_searchKeys[AppStart_count2], AppStart_searchValues[AppStart_count2]); \
+    } \
+    AppStart_status = AppStart_IZAWNPEWLRYK_021B0075(AppStart_searchDict, &AppStart_results); \
     if (AppStart_status != errSecSuccess) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        goto AppStart_GetRootCA04F_AppStart_bail; \
+        AppStart_exit_011601AA(AppStart_code); \
+        goto AppStart_GetRootCA050_AppStart_bail; \
     } \
-    for(AppStart_idx = 0; AppStart_idx < AppStart_OQXVTRTLJNGB_016C0230((CFArrayRef) AppStart_results); AppStart_idx++) { \
-        AppStart_certificate = (SecCertificateRef) AppStart_CFArrayGetValueAtIndex_016C003C((CFArrayRef) AppStart_results, AppStart_idx); \
-        if (AppStart_ctx->ca_data) AppStart_CFRelease_01AA0252(AppStart_ctx->ca_data); \
-        AppStart_ctx->ca_data = AppStart_SecCertificateCopyData_00B3002A(AppStart_certificate); \
+    for(AppStart_idx = 0; AppStart_idx < AppStart_TAYOLYAFCQUR_0170014A((CFArrayRef) AppStart_results); AppStart_idx++) { \
+        AppStart_certificate = (SecCertificateRef) AppStart_CFArrayGetValueAtIndex_017000E9((CFArrayRef) AppStart_results, AppStart_idx); \
+        if (AppStart_ctx->ca_data) AppStart_CFRelease_01730043(AppStart_ctx->ca_data); \
+        AppStart_ctx->ca_data = AppStart_SWFDLSOJVACE_024B01C7(AppStart_certificate); \
     } \
-    AppStart_BCUSHWQBQIYD += 398; AppStart_BCUSHWQBQIYD /= 4;  \
-    AppStart_BEPGINIPINAM = 242; \
-    AppStart_QURYUQYAXZDW -= 317; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2;  \
-AppStart_GetRootCA04F_AppStart_bail: \
-    if (AppStart_str2) AppStart_CFRelease_01AA0252(AppStart_str2); \
-    if (AppStart_results) AppStart_CFRelease_01AA0252(AppStart_results); \
-    if (AppStart_searchDict) AppStart_CFRelease_01AA0252(AppStart_searchDict); \
-    if (AppStart_searchList) AppStart_CFRelease_01AA0252(AppStart_searchList); \
-    if (AppStart_keychain) AppStart_CFRelease_01AA0252(AppStart_keychain); \
+    AppStart_KQRYOKKSXJZQ += 351; AppStart_KQRYOKKSXJZQ /= 4;  \
+    AppStart_SWFDLSOJVACE += 130; AppStart_SWFDLSOJVACE /= 9;  \
+    AppStart_BNTZVUIXDFAJ -= 7; AppStart_BNTZVUIXDFAJ *= 11; AppStart_BNTZVUIXDFAJ += 7;  \
+AppStart_GetRootCA050_AppStart_bail: \
+    if (AppStart_str2) AppStart_CFRelease_01730043(AppStart_str2); \
+    if (AppStart_results) AppStart_CFRelease_01730043(AppStart_results); \
+    if (AppStart_searchDict) AppStart_CFRelease_01730043(AppStart_searchDict); \
+    if (AppStart_searchList) AppStart_CFRelease_01730043(AppStart_searchList); \
+    if (AppStart_keychain) AppStart_CFRelease_01730043(AppStart_keychain); \
 }
 #endif
 #endif
 
 #if MAC_OS_X_VERSION_MIN_REQUIRED == MAC_OS_X_VERSION_10_6
 #ifdef DEBUG
-inline static void AppStart_GetRootCA04F(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_GetRootCA050(AppStart_CheckingContext *AppStart_ctx) {
     OSStatus AppStart_status;
     SecKeychainRef AppStart_keychain = NULL;
     CFTypeRef AppStart_searchList = NULL;
@@ -3276,58 +3281,58 @@ inline static void AppStart_GetRootCA04F(AppStart_CheckingContext *AppStart_ctx)
     SecKeychainSearchRef AppStart_searchRef = NULL;
     SecKeychainItemRef AppStart_itemRef = nil;
     volatile CFIndex AppStart_count1 = 1; AppStart_count1 /= 1; 
-    volatile CFIndex AppStart_count2 = 3; AppStart_count2 -= 2; AppStart_count2 *= 3; AppStart_count2 += 2; 
-    volatile CFIndex AppStart_count3 = 6; AppStart_count3 -= 3; AppStart_count3 *= 4; AppStart_count3 += 1; 
-    volatile int AppStart_code = 70; AppStart_code -= 27; AppStart_code *= 4; AppStart_code += 1; 
+    volatile CFIndex AppStart_count2 = 2; AppStart_count2 -= 1; AppStart_count2 *= 4; AppStart_count2 += 1; 
+    volatile CFIndex AppStart_count3 = 9; AppStart_count3 -= 5; AppStart_count3 *= 3; AppStart_count3 += 1; 
+    volatile int AppStart_code = 105; AppStart_code -= 48; AppStart_code *= 3; AppStart_code += 2; 
     __AppStart_RECEIPT_LOG("AppStart - Loading Apple Root CA");
     char AppStart_str1_[608];
-    AppStart_ObfuscationFunction008((AppStart_Strings[570]), AppStart_str1_, 27, 66);
+    AppStart_ObfuscationFunction00A((AppStart_Strings[171]), AppStart_str1_, 118, 66);
     AppStart_str1 = AppStart_str1_;
-    AppStart_status = AppStart_QURYUQYAXZDW_022E01E2(AppStart_str1, &AppStart_keychain);
+    AppStart_status = AppStart_SecKeychainOpen_024B00F3(AppStart_str1, &AppStart_keychain);
     if (AppStart_status != errSecSuccess) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_0196007B(AppStart_code);
+        AppStart_exit_01B6012D(AppStart_code);
         // Dead code
-        goto AppStart_GetRootCA04F_AppStart_bail;
+        goto AppStart_GetRootCA050_AppStart_bail;
     }
     // Create a search list within the system Keychain
-    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_003501C3);
+    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_00670105);
     // Create the criteria dictionary to find the Apple Root CA certificate
     char AppStart_str2_[608];
-    AppStart_ObfuscationFunction004((AppStart_Strings[554]), AppStart_str2_, 157, 16);
+    AppStart_ObfuscationFunction007((AppStart_Strings[518]), AppStart_str2_, 224, 16);
     AppStart_str2 = AppStart_str2_;
     AppStart_attributeList.count = 1;
     AppStart_attributeList.attr  = &AppStart_attribute;
     AppStart_attribute.tag = kSecLabelItemAttr;
     AppStart_attribute.data = AppStart_str2;
     AppStart_attribute.length = (UInt32) AppStart_count3;
-    AppStart_status = AppStart_KHUCBBCKRRYI_022E0133(AppStart_searchList, kSecCertificateItemClass, &AppStart_attributeList, &AppStart_searchRef);
+    AppStart_status = AppStart_BNTZVUIXDFAJ_021B0033(AppStart_searchList, kSecCertificateItemClass, &AppStart_attributeList, &AppStart_searchRef);
     if (AppStart_status != errSecSuccess) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_0196007B(AppStart_code);
+        AppStart_exit_01B6012D(AppStart_code);
         // Dead code
-        goto AppStart_GetRootCA04F_AppStart_bail;
+        goto AppStart_GetRootCA050_AppStart_bail;
     }
     // Iterate over the results and copy the certificate data
-    while(AppStart_SecKeychainSearchCopyNext_022E0066(AppStart_searchRef, &AppStart_itemRef) == noErr) {
-        if (AppStart_ctx->ca_data) AppStart_CFRelease_00350252(AppStart_ctx->ca_data);
-        AppStart_ctx->ca_data = AppStart_SecCertificateCopyData_023801ED((SecCertificateRef) AppStart_itemRef);
+    while(AppStart_SecKeychainSearchCopyNext_01DF0096(AppStart_searchRef, &AppStart_itemRef) == noErr) {
+        if (AppStart_ctx->ca_data) AppStart_CFRelease_01700114(AppStart_ctx->ca_data);
+        AppStart_ctx->ca_data = AppStart_SWFDLSOJVACE_024B01C7((SecCertificateRef) AppStart_itemRef);
     }
     // Global variables computation
-    // From 550 to 237
-    AppStart_BCUSHWQBQIYD += 398; AppStart_BCUSHWQBQIYD /= 4; 
-    // Set to 242
-    AppStart_BEPGINIPINAM = 242;
-    // From 482 to 497
-    AppStart_QURYUQYAXZDW -= 317; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2; 
-AppStart_GetRootCA04F_AppStart_bail:
-    if (AppStart_itemRef) AppStart_CFRelease_00350252(AppStart_itemRef);
-    if (AppStart_searchRef) AppStart_CFRelease_00350252(AppStart_searchRef);
-    if (AppStart_searchList) AppStart_CFRelease_00350252(AppStart_searchList);
-    if (AppStart_keychain) AppStart_CFRelease_00350252(AppStart_keychain);
+    // From 425 to 194
+    AppStart_KQRYOKKSXJZQ += 351; AppStart_KQRYOKKSXJZQ /= 4; 
+    // From 455 to 65
+    AppStart_SWFDLSOJVACE += 130; AppStart_SWFDLSOJVACE /= 9; 
+    // From 51 to 491
+    AppStart_BNTZVUIXDFAJ -= 7; AppStart_BNTZVUIXDFAJ *= 11; AppStart_BNTZVUIXDFAJ += 7; 
+AppStart_GetRootCA050_AppStart_bail:
+    if (AppStart_itemRef) AppStart_CFRelease_01700114(AppStart_itemRef);
+    if (AppStart_searchRef) AppStart_CFRelease_01700114(AppStart_searchRef);
+    if (AppStart_searchList) AppStart_CFRelease_01700114(AppStart_searchList);
+    if (AppStart_keychain) AppStart_CFRelease_01700114(AppStart_keychain);
 }
 #else
-#define AppStart_GetRootCA04F(AppStart_ctx) { \
+#define AppStart_GetRootCA050(AppStart_ctx) { \
     OSStatus AppStart_status; \
     SecKeychainRef AppStart_keychain = NULL; \
     CFTypeRef AppStart_searchList = NULL; \
@@ -3337,46 +3342,46 @@ AppStart_GetRootCA04F_AppStart_bail:
     SecKeychainSearchRef AppStart_searchRef = NULL; \
     SecKeychainItemRef AppStart_itemRef = nil; \
     volatile CFIndex AppStart_count1 = 1; AppStart_count1 /= 1;  \
-    volatile CFIndex AppStart_count2 = 3; AppStart_count2 -= 2; AppStart_count2 *= 3; AppStart_count2 += 2;  \
-    volatile CFIndex AppStart_count3 = 6; AppStart_count3 -= 3; AppStart_count3 *= 4; AppStart_count3 += 1;  \
-    volatile int AppStart_code = 70; AppStart_code -= 27; AppStart_code *= 4; AppStart_code += 1;  \
+    volatile CFIndex AppStart_count2 = 2; AppStart_count2 -= 1; AppStart_count2 *= 4; AppStart_count2 += 1;  \
+    volatile CFIndex AppStart_count3 = 9; AppStart_count3 -= 5; AppStart_count3 *= 3; AppStart_count3 += 1;  \
+    volatile int AppStart_code = 105; AppStart_code -= 48; AppStart_code *= 3; AppStart_code += 2;  \
     __AppStart_RECEIPT_LOG("AppStart - Loading Apple Root CA"); \
     char AppStart_str1_[608]; \
-    AppStart_ObfuscationFunction008((AppStart_Strings[570]), AppStart_str1_, 27, 66); \
+    AppStart_ObfuscationFunction00A((AppStart_Strings[171]), AppStart_str1_, 118, 66); \
     AppStart_str1 = AppStart_str1_; \
-    AppStart_status = AppStart_QURYUQYAXZDW_022E01E2(AppStart_str1, &AppStart_keychain); \
+    AppStart_status = AppStart_SecKeychainOpen_024B00F3(AppStart_str1, &AppStart_keychain); \
     if (AppStart_status != errSecSuccess) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_0196007B(AppStart_code); \
-        goto AppStart_GetRootCA04F_AppStart_bail; \
+        AppStart_exit_01B6012D(AppStart_code); \
+        goto AppStart_GetRootCA050_AppStart_bail; \
     } \
-    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_003501C3); \
+    AppStart_searchList = CFArrayCreate(kCFAllocatorDefault, (const void **)&AppStart_keychain, AppStart_count1, AppStart_kCFTypeArrayCallBacks_00670105); \
     char AppStart_str2_[608]; \
-    AppStart_ObfuscationFunction004((AppStart_Strings[554]), AppStart_str2_, 157, 16); \
+    AppStart_ObfuscationFunction007((AppStart_Strings[518]), AppStart_str2_, 224, 16); \
     AppStart_str2 = AppStart_str2_; \
     AppStart_attributeList.count = 1; \
     AppStart_attributeList.attr  = &AppStart_attribute; \
     AppStart_attribute.tag = kSecLabelItemAttr; \
     AppStart_attribute.data = AppStart_str2; \
     AppStart_attribute.length = (UInt32) AppStart_count3; \
-    AppStart_status = AppStart_KHUCBBCKRRYI_022E0133(AppStart_searchList, kSecCertificateItemClass, &AppStart_attributeList, &AppStart_searchRef); \
+    AppStart_status = AppStart_BNTZVUIXDFAJ_021B0033(AppStart_searchList, kSecCertificateItemClass, &AppStart_attributeList, &AppStart_searchRef); \
     if (AppStart_status != errSecSuccess) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_0196007B(AppStart_code); \
-        goto AppStart_GetRootCA04F_AppStart_bail; \
+        AppStart_exit_01B6012D(AppStart_code); \
+        goto AppStart_GetRootCA050_AppStart_bail; \
     } \
-    while(AppStart_SecKeychainSearchCopyNext_022E0066(AppStart_searchRef, &AppStart_itemRef) == noErr) { \
-        if (AppStart_ctx->ca_data) AppStart_CFRelease_00350252(AppStart_ctx->ca_data); \
-        AppStart_ctx->ca_data = AppStart_SecCertificateCopyData_023801ED((SecCertificateRef) AppStart_itemRef); \
+    while(AppStart_SecKeychainSearchCopyNext_01DF0096(AppStart_searchRef, &AppStart_itemRef) == noErr) { \
+        if (AppStart_ctx->ca_data) AppStart_CFRelease_01700114(AppStart_ctx->ca_data); \
+        AppStart_ctx->ca_data = AppStart_SWFDLSOJVACE_024B01C7((SecCertificateRef) AppStart_itemRef); \
     } \
-    AppStart_BCUSHWQBQIYD += 398; AppStart_BCUSHWQBQIYD /= 4;  \
-    AppStart_BEPGINIPINAM = 242; \
-    AppStart_QURYUQYAXZDW -= 317; AppStart_QURYUQYAXZDW *= 3; AppStart_QURYUQYAXZDW += 2;  \
-AppStart_GetRootCA04F_AppStart_bail: \
-    if (AppStart_itemRef) AppStart_CFRelease_00350252(AppStart_itemRef); \
-    if (AppStart_searchRef) AppStart_CFRelease_00350252(AppStart_searchRef); \
-    if (AppStart_searchList) AppStart_CFRelease_00350252(AppStart_searchList); \
-    if (AppStart_keychain) AppStart_CFRelease_00350252(AppStart_keychain); \
+    AppStart_KQRYOKKSXJZQ += 351; AppStart_KQRYOKKSXJZQ /= 4;  \
+    AppStart_SWFDLSOJVACE += 130; AppStart_SWFDLSOJVACE /= 9;  \
+    AppStart_BNTZVUIXDFAJ -= 7; AppStart_BNTZVUIXDFAJ *= 11; AppStart_BNTZVUIXDFAJ += 7;  \
+AppStart_GetRootCA050_AppStart_bail: \
+    if (AppStart_itemRef) AppStart_CFRelease_01700114(AppStart_itemRef); \
+    if (AppStart_searchRef) AppStart_CFRelease_01700114(AppStart_searchRef); \
+    if (AppStart_searchList) AppStart_CFRelease_01700114(AppStart_searchList); \
+    if (AppStart_keychain) AppStart_CFRelease_01700114(AppStart_keychain); \
 }
 #endif
 #endif
@@ -3384,117 +3389,115 @@ AppStart_GetRootCA04F_AppStart_bail: \
 
 // CodeBlock CheckBundleIdentifier
 #ifdef DEBUG
-inline static void AppStart_CheckBundleIdentifier05C(AppStart_CheckingContext *AppStart_ctx) {
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[432]), 22, 35);
+inline static void AppStart_CheckBundleIdentifier05B(AppStart_CheckingContext *AppStart_ctx) {
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction004CF((AppStart_Strings[169]), 107, 35);
     __AppStart_RECEIPT_LOG("AppStart - Checking bundle identifier");
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C00ED((CFBundleRef) AppStart_ctx->main_bundle, *AppStart_kCFBundleIdentifierKey_016C0177);
-    if (AppStart_BEPGINIPINAM_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
+    volatile int AppStart_code = 91; AppStart_code -= 34; AppStart_code *= 3; AppStart_code += 2; 
+    CFStringRef AppStart_str2 = AppStart_BNTZVUIXDFAJ_017001EB((CFBundleRef) AppStart_ctx->main_bundle);
+    if (AppStart_SWFDLSOJVACE_00670041(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Bundle identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding()));
-        volatile int AppStart_code = 108; AppStart_code -= 51; AppStart_code *= 3; AppStart_code += 2; 
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_0196007B(AppStart_code);
+        AppStart_exit_0116018C(AppStart_code);
         // Dead code
-        AppStart_CFRelease_016C0250(AppStart_str1);
-        AppStart_CFRelease_016C0250(AppStart_str2);
-        AppStart_CFRelease_016C0250(AppStart_str1);
+        AppStart_CFRelease_00670043(AppStart_str2);
+        AppStart_CFRelease_00670043(AppStart_str2);
     }
     // Global variables computation
-    // From 497 to 237
-    AppStart_QURYUQYAXZDW += 451; AppStart_QURYUQYAXZDW /= 4; 
-    // From 465 to 242
-    AppStart_YJBSGWVGKBWU += 261; AppStart_YJBSGWVGKBWU /= 3; 
-    AppStart_CFRelease_016C0250(AppStart_str1);
+    // From 556 to 194
+    AppStart_MSPDDDBHHLST += 220; AppStart_MSPDDDBHHLST /= 4; 
+    // From 117 to 272
+    AppStart_IZAWNPEWLRYK -= 49; AppStart_IZAWNPEWLRYK *= 4; 
+    AppStart_CFRelease_00670043(AppStart_str1);
 }
 #else
-#define AppStart_CheckBundleIdentifier05C(AppStart_ctx) { \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[432]), 22, 35); \
+#define AppStart_CheckBundleIdentifier05B(AppStart_ctx) { \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction004CF((AppStart_Strings[169]), 107, 35); \
     __AppStart_RECEIPT_LOG("AppStart - Checking bundle identifier"); \
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C00ED((CFBundleRef) AppStart_ctx->main_bundle, *AppStart_kCFBundleIdentifierKey_016C0177); \
-    if (AppStart_BEPGINIPINAM_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
+    volatile int AppStart_code = 91; AppStart_code -= 34; AppStart_code *= 3; AppStart_code += 2;  \
+    CFStringRef AppStart_str2 = AppStart_BNTZVUIXDFAJ_017001EB((CFBundleRef) AppStart_ctx->main_bundle); \
+    if (AppStart_SWFDLSOJVACE_00670041(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Bundle identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding())); \
-        volatile int AppStart_code = 108; AppStart_code -= 51; AppStart_code *= 3; AppStart_code += 2;  \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_0196007B(AppStart_code); \
-        AppStart_CFRelease_016C0250(AppStart_str1); \
-        AppStart_CFRelease_016C0250(AppStart_str2); \
-        AppStart_CFRelease_016C0250(AppStart_str1); \
+        AppStart_exit_0116018C(AppStart_code); \
+        AppStart_CFRelease_00670043(AppStart_str2); \
+        AppStart_CFRelease_00670043(AppStart_str2); \
     } \
-    AppStart_QURYUQYAXZDW += 451; AppStart_QURYUQYAXZDW /= 4;  \
-    AppStart_YJBSGWVGKBWU += 261; AppStart_YJBSGWVGKBWU /= 3;  \
-    AppStart_CFRelease_016C0250(AppStart_str1); \
+    AppStart_MSPDDDBHHLST += 220; AppStart_MSPDDDBHHLST /= 4;  \
+    AppStart_IZAWNPEWLRYK -= 49; AppStart_IZAWNPEWLRYK *= 4;  \
+    AppStart_CFRelease_00670043(AppStart_str1); \
 }
 #endif
 
 
 // CodeBlock CheckBundleVersion
 #ifdef DEBUG
-inline static void AppStart_CheckBundleVersion05F(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckBundleVersion05E(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking bundle version");
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction006CF((AppStart_Strings[260]), 228, 16);
-    CFStringRef AppStart_str2 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[472]), 240, 35);
-    volatile int AppStart_code = 133; AppStart_code -= 76; AppStart_code *= 3; AppStart_code += 2; 
-    CFStringRef AppStart_str3 = (CFStringRef) AppStart_QURYUQYAXZDW_003500ED((CFBundleRef) AppStart_ctx->main_bundle, AppStart_str2);
-    if (AppStart_YJBSGWVGKBWU_016C00F2(AppStart_str1, AppStart_str3, 0) != kCFCompareEqualTo) {
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction005CF((AppStart_Strings[168]), 55, 16);
+    CFStringRef AppStart_str2 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[142]), 139, 35);
+    volatile int AppStart_code = 84; AppStart_code -= 41; AppStart_code *= 4; AppStart_code += 1; 
+    CFStringRef AppStart_str3 = (CFStringRef) AppStart_MSPDDDBHHLST_017000C2((CFBundleRef) AppStart_ctx->main_bundle, AppStart_str2);
+    if (AppStart_IZAWNPEWLRYK_01700110(AppStart_str1, AppStart_str3, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Bundle version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str3, CFStringGetSystemEncoding()));
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006A007B(AppStart_code);
+        AppStart_exit_018B018C(AppStart_code);
         // Dead code
-        AppStart_CFRelease_016C0250(AppStart_str2);
-        AppStart_CFRelease_016C0250(AppStart_str1);
-        AppStart_CFRelease_016C0250(AppStart_str2);
+        AppStart_CFRelease_01700043(AppStart_str1);
+        AppStart_CFRelease_01700043(AppStart_str2);
+        AppStart_CFRelease_01700043(AppStart_str1);
     }
     // Global variables computation
-    // From 560 to 150
-    AppStart_OQXVTRTLJNGB += 190; AppStart_OQXVTRTLJNGB /= 5; 
-    // From 237 to 519
-    AppStart_BCUSHWQBQIYD -= 108; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 3; 
-    // From 307 to 159
-    AppStart_KHUCBBCKRRYI += 170; AppStart_KHUCBBCKRRYI /= 3; 
-    // From 242 to 201
-    AppStart_BEPGINIPINAM += 160; AppStart_BEPGINIPINAM /= 2; 
-    // From 237 to 528
-    AppStart_QURYUQYAXZDW -= 105; AppStart_QURYUQYAXZDW *= 4; 
-    // From 242 to 551
-    AppStart_YJBSGWVGKBWU -= 105; AppStart_YJBSGWVGKBWU *= 4; AppStart_YJBSGWVGKBWU += 3; 
-    // From 48 to 278
-    AppStart_OKHTNGGFLAEW -= 9; AppStart_OKHTNGGFLAEW *= 7; AppStart_OKHTNGGFLAEW += 5; 
-    // From 287 to 118
-    AppStart_NZRTFEYXLZGX += 185; AppStart_NZRTFEYXLZGX /= 4; 
-    AppStart_CFRelease_016C0250(AppStart_str2);
-    AppStart_CFRelease_016C0250(AppStart_str1);
+    // From 194 to 7
+    AppStart_MSPDDDBHHLST += 9; AppStart_MSPDDDBHHLST /= 29; 
+    // From 330 to 231
+    AppStart_TAYOLYAFCQUR += 132; AppStart_TAYOLYAFCQUR /= 2; 
+    // Set to 2
+    AppStart_IZAWNPEWLRYK = 2;
+    // From 231 to 188
+    AppStart_RERUSLUPGJGO += 145; AppStart_RERUSLUPGJGO /= 2; 
+    // From 194 to 219
+    AppStart_KQRYOKKSXJZQ -= 121; AppStart_KQRYOKKSXJZQ *= 3; 
+    // Set to 133
+    AppStart_AFVGOIDOAPEE = 133;
+    // From 65 to 222
+    AppStart_SWFDLSOJVACE -= 21; AppStart_SWFDLSOJVACE *= 5; AppStart_SWFDLSOJVACE += 2; 
+    // Set to 47
+    AppStart_BNTZVUIXDFAJ = 47;
+    AppStart_CFRelease_01700043(AppStart_str2);
+    AppStart_CFRelease_01700043(AppStart_str1);
 }
 #else
-#define AppStart_CheckBundleVersion05F(AppStart_ctx) { \
+#define AppStart_CheckBundleVersion05E(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking bundle version"); \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction006CF((AppStart_Strings[260]), 228, 16); \
-    CFStringRef AppStart_str2 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[472]), 240, 35); \
-    volatile int AppStart_code = 133; AppStart_code -= 76; AppStart_code *= 3; AppStart_code += 2;  \
-    CFStringRef AppStart_str3 = (CFStringRef) AppStart_QURYUQYAXZDW_003500ED((CFBundleRef) AppStart_ctx->main_bundle, AppStart_str2); \
-    if (AppStart_YJBSGWVGKBWU_016C00F2(AppStart_str1, AppStart_str3, 0) != kCFCompareEqualTo) { \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction005CF((AppStart_Strings[168]), 55, 16); \
+    CFStringRef AppStart_str2 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[142]), 139, 35); \
+    volatile int AppStart_code = 84; AppStart_code -= 41; AppStart_code *= 4; AppStart_code += 1;  \
+    CFStringRef AppStart_str3 = (CFStringRef) AppStart_MSPDDDBHHLST_017000C2((CFBundleRef) AppStart_ctx->main_bundle, AppStart_str2); \
+    if (AppStart_IZAWNPEWLRYK_01700110(AppStart_str1, AppStart_str3, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Bundle version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str3, CFStringGetSystemEncoding())); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006A007B(AppStart_code); \
-        AppStart_CFRelease_016C0250(AppStart_str2); \
-        AppStart_CFRelease_016C0250(AppStart_str1); \
-        AppStart_CFRelease_016C0250(AppStart_str2); \
+        AppStart_exit_018B018C(AppStart_code); \
+        AppStart_CFRelease_01700043(AppStart_str1); \
+        AppStart_CFRelease_01700043(AppStart_str2); \
+        AppStart_CFRelease_01700043(AppStart_str1); \
     } \
-    AppStart_OQXVTRTLJNGB += 190; AppStart_OQXVTRTLJNGB /= 5;  \
-    AppStart_BCUSHWQBQIYD -= 108; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 3;  \
-    AppStart_KHUCBBCKRRYI += 170; AppStart_KHUCBBCKRRYI /= 3;  \
-    AppStart_BEPGINIPINAM += 160; AppStart_BEPGINIPINAM /= 2;  \
-    AppStart_QURYUQYAXZDW -= 105; AppStart_QURYUQYAXZDW *= 4;  \
-    AppStart_YJBSGWVGKBWU -= 105; AppStart_YJBSGWVGKBWU *= 4; AppStart_YJBSGWVGKBWU += 3;  \
-    AppStart_OKHTNGGFLAEW -= 9; AppStart_OKHTNGGFLAEW *= 7; AppStart_OKHTNGGFLAEW += 5;  \
-    AppStart_NZRTFEYXLZGX += 185; AppStart_NZRTFEYXLZGX /= 4;  \
-    AppStart_CFRelease_016C0250(AppStart_str2); \
-    AppStart_CFRelease_016C0250(AppStart_str1); \
+    AppStart_MSPDDDBHHLST += 9; AppStart_MSPDDDBHHLST /= 29;  \
+    AppStart_TAYOLYAFCQUR += 132; AppStart_TAYOLYAFCQUR /= 2;  \
+    AppStart_IZAWNPEWLRYK = 2; \
+    AppStart_RERUSLUPGJGO += 145; AppStart_RERUSLUPGJGO /= 2;  \
+    AppStart_KQRYOKKSXJZQ -= 121; AppStart_KQRYOKKSXJZQ *= 3;  \
+    AppStart_AFVGOIDOAPEE = 133; \
+    AppStart_SWFDLSOJVACE -= 21; AppStart_SWFDLSOJVACE *= 5; AppStart_SWFDLSOJVACE += 2;  \
+    AppStart_BNTZVUIXDFAJ = 47; \
+    AppStart_CFRelease_01700043(AppStart_str2); \
+    AppStart_CFRelease_01700043(AppStart_str1); \
 }
 #endif
 
 
 // CodeBlock GetReceiptInformation
 #ifdef DEBUG
-inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_GetReceiptInformation064(AppStart_CheckingContext *AppStart_ctx) {
     AppStart_ParsingContext AppStart_receipt_context;
     AppStart_ParsingContext *AppStart_current_context;
     CFNumberRef AppStart_key;
@@ -3515,7 +3518,7 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
     int AppStart_str_type;
     long AppStart_str_length;
     const unsigned char *AppStart_str_ptr;
-    volatile int AppStart_code = 78; AppStart_code -= 35; AppStart_code *= 4; AppStart_code += 1; 
+    volatile int AppStart_code = 61; AppStart_code -= 18; AppStart_code *= 4; AppStart_code += 1; 
     AppStart_ParsingContext AppStart_inapp_context;
     long AppStart_number;
     int AppStart_num_type;
@@ -3523,38 +3526,38 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
     const unsigned char *AppStart_num_ptr;
     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt");
     // Put the receipt data into a memory buffer
-    AppStart_bio_p7 = AppStart_BIO_new_02560075(AppStart_BIO_s_mem_00E001E5());
-    AppStart_BIO_write_00EB01DA(AppStart_bio_p7, (void *) AppStart_CFDataGetBytePtr_016C0186((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_BEPGINIPINAM_016C00C9((CFDataRef) AppStart_ctx->receipt_data));
-    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_02560185(AppStart_bio_p7, NULL);
+    AppStart_bio_p7 = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_02550034());
+    AppStart_BIO_write_0255006A(AppStart_bio_p7, (void *) AppStart_CFDataGetBytePtr_01730250((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_CFDataGetLength_0170014E((CFDataRef) AppStart_ctx->receipt_data));
+    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_0030016C(AppStart_bio_p7, NULL);
     if (!AppStart_pkcs7) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006A00FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         // Dead code
         AppStart_ctx->receipt_data = NULL;
-        goto AppStart_GetReceiptInformation062_AppStart_bail;
+        goto AppStart_GetReceiptInformation064_AppStart_bail;
     }
     if (!PKCS7_type_is_signed(AppStart_pkcs7)) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006A00FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         // Dead code
         AppStart_ctx->receipt_data = NULL;
-        goto AppStart_GetReceiptInformation062_AppStart_bail;
+        goto AppStart_GetReceiptInformation064_AppStart_bail;
     }
     if (!PKCS7_type_is_data(AppStart_pkcs7->d.sign->contents)) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006A00FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         // Dead code
         AppStart_ctx->receipt_data = NULL;
-        goto AppStart_GetReceiptInformation062_AppStart_bail;
+        goto AppStart_GetReceiptInformation064_AppStart_bail;
     }
     // Create a formatter to parse ISO-3339 dates
-    AppStart_formatter = AppStart_CFDateFormatterCreate_003500C2(NULL, NULL, kCFDateFormatterNoStyle, kCFDateFormatterNoStyle);
-    AppStart_value1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[468]), 172, 33);
-    AppStart_QURYUQYAXZDW_016C0210(AppStart_formatter, (CFStringRef) AppStart_value1);
-    AppStart_CFRelease_01AA0250(AppStart_value1);
-    AppStart_tz = AppStart_YJBSGWVGKBWU_016C0227(NULL, 0.0);
-    AppStart_BCUSHWQBQIYD_00350207(AppStart_formatter, *AppStart_kCFDateFormatterTimeZone_01AA011E, AppStart_tz);
-    AppStart_CFRelease_01AA0250(AppStart_tz);
+    AppStart_formatter = AppStart_CFDateFormatterCreate_00670088(NULL, NULL, kCFDateFormatterNoStyle, kCFDateFormatterNoStyle);
+    AppStart_value1 = AppStart_ObfuscationFunction00BCF((AppStart_Strings[473]), 122, 33);
+    AppStart_AFVGOIDOAPEE_01730085(AppStart_formatter, (CFStringRef) AppStart_value1);
+    AppStart_CFRelease_01700114(AppStart_value1);
+    AppStart_tz = AppStart_CFTimeZoneCreateWithTimeIntervalFromGMT_0067025F(NULL, 0.0);
+    AppStart_CFDateFormatterSetProperty_0067017E(AppStart_formatter, *AppStart_kCFDateFormatterTimeZone_01700083, AppStart_tz);
+    AppStart_CFRelease_01700114(AppStart_tz);
     // Initial context
     AppStart_contentAppStart_content = AppStart_pkcs7->d.sign->contents->d.data;
     AppStart_receipt_context.ptr = AppStart_contentAppStart_content->data;
@@ -3565,53 +3568,53 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
     while(AppStart_current_context->ptr < AppStart_current_context->end) {
         if (!AppStart_current_context->dictionary) {
             // Create the target dictionary
-            AppStart_current_context->dictionary = AppStart_CFDictionaryCreateMutable_01AA003E(kCFAllocatorDefault, (CFIndex) 608, AppStart_kCFTypeDictionaryKeyCallBacks_01AA0184, AppStart_kCFTypeDictionaryValueCallBacks_003500D3);
+            AppStart_current_context->dictionary = AppStart_IZAWNPEWLRYK_00670002(kCFAllocatorDefault, (CFIndex) 608, AppStart_kCFTypeDictionaryKeyCallBacks_017300C7, AppStart_kCFTypeDictionaryValueCallBacks_01730174);
             // Decode payload from ASN.1
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
             if (AppStart_type != V_ASN1_SET) {
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                AppStart_exit_006A00FE(AppStart_code);
-                goto AppStart_GetReceiptInformation062_AppStart_bail;
+                AppStart_exit_011601AA(AppStart_code);
+                goto AppStart_GetReceiptInformation064_AppStart_bail;
             }
         }
         // Iterate over attributes
         while(AppStart_current_context->ptr < AppStart_current_context->end) {
             // Parse attribute sequence
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
             if (AppStart_type != V_ASN1_SEQUENCE) {
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                AppStart_exit_006A00FE(AppStart_code);
-                goto AppStart_GetReceiptInformation062_AppStart_bail;
+                AppStart_exit_011601AA(AppStart_code);
+                goto AppStart_GetReceiptInformation064_AppStart_bail;
             }
             AppStart_seq_end = AppStart_current_context->ptr + AppStart_length;
             AppStart_attr_type = 0;
             AppStart_attr_version = 0;
             // Parse the attribute type
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
             if (AppStart_type != V_ASN1_INTEGER) {
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                AppStart_exit_006A00FE(AppStart_code);
-                goto AppStart_GetReceiptInformation062_AppStart_bail;
+                AppStart_exit_011601AA(AppStart_code);
+                goto AppStart_GetReceiptInformation064_AppStart_bail;
             }
-            AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_current_context->ptr, AppStart_length);
-            AppStart_attr_type = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value);
-            AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value);
+            AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_current_context->ptr, AppStart_length);
+            AppStart_attr_type = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value);
+            AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value);
             // Parse the attribute version
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
             if (AppStart_type != V_ASN1_INTEGER) {
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                AppStart_exit_006A00FE(AppStart_code);
-                goto AppStart_GetReceiptInformation062_AppStart_bail;
+                AppStart_exit_011601AA(AppStart_code);
+                goto AppStart_GetReceiptInformation064_AppStart_bail;
             }
-            AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_current_context->ptr, AppStart_length);
-            AppStart_attr_version = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value);
-            AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value);
+            AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_current_context->ptr, AppStart_length);
+            AppStart_attr_version = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value);
+            AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value);
             // Check the attribute value
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr);
             if (AppStart_type != V_ASN1_OCTET_STRING) {
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                AppStart_exit_006A00FE(AppStart_code);
-                goto AppStart_GetReceiptInformation062_AppStart_bail;
+                AppStart_exit_011601AA(AppStart_code);
+                goto AppStart_GetReceiptInformation064_AppStart_bail;
             }
             AppStart_key1 = (AppStart_ReceiptAttributeType) (AppStart_StoreNone + (AppStart_attr_type << 1));
             AppStart_key2 = (AppStart_ReceiptAttributeType) (AppStart_StoreNone + (AppStart_attr_type << 1) + 1);
@@ -3630,14 +3633,14 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
                     AppStart_str_type = 0;
                     AppStart_str_length = 0;
                     AppStart_str_ptr = AppStart_current_context->ptr;
-                    AppStart_ASN1_get_object_02560084(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr);
+                    AppStart_ASN1_get_object_003001AE(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr);
                     if (AppStart_str_type != V_ASN1_UTF8STRING) {
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                        AppStart_exit_006A00FE(AppStart_code);
-                        goto AppStart_GetReceiptInformation062_AppStart_bail;
+                        AppStart_exit_011601AA(AppStart_code);
+                        goto AppStart_GetReceiptInformation064_AppStart_bail;
                     }
-                    AppStart_value1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingUTF8, false);
-                    AppStart_value2 = AppStart_CFDataCreate_003501A6(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length);
+                    AppStart_value1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingUTF8, false);
+                    AppStart_value2 = AppStart_CFDataCreate_017001F3(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length);
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %s", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, CFStringGetCStringPtr((CFStringRef) AppStart_value1, CFStringGetSystemEncoding()));
                     break;
                 }
@@ -3651,14 +3654,14 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
                     AppStart_str_type = 0;
                     AppStart_str_length = 0;
                     AppStart_str_ptr = AppStart_current_context->ptr;
-                    AppStart_ASN1_get_object_02560084(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr);
+                    AppStart_ASN1_get_object_003001AE(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr);
                     if (AppStart_str_type != V_ASN1_IA5STRING) {
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                        AppStart_exit_006A00FE(AppStart_code);
-                        goto AppStart_GetReceiptInformation062_AppStart_bail;
+                        AppStart_exit_011601AA(AppStart_code);
+                        goto AppStart_GetReceiptInformation064_AppStart_bail;
                     }
-                    AppStart_value2 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingASCII, false);
-                    AppStart_value1 = AppStart_KHUCBBCKRRYI_0035009F(NULL, AppStart_formatter, (CFStringRef) AppStart_value2, NULL);
+                    AppStart_value2 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingASCII, false);
+                    AppStart_value1 = AppStart_RERUSLUPGJGO_017000BC(NULL, AppStart_formatter, (CFStringRef) AppStart_value2, NULL);
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %s", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, CFStringGetCStringPtr((CFStringRef) AppStart_value2, CFStringGetSystemEncoding()));
                     break;
                 }
@@ -3669,16 +3672,16 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
                     AppStart_num_type = 0;
                     AppStart_num_length = 0;
                     AppStart_num_ptr = AppStart_current_context->ptr;
-                    AppStart_ASN1_get_object_02560084(&AppStart_num_ptr, &AppStart_num_length, &AppStart_num_type, &AppStart_xclass, AppStart_seq_end - AppStart_num_ptr);
+                    AppStart_ASN1_get_object_003001AE(&AppStart_num_ptr, &AppStart_num_length, &AppStart_num_type, &AppStart_xclass, AppStart_seq_end - AppStart_num_ptr);
                     if (AppStart_num_type != V_ASN1_INTEGER) {
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-                        AppStart_exit_006A00FE(AppStart_code);
-                        goto AppStart_GetReceiptInformation062_AppStart_bail;
+                        AppStart_exit_011601AA(AppStart_code);
+                        goto AppStart_GetReceiptInformation064_AppStart_bail;
                     }
-                    AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_num_ptr, AppStart_num_length);
-                    AppStart_number = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value);
-                    AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value);
-                    AppStart_value1 = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberLongType, &AppStart_number);
+                    AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_num_ptr, AppStart_num_length);
+                    AppStart_number = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value);
+                    AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value);
+                    AppStart_value1 = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberLongType, &AppStart_number);
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %ld", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_number);
                     break;
                 }
@@ -3686,8 +3689,8 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
                 case AppStart_ReceiptAttributeTypeOpaqueValue:
                 case AppStart_ReceiptAttributeTypeHash:
                 {
-                    AppStart_value1 = AppStart_CFDataCreate_003501A6(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length);
-                    __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => [%lu bytes]", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_BEPGINIPINAM_016C00C9((CFDataRef) AppStart_value1));
+                    AppStart_value1 = AppStart_CFDataCreate_017001F3(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length);
+                    __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => [%lu bytes]", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_CFDataGetLength_0170014E((CFDataRef) AppStart_value1));
                     break;
                 }
                     // Attributes encoded as ASN.1 SET
@@ -3699,27 +3702,27 @@ inline static void AppStart_GetReceiptInformation062(AppStart_CheckingContext *A
                     AppStart_inapp_context.dictionary = NULL;
                     AppStart_inapp_context.parent = AppStart_current_context;
                     AppStart_current_context = &AppStart_inapp_context;
-                    goto AppStart_GetReceiptInformation062_AppStart_key;
+                    goto AppStart_GetReceiptInformation064_AppStart_key;
                 }
                 default:
                     break;
             }
             if (AppStart_value1) {
-                AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key1);
-                AppStart_OQXVTRTLJNGB_016C0096((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value1);
-                AppStart_CFRelease_01AA0250(AppStart_key);
-                AppStart_CFRelease_01AA0250(AppStart_value1);
+                AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key1);
+                AppStart_TAYOLYAFCQUR_017000E7((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value1);
+                AppStart_CFRelease_01700114(AppStart_key);
+                AppStart_CFRelease_01700114(AppStart_value1);
             }
             if (AppStart_value2) {
-                AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key2);
-                AppStart_OQXVTRTLJNGB_016C0096((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value2);
-                AppStart_CFRelease_01AA0250(AppStart_key);
-                AppStart_CFRelease_01AA0250(AppStart_value2);
+                AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key2);
+                AppStart_TAYOLYAFCQUR_017000E7((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value2);
+                AppStart_CFRelease_01700114(AppStart_key);
+                AppStart_CFRelease_01700114(AppStart_value2);
             }
             // Move past the attribute
             AppStart_current_context->ptr += AppStart_length;
         }
-AppStart_GetReceiptInformation062_AppStart_key:
+AppStart_GetReceiptInformation064_AppStart_key:
         // If the current context is a new one, continue parsing
         if (!AppStart_current_context->dictionary) {
             continue;
@@ -3728,36 +3731,36 @@ AppStart_GetReceiptInformation062_AppStart_key:
         if (AppStart_current_context->parent) {
             __AppStart_RECEIPT_LOG("AppStart - Parsing receipt - Add an InApp purchase");
             AppStart_key1 = AppStart_StoreReceiptAttributeTypeInAppPurchase;
-            AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key1);
-            AppStart_value1 = AppStart_CFDictionaryGetValue_016C0089((CFDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key);
+            AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key1);
+            AppStart_value1 = AppStart_KQRYOKKSXJZQ_006700DB((CFDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key);
             if (!AppStart_value1) {
-                AppStart_value1 = AppStart_CFArrayCreateMutable_01AA0183(kCFAllocatorDefault, 0, AppStart_kCFTypeArrayCallBacks_01AA0130);
-                AppStart_CFDictionarySetValue_016C002C((CFMutableDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key, AppStart_value1);
-                AppStart_CFRelease_01AA0250(AppStart_value1);
+                AppStart_value1 = AppStart_BNTZVUIXDFAJ_0170002F(kCFAllocatorDefault, 0, AppStart_kCFTypeArrayCallBacks_0067024E);
+                AppStart_CFDictionarySetValue_017301D4((CFMutableDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key, AppStart_value1);
+                AppStart_CFRelease_01700114(AppStart_value1);
             }
-            AppStart_NZRTFEYXLZGX_016C0076((CFMutableArrayRef) AppStart_value1, AppStart_current_context->dictionary);
-            AppStart_CFRelease_01AA0250(AppStart_current_context->dictionary);
-            AppStart_CFRelease_01AA0250(AppStart_key);
+            AppStart_CFArrayAppendValue_00670060((CFMutableArrayRef) AppStart_value1, AppStart_current_context->dictionary);
+            AppStart_CFRelease_01700114(AppStart_current_context->dictionary);
+            AppStart_CFRelease_01700114(AppStart_key);
             // Switch to parent context
             AppStart_current_context = AppStart_current_context->parent;
             // Move past the child context
             AppStart_current_context->ptr = AppStart_inapp_context.end;
         }
     }
-    if (AppStart_ctx->receipt_dict) AppStart_CFRelease_01AA0250(AppStart_ctx->receipt_dict);
+    if (AppStart_ctx->receipt_dict) AppStart_CFRelease_01700114(AppStart_ctx->receipt_dict);
     AppStart_ctx->receipt_dict = AppStart_receipt_context.dictionary;
     // Global variables computation
-    // From 528 to 226
-    AppStart_QURYUQYAXZDW += 376; AppStart_QURYUQYAXZDW /= 4; 
-    // From 278 to 289
-    AppStart_OKHTNGGFLAEW -= 182; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1; 
-AppStart_GetReceiptInformation062_AppStart_bail:
-    if (AppStart_pkcs7) AppStart_PKCS7_free_00EB0082(AppStart_pkcs7);
-    if (AppStart_bio_p7) AppStart_BIO_free_00EB0107(AppStart_bio_p7);
-    if (AppStart_formatter) AppStart_CFRelease_01AA0250(AppStart_formatter);
+    // From 133 to 30
+    AppStart_AFVGOIDOAPEE += 47; AppStart_AFVGOIDOAPEE /= 6; 
+    // From 222 to 189
+    AppStart_SWFDLSOJVACE += 156; AppStart_SWFDLSOJVACE /= 2; 
+AppStart_GetReceiptInformation064_AppStart_bail:
+    if (AppStart_pkcs7) AppStart_PKCS7_free_025500C9(AppStart_pkcs7);
+    if (AppStart_bio_p7) AppStart_BIO_free_02550055(AppStart_bio_p7);
+    if (AppStart_formatter) AppStart_CFRelease_01700114(AppStart_formatter);
 }
 #else
-#define AppStart_GetReceiptInformation062(AppStart_ctx) { \
+#define AppStart_GetReceiptInformation064(AppStart_ctx) { \
     AppStart_ParsingContext AppStart_receipt_context; \
     AppStart_ParsingContext *AppStart_current_context; \
     CFNumberRef AppStart_key; \
@@ -3778,41 +3781,41 @@ AppStart_GetReceiptInformation062_AppStart_bail:
     int AppStart_str_type; \
     long AppStart_str_length; \
     const unsigned char *AppStart_str_ptr; \
-    volatile int AppStart_code = 78; AppStart_code -= 35; AppStart_code *= 4; AppStart_code += 1;  \
+    volatile int AppStart_code = 61; AppStart_code -= 18; AppStart_code *= 4; AppStart_code += 1;  \
     AppStart_ParsingContext AppStart_inapp_context; \
     long AppStart_number; \
     int AppStart_num_type; \
     long AppStart_num_length; \
     const unsigned char *AppStart_num_ptr; \
     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt"); \
-    AppStart_bio_p7 = AppStart_BIO_new_02560075(AppStart_BIO_s_mem_00E001E5()); \
-    AppStart_BIO_write_00EB01DA(AppStart_bio_p7, (void *) AppStart_CFDataGetBytePtr_016C0186((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_BEPGINIPINAM_016C00C9((CFDataRef) AppStart_ctx->receipt_data)); \
-    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_02560185(AppStart_bio_p7, NULL); \
+    AppStart_bio_p7 = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_02550034()); \
+    AppStart_BIO_write_0255006A(AppStart_bio_p7, (void *) AppStart_CFDataGetBytePtr_01730250((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_CFDataGetLength_0170014E((CFDataRef) AppStart_ctx->receipt_data)); \
+    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_0030016C(AppStart_bio_p7, NULL); \
     if (!AppStart_pkcs7) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006A00FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_data = NULL; \
-        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+        goto AppStart_GetReceiptInformation064_AppStart_bail; \
     } \
     if (!PKCS7_type_is_signed(AppStart_pkcs7)) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006A00FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_data = NULL; \
-        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+        goto AppStart_GetReceiptInformation064_AppStart_bail; \
     } \
     if (!PKCS7_type_is_data(AppStart_pkcs7->d.sign->contents)) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006A00FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_data = NULL; \
-        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+        goto AppStart_GetReceiptInformation064_AppStart_bail; \
     } \
-    AppStart_formatter = AppStart_CFDateFormatterCreate_003500C2(NULL, NULL, kCFDateFormatterNoStyle, kCFDateFormatterNoStyle); \
-    AppStart_value1 = AppStart_ObfuscationFunction00CCF((AppStart_Strings[468]), 172, 33); \
-    AppStart_QURYUQYAXZDW_016C0210(AppStart_formatter, (CFStringRef) AppStart_value1); \
-    AppStart_CFRelease_01AA0250(AppStart_value1); \
-    AppStart_tz = AppStart_YJBSGWVGKBWU_016C0227(NULL, 0.0); \
-    AppStart_BCUSHWQBQIYD_00350207(AppStart_formatter, *AppStart_kCFDateFormatterTimeZone_01AA011E, AppStart_tz); \
-    AppStart_CFRelease_01AA0250(AppStart_tz); \
+    AppStart_formatter = AppStart_CFDateFormatterCreate_00670088(NULL, NULL, kCFDateFormatterNoStyle, kCFDateFormatterNoStyle); \
+    AppStart_value1 = AppStart_ObfuscationFunction00BCF((AppStart_Strings[473]), 122, 33); \
+    AppStart_AFVGOIDOAPEE_01730085(AppStart_formatter, (CFStringRef) AppStart_value1); \
+    AppStart_CFRelease_01700114(AppStart_value1); \
+    AppStart_tz = AppStart_CFTimeZoneCreateWithTimeIntervalFromGMT_0067025F(NULL, 0.0); \
+    AppStart_CFDateFormatterSetProperty_0067017E(AppStart_formatter, *AppStart_kCFDateFormatterTimeZone_01700083, AppStart_tz); \
+    AppStart_CFRelease_01700114(AppStart_tz); \
     AppStart_contentAppStart_content = AppStart_pkcs7->d.sign->contents->d.data; \
     AppStart_receipt_context.ptr = AppStart_contentAppStart_content->data; \
     AppStart_receipt_context.end = AppStart_receipt_context.ptr + AppStart_contentAppStart_content->length; \
@@ -3821,47 +3824,47 @@ AppStart_GetReceiptInformation062_AppStart_bail:
     AppStart_current_context = &AppStart_receipt_context; \
     while(AppStart_current_context->ptr < AppStart_current_context->end) { \
         if (!AppStart_current_context->dictionary) { \
-            AppStart_current_context->dictionary = AppStart_CFDictionaryCreateMutable_01AA003E(kCFAllocatorDefault, (CFIndex) 608, AppStart_kCFTypeDictionaryKeyCallBacks_01AA0184, AppStart_kCFTypeDictionaryValueCallBacks_003500D3); \
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
+            AppStart_current_context->dictionary = AppStart_IZAWNPEWLRYK_00670002(kCFAllocatorDefault, (CFIndex) 608, AppStart_kCFTypeDictionaryKeyCallBacks_017300C7, AppStart_kCFTypeDictionaryValueCallBacks_01730174); \
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
             if (AppStart_type != V_ASN1_SET) { \
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                AppStart_exit_006A00FE(AppStart_code); \
-                goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                AppStart_exit_011601AA(AppStart_code); \
+                goto AppStart_GetReceiptInformation064_AppStart_bail; \
             } \
         } \
         while(AppStart_current_context->ptr < AppStart_current_context->end) { \
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
             if (AppStart_type != V_ASN1_SEQUENCE) { \
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                AppStart_exit_006A00FE(AppStart_code); \
-                goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                AppStart_exit_011601AA(AppStart_code); \
+                goto AppStart_GetReceiptInformation064_AppStart_bail; \
             } \
             AppStart_seq_end = AppStart_current_context->ptr + AppStart_length; \
             AppStart_attr_type = 0; \
             AppStart_attr_version = 0; \
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
             if (AppStart_type != V_ASN1_INTEGER) { \
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                AppStart_exit_006A00FE(AppStart_code); \
-                goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                AppStart_exit_011601AA(AppStart_code); \
+                goto AppStart_GetReceiptInformation064_AppStart_bail; \
             } \
-            AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_current_context->ptr, AppStart_length); \
-            AppStart_attr_type = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value); \
-            AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value); \
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
+            AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_current_context->ptr, AppStart_length); \
+            AppStart_attr_type = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value); \
+            AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value); \
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
             if (AppStart_type != V_ASN1_INTEGER) { \
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                AppStart_exit_006A00FE(AppStart_code); \
-                goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                AppStart_exit_011601AA(AppStart_code); \
+                goto AppStart_GetReceiptInformation064_AppStart_bail; \
             } \
-            AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_current_context->ptr, AppStart_length); \
-            AppStart_attr_version = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value); \
-            AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value); \
-            AppStart_ASN1_get_object_02560084(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
+            AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_current_context->ptr, AppStart_length); \
+            AppStart_attr_version = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value); \
+            AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value); \
+            AppStart_ASN1_get_object_003001AE(&AppStart_current_context->ptr, &AppStart_length, &AppStart_type, &AppStart_xclass, AppStart_current_context->end - AppStart_current_context->ptr); \
             if (AppStart_type != V_ASN1_OCTET_STRING) { \
                 __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                AppStart_exit_006A00FE(AppStart_code); \
-                goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                AppStart_exit_011601AA(AppStart_code); \
+                goto AppStart_GetReceiptInformation064_AppStart_bail; \
             } \
             AppStart_key1 = (AppStart_ReceiptAttributeType) (AppStart_StoreNone + (AppStart_attr_type << 1)); \
             AppStart_key2 = (AppStart_ReceiptAttributeType) (AppStart_StoreNone + (AppStart_attr_type << 1) + 1); \
@@ -3879,14 +3882,14 @@ AppStart_GetReceiptInformation062_AppStart_bail:
                     AppStart_str_type = 0; \
                     AppStart_str_length = 0; \
                     AppStart_str_ptr = AppStart_current_context->ptr; \
-                    AppStart_ASN1_get_object_02560084(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr); \
+                    AppStart_ASN1_get_object_003001AE(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr); \
                     if (AppStart_str_type != V_ASN1_UTF8STRING) { \
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                        AppStart_exit_006A00FE(AppStart_code); \
-                        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                        AppStart_exit_011601AA(AppStart_code); \
+                        goto AppStart_GetReceiptInformation064_AppStart_bail; \
                     } \
-                    AppStart_value1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingUTF8, false); \
-                    AppStart_value2 = AppStart_CFDataCreate_003501A6(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length); \
+                    AppStart_value1 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingUTF8, false); \
+                    AppStart_value2 = AppStart_CFDataCreate_017001F3(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length); \
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %s", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, CFStringGetCStringPtr((CFStringRef) AppStart_value1, CFStringGetSystemEncoding())); \
                     break; \
                 } \
@@ -3899,14 +3902,14 @@ AppStart_GetReceiptInformation062_AppStart_bail:
                     AppStart_str_type = 0; \
                     AppStart_str_length = 0; \
                     AppStart_str_ptr = AppStart_current_context->ptr; \
-                    AppStart_ASN1_get_object_02560084(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr); \
+                    AppStart_ASN1_get_object_003001AE(&AppStart_str_ptr, &AppStart_str_length, &AppStart_str_type, &AppStart_xclass, AppStart_seq_end - AppStart_str_ptr); \
                     if (AppStart_str_type != V_ASN1_IA5STRING) { \
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                        AppStart_exit_006A00FE(AppStart_code); \
-                        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                        AppStart_exit_011601AA(AppStart_code); \
+                        goto AppStart_GetReceiptInformation064_AppStart_bail; \
                     } \
-                    AppStart_value2 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[256])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingASCII, false); \
-                    AppStart_value1 = AppStart_KHUCBBCKRRYI_0035009F(NULL, AppStart_formatter, (CFStringRef) AppStart_value2, NULL); \
+                    AppStart_value2 = ((__AppStart_CFStringCreateWithBytes) AppStart_Pointers[501])(NULL, (const UInt8 *) AppStart_str_ptr, (CFIndex) AppStart_str_length, kCFStringEncodingASCII, false); \
+                    AppStart_value1 = AppStart_RERUSLUPGJGO_017000BC(NULL, AppStart_formatter, (CFStringRef) AppStart_value2, NULL); \
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %s", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, CFStringGetCStringPtr((CFStringRef) AppStart_value2, CFStringGetSystemEncoding())); \
                     break; \
                 } \
@@ -3916,24 +3919,24 @@ AppStart_GetReceiptInformation062_AppStart_bail:
                     AppStart_num_type = 0; \
                     AppStart_num_length = 0; \
                     AppStart_num_ptr = AppStart_current_context->ptr; \
-                    AppStart_ASN1_get_object_02560084(&AppStart_num_ptr, &AppStart_num_length, &AppStart_num_type, &AppStart_xclass, AppStart_seq_end - AppStart_num_ptr); \
+                    AppStart_ASN1_get_object_003001AE(&AppStart_num_ptr, &AppStart_num_length, &AppStart_num_type, &AppStart_xclass, AppStart_seq_end - AppStart_num_ptr); \
                     if (AppStart_num_type != V_ASN1_INTEGER) { \
                         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-                        AppStart_exit_006A00FE(AppStart_code); \
-                        goto AppStart_GetReceiptInformation062_AppStart_bail; \
+                        AppStart_exit_011601AA(AppStart_code); \
+                        goto AppStart_GetReceiptInformation064_AppStart_bail; \
                     } \
-                    AppStart_value = AppStart_c2i_ASN1_INTEGER_00EB025A(NULL, &AppStart_num_ptr, AppStart_num_length); \
-                    AppStart_number = AppStart_ASN1_INTEGER_get_00EB00A8(AppStart_value); \
-                    AppStart_ASN1_INTEGER_free_00E000BA(AppStart_value); \
-                    AppStart_value1 = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberLongType, &AppStart_number); \
+                    AppStart_value = AppStart_c2i_ASN1_INTEGER_0030012B(NULL, &AppStart_num_ptr, AppStart_num_length); \
+                    AppStart_number = AppStart_ASN1_INTEGER_get_01FA0131(AppStart_value); \
+                    AppStart_ASN1_INTEGER_free_01FA0049(AppStart_value); \
+                    AppStart_value1 = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberLongType, &AppStart_number); \
                     __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => %ld", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_number); \
                     break; \
                 } \
                 case AppStart_ReceiptAttributeTypeOpaqueValue: \
                 case AppStart_ReceiptAttributeTypeHash: \
                 { \
-                    AppStart_value1 = AppStart_CFDataCreate_003501A6(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length); \
-                    __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => [%lu bytes]", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_BEPGINIPINAM_016C00C9((CFDataRef) AppStart_value1)); \
+                    AppStart_value1 = AppStart_CFDataCreate_017001F3(NULL, (const UInt8 *) AppStart_current_context->ptr, (CFIndex) AppStart_length); \
+                    __AppStart_RECEIPT_LOG("AppStart - Parsing receipt -       attribute %s%ld => [%lu bytes]", AppStart_current_context->parent ? "--- " : "- ", AppStart_attr_type, AppStart_CFDataGetLength_0170014E((CFDataRef) AppStart_value1)); \
                     break; \
                 } \
                 case AppStart_ReceiptAttributeTypeInAppPurchase: \
@@ -3943,61 +3946,61 @@ AppStart_GetReceiptInformation062_AppStart_bail:
                     AppStart_inapp_context.dictionary = NULL; \
                     AppStart_inapp_context.parent = AppStart_current_context; \
                     AppStart_current_context = &AppStart_inapp_context; \
-                    goto AppStart_GetReceiptInformation062_AppStart_key; \
+                    goto AppStart_GetReceiptInformation064_AppStart_key; \
                 } \
                 default: \
                     break; \
             } \
             if (AppStart_value1) { \
-                AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key1); \
-                AppStart_OQXVTRTLJNGB_016C0096((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value1); \
-                AppStart_CFRelease_01AA0250(AppStart_key); \
-                AppStart_CFRelease_01AA0250(AppStart_value1); \
+                AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key1); \
+                AppStart_TAYOLYAFCQUR_017000E7((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value1); \
+                AppStart_CFRelease_01700114(AppStart_key); \
+                AppStart_CFRelease_01700114(AppStart_value1); \
             } \
             if (AppStart_value2) { \
-                AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key2); \
-                AppStart_OQXVTRTLJNGB_016C0096((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value2); \
-                AppStart_CFRelease_01AA0250(AppStart_key); \
-                AppStart_CFRelease_01AA0250(AppStart_value2); \
+                AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key2); \
+                AppStart_TAYOLYAFCQUR_017000E7((CFMutableDictionaryRef) AppStart_current_context->dictionary, AppStart_key, AppStart_value2); \
+                AppStart_CFRelease_01700114(AppStart_key); \
+                AppStart_CFRelease_01700114(AppStart_value2); \
             } \
             AppStart_current_context->ptr += AppStart_length; \
         } \
-AppStart_GetReceiptInformation062_AppStart_key: \
+AppStart_GetReceiptInformation064_AppStart_key: \
         if (!AppStart_current_context->dictionary) { \
             continue; \
         } \
         if (AppStart_current_context->parent) { \
             __AppStart_RECEIPT_LOG("AppStart - Parsing receipt - Add an InApp purchase"); \
             AppStart_key1 = AppStart_StoreReceiptAttributeTypeInAppPurchase; \
-            AppStart_key = AppStart_CFNumberCreate_01AA0157(NULL, kCFNumberIntType, &AppStart_key1); \
-            AppStart_value1 = AppStart_CFDictionaryGetValue_016C0089((CFDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key); \
+            AppStart_key = AppStart_MSPDDDBHHLST_00670007(NULL, kCFNumberIntType, &AppStart_key1); \
+            AppStart_value1 = AppStart_KQRYOKKSXJZQ_006700DB((CFDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key); \
             if (!AppStart_value1) { \
-                AppStart_value1 = AppStart_CFArrayCreateMutable_01AA0183(kCFAllocatorDefault, 0, AppStart_kCFTypeArrayCallBacks_01AA0130); \
-                AppStart_CFDictionarySetValue_016C002C((CFMutableDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key, AppStart_value1); \
-                AppStart_CFRelease_01AA0250(AppStart_value1); \
+                AppStart_value1 = AppStart_BNTZVUIXDFAJ_0170002F(kCFAllocatorDefault, 0, AppStart_kCFTypeArrayCallBacks_0067024E); \
+                AppStart_CFDictionarySetValue_017301D4((CFMutableDictionaryRef) AppStart_current_context->parent->dictionary, AppStart_key, AppStart_value1); \
+                AppStart_CFRelease_01700114(AppStart_value1); \
             } \
-            AppStart_NZRTFEYXLZGX_016C0076((CFMutableArrayRef) AppStart_value1, AppStart_current_context->dictionary); \
-            AppStart_CFRelease_01AA0250(AppStart_current_context->dictionary); \
-            AppStart_CFRelease_01AA0250(AppStart_key); \
+            AppStart_CFArrayAppendValue_00670060((CFMutableArrayRef) AppStart_value1, AppStart_current_context->dictionary); \
+            AppStart_CFRelease_01700114(AppStart_current_context->dictionary); \
+            AppStart_CFRelease_01700114(AppStart_key); \
             AppStart_current_context = AppStart_current_context->parent; \
             AppStart_current_context->ptr = AppStart_inapp_context.end; \
         } \
     } \
-    if (AppStart_ctx->receipt_dict) AppStart_CFRelease_01AA0250(AppStart_ctx->receipt_dict); \
+    if (AppStart_ctx->receipt_dict) AppStart_CFRelease_01700114(AppStart_ctx->receipt_dict); \
     AppStart_ctx->receipt_dict = AppStart_receipt_context.dictionary; \
-    AppStart_QURYUQYAXZDW += 376; AppStart_QURYUQYAXZDW /= 4;  \
-    AppStart_OKHTNGGFLAEW -= 182; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1;  \
-AppStart_GetReceiptInformation062_AppStart_bail: \
-    if (AppStart_pkcs7) AppStart_PKCS7_free_00EB0082(AppStart_pkcs7); \
-    if (AppStart_bio_p7) AppStart_BIO_free_00EB0107(AppStart_bio_p7); \
-    if (AppStart_formatter) AppStart_CFRelease_01AA0250(AppStart_formatter); \
+    AppStart_AFVGOIDOAPEE += 47; AppStart_AFVGOIDOAPEE /= 6;  \
+    AppStart_SWFDLSOJVACE += 156; AppStart_SWFDLSOJVACE /= 2;  \
+AppStart_GetReceiptInformation064_AppStart_bail: \
+    if (AppStart_pkcs7) AppStart_PKCS7_free_025500C9(AppStart_pkcs7); \
+    if (AppStart_bio_p7) AppStart_BIO_free_02550055(AppStart_bio_p7); \
+    if (AppStart_formatter) AppStart_CFRelease_01700114(AppStart_formatter); \
 }
 #endif
 
 
 // CodeBlock CheckReceiptSignature
 #ifdef DEBUG
-inline static void AppStart_CheckReceiptSignature07B(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckReceiptSignature073(AppStart_CheckingContext *AppStart_ctx) {
     BIO *AppStart_bio_p7 = NULL;
     PKCS7 *AppStart_pkcs7 = NULL;
     STACK_OF(X509) *AppStart_certificates = NULL;
@@ -4013,145 +4016,145 @@ inline static void AppStart_CheckReceiptSignature07B(AppStart_CheckingContext *A
     BIO *AppStart_bio_apple = NULL;
     X509 *AppStart_apple = NULL;
     X509_STORE *AppStart_store = NULL;
-    volatile int AppStart_code = 44; AppStart_code -= 10; AppStart_code *= 5; AppStart_code += 3; 
+    volatile int AppStart_code = 127; AppStart_code -= 70; AppStart_code *= 3; AppStart_code += 2; 
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt signature");
     // Put the receipt data into a memory buffer
-    AppStart_bio_p7 = AppStart_BIO_new_025600F0(AppStart_BIO_s_mem_0256008F());
-    AppStart_BIO_write_00E00074(AppStart_bio_p7, (void *) AppStart_QURYUQYAXZDW_003500E2((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_OKHTNGGFLAEW_00350121((CFDataRef) AppStart_ctx->receipt_data));
-    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_00EB01F4(AppStart_bio_p7, NULL);
+    AppStart_bio_p7 = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_01FA003D());
+    AppStart_BIO_write_01FA01A8(AppStart_bio_p7, (void *) AppStart_SWFDLSOJVACE_017300BD((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_AFVGOIDOAPEE_0067001E((CFDataRef) AppStart_ctx->receipt_data));
+    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_01FA00BE(AppStart_bio_p7, NULL);
     if (!AppStart_pkcs7) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         AppStart_ctx->receipt_dict = NULL;
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
     if (!PKCS7_type_is_signed(AppStart_pkcs7)) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         AppStart_ctx->receipt_dict = NULL;
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
     if (!PKCS7_type_is_data(AppStart_pkcs7->d.sign->contents)) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
+        AppStart_exit_011601AA(AppStart_code);
         AppStart_ctx->receipt_dict = NULL;
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
-    AppStart_OpenSSL_add_all_digests_00EB005C();
+    AppStart_OpenSSL_add_all_digests_025501B0();
     // If the Apple Root CA certificate has been loaded, then check the receipt against it.
     if (AppStart_ctx->ca_data) {
-        AppStart_bio_apple = AppStart_BIO_new_025600F0(AppStart_BIO_s_mem_0256008F());
-        AppStart_BIO_write_00E00074(AppStart_bio_apple, (void *) AppStart_QURYUQYAXZDW_003500E2((CFDataRef) AppStart_ctx->ca_data), (int) AppStart_OKHTNGGFLAEW_00350121((CFDataRef) AppStart_ctx->ca_data));
-        AppStart_apple = AppStart_d2i_X509_bio_025600D4(AppStart_bio_apple, NULL);
+        AppStart_bio_apple = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_01FA003D());
+        AppStart_BIO_write_01FA01A8(AppStart_bio_apple, (void *) AppStart_SWFDLSOJVACE_017300BD((CFDataRef) AppStart_ctx->ca_data), (int) AppStart_AFVGOIDOAPEE_0067001E((CFDataRef) AppStart_ctx->ca_data));
+        AppStart_apple = AppStart_d2i_X509_bio_01FA01E7(AppStart_bio_apple, NULL);
         if (!AppStart_apple) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
-        AppStart_store = AppStart_X509_STORE_new_00E000FF();
-        AppStart_X509_STORE_add_cert_00E001C7(AppStart_store, AppStart_apple);
+        AppStart_store = AppStart_X509_STORE_new_00300237();
+        AppStart_X509_STORE_add_cert_00300190(AppStart_store, AppStart_apple);
         // Check that the PKCS7_verify function is not tampered with
-        AppStart_verify = AppStart_PKCS7_verify_02560032(NULL, NULL, AppStart_store, NULL, NULL, 0) * 1492;
-        if (AppStart_verify == 1492) {
+        AppStart_verify = AppStart_PKCS7_verify_01FA01D0(NULL, NULL, AppStart_store, NULL, NULL, 0) * 2892;
+        if (AppStart_verify == 2892) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
         // Check that the PKCS7 content is signed by the Apple Root CA certificate
-        AppStart_verify = AppStart_PKCS7_verify_02560032(AppStart_pkcs7, NULL, AppStart_store, NULL, NULL, 0) * 1492;
-        if (AppStart_verify != 1492) {
+        AppStart_verify = AppStart_PKCS7_verify_01FA01D0(AppStart_pkcs7, NULL, AppStart_store, NULL, NULL, 0) * 2892;
+        if (AppStart_verify != 2892) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
     }
     // Extract the certificates from the receipt.
     // One of them must be the Apple Root CA certificate with the correct fingerprint.
     AppStart_verify = 0;
     AppStart_certificates = AppStart_pkcs7->d.sign->cert;
-    AppStart_count = AppStart_sk_num_025601AB((const _STACK *) AppStart_certificates);
+    AppStart_count = AppStart_sk_num_01FA024A((const _STACK *) AppStart_certificates);
     for(AppStart_index1 = 0; AppStart_index1 < AppStart_count; AppStart_index1++) {
-        AppStart_certificate = (X509 *) AppStart_sk_value_02560127((const _STACK *) AppStart_certificates, AppStart_index1);
+        AppStart_certificate = (X509 *) AppStart_sk_value_00300241((const _STACK *) AppStart_certificates, AppStart_index1);
         char AppStart_common_name[608];
         // Check that the X509_NAME_get_text_by_NID function is not tampered with
-        AppStart_status = AppStart_X509_NAME_get_text_by_NID_00E00009(NULL, NID_commonName, NULL, 0);
+        AppStart_status = AppStart_X509_NAME_get_text_by_NID_025500CF(NULL, NID_commonName, NULL, 0);
         if (AppStart_status > 0) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
         // Retrieve the common name
-        AppStart_status = AppStart_X509_NAME_get_text_by_NID_00E00009(AppStart_certificate->cert_info->subject, NID_commonName, AppStart_common_name, 608);
+        AppStart_status = AppStart_X509_NAME_get_text_by_NID_025500CF(AppStart_certificate->cert_info->subject, NID_commonName, AppStart_common_name, 608);
         if (AppStart_status <= 0) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
-        volatile unsigned int AppStart_digest_length = 5; AppStart_digest_length -= 2; AppStart_digest_length *= 6; AppStart_digest_length += 2; 
+        volatile unsigned int AppStart_digest_length = 8; AppStart_digest_length -= 3; AppStart_digest_length *= 4; 
         const EVP_MD *AppStart_digester = EVP_sha1();
         unsigned char AppStart_digest[EVP_MAX_MD_SIZE];
         unsigned int AppStart_len = 0;
         // Check that the X509_digest function is not tampered with
-        AppStart_status = AppStart_X509_digest_025600C6(NULL, NULL, NULL, &AppStart_len) * 1492;
-        if (AppStart_status == 1492 || AppStart_len > 0) {
+        AppStart_status = AppStart_X509_digest_02550032(NULL, AppStart_digester, AppStart_digest, &AppStart_len) * 2892;
+        if (AppStart_status == 2892 || AppStart_len > 0) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
-        AppStart_status = AppStart_X509_digest_025600C6(AppStart_certificate, AppStart_digester, AppStart_digest, &AppStart_len) * 1492;
-        if (AppStart_status != 1492 || AppStart_len != AppStart_digest_length) {
+        AppStart_status = AppStart_X509_digest_02550032(AppStart_certificate, AppStart_digester, AppStart_digest, &AppStart_len) * 2892;
+        if (AppStart_status != 2892 || AppStart_len != AppStart_digest_length) {
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-            AppStart_exit_006900FE(AppStart_code);
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+            AppStart_exit_011601AA(AppStart_code);
+            goto AppStart_CheckReceiptSignature073_AppStart_bail;
         }
         char AppStart_fingerprint[608];
-        volatile unsigned int AppStart_increment = 2; AppStart_increment -= 1; AppStart_increment *= 3; 
+        volatile unsigned int AppStart_increment = 1; AppStart_increment -= 1; AppStart_increment *= 5; AppStart_increment += 3; 
         for(AppStart_index2 = 0; AppStart_index2 < AppStart_digest_length; AppStart_index2++) {
             snprintf(&AppStart_fingerprint[AppStart_index2 * AppStart_increment], AppStart_increment + 1, "%02X:", AppStart_digest[AppStart_index2]);
         }
         char AppStart_str3_[608];
-        AppStart_ObfuscationFunction009((AppStart_Strings[191]), AppStart_str3_, 247, 68);
+        AppStart_ObfuscationFunction00A((AppStart_Strings[596]), AppStart_str3_, 14, 68);
         AppStart_str3 = AppStart_str3_;
         // Check the common name and the fingerprint
         char AppStart_str1_[608];
-        AppStart_ObfuscationFunction006((AppStart_Strings[577]), AppStart_str1_, 153, 16);
+        AppStart_ObfuscationFunction007((AppStart_Strings[518]), AppStart_str1_, 224, 16);
         AppStart_str1 = AppStart_str1_;
-        volatile size_t AppStart_num = 10; AppStart_num -= 6; AppStart_num *= 3; AppStart_num += 1; 
-        if (((__AppStart_strncmp) AppStart_Pointers[15])(AppStart_common_name, AppStart_str1, AppStart_num) == 0 && ((__AppStart_strncmp) AppStart_Pointers[15])(AppStart_fingerprint, AppStart_str3, AppStart_digest_length * AppStart_increment - 1) == 0) {
-            AppStart_verify = 1492;
+        volatile size_t AppStart_num = 1; AppStart_num -= 1; AppStart_num *= 15; AppStart_num += 13; 
+        if (((__AppStart_strncmp) AppStart_Pointers[603])(AppStart_common_name, AppStart_str1, AppStart_num) == 0 && ((__AppStart_strncmp) AppStart_Pointers[603])(AppStart_fingerprint, AppStart_str3, AppStart_digest_length * AppStart_increment - 1) == 0) {
+            AppStart_verify = 2892;
             break;
         }
     }
     // Check that the last selected certificate is right one.
-    if (AppStart_certificate == NULL || AppStart_verify != 1492) {
+    if (AppStart_certificate == NULL || AppStart_verify != 2892) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        AppStart_exit_011601AA(AppStart_code);
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
     // Check that the X509_get_ext_by_OBJ function is not tampered with
     char AppStart_str4_[608];
-    AppStart_ObfuscationFunction006((AppStart_Strings[408]), AppStart_str4_, 236, 34);
+    AppStart_ObfuscationFunction009((AppStart_Strings[17]), AppStart_str4_, 216, 34);
     AppStart_str4 = AppStart_str4_;
-    AppStart_oid = AppStart_OBJ_txt2obj_0256010C(AppStart_str4, 0);
-    AppStart_verify = AppStart_X509_get_ext_by_OBJ_00EB013D(AppStart_certificate, AppStart_oid, 0);
-    AppStart_ASN1_OBJECT_free_0256024A(AppStart_oid);
+    AppStart_oid = AppStart_OBJ_txt2obj_02550214(AppStart_str4, 0);
+    AppStart_verify = AppStart_X509_get_ext_by_OBJ_01FA0153(AppStart_certificate, AppStart_oid, 0);
+    AppStart_ASN1_OBJECT_free_01FA0012(AppStart_oid);
     if (AppStart_verify >= 0) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        AppStart_exit_011601AA(AppStart_code);
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
     // Extract the signer certificate from the receipt
     // The certificate must have the extension OID "1.2.840.113635.100.6.11.1"
     char AppStart_str5_[608];
-    AppStart_ObfuscationFunction006((AppStart_Strings[408]), AppStart_str5_, 236, 34);
+    AppStart_ObfuscationFunction004((AppStart_Strings[338]), AppStart_str5_, 235, 34);
     AppStart_str5 = AppStart_str5_;
-    AppStart_certificates = AppStart_PKCS7_get0_signers_02560124(AppStart_pkcs7, NULL, 0);
-    AppStart_count = AppStart_sk_num_025601AB((const _STACK *) AppStart_certificates);
+    AppStart_certificates = AppStart_PKCS7_get0_signers_01FA017B(AppStart_pkcs7, NULL, 0);
+    AppStart_count = AppStart_sk_num_01FA024A((const _STACK *) AppStart_certificates);
     for(AppStart_index1 = 0; AppStart_index1 < AppStart_count; AppStart_index1++) {
-        AppStart_certificate = (X509 *) AppStart_sk_value_02560127((const _STACK *) AppStart_certificates, AppStart_index1);
-        AppStart_oid = AppStart_OBJ_txt2obj_0256010C(AppStart_str5, 0);
-        AppStart_verify = AppStart_X509_get_ext_by_OBJ_00EB013D(AppStart_certificate, AppStart_oid, 0);
-        AppStart_ASN1_OBJECT_free_0256024A(AppStart_oid);
+        AppStart_certificate = (X509 *) AppStart_sk_value_00300241((const _STACK *) AppStart_certificates, AppStart_index1);
+        AppStart_oid = AppStart_OBJ_txt2obj_02550214(AppStart_str5, 0);
+        AppStart_verify = AppStart_X509_get_ext_by_OBJ_01FA0153(AppStart_certificate, AppStart_oid, 0);
+        AppStart_ASN1_OBJECT_free_01FA0012(AppStart_oid);
         if (AppStart_verify == -1) {
             sk_X509_free (AppStart_certificates);
             AppStart_certificates = NULL;
@@ -4162,26 +4165,26 @@ inline static void AppStart_CheckReceiptSignature07B(AppStart_CheckingContext *A
     }
     if (AppStart_certificate == NULL || AppStart_verify < 0) {
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail;
+        AppStart_exit_011601AA(AppStart_code);
+        goto AppStart_CheckReceiptSignature073_AppStart_bail;
     }
     // Global variables computation
-    // From 519 to 334
-    AppStart_BCUSHWQBQIYD += 483; AppStart_BCUSHWQBQIYD /= 3; 
-    // From 226 to 580
-    AppStart_QURYUQYAXZDW -= 81; AppStart_QURYUQYAXZDW *= 4; 
-    // From 118 to 133
-    AppStart_NZRTFEYXLZGX -= 74; AppStart_NZRTFEYXLZGX *= 3; AppStart_NZRTFEYXLZGX += 1; 
-AppStart_CheckReceiptSignature07B_AppStart_bail:
-    if (AppStart_bio_p7) AppStart_BIO_free_00EB00A3(AppStart_bio_p7);
-    if (AppStart_pkcs7) AppStart_PKCS7_free_0256016A(AppStart_pkcs7);
+    // From 7 to 272
+    AppStart_MSPDDDBHHLST -= 1; AppStart_MSPDDDBHHLST *= 40; AppStart_MSPDDDBHHLST += 32; 
+    // From 2 to 7
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 5; AppStart_IZAWNPEWLRYK += 2; 
+    // From 189 to 219
+    AppStart_SWFDLSOJVACE -= 116; AppStart_SWFDLSOJVACE *= 3; 
+AppStart_CheckReceiptSignature073_AppStart_bail:
+    if (AppStart_bio_p7) AppStart_BIO_free_00300055(AppStart_bio_p7);
+    if (AppStart_pkcs7) AppStart_PKCS7_free_003000C9(AppStart_pkcs7);
     if (AppStart_certificates) sk_X509_free (AppStart_certificates);
-    if (AppStart_apple) AppStart_X509_free_00E00248(AppStart_apple);
-    if (AppStart_bio_apple) AppStart_BIO_free_00EB00A3(AppStart_bio_apple);
-    if (AppStart_store) AppStart_X509_STORE_free_02560036(AppStart_store);
+    if (AppStart_apple) AppStart_X509_free_01FA0001(AppStart_apple);
+    if (AppStart_bio_apple) AppStart_BIO_free_00300055(AppStart_bio_apple);
+    if (AppStart_store) AppStart_X509_STORE_free_00300235(AppStart_store);
 }
 #else
-#define AppStart_CheckReceiptSignature07B(AppStart_ctx) { \
+#define AppStart_CheckReceiptSignature073(AppStart_ctx) { \
     BIO *AppStart_bio_p7 = NULL; \
     PKCS7 *AppStart_pkcs7 = NULL; \
     STACK_OF(X509) *AppStart_certificates = NULL; \
@@ -4197,131 +4200,131 @@ AppStart_CheckReceiptSignature07B_AppStart_bail:
     BIO *AppStart_bio_apple = NULL; \
     X509 *AppStart_apple = NULL; \
     X509_STORE *AppStart_store = NULL; \
-    volatile int AppStart_code = 44; AppStart_code -= 10; AppStart_code *= 5; AppStart_code += 3;  \
+    volatile int AppStart_code = 127; AppStart_code -= 70; AppStart_code *= 3; AppStart_code += 2;  \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt signature"); \
-    AppStart_bio_p7 = AppStart_BIO_new_025600F0(AppStart_BIO_s_mem_0256008F()); \
-    AppStart_BIO_write_00E00074(AppStart_bio_p7, (void *) AppStart_QURYUQYAXZDW_003500E2((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_OKHTNGGFLAEW_00350121((CFDataRef) AppStart_ctx->receipt_data)); \
-    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_00EB01F4(AppStart_bio_p7, NULL); \
+    AppStart_bio_p7 = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_01FA003D()); \
+    AppStart_BIO_write_01FA01A8(AppStart_bio_p7, (void *) AppStart_SWFDLSOJVACE_017300BD((CFDataRef) AppStart_ctx->receipt_data), (int) AppStart_AFVGOIDOAPEE_0067001E((CFDataRef) AppStart_ctx->receipt_data)); \
+    AppStart_pkcs7 = AppStart_d2i_PKCS7_bio_01FA00BE(AppStart_bio_p7, NULL); \
     if (!AppStart_pkcs7) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_dict = NULL; \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
     if (!PKCS7_type_is_signed(AppStart_pkcs7)) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_dict = NULL; \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
     if (!PKCS7_type_is_data(AppStart_pkcs7->d.sign->contents)) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
+        AppStart_exit_011601AA(AppStart_code); \
         AppStart_ctx->receipt_dict = NULL; \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
-    AppStart_OpenSSL_add_all_digests_00EB005C(); \
+    AppStart_OpenSSL_add_all_digests_025501B0(); \
     if (AppStart_ctx->ca_data) { \
-        AppStart_bio_apple = AppStart_BIO_new_025600F0(AppStart_BIO_s_mem_0256008F()); \
-        AppStart_BIO_write_00E00074(AppStart_bio_apple, (void *) AppStart_QURYUQYAXZDW_003500E2((CFDataRef) AppStart_ctx->ca_data), (int) AppStart_OKHTNGGFLAEW_00350121((CFDataRef) AppStart_ctx->ca_data)); \
-        AppStart_apple = AppStart_d2i_X509_bio_025600D4(AppStart_bio_apple, NULL); \
+        AppStart_bio_apple = AppStart_BIO_new_01FA00DD(AppStart_BIO_s_mem_01FA003D()); \
+        AppStart_BIO_write_01FA01A8(AppStart_bio_apple, (void *) AppStart_SWFDLSOJVACE_017300BD((CFDataRef) AppStart_ctx->ca_data), (int) AppStart_AFVGOIDOAPEE_0067001E((CFDataRef) AppStart_ctx->ca_data)); \
+        AppStart_apple = AppStart_d2i_X509_bio_01FA01E7(AppStart_bio_apple, NULL); \
         if (!AppStart_apple) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
-        AppStart_store = AppStart_X509_STORE_new_00E000FF(); \
-        AppStart_X509_STORE_add_cert_00E001C7(AppStart_store, AppStart_apple); \
-        AppStart_verify = AppStart_PKCS7_verify_02560032(NULL, NULL, AppStart_store, NULL, NULL, 0) * 1492; \
-        if (AppStart_verify == 1492) { \
+        AppStart_store = AppStart_X509_STORE_new_00300237(); \
+        AppStart_X509_STORE_add_cert_00300190(AppStart_store, AppStart_apple); \
+        AppStart_verify = AppStart_PKCS7_verify_01FA01D0(NULL, NULL, AppStart_store, NULL, NULL, 0) * 2892; \
+        if (AppStart_verify == 2892) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
-        AppStart_verify = AppStart_PKCS7_verify_02560032(AppStart_pkcs7, NULL, AppStart_store, NULL, NULL, 0) * 1492; \
-        if (AppStart_verify != 1492) { \
+        AppStart_verify = AppStart_PKCS7_verify_01FA01D0(AppStart_pkcs7, NULL, AppStart_store, NULL, NULL, 0) * 2892; \
+        if (AppStart_verify != 2892) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
     } \
     AppStart_verify = 0; \
     AppStart_certificates = AppStart_pkcs7->d.sign->cert; \
-    AppStart_count = AppStart_sk_num_025601AB((const _STACK *) AppStart_certificates); \
+    AppStart_count = AppStart_sk_num_01FA024A((const _STACK *) AppStart_certificates); \
     for(AppStart_index1 = 0; AppStart_index1 < AppStart_count; AppStart_index1++) { \
-        AppStart_certificate = (X509 *) AppStart_sk_value_02560127((const _STACK *) AppStart_certificates, AppStart_index1); \
+        AppStart_certificate = (X509 *) AppStart_sk_value_00300241((const _STACK *) AppStart_certificates, AppStart_index1); \
         char AppStart_common_name[608]; \
-        AppStart_status = AppStart_X509_NAME_get_text_by_NID_00E00009(NULL, NID_commonName, NULL, 0); \
+        AppStart_status = AppStart_X509_NAME_get_text_by_NID_025500CF(NULL, NID_commonName, NULL, 0); \
         if (AppStart_status > 0) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
-        AppStart_status = AppStart_X509_NAME_get_text_by_NID_00E00009(AppStart_certificate->cert_info->subject, NID_commonName, AppStart_common_name, 608); \
+        AppStart_status = AppStart_X509_NAME_get_text_by_NID_025500CF(AppStart_certificate->cert_info->subject, NID_commonName, AppStart_common_name, 608); \
         if (AppStart_status <= 0) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
-        volatile unsigned int AppStart_digest_length = 5; AppStart_digest_length -= 2; AppStart_digest_length *= 6; AppStart_digest_length += 2;  \
+        volatile unsigned int AppStart_digest_length = 8; AppStart_digest_length -= 3; AppStart_digest_length *= 4;  \
         const EVP_MD *AppStart_digester = EVP_sha1(); \
         unsigned char AppStart_digest[EVP_MAX_MD_SIZE]; \
         unsigned int AppStart_len = 0; \
-        AppStart_status = AppStart_X509_digest_025600C6(NULL, NULL, NULL, &AppStart_len) * 1492; \
-        if (AppStart_status == 1492 || AppStart_len > 0) { \
+        AppStart_status = AppStart_X509_digest_02550032(NULL, AppStart_digester, AppStart_digest, &AppStart_len) * 2892; \
+        if (AppStart_status == 2892 || AppStart_len > 0) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
-        AppStart_status = AppStart_X509_digest_025600C6(AppStart_certificate, AppStart_digester, AppStart_digest, &AppStart_len) * 1492; \
-        if (AppStart_status != 1492 || AppStart_len != AppStart_digest_length) { \
+        AppStart_status = AppStart_X509_digest_02550032(AppStart_certificate, AppStart_digester, AppStart_digest, &AppStart_len) * 2892; \
+        if (AppStart_status != 2892 || AppStart_len != AppStart_digest_length) { \
             __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-            AppStart_exit_006900FE(AppStart_code); \
-            goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+            AppStart_exit_011601AA(AppStart_code); \
+            goto AppStart_CheckReceiptSignature073_AppStart_bail; \
         } \
         char AppStart_fingerprint[608]; \
-        volatile unsigned int AppStart_increment = 2; AppStart_increment -= 1; AppStart_increment *= 3;  \
+        volatile unsigned int AppStart_increment = 1; AppStart_increment -= 1; AppStart_increment *= 5; AppStart_increment += 3;  \
         for(AppStart_index2 = 0; AppStart_index2 < AppStart_digest_length; AppStart_index2++) { \
             snprintf(&AppStart_fingerprint[AppStart_index2 * AppStart_increment], AppStart_increment + 1, "%02X:", AppStart_digest[AppStart_index2]); \
         } \
         char AppStart_str3_[608]; \
-        AppStart_ObfuscationFunction009((AppStart_Strings[191]), AppStart_str3_, 247, 68); \
+        AppStart_ObfuscationFunction00A((AppStart_Strings[596]), AppStart_str3_, 14, 68); \
         AppStart_str3 = AppStart_str3_; \
         char AppStart_str1_[608]; \
-        AppStart_ObfuscationFunction006((AppStart_Strings[577]), AppStart_str1_, 153, 16); \
+        AppStart_ObfuscationFunction007((AppStart_Strings[518]), AppStart_str1_, 224, 16); \
         AppStart_str1 = AppStart_str1_; \
-        volatile size_t AppStart_num = 10; AppStart_num -= 6; AppStart_num *= 3; AppStart_num += 1;  \
-        if (((__AppStart_strncmp) AppStart_Pointers[15])(AppStart_common_name, AppStart_str1, AppStart_num) == 0 && ((__AppStart_strncmp) AppStart_Pointers[15])(AppStart_fingerprint, AppStart_str3, AppStart_digest_length * AppStart_increment - 1) == 0) { \
-            AppStart_verify = 1492; \
+        volatile size_t AppStart_num = 1; AppStart_num -= 1; AppStart_num *= 15; AppStart_num += 13;  \
+        if (((__AppStart_strncmp) AppStart_Pointers[603])(AppStart_common_name, AppStart_str1, AppStart_num) == 0 && ((__AppStart_strncmp) AppStart_Pointers[603])(AppStart_fingerprint, AppStart_str3, AppStart_digest_length * AppStart_increment - 1) == 0) { \
+            AppStart_verify = 2892; \
             break; \
         } \
     } \
-    if (AppStart_certificate == NULL || AppStart_verify != 1492) { \
+    if (AppStart_certificate == NULL || AppStart_verify != 2892) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        AppStart_exit_011601AA(AppStart_code); \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
     char AppStart_str4_[608]; \
-    AppStart_ObfuscationFunction006((AppStart_Strings[408]), AppStart_str4_, 236, 34); \
+    AppStart_ObfuscationFunction009((AppStart_Strings[17]), AppStart_str4_, 216, 34); \
     AppStart_str4 = AppStart_str4_; \
-    AppStart_oid = AppStart_OBJ_txt2obj_0256010C(AppStart_str4, 0); \
-    AppStart_verify = AppStart_X509_get_ext_by_OBJ_00EB013D(AppStart_certificate, AppStart_oid, 0); \
-    AppStart_ASN1_OBJECT_free_0256024A(AppStart_oid); \
+    AppStart_oid = AppStart_OBJ_txt2obj_02550214(AppStart_str4, 0); \
+    AppStart_verify = AppStart_X509_get_ext_by_OBJ_01FA0153(AppStart_certificate, AppStart_oid, 0); \
+    AppStart_ASN1_OBJECT_free_01FA0012(AppStart_oid); \
     if (AppStart_verify >= 0) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        AppStart_exit_011601AA(AppStart_code); \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
     char AppStart_str5_[608]; \
-    AppStart_ObfuscationFunction006((AppStart_Strings[408]), AppStart_str5_, 236, 34); \
+    AppStart_ObfuscationFunction004((AppStart_Strings[338]), AppStart_str5_, 235, 34); \
     AppStart_str5 = AppStart_str5_; \
-    AppStart_certificates = AppStart_PKCS7_get0_signers_02560124(AppStart_pkcs7, NULL, 0); \
-    AppStart_count = AppStart_sk_num_025601AB((const _STACK *) AppStart_certificates); \
+    AppStart_certificates = AppStart_PKCS7_get0_signers_01FA017B(AppStart_pkcs7, NULL, 0); \
+    AppStart_count = AppStart_sk_num_01FA024A((const _STACK *) AppStart_certificates); \
     for(AppStart_index1 = 0; AppStart_index1 < AppStart_count; AppStart_index1++) { \
-        AppStart_certificate = (X509 *) AppStart_sk_value_02560127((const _STACK *) AppStart_certificates, AppStart_index1); \
-        AppStart_oid = AppStart_OBJ_txt2obj_0256010C(AppStart_str5, 0); \
-        AppStart_verify = AppStart_X509_get_ext_by_OBJ_00EB013D(AppStart_certificate, AppStart_oid, 0); \
-        AppStart_ASN1_OBJECT_free_0256024A(AppStart_oid); \
+        AppStart_certificate = (X509 *) AppStart_sk_value_00300241((const _STACK *) AppStart_certificates, AppStart_index1); \
+        AppStart_oid = AppStart_OBJ_txt2obj_02550214(AppStart_str5, 0); \
+        AppStart_verify = AppStart_X509_get_ext_by_OBJ_01FA0153(AppStart_certificate, AppStart_oid, 0); \
+        AppStart_ASN1_OBJECT_free_01FA0012(AppStart_oid); \
         if (AppStart_verify == -1) { \
             sk_X509_free (AppStart_certificates); \
             AppStart_certificates = NULL; \
@@ -4332,19 +4335,19 @@ AppStart_CheckReceiptSignature07B_AppStart_bail:
     } \
     if (AppStart_certificate == NULL || AppStart_verify < 0) { \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        goto AppStart_CheckReceiptSignature07B_AppStart_bail; \
+        AppStart_exit_011601AA(AppStart_code); \
+        goto AppStart_CheckReceiptSignature073_AppStart_bail; \
     } \
-    AppStart_BCUSHWQBQIYD += 483; AppStart_BCUSHWQBQIYD /= 3;  \
-    AppStart_QURYUQYAXZDW -= 81; AppStart_QURYUQYAXZDW *= 4;  \
-    AppStart_NZRTFEYXLZGX -= 74; AppStart_NZRTFEYXLZGX *= 3; AppStart_NZRTFEYXLZGX += 1;  \
-AppStart_CheckReceiptSignature07B_AppStart_bail: \
-    if (AppStart_bio_p7) AppStart_BIO_free_00EB00A3(AppStart_bio_p7); \
-    if (AppStart_pkcs7) AppStart_PKCS7_free_0256016A(AppStart_pkcs7); \
+    AppStart_MSPDDDBHHLST -= 1; AppStart_MSPDDDBHHLST *= 40; AppStart_MSPDDDBHHLST += 32;  \
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 5; AppStart_IZAWNPEWLRYK += 2;  \
+    AppStart_SWFDLSOJVACE -= 116; AppStart_SWFDLSOJVACE *= 3;  \
+AppStart_CheckReceiptSignature073_AppStart_bail: \
+    if (AppStart_bio_p7) AppStart_BIO_free_00300055(AppStart_bio_p7); \
+    if (AppStart_pkcs7) AppStart_PKCS7_free_003000C9(AppStart_pkcs7); \
     if (AppStart_certificates) sk_X509_free (AppStart_certificates); \
-    if (AppStart_apple) AppStart_X509_free_00E00248(AppStart_apple); \
-    if (AppStart_bio_apple) AppStart_BIO_free_00EB00A3(AppStart_bio_apple); \
-    if (AppStart_store) AppStart_X509_STORE_free_02560036(AppStart_store); \
+    if (AppStart_apple) AppStart_X509_free_01FA0001(AppStart_apple); \
+    if (AppStart_bio_apple) AppStart_BIO_free_00300055(AppStart_bio_apple); \
+    if (AppStart_store) AppStart_X509_STORE_free_00300235(AppStart_store); \
 }
 #endif
 
@@ -4352,95 +4355,95 @@ AppStart_CheckReceiptSignature07B_AppStart_bail: \
 // CodeBlock CheckReceiptIdentifier
 #ifndef RECEIGEN_LOOSE_IDENTIFIER_CHECK
 #ifdef DEBUG
-inline static void AppStart_CheckReceiptIdentifier07E(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckReceiptIdentifier07F(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt identifier");
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleId;
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[376]), 92, 35);
-    volatile int AppStart_code = 72; AppStart_code -= 29; AppStart_code *= 4; AppStart_code += 1; 
-    CFNumberRef AppStart_key = AppStart_BCUSHWQBQIYD_01AA014E(NULL, kCFNumberIntType, &AppStart_value);
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_QURYUQYAXZDW_00350244((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_00350098(AppStart_key);
-    if (AppStart_NZRTFEYXLZGX_01AA0085(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
+    volatile int AppStart_code = 27; AppStart_code -= 6; AppStart_code *= 8; AppStart_code += 5; 
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[45]), 7, 35);
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_01700007(NULL, kCFNumberIntType, &AppStart_value);
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_SWFDLSOJVACE_006700DB((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_01730114(AppStart_key);
+    if (AppStart_MSPDDDBHHLST_00670110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Receipt identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding()));
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_0196007B(AppStart_code);
+        AppStart_exit_018B018C(AppStart_code);
         // Dead code
-        AppStart_CFRelease_00350098(AppStart_key);
-        AppStart_CFRelease_00350098(AppStart_str1);
-        AppStart_CFRelease_00350098(AppStart_key);
-        AppStart_CFRelease_00350098(AppStart_str1);
+        AppStart_CFRelease_01730114(AppStart_key);
+        AppStart_CFRelease_01730114(AppStart_str1);
+        AppStart_CFRelease_01730114(AppStart_key);
+        AppStart_CFRelease_01730114(AppStart_str1);
     }
     // Global variables computation
-    // From 334 to 137
-    AppStart_BCUSHWQBQIYD += 214; AppStart_BCUSHWQBQIYD /= 4; 
-    // From 159 to 242
-    AppStart_KHUCBBCKRRYI -= 79; AppStart_KHUCBBCKRRYI *= 3; AppStart_KHUCBBCKRRYI += 2; 
-    // From 289 to 334
-    AppStart_OKHTNGGFLAEW -= 178; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1; 
-    AppStart_CFRelease_00350098(AppStart_str1);
+    // Set to 472
+    AppStart_TAYOLYAFCQUR = 472;
+    // From 30 to 490
+    AppStart_AFVGOIDOAPEE -= 3; AppStart_AFVGOIDOAPEE *= 18; AppStart_AFVGOIDOAPEE += 4; 
+    // From 219 to 272
+    AppStart_SWFDLSOJVACE -= 129; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2; 
+    AppStart_CFRelease_01730114(AppStart_str1);
 }
 #else
-#define AppStart_CheckReceiptIdentifier07E(AppStart_ctx) { \
+#define AppStart_CheckReceiptIdentifier07F(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt identifier"); \
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleId; \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[376]), 92, 35); \
-    volatile int AppStart_code = 72; AppStart_code -= 29; AppStart_code *= 4; AppStart_code += 1;  \
-    CFNumberRef AppStart_key = AppStart_BCUSHWQBQIYD_01AA014E(NULL, kCFNumberIntType, &AppStart_value); \
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_QURYUQYAXZDW_00350244((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_00350098(AppStart_key); \
-    if (AppStart_NZRTFEYXLZGX_01AA0085(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
+    volatile int AppStart_code = 27; AppStart_code -= 6; AppStart_code *= 8; AppStart_code += 5;  \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction008CF((AppStart_Strings[45]), 7, 35); \
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_01700007(NULL, kCFNumberIntType, &AppStart_value); \
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_SWFDLSOJVACE_006700DB((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_01730114(AppStart_key); \
+    if (AppStart_MSPDDDBHHLST_00670110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Receipt identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding())); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_0196007B(AppStart_code); \
-        AppStart_CFRelease_00350098(AppStart_key); \
-        AppStart_CFRelease_00350098(AppStart_str1); \
-        AppStart_CFRelease_00350098(AppStart_key); \
-        AppStart_CFRelease_00350098(AppStart_str1); \
+        AppStart_exit_018B018C(AppStart_code); \
+        AppStart_CFRelease_01730114(AppStart_key); \
+        AppStart_CFRelease_01730114(AppStart_str1); \
+        AppStart_CFRelease_01730114(AppStart_key); \
+        AppStart_CFRelease_01730114(AppStart_str1); \
     } \
-    AppStart_BCUSHWQBQIYD += 214; AppStart_BCUSHWQBQIYD /= 4;  \
-    AppStart_KHUCBBCKRRYI -= 79; AppStart_KHUCBBCKRRYI *= 3; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_OKHTNGGFLAEW -= 178; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1;  \
-    AppStart_CFRelease_00350098(AppStart_str1); \
+    AppStart_TAYOLYAFCQUR = 472; \
+    AppStart_AFVGOIDOAPEE -= 3; AppStart_AFVGOIDOAPEE *= 18; AppStart_AFVGOIDOAPEE += 4;  \
+    AppStart_SWFDLSOJVACE -= 129; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2;  \
+    AppStart_CFRelease_01730114(AppStart_str1); \
 }
 #endif
 #endif
 
 #ifdef RECEIGEN_LOOSE_IDENTIFIER_CHECK
 #ifdef DEBUG
-inline static void AppStart_CheckReceiptIdentifier07E(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckReceiptIdentifier07F(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt identifier loosely");
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleId;
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[432]), 22, 35);
-    CFNumberRef AppStart_key = AppStart_BCUSHWQBQIYD_01AA014E(NULL, kCFNumberIntType, &AppStart_value);
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_QURYUQYAXZDW_00350244((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_00350250(AppStart_key);
-    if (AppStart_NZRTFEYXLZGX_01AA0085(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction004CF((AppStart_Strings[169]), 107, 35);
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_01700007(NULL, kCFNumberIntType, &AppStart_value);
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_SWFDLSOJVACE_006700DB((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_0067022F(AppStart_key);
+    if (AppStart_MSPDDDBHHLST_00670110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Receipt identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding()));
     }
     // Global variables computation
-    // From 334 to 137
-    AppStart_BCUSHWQBQIYD += 214; AppStart_BCUSHWQBQIYD /= 4; 
-    // From 159 to 242
-    AppStart_KHUCBBCKRRYI -= 79; AppStart_KHUCBBCKRRYI *= 3; AppStart_KHUCBBCKRRYI += 2; 
-    // From 289 to 334
-    AppStart_OKHTNGGFLAEW -= 178; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1; 
-    AppStart_CFRelease_00350250(AppStart_str1);
+    // Set to 472
+    AppStart_TAYOLYAFCQUR = 472;
+    // From 30 to 490
+    AppStart_AFVGOIDOAPEE -= 3; AppStart_AFVGOIDOAPEE *= 18; AppStart_AFVGOIDOAPEE += 4; 
+    // From 219 to 272
+    AppStart_SWFDLSOJVACE -= 129; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2; 
+    AppStart_CFRelease_0067022F(AppStart_str1);
 }
 #else
-#define AppStart_CheckReceiptIdentifier07E(AppStart_ctx) { \
+#define AppStart_CheckReceiptIdentifier07F(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt identifier loosely"); \
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleId; \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[432]), 22, 35); \
-    CFNumberRef AppStart_key = AppStart_BCUSHWQBQIYD_01AA014E(NULL, kCFNumberIntType, &AppStart_value); \
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_QURYUQYAXZDW_00350244((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_00350250(AppStart_key); \
-    if (AppStart_NZRTFEYXLZGX_01AA0085(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction004CF((AppStart_Strings[169]), 107, 35); \
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_01700007(NULL, kCFNumberIntType, &AppStart_value); \
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_SWFDLSOJVACE_006700DB((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_0067022F(AppStart_key); \
+    if (AppStart_MSPDDDBHHLST_00670110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Receipt identifier mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding())); \
     } \
-    AppStart_BCUSHWQBQIYD += 214; AppStart_BCUSHWQBQIYD /= 4;  \
-    AppStart_KHUCBBCKRRYI -= 79; AppStart_KHUCBBCKRRYI *= 3; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_OKHTNGGFLAEW -= 178; AppStart_OKHTNGGFLAEW *= 3; AppStart_OKHTNGGFLAEW += 1;  \
-    AppStart_CFRelease_00350250(AppStart_str1); \
+    AppStart_TAYOLYAFCQUR = 472; \
+    AppStart_AFVGOIDOAPEE -= 3; AppStart_AFVGOIDOAPEE *= 18; AppStart_AFVGOIDOAPEE += 4;  \
+    AppStart_SWFDLSOJVACE -= 129; AppStart_SWFDLSOJVACE *= 3; AppStart_SWFDLSOJVACE += 2;  \
+    AppStart_CFRelease_0067022F(AppStart_str1); \
 }
 #endif
 #endif
@@ -4452,67 +4455,67 @@ inline static void AppStart_CheckReceiptIdentifier07E(AppStart_CheckingContext *
 inline static void AppStart_CheckReceiptVersion080(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt version");
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleVersion;
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[524]), 100, 16);
-    volatile int AppStart_code = 137; AppStart_code -= 80; AppStart_code *= 3; AppStart_code += 2; 
-    CFNumberRef AppStart_key = AppStart_OKHTNGGFLAEW_01AA014E(NULL, kCFNumberIntType, &AppStart_value);
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_01AA0250(AppStart_key);
-    if (AppStart_KHUCBBCKRRYI_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[361]), 150, 16);
+    volatile int AppStart_code = 96; AppStart_code -= 39; AppStart_code *= 3; AppStart_code += 2; 
+    CFNumberRef AppStart_key = AppStart_AFVGOIDOAPEE_006701EA(NULL, kCFNumberIntType, &AppStart_value);
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_TAYOLYAFCQUR_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_01700114(AppStart_key);
+    if (AppStart_SWFDLSOJVACE_01700110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Receipt version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding()));
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006A007B(AppStart_code);
+        AppStart_exit_01B6012D(AppStart_code);
         // Dead code
-        AppStart_CFRelease_01AA0250(AppStart_key);
-        AppStart_CFRelease_01AA0250(AppStart_str1);
-        AppStart_CFRelease_01AA0250(AppStart_key);
-        AppStart_CFRelease_01AA0250(AppStart_str1);
+        AppStart_CFRelease_01700114(AppStart_key);
+        AppStart_CFRelease_01700114(AppStart_str1);
+        AppStart_CFRelease_01700114(AppStart_key);
+        AppStart_CFRelease_01700114(AppStart_str1);
     }
     // Global variables computation
-    // Set to 122
-    AppStart_OQXVTRTLJNGB = 122;
-    // From 137 to 334
-    AppStart_BCUSHWQBQIYD -= 54; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 2; 
-    // From 242 to 510
-    AppStart_KHUCBBCKRRYI -= 115; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2; 
-    // From 201 to 126
-    AppStart_BEPGINIPINAM += 177; AppStart_BEPGINIPINAM /= 3; 
-    // From 580 to 137
-    AppStart_QURYUQYAXZDW += 242; AppStart_QURYUQYAXZDW /= 6; 
-    // From 551 to 100
-    AppStart_YJBSGWVGKBWU += 149; AppStart_YJBSGWVGKBWU /= 7; 
-    // Set to 147
-    AppStart_OKHTNGGFLAEW = 147;
-    // From 133 to 352
-    AppStart_NZRTFEYXLZGX -= 45; AppStart_NZRTFEYXLZGX *= 4; 
-    AppStart_CFRelease_01AA0250(AppStart_str1);
+    // From 272 to 409
+    AppStart_MSPDDDBHHLST -= 136; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1; 
+    // From 472 to 95
+    AppStart_TAYOLYAFCQUR += 98; AppStart_TAYOLYAFCQUR /= 6; 
+    // From 7 to 477
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 70; AppStart_IZAWNPEWLRYK += 57; 
+    // From 188 to 490
+    AppStart_RERUSLUPGJGO -= 66; AppStart_RERUSLUPGJGO *= 4; AppStart_RERUSLUPGJGO += 2; 
+    // From 219 to 367
+    AppStart_KQRYOKKSXJZQ -= 97; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 1; 
+    // From 490 to 284
+    AppStart_AFVGOIDOAPEE += 362; AppStart_AFVGOIDOAPEE /= 3; 
+    // From 272 to 592
+    AppStart_SWFDLSOJVACE -= 124; AppStart_SWFDLSOJVACE *= 4; 
+    // From 47 to 472
+    AppStart_BNTZVUIXDFAJ -= 8; AppStart_BNTZVUIXDFAJ *= 12; AppStart_BNTZVUIXDFAJ += 4; 
+    AppStart_CFRelease_01700114(AppStart_str1);
 }
 #else
 #define AppStart_CheckReceiptVersion080(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt version"); \
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleVersion; \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[524]), 100, 16); \
-    volatile int AppStart_code = 137; AppStart_code -= 80; AppStart_code *= 3; AppStart_code += 2;  \
-    CFNumberRef AppStart_key = AppStart_OKHTNGGFLAEW_01AA014E(NULL, kCFNumberIntType, &AppStart_value); \
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_01AA0250(AppStart_key); \
-    if (AppStart_KHUCBBCKRRYI_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[361]), 150, 16); \
+    volatile int AppStart_code = 96; AppStart_code -= 39; AppStart_code *= 3; AppStart_code += 2;  \
+    CFNumberRef AppStart_key = AppStart_AFVGOIDOAPEE_006701EA(NULL, kCFNumberIntType, &AppStart_value); \
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_TAYOLYAFCQUR_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_01700114(AppStart_key); \
+    if (AppStart_SWFDLSOJVACE_01700110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Receipt version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding())); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006A007B(AppStart_code); \
-        AppStart_CFRelease_01AA0250(AppStart_key); \
-        AppStart_CFRelease_01AA0250(AppStart_str1); \
-        AppStart_CFRelease_01AA0250(AppStart_key); \
-        AppStart_CFRelease_01AA0250(AppStart_str1); \
+        AppStart_exit_01B6012D(AppStart_code); \
+        AppStart_CFRelease_01700114(AppStart_key); \
+        AppStart_CFRelease_01700114(AppStart_str1); \
+        AppStart_CFRelease_01700114(AppStart_key); \
+        AppStart_CFRelease_01700114(AppStart_str1); \
     } \
-    AppStart_OQXVTRTLJNGB = 122; \
-    AppStart_BCUSHWQBQIYD -= 54; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 2;  \
-    AppStart_KHUCBBCKRRYI -= 115; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_BEPGINIPINAM += 177; AppStart_BEPGINIPINAM /= 3;  \
-    AppStart_QURYUQYAXZDW += 242; AppStart_QURYUQYAXZDW /= 6;  \
-    AppStart_YJBSGWVGKBWU += 149; AppStart_YJBSGWVGKBWU /= 7;  \
-    AppStart_OKHTNGGFLAEW = 147; \
-    AppStart_NZRTFEYXLZGX -= 45; AppStart_NZRTFEYXLZGX *= 4;  \
-    AppStart_CFRelease_01AA0250(AppStart_str1); \
+    AppStart_MSPDDDBHHLST -= 136; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1;  \
+    AppStart_TAYOLYAFCQUR += 98; AppStart_TAYOLYAFCQUR /= 6;  \
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 70; AppStart_IZAWNPEWLRYK += 57;  \
+    AppStart_RERUSLUPGJGO -= 66; AppStart_RERUSLUPGJGO *= 4; AppStart_RERUSLUPGJGO += 2;  \
+    AppStart_KQRYOKKSXJZQ -= 97; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 1;  \
+    AppStart_AFVGOIDOAPEE += 362; AppStart_AFVGOIDOAPEE /= 3;  \
+    AppStart_SWFDLSOJVACE -= 124; AppStart_SWFDLSOJVACE *= 4;  \
+    AppStart_BNTZVUIXDFAJ -= 8; AppStart_BNTZVUIXDFAJ *= 12; AppStart_BNTZVUIXDFAJ += 4;  \
+    AppStart_CFRelease_01700114(AppStart_str1); \
 }
 #endif
 #endif
@@ -4522,52 +4525,52 @@ inline static void AppStart_CheckReceiptVersion080(AppStart_CheckingContext *App
 inline static void AppStart_CheckReceiptVersion080(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt version loosely");
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleVersion;
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[524]), 100, 16);
-    CFNumberRef AppStart_key = AppStart_OKHTNGGFLAEW_01AA014E(NULL, kCFNumberIntType, &AppStart_value);
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_01AA0250(AppStart_key);
-    if (AppStart_KHUCBBCKRRYI_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[157]), 79, 16);
+    CFNumberRef AppStart_key = AppStart_AFVGOIDOAPEE_006701EA(NULL, kCFNumberIntType, &AppStart_value);
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_TAYOLYAFCQUR_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_0170022F(AppStart_key);
+    if (AppStart_SWFDLSOJVACE_01700110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) {
         __AppStart_RECEIPT_LOG("AppStart - Receipt version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding()));
     }
     // Global variables computation
-    // Set to 122
-    AppStart_OQXVTRTLJNGB = 122;
-    // From 137 to 334
-    AppStart_BCUSHWQBQIYD -= 54; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 2; 
-    // From 242 to 510
-    AppStart_KHUCBBCKRRYI -= 115; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2; 
-    // From 201 to 126
-    AppStart_BEPGINIPINAM += 177; AppStart_BEPGINIPINAM /= 3; 
-    // From 580 to 137
-    AppStart_QURYUQYAXZDW += 242; AppStart_QURYUQYAXZDW /= 6; 
-    // From 551 to 100
-    AppStart_YJBSGWVGKBWU += 149; AppStart_YJBSGWVGKBWU /= 7; 
-    // Set to 147
-    AppStart_OKHTNGGFLAEW = 147;
-    // From 133 to 352
-    AppStart_NZRTFEYXLZGX -= 45; AppStart_NZRTFEYXLZGX *= 4; 
-    AppStart_CFRelease_01AA0250(AppStart_str1);
+    // From 272 to 409
+    AppStart_MSPDDDBHHLST -= 136; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1; 
+    // From 472 to 95
+    AppStart_TAYOLYAFCQUR += 98; AppStart_TAYOLYAFCQUR /= 6; 
+    // From 7 to 477
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 70; AppStart_IZAWNPEWLRYK += 57; 
+    // From 188 to 490
+    AppStart_RERUSLUPGJGO -= 66; AppStart_RERUSLUPGJGO *= 4; AppStart_RERUSLUPGJGO += 2; 
+    // From 219 to 367
+    AppStart_KQRYOKKSXJZQ -= 97; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 1; 
+    // From 490 to 284
+    AppStart_AFVGOIDOAPEE += 362; AppStart_AFVGOIDOAPEE /= 3; 
+    // From 272 to 592
+    AppStart_SWFDLSOJVACE -= 124; AppStart_SWFDLSOJVACE *= 4; 
+    // From 47 to 472
+    AppStart_BNTZVUIXDFAJ -= 8; AppStart_BNTZVUIXDFAJ *= 12; AppStart_BNTZVUIXDFAJ += 4; 
+    AppStart_CFRelease_0170022F(AppStart_str1);
 }
 #else
 #define AppStart_CheckReceiptVersion080(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt version loosely"); \
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeBundleVersion; \
-    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction009CF((AppStart_Strings[524]), 100, 16); \
-    CFNumberRef AppStart_key = AppStart_OKHTNGGFLAEW_01AA014E(NULL, kCFNumberIntType, &AppStart_value); \
-    CFStringRef AppStart_str2 = (CFStringRef) AppStart_BCUSHWQBQIYD_016C0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_01AA0250(AppStart_key); \
-    if (AppStart_KHUCBBCKRRYI_003500F2(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
+    CFStringRef AppStart_str1 = AppStart_ObfuscationFunction00ACF((AppStart_Strings[157]), 79, 16); \
+    CFNumberRef AppStart_key = AppStart_AFVGOIDOAPEE_006701EA(NULL, kCFNumberIntType, &AppStart_value); \
+    CFStringRef AppStart_str2 = (CFStringRef) AppStart_TAYOLYAFCQUR_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_0170022F(AppStart_key); \
+    if (AppStart_SWFDLSOJVACE_01700110(AppStart_str1, AppStart_str2, 0) != kCFCompareEqualTo) { \
         __AppStart_RECEIPT_LOG("AppStart - Receipt version mismatch (expecting '%s' but actual value is '%s')", CFStringGetCStringPtr(AppStart_str1, CFStringGetSystemEncoding()), CFStringGetCStringPtr(AppStart_str2, CFStringGetSystemEncoding())); \
     } \
-    AppStart_OQXVTRTLJNGB = 122; \
-    AppStart_BCUSHWQBQIYD -= 54; AppStart_BCUSHWQBQIYD *= 4; AppStart_BCUSHWQBQIYD += 2;  \
-    AppStart_KHUCBBCKRRYI -= 115; AppStart_KHUCBBCKRRYI *= 4; AppStart_KHUCBBCKRRYI += 2;  \
-    AppStart_BEPGINIPINAM += 177; AppStart_BEPGINIPINAM /= 3;  \
-    AppStart_QURYUQYAXZDW += 242; AppStart_QURYUQYAXZDW /= 6;  \
-    AppStart_YJBSGWVGKBWU += 149; AppStart_YJBSGWVGKBWU /= 7;  \
-    AppStart_OKHTNGGFLAEW = 147; \
-    AppStart_NZRTFEYXLZGX -= 45; AppStart_NZRTFEYXLZGX *= 4;  \
-    AppStart_CFRelease_01AA0250(AppStart_str1); \
+    AppStart_MSPDDDBHHLST -= 136; AppStart_MSPDDDBHHLST *= 3; AppStart_MSPDDDBHHLST += 1;  \
+    AppStart_TAYOLYAFCQUR += 98; AppStart_TAYOLYAFCQUR /= 6;  \
+    AppStart_IZAWNPEWLRYK -= 1; AppStart_IZAWNPEWLRYK *= 70; AppStart_IZAWNPEWLRYK += 57;  \
+    AppStart_RERUSLUPGJGO -= 66; AppStart_RERUSLUPGJGO *= 4; AppStart_RERUSLUPGJGO += 2;  \
+    AppStart_KQRYOKKSXJZQ -= 97; AppStart_KQRYOKKSXJZQ *= 3; AppStart_KQRYOKKSXJZQ += 1;  \
+    AppStart_AFVGOIDOAPEE += 362; AppStart_AFVGOIDOAPEE /= 3;  \
+    AppStart_SWFDLSOJVACE -= 124; AppStart_SWFDLSOJVACE *= 4;  \
+    AppStart_BNTZVUIXDFAJ -= 8; AppStart_BNTZVUIXDFAJ *= 12; AppStart_BNTZVUIXDFAJ += 4;  \
+    AppStart_CFRelease_0170022F(AppStart_str1); \
 }
 #endif
 #endif
@@ -4575,174 +4578,170 @@ inline static void AppStart_CheckReceiptVersion080(AppStart_CheckingContext *App
 
 // CodeBlock CheckReceiptHash
 #ifdef DEBUG
-inline static void AppStart_CheckReceiptHash085(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckReceiptHash08E(AppStart_CheckingContext *AppStart_ctx) {
     CFDataRef AppStart_data1, AppStart_data2, AppStart_data3;
     CFMutableDataRef AppStart_data4;
     unsigned char AppStart_digest[608];
-    volatile int AppStart_counter = 5; AppStart_counter -= 2; AppStart_counter *= 6; AppStart_counter += 2; 
+    volatile int AppStart_counter = 10; AppStart_counter -= 5; AppStart_counter *= 4; 
     AppStart_ReceiptAttributeType AppStart_value;
     CFNumberRef AppStart_key;
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt hash");
     AppStart_value = AppStart_StoreReceiptAttributeTypeOpaqueValue;
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value);
-    AppStart_data1 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_016C0098(AppStart_key);
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value);
+    AppStart_data1 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_00670043(AppStart_key);
     AppStart_value = AppStart_StoreReceiptAttributeTypeBundleIdData;
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value);
-    AppStart_data2 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_016C0098(AppStart_key);
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value);
+    AppStart_data2 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_00670043(AppStart_key);
     AppStart_value = AppStart_StoreReceiptAttributeTypeHash;
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value);
-    AppStart_data3 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_016C0098(AppStart_key);
-    AppStart_data4 = AppStart_KHUCBBCKRRYI_016C01FE(NULL, 0);
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093((CFDataRef) AppStart_ctx->guid_data), AppStart_CFDataGetLength_0035003D((CFDataRef) AppStart_ctx->guid_data));
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093(AppStart_data1), AppStart_CFDataGetLength_0035003D(AppStart_data1));
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093(AppStart_data2), AppStart_CFDataGetLength_0035003D(AppStart_data2));
-    AppStart_CC_SHA1_00690235(AppStart_OKHTNGGFLAEW_016C0093(AppStart_data4), (CC_LONG) AppStart_CFDataGetLength_0035003D(AppStart_data4), AppStart_digest);
-    AppStart_OpenSSL_add_all_digests_0256005C();
-    EVP_MD_CTX AppStart_hashctx2;
-    AppStart_EVP_MD_CTX_init_02560149(&AppStart_hashctx2);
-    const EVP_MD *AppStart_digester = EVP_sha1();
-    AppStart_EVP_DigestInit_00E0012E(&AppStart_hashctx2, AppStart_digester);
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093((CFDataRef) AppStart_ctx->guid_data), (size_t) AppStart_CFDataGetLength_0035003D((CFDataRef) AppStart_ctx->guid_data));
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093(AppStart_data1), (size_t) AppStart_CFDataGetLength_0035003D(AppStart_data1));
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093(AppStart_data2), (size_t) AppStart_CFDataGetLength_0035003D(AppStart_data2));
-    AppStart_EVP_DigestFinal_025600D7(&AppStart_hashctx2, AppStart_digest, NULL);
-    CFDataRef AppStart_data5 = AppStart_YJBSGWVGKBWU_00350064(NULL, (const UInt8 *) AppStart_digest, AppStart_counter);
-    if (!AppStart_OQXVTRTLJNGB_01AA007A(AppStart_data3, AppStart_data5)) {
-        volatile int AppStart_code = 125; AppStart_code -= 68; AppStart_code *= 3; AppStart_code += 2; 
-        __AppStart_RECEIPT_LOG("AppStart - Receipt hash is invalid");
-        AppStart_CFRelease_016C0098(AppStart_data5);
-        __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_006900FE(AppStart_code);
-        // Dead code
-        AppStart_CFRelease_016C0098(AppStart_data1);
-        AppStart_CFRelease_016C0098(AppStart_data2);
-        AppStart_CFRelease_016C0098(AppStart_data4);
-        AppStart_CFRelease_016C0098(AppStart_data5);
-        goto AppStart_CheckReceiptHash085_AppStart_bail;
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value);
+    AppStart_data3 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_00670043(AppStart_key);
+    AppStart_data4 = AppStart_AFVGOIDOAPEE_0173011C(NULL, 0);
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250((CFDataRef) AppStart_ctx->guid_data), AppStart_MSPDDDBHHLST_01730199((CFDataRef) AppStart_ctx->guid_data));
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250(AppStart_data1), AppStart_MSPDDDBHHLST_01730199(AppStart_data1));
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250(AppStart_data2), AppStart_MSPDDDBHHLST_01730199(AppStart_data2));
+    AppStart_SHA1_01FA0232(AppStart_SWFDLSOJVACE_01700250(AppStart_data4), (CC_LONG) AppStart_MSPDDDBHHLST_01730199(AppStart_data4), AppStart_digest);
+    SHA_CTX AppStart_hashctx2;
+    AppStart_SHA1_Init_0255020B(&AppStart_hashctx2);
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250((CFDataRef) AppStart_ctx->guid_data), (size_t) AppStart_MSPDDDBHHLST_01730199((CFDataRef) AppStart_ctx->guid_data));
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250(AppStart_data1), (size_t) AppStart_MSPDDDBHHLST_01730199(AppStart_data1));
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250(AppStart_data2), (size_t) AppStart_MSPDDDBHHLST_01730199(AppStart_data2));
+    AppStart_SHA1_Final_0255000E(AppStart_digest, &AppStart_hashctx2);
+    volatile int AppStart_code = 116; AppStart_code -= 59; AppStart_code *= 3; AppStart_code += 2; 
+    const unsigned char *AppStart_ptr1 = AppStart_digest;
+    const unsigned char *AppStart_ptr2 = AppStart_SWFDLSOJVACE_01700250(AppStart_data3);
+    while(--AppStart_counter >= 0) {
+        if ((*AppStart_ptr1++) != (*AppStart_ptr2++)) {
+            __AppStart_RECEIPT_LOG("AppStart - Receipt hash is invalid");
+            AppStart_CFRelease_00670043(AppStart_data4);
+            __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
+            AppStart_exit_01B601AA(AppStart_code);
+            // Dead code
+            AppStart_CFRelease_00670043(AppStart_data1);
+            AppStart_CFRelease_00670043(AppStart_data2);
+            AppStart_CFRelease_00670043(AppStart_data4);
+            goto AppStart_CheckReceiptHash08E_AppStart_bail;
+        }
     }
-    AppStart_CFRelease_016C0098(AppStart_data5);
     // Global variables computation
-    // From 334 to 535
-    AppStart_BCUSHWQBQIYD -= 156; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1; 
-    // From 126 to 460
-    AppStart_BEPGINIPINAM -= 34; AppStart_BEPGINIPINAM *= 5; 
-    // Set to 334
-    AppStart_QURYUQYAXZDW = 334;
-    // From 147 to 400
-    AppStart_OKHTNGGFLAEW -= 47; AppStart_OKHTNGGFLAEW *= 4; 
-    // From 352 to 88
-    AppStart_NZRTFEYXLZGX += 176; AppStart_NZRTFEYXLZGX /= 6; 
-AppStart_CheckReceiptHash085_AppStart_bail:
-    AppStart_CFRelease_016C0098(AppStart_data4);
+    // From 477 to 490
+    AppStart_IZAWNPEWLRYK -= 314; AppStart_IZAWNPEWLRYK *= 3; AppStart_IZAWNPEWLRYK += 1; 
+    // From 490 to 307
+    AppStart_RERUSLUPGJGO += 431; AppStart_RERUSLUPGJGO /= 3; 
+    // From 367 to 173
+    AppStart_KQRYOKKSXJZQ += 325; AppStart_KQRYOKKSXJZQ /= 4; 
+    // From 284 to 530
+    AppStart_AFVGOIDOAPEE -= 108; AppStart_AFVGOIDOAPEE *= 3; AppStart_AFVGOIDOAPEE += 2; 
+    // From 472 to 472
+    AppStart_BNTZVUIXDFAJ /= 1; 
+AppStart_CheckReceiptHash08E_AppStart_bail:
+    AppStart_CFRelease_00670043(AppStart_data4);
 }
 #else
-#define AppStart_CheckReceiptHash085(AppStart_ctx) { \
+#define AppStart_CheckReceiptHash08E(AppStart_ctx) { \
     CFDataRef AppStart_data1, AppStart_data2, AppStart_data3; \
     CFMutableDataRef AppStart_data4; \
     unsigned char AppStart_digest[608]; \
-    volatile int AppStart_counter = 5; AppStart_counter -= 2; AppStart_counter *= 6; AppStart_counter += 2;  \
+    volatile int AppStart_counter = 10; AppStart_counter -= 5; AppStart_counter *= 4;  \
     AppStart_ReceiptAttributeType AppStart_value; \
     CFNumberRef AppStart_key; \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt hash"); \
     AppStart_value = AppStart_StoreReceiptAttributeTypeOpaqueValue; \
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value); \
-    AppStart_data1 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_016C0098(AppStart_key); \
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value); \
+    AppStart_data1 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_00670043(AppStart_key); \
     AppStart_value = AppStart_StoreReceiptAttributeTypeBundleIdData; \
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value); \
-    AppStart_data2 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_016C0098(AppStart_key); \
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value); \
+    AppStart_data2 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_00670043(AppStart_key); \
     AppStart_value = AppStart_StoreReceiptAttributeTypeHash; \
-    AppStart_key = AppStart_BCUSHWQBQIYD_016C014E(NULL, kCFNumberIntType, &AppStart_value); \
-    AppStart_data3 = (CFDataRef) AppStart_QURYUQYAXZDW_01AA0089((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_016C0098(AppStart_key); \
-    AppStart_data4 = AppStart_KHUCBBCKRRYI_016C01FE(NULL, 0); \
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093((CFDataRef) AppStart_ctx->guid_data), AppStart_CFDataGetLength_0035003D((CFDataRef) AppStart_ctx->guid_data)); \
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093(AppStart_data1), AppStart_CFDataGetLength_0035003D(AppStart_data1)); \
-    AppStart_CFDataAppendBytes_016C01EF(AppStart_data4, AppStart_OKHTNGGFLAEW_016C0093(AppStart_data2), AppStart_CFDataGetLength_0035003D(AppStart_data2)); \
-    AppStart_CC_SHA1_00690235(AppStart_OKHTNGGFLAEW_016C0093(AppStart_data4), (CC_LONG) AppStart_CFDataGetLength_0035003D(AppStart_data4), AppStart_digest); \
-    AppStart_OpenSSL_add_all_digests_0256005C(); \
-    EVP_MD_CTX AppStart_hashctx2; \
-    AppStart_EVP_MD_CTX_init_02560149(&AppStart_hashctx2); \
-    const EVP_MD *AppStart_digester = EVP_sha1(); \
-    AppStart_EVP_DigestInit_00E0012E(&AppStart_hashctx2, AppStart_digester); \
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093((CFDataRef) AppStart_ctx->guid_data), (size_t) AppStart_CFDataGetLength_0035003D((CFDataRef) AppStart_ctx->guid_data)); \
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093(AppStart_data1), (size_t) AppStart_CFDataGetLength_0035003D(AppStart_data1)); \
-    AppStart_EVP_DigestUpdate_00E0015B(&AppStart_hashctx2, (const void *) AppStart_OKHTNGGFLAEW_016C0093(AppStart_data2), (size_t) AppStart_CFDataGetLength_0035003D(AppStart_data2)); \
-    AppStart_EVP_DigestFinal_025600D7(&AppStart_hashctx2, AppStart_digest, NULL); \
-    CFDataRef AppStart_data5 = AppStart_YJBSGWVGKBWU_00350064(NULL, (const UInt8 *) AppStart_digest, AppStart_counter); \
-    if (!AppStart_OQXVTRTLJNGB_01AA007A(AppStart_data3, AppStart_data5)) { \
-        volatile int AppStart_code = 125; AppStart_code -= 68; AppStart_code *= 3; AppStart_code += 2;  \
-        __AppStart_RECEIPT_LOG("AppStart - Receipt hash is invalid"); \
-        AppStart_CFRelease_016C0098(AppStart_data5); \
-        __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_006900FE(AppStart_code); \
-        AppStart_CFRelease_016C0098(AppStart_data1); \
-        AppStart_CFRelease_016C0098(AppStart_data2); \
-        AppStart_CFRelease_016C0098(AppStart_data4); \
-        AppStart_CFRelease_016C0098(AppStart_data5); \
-        goto AppStart_CheckReceiptHash085_AppStart_bail; \
+    AppStart_key = AppStart_RERUSLUPGJGO_017001EA(NULL, kCFNumberIntType, &AppStart_value); \
+    AppStart_data3 = (CFDataRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_00670043(AppStart_key); \
+    AppStart_data4 = AppStart_AFVGOIDOAPEE_0173011C(NULL, 0); \
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250((CFDataRef) AppStart_ctx->guid_data), AppStart_MSPDDDBHHLST_01730199((CFDataRef) AppStart_ctx->guid_data)); \
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250(AppStart_data1), AppStart_MSPDDDBHHLST_01730199(AppStart_data1)); \
+    AppStart_IZAWNPEWLRYK_017301DD(AppStart_data4, AppStart_SWFDLSOJVACE_01700250(AppStart_data2), AppStart_MSPDDDBHHLST_01730199(AppStart_data2)); \
+    AppStart_SHA1_01FA0232(AppStart_SWFDLSOJVACE_01700250(AppStart_data4), (CC_LONG) AppStart_MSPDDDBHHLST_01730199(AppStart_data4), AppStart_digest); \
+    SHA_CTX AppStart_hashctx2; \
+    AppStart_SHA1_Init_0255020B(&AppStart_hashctx2); \
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250((CFDataRef) AppStart_ctx->guid_data), (size_t) AppStart_MSPDDDBHHLST_01730199((CFDataRef) AppStart_ctx->guid_data)); \
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250(AppStart_data1), (size_t) AppStart_MSPDDDBHHLST_01730199(AppStart_data1)); \
+    AppStart_SHA1_Update_01FA01F2(&AppStart_hashctx2, (const void *) AppStart_SWFDLSOJVACE_01700250(AppStart_data2), (size_t) AppStart_MSPDDDBHHLST_01730199(AppStart_data2)); \
+    AppStart_SHA1_Final_0255000E(AppStart_digest, &AppStart_hashctx2); \
+    volatile int AppStart_code = 116; AppStart_code -= 59; AppStart_code *= 3; AppStart_code += 2;  \
+    const unsigned char *AppStart_ptr1 = AppStart_digest; \
+    const unsigned char *AppStart_ptr2 = AppStart_SWFDLSOJVACE_01700250(AppStart_data3); \
+    while(--AppStart_counter >= 0) { \
+        if ((*AppStart_ptr1++) != (*AppStart_ptr2++)) { \
+            __AppStart_RECEIPT_LOG("AppStart - Receipt hash is invalid"); \
+            AppStart_CFRelease_00670043(AppStart_data4); \
+            __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
+            AppStart_exit_01B601AA(AppStart_code); \
+            AppStart_CFRelease_00670043(AppStart_data1); \
+            AppStart_CFRelease_00670043(AppStart_data2); \
+            AppStart_CFRelease_00670043(AppStart_data4); \
+            goto AppStart_CheckReceiptHash08E_AppStart_bail; \
+        } \
     } \
-    AppStart_CFRelease_016C0098(AppStart_data5); \
-    AppStart_BCUSHWQBQIYD -= 156; AppStart_BCUSHWQBQIYD *= 3; AppStart_BCUSHWQBQIYD += 1;  \
-    AppStart_BEPGINIPINAM -= 34; AppStart_BEPGINIPINAM *= 5;  \
-    AppStart_QURYUQYAXZDW = 334; \
-    AppStart_OKHTNGGFLAEW -= 47; AppStart_OKHTNGGFLAEW *= 4;  \
-    AppStart_NZRTFEYXLZGX += 176; AppStart_NZRTFEYXLZGX /= 6;  \
-AppStart_CheckReceiptHash085_AppStart_bail: \
-    AppStart_CFRelease_016C0098(AppStart_data4); \
+    AppStart_IZAWNPEWLRYK -= 314; AppStart_IZAWNPEWLRYK *= 3; AppStart_IZAWNPEWLRYK += 1;  \
+    AppStart_RERUSLUPGJGO += 431; AppStart_RERUSLUPGJGO /= 3;  \
+    AppStart_KQRYOKKSXJZQ += 325; AppStart_KQRYOKKSXJZQ /= 4;  \
+    AppStart_AFVGOIDOAPEE -= 108; AppStart_AFVGOIDOAPEE *= 3; AppStart_AFVGOIDOAPEE += 2;  \
+    AppStart_BNTZVUIXDFAJ /= 1;  \
+AppStart_CheckReceiptHash08E_AppStart_bail: \
+    AppStart_CFRelease_00670043(AppStart_data4); \
 }
 #endif
 
 
 // CodeBlock CheckReceiptExpirationDate
 #ifdef DEBUG
-inline static void AppStart_CheckReceiptExpirationDate0A6(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CheckReceiptExpirationDate0A7(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt expiration date");
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeExpirationDate;
-    CFDateRef AppStart_date1 = AppStart_NZRTFEYXLZGX_016C0058(NULL, AppStart_OKHTNGGFLAEW_00350190());
-    volatile int AppStart_code = 88; AppStart_code -= 31; AppStart_code *= 3; AppStart_code += 2; 
-    CFNumberRef AppStart_key = AppStart_QURYUQYAXZDW_01AA014E(NULL, kCFNumberIntType, &AppStart_value);
-    CFDateRef AppStart_date2 = (CFDateRef) AppStart_BCUSHWQBQIYD_00350217((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
-    AppStart_CFRelease_016C0250(AppStart_key);
-    if (AppStart_date2 && AppStart_BEPGINIPINAM_016C01CC(AppStart_date1, AppStart_date2, 0) == kCFCompareGreaterThan) {
+    volatile int AppStart_code = 119; AppStart_code -= 62; AppStart_code *= 3; AppStart_code += 2; 
+    CFDateRef AppStart_date1 = AppStart_KQRYOKKSXJZQ_006700AD(NULL, AppStart_AFVGOIDOAPEE_00670212());
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_006701EA(NULL, kCFNumberIntType, &AppStart_value);
+    CFDateRef AppStart_date2 = (CFDateRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key);
+    AppStart_CFRelease_0173022F(AppStart_key);
+    if (AppStart_date2 && AppStart_RERUSLUPGJGO_01730133(AppStart_date1, AppStart_date2, 0) == kCFCompareGreaterThan) {
         __AppStart_RECEIPT_LOG("AppStart - Receipt has expired");
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173...");
-        AppStart_exit_00690078(AppStart_code);
+        AppStart_exit_01B601AA(AppStart_code);
         // Dead code
-        AppStart_CFRelease_016C0250(AppStart_key);
-        AppStart_CFRelease_016C0250(AppStart_date1);
-        AppStart_CFRelease_016C0250(AppStart_key);
-        AppStart_CFRelease_016C0250(AppStart_date1);
+        AppStart_CFRelease_0173022F(AppStart_key);
+        AppStart_CFRelease_0173022F(AppStart_date1);
+        AppStart_CFRelease_0173022F(AppStart_key);
+        AppStart_CFRelease_0173022F(AppStart_date1);
     }
     // Global variables computation
-    // From 510 to 370
-    AppStart_KHUCBBCKRRYI += 230; AppStart_KHUCBBCKRRYI /= 2; 
-    AppStart_CFRelease_016C0250(AppStart_date1);
+    // From 307 to 210
+    AppStart_RERUSLUPGJGO += 113; AppStart_RERUSLUPGJGO /= 2; 
+    AppStart_CFRelease_0173022F(AppStart_date1);
 }
 #else
-#define AppStart_CheckReceiptExpirationDate0A6(AppStart_ctx) { \
+#define AppStart_CheckReceiptExpirationDate0A7(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Checking receipt expiration date"); \
     AppStart_ReceiptAttributeType AppStart_value = AppStart_StoreReceiptAttributeTypeExpirationDate; \
-    CFDateRef AppStart_date1 = AppStart_NZRTFEYXLZGX_016C0058(NULL, AppStart_OKHTNGGFLAEW_00350190()); \
-    volatile int AppStart_code = 88; AppStart_code -= 31; AppStart_code *= 3; AppStart_code += 2;  \
-    CFNumberRef AppStart_key = AppStart_QURYUQYAXZDW_01AA014E(NULL, kCFNumberIntType, &AppStart_value); \
-    CFDateRef AppStart_date2 = (CFDateRef) AppStart_BCUSHWQBQIYD_00350217((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
-    AppStart_CFRelease_016C0250(AppStart_key); \
-    if (AppStart_date2 && AppStart_BEPGINIPINAM_016C01CC(AppStart_date1, AppStart_date2, 0) == kCFCompareGreaterThan) { \
+    volatile int AppStart_code = 119; AppStart_code -= 62; AppStart_code *= 3; AppStart_code += 2;  \
+    CFDateRef AppStart_date1 = AppStart_KQRYOKKSXJZQ_006700AD(NULL, AppStart_AFVGOIDOAPEE_00670212()); \
+    CFNumberRef AppStart_key = AppStart_IZAWNPEWLRYK_006701EA(NULL, kCFNumberIntType, &AppStart_value); \
+    CFDateRef AppStart_date2 = (CFDateRef) AppStart_BNTZVUIXDFAJ_006701D8((CFDictionaryRef) AppStart_ctx->receipt_dict, AppStart_key); \
+    AppStart_CFRelease_0173022F(AppStart_key); \
+    if (AppStart_date2 && AppStart_RERUSLUPGJGO_01730133(AppStart_date1, AppStart_date2, 0) == kCFCompareGreaterThan) { \
         __AppStart_RECEIPT_LOG("AppStart - Receipt has expired"); \
         __AppStart_RECEIPT_LOG("AppStart - Exiting with code 173..."); \
-        AppStart_exit_00690078(AppStart_code); \
-        AppStart_CFRelease_016C0250(AppStart_key); \
-        AppStart_CFRelease_016C0250(AppStart_date1); \
-        AppStart_CFRelease_016C0250(AppStart_key); \
-        AppStart_CFRelease_016C0250(AppStart_date1); \
+        AppStart_exit_01B601AA(AppStart_code); \
+        AppStart_CFRelease_0173022F(AppStart_key); \
+        AppStart_CFRelease_0173022F(AppStart_date1); \
+        AppStart_CFRelease_0173022F(AppStart_key); \
+        AppStart_CFRelease_0173022F(AppStart_date1); \
     } \
-    AppStart_KHUCBBCKRRYI += 230; AppStart_KHUCBBCKRRYI /= 2;  \
-    AppStart_CFRelease_016C0250(AppStart_date1); \
+    AppStart_RERUSLUPGJGO += 113; AppStart_RERUSLUPGJGO /= 2;  \
+    AppStart_CFRelease_0173022F(AppStart_date1); \
 }
 #endif
 
@@ -4751,42 +4750,60 @@ inline static void AppStart_CheckReceiptExpirationDate0A6(AppStart_CheckingConte
 #ifdef RUNNER
     #define RUNNER_SIGNATURE int(*_RUNNER_)(int argc, const char *argv[])
     typedef RUNNER_SIGNATURE;
-    static uintptr_t RUNNER_ = ((uintptr_t)RUNNER - 370);
+    static uintptr_t RUNNER_ = ((uintptr_t)RUNNER - 210);
 #endif
 
 inline static void AppStart_AppRunner0A8(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Running applicaition");
 #ifdef RUNNER
-    ((_RUNNER_)(RUNNER_ + (uintptr_t)AppStart_KHUCBBCKRRYI))((int) AppStart_ctx->argc, AppStart_ctx->argv);
+    ((_RUNNER_)(RUNNER_ + (uintptr_t)AppStart_RERUSLUPGJGO))((int) AppStart_ctx->argc, AppStart_ctx->argv);
 #else
-    AppStart_KHUCBBCKRRYI_01E30172((int) AppStart_ctx->argc, AppStart_ctx->argv);
+    AppStart_RERUSLUPGJGO_01F900D2((int) AppStart_ctx->argc, AppStart_ctx->argv);
 #endif
 }
 
 
 // CodeBlock CleanUp
 #ifdef DEBUG
-inline static void AppStart_CleanUp0AD(AppStart_CheckingContext *AppStart_ctx) {
+inline static void AppStart_CleanUp0AC(AppStart_CheckingContext *AppStart_ctx) {
     __AppStart_RECEIPT_LOG("AppStart - Cleaning up");
-    int AppStart_idx;
     CFTypeRef AppStart_references[4] = { AppStart_ctx->receipt_data, AppStart_ctx->guid_data, AppStart_ctx->receipt_dict, AppStart_ctx->ca_data };
-    for(AppStart_idx = 0; AppStart_idx < 4; AppStart_idx++) {
-        if (AppStart_references[AppStart_idx]) {
-            AppStart_CFRelease_01AA0252(AppStart_references[AppStart_idx]);
-            AppStart_references[AppStart_idx] = NULL;
-        }
+    if (AppStart_references[0]) {
+        AppStart_CFRelease_0170022F(AppStart_references[0]);
+        AppStart_references[0] = NULL;
+    }
+    if (AppStart_references[1]) {
+        AppStart_CFRelease_0170022F(AppStart_references[1]);
+        AppStart_references[1] = NULL;
+    }
+    if (AppStart_references[2]) {
+        AppStart_CFRelease_0170022F(AppStart_references[2]);
+        AppStart_references[2] = NULL;
+    }
+    if (AppStart_references[3]) {
+        AppStart_CFRelease_0170022F(AppStart_references[3]);
+        AppStart_references[3] = NULL;
     }
 }
 #else
-#define AppStart_CleanUp0AD(AppStart_ctx) { \
+#define AppStart_CleanUp0AC(AppStart_ctx) { \
     __AppStart_RECEIPT_LOG("AppStart - Cleaning up"); \
-    int AppStart_idx; \
     CFTypeRef AppStart_references[4] = { AppStart_ctx->receipt_data, AppStart_ctx->guid_data, AppStart_ctx->receipt_dict, AppStart_ctx->ca_data }; \
-    for(AppStart_idx = 0; AppStart_idx < 4; AppStart_idx++) { \
-        if (AppStart_references[AppStart_idx]) { \
-            AppStart_CFRelease_01AA0252(AppStart_references[AppStart_idx]); \
-            AppStart_references[AppStart_idx] = NULL; \
-        } \
+    if (AppStart_references[0]) { \
+        AppStart_CFRelease_0170022F(AppStart_references[0]); \
+        AppStart_references[0] = NULL; \
+    } \
+    if (AppStart_references[1]) { \
+        AppStart_CFRelease_0170022F(AppStart_references[1]); \
+        AppStart_references[1] = NULL; \
+    } \
+    if (AppStart_references[2]) { \
+        AppStart_CFRelease_0170022F(AppStart_references[2]); \
+        AppStart_references[2] = NULL; \
+    } \
+    if (AppStart_references[3]) { \
+        AppStart_CFRelease_0170022F(AppStart_references[3]); \
+        AppStart_references[3] = NULL; \
     } \
 }
 #endif
@@ -4801,56 +4818,25 @@ _Pragma("clang diagnostic push")
 _Pragma("clang diagnostic ignored \"-Wused-but-marked-unused\"")
     __AppStart_RECEIPT_LOG("AppStart - Entry point");
     // Create contexts
-    AppStart_CheckingContext AppStart_ctx1 = { NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
+    AppStart_CheckingContext AppStart_ctx1 = { NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL };
     // Arguments for running the application
     AppStart_ctx1.argc = _argc;
     AppStart_ctx1.argv = (const char **) _argv;
-    // Jump to first step
-    goto AppStart_AppStart_label00;
-AppStart_AppStart_label03:
-    AppStart_GetRootCA04F((&AppStart_ctx1));
-    goto AppStart_AppStart_label04;
-AppStart_AppStart_label06:
-    AppStart_GetReceiptInformation062((&AppStart_ctx1));
-    goto AppStart_AppStart_label07;
-AppStart_AppStart_label0D:
-    AppStart_CleanUp0AD((&AppStart_ctx1));
-    goto AppStart_AppStart_label0E;
-AppStart_AppStart_label07:
-    AppStart_CheckReceiptSignature07B((&AppStart_ctx1));
-    goto AppStart_AppStart_label08;
-AppStart_AppStart_label00:
+    // Call each step
     AppStart_GetMainBundle016((&AppStart_ctx1));
-    goto AppStart_AppStart_label01;
-AppStart_AppStart_label04:
-    AppStart_CheckBundleIdentifier05C((&AppStart_ctx1));
-    goto AppStart_AppStart_label05;
-AppStart_AppStart_label05:
-    AppStart_CheckBundleVersion05F((&AppStart_ctx1));
-    goto AppStart_AppStart_label06;
-AppStart_AppStart_label02:
-    AppStart_GetGUID04B((&AppStart_ctx1));
-    goto AppStart_AppStart_label03;
-AppStart_AppStart_label0C:
-    AppStart_AppRunner0A8((&AppStart_ctx1));
-    goto AppStart_AppStart_label0D;
-AppStart_AppStart_label08:
-    AppStart_CheckReceiptIdentifier07E((&AppStart_ctx1));
-    goto AppStart_AppStart_label09;
-AppStart_AppStart_label09:
+    AppStart_LoadReceipt031((&AppStart_ctx1));
+    AppStart_GetGUID04A((&AppStart_ctx1));
+    AppStart_GetRootCA050((&AppStart_ctx1));
+    AppStart_CheckBundleIdentifier05B((&AppStart_ctx1));
+    AppStart_CheckBundleVersion05E((&AppStart_ctx1));
+    AppStart_GetReceiptInformation064((&AppStart_ctx1));
+    AppStart_CheckReceiptSignature073((&AppStart_ctx1));
+    AppStart_CheckReceiptIdentifier07F((&AppStart_ctx1));
     AppStart_CheckReceiptVersion080((&AppStart_ctx1));
-    goto AppStart_AppStart_label0A;
-AppStart_AppStart_label01:
-    AppStart_LoadReceipt023((&AppStart_ctx1));
-    goto AppStart_AppStart_label02;
-AppStart_AppStart_label0A:
-    AppStart_CheckReceiptHash085((&AppStart_ctx1));
-    goto AppStart_AppStart_label0B;
-AppStart_AppStart_label0B:
-    AppStart_CheckReceiptExpirationDate0A6((&AppStart_ctx1));
-    goto AppStart_AppStart_label0C;
-AppStart_AppStart_label0E:
-    while(false);
+    AppStart_CheckReceiptHash08E((&AppStart_ctx1));
+    AppStart_CheckReceiptExpirationDate0A7((&AppStart_ctx1));
+    AppStart_AppRunner0A8((&AppStart_ctx1));
+    AppStart_CleanUp0AC((&AppStart_ctx1));
     return 0;
 _Pragma("clang diagnostic pop")
 }
@@ -4859,54 +4845,23 @@ _Pragma("clang diagnostic pop")
 _Pragma("clang diagnostic push") \
 _Pragma("clang diagnostic ignored \"-Wused-but-marked-unused\"") \
     __AppStart_RECEIPT_LOG("AppStart - Entry point"); \
-    AppStart_CheckingContext AppStart_ctx1 = { NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL }; \
+    AppStart_CheckingContext AppStart_ctx1 = { NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL }; \
     AppStart_ctx1.argc = _argc; \
     AppStart_ctx1.argv = (const char **) _argv; \
-    goto AppStart_AppStart_label00; \
-AppStart_AppStart_label03: \
-    AppStart_GetRootCA04F((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label04; \
-AppStart_AppStart_label06: \
-    AppStart_GetReceiptInformation062((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label07; \
-AppStart_AppStart_label0D: \
-    AppStart_CleanUp0AD((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label0E; \
-AppStart_AppStart_label07: \
-    AppStart_CheckReceiptSignature07B((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label08; \
-AppStart_AppStart_label00: \
     AppStart_GetMainBundle016((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label01; \
-AppStart_AppStart_label04: \
-    AppStart_CheckBundleIdentifier05C((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label05; \
-AppStart_AppStart_label05: \
-    AppStart_CheckBundleVersion05F((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label06; \
-AppStart_AppStart_label02: \
-    AppStart_GetGUID04B((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label03; \
-AppStart_AppStart_label0C: \
-    AppStart_AppRunner0A8((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label0D; \
-AppStart_AppStart_label08: \
-    AppStart_CheckReceiptIdentifier07E((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label09; \
-AppStart_AppStart_label09: \
+    AppStart_LoadReceipt031((&AppStart_ctx1)); \
+    AppStart_GetGUID04A((&AppStart_ctx1)); \
+    AppStart_GetRootCA050((&AppStart_ctx1)); \
+    AppStart_CheckBundleIdentifier05B((&AppStart_ctx1)); \
+    AppStart_CheckBundleVersion05E((&AppStart_ctx1)); \
+    AppStart_GetReceiptInformation064((&AppStart_ctx1)); \
+    AppStart_CheckReceiptSignature073((&AppStart_ctx1)); \
+    AppStart_CheckReceiptIdentifier07F((&AppStart_ctx1)); \
     AppStart_CheckReceiptVersion080((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label0A; \
-AppStart_AppStart_label01: \
-    AppStart_LoadReceipt023((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label02; \
-AppStart_AppStart_label0A: \
-    AppStart_CheckReceiptHash085((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label0B; \
-AppStart_AppStart_label0B: \
-    AppStart_CheckReceiptExpirationDate0A6((&AppStart_ctx1)); \
-    goto AppStart_AppStart_label0C; \
-AppStart_AppStart_label0E: \
-    while(false); \
+    AppStart_CheckReceiptHash08E((&AppStart_ctx1)); \
+    AppStart_CheckReceiptExpirationDate0A7((&AppStart_ctx1)); \
+    AppStart_AppRunner0A8((&AppStart_ctx1)); \
+    AppStart_CleanUp0AC((&AppStart_ctx1)); \
     0; \
 _Pragma("clang diagnostic pop") \
 })

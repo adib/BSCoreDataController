@@ -13,6 +13,8 @@
 #import "BSSpeechLog.h"
 
 #import "BSDisplayTextField.h"
+#import "BSTimerControlTouchBarController.h"
+
 #import "BSSpeechTimerWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 #import "BSSpeechTimerLogic.h"
@@ -73,6 +75,10 @@
     return label;
 }
 
+-(BSTimerControlTouchBarController*) newTouchBarController {
+    DDLogDebug(@"Subclasses need to override this method.");
+    return nil;
+}
 
 -(void) blinkFromTimer:(NSTimer*) timer
 {
@@ -231,6 +237,15 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
+#pragma mark NSResponder
+
+-(NSTouchBar *)makeTouchBar {
+    if (!NSClassFromString(@"NSTouchBar")) {
+        return nil;
+    }
+    return [self.touchBarController makeTouchBar];
+}
+
 #pragma mark NSWindowController
 
 - (id)initWithWindow:(NSWindow *)window
@@ -335,5 +350,20 @@
     }
     return _currentTimeView;
 }
+
+
+@synthesize touchBarController = _touchBarController;
+
+-(BSTimerControlTouchBarController *)touchBarController {
+    if(!_touchBarController) {
+        _touchBarController = [self newTouchBarController];
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+        if (timerLogic) {
+            _touchBarController.speechTimerLogic = timerLogic;
+        }
+    }
+    return _touchBarController;
+}
+
 
 @end

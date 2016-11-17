@@ -103,3 +103,6 @@ extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 //extern NSString* const BSSpeechTimerLogicProgressValueKey;
 
 
+#if !TARGET_OS_IPHONE
+void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButtonState state);
+#endif

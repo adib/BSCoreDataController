@@ -309,6 +309,8 @@
 		C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2C179C1C55006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
+		C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
+		C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
 		C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */; };
 		C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
 		C0B903CF1773349C002694E4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CE1773349C002694E4 /* Foundation.framework */; };
@@ -755,6 +757,8 @@
 		C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CoreDataAdditions.m; sourceTree = "<group>"; };
 		C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreDataAdditions.h; sourceTree = "<group>"; };
 		C0A89C29179C1C0D006EC71F /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AddressBook.framework; sourceTree = DEVELOPER_DIR; };
+		C0AC6D761DDBD21E008EDF6E /* BSTimerControlTouchBarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimerControlTouchBarController.h; sourceTree = "<group>"; };
+		C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimerControlTouchBarController.m; sourceTree = "<group>"; };
 		C0AEEF3617DB664B00A9FB31 /* BSLookupTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLookupTextField.h; sourceTree = "<group>"; };
 		C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLookupTextField.m; sourceTree = "<group>"; };
 		C0B903C91773349C002694E4 /* SpeechTimerHD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerHD.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1265,6 +1269,15 @@
 			path = CommonResources;
 			sourceTree = "<group>";
 		};
+		C0AC6D751DDBD19F008EDF6E /* TouchBarControllers */ = {
+			isa = PBXGroup;
+			children = (
+				C0AC6D761DDBD21E008EDF6E /* BSTimerControlTouchBarController.h */,
+				C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */,
+			);
+			path = TouchBarControllers;
+			sourceTree = "<group>";
+		};
 		C0B903BE1773347F002694E4 = {
 			isa = PBXGroup;
 			children = (
@@ -1386,6 +1399,7 @@
 		C0B903F2177335D6002694E4 /* OSX */ = {
 			isa = PBXGroup;
 			children = (
+				C0AC6D751DDBD19F008EDF6E /* TouchBarControllers */,
 				C0D36A831893876E00DB4BD6 /* SpeechTimerBeta.entitlements */,
 				C0FE9C7417880A1600834A15 /* SpeechTimerMac.entitlements */,
 				C06F7CCA186ABF4D0027E9BB /* Receigen */,
@@ -2565,6 +2579,7 @@
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
+				C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,
 				C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */,
@@ -2689,6 +2704,7 @@
 				C0DA7D82188D34A200D6FE40 /* BSSpeechTimerWindowControllerOSX.m in Sources */,
 				C0DA7D83188D34A200D6FE40 /* BSSpeechTimerModel.m in Sources */,
 				C0DA7D84188D34A200D6FE40 /* BSSpeechHistoryLogic.m in Sources */,
+				C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */,
 				C0A894D2188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

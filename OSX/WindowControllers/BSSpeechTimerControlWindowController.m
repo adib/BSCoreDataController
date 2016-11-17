@@ -24,6 +24,7 @@
 #import "BSDisplayTextField.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSTimeIntervalView.h"
+#import "BSTimerControlTouchBarController.h"
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 #import "BSTimeIntervalFormatter.h"
@@ -287,39 +288,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) button:(NSButton*) button setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
 {
-    // TODO: set the button images/glyph icons.
-    NSString* imageName = nil;
-    switch (state) {
-        case BSSpeechTimerControlButtonStateStart:
-            [button setTitle:NSLocalizedString(@"Start",@"Button Label")];
-            imageName = @"BSPlayButtonTemplate.pdf";
-            break;
-        case BSSpeechTimerControlButtonStateStop:
-            [button setTitle:NSLocalizedString(@"Stop",@"Button Label")];
-            imageName = @"BSStopButtonTemplate";
-            break;
-        case BSSpeechTimerControlButtonStatePause:
-            [button setTitle:NSLocalizedString(@"Pause",@"Button Label")];
-            imageName = @"BSPauseButtonTemplate.pdf";
-            break;
-        case BSSpeechTimerControlButtonStateResume:
-            [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
-            imageName = @"BSResumeButtonTemplate.pdf";
-            break;
-        case BSSpeechTimerControlButtonStateReset:
-            [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];
-            imageName = @"BSResetButtonTemplate.pdf";
-            break;
-        default:
-            [button setTitle:@""];
-            break;
-    }
-    if (imageName) {
-        [button setImage:[NSImage imageNamed:imageName]];
-        [button setImagePosition:NSImageLeft];
-    } else {
-        [button setImage:nil];
-    }
+    BSTimerControlButtonUpdateState(button,state);
 }
 
 
@@ -357,6 +326,13 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     //btn.buttonType = NSMomentaryChangeButton;
     btn.bezelStyle = NSTexturedRoundedBezelStyle;
     return btn;
+}
+
+-(BSTimerControlTouchBarController *)newTouchBarController
+{
+    BSTimerControlTouchBarController* ctrl = [BSTimerControlTouchBarController new];
+    ctrl.touchBarMode = BSTimerControlTouchBarModeMiniControls;
+    return ctrl;
 }
 
 #pragma mark Notification Handlers

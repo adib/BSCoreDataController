@@ -843,8 +843,44 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 @end
 
+#if !TARGET_OS_IPHONE
 
-
+void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButtonState state)
+{
+    NSString* imageName = nil;
+    switch (state) {
+        case BSSpeechTimerControlButtonStateStart:
+            [button setTitle:NSLocalizedString(@"Start",@"Button Label")];
+            imageName = @"BSPlayButtonTemplate.pdf";
+            break;
+        case BSSpeechTimerControlButtonStateStop:
+            [button setTitle:NSLocalizedString(@"Stop",@"Button Label")];
+            imageName = @"BSStopButtonTemplate";
+            break;
+        case BSSpeechTimerControlButtonStatePause:
+            [button setTitle:NSLocalizedString(@"Pause",@"Button Label")];
+            imageName = @"BSPauseButtonTemplate.pdf";
+            break;
+        case BSSpeechTimerControlButtonStateResume:
+            [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
+            imageName = @"BSResumeButtonTemplate.pdf";
+            break;
+        case BSSpeechTimerControlButtonStateReset:
+            [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];
+            imageName = @"BSResetButtonTemplate.pdf";
+            break;
+        default:
+            [button setTitle:@""];
+            break;
+    }
+    if (imageName) {
+        [button setImage:[NSImage imageNamed:imageName]];
+        [button setImagePosition:NSImageLeft];
+    } else {
+        [button setImage:nil];
+    }
+}
+#endif
 
 
 NSString* const BSSpeechTimerLogicUpdateTimerDisplayNotification = @"BSSpeechTimerLogicUpdateTimerDisplayNotification";

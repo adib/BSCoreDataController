@@ -8,6 +8,7 @@
 
 @class BSTimeIntervalView;
 @class BSSpeechTimerLogic;
+@class BSTimerControlTouchBarController;
 
 #import "BSSpeechTimerWindowControllerOSX.h"
 
@@ -34,5 +35,9 @@
 -(void) updateButtonTexts:(NSNotification*) notification;
 
 +(NSDictionary*) labelBindingOptions;
+
+-(BSTimerControlTouchBarController*) newTouchBarController;
+
+@property (nonatomic,strong,readonly) BSTimerControlTouchBarController*  touchBarController;
 
 @end

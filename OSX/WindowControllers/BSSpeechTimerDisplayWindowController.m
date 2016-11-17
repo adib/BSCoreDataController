@@ -15,6 +15,8 @@
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"
 
+#import "BSTimerControlTouchBarController.h"
+
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerDisplayWindow.h"
@@ -64,6 +66,13 @@
         timerDisplayFrame = screenFrame;
     }
     return timerDisplayFrame;
+}
+
+-(BSTimerControlTouchBarController *)newTouchBarController
+{
+    BSTimerControlTouchBarController* ctrl = [BSTimerControlTouchBarController new];
+    ctrl.touchBarMode = BSTimerControlTouchBarModeBigDisplay;
+    return ctrl;
 }
 
 #pragma mark Notification Handlers

@@ -130,6 +130,8 @@
 		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
+		C05C8B2E1DDDD91C0072A434 /* BSTimerControlsButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C05C8B271DDDD8FC0072A434 /* BSTimerControlsButtonTemplate.pdf */; };
+		C05C8B2F1DDDD91D0072A434 /* BSTimerControlsButtonTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = C05C8B271DDDD8FC0072A434 /* BSTimerControlsButtonTemplate.pdf */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
@@ -670,6 +672,7 @@
 		C05843E617BBC5B400931FA1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = en.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
 		C05AEDC818968F9F00C0745A /* BSWebTracker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSWebTracker.h; path = WebTracker/BSWebTracker.h; sourceTree = "<group>"; };
 		C05AEDC918968F9F00C0745A /* BSWebTracker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSWebTracker.m; path = WebTracker/BSWebTracker.m; sourceTree = "<group>"; };
+		C05C8B271DDDD8FC0072A434 /* BSTimerControlsButtonTemplate.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = BSTimerControlsButtonTemplate.pdf; sourceTree = "<group>"; };
 		C06330FA18B4E7A6006ABF50 /* ILTranslucentView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ILTranslucentView.h; path = Source/ILTranslucentView.h; sourceTree = "<group>"; };
 		C06330FB18B4E7A6006ABF50 /* ILTranslucentView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ILTranslucentView.m; path = Source/ILTranslucentView.m; sourceTree = "<group>"; };
 		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
@@ -1055,6 +1058,7 @@
 		C022088E181272C800D2DEA4 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				C05C8B271DDDD8FC0072A434 /* BSTimerControlsButtonTemplate.pdf */,
 				C0A696561A124C1500752A5D /* BSSignalButtonTemplate.pdf */,
 				C0334D6918853D09006F2C0A /* MacImages.xcassets */,
 				C0F3620F1850DD6900AAF19F /* BSPauseButtonTemplate.pdf */,
@@ -2069,6 +2073,7 @@
 				C0B90403177335D6002694E4 /* MainMenu.xib in Resources */,
 				C00FDDC018E7C61C00B1CBCA /* timelight_red.aiff in Resources */,
 				C026974A17C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */,
+				C05C8B2E1DDDD91C0072A434 /* BSTimerControlsButtonTemplate.pdf in Resources */,
 				C026974F17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2109,6 +2114,7 @@
 				C0DA7D9F188D34A200D6FE40 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0DA7DA0188D34A200D6FE40 /* mark-yellow.wav in Resources */,
 				C0DA7DA1188D34A200D6FE40 /* BSEmailTemplate.pdf in Resources */,
+				C05C8B2F1DDDD91D0072A434 /* BSTimerControlsButtonTemplate.pdf in Resources */,
 				C00FDDBD18E7C61C00B1CBCA /* timelight_green.aiff in Resources */,
 				C0DA7DA2188D34A200D6FE40 /* Credits.rtf in Resources */,
 				C0DA7DA3188D34A200D6FE40 /* mark-green.wav in Resources */,

@@ -1,0 +1,65 @@
+{
+  "DVTSourceControlWorkspaceBlueprintPrimaryRemoteRepositoryKey" : "339143859FCB874EBA19F35F97FA8FA800A902BC",
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyRepositoryLocationsKey" : {
+
+  },
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyStatesKey" : {
+    "339143859FCB874EBA19F35F97FA8FA800A902BC" : 9223372036854775807,
+    "5B757E00651FE707C8559532B78D579137E54A43" : 9223372036854775807,
+    "EAE3E62F29FFB11C39602F0551980E472F2AA7E8" : 9223372036854775807,
+    "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5" : 9223372036854775807,
+    "DCAE9184BF756B50980503E25EC4CCC51AEBB0E6" : 9223372036854775807,
+    "16B6D1CBD71D181E8A3465EE8ABF10C8DE791B71" : 9223372036854775807,
+    "D03BCC4E30CC196DB40660E780CBBC10358228DF" : 9223372036854775807
+  },
+  "DVTSourceControlWorkspaceBlueprintIdentifierKey" : "019F7FE7-4488-4FF3-B9B3-F201DB61F0D1",
+  "DVTSourceControlWorkspaceBlueprintWorkingCopyPathsKey" : {
+    "339143859FCB874EBA19F35F97FA8FA800A902BC" : "SpeechTimer2\/",
+    "5B757E00651FE707C8559532B78D579137E54A43" : "SpeechTimer2\/Externals\/MGTemplateEngine\/",
+    "EAE3E62F29FFB11C39602F0551980E472F2AA7E8" : "SpeechTimer2\/Externals\/ILTranslucentView\/",
+    "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5" : "SpeechTimer2\/Externals\/BSCoreDataController\/",
+    "DCAE9184BF756B50980503E25EC4CCC51AEBB0E6" : "SpeechTimer2\/Externals\/KSExtensibleManagedObject\/",
+    "16B6D1CBD71D181E8A3465EE8ABF10C8DE791B71" : "SpeechTimer2\/Externals\/BSManagedDocument\/",
+    "D03BCC4E30CC196DB40660E780CBBC10358228DF" : "SpeechTimer2\/Externals\/WebTracker\/"
+  },
+  "DVTSourceControlWorkspaceBlueprintNameKey" : "SpeechTimer2",
+  "DVTSourceControlWorkspaceBlueprintVersion" : 204,
+  "DVTSourceControlWorkspaceBlueprintRelativePathToProjectKey" : "SpeechTimer2.xcodeproj",
+  "DVTSourceControlWorkspaceBlueprintRemoteRepositoriesKey" : [
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/adib\/BSManagedDocument",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "16B6D1CBD71D181E8A3465EE8ABF10C8DE791B71"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "ssh:\/\/alexandria.yishun.cutecoder.org\/shares\/githome\/SpeechTimer2.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "339143859FCB874EBA19F35F97FA8FA800A902BC"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/adib\/MGTemplateEngine.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "5B757E00651FE707C8559532B78D579137E54A43"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "ssh:\/\/alexandria.yishun.cutecoder.org\/shares\/githome\/BSCoreDataController.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "alexandria.local:\/shares\/githome\/WebTracker.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "D03BCC4E30CC196DB40660E780CBBC10358228DF"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/adib\/KSExtensibleManagedObject",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "DCAE9184BF756B50980503E25EC4CCC51AEBB0E6"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "https:\/\/github.com\/adib\/ILTranslucentView.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "EAE3E62F29FFB11C39602F0551980E472F2AA7E8"
+    }
+  ]
+}

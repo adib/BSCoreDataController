@@ -78,7 +78,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         [defaultItems addObject:NSTouchBarItemIdentifierOtherItemsProxy];
     }
     [defaultItems addObject:BSTouchBarItemTimerControlFlag];
-
+    
     touchBar.defaultItemIdentifiers = defaultItems;
     touchBar.principalItemIdentifier = BSTouchBarItemTimerDisplay;
     touchBar.delegate = self;
@@ -183,7 +183,12 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         
         NSButton* btn = (NSButton*) barItem.view;
         btn.image = [NSImage imageNamed:@"BSSignalButtonTemplate"];
-        btn.imagePosition = NSImageOnly;
+        if (touchBarMode == BSTimerControlTouchBarModeBigDisplay) {
+            btn.imagePosition = NSImageOnly;
+        } else {
+            btn.title = NSLocalizedString(@"Signal", @"Flag button");;
+            btn.imagePosition = NSImageLeading;
+        }
         [btn bind:@"enabled" toObject:self withKeyPath:@"speechTimerLogic.speechTimerControlWindow.visible" options:@{NSAllowsNullArgumentBindingOption: @YES}];
 
         self.flagBarItem = barItem;
@@ -237,7 +242,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         barItem.visibilityPriority = NSTouchBarItemPriorityLow;
         NSButton* btn = (NSButton*) barItem.view;
         // TODO: make another image for timer controls
-        btn.image = [NSImage imageNamed:@"BSSignalButtonTemplate"];
+        btn.image = [NSImage imageNamed:@"BSTimerControlsButtonTemplate"];
         if (touchBarMode == BSTimerControlTouchBarModeBigDisplay) {
             btn.imagePosition = NSImageOnly;
         } else {

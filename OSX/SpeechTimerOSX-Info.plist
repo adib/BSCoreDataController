@@ -42,5 +42,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Lookup orator names in your Contact List</string>
 </dict>
 </plist>

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="11542" systemVersion="16B2657" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaDFRPlugin" version="7104"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="11542"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+        <capability name="the Touch Bar" message="Use a version of macOS with Touch Bar support." minToolsVersion="8.1" minSystemVersion="10.12.1" requiredIntegratedClassName="NSTouchBar"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechConfigWindowControllerOSX">
@@ -322,6 +324,56 @@
                     <constraint firstItem="Mkl-RW-uQi" firstAttribute="top" secondItem="2" secondAttribute="top" id="kSY-6u-wPO"/>
                     <constraint firstAttribute="bottom" secondItem="Mkl-RW-uQi" secondAttribute="bottom" id="rLn-n9-XYf"/>
                 </constraints>
+                <touchBar key="touchBar" id="IeG-zF-aAr">
+                    <touchBarItems>
+                        <touchBarItem id="eLg-tK-rXC">
+                            <viewController key="viewController" id="sOL-Ne-Rpj">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="LQc-H2-ywG">
+                                    <rect key="frame" x="0.0" y="0.0" width="162" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Add Speech Type" bezelStyle="rounded" image="BSAddTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="yAp-9n-Fkg">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="addSpeechType:" target="-2" id="7Hs-f1-ED3"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                            <size key="designTimeSize" width="162" height="30"/>
+                        </touchBarItem>
+                        <touchBarItem id="xTN-Ko-nCo">
+                            <viewController key="viewController" id="lal-Cy-VBm">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="mrw-ah-efU">
+                                    <rect key="frame" x="0.0" y="0.0" width="216" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Edit Selected Speech Type" bezelStyle="rounded" image="BSEditTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wPQ-Zk-B17">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="editSelectedSpeechType:" target="-2" id="jXq-IN-mDP"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                            <size key="designTimeSize" width="216" height="30"/>
+                        </touchBarItem>
+                        <touchBarItem id="bq6-Fu-YGD">
+                            <viewController key="viewController" id="tLj-07-MNj">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="fcQ-qB-1Wd">
+                                    <rect key="frame" x="0.0" y="0.0" width="234" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Remove Selected Speech Type" bezelStyle="rounded" image="BSRemoveTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="IjM-yY-R4E">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="removeSelectedSpeechType:" target="-2" id="68g-r1-bXA"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                            <size key="designTimeSize" width="234" height="30"/>
+                        </touchBarItem>
+                        <touchBarItemOtherItemsProxy identifier="NSTouchBarItemIdentifierOtherItemsProxy" id="Har-k0-vpK"/>
+                    </touchBarItems>
+                </touchBar>
             </view>
             <toolbar key="toolbar" implicitIdentifier="AB57275F-815A-43F3-9D45-3AA905D4657C" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="tQb-nf-ite" customClass="BSToolbar">
                 <allowedToolbarItems>

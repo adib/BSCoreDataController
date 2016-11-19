@@ -482,13 +482,19 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 break;
             case SKPaymentTransactionStateFailed: {
                 productID = transaction.payment.productIdentifier;
+                DDLogWarn(@"Transaction Failed – product ID: %@",productID);
                 if (productID) {
-                    DDLogDebug(@"Failed: %@",productID);
                     NSError* error = transaction.error;
                     completionStatus[productID] = error ? error : @NO;
                     [queue finishTransaction:transaction];
                 }
             }
+                break;
+            case SKPaymentTransactionStatePurchasing:
+                DDLogDebug(@"Purchasing...");
+                break;
+            case SKPaymentTransactionStateDeferred:
+                DDLogDebug(@"Deferred...");
                 break;
         }
     }

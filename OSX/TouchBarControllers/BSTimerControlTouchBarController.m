@@ -145,8 +145,14 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     if(textColor && backgroundColor) {
         timeIntervalView.textColor = textColor;
         timeIntervalView.layer.backgroundColor =  [backgroundColor CGColor];
-        [timeIntervalView setNeedsDisplay:YES];
     }
+}
+
+
+-(void) setNeedsUpdateButtonTexts {
+    const SEL updateSel = @selector(updateButtonTexts:);
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:updateSel object:nil];
+    [self performSelectorOnMainThread:updateSel withObject:nil waitUntilDone:NO];
 }
 
 #pragma mark Factory Methods
@@ -203,6 +209,15 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         }
         BSTimerControlTouchBarController __weak* weakSelf = self;
         const NSTimeInterval animationDuration = [params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue];
+        if (currentTimeMark == BSSpeechTimeMarkBlink) {
+            NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+            const NSTimeInterval tolerance = MIN(animationDuration,[params[@"timerIndicatorRefreshInterval"] doubleValue])/2;
+            [blinkTimer setTolerance:tolerance];
+            
+            [self.blinkTimer invalidate];
+            self.blinkTimer = blinkTimer;
+        }
+
         [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
             BSTimerControlTouchBarController* strongSelf = weakSelf;
             if (!strongSelf) {
@@ -212,13 +227,6 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
             context.duration = animationDuration;
             
             [strongSelf updateDisplayWithTimeMark:currentTimeMark];
-            if (currentTimeMark == BSSpeechTimeMarkBlink) {
-                NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:strongSelf selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
-                [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]];
-                
-                [strongSelf.blinkTimer invalidate];
-                strongSelf.blinkTimer = blinkTimer;
-            }
         } completionHandler: nil];
     }
 }
@@ -355,6 +363,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         
         NSGroupTouchBarItem* groupItem = [NSGroupTouchBarItem groupItemWithIdentifier:identifier items:@[startBarItem,stopBarItem]];
         groupItem.visibilityPriority = NSTouchBarItemPriorityHigh;
+        [self setNeedsUpdateButtonTexts];
         return groupItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlFlag]) {
         NSCustomTouchBarItem* barItem = newActionButtonItem(BSTouchBarItemTimerControlFlag);
@@ -406,12 +415,14 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         speechTypeTextField.font = [NSFont boldSystemFontOfSize:0];
 
         self.speechTypeItem = barItem;
+        [self setNeedsUpdateButtonTexts];
         return barItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlOratorName]) {
         NSCustomTouchBarItem* barItem = newLabelItem(BSTouchBarItemTimerControlOratorName);
         barItem.visibilityPriority = NSTouchBarItemPriorityLow;
 
         self.oratorNameItem = barItem;
+        [self setNeedsUpdateButtonTexts];
         return barItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlShowControlWindow]) {
         NSCustomTouchBarItem* barItem = newActionButtonItem(BSTouchBarItemTimerControlShowControlWindow);

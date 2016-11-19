@@ -240,10 +240,32 @@
 }
 
 
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+#if !TARGET_OS_IPHONE
 -(BOOL)isFlipped
 {
     return YES;
+}
+
+@synthesize backgroundColor = _backgroundColor;
+
+-(void) setBackgroundColor:(NSColor*) bgColor
+{
+    if (_backgroundColor != bgColor) {
+        _backgroundColor = bgColor;
+        _measuredAttributes = nil;
+        [self setNeedsDisplay:YES];
+    }
+}
+
+@synthesize textColor = _textColor;
+
+-(void) setTextColor:(NSColor*) txColor
+{
+    if (_textColor != txColor) {
+        _textColor = txColor;
+        _measuredAttributes = nil;
+        [self setNeedsDisplay:YES];
+    }
 }
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
 

@@ -43,6 +43,9 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
 @property (nonatomic,weak) NSCustomTouchBarItem* speechTypeItem;
 @property (nonatomic,weak) NSCustomTouchBarItem* oratorNameItem;
 
+@property (nonatomic) BOOL blinkActive;
+@property (nonatomic,weak) NSTimer* blinkTimer;
+
 @end
 
 @interface NSObject (TimerControls)
@@ -65,6 +68,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
 }
 
 -(void)dealloc {
+    [self.blinkTimer invalidate];
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
@@ -119,8 +123,12 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     if (notification && notification.object != timerLogic) {
         return;
     }
-    
-    
+    NSCustomTouchBarItem* timerDisplayItem = self.timerDisplayItem;
+    if (timerDisplayItem) {
+        BSTimeIntervalView* timeIntervalView = (BSTimeIntervalView*) timerDisplayItem.view;
+        timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
+        timeIntervalView.displayedTime = timerLogic.displayedTime;
+    }
 }
 
 
@@ -130,7 +138,60 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     if (notification && notification.object != timerLogic) {
         return;
     }
+    NSDictionary* userInfo = notification.userInfo;
+    const BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+    const BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
+    NSCustomTouchBarItem* timerDisplayItem = self.timerDisplayItem;
+    if (timerDisplayItem) {
+        BSTimeIntervalView* timeIntervalView = (BSTimeIntervalView*) timerDisplayItem.view;
+        
+        switch (lastTimeMark) {
+            case BSSpeechTimeMarkBlink:
+                [self.blinkTimer invalidate];
+                self.blinkTimer = nil;
+                break;
+            default:
+                break;
+        }
+        
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                timeIntervalView.textColor = params[@"timerIndicatorGreenBackgroundColor"] ;
+                timeIntervalView.backgroundColor = params[@"timerIndicatorDarkGreenBackgroundColor"] ;
+                break;
+            case BSSpeechTimeMarkYellow:
+                timeIntervalView.textColor = params[@"timerIndicatorYellowBackgroundColor"];
+                timeIntervalView.backgroundColor = params[@"timerIndicatorDarkYellowBackgroundColor"] ;
+                break;
+            case BSSpeechTimeMarkRed:
+                timeIntervalView.textColor = params[@"timerIndicatorRedBackgroundColor"];
+                timeIntervalView.backgroundColor = params[@"timerIndicatorDarkRedBackgroundColor"] ;
+                break;
+            case BSSpeechTimeMarkBlink: {
+                NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+                
+                if ([blinkTimer respondsToSelector:@selector(setTolerance:)]) {
+                    [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]];
+                }
+                [self.blinkTimer invalidate];
+                self.blinkTimer = blinkTimer;
+            }   break;
+            case BSSpeechTimeMarkNone:
+                timeIntervalView.textColor = [NSColor secondaryLabelColor];
+                timeIntervalView.backgroundColor = [NSColor clearColor];
+                break;
+            case BSSpeechTimeMarkStarted:
+                timeIntervalView.textColor = [NSColor labelColor];
+                timeIntervalView.backgroundColor = [NSColor clearColor];
+                break;
+            default:
+                break;
+        }
+    }
+
 }
 
 
@@ -140,6 +201,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     if (!timerLogic || (notification && notification.object != timerLogic) ) {
         return;
     }
+    
     
     NSCustomTouchBarItem* startButtonItem = self.startButtonItem;
     if (startButtonItem) {
@@ -172,6 +234,49 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     BSSpeechTimerDataController* ctrl = notification.object;
     self.speechTimerLogic = ctrl.speechTimerLogic;
     [self reloadData];
+}
+
+#pragma mark Timer Handler
+
+-(void) blinkFromTimer:(NSTimer*) timer
+{
+    NSCustomTouchBarItem* timerDisplayItem = self.timerDisplayItem;
+    if (!timerDisplayItem) {
+        return;
+    }
+
+    BSTimeIntervalView* timeIntervalView = (BSTimeIntervalView*) timerDisplayItem.view;
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    BSTimerControlTouchBarController __weak* weakSelf = self;
+    
+    [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+        BSTimerControlTouchBarController* strongSelf = weakSelf;
+        if (!strongSelf) {
+            return;
+        }
+        context.allowsImplicitAnimation = YES;
+        context.duration = [params[@"timeIndicatorBlinkInterval"] doubleValue] / 2;
+
+        NSColor* textColor = params[@"timerIndicatorRedTextColor"];
+        NSColor* backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+        timeIntervalView.textColor = textColor;
+        
+        if (strongSelf.blinkActive) {
+            // invert color
+            timeIntervalView.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+        } else {
+            timeIntervalView.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+        }
+        
+    } completionHandler:^{
+        BSTimerControlTouchBarController* strongSelf = weakSelf;
+        if (!strongSelf) {
+            return;
+        }
+
+        strongSelf.blinkActive = !strongSelf.blinkActive;
+    }];
+
 }
 
 #pragma mark NSTouchBarDelegate
@@ -250,9 +355,12 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         timeDisplay.translatesAutoresizingMaskIntoConstraints = NO;
         timeDisplay.displayedTime = 120;
         
-        timeDisplay.textColor = params[@"timerIndicatorGreenTextColor"];
-        
-        timeDisplay.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"] ;
+//        timeDisplay.textColor = params[@"timerIndicatorGreenTextColor"];
+//        timeDisplay.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"] ;
+        timeDisplay.textColor = [NSColor secondaryLabelColor];
+        timeDisplay.backgroundColor = [NSColor clearColor];
+
+//        timeDisplay.textColor = [NSColor labelColor];
 
         CALayer* timeDisplayLayer = timeDisplay.layer;
         timeDisplayLayer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];

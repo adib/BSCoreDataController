@@ -851,7 +851,7 @@ void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButton
     switch (state) {
         case BSSpeechTimerControlButtonStateStart:
             [button setTitle:NSLocalizedString(@"Start",@"Button Label")];
-            imageName = @"BSPlayButtonTemplate.pdf";
+            imageName = @"BSPlayButtonTemplate";
             break;
         case BSSpeechTimerControlButtonStateStop:
             [button setTitle:NSLocalizedString(@"Stop",@"Button Label")];
@@ -859,15 +859,15 @@ void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButton
             break;
         case BSSpeechTimerControlButtonStatePause:
             [button setTitle:NSLocalizedString(@"Pause",@"Button Label")];
-            imageName = @"BSPauseButtonTemplate.pdf";
+            imageName = @"BSPauseButtonTemplate";
             break;
         case BSSpeechTimerControlButtonStateResume:
             [button setTitle:NSLocalizedString(@"Resume",@"Button Label")];
-            imageName = @"BSResumeButtonTemplate.pdf";
+            imageName = @"BSResumeButtonTemplate";
             break;
         case BSSpeechTimerControlButtonStateReset:
             [button setTitle:NSLocalizedString(@"Reset",@"Button Label")];
-            imageName = @"BSResetButtonTemplate.pdf";
+            imageName = @"BSResetButtonTemplate";
             break;
         default:
             [button setTitle:@""];

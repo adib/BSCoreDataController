@@ -688,7 +688,11 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         _flagButton.target = nil; // first responder
         _flagButton.action = @selector(flagButtonPressed:);
         [_flagButton setImage:[NSImage imageNamed:@"BSSignalButtonTemplate"]];
-        [_flagButton setImagePosition:NSImageLeft];
+        if (NSAppKitVersionNumber >= NSAppKitVersionNumber10_12) {
+            [_flagButton setImagePosition:NSImageLeading];
+        } else {
+            [_flagButton setImagePosition:NSImageLeft];
+        }
         [_flagButton bind:@"enabled" toObject:self withKeyPath:@"speechTimerLogic.speechTimerControlWindow.visible" options:@{NSAllowsNullArgumentBindingOption: @YES}];
     }
     return _flagButton;

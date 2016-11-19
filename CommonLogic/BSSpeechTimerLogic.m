@@ -875,7 +875,11 @@ void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButton
     }
     if (imageName) {
         [button setImage:[NSImage imageNamed:imageName]];
-        [button setImagePosition:NSImageLeft];
+        if (NSAppKitVersionNumber >= NSAppKitVersionNumber10_12) {
+            [button setImagePosition:NSImageLeading];
+        } else {
+            [button setImagePosition:NSImageLeft];
+        }
     } else {
         [button setImage:nil];
     }

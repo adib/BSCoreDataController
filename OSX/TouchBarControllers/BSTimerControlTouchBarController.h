@@ -28,6 +28,11 @@ typedef enum {
 
 @property (nonatomic) BSTimerControlTouchBarMode touchBarMode;
 
+@property (nonatomic,weak) id timerControlTarget;
+
+
 @end
+
+
 
 NS_ASSUME_NONNULL_END

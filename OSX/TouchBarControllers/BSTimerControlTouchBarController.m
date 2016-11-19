@@ -5,7 +5,12 @@
 //  Created by Sasmito Adibowo on 16/11/16.
 //  Copyright © 2016 Basil Salad Software. All rights reserved.
 //
+#import "FoundationAdditionsMacros.h"
+
 #import "SpeechTimerConstants.h"
+
+#import "BSSpeechLog.h"
+
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSTimeIntervalView.h"
@@ -40,6 +45,9 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
 
 @end
 
+@interface NSObject (TimerControls)
+-(void) showTimerControlsWindow:(id) sender;
+@end
 
 @implementation BSTimerControlTouchBarController
 
@@ -51,6 +59,7 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
         [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
         [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
     }
     return self;
 }
@@ -127,8 +136,36 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
-    // no-op
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    if (!timerLogic || (notification && notification.object != timerLogic) ) {
+        return;
+    }
+    
+    NSCustomTouchBarItem* startButtonItem = self.startButtonItem;
+    if (startButtonItem) {
+        NSButton* btn = (NSButton*) startButtonItem.view;
+          BSTimerControlButtonUpdateState(btn,timerLogic.greenButtonState);
+    }
+    NSCustomTouchBarItem* stopButtonItem = self.stopButtonItem;
+    if (stopButtonItem) {
+        NSButton* btn = (NSButton*) stopButtonItem.view;
+        BSTimerControlButtonUpdateState(btn,timerLogic.redButtonState);
+    }
+    
+    NSCustomTouchBarItem* speechTypeItem = self.speechTypeItem;
+    if(speechTypeItem) {
+        BSSpeechLog* speechLog = timerLogic.speechLog;
+        NSTextField* speechTypeLabel = (NSTextField*) speechTypeItem.view;
+        speechTypeLabel.stringValue = BSNotNilString(speechLog.speechTypeName);
+    }
+    NSCustomTouchBarItem* oratorNameItem = self.oratorNameItem;
+    if(oratorNameItem) {
+        BSSpeechLog* speechLog = timerLogic.speechLog;
+        NSTextField* oratorNameLabel = (NSTextField*) oratorNameItem.view;
+        oratorNameLabel.stringValue = BSNotNilString(speechLog.oratorName);
+    }
 }
+
 
 -(void) dataAvailable:(NSNotification*) notification
 {
@@ -162,17 +199,27 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     const BSTimerControlTouchBarMode touchBarMode = self.touchBarMode;
 
     if([identifier isEqualToString:BSTouchBarItemTimerControlGroup]) {
+        id timerControlTarget = self.timerControlTarget;
         
         NSCustomTouchBarItem* startBarItem = newActionButtonItem(BSTouchBarItemTimerControlStart);
         NSCustomTouchBarItem* stopBarItem = newActionButtonItem(BSTouchBarItemTimerControlStop);
 
         self.startButtonItem = startBarItem;
         self.stopButtonItem = stopBarItem;
-
+        
+        NSButton* startButton = (NSButton*) startBarItem.view;
+        NSButton* stopButton = (NSButton*) stopBarItem.view;
+        
         if (timerLogic) {
-            BSTimerControlButtonUpdateState((NSButton*)startBarItem.view,timerLogic.greenButtonState);
-            BSTimerControlButtonUpdateState((NSButton*)stopBarItem.view,timerLogic.redButtonState);
+            BSTimerControlButtonUpdateState(startButton,timerLogic.greenButtonState);
+            BSTimerControlButtonUpdateState(stopButton,timerLogic.redButtonState);
         }
+
+        startButton.target = timerControlTarget;
+        stopButton.target = timerControlTarget;
+        
+        startButton.action = @selector(greenButtonPressed:);
+        stopButton.action = @selector(redButtonPressed:);
         
         NSGroupTouchBarItem* groupItem = [NSGroupTouchBarItem groupItemWithIdentifier:identifier items:@[startBarItem,stopBarItem]];
         groupItem.visibilityPriority = NSTouchBarItemPriorityHigh;
@@ -191,6 +238,8 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         }
         [btn bind:@"enabled" toObject:self withKeyPath:@"speechTimerLogic.speechTimerControlWindow.visible" options:@{NSAllowsNullArgumentBindingOption: @YES}];
 
+        btn.action = @selector(flagButtonPressed:);
+        
         self.flagBarItem = barItem;
         return barItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerDisplay]) {
@@ -220,28 +269,25 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
         barItem.view = timeDisplay;
         self.timerDisplayItem = barItem;
         return barItem;
-        // + (instancetype)wrappingLabelWithString:(NSString *)stringValue NS_SWIFT_NAME(init(wrappingLabelWithString:)) NS_AVAILABLE_MAC(10_12);
-
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlSpeechType]) {
         NSCustomTouchBarItem* barItem = newLabelItem(BSTouchBarItemTimerControlSpeechType);
         barItem.visibilityPriority = NSTouchBarItemPriorityNormal;
         NSTextField* speechTypeTextField = (NSTextField*) barItem.view;
-        speechTypeTextField.stringValue = @"Speech Type";
+        speechTypeTextField.font = [NSFont boldSystemFontOfSize:0];
+
         self.speechTypeItem = barItem;
         return barItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlOratorName]) {
         NSCustomTouchBarItem* barItem = newLabelItem(BSTouchBarItemTimerControlOratorName);
         barItem.visibilityPriority = NSTouchBarItemPriorityLow;
 
-        NSTextField* speechTypeTextField = (NSTextField*) barItem.view;
-        speechTypeTextField.stringValue = @"Orator Name";
-        self.speechTypeItem = barItem;
+        self.oratorNameItem = barItem;
         return barItem;
     } else if([identifier isEqualToString:BSTouchBarItemTimerControlShowControlWindow]) {
         NSCustomTouchBarItem* barItem = newActionButtonItem(BSTouchBarItemTimerControlShowControlWindow);
         barItem.visibilityPriority = NSTouchBarItemPriorityLow;
         NSButton* btn = (NSButton*) barItem.view;
-        // TODO: make another image for timer controls
+        btn.action = @selector(showTimerControlsWindow:);
         btn.image = [NSImage imageNamed:@"BSTimerControlsButtonTemplate"];
         if (touchBarMode == BSTimerControlTouchBarModeBigDisplay) {
             btn.imagePosition = NSImageOnly;

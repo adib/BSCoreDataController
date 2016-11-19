@@ -332,6 +332,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 {
     BSTimerControlTouchBarController* ctrl = [BSTimerControlTouchBarController new];
     ctrl.touchBarMode = BSTimerControlTouchBarModeMiniControls;
+    ctrl.timerControlTarget = self;
     return ctrl;
 }
 

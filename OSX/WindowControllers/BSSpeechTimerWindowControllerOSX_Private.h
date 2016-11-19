@@ -8,9 +8,9 @@
 
 @class BSTimeIntervalView;
 @class BSSpeechTimerLogic;
-@class BSTimerControlTouchBarController;
 
 #import "BSSpeechTimerWindowControllerOSX.h"
+#import "BSTimerControlTouchBarController.h"
 
 @interface BSSpeechTimerWindowControllerOSX ()
 

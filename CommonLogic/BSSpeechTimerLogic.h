@@ -68,6 +68,15 @@ typedef enum {
 
 @end
 
+#if !TARGET_OS_IPHONE
+@interface NSObject (SpeechTimerLogic)
+
+-(void) flagButtonPressed:(id) sender;
+-(void) greenButtonPressed:(id) sender;
+-(void) redButtonPressed:(id) sender;
+
+@end
+#endif
 
 // ---
 

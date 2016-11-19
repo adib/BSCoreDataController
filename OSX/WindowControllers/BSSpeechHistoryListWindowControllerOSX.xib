@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="11542" systemVersion="16B2657" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaDFRPlugin" version="7104"/>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="11542"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+        <capability name="the Touch Bar" message="Use a version of macOS with Touch Bar support." minToolsVersion="8.1" minSystemVersion="10.12.1" requiredIntegratedClassName="NSTouchBar"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechHistoryListWindowControllerOSX">
@@ -54,8 +56,8 @@
                                                     <rect key="frame" x="1" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1wz-jf-dhA">
-                                                            <rect key="frame" x="-3" y="0.0" width="96" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1wz-jf-dhA">
+                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Pxp-yZ-bdv">
                                                                 <dateFormatter key="formatter" dateStyle="short" timeStyle="short" doesRelativeDateFormatting="YES" id="1US-8p-kQe"/>
                                                                 <font key="font" metaFont="system"/>
@@ -101,8 +103,8 @@
                                                     <rect key="frame" x="94" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ke1-S0-FwE">
-                                                            <rect key="frame" x="0.0" y="0.0" width="90" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="ke1-S0-FwE">
+                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="YeF-pK-iSW">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -147,8 +149,8 @@
                                                     <rect key="frame" x="187" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wCh-c2-SlL">
-                                                            <rect key="frame" x="-3" y="0.0" width="96" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="wCh-c2-SlL">
+                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Yw7-dq-Mkc">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -189,8 +191,8 @@
                                                     <rect key="frame" x="280" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
-                                                            <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" title="Table View Cell" id="WL5-Nd-T21">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -235,8 +237,8 @@
                                                     <rect key="frame" x="327" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="P6L-qQ-Qcl">
-                                                            <rect key="frame" x="0.0" y="0.0" width="44" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="P6L-qQ-Qcl">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="vmj-oP-HPj">
                                                                 <customFormatter key="formatter" id="LfB-7h-2be" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -279,8 +281,8 @@
                                                     <rect key="frame" x="374" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aqw-Gh-XJk">
-                                                            <rect key="frame" x="0.0" y="0.0" width="44" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="aqw-Gh-XJk">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="CDe-hw-DEf">
                                                                 <customFormatter key="formatter" id="Lzf-ZR-GMW" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -323,8 +325,8 @@
                                                     <rect key="frame" x="421" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
-                                                            <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="qOC-vs-L6X">
                                                                 <customFormatter key="formatter" id="XKb-tW-oj9" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -367,8 +369,8 @@
                                                     <rect key="frame" x="468" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
-                                                            <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="Vp9-2J-b4o">
                                                                 <customFormatter key="formatter" id="l1G-2C-nSA" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -411,8 +413,8 @@
                                                     <rect key="frame" x="515" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
-                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
-                                                            <rect key="frame" x="-3" y="0.0" width="50" height="17"/>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="MFm-mp-p24">
                                                                 <customFormatter key="formatter" id="Dr1-oa-sv4" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -468,6 +470,54 @@
                     <constraint firstAttribute="bottom" secondItem="1q3-zh-cWD" secondAttribute="bottom" id="ZNY-z7-Mhh"/>
                     <constraint firstItem="1q3-zh-cWD" firstAttribute="top" secondItem="2" secondAttribute="top" id="fFo-Jh-wKE"/>
                 </constraints>
+                <touchBar key="touchBar" id="fWp-SY-ej3">
+                    <touchBarItems>
+                        <touchBarItem id="OfK-eG-6mV">
+                            <viewController key="viewController" id="iSE-Ff-fSU">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="oCk-kv-OMN">
+                                    <rect key="frame" x="0.0" y="0.0" width="180" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Mail Speech History" bezelStyle="rounded" image="BSEmailTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Kci-A3-sUr">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="mailSpeechHistory:" target="-1" id="NbN-XR-cmg"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                        </touchBarItem>
+                        <touchBarItem id="Tc2-AO-ZXb">
+                            <viewController key="viewController" id="hTC-ln-oYY">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="BZT-E6-f2o">
+                                    <rect key="frame" x="0.0" y="0.0" width="126" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Save As CSV" bezelStyle="rounded" image="BSExportCSVTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="F7g-UQ-Yqc">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="exportSpeechHistory:" target="-2" id="Iae-Sr-5BR"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                        </touchBarItem>
+                        <touchBarSpacerItem identifier="NSTouchBarItemIdentifierFlexibleSpace" id="mfn-Cq-oeT"/>
+                        <touchBarItemOtherItemsProxy identifier="NSTouchBarItemIdentifierOtherItemsProxy" id="bnJ-YV-DAz"/>
+                        <touchBarItem id="HkM-36-3jz">
+                            <viewController key="viewController" id="Ij0-1W-5kS">
+                                <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Txq-mq-EZk">
+                                    <rect key="frame" x="0.0" y="0.0" width="126" height="30"/>
+                                    <buttonCell key="cell" type="push" title="Clear History" bezelStyle="rounded" image="BSRemoveAllTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="5vR-9s-RDM">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="system"/>
+                                    </buttonCell>
+                                    <connections>
+                                        <action selector="removeAllHistoryItems:" target="-2" id="ed6-t5-2Do"/>
+                                    </connections>
+                                </button>
+                            </viewController>
+                        </touchBarItem>
+                    </touchBarItems>
+                </touchBar>
             </view>
             <toolbar key="toolbar" implicitIdentifier="FE2A7E5B-C350-4865-A9A5-BB3C63C7DE2A" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="DPs-Uu-Wx3">
                 <allowedToolbarItems>
@@ -493,7 +543,7 @@
                         <size key="minSize" width="28" height="28"/>
                         <size key="maxSize" width="32" height="32"/>
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="ECW-oK-lbX">
-                            <rect key="frame" x="8" y="14" width="28" height="28"/>
+                            <rect key="frame" x="7" y="14" width="28" height="28"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="BSExportCSVTemplate" imagePosition="overlaps" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="VXV-f3-pVj">
                                 <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>

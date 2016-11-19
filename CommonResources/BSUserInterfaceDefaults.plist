@@ -55,7 +55,7 @@
 	<key>timerIndicatorRefreshInterval</key>
 	<real>0.5</real>
 	<key>timerIndicatorRefreshToleranceInterval</key>
-	<integer>5</integer>
+	<real>0.3</real>
 	<key>timerFlagAlphaValue</key>
 	<real>0.75</real>
 	<key>adViewHeightMetric</key>

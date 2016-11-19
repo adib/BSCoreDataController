@@ -13,6 +13,10 @@
 		A5F8FDA3BE174463954D8740 /* libPods-SpeechTimerScaffold.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA32373D482E4F0497425FFC /* libPods-SpeechTimerScaffold.a */; };
 		C00232FE189929600073766D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00561B3187153CB00EC3E38 /* CoreImage.framework */; };
+		C00C8F271DE0F0830008EAA8 /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C07370691CFDF857008C42B2 /* BSCoreDataController.m */; };
+		C00C8F2C1DE0F1B40008EAA8 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928291D029217006A94FC /* Fabric.framework */; };
+		C00C8F2D1DE0F1C00008EAA8 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282A1D029217006A94FC /* Crashlytics.framework */; };
+		C00C8F2E1DE0F1C10008EAA8 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282A1D029217006A94FC /* Crashlytics.framework */; };
 		C00E5FE618EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
 		C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
 		C00FDDB318E7C61C00B1CBCA /* BSAudioLightController.m in Sources */ = {isa = PBXBuildFile; fileRef = C00FDDAE18E7C61C00B1CBCA /* BSAudioLightController.m */; };
@@ -35,8 +39,6 @@
 		C00FDDC418E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
 		C00FDDC518E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
 		C00FDDC618E7C61C00B1CBCA /* timelight_yellow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */; };
-		C011F6B319E56F7A00E03C7C /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C011F6B219E56F7A00E03C7C /* Crashlytics.framework */; };
-		C011F6B419E56F7A00E03C7C /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C011F6B219E56F7A00E03C7C /* Crashlytics.framework */; };
 		C011F6B819E570EB00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
@@ -139,7 +141,6 @@
 		C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */ = {isa = PBXBuildFile; fileRef = C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */; };
-		C07285D519EC068E008D31A8 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C011F6B219E56F7A00E03C7C /* Crashlytics.framework */; };
 		C073706B1CFDF857008C42B2 /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C07370691CFDF857008C42B2 /* BSCoreDataController.m */; };
 		C073706C1CFDF862008C42B2 /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C07370691CFDF857008C42B2 /* BSCoreDataController.m */; };
 		C075E41619ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C075E41519ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.m */; };
@@ -558,7 +559,6 @@
 		C00FDDB018E7C61C00B1CBCA /* timelight_green.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_green.aiff; path = AudioLightController/timelight_green.aiff; sourceTree = "<group>"; };
 		C00FDDB118E7C61C00B1CBCA /* timelight_red.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_red.aiff; path = AudioLightController/timelight_red.aiff; sourceTree = "<group>"; };
 		C00FDDB218E7C61C00B1CBCA /* timelight_yellow.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; name = timelight_yellow.aiff; path = AudioLightController/timelight_yellow.aiff; sourceTree = "<group>"; };
-		C011F6B219E56F7A00E03C7C /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Crashlytics.framework; sourceTree = "<group>"; };
 		C01928241D028E68006A94FC /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = "Externals/CrashLytics-iOS/Crashlytics.framework"; sourceTree = "<group>"; };
 		C01928251D028E68006A94FC /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = "Externals/CrashLytics-iOS/Fabric.framework"; sourceTree = "<group>"; };
 		C01928291D029217006A94FC /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = "Externals/CrashLytics-OSX/Fabric.framework"; sourceTree = "<group>"; };
@@ -922,12 +922,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */,
+				C00C8F2D1DE0F1C00008EAA8 /* Crashlytics.framework in Frameworks */,
 				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
 				C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */,
 				C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */,
 				C01928401D02A9B1006A94FC /* libssl.a in Frameworks */,
-				C011F6B319E56F7A00E03C7C /* Crashlytics.framework in Frameworks */,
 				C019283E1D02A9AB006A94FC /* libcrypto.a in Frameworks */,
 				C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */,
 				C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */,
@@ -949,7 +949,6 @@
 				C026975617C9E9FA00DE36B7 /* AudioToolbox.framework in Frameworks */,
 				C026975517C9E9EE00DE36B7 /* AddressBook.framework in Frameworks */,
 				C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */,
-				C011F6B419E56F7A00E03C7C /* Crashlytics.framework in Frameworks */,
 				C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */,
 				C0C06F471775617B004FF4B4 /* Cocoa.framework in Frameworks */,
 				A5F8FDA3BE174463954D8740 /* libPods-SpeechTimerScaffold.a in Frameworks */,
@@ -970,10 +969,11 @@
 				C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */,
 				C0DA7D8B188D34A200D6FE40 /* AudioToolbox.framework in Frameworks */,
 				C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */,
+				C00C8F2E1DE0F1C10008EAA8 /* Crashlytics.framework in Frameworks */,
 				C0DA7D8D188D34A200D6FE40 /* AddressBook.framework in Frameworks */,
+				C00C8F2C1DE0F1B40008EAA8 /* Fabric.framework in Frameworks */,
 				C0DA7D8E188D34A200D6FE40 /* libTemplateEngine.a in Frameworks */,
 				C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */,
-				C07285D519EC068E008D31A8 /* Crashlytics.framework in Frameworks */,
 				D826D2E640BE4EA3B1C320D4 /* libPods-SpeechTimerBeta.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1034,7 +1034,6 @@
 		C04EAE50184E314E004A9193 /* CrashLytics-OSX */ = {
 			isa = PBXGroup;
 			children = (
-				C011F6B219E56F7A00E03C7C /* Crashlytics.framework */,
 			);
 			path = "CrashLytics-OSX";
 			sourceTree = "<group>";
@@ -1844,6 +1843,7 @@
 					};
 					C0DA7D4B188D34A200D6FE40 = {
 						DevelopmentTeam = F3VP86DSRS;
+						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
 								enabled = 0;
@@ -2601,6 +2601,7 @@
 				C0DA7D67188D34A200D6FE40 /* CoreDataAdditions.m in Sources */,
 				C0DA7D68188D34A200D6FE40 /* BSSpeechConfigLogic.m in Sources */,
 				C0DA7D69188D34A200D6FE40 /* NSError+BasilSaladCommons.m in Sources */,
+				C00C8F271DE0F0830008EAA8 /* BSCoreDataController.m in Sources */,
 				C0DA7D6A188D34A200D6FE40 /* BSSpeechTimerDisplayWindow.m in Sources */,
 				C0DA7D6B188D34A200D6FE40 /* BSSpeechHistoryReport.m in Sources */,
 				C0DA7D6C188D34A200D6FE40 /* BSSpeechTimerMemento.m in Sources */,
@@ -2855,7 +2856,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -2889,7 +2890,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 39;
+				CURRENT_PROJECT_VERSION = 40;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -3255,9 +3256,11 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-OSX",
@@ -3316,9 +3319,11 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
+				CODE_SIGN_IDENTITY = "Mac Developer";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-OSX",

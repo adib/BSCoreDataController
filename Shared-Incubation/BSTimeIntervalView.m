@@ -253,7 +253,6 @@
     if (_backgroundColor != bgColor) {
         _backgroundColor = bgColor;
         _measuredAttributes = nil;
-        [self setNeedsDisplay:YES];
     }
 }
 
@@ -264,7 +263,6 @@
     if (_textColor != txColor) {
         _textColor = txColor;
         _measuredAttributes = nil;
-        [self setNeedsDisplay:YES];
     }
 }
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE

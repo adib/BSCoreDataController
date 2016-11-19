@@ -200,6 +200,12 @@
         //              http://inessential.com/2014/10/13/mac_vibrancy_tips
         // Can't get NSVisualEffectView to work with layer-backed views
         // thus just don't use it.
+        
+        // Make sure the effect view’s superview is not the first layer-backed view.
+        // http://inessential.com/2014/10/ – rdar://18587102
+        NSView* rootWrapper = [[NSView alloc] initWithFrame:bounds];
+        rootWrapper.wantsLayer = NO;
+        rootWrapper.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
         CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
         NSBox* box = [[NSBox alloc] initWithFrame:bounds];
         box.boxType = NSBoxCustom;
@@ -208,10 +214,25 @@
         box.cornerRadius = cornerRadius;
         box.borderColor = [NSColor clearColor];
         box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        box.fillColor = params[@"timerWindowBackgroundColor"];
         box.contentViewMargins = NSZeroSize;
-        [contentView addSubview:box];
-        view = box;
+        
+        [rootWrapper addSubview:box];
+        [contentView addSubview:rootWrapper];
+        
+        if(NSAppKitVersionNumber >= NSAppKitVersionNumber10_10_5) {
+            box.fillColor = [NSColor clearColor];
+
+            NSVisualEffectView* fxView = [[NSVisualEffectView alloc] initWithFrame:bounds];
+            fxView.blendingMode = NSVisualEffectBlendingModeBehindWindow;
+            fxView.material = NSVisualEffectMaterialLight;
+            fxView.state = NSVisualEffectStateActive;
+            fxView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+            [box addSubview:fxView];
+            view = fxView;
+        } else {
+            box.fillColor = params[@"timerWindowBackgroundColor"];
+            view = box;
+        }
         
         window.opaque = NO;
         window.backgroundColor = [NSColor clearColor];
@@ -226,14 +247,12 @@
             translucentFilter.name = @"translucent";
             
             _flagView.layer.filters = @[translucentFilter];
-
         }
         
         NSDictionary* layoutMetrics = [params layoutMetrics];
         if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {
             [view setLayerUsesCoreImageFilters:YES];
         }
-
         
         BSTimeIntervalView* currentTimeView = self.currentTimeView;
         BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
@@ -270,10 +289,8 @@
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap2 attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeWidth multiplier:timeIndicatorGapMultiplier constant:0]];
         
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timeIndicatorGap2 attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:1]];
-
         
         // horizontal layout
-        
         
         // timer indicator widths
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];

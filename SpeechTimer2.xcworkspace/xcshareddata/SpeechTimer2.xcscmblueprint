@@ -6,6 +6,7 @@
   "DVTSourceControlWorkspaceBlueprintWorkingCopyStatesKey" : {
     "339143859FCB874EBA19F35F97FA8FA800A902BC" : 0,
     "5B757E00651FE707C8559532B78D579137E54A43" : 0,
+    "A1A8818C90633FB483ABFBDDD9DC5BDD1DD8C066" : 9223372036854775807,
     "EAE3E62F29FFB11C39602F0551980E472F2AA7E8" : 0,
     "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5" : 0,
     "DCAE9184BF756B50980503E25EC4CCC51AEBB0E6" : 0,
@@ -16,6 +17,7 @@
   "DVTSourceControlWorkspaceBlueprintWorkingCopyPathsKey" : {
     "339143859FCB874EBA19F35F97FA8FA800A902BC" : "SpeechTimer2\/",
     "5B757E00651FE707C8559532B78D579137E54A43" : "SpeechTimer2\/Externals\/MGTemplateEngine\/",
+    "A1A8818C90633FB483ABFBDDD9DC5BDD1DD8C066" : "SpeechTimer2\/Externals\/TimeLightTester\/",
     "EAE3E62F29FFB11C39602F0551980E472F2AA7E8" : "SpeechTimer2\/Externals\/ILTranslucentView\/",
     "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5" : "SpeechTimer2\/Externals\/BSCoreDataController\/",
     "DCAE9184BF756B50980503E25EC4CCC51AEBB0E6" : "SpeechTimer2\/Externals\/KSExtensibleManagedObject\/",
@@ -45,6 +47,11 @@
       "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "ssh:\/\/alexandria.yishun.cutecoder.org\/shares\/githome\/BSCoreDataController.git",
       "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
       "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "71E1BC53D41500F7EDD0E0BE1CFE2638080EC9D5"
+    },
+    {
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "alexandria.local:\/shares\/githome\/TimeLightTester.git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositorySystemKey" : "com.apple.dt.Xcode.sourcecontrol.Git",
+      "DVTSourceControlWorkspaceBlueprintRemoteRepositoryIdentifierKey" : "A1A8818C90633FB483ABFBDDD9DC5BDD1DD8C066"
     },
     {
       "DVTSourceControlWorkspaceBlueprintRemoteRepositoryURLKey" : "alexandria.local:\/shares\/githome\/WebTracker.git",

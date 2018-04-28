@@ -79,7 +79,17 @@ enum {
 #ifdef BETA_VERSION
     self.proUpgradeDone = YES;
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,nil);
+    BSSettingsViewControllerIOS __weak* weakSelf = self;
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL enabled) {
+        BSSettingsViewControllerIOS* strongSelf = weakSelf;
+        if(!strongSelf) {
+            return;
+        }
+        strongSelf.proUpgradeDone = enabled;
+        if(strongSelf.tableView) {
+            [strongSelf.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+        }
+    });
 #endif
 }
 

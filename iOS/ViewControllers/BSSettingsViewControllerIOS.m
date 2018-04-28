@@ -68,6 +68,8 @@ enum {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
 
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
@@ -384,6 +386,21 @@ enum {
     // Pass the selected object to the new view controller.
 }
  */
+
+#pragma mark Notification Handlers
+
+-(void) featureValidation:(NSNotification*) notification {
+    NSDictionary* userInfo = notification.userInfo;
+    //BSSpeechTimerInAppCustomSpeechTypesProductID
+    NSString* featureID = userInfo[BSFMFeatureIDKey];
+    if([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]){
+        NSNumber* featureEnabled = userInfo[BSFMFeatureEnabledKey];
+        if(featureEnabled) {
+            self.proUpgradeDone = [featureEnabled boolValue];
+            [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+        }
+    }
+}
 
 #pragma mark Action Handlers
 

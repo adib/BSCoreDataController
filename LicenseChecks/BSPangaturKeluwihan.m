@@ -43,15 +43,12 @@ static NSMutableSet* BSFMGetEnabledFeatures();
 static inline void BSFMEnableFeature(NSString* featureID,BOOL enabled)
 {
     NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
-    BOOL alreadyEnabled = [enabledFeatures containsObject:featureID];
-    if (alreadyEnabled == enabled) {
-        return; // no status change.
-    }
     if (enabled) {
         [enabledFeatures addObject:featureID];
     } else {
         [enabledFeatures removeObject:featureID];
     }
+    // don't do a check of already-enabled features, always send out notification
     NSDictionary* userInfo = @{
                                BSFMFeatureIDKey: featureID,
                                BSFMFeatureEnabledKey: NSBOOL(enabled)

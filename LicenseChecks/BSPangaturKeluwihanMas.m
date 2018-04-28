@@ -663,8 +663,10 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 NSArray* productIDs = [BSFMGetAvailableProductByProductID() allKeys];
                 dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0), ^{
                     InAppFirstRefresh_CheckInAppPurchases(productIDs,^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
-                        //DDLogDebug(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
-                        BSFMEnableFeature(identifier,isPresent);
+                        dispatch_async(backgroundQueue, ^{
+                            DDLogDebug(@"identifier: %@ isPresent: %d purchaseInfo: %@",identifier,isPresent,purchaseInfo);
+                            BSFMEnableFeature(identifier,isPresent);
+                        });
                     });
                 });
                 BSFMFirstRefreshReceiptCheckDone = YES;

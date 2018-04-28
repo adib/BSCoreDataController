@@ -11,17 +11,13 @@ end
 
 
 target "SpeechTimerHDbeta" do
-platform :ios, "9.3"
-
+	platform :ios, "9.3"
 	pod 'CocoaLumberjack', '1.9.2'
-
 end
 
 target "SpeechTimer" do
-platform :osx, "10.10"
-
-pod 'CocoaLumberjack', '1.9.2'
-
+	platform :osx, "10.10"
+	pod 'CocoaLumberjack', '1.9.2'
 end
 
 target "SpeechTimerScaffold" do
@@ -32,9 +28,8 @@ pod 'CocoaLumberjack', '1.9.2'
 end
 
 target "SpeechTimerBeta" do
-platform :osx, "10.10"
-
-pod 'CocoaLumberjack', '1.9.2'
+	platform :osx, "10.10"
+	pod 'CocoaLumberjack', '1.9.2'
 
 end
 

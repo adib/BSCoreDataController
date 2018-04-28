@@ -26,14 +26,14 @@ DECLARE_SIMPLE_SINGLETON_FOR_CLASS(NSOperationQueue)
 @interface  NSOperationQueue (FoundationAdditions)
 
 +(NSOperationQueue*) callbackQueue;
-- (void)performBlock:(void (^)())block;
+- (void)performBlock:(void (^)(void))block;
 
 
 @end
 
 // ---
 
-void BSRunBlockInMainThreadAndWait(void (^block)());
+void BSRunBlockInMainThreadAndWait(void (^block)(void));
 
 
 // ---

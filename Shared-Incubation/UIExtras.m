@@ -59,7 +59,7 @@
         return;
     }
     NSMutableDictionary* titles = [NSMutableDictionary new];
-    void(^encodeState)() = ^(UIControlState state) {
+    void(^encodeState)(UIControlState state) = ^(UIControlState state) {
         NSAttributedString* attributedString = [button attributedTitleForState:state];
         if (attributedString) {
             titles[@(state)] = attributedString;

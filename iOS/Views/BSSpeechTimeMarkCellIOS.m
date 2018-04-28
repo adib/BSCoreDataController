@@ -43,7 +43,7 @@
         const CGFloat timeLabelRadius = [params[@"timerIndicatorCellRoundedRectRadius"] floatValue];
         
         UIFont* labelFont = [[self class] labelFont];
-        void(^setupLabel)() = ^(UILabel* label) {
+        void(^setupLabel)(UILabel* label) = ^(UILabel* label) {
             label.adjustsFontSizeToFitWidth = YES;
             label.textAlignment = NSTextAlignmentCenter;
             label.layer.cornerRadius = timeLabelRadius;

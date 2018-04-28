@@ -58,7 +58,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(NSOperationQueue)
 }
 
 
-- (void)performBlock:(void (^)())block
+- (void)performBlock:(void (^)(void))block
 {
     if ([[self class] currentQueue] == self) {
         @autoreleasepool {
@@ -72,7 +72,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(NSOperationQueue)
 @end
 
 
-void BSRunBlockInMainThreadAndWait(void (^block)())
+void BSRunBlockInMainThreadAndWait(void (^block)(void))
 {
     if ([NSThread isMainThread]) {
         @autoreleasepool {

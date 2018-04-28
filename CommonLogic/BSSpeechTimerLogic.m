@@ -467,7 +467,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
         NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
         NSMutableArray __block* localNotifications = nil;
 #endif
-        void (^scheduleLocalNotification)() = ^(NSDate* fireDate,NSString* alertBody){
+        void (^scheduleLocalNotification)(NSDate* fireDate,NSString* alertBody) = ^(NSDate* fireDate,NSString* alertBody){
 #if TARGET_OS_IPHONE
             UILocalNotification* alarm = [UILocalNotification new];
             alarm.soundName = @"pop.aif";

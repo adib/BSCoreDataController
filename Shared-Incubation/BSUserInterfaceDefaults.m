@@ -120,12 +120,12 @@
     if (!_parameterValues) {
         _parameterValues = [NSMutableDictionary new];
         
-        void (^loadEntriesFromResource)() = ^(NSString* resourceName){
+        void (^loadEntriesFromResource)(NSString*) = ^(NSString* resourceName){
             NSBundle* mainBundle = [NSBundle mainBundle];
             NSURL* path = [mainBundle URLForResource:resourceName withExtension:@"plist"];
             NSDictionary* entries = [NSDictionary dictionaryWithContentsOfURL:path];
             if (entries) {
-                [_parameterValues addEntriesFromDictionary:entries];
+                [self->_parameterValues addEntriesFromDictionary:entries];
             }
         };
         loadEntriesFromResource(@"BSUserInterfaceDefaults");

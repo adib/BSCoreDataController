@@ -70,7 +70,7 @@
     UIView* containerView = self.view;
     NSLayoutConstraint* speechTypePickerHeightConstraint = self.speechTypePickerHeightConstraint;
     [UIView animateWithDuration:[keyboardAnimationDuration doubleValue] animations:^{
-        speechTypePickerHeightConstraint.constant = _speechTypePickerOriginalHeight;
+        speechTypePickerHeightConstraint.constant = self->_speechTypePickerOriginalHeight;
         [containerView layoutIfNeeded];
     } completion:^(BOOL finished) {
         [containerView removeConstraint:speechTypePickerHeightConstraint];

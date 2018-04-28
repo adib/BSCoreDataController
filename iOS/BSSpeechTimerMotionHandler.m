@@ -55,15 +55,15 @@ NSString* const BSSpeechTimerMotionDeviceIsUprightKey = @"BSSpeechTimerMotionDev
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                 [[NSNotificationCenter defaultCenter] postNotification:notification];
             }];
-            _deviceIsUpright = uprightStatus;
+            self->_deviceIsUpright = uprightStatus;
         };
         if (fabs(accelerometerData.acceleration.y) > deviceUprightTresholdRatio) {
-            if (!_deviceIsUpright) {
+            if (!self->_deviceIsUpright) {
                 // device was not upright - post notification
                 changeUprightStatus(YES);
             }
         } else {
-            if (_deviceIsUpright) {
+            if (self->_deviceIsUpright) {
                 // device was upright - post notification
                 changeUprightStatus(NO);
             }

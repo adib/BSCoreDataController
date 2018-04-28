@@ -48,7 +48,7 @@ static BOOL BSFMFirstRefreshReceiptCheckDone = NO;
 /**
  Returns the dictionary of available products keyed by product ID.
  */
-static NSMutableDictionary* BSFMGetAvailableProductByProductID();
+static NSMutableDictionary* BSFMGetAvailableProductByProductID(void);
 
 // request completion block key
 // caranipun
@@ -209,14 +209,14 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
             [completionHandlers addObject:completionHandler];
         };
         
-        void (^purchaseProduct)() = ^(SKProduct* product) {
+        void (^purchaseProduct)(SKProduct*) = ^(SKProduct* product) {
             dispatch_async(backgroundQueue, ^{
                 addCompletionHandler(product);
                 SKPayment* payment = [SKPayment paymentWithProduct:product];
                 [[SKPaymentQueue defaultQueue] addPayment:payment];
             });
         };
-        void (^restorePurchase)() = ^(SKProduct* product) {
+        void (^restorePurchase)(SKProduct*) = ^(SKProduct* product) {
             dispatch_async(backgroundQueue, ^{
                 addCompletionHandler(product);
                 [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
@@ -224,7 +224,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
         };
         
         
-        void (^requestCompletionBlock)() = ^{
+        void (^requestCompletionBlock)(void) = ^{
             SKProduct* product = availableProductsByProductID[featureID];
             NSString* buyButtonTitle = NSLocalizedString(@"Buy", @"Purchase Alert");
             NSString* restorePurchaseButtonTitle = NSLocalizedString(@"Restore Purchases", @"Purchase Alert");
@@ -649,7 +649,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 {
     const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
     
-    void(^completionBlock)() = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
+    void(^completionBlock)(void) = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     dispatch_async(backgroundQueue, ^{
         NSMutableSet* pendingProductRequests = BSFMGetPendingProductRequests();
@@ -678,7 +678,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error
 {
     DDLogDebug(@"Request %@ failed: %@",request,error);
-    void(^completionBlock)() = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
+    void(^completionBlock)(void) = objc_getAssociatedObject(request, BSFMRequestCompletionBlockKey);
     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     dispatch_async(BSFMGetBackgroundQueue(), ^{
         if (completionBlock) {

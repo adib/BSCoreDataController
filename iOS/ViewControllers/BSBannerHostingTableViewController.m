@@ -126,12 +126,12 @@
 
     DDLogDebug(@"Added constraints: %@",layoutConstraints);
     
-    void(^positionInitialLocation)() =  ^{
+    void(^positionInitialLocation)(void) =  ^{
         adViewBottomConstraint.constant = [bottomLayoutGuide length];
         [view layoutIfNeeded];
     };
     
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         adViewBottomConstraint.constant = 0;
         [view layoutIfNeeded];
     };
@@ -169,7 +169,7 @@
     UITableView* tableView = self.tableView;
     id<UILayoutSupport> bottomLayoutGuide = self.bottomLayoutGuide;
 
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         self.adViewBottomConstraint.constant = [bottomLayoutGuide length];
         [view layoutIfNeeded];
     };

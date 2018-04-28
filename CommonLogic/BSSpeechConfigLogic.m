@@ -177,16 +177,16 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
     
     // filter the merge notification for speech type objects and raise notification if necessary.
     NSDictionary* sourceUserInfo = notification.userInfo;
-    void (^checkMergedObjects)() = ^(NSString* sourceKey,NSString* targetKey) {
+    void (^checkMergedObjects)(NSString* sourceKey,NSString* targetKey) = ^(NSString* sourceKey,NSString* targetKey) {
         NSArray* results = [managedObjectContext existingObjectsOfClass:[BSSpeechType class] inCollection:sourceUserInfo[sourceKey]];
         if (results) {
-            if (!_reloadNotificationUserInfo) {
-                _reloadNotificationUserInfo = [NSMutableDictionary new];
+            if (!self->_reloadNotificationUserInfo) {
+                self->_reloadNotificationUserInfo = [NSMutableDictionary new];
             }
-            NSMutableSet* existingSet = _reloadNotificationUserInfo[targetKey];
+            NSMutableSet* existingSet = self->_reloadNotificationUserInfo[targetKey];
             if (!existingSet) {
                 existingSet = [NSMutableSet new];
-                _reloadNotificationUserInfo[targetKey] = existingSet;
+                self->_reloadNotificationUserInfo[targetKey] = existingSet;
             }
             [existingSet addObjectsFromArray:results];
         }

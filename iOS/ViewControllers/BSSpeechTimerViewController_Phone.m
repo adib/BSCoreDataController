@@ -224,7 +224,7 @@
         [self.view layoutIfNeeded];
         [self.view setNeedsDisplay];
     } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
-        _lastOrientationIsLandscape = [self isLandscape];
+        self->_lastOrientationIsLandscape = [self isLandscape];
     }];
 }
 
@@ -265,13 +265,13 @@
     self.adViewLayoutConstraints = layoutConstraints;
     self.adViewBottomConstraint = adViewBottomConstraint;
 
-    void(^positionInitialLocation)() =  ^{
+    void(^positionInitialLocation)(void) =  ^{
         // place off-screen just below the tab bar
         adViewBottomConstraint.constant = adViewHeightMetric;
         [view layoutIfNeeded];
     };
     
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         //adView.frame = adViewFinalFrame;
         adViewBottomConstraint.constant = 0;
         [view layoutIfNeeded];

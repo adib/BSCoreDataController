@@ -68,7 +68,7 @@
         }
 #endif
         
-        NSString* (^retentionMessage)() = ^() {
+        NSString* (^retentionMessage)(void) = ^() {
             NSArray* messages = @[
                              NSLocalizedString(@"Have you been practicing your speeches lately?", @"Retention Message"),
                              NSLocalizedString(@"How's your speech club doing?", @"Retention message"),

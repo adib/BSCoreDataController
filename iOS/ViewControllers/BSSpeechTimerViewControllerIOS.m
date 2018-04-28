@@ -414,7 +414,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         }
     }];
     
-    void (^updateOverlayViewBlock)() = ^{
+    void (^updateOverlayViewBlock)(void) = ^{
         switch (currentTimeMark) {
             case BSSpeechTimeMarkGreen:
                 //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
@@ -738,10 +738,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [coordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
         // nothing yet
     } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
-        _rotateInProgress = NO;
+        self->_rotateInProgress = NO;
         [self.timeIntervalView setNeedsDisplay];
-        if (_overlayView) {
-            [_overlayView recacheBackgroundView];
+        if (self->_overlayView) {
+            [self->_overlayView recacheBackgroundView];
         }
         dispatch_async(dispatch_get_main_queue(), ^{
             if ([self prefersStatusBarHidden]) {

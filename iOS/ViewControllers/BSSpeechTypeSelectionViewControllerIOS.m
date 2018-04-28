@@ -57,7 +57,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         addressBook = [CNContactStore new];
     }
     
-    void (^performLookup)() = ^{
+    void (^performLookup)(void) = ^{
         DDLogDebug(@"Searching for: %@",searchString);
         if (addressBook) {
             

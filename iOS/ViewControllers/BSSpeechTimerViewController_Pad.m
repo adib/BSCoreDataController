@@ -309,18 +309,18 @@
     adViewFinalFrame.origin.y = timeIntervalViewFrame.origin.y + timeIntervalViewFrame.size.height - adViewFinalFrame.size.height-timerProgressViewFrame.size.height;
     
     [view insertSubview:adView aboveSubview:timeIntervalView];
-    void(^positionInitialLocation)() =  ^{
+    void(^positionInitialLocation)(void) =  ^{
         CGRect adViewInitialFrame = adViewFinalFrame;
         // place off-screen just below the tab bar
         adViewInitialFrame.origin.x = adViewInitialFrame.origin.x + adViewFinalFrame.size.width;
         adView.frame = adViewInitialFrame;
     };
     
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         adView.frame = adViewFinalFrame;
     };
     
-    void(^completeSetup)()  = ^{
+    void(^completeSetup)(void)  = ^{
         adView.translatesAutoresizingMaskIntoConstraints = NO;
         NSMutableArray* layoutConstraints = [NSMutableArray new];
         //NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView,timeIntervalView);

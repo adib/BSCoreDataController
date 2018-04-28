@@ -1,14 +1,20 @@
 PODS:
   - CocoaLumberjack (1.9.2):
-    - CocoaLumberjack/Extensions
+    - CocoaLumberjack/Extensions (= 1.9.2)
   - CocoaLumberjack/Core (1.9.2)
   - CocoaLumberjack/Extensions (1.9.2):
     - CocoaLumberjack/Core
 
 DEPENDENCIES:
-  - CocoaLumberjack (~> 1)
+  - CocoaLumberjack (= 1.9.2)
+
+SPEC REPOS:
+  https://github.com/CocoaPods/Specs.git:
+    - CocoaLumberjack
 
 SPEC CHECKSUMS:
-  CocoaLumberjack: 205769c032b5fef85b92472046bcc8b7e7c8a817
+  CocoaLumberjack: 628fca2e88ef06f7cf6817309aa405f325d9a6fa
 
-COCOAPODS: 0.34.2
+PODFILE CHECKSUM: a52c5369e02d6dd14c9cd7ccc134639bcb06a8de
+
+COCOAPODS: 1.5.0

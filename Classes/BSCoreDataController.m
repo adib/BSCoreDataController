@@ -235,7 +235,7 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
             }
         };
         
-        if (_persistentStore) {
+        if (self->_persistentStore) {
             // already open
             returnSuccess(YES);
             return;
@@ -243,7 +243,7 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
         
         NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
         NSError* fileCoordinatorError = nil;
-        [fc coordinateWritingItemAtURL:_filePackageURL options:0 error:&fileCoordinatorError byAccessor:^(NSURL *newURL) {
+        [fc coordinateWritingItemAtURL:self->_filePackageURL options:0 error:&fileCoordinatorError byAccessor:^(NSURL *newURL) {
             NSFileManager* fm = [NSFileManager defaultManager];
             NSError* fmError = nil;
             

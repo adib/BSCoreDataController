@@ -18,7 +18,7 @@ platform :ios, "9.3"
 end
 
 target "SpeechTimer" do
-platform :osx, "10.9"
+platform :osx, "10.10"
 
 pod 'CocoaLumberjack', '1.9.2'
 

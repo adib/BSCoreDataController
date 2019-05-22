@@ -15,10 +15,11 @@
 - (void)logMessage:(DDLogMessage *)logMessage
 {
     NSString    *logMsg     = nil;
-    logMsg = logMessage->logMsg;
+    logMsg = logMessage->_message;
     
     if (logMsg != nil)
     {
+        id <DDLogFormatter> formatter = _logFormatter;
         if (formatter != nil)
         {
             logMsg = [formatter formatLogMessage:logMessage];

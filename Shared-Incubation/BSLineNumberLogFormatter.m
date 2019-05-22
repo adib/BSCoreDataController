@@ -24,8 +24,9 @@
 
 - (NSString *)formatLogMessage:(DDLogMessage *)logMessage
 {
-    NSString *path = [NSString stringWithCString:logMessage->file encoding:NSASCIIStringEncoding];
+    //NSString *path = [NSString stringWithCString:logMessage->_file encoding:NSASCIIStringEncoding];
+    NSString* path = logMessage->_file;
     NSString *fileName = [path lastPathComponent];
-    return [NSString stringWithFormat:@"%@\t%@:%d\t%@", [_dateFormatter stringFromDate:logMessage->timestamp], fileName, logMessage->lineNumber, logMessage->logMsg];
+    return [NSString stringWithFormat:@"%@\t%@:%lu\t%@", [_dateFormatter stringFromDate:logMessage->_timestamp], fileName, (unsigned long)logMessage->_line, logMessage->_message];
 }
 @end

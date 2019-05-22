@@ -7,6 +7,7 @@
 //
 
 #import <Crashlytics/Crashlytics.h>
+//#import <Fabric/Fabric.h>
 #import "BSCrashLyticsLogger.h"
 
 @implementation BSCrashLyticsLogger
@@ -25,7 +26,7 @@
             logMsg = [formatter formatLogMessage:logMessage];
         }
         
-        CLSLog(@"%@",logMsg);
+        CLS_LOG(@"%@",logMsg);
     }
     return;
 }

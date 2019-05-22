@@ -11,9 +11,12 @@
 #error Need automatic reference counting to compile this.
 #endif
 
+#import <CocoaLumberjack/CocoaLumberjack.h>
+
 #import "FoundationAdditionsMacros.h"
 #import "AppKitAdditions.h"
 #import "NSError+BasilSaladCommons.h"
+
 
 
 NSString* const BSAppStoreReceiptsFolderName = @"App Store Receipts";
@@ -86,7 +89,7 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 	NSDictionary* const infoDictionary = [mainBundle infoDictionary];
 	NSString* const appName = [infoDictionary objectForKey:@"CFBundleName"];
 	if (!appName) {
-		DDLogCError(@"No application bundle");
+		DDLogError(@"No application bundle");
 		return nil;
 	}
 	NSFileManager* const fileManager = [NSFileManager defaultManager];
@@ -112,13 +115,13 @@ NSString* BSSetupApplicationSupportFolder(NSError* __autoreleasing* errorReturn)
 				break;
 			}
 			if (lastError) {
-				DDLogCError(@"Error creating folder \"%@\" %@",supportFolder,lastError);
+				DDLogError(@"Error creating folder \"%@\" %@",supportFolder,lastError);
 			}
 		}
 	}
 	
 	if (!applicationSupportFolderName) {
-		DDLogCError(@"Could not find application support folder: %@",supportFolder);
+		DDLogError(@"Could not find application support folder: %@",supportFolder);
 		if (errorReturn) {
 			NSMutableDictionary* userInfo = [NSMutableDictionary dictionaryWithCapacity:7];
 			[userInfo setObject:[NSString localizedStringWithFormat:@"Could not find application support folder."] forKey:NSLocalizedDescriptionKey];

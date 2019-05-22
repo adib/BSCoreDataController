@@ -6,18 +6,23 @@ target "SpeechTimerHD" do
 platform :ios, "9.3"
 
 	pod 'CocoaLumberjack', '3.5.3'
-
+	pod 'Crashlytics', '3.13.1'
+	pod 'Fabric', '1.10.1'
 end
 
 
 target "SpeechTimerHDbeta" do
 	platform :ios, "9.3"
 	pod 'CocoaLumberjack', '3.5.3'
+	pod 'Crashlytics', '3.13.1'
+	pod 'Fabric', '1.10.1'
 end
 
 target "SpeechTimer" do
 	platform :osx, "10.10"
 	pod 'CocoaLumberjack', '3.5.3'
+	pod 'Crashlytics', '3.13.1'
+	pod 'Fabric', '1.10.1'
 end
 
 target "SpeechTimerScaffold" do
@@ -30,7 +35,8 @@ end
 target "SpeechTimerBeta" do
 	platform :osx, "10.10"
 	pod 'CocoaLumberjack', '3.5.3'
-
+	pod 'Crashlytics', '3.13.1'
+	pod 'Fabric', '1.10.1'
 end
 
 

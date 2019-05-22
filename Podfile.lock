@@ -2,17 +2,26 @@ PODS:
   - CocoaLumberjack (3.5.3):
     - CocoaLumberjack/Core (= 3.5.3)
   - CocoaLumberjack/Core (3.5.3)
+  - Crashlytics (3.13.1):
+    - Fabric (~> 1.10.1)
+  - Fabric (1.10.1)
 
 DEPENDENCIES:
   - CocoaLumberjack (= 3.5.3)
+  - Crashlytics (= 3.13.1)
+  - Fabric (= 1.10.1)
 
 SPEC REPOS:
   https://github.com/cocoapods/specs.git:
     - CocoaLumberjack
+    - Crashlytics
+    - Fabric
 
 SPEC CHECKSUMS:
   CocoaLumberjack: 2f44e60eb91c176d471fdba43b9e3eae6a721947
+  Crashlytics: 5aa8e90dcbf2f34898b4f5a0037787531246cca0
+  Fabric: f6f21452846788bb44595d73e9909d79d328e617
 
-PODFILE CHECKSUM: 4d2b12411b7d03f4273357c39fb725f628aab6c6
+PODFILE CHECKSUM: a3251f32ff132b6cbd194a2c25e1e4b7cbcdd3bc
 
 COCOAPODS: 1.6.1

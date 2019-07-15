@@ -132,7 +132,7 @@
     dispatch_once(&onceToken, ^{
         animationTiming = [CAMediaTimingFunction functionWithControlPoints:0.1f :0.8f :0.4f :0.97f];
     });
-    CABasicAnimation* (^createAnimation)() = ^(NSString* keyPath) {
+    CABasicAnimation* (^createAnimation)(NSString*) = ^(NSString* keyPath) {
         CABasicAnimation* animation = [CABasicAnimation animationWithKeyPath:keyPath];
         animation.duration = [params[@"timerFlagShowInterval"] doubleValue];
         animation.removedOnCompletion = YES;
@@ -428,7 +428,11 @@
         _oratorNameLabel = [BSLabel new];
         
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        _oratorNameLabel.textColor = params[@"defaultTextColor"];
+        if(NSAppKitVersionNumber >= NSAppKitVersionNumber10_13_4) {
+            _oratorNameLabel.textColor = [NSColor textColor];
+        } else {
+            _oratorNameLabel.textColor = params[@"defaultTextColor"];
+        }
         _oratorNameLabel.font = params[@"oratorNameFont"];
     }
     return _oratorNameLabel;
@@ -441,7 +445,11 @@
     if (!_speechTypeLabel) {
         _speechTypeLabel = [BSLabel new];
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        _speechTypeLabel.textColor = params[@"defaultTextColor"];
+        if(NSAppKitVersionNumber >= NSAppKitVersionNumber10_13_4) {
+            _speechTypeLabel.textColor = [NSColor textColor];
+        } else {
+            _speechTypeLabel.textColor = params[@"defaultTextColor"];
+        }
         _speechTypeLabel.font = params[@"speechTypeFont"];
     }
     return _speechTypeLabel;

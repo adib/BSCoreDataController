@@ -2095,7 +2095,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Externals/CrashLytics-OSX/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "#\"${SRCROOT}/Externals/CrashLytics-OSX/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c\n";
 		};
 		C033AFD8184E2F080023E313 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2108,7 +2108,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Externals/Crashlytics-iOS/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "\"${SRCROOT}/Externals/Crashlytics-iOS/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c\n";
 		};
 		C06F7CC9186ABEC70027E9BB /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2173,7 +2173,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 			shellPath = /bin/sh;
-			shellScript = "./Externals/CrashLytics-OSX/Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "#./Externals/CrashLytics-OSX/Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c\n";
 		};
 		C54F602422588E64E4F2F3F5 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;

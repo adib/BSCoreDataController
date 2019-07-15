@@ -347,6 +347,9 @@
 {
     if (!_currentTimeView) {
         _currentTimeView = [[BSTimeIntervalView alloc] initWithFrame:NSZeroRect];
+        if(NSAppKitVersionNumber >= NSAppKitVersionNumber10_13_4) {
+            _currentTimeView.textColor = [NSColor textColor];
+        }
     }
     return _currentTimeView;
 }

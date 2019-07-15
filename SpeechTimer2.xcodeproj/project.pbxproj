@@ -724,6 +724,7 @@
 		C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CoreDataAdditions.m; sourceTree = "<group>"; };
 		C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreDataAdditions.h; sourceTree = "<group>"; };
 		C0A89C29179C1C0D006EC71F /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AddressBook.framework; sourceTree = DEVELOPER_DIR; };
+		C0A990DD22DD3A6300A7A5A5 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		C0AC6D761DDBD21E008EDF6E /* BSTimerControlTouchBarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimerControlTouchBarController.h; sourceTree = "<group>"; };
 		C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimerControlTouchBarController.m; sourceTree = "<group>"; };
 		C0AEEF3617DB664B00A9FB31 /* BSLookupTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLookupTextField.h; sourceTree = "<group>"; };
@@ -1220,6 +1221,7 @@
 		C0B903BE1773347F002694E4 = {
 			isa = PBXGroup;
 			children = (
+				C0A990DD22DD3A6300A7A5A5 /* CHANGELOG.md */,
 				C0882F601942035000AC4076 /* LicenseChecks */,
 				C09FE32C17D37444009CFC9E /* Documents */,
 				C0C7B4581787F4A40077043B /* BuildScripts */,

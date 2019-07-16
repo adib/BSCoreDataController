@@ -114,6 +114,11 @@
     return value;
 }
 
+- (void)setObject:(id)obj forKeyedSubscript:(id<NSCopying>)key
+{
+    NSMutableDictionary* parameterValues = self.parameterValues;
+    parameterValues[key] = obj;
+}
 
 -(NSMutableDictionary *)parameterValues
 {

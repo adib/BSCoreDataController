@@ -116,16 +116,28 @@ const NSTouchBarItemIdentifier BSTouchBarItemTimerControlShowControlWindow = @"c
     NSColor* backgroundColor;
     switch (currentTimeMark) {
         case BSSpeechTimeMarkGreen:
-            textColor = params[@"timerIndicatorGreenTextColor"] ;
+            if (@available(macOS 10.14, *)) {
+                textColor = [NSColor textBackgroundColor];
+            } else {
+                textColor = params[@"timerIndicatorGreenTextColor"] ;
+            }
             backgroundColor = params[@"timerIndicatorGreenBackgroundColor"] ;
             break;
         case BSSpeechTimeMarkYellow:
-            textColor = params[@"timerIndicatorYellowTextColor"];
+            if (@available(macOS 10.14, *)) {
+                textColor = [NSColor textBackgroundColor];
+            } else {
+                textColor = params[@"timerIndicatorYellowTextColor"];
+            }
             backgroundColor = params[@"timerIndicatorYellowBackgroundColor"] ;
             break;
         case BSSpeechTimeMarkRed:
         case BSSpeechTimeMarkBlink:
-            textColor = params[@"timerIndicatorRedTextColor"];
+            if (@available(macOS 10.14, *)) {
+                textColor = [NSColor textBackgroundColor];
+            } else {
+                textColor = params[@"timerIndicatorRedTextColor"];
+            }
             backgroundColor = params[@"timerIndicatorRedBackgroundColor"] ;
             break;
         case BSSpeechTimeMarkNone:

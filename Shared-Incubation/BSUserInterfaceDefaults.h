@@ -11,6 +11,7 @@
 
 @interface BSUserInterfaceDefaults : NSObject
 -(id) objectForKeyedSubscript:(NSString*) key;
+- (void)setObject:(id)obj forKeyedSubscript:(id<NSCopying>)key;
 -(NSDictionary*) layoutMetrics;
 
 @end

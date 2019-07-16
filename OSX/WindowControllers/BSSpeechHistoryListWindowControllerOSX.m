@@ -139,7 +139,7 @@
         [sender setEnabled:NO];
         toggledEnabled = YES;
     }
-    void(^cleanup)() = ^{
+    void(^cleanup)(void) = ^{
         if (toggledEnabled) {
             [sender setEnabled:YES];
         }

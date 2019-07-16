@@ -121,7 +121,7 @@ void BSFMStartupVerify(NSArray* allOptionalFeatureIdentifiers)
     const dispatch_queue_t lowPriorityQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
     // run license checking in the background for the benefit of already-licensed users.
     dispatch_async(lowPriorityQueue, ^{
-        InAppStart_InAppValidateBlock validationBlock = ^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
+        InAppStartInAppValidateBlock validationBlock = ^(NSString *identifier, BOOL isPresent, NSDictionary *purchaseInfo) {
 #ifndef NDEBUG
             if ([BSFMBasicLicenseProductID isEqualToString:identifier]) {
                 // basic license shouldn't be here.

@@ -10,6 +10,7 @@
     - Timer Controls
     - Touch Bar
     - Speech History
+- Disabled Core Data on iCloud on macOS 10.13 and later
     
 
  

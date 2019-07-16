@@ -53,7 +53,8 @@
 +(BOOL)usesUbiquitousStorage
 {
     // TODO: check user defaults if we're using iCloud
-    return YES;
+    // use iCloud only for < 10.12
+    return NSAppKitVersionNumber < NSAppKitVersionNumber10_13;
 }
 
 

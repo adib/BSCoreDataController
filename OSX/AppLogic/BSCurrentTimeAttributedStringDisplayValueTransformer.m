@@ -43,16 +43,28 @@
             // none
             break;
 		case BSSpeechTimeMarkRed:
-			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorRedTextColor"];
-			attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorRedBackgroundColor"];
+            attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorRedTextColor"];
+            if (@available(macOS 10.14, *)) {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorDarkRedBackgroundColor"];
+            } else {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorRedBackgroundColor"];
+            }
 			break;
 		case BSSpeechTimeMarkGreen:
-			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorGreenTextColor"];
-            attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorGreenBackgroundColor"];
+            attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorGreenTextColor"];
+            if (@available(macOS 10.14, *)) {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorDarkGreenBackgroundColor"];
+            } else {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorGreenBackgroundColor"];
+            }
 			break;
 		case BSSpeechTimeMarkYellow:
-			attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorYellowTextColor"];
-            attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorYellowBackgroundColor"];
+            attributes[NSForegroundColorAttributeName] =  params[@"timerIndicatorYellowTextColor"];
+            if (@available(macOS 10.14, *)) {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorDarkYellowBackgroundColor"];
+            } else {
+                attributes[NSBackgroundColorAttributeName] =  params[@"timerIndicatorYellowBackgroundColor"];
+            }
 			break;
         case BSSpeechTimeMarkBlink:
         case BSSpeechTimeMarkStop:

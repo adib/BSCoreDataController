@@ -5,4 +5,5 @@
  - Updated to CocoaLumberjack 3.5.3
  - Updated to Fabric 1.10.1
  - Updated to Crashlytics 3.13.1
-
+ - Use dynamic system colors for green/yellow/red lights for macOS when running on Mojave or later
+ 

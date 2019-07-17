@@ -224,7 +224,11 @@
 
             NSVisualEffectView* fxView = [[NSVisualEffectView alloc] initWithFrame:bounds];
             fxView.blendingMode = NSVisualEffectBlendingModeBehindWindow;
-            fxView.material = NSVisualEffectMaterialLight;
+            if(@available(macOS 10.14, *)) {
+                fxView.material = NSVisualEffectMaterialUnderWindowBackground;
+            } else {
+                fxView.material = NSVisualEffectMaterialLight;
+            }
             fxView.state = NSVisualEffectStateActive;
             fxView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
             [box addSubview:fxView];

@@ -22,7 +22,7 @@ function check_generate()
     local RECEIGEN_FAIL="$3"
     local HEADER="$4"
     if [ -e "$HEADER" ]; then
-    IDENTIFIER_MATCH=`egrep -q  "CFBundleIdentifier\\s*\\:\\s*$IDENTIFIER" "$HEADER" && echo "1"`
+    IDENTIFIER_MATCH=`egrep -q  "Bundle Version\\s*\\:\\s*$IDENTIFIER" "$HEADER" && echo "1"`
     VERSION_MATCH=`egrep -q "${VERSION_KEY}\\s*\\:\\s*$VERSION" "$HEADER" && echo "1"`
     PARAMETERS_MATCH="$IDENTIFIER_MATCH$VERSION_MATCH"
     if [ "x$PARAMETERS_MATCH" = "x11" ]; then

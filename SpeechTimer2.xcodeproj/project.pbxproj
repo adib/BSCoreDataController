@@ -2108,7 +2108,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Externals/Crashlytics-iOS/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c\n";
+			shellScript = "#\"${SRCROOT}/Externals/Crashlytics-iOS/Crashlytics.framework/run\" 7d4879a85a7c0641f192d541cf263f0337c3b02c\n\n";
 		};
 		C06F7CC9186ABEC70027E9BB /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;

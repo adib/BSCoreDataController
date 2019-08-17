@@ -179,7 +179,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
     dispatch_async(backgroundQueue, ^{
         NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
 #if TARGET_OS_IOS && TARGET_OS_SIMULATOR
-        DDLogCVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
+        DDLogVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
         [enabledFeatures addObject:featureID];
 #endif
         if([enabledFeatures containsObject:featureID]) {

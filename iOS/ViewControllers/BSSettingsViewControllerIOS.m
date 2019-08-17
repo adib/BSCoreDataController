@@ -146,7 +146,7 @@ enum {
     const NSInteger row = [indexPath row];
     NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
     
-    UITableViewCell* (^switchCell)() = ^{
+    UITableViewCell* (^switchCell)(void) = ^{
         NSString* const cellID = @"switchCell";
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {

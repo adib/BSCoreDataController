@@ -24,13 +24,13 @@
  This is a serial queue to be used to synchronize the
  modification of the feature manager's internal data structures.
  */
-static dispatch_queue_t BSFMGetBackgroundQueue();
+static dispatch_queue_t BSFMGetBackgroundQueue(void);
 
 
 /**
  Returns the mutable set of currently enabled features.
  */
-static NSMutableSet* BSFMGetEnabledFeatures();
+static NSMutableSet* BSFMGetEnabledFeatures(void);
 
 // ---
 

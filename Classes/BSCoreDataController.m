@@ -291,7 +291,7 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
     id<NSObject> activityToken = [processInfo beginActivityWithOptions:NSActivityBackground reason:@"Autosave"];
     
     BOOL __block success = YES;
-    void(^returnSuccess)() = ^{
+    void(^returnSuccess)(void) = ^{
         if (completionHandler) {
             dispatch_async(callbackQueue, ^{
                 completionHandler(success);
@@ -327,7 +327,7 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
                         [parentContext performBlock:^{
                             if ([parentContext hasChanges]) {
                                 NSFileCoordinator* fc = [[NSFileCoordinator alloc] initWithFilePresenter:nil];
-                                [fc coordinateWritingItemAtURL:_filePackageURL options:0 error:nil byAccessor:^(NSURL *newURL) {
+                                [fc coordinateWritingItemAtURL:self->_filePackageURL options:0 error:nil byAccessor:^(NSURL *newURL) {
                                     NSError* parentSaveError = nil;
                                     success = [parentContext save:&parentSaveError];
                                     if (parentSaveError) {
@@ -360,7 +360,7 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
 - (void)closeWithCompletionHandler:(void (^)(BOOL success))completionHandler
 {
     BOOL __block success = YES;
-    void(^returnSuccess)() = ^{
+    void(^returnSuccess)(void) = ^{
         if (completionHandler) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 completionHandler(success);
@@ -372,15 +372,15 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
         [self autosaveWithCompletionHandler:^(BOOL autosaveSuccess) {
             if(autosaveSuccess) {
                 dispatch_async(backgroundQueue, ^{
-                    if (_persistentStore) {
-                        NSPersistentStoreCoordinator* coordinator = [_persistentStore persistentStoreCoordinator];
+                    if (self->_persistentStore) {
+                        NSPersistentStoreCoordinator* coordinator = [self->_persistentStore persistentStoreCoordinator];
                         NSError* removeError  = nil;
-                        [coordinator removePersistentStore:_persistentStore error:&removeError];
+                        [coordinator removePersistentStore:self->_persistentStore error:&removeError];
                         if (removeError) {
                             [self handleError:removeError userInteractionPermitted:YES];
                             success = NO;
                         } else {
-                            _persistentStore = nil;
+                            self->_persistentStore = nil;
                         }
                         returnSuccess();
                     }

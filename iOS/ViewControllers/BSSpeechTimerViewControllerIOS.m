@@ -188,7 +188,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     
     CGFloat statusBarHeight = statusBarFrame.size.height;
     if (statusBarHeight != topLayoutConstraint.constant) {
-        void (^updateBlock)() = ^{
+        void (^updateBlock)(void) = ^{
             topLayoutConstraint.constant = statusBarHeight;
             [view setNeedsLayout];
         };

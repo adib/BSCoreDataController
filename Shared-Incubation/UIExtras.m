@@ -94,7 +94,7 @@
 
         NSDictionary* titles = dict[@"titles"];
         if ([titles isKindOfClass:[NSDictionary class]]) {
-            void(^decodeState)() = ^(UIControlState state) {
+            void(^decodeState)(UIControlState state) = ^(UIControlState state) {
                 id obj = titles[@(state)];
                 if ([obj isKindOfClass:[NSAttributedString class]]) {
                     [button setAttributedTitle:obj forState:state];

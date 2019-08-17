@@ -303,13 +303,13 @@
     CGRect adViewFinalFrame = adView.frame;
     adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
     
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         //adView.frame = adViewFinalFrame;
         self.adViewBottomConstraint.constant = adViewFinalFrame.size.height;
         [view layoutIfNeeded];
     };
     
-    void(^completeSetup)()  = ^{
+    void(^completeSetup)(void)  = ^{
         NSArray* layoutConstraints = self.adViewLayoutConstraints;
         if (layoutConstraints) {
             [view removeConstraints:layoutConstraints];

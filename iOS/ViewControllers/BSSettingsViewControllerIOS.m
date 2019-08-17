@@ -166,7 +166,7 @@ enum {
     };
     
     // Cell with subtitle text that takes action when tapped, no disclosure indicator
-    UITableViewCell* (^detailActionCell)() = ^{
+    UITableViewCell* (^detailActionCell)(void) = ^{
         NSString* const cellID = @"detailActionCell";
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {
@@ -180,7 +180,7 @@ enum {
     };
     
     // Cell with single-line text and disclosure indicator
-    UITableViewCell* (^simpleActionCell)() = ^{
+    UITableViewCell* (^simpleActionCell)(void) = ^{
         NSString* const cellID = @"simpleActionCell";
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {
@@ -191,7 +191,7 @@ enum {
     };
     
     // Cell with subtitle and no disclosure indicator and does not respond to taps.
-    UITableViewCell* (^detailInfoCell)() = ^{
+    UITableViewCell* (^detailInfoCell)(void) = ^{
         NSString* const cellID = @"detailInfoCell";
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {

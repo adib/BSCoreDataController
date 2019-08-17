@@ -359,11 +359,11 @@
     CGRect adViewFinalFrame = adView.frame;
     adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
     
-    void(^positionFinalLocation)() = ^{
+    void(^positionFinalLocation)(void) = ^{
         adView.frame = adViewFinalFrame;
     };
     
-    void(^completeSetup)()  = ^{
+    void(^completeSetup)(void)  = ^{
         [adView removeFromSuperview];
         self.adViewLayoutConstraints = nil;
     };

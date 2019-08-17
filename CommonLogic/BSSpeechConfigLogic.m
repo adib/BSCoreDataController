@@ -86,10 +86,10 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
             
             NSManagedObject* obj = [NSEntityDescription insertNewObjectForEntityForName:entityName inManagedObjectContext:managedObjectContext];
             if (obj) {
-                if (!_addedObjects) {
-                    _addedObjects = [NSMutableSet new];
+                if (!self->_addedObjects) {
+                    self->_addedObjects = [NSMutableSet new];
                 }
-                [_addedObjects addObject:obj];
+                [self->_addedObjects addObject:obj];
                 [entityRecord enumerateKeysAndObjectsUsingBlock:^(NSString* attribute, id value, BOOL *stop) {
                     [obj setPrimitiveValue:value forKey:attribute];
                 }];

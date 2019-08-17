@@ -473,13 +473,17 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
     NSPersistentStore* __block persistentStore = nil;
     NSString* persistentStoreType = [self persistentStoreTypeForFileType:fileType];
     // deadlock fix.
+    NSError __block* underlyingOutError = nil;
     [objectContext performBlockAndWait:^{
         persistentStore = [storeCoordinator addPersistentStoreWithType:persistentStoreType
                                        configuration:configuration
                                                  URL:storeURL
                                              options:storeOptions
-                                               error:error];
+                                               error:&underlyingOutError];
     }];
+    if(error) {
+        *error = underlyingOutError;
+    }
     if (persistentStore) {
         _persistentStore = persistentStore;
     }

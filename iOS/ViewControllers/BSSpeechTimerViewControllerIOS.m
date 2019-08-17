@@ -1133,6 +1133,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
     selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
     navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
     
     [self presentViewController:navCtrl animated:YES completion:^{
         self.speechTypeSelectionViewController = selectionCtrl;

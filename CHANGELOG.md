@@ -1,6 +1,6 @@
 #  [Unreleased]
 
-
+ - Select Speech Type - now uses modal form sheet on iPad
 
 # 2019-07-17 Speech Timer for macOS 2.3
 

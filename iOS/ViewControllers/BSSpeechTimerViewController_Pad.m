@@ -419,14 +419,5 @@
 }
 
 
--(void) selectSpeechType:(id) sender
-{
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
-    [self presentInPopover:selectionCtrl fromSender:sender];
-    self.speechTypeSelectionViewController = selectionCtrl;
-    self.selectSpeechTypePopover = selectionCtrl.popoverPresentationController;
-}
-
-
 
 @end

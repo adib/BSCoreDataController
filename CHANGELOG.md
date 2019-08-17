@@ -1,6 +1,8 @@
 #  [Unreleased]
 
-## 2019-07-17 Speech Timer for macOS 2.3
+
+
+# 2019-07-17 Speech Timer for macOS 2.3
 
  - Updated to CocoaLumberjack 3.5.3
  - Updated to Fabric 1.10.1

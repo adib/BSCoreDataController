@@ -537,17 +537,14 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     if (bundleVersion) {
         [coder encodeObject:bundleVersion forKey:BSAppBuildNumberRestorationKey];
     }
-    
-    if (_speechTimerDataController) {
-        [coder encodeObject:_speechTimerDataController forKey:@"defaultSpeechTimerDataController"];
-    }
+    // don't save/restore speechTimerDataController since the app folder may be different on next launch.
     
     [coder encodeObject:@([[UIDevice currentDevice] userInterfaceIdiom]) forKey:@"userInterfaceIdiom"];
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    _speechTimerDataController = [coder decodeObjectForKey:@"defaultSpeechTimerDataController"];
+    
 }
 
 

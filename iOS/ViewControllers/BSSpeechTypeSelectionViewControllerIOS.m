@@ -17,23 +17,9 @@
 
 
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
+#import "BSSpeechTypeSelectionViewControllerIOS_Protected.h"
 
-@interface BSSpeechTypeSelectionViewControllerIOS ()<UIPickerViewDataSource,UIPickerViewDelegate,UITableViewDataSource,UITableViewDelegate,UITextFieldDelegate>
 
-@property (nonatomic,readonly) NSArray* speechTypeList;
-@property (nonatomic) CNContactStore* addressBook;
-@property (weak, nonatomic) UITextField* oratorNameTextField;
-
-@property (weak, nonatomic) UITableView *oratorNameSelectionTableView;
-
-@property (nonatomic,strong) NSArray<CNContact *> * oratorNameLookup;
-
-@property (nonatomic) BOOL requestingAddressBookAuth;
-
-@property (nonatomic,readwrite) BOOL selectedSpeechTypeChanged;
-@property (nonatomic,readwrite) BOOL selectedOratorNameChanged;
-
-@end
 
 static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterStyleFullName;
 
@@ -194,6 +180,17 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     self.oratorNameSelectionTableView = oratorNameSelectionTableView;
     self.oratorNameTextField = oratorNameTextField;
     
+    [self configureLayoutConstraints];
+}
+
+-(void) configureLayoutConstraints {
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
+    UIView* view = self.view;
+    UITableView* oratorNameSelectionTableView = self.oratorNameSelectionTableView;
+    UIPickerView* speechTypePicker = self.speechTypePicker;
+    UITextField* oratorNameTextField = self.oratorNameTextField;
+
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,oratorNameSelectionTableView,oratorNameTextField,speechTypePicker);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
         if (view != obj && [obj isKindOfClass:[UIView class]]) {
@@ -205,7 +202,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     [oratorNameTextField setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     
     NSDictionary* layoutMetrics = [params layoutMetrics];
-
+    
     // horizontal constraints
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameSelectionTableView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-textFieldLeftMarginMetric-[oratorNameTextField]-textFieldRightMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];

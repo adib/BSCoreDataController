@@ -6,7 +6,9 @@
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
 
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTypeSelectionViewControllerIOS_Phone.h"
+#import "BSSpeechTypeSelectionViewControllerIOS_Protected.h"
 
 @interface BSSpeechTypeSelectionViewControllerIOS_Phone ()
     @property (nonatomic,weak) NSLayoutConstraint* speechTypePickerHeightConstraint;
@@ -25,6 +27,43 @@
     [nc addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
 
 }
+
+-(void) configureLayoutConstraints {
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    
+    UIView* view = self.view;
+    UITableView* oratorNameSelectionTableView = self.oratorNameSelectionTableView;
+    UIPickerView* speechTypePicker = self.speechTypePicker;
+    UITextField* oratorNameTextField = self.oratorNameTextField;
+    
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,oratorNameSelectionTableView,oratorNameTextField,speechTypePicker);
+    [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
+        if (view != obj && [obj isKindOfClass:[UIView class]]) {
+            obj.translatesAutoresizingMaskIntoConstraints = NO;
+        }
+    }];
+    
+    [oratorNameSelectionTableView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
+    [oratorNameTextField setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
+    
+    NSDictionary* layoutMetrics = [params layoutMetrics];
+    
+    // horizontal constraints
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameSelectionTableView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-textFieldLeftMarginMetric-[oratorNameTextField]-textFieldRightMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    // vertical
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[oratorNameTextField]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+        // add some spacing below the nav bar on phones.
+        UIEdgeInsets oratorNameInset = oratorNameSelectionTableView.contentInset;
+        oratorNameInset.top = 64;
+        oratorNameSelectionTableView.contentInset = oratorNameInset;
+    }
+}
+
 
 - (void)didReceiveMemoryWarning {
     [super didReceiveMemoryWarning];
@@ -91,6 +130,8 @@
 
 -(NSLayoutConstraint *)speechTypePickerHeightConstraint
 {
+    // TODO: increase orator text field height
+    // TODO: move location of speehc type selection on iPad to top
     NSLayoutConstraint* c = _speechTypePickerHeightConstraint;
     if (!c) {
         c = [NSLayoutConstraint constraintWithItem:self.speechTypePicker attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:0];

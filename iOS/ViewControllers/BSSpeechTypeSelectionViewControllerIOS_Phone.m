@@ -29,6 +29,7 @@
 }
 
 -(void) configureLayoutConstraints {
+
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     UIView* view = self.view;
@@ -56,8 +57,12 @@
     // vertical
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[oratorNameTextField(>=oratorNameTextFieldMinHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+    const NSOperatingSystemVersion iOS_11 = (NSOperatingSystemVersion){11, 0, 0};
+    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
+    if (![processInfo isOperatingSystemAtLeastVersion:iOS_11]) {
+        // TODO: test workaround for iOS 10 and earlier in iPhone
         // add some spacing below the nav bar on phones.
+        self.edgesForExtendedLayout = UIRectEdgeTop;
         UIEdgeInsets oratorNameInset = oratorNameSelectionTableView.contentInset;
         oratorNameInset.top = 64;
         oratorNameSelectionTableView.contentInset = oratorNameInset;

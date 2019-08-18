@@ -405,7 +405,7 @@
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:ctrl];
     navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
     
-    ctrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissSpeechHistoryButton:)];
+    ctrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissModalViewController:)];
 
     [self presentViewController:navCtrl animated:YES completion:nil];
     //[self presentInPopover:navCtrl fromSender:sender];
@@ -424,7 +424,7 @@
     [self presentInPopover:contentCtrl fromSender:sender];
 }
 
--(void) onDismissSpeechHistoryButton:(id) sender
+-(IBAction) onDismissModalViewController:(id) sender
 {
     [self dismissViewControllerAnimated:YES completion:nil];
 }

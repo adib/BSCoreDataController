@@ -8,6 +8,7 @@
 
 #import <XCTest/XCTest.h>
 #import "BSSpeechTimerDataController.h"
+#import "BSSpeechHistoryLogic.h"
 
 @interface BSSpeechHistoryReportTests : XCTestCase
 
@@ -63,8 +64,20 @@
     }];
 }
 
--(void) testGenerateSpeechHistory {
+-(void) testGenerateSpeechHistoryReport {
     BSSpeechTimerDataController* ctrl = [self newDataController];
+    BSSpeechHistoryLogic* logic = ctrl.speechHistoryLogic;
+    // TODO: create entries
+    XCTestExpectation* reportGenerated = [self expectationWithDescription:@"Speech History Report Generated"];
+    [logic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+        XCTAssertNil(errorOrNil);
+        XCTAssertNotNil(report);
+        // TODO: assert data
+        [reportGenerated fulfill];
+    }];
+    [self waitForExpectations:@[reportGenerated] timeout:3];
+    
+
 }
 
 @end

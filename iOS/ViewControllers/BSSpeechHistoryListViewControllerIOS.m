@@ -16,17 +16,8 @@
 #import "BSSpeechTimerDataController.h"
 #import "BSAdvertisingManager.h"
 
-enum {
-    BSSpeechHistoryListViewControllerViewTagNone,
-};
+#import "BSSpeechHistoryListViewControllerIOS_Protected.h"
 
-@interface BSSpeechHistoryListViewControllerIOS ()<MFMailComposeViewControllerDelegate>
-    @property (nonatomic,weak) UIBarButtonItem* clearButton;
-    @property (nonatomic,weak) UIBarButtonItem* composeButton;
-
-    @property (nonatomic) BOOL viewVisible;
-    @property (nonatomic) BOOL needsReload;
-@end
 
 @implementation BSSpeechHistoryListViewControllerIOS
 
@@ -76,21 +67,25 @@ enum {
     [super viewDidLoad];
     
     
-    UINavigationItem* navigationItem = self.navigationItem;
     UIBarButtonItem* clearButton = [[UIBarButtonItem alloc]  initWithBarButtonSystemItem:UIBarButtonSystemItemTrash target:self action:@selector(onClearButtonTapped:)];
     UIBarButtonItem* composeButton = [[UIBarButtonItem alloc]  initWithBarButtonSystemItem:UIBarButtonSystemItemCompose target:self action:@selector(onExportButtonTapped:)];
 
-    navigationItem.leftBarButtonItem = clearButton;
-    navigationItem.rightBarButtonItem = composeButton;
     self.clearButton = clearButton;
     self.composeButton = composeButton;
- 
+    [self layoutNavigationButtons];
+    
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     [nc addObserver:self selector:@selector(reloadSpeechHistory:) name:BSSpeechHistoryLogicReloadHistoryNotification object:nil];
     [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
     self.needsReload = YES;
 }
+
+-(void)layoutNavigationButtons
+{
+    // overridden by subclasses
+}
+
 
 
 - (void)didReceiveMemoryWarning

@@ -401,8 +401,14 @@
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:[self.delegate speechHistoryListViewController]];
-    [self presentInPopover:navCtrl fromSender:sender];
+    BSSpeechHistoryListViewControllerIOS* ctrl = [self.delegate speechHistoryListViewController];
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:ctrl];
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    
+    ctrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissSpeechHistoryButton:)];
+
+    [self presentViewController:navCtrl animated:YES completion:nil];
+    //[self presentInPopover:navCtrl fromSender:sender];
 }
 
 
@@ -418,6 +424,10 @@
     [self presentInPopover:contentCtrl fromSender:sender];
 }
 
+-(void) onDismissSpeechHistoryButton:(id) sender
+{
+    [self dismissViewControllerAnimated:YES completion:nil];
+}
 
 
 @end

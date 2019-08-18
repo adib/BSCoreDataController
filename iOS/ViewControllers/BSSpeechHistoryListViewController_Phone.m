@@ -9,6 +9,7 @@
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 
+#import "BSSpeechHistoryListViewControllerIOS_Protected.h"
 #import "BSSpeechHistoryListViewController_Phone.h"
 
 @interface BSSpeechHistoryListViewController_Phone ()<BSAdvertisingManagerDelegate>
@@ -30,6 +31,13 @@
 -(void)viewDidLoad
 {
     [super viewDidLoad];
+}
+
+-(void) layoutNavigationButtons
+{
+    UINavigationItem* navigationItem = self.navigationItem;
+    navigationItem.leftBarButtonItem = self.clearButton;
+    navigationItem.rightBarButtonItem = self.composeButton;
 }
 
 -(void)viewWillAppear:(BOOL)animated

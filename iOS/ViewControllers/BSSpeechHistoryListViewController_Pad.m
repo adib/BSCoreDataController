@@ -7,6 +7,7 @@
 //
 
 #import "BSSpeechHistoryListViewController_Pad.h"
+#import "BSSpeechHistoryListViewControllerIOS_Protected.h"
 
 @interface BSSpeechHistoryListViewController_Pad ()
 
@@ -28,6 +29,16 @@
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
+
+-(void) layoutNavigationButtons
+{
+    UINavigationItem* navigationItem = self.navigationItem;
+    navigationItem.leftBarButtonItems = @[
+                                          self.composeButton,
+                                          self.clearButton
+                                          ];
+}
+
 
 - (void)didReceiveMemoryWarning
 {

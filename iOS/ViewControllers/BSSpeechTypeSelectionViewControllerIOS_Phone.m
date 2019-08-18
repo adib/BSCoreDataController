@@ -60,12 +60,16 @@
     const NSOperatingSystemVersion iOS_11 = (NSOperatingSystemVersion){11, 0, 0};
     NSProcessInfo* processInfo = [NSProcessInfo processInfo];
     if (![processInfo isOperatingSystemAtLeastVersion:iOS_11]) {
-        // TODO: test workaround for iOS 10 and earlier in iPhone
-        // add some spacing below the nav bar on phones.
+        // Workaround for iOS 10 and earlier in iPhone
+        // Add some spacing below the nav bar on phones.
+        CGFloat navBarHeight = 64;
         self.edgesForExtendedLayout = UIRectEdgeTop;
-        UIEdgeInsets oratorNameInset = oratorNameSelectionTableView.contentInset;
-        oratorNameInset.top = 64;
-        oratorNameSelectionTableView.contentInset = oratorNameInset;
+        UIEdgeInsets contentInset = oratorNameSelectionTableView.contentInset;
+        UIEdgeInsets scrollIndicatorInsets = oratorNameSelectionTableView.scrollIndicatorInsets;
+        contentInset.top = navBarHeight;
+        scrollIndicatorInsets.top = navBarHeight;
+        oratorNameSelectionTableView.contentInset = contentInset;
+        oratorNameSelectionTableView.scrollIndicatorInsets = scrollIndicatorInsets;
     }
 }
 

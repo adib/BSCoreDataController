@@ -123,6 +123,7 @@
 		C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
 		C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21123096BD5001B133A /* CommonLogicTests.m */; };
 		C05BD21A23096C75001B133A /* BSSpeechHistoryReportTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */; };
+		C05BD21D23098705001B133A /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
@@ -488,12 +489,19 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		C05BD21423096BD5001B133A /* PBXContainerItemProxy */ = {
+		C05BD21B230986FC001B133A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C094B5D02308FEB3004D4A36;
+			remoteInfo = iTemplateEngine;
+		};
+		C05BD21E2309871B001B133A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C0B903BF1773347F002694E4 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = C0B903C81773349C002694E4;
-			remoteInfo = SpeechTimerHD;
+			remoteGlobalIDString = C0A89441188D3B9A0082CE08;
+			remoteInfo = SpeechTimerHDbeta;
 		};
 		C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -857,6 +865,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C05BD21D23098705001B133A /* libiTemplateEngine.a in Frameworks */,
 				C0A8948B188D3B9A0082CE08 /* iAd.framework in Frameworks */,
 				C01928421D02A9C0006A94FC /* libssl.a in Frameworks */,
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
@@ -1694,7 +1703,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				C05BD21523096BD5001B133A /* PBXTargetDependency */,
+				C05BD21F2309871B001B133A /* PBXTargetDependency */,
 			);
 			name = CommonLogicTests;
 			productName = CommonLogicTests;
@@ -1715,6 +1724,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				C05BD21C230986FC001B133A /* PBXTargetDependency */,
 			);
 			name = SpeechTimerHDbeta;
 			productName = SpeechTimerHD;
@@ -2590,10 +2600,15 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		C05BD21523096BD5001B133A /* PBXTargetDependency */ = {
+		C05BD21C230986FC001B133A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = C0B903C81773349C002694E4 /* SpeechTimerHD */;
-			targetProxy = C05BD21423096BD5001B133A /* PBXContainerItemProxy */;
+			name = iTemplateEngine;
+			targetProxy = C05BD21B230986FC001B133A /* PBXContainerItemProxy */;
+		};
+		C05BD21F2309871B001B133A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0A89441188D3B9A0082CE08 /* SpeechTimerHDbeta */;
+			targetProxy = C05BD21E2309871B001B133A /* PBXContainerItemProxy */;
 		};
 		C094B5E72308FEFC004D4A36 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;

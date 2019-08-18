@@ -121,6 +121,8 @@
 		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
+		C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21123096BD5001B133A /* CommonLogicTests.m */; };
+		C05BD21A23096C75001B133A /* BSSpeechHistoryReportTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
@@ -486,6 +488,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		C05BD21423096BD5001B133A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0B903BF1773347F002694E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0B903C81773349C002694E4;
+			remoteInfo = SpeechTimerHD;
+		};
 		C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
@@ -611,6 +620,10 @@
 		C05843E617BBC5B400931FA1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = en.lproj/HistoryMailTemplate.csv; sourceTree = "<group>"; };
 		C05AEDC818968F9F00C0745A /* BSWebTracker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BSWebTracker.h; path = WebTracker/BSWebTracker.h; sourceTree = "<group>"; };
 		C05AEDC918968F9F00C0745A /* BSWebTracker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSWebTracker.m; path = WebTracker/BSWebTracker.m; sourceTree = "<group>"; };
+		C05BD20F23096BD5001B133A /* CommonLogicTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CommonLogicTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C05BD21123096BD5001B133A /* CommonLogicTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CommonLogicTests.m; sourceTree = "<group>"; };
+		C05BD21323096BD5001B133A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryReportTests.m; sourceTree = "<group>"; };
 		C06330FA18B4E7A6006ABF50 /* ILTranslucentView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ILTranslucentView.h; path = Source/ILTranslucentView.h; sourceTree = "<group>"; };
 		C06330FB18B4E7A6006ABF50 /* ILTranslucentView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ILTranslucentView.m; path = Source/ILTranslucentView.m; sourceTree = "<group>"; };
 		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
@@ -833,6 +846,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C05BD20C23096BD5001B133A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C0A8948A188D3B9A0082CE08 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1020,6 +1040,16 @@
 			path = WebTracker;
 			sourceTree = "<group>";
 		};
+		C05BD21023096BD5001B133A /* CommonLogicTests */ = {
+			isa = PBXGroup;
+			children = (
+				C05BD21123096BD5001B133A /* CommonLogicTests.m */,
+				C05BD21323096BD5001B133A /* Info.plist */,
+				C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */,
+			);
+			path = CommonLogicTests;
+			sourceTree = "<group>";
+		};
 		C06330F518B4E77E006ABF50 /* ILTranslucentView */ = {
 			isa = PBXGroup;
 			children = (
@@ -1204,6 +1234,7 @@
 				C0B903D21773349C002694E4 /* iOS */,
 				C0B903F2177335D6002694E4 /* OSX */,
 				C0C06F481775617B004FF4B4 /* OSX-Scaffold */,
+				C05BD21023096BD5001B133A /* CommonLogicTests */,
 				C0B903CB1773349C002694E4 /* Frameworks */,
 				C01928281D029201006A94FC /* Frameworks-OSX */,
 				C01928231D028E2C006A94FC /* Frameworks-iOS */,
@@ -1221,6 +1252,7 @@
 				C0C06F461775617B004FF4B4 /* SpeechTimerScaffold.app */,
 				C0DA7DB7188D34A200D6FE40 /* SpeechTimerBeta.app */,
 				C0A894C4188D3B9A0082CE08 /* SpeechTimerHDbeta.app */,
+				C05BD20F23096BD5001B133A /* CommonLogicTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1651,6 +1683,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C05BD20E23096BD5001B133A /* CommonLogicTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C05BD21623096BD5001B133A /* Build configuration list for PBXNativeTarget "CommonLogicTests" */;
+			buildPhases = (
+				C05BD20B23096BD5001B133A /* Sources */,
+				C05BD20C23096BD5001B133A /* Frameworks */,
+				C05BD20D23096BD5001B133A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C05BD21523096BD5001B133A /* PBXTargetDependency */,
+			);
+			name = CommonLogicTests;
+			productName = CommonLogicTests;
+			productReference = C05BD20F23096BD5001B133A /* CommonLogicTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		C0A89441188D3B9A0082CE08 /* SpeechTimerHDbeta */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C0A894C1188D3B9A0082CE08 /* Build configuration list for PBXNativeTarget "SpeechTimerHDbeta" */;
@@ -1759,6 +1809,12 @@
 				LastUpgradeCheck = 0930;
 				ORGANIZATIONNAME = "Basil Salad Software";
 				TargetAttributes = {
+					C05BD20E23096BD5001B133A = {
+						CreatedOnToolsVersion = 10.3;
+						DevelopmentTeam = F3VP86DSRS;
+						ProvisioningStyle = Automatic;
+						TestTargetID = C0B903C81773349C002694E4;
+					};
 					C0A89441188D3B9A0082CE08 = {
 						DevelopmentTeam = F3VP86DSRS;
 					};
@@ -1833,6 +1889,7 @@
 				C0C06F451775617B004FF4B4 /* SpeechTimerScaffold */,
 				C0DA7D4B188D34A200D6FE40 /* SpeechTimerBeta */,
 				C0A89441188D3B9A0082CE08 /* SpeechTimerHDbeta */,
+				C05BD20E23096BD5001B133A /* CommonLogicTests */,
 			);
 		};
 /* End PBXProject section */
@@ -1855,6 +1912,13 @@
 /* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
+		C05BD20D23096BD5001B133A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C0A8949F188D3B9A0082CE08 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2183,6 +2247,15 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C05BD20B23096BD5001B133A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */,
+				C05BD21A23096C75001B133A /* BSSpeechHistoryReportTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C0A89443188D3B9A0082CE08 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2517,6 +2590,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		C05BD21523096BD5001B133A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0B903C81773349C002694E4 /* SpeechTimerHD */;
+			targetProxy = C05BD21423096BD5001B133A /* PBXContainerItemProxy */;
+		};
 		C094B5E72308FEFC004D4A36 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = iTemplateEngine;
@@ -2602,6 +2680,86 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		C05BD21723096BD5001B133A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = F3VP86DSRS;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				INFOPLIST_FILE = CommonLogicTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.ios.CommonLogicTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHD.app/SpeechTimerHD";
+			};
+			name = Debug;
+		};
+		C05BD21823096BD5001B133A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = F3VP86DSRS;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				INFOPLIST_FILE = CommonLogicTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.ios.CommonLogicTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHD.app/SpeechTimerHD";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		C0A894C2188D3B9A0082CE08 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 73DFFB082FB4883A579F96F3 /* Pods-SpeechTimerHDbeta.debug.xcconfig */;
@@ -3249,6 +3407,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C05BD21623096BD5001B133A /* Build configuration list for PBXNativeTarget "CommonLogicTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C05BD21723096BD5001B133A /* Debug */,
+				C05BD21823096BD5001B133A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C0A894C1188D3B9A0082CE08 /* Build configuration list for PBXNativeTarget "SpeechTimerHDbeta" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

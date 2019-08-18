@@ -1819,7 +1819,7 @@
 						CreatedOnToolsVersion = 10.3;
 						DevelopmentTeam = F3VP86DSRS;
 						ProvisioningStyle = Automatic;
-						TestTargetID = C0B903C81773349C002694E4;
+						TestTargetID = C0A89441188D3B9A0082CE08;
 					};
 					C0A89441188D3B9A0082CE08 = {
 						DevelopmentTeam = F3VP86DSRS;
@@ -2729,7 +2729,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHD.app/SpeechTimerHD";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHDbeta.app/SpeechTimerHDbeta";
 			};
 			name = Debug;
 		};
@@ -2766,7 +2766,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHD.app/SpeechTimerHD";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SpeechTimerHDbeta.app/SpeechTimerHDbeta";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

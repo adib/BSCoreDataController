@@ -40,8 +40,6 @@
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C01928271D028E68006A94FC /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
-		C019282F1D02A1E0006A94FC /* libFlurry_7.6.3.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */; };
-		C01928301D02A1E3006A94FC /* libFlurry_7.6.3.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */; };
 		C01928361D02A837006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01928371D02A837006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
 		C019283E1D02A9AB006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928381D02A93F006A94FC /* libcrypto.a */; };
@@ -876,7 +874,6 @@
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
 				C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */,
-				C01928301D02A1E3006A94FC /* libFlurry_7.6.3.a in Frameworks */,
 				C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
 				C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */,
@@ -899,7 +896,6 @@
 				C01928371D02A837006A94FC /* libssl.a in Frameworks */,
 				C00561B4187153CB00EC3E38 /* CoreImage.framework in Frameworks */,
 				C01F8DA518708F74000D6BC2 /* CoreMotion.framework in Frameworks */,
-				C019282F1D02A1E0006A94FC /* libFlurry_7.6.3.a in Frameworks */,
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
 				C01928361D02A837006A94FC /* libcrypto.a in Frameworks */,
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,

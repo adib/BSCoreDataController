@@ -28,6 +28,7 @@
 @property (nonatomic,readwrite) BOOL selectedSpeechTypeChanged;
 @property (nonatomic,readwrite) BOOL selectedOratorNameChanged;
 
+-(void) configureLayoutConstraints;
 @end
 
 

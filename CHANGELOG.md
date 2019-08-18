@@ -1,6 +1,7 @@
 #  [Unreleased]
 
  - Select Speech Type - now uses modal form sheet on iPad
+ - Orator name text field is now minimum of 36 points to be more touch friendly
 
 # 2019-07-17 Speech Timer for macOS 2.3
 

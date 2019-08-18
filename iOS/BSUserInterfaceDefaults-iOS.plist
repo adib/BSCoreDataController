@@ -86,5 +86,7 @@
 	<real>0.2</real>
 	<key>statusBarAnimationInterval</key>
 	<real>0.25</real>
+	<key>oratorNameTextFieldMinHeightMetric</key>
+	<integer>36</integer>
 </dict>
 </plist>

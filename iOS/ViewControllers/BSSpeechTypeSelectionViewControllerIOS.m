@@ -183,41 +183,6 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     [self configureLayoutConstraints];
 }
 
--(void) configureLayoutConstraints {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-
-    UIView* view = self.view;
-    UITableView* oratorNameSelectionTableView = self.oratorNameSelectionTableView;
-    UIPickerView* speechTypePicker = self.speechTypePicker;
-    UITextField* oratorNameTextField = self.oratorNameTextField;
-
-    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,oratorNameSelectionTableView,oratorNameTextField,speechTypePicker);
-    [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
-        if (view != obj && [obj isKindOfClass:[UIView class]]) {
-            obj.translatesAutoresizingMaskIntoConstraints = NO;
-        }
-    }];
-    
-    [oratorNameSelectionTableView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
-    [oratorNameTextField setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
-    
-    NSDictionary* layoutMetrics = [params layoutMetrics];
-    
-    // horizontal constraints
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[oratorNameSelectionTableView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|-textFieldLeftMarginMetric-[oratorNameTextField]-textFieldRightMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    
-    // vertical
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[oratorNameTextField]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    
-    if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
-        // add some spacing below the nav bar on phones.
-        UIEdgeInsets oratorNameInset = oratorNameSelectionTableView.contentInset;
-        oratorNameInset.top = 64;
-        oratorNameSelectionTableView.contentInset = oratorNameInset;
-    }
-}
 
 
 - (void)viewDidLoad

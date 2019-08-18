@@ -8,6 +8,7 @@
 
 #import "FoundationAdditions.h"
 #import "BSSpeechConfigViewController_Phone.h"
+#import "BSSpeechConfigViewControllerIOS_Protected.h"
 
 @interface BSSpeechConfigViewController_Phone ()
 
@@ -18,9 +19,15 @@
 -(void)viewDidLoad
 {
     [super viewDidLoad];
-    
-
 }
+
+
+-(void) configureNavigationButtons
+{
+    self.navigationItem.leftBarButtonItem = self.editButtonItem;
+    self.navigationItem.rightBarButtonItem = self.addButton;
+}
+
 
 -(void)viewWillAppear:(BOOL)animated
 {

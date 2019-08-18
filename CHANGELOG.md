@@ -6,6 +6,7 @@
  - Orator name text field is now minimum of 36 points to be more touch friendly.
  - Orator name text field is placed on top of the view controller on iPad so that the on-screen keyboard doesn't obscure it.
 - Make Speech History List modal on iPad
+- Make Speech Type List modal on iPad
 
 # 2019-07-17 Speech Timer for macOS 2.3
 

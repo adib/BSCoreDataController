@@ -7,6 +7,7 @@
 //
 
 #import "BSSpeechConfigViewController_Pad.h"
+#import "BSSpeechConfigViewControllerIOS_Protected.h"
 
 @interface BSSpeechConfigViewController_Pad ()
 
@@ -18,6 +19,16 @@
 {
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+}
+
+
+
+-(void) configureNavigationButtons
+{
+    self.navigationItem.leftBarButtonItems = @[
+                                            self.addButton,
+                                            self.editButtonItem
+                                            ];
 }
 
 - (void)didReceiveMemoryWarning

@@ -416,8 +416,8 @@
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:self.delegate.speechConfigViewController];
-    [self presentInPopover:navCtrl fromSender:sender];
+    UIViewController* contentCtrl = self.delegate.speechConfigViewController;
+    [self presentFormSheet:contentCtrl];
 }
 
 -(void) onSettingsButton:(id) sender

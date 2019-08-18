@@ -652,6 +652,7 @@
 		C091227A17CE3DA100D4BE75 /* BSDisplayTextField.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSDisplayTextField.h; sourceTree = "<group>"; };
 		C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSDisplayTextField.m; sourceTree = "<group>"; };
 		C094B5EA23091136004D4A36 /* BSSpeechHistoryListViewControllerIOS_Protected.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryListViewControllerIOS_Protected.h; sourceTree = "<group>"; };
+		C094B5EB23093BD5004D4A36 /* BSSpeechConfigViewControllerIOS_Protected.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechConfigViewControllerIOS_Protected.h; sourceTree = "<group>"; };
 		C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Ext.h; sourceTree = "<group>"; };
 		C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Ext.m; sourceTree = "<group>"; };
 		C09A2B6918A62B710071C9FD /* BSLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLabel.h; sourceTree = "<group>"; };
@@ -1344,6 +1345,7 @@
 		C0B90407177338FC002694E4 /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				C094B5EB23093BD5004D4A36 /* BSSpeechConfigViewControllerIOS_Protected.h */,
 				C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */,
 				C04E72691781A83800381D0C /* BSSpeechTimerViewControllerIOS_Private.h */,
 				C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */,

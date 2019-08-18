@@ -17,10 +17,9 @@
 #import "BSSpeechType.h"
 #import "BSSpeechTypeCellViewIOS.h"
 #import "BSSpeechTypeEditViewControllerIOS.h"
+#import "BSSpeechConfigViewControllerIOS_Protected.h"
 
-@interface BSSpeechConfigViewControllerIOS ()
-    @property (nonatomic,strong) NSIndexPath* editingIndexPath;
-@end
+
 
 
 @implementation BSSpeechConfigViewControllerIOS {
@@ -123,8 +122,8 @@
     tableView.rowHeight = [BSSpeechTypeCellViewIOS defaultHeight];
     
     UIBarButtonItem* addButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(handleAddSpeechType:)];
-    self.navigationItem.leftBarButtonItem = self.editButtonItem;
-    self.navigationItem.rightBarButtonItem = addButton;
+    self.addButton = addButton;
+    [self configureNavigationButtons];
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
@@ -132,6 +131,10 @@
     [nc addObserver:self selector:@selector(contentSizeCategoryDidChange:) name:UIContentSizeCategoryDidChangeNotification object:nil];
 }
 
+-(void) configureNavigationButtons
+{
+    // subclasses will override
+}
 
 - (void)didReceiveMemoryWarning
 {

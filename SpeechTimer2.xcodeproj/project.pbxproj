@@ -1267,13 +1267,13 @@
 		C0B903D21773349C002694E4 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				C0B903DB1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.h */,
+				C0B903DC1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m */,
 				C0A677BE177E897500A5AB68 /* Assets.xcassets */,
 				C06F7CD3186AC82E0027E9BB /* Receigen */,
 				C0C0187117BF93B70068DB03 /* Resources */,
 				C0B90407177338FC002694E4 /* ViewControllers */,
 				C0B90408177338FC002694E4 /* Views */,
-				C0B903DB1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.h */,
-				C0B903DC1773349D002694E4 /* BSSpeechTimerAppDelegateIOS.m */,
 				C0B903D31773349C002694E4 /* Supporting Files */,
 				C07C462518708D6300B0DB4F /* BSSpeechTimerMotionHandler.h */,
 				C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */,

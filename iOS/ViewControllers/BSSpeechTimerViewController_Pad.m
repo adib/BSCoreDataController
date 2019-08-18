@@ -52,7 +52,15 @@
         popoverCtrl.delegate = self;
     }
     [self  presentViewController:contentCtrl animated:YES completion:nil];
+}
 
+-(void) presentFormSheet:(UIViewController*) contentCtrl
+{
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:contentCtrl];
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    UIBarButtonItem* doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissModalViewController:)];
+    contentCtrl.navigationItem.rightBarButtonItem = doneButton;
+    [self presentViewController:navCtrl animated:YES completion:nil];
 }
 
 #pragma mark UIViewController
@@ -402,13 +410,7 @@
 -(void) onSpeechHistoryButton:(id) sender
 {
     BSSpeechHistoryListViewControllerIOS* ctrl = [self.delegate speechHistoryListViewController];
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:ctrl];
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    
-    ctrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissModalViewController:)];
-
-    [self presentViewController:navCtrl animated:YES completion:nil];
-    //[self presentInPopover:navCtrl fromSender:sender];
+    [self presentFormSheet:ctrl];
 }
 
 
@@ -421,7 +423,7 @@
 -(void) onSettingsButton:(id) sender
 {
     UIViewController* contentCtrl = [self.delegate settingsViewController];
-    [self presentInPopover:contentCtrl fromSender:sender];
+    [self presentFormSheet:contentCtrl];
 }
 
 -(IBAction) onDismissModalViewController:(id) sender

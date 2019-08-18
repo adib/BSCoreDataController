@@ -247,27 +247,34 @@ NSString* const BSCoreDataControllerStoresDidChangeNotification = @"BSCoreDataCo
             NSFileManager* fm = [NSFileManager defaultManager];
             NSError* fmError = nil;
             
-            NSURL* storeContentURL  = [newURL URLByAppendingPathComponent:[[self class] storeContentName]];
-            if([fm createDirectoryAtURL:storeContentURL withIntermediateDirectories:YES attributes:nil error:&fmError]) {
-                NSURL* persistentStoreURL = [storeContentURL URLByAppendingPathComponent:[[self class] persistentStoreName]];
-                NSError* configureError = nil;
-                if(![self configurePersistentStoreCoordinatorForURL:persistentStoreURL ofType:nil modelConfiguration:nil storeOptions:storeOptions error:&configureError]) {
-                    if (configureError) {
-                        [self handleError:configureError userInteractionPermitted:YES];
-                    }
-                    returnSuccess(NO);
-                    return;
-                } else {
-                    [newURL setResourceValue:@YES forKey:NSURLIsPackageKey error:nil];
-                    if (fileType) {
-                        [newURL setResourceValue:fileType forKey:NSURLTypeIdentifierKey error:nil];
-                    }
-                }
-            } else {
-                if (fmError) {
+            if(![newURL checkResourceIsReachableAndReturnError:nil]) {
+                if(![fm createDirectoryAtURL:newURL withIntermediateDirectories:YES attributes:nil error:&fmError]) {
                     [self handleError:fmError userInteractionPermitted:YES];
                     returnSuccess(NO);
-                    return;
+                }
+                [newURL setResourceValue:@YES forKey:NSURLIsPackageKey error:nil];
+            }
+            fmError = nil;
+            
+            NSURL* storeContentURL  = [newURL URLByAppendingPathComponent:[[self class] storeContentName]];
+            if(![storeContentURL checkResourceIsReachableAndReturnError:nil]) {
+                if(![fm createDirectoryAtURL:storeContentURL withIntermediateDirectories:YES attributes:nil error:&fmError]) {
+                    [self handleError:fmError userInteractionPermitted:NO];
+                    returnSuccess(NO);
+                }
+            }
+
+            NSURL* persistentStoreURL = [storeContentURL URLByAppendingPathComponent:[[self class] persistentStoreName]];
+            NSError* configureError = nil;
+            if(![self configurePersistentStoreCoordinatorForURL:persistentStoreURL ofType:nil modelConfiguration:nil storeOptions:storeOptions error:&configureError]) {
+                if (configureError) {
+                    [self handleError:configureError userInteractionPermitted:YES];
+                }
+                returnSuccess(NO);
+                return;
+            } else {
+                if (fileType) {
+                    [newURL setResourceValue:fileType forKey:NSURLTypeIdentifierKey error:nil];
                 }
             }
             returnSuccess(YES);

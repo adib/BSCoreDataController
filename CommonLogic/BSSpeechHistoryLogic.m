@@ -20,16 +20,7 @@
 #import "BSSpeechType.h"
 #import "MGTemplateEngine.h"
 
-@interface BSSpeechHistoryLogic ()
-
-
-@property (nonatomic,strong,readonly) NSMutableArray* dailySpeechHistory;
-@property (nonatomic,strong,readonly) NSMutableArray* historyLabels;
-
-@property (nonatomic,strong,readonly) NSDateFormatter* historyLabelDateFormatter;
-
-@end
-
+#import "BSSpeechHistoryLogic_Protected.h"
 
 @implementation BSSpeechHistoryLogic {
     BOOL _loaded;

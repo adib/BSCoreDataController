@@ -9,6 +9,9 @@
 #import <XCTest/XCTest.h>
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechHistoryLogic.h"
+#import "BSSpeechHistoryReport.h"
+#import "BSSpeechLog.h"
+#import "BSSpeechHistoryLogic_Protected.h"
 
 @interface BSSpeechHistoryReportTests : XCTestCase
 
@@ -68,11 +71,33 @@
     BSSpeechTimerDataController* ctrl = [self newDataController];
     BSSpeechHistoryLogic* logic = ctrl.speechHistoryLogic;
     // TODO: create entries
+    NSManagedObjectContext* ctx = ctrl.managedObjectContext;
+    BSSpeechLog* item1 = [BSSpeechLog insertInManagedObjectContext:ctx];
+    item1.timeMarkGreen = @(1);
+    item1.timeMarkYellow = @(2);
+    item1.timeMarkRed = @(3);
+    item1.speechTypeName = @"Sample Speech";
+    item1.oratorName = @"John Doe";
+    item1.completed = @(YES);
+    NSDate* now = [NSDate date];
+    item1.startTime = [now dateByAddingTimeInterval:-11];
+    item1.stopTime = [now dateByAddingTimeInterval:-10];
+    [logic loadData];
     XCTestExpectation* reportGenerated = [self expectationWithDescription:@"Speech History Report Generated"];
     [logic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
         XCTAssertNil(errorOrNil);
         XCTAssertNotNil(report);
         // TODO: assert data
+        NSString* htmlReport = [report reportHTML];
+        XCTAssertNotNil(htmlReport);
+        XCTAssertGreaterThan([htmlReport length], 0);
+        
+        NSData* csvReport = [report reportCSV];
+        XCTAssertNotNil(csvReport);
+        XCTAssertGreaterThan([csvReport length], 0);
+        NSString* csvString = [[NSString alloc] initWithData:csvReport encoding:NSUTF8StringEncoding];
+        NSArray* lines = [csvString componentsSeparatedByString:@"\n"];
+        XCTAssertEqual([lines count], 3);
         [reportGenerated fulfill];
     }];
     [self waitForExpectations:@[reportGenerated] timeout:10];

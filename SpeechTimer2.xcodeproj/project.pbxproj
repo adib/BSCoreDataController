@@ -676,6 +676,7 @@
 		C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Ext.m; sourceTree = "<group>"; };
 		C09A2B6918A62B710071C9FD /* BSLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLabel.h; sourceTree = "<group>"; };
 		C09A2B6A18A62B710071C9FD /* BSLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLabel.m; sourceTree = "<group>"; };
+		C09CED3C230ECB6700B5C612 /* BSSpeechHistoryLogic_Protected.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic_Protected.h; sourceTree = "<group>"; };
 		C09D634C179ABF8C00823647 /* pop.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = pop.aif; sourceTree = "<group>"; };
 		C09D634D179ABF8C00823647 /* doorbell.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = doorbell.aif; sourceTree = "<group>"; };
 		C09D634E179ABF8C00823647 /* alarm.aif */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm.aif; sourceTree = "<group>"; };
@@ -1664,6 +1665,7 @@
 				C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */,
 				C0A894CE188D480F0082CE08 /* BSSpeechTimerAppDelegate.h */,
 				C0A894CF188D480F0082CE08 /* BSSpeechTimerAppDelegate.m */,
+				C09CED3C230ECB6700B5C612 /* BSSpeechHistoryLogic_Protected.h */,
 			);
 			path = CommonLogic;
 			sourceTree = "<group>";

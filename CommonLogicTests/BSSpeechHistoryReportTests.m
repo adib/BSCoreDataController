@@ -100,9 +100,7 @@
         XCTAssertEqual([lines count], 3);
         [reportGenerated fulfill];
     }];
-    [self waitForExpectations:@[reportGenerated] timeout:10];
-    
-
+    [self waitForExpectations:@[reportGenerated] timeout:3];
 }
 
 @end

@@ -154,17 +154,9 @@ NSData* BSGetMACAddress(void);
 
 @end
 
-static inline id<BSAppDelegate> BSGetAppDelegate()
-{
-#if TARGET_OS_IPHONE
-    id<BSAppDelegate> appDelegate = (id<BSAppDelegate>)[UIApplication sharedApplication].delegate;
-#else
-    id<BSAppDelegate> appDelegate = (id<BSAppDelegate>)[NSApplication sharedApplication].delegate;
-#endif
-    return appDelegate;
-}
 
 // ---
 
 NSString* BSTrackingURLString(NSString* baseString, NSString* term);
 
+NSString* BSGetAppDisplayName(void);

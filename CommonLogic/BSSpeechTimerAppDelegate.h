@@ -20,8 +20,6 @@ UIResponder
 NSObject
 #endif
 
--(NSString *)appDisplayName;
-
 -(NSString*) appProductURLString;
 
 -(IBAction) showAppPurchaseScreen:(id)sender;

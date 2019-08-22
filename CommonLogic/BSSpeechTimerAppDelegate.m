@@ -153,10 +153,6 @@
 #pragma mark BSAppDelegate
 
 
--(NSString *)appDisplayName
-{
-    return @"Speech Timer";
-}
 
 -(NSString*) appProductURLString
 {
@@ -180,10 +176,11 @@
 
 -(IBAction) showAppFeedbackScreen:(id)sender
 {
+    NSString* appDisplayName = BSGetAppDisplayName();
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
     NSString* appVersion = infoDictionary[@"CFBundleShortVersionString"];
     NSString* appBuild = infoDictionary[@"CFBundleVersion"];
-    NSString* subject = [NSString stringWithFormat:NSLocalizedString(@"Feedback: %@ %@ (%@)",@"Feedback Subject"),[self appDisplayName],appVersion,appBuild];
+    NSString* subject = [NSString stringWithFormat:NSLocalizedString(@"Feedback: %@ %@ (%@)",@"Feedback Subject"),appDisplayName, appVersion,appBuild];
     NSString* defaultRecipient = @"support@basil-salad.com";
     
 #if TARGET_OS_IPHONE

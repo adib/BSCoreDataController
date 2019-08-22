@@ -516,7 +516,7 @@ NSData* BSGetMACAddress(void)
 NSString* BSTrackingURLString(NSString* baseString, NSString* term)
 {
     NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
-    NSString* appDisplayName = [BSGetAppDelegate() appDisplayName];
+    NSString* appDisplayName = BSGetAppDisplayName();
     static NSCharacterSet* urlValueCharacterSet;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
@@ -531,5 +531,15 @@ NSString* BSTrackingURLString(NSString* baseString, NSString* term)
     return url;
 }
 
+NSString* BSGetAppDisplayName()
+{
+    static NSString* displayName = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        NSDictionary* infoDictionary = [[NSBundle mainBundle] infoDictionary];
+        displayName = [infoDictionary objectForKey:@"BSAppDisplayName"];
+    });
+    return displayName;
+}
 
 

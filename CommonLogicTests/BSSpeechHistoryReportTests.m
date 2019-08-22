@@ -75,7 +75,7 @@
         // TODO: assert data
         [reportGenerated fulfill];
     }];
-    [self waitForExpectations:@[reportGenerated] timeout:3];
+    [self waitForExpectations:@[reportGenerated] timeout:10];
     
 
 }

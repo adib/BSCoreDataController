@@ -44,5 +44,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>BSAppDisplayName</key>
+	<string>Speech Timer</string>
 </dict>
 </plist>

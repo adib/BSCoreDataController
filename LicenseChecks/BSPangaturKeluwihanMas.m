@@ -133,7 +133,8 @@ void BSFMStartupVerify(NSArray* allOptionalFeatureIdentifiers)
             });
         };
 #if TARGET_OS_IPHONE
-        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,[BSFMFeatureManager defaultInstance]);
+        //InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock,[BSFMFeatureManager defaultInstance]);
+        InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock);
 #else
         // in OS X, the app just quits with exit code 173 without requesting an App Store refresh.
         InAppStart_CheckInAppPurchases(featureIdentifiers,validationBlock);

@@ -2157,7 +2157,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/iOS/Receigen\"\nOS_TYPE=\"ios\"\nVERSION_KEY=\"CFBundleVersion\"\n\n. ./BuildScripts/receigen_functions.sh\n\ncheck_generate InAppStart CheckInApp RefreshReceipt \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_ios.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_ios.h\" &\n\nwait\n\n\n";
+			shellScript = "# Make sure the destination directory exists\nRECEIGEN_OUTPUT_DIR=\"$PROJECT_DIR/iOS/Receigen\"\nOS_TYPE=\"ios\"\nVERSION_KEY=\"CFBundleVersion\"\n\n. ./BuildScripts/receigen_functions.sh\n\n\ncheck_generate InAppStart CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_start_ios.h\" &\ncheck_generate InAppFirstRefresh CheckInApp DoNothing \"$RECEIGEN_OUTPUT_DIR/receigen_inapp_first_refresh_ios.h\" &\n\nwait\n\n\n";
 		};
 		C0A89442188D3B9A0082CE08 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;

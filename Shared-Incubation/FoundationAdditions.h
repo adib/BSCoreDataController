@@ -144,8 +144,6 @@ NSData* BSGetMACAddress(void);
 
 @protocol BSAppDelegate <NSObject>
 
--(NSString*) appDisplayName;
-
 -(NSString*) appProductURLString;
 
 -(IBAction) showAppPurchaseScreen:(id)sender;

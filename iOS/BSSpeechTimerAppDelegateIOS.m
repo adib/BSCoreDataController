@@ -439,10 +439,6 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
         }
     }
     
-#ifdef BETA_VERSION
-    DDLogDebug(@"Not showing advertisement for beta version");
-    return NO;
-#endif
 
 
     if (!poseForLaunchImage) {

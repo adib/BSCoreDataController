@@ -16,6 +16,3 @@ url=ssh://adib@alexandria.yishun.cutecoder.org/shares/githome/BSCoreDataControll
 [submodule "Externals/ILTranslucentView"]
 	path = Externals/ILTranslucentView
 	url = https://github.com/adib/ILTranslucentView.git
-[submodule "Externals/TimeLightTester"]
-	path = Externals/TimeLightTester
-	url = adib@alexandria.local:/shares/githome/TimeLightTester.git

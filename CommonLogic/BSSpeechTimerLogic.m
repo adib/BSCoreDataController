@@ -16,7 +16,6 @@
 #import "Flurry.h"
 #endif
 
-#import "BSAudioLightController.h"
 
 #import "BSSpeechTimerDataController.h"
 
@@ -58,7 +57,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 
 @implementation BSSpeechTimerLogic {
     float _currentProgress;
@@ -107,65 +105,41 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
             [timer invalidate];
         }
         
-        BSAudioLightController* audioLightController = [BSAudioLightController defaultInstance];
-        const BSAudioLightItem allLightItems = BSAudioLightItemGreen | BSAudioLightItemYellow | BSAudioLightItemRed;
         
         NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
         BOOL alertSoundEnabled = [userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert];
-        BOOL timeLightEnabled = [audioLightController enabled];
 
         // TODO: test this
         BOOL activatingLight = NO;
         switch (currentProgress) {
             case BSSpeechTimeMarkGreen:
-                if (timeLightEnabled) {
-                    [audioLightController audioLightItem:allLightItems setActive:NO];
-                    [audioLightController audioLightItem:BSAudioLightItemGreen setActive:YES];
-                } else if (alertSoundEnabled) {
+                if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markGreenSound);
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkYellow:
-                if (timeLightEnabled) {
-                    [audioLightController audioLightItem:allLightItems setActive:NO];
-                    [audioLightController audioLightItem:BSAudioLightItemYellow setActive:YES];
-                } else if (alertSoundEnabled) {
+                if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markYellowSound);
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkRed:
-                if (timeLightEnabled) {
-                    [audioLightController audioLightItem:allLightItems setActive:NO];
-                    [audioLightController audioLightItem:BSAudioLightItemRed setActive:YES];
-                } else if (alertSoundEnabled) {
+                if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markRedSound);
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkBlink:
-                if (timeLightEnabled) {
-                    [audioLightController audioLightItem:allLightItems setActive:YES];
-                } else if (alertSoundEnabled) {
+                if (alertSoundEnabled) {
                     AudioServicesPlayAlertSound(self.markBlinkSound);
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkStop:
-                if (timeLightEnabled) {
-                    [audioLightController audioLightItem:allLightItems | BSAudioLightItemBuzzer setActive:NO];
-                }
                 break;
             default: // nothing here
                 break;
-        }
-        if (activatingLight && alertSoundEnabled && timeLightEnabled) {
-            // sound buzzer
-            [audioLightController audioLightItem:BSAudioLightItemBuzzer setActive:YES];
-            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(BSSpeechTimerLogicBuzzerDuration * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                [audioLightController audioLightItem:BSAudioLightItemBuzzer setActive:NO];
-            });
         }
 	}
     
@@ -238,7 +212,6 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
 {
     BSSpeechTimerMemento* memento = self.memento;
     memento.speechLog = nil;
-    [[BSAudioLightController defaultInstance] reset];
 }
 
 
@@ -371,10 +344,7 @@ SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAudioLightController)
             // TODO: add analytics for OS X as well
 #if TARGET_OS_IPHONE
         {
-            NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];            
-            NSMutableDictionary* eventParams = [NSMutableDictionary new];
-            eventParams[BSAnalyticsParameterTimeLightEnabled] = NSBOOL([userDefaults boolForKey:BSAudioLightEnabledPrefKey]);
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:eventParams timed:YES];
+            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:nil timed:YES];
         }
 #else
             [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-start"];

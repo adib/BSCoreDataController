@@ -574,6 +574,7 @@
 		C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeSelectionViewControllerIOS.m; sourceTree = "<group>"; };
 		C0379B5017983563004F15B3 /* UIKitAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UIKitAdditions.h; sourceTree = "<group>"; };
 		C0379B5117983563004F15B3 /* UIKitAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UIKitAdditions.m; sourceTree = "<group>"; };
+		C037FB68231217A80076432E /* NOTES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = NOTES.md; sourceTree = "<group>"; };
 		C03A1A3C1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryListViewControllerIOS.h; sourceTree = "<group>"; };
 		C03A1A3D1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryListViewControllerIOS.m; sourceTree = "<group>"; };
 		C03A1A3F1786FE0400C9EB13 /* BSSpeechHistoryListViewController_Phone.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryListViewController_Phone.h; sourceTree = "<group>"; };
@@ -1188,6 +1189,7 @@
 		C0B903BE1773347F002694E4 = {
 			isa = PBXGroup;
 			children = (
+				C037FB68231217A80076432E /* NOTES.md */,
 				C0A990DD22DD3A6300A7A5A5 /* CHANGELOG.md */,
 				C0882F601942035000AC4076 /* LicenseChecks */,
 				C09FE32C17D37444009CFC9E /* Documents */,

@@ -70,7 +70,5 @@
 	<integer>30</integer>
 	<key>poseForLaunchImage</key>
 	<false/>
-	<key>useScreenshotPreloadData</key>
-	<false/>
 </dict>
 </plist>

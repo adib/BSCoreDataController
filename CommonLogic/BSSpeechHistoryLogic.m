@@ -48,8 +48,8 @@
     }
     NSArray* speechLog = [BSSpeechLog listInManagedObjectContext:objectContext];
 #if BETA_VERSION
-    BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
-    if ([defaults[@"useScreenshotPreloadData"] boolValue]) {
+    NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+    if ([defaults boolForKey:@"useScreenshotPreloadData"]) {
         [speechLog enumerateObjectsUsingBlock:^(BSSpeechLog* log, NSUInteger idx, BOOL *stop) {
             [objectContext deleteObject:log];
         }];

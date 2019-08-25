@@ -17,4 +17,4 @@
 /**
  Creates a blank UIWindow for alert view controller.
  */
-UIWindow* BSNewAlertWindow();
+UIWindow* BSNewAlertWindow(void);

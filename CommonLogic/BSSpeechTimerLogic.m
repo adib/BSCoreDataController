@@ -575,6 +575,8 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     {
         NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
         if ([defaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
+            self.memento.lastTimeMark = BSSpeechTimeMarkStarted;
+
             BSSpeechLog* speechLog = self.speechLog;
             NSManagedObjectContext* objectContext = speechLog.managedObjectContext;
             NSFetchRequest* fetch = [NSFetchRequest new];
@@ -585,8 +587,12 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
             BSSpeechType* speechType = [result firstObject];
             [self setSpeechType:speechType];
             [self setOratorName:@"Sarah Connor" unifiedContactIdentifier:nil];
-            NSTimeInterval speechLogTime = 64; // one minute four seconds
-            speechLog.startTime = [NSDate dateWithTimeIntervalSinceNow:-speechLogTime];
+            
+            dispatch_async(dispatch_get_main_queue(), ^{
+                NSTimeInterval speechLogTime = 64; // one minute four seconds
+                speechLog.startTime = [NSDate dateWithTimeIntervalSinceNow:-speechLogTime];
+                [self updateDisplay:nil];
+            });
         }
     }
 #endif

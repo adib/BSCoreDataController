@@ -23,6 +23,8 @@ NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationK
 
 NSString* const BSSpeechTimerRetentionMessageKey = @"BSSpeechTimerRetentionMessageKey";
 
+NSString* const BSSpeechTimerPrefKeyScreenshotMode = @"useScreenshotPreloadData";
+
 
 
 // BEGIN: Pinch Media Beacon Names

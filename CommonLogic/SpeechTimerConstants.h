@@ -17,6 +17,8 @@ extern NSString* const BSSpeechTimerPrefKeyTimeMarkAlert;
 extern NSString* const BSSpeechTimerPrefKeyAlertBlinkSound;
 extern NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag;
 
+extern NSString* const BSSpeechTimerPrefKeyScreenshotMode;
+
 NSString* BSAppTipsURLString(void);
 NSString* BSMobileStoreURLString(void);
 NSString* BSAppMailReferralURLString(void);

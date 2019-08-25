@@ -187,6 +187,17 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
         [updateTimer setTolerance:[params[@"timerIndicatorRefreshToleranceInterval"] doubleValue]];
     }
     self.updateTimer = updateTimer;
+#if BETA_VERSION
+    {
+        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+        if ([defaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
+            // cancel the timer in screenshot mode
+            [updateTimer invalidate];
+            [self keepAwake:NO];
+            self.updateTimer = nil;
+        }
+    }
+#endif
 }
 
 
@@ -560,7 +571,27 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     if (self.memento.timerStarted && !self.updateTimer) {
         [self scheduleTimer];
     }
+#if BETA_VERSION
+    {
+        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
+        if ([defaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
+            BSSpeechLog* speechLog = self.speechLog;
+            NSManagedObjectContext* objectContext = speechLog.managedObjectContext;
+            NSFetchRequest* fetch = [NSFetchRequest new];
+            fetch.entity = [BSSpeechType entityInManagedObjectContext:objectContext];
+            fetch.predicate = [NSPredicate predicateWithFormat:@"%K == %@", @"speechTypeName", @"Table Topic"];
+            fetch.fetchLimit = 1;
+            NSArray* result = [objectContext executeFetchRequest:fetch error:nil];
+            BSSpeechType* speechType = [result firstObject];
+            [self setSpeechType:speechType];
+            [self setOratorName:@"Sarah Connor" unifiedContactIdentifier:nil];
+            NSTimeInterval speechLogTime = 64; // one minute four seconds
+            speechLog.startTime = [NSDate dateWithTimeIntervalSinceNow:-speechLogTime];
+        }
+    }
+#endif
     [self updateTimerControlButtonLabels];
+
     [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
 }
 

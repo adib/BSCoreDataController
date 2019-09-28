@@ -139,6 +139,32 @@
         if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPad) {
             loadEntriesFromResource(@"BSUserInterfaceDefaults-iPad");
         }
+        if (@available(iOS 13,*)) {
+            const CGFloat backgroundColorAlpha = 0.5;
+            const CGFloat darkColorAlpha = 0.1;
+            
+            _parameterValues[@"tintColor"] = [UIColor colorNamed:@"BSTintColor"];
+            _parameterValues[@"defaultButtonBackgroundColor"] = [UIColor tertiarySystemFillColor];
+            _parameterValues[@"defaultBackgroundColor"] = [UIColor systemBackgroundColor];
+            _parameterValues[@"defaultTextColor"] = [UIColor labelColor];
+            
+            UIColor* greenColor = [UIColor systemGreenColor];
+            UIColor* yellowColor = [UIColor systemYellowColor];
+            UIColor* redColor = [UIColor systemRedColor];
+            
+            _parameterValues[@"timerIndicatorGreenTextColor"] = greenColor;
+            _parameterValues[@"timerIndicatorGreenBackgroundColor"] = [greenColor colorWithAlphaComponent:backgroundColorAlpha];
+            _parameterValues[@"timerIndicatorDarkGreenBackgroundColor"] = [greenColor colorWithAlphaComponent:darkColorAlpha];
+            
+            _parameterValues[@"timerIndicatorYellowTextColor"] = yellowColor;
+            _parameterValues[@"timerIndicatorYellowBackgroundColor"] = [yellowColor colorWithAlphaComponent:backgroundColorAlpha];
+            _parameterValues[@"timerIndicatorDarkYellowBackgroundColor"] = [yellowColor colorWithAlphaComponent:darkColorAlpha];
+            
+            _parameterValues[@"timerIndicatorRedTextColor"] = redColor;
+            _parameterValues[@"timerIndicatorRedBackgroundColor"] = [redColor colorWithAlphaComponent:backgroundColorAlpha];
+            _parameterValues[@"timerIndicatorDarkRedBackgroundColor"] = [redColor colorWithAlphaComponent:darkColorAlpha];
+
+        }
 #else
         loadEntriesFromResource(@"BSUserInterfaceDefaults-OSX");
 #endif

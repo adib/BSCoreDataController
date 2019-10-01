@@ -37,7 +37,8 @@
     
     CGFloat speechTypeHeight = [speechTypeFont lineHeight];
     CGFloat timerLabelHeight = [timerLabelFont lineHeight];
-    return ceilf(speechTypeHeight + defaultVerticalGap + timerLabelHeight + defaultVerticalGap);
+    CGFloat calculatedHeight = ceilf( (speechTypeHeight + defaultVerticalGap + timerLabelHeight + defaultVerticalGap) / 2 ) * 2;
+    return calculatedHeight;
 }
 
 +(UIFont *)speechTypeFont

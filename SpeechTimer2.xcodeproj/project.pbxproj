@@ -504,13 +504,6 @@
 			remoteGlobalIDString = C094B5D02308FEB3004D4A36;
 			remoteInfo = iTemplateEngine;
 		};
-		C0A012DC2343FC54002C338B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C0AE14352343F77100BADF2B;
-			remoteInfo = mTemplateEngine;
-		};
 		C0AE14412343F83200BADF2B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
@@ -522,7 +515,14 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
 			proxyType = 1;
-			remoteGlobalIDString = C0AE14352343F77100BADF2B;
+			remoteGlobalIDString = C0D0E8FD2343FE6E0032FBA3;
+			remoteInfo = mTemplateEngine;
+		};
+		C0D0E90F2343FEED0032FBA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C0D0E8FD2343FE6E0032FBA3;
 			remoteInfo = mTemplateEngine;
 		};
 /* End PBXContainerItemProxy section */
@@ -1752,7 +1752,7 @@
 			buildRules = (
 			);
 			dependencies = (
-				C0A012DD2343FC54002C338B /* PBXTargetDependency */,
+				C0D0E9102343FEED0032FBA3 /* PBXTargetDependency */,
 			);
 			name = SpeechTimer;
 			productName = SpeechTimer;
@@ -2590,15 +2590,15 @@
 			name = iTemplateEngine;
 			targetProxy = C094B5E62308FEFC004D4A36 /* PBXContainerItemProxy */;
 		};
-		C0A012DD2343FC54002C338B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = mTemplateEngine;
-			targetProxy = C0A012DC2343FC54002C338B /* PBXContainerItemProxy */;
-		};
 		C0AE14442343F83600BADF2B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = mTemplateEngine;
 			targetProxy = C0AE14432343F83600BADF2B /* PBXContainerItemProxy */;
+		};
+		C0D0E9102343FEED0032FBA3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = mTemplateEngine;
+			targetProxy = C0D0E90F2343FEED0032FBA3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 

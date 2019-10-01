@@ -164,33 +164,6 @@ enum {
     // UX defaults config
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
-    if (@available(macOS 10.14, *)) {
-        const CGFloat darkColorAlpha = 0.1;
-        
-        NSColor* greenColor = [NSColor systemGreenColor];
-        NSColor* greenTextColor = [greenColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
-        NSColor* greenBackgroundColor = greenColor;
-        NSColor* greenDarkBackgroundColor = [greenBackgroundColor colorWithAlphaComponent:darkColorAlpha];
-        params[@"timerIndicatorGreenTextColor"] = greenTextColor;
-        params[@"timerIndicatorGreenBackgroundColor"] = greenBackgroundColor;
-        params[@"timerIndicatorDarkGreenBackgroundColor"] = greenDarkBackgroundColor;
-        
-        NSColor* yellowColor = [NSColor systemYellowColor];
-        NSColor* yellowTextColor = [yellowColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
-        NSColor* yellowBackgroundColor = yellowColor;
-        NSColor* yellowDarkBackgroundColor = [yellowBackgroundColor colorWithAlphaComponent:darkColorAlpha];
-        params[@"timerIndicatorYellowTextColor"] = yellowTextColor;
-        params[@"timerIndicatorYellowBackgroundColor"] = yellowBackgroundColor;
-        params[@"timerIndicatorDarkYellowBackgroundColor"] = yellowDarkBackgroundColor;
-        
-        NSColor* redColor = [NSColor systemRedColor];
-        NSColor* redTextColor = [redColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
-        NSColor* redBackgroundColor = redColor;
-        NSColor* redDarkBackgroundColor = [redBackgroundColor colorWithAlphaComponent:darkColorAlpha];
-        params[@"timerIndicatorRedTextColor"] = redTextColor;
-        params[@"timerIndicatorRedBackgroundColor"] = redBackgroundColor;
-        params[@"timerIndicatorDarkRedBackgroundColor"] = redDarkBackgroundColor;
-    }
 }
 
 

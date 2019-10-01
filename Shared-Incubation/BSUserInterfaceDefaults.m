@@ -167,6 +167,34 @@
         }
 #else
         loadEntriesFromResource(@"BSUserInterfaceDefaults-OSX");
+        
+        if (@available(macOS 10.14, *)) {
+            const CGFloat darkColorAlpha = 0.1;
+            
+            NSColor* greenColor = [NSColor systemGreenColor];
+            NSColor* greenTextColor = [greenColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
+            NSColor* greenBackgroundColor = greenColor;
+            NSColor* greenDarkBackgroundColor = [greenBackgroundColor colorWithAlphaComponent:darkColorAlpha];
+            _parameterValues[@"timerIndicatorGreenTextColor"] = greenTextColor;
+            _parameterValues[@"timerIndicatorGreenBackgroundColor"] = greenBackgroundColor;
+            _parameterValues[@"timerIndicatorDarkGreenBackgroundColor"] = greenDarkBackgroundColor;
+            
+            NSColor* yellowColor = [NSColor systemYellowColor];
+            NSColor* yellowTextColor = [yellowColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
+            NSColor* yellowBackgroundColor = yellowColor;
+            NSColor* yellowDarkBackgroundColor = [yellowBackgroundColor colorWithAlphaComponent:darkColorAlpha];
+            _parameterValues[@"timerIndicatorYellowTextColor"] = yellowTextColor;
+            _parameterValues[@"timerIndicatorYellowBackgroundColor"] = yellowBackgroundColor;
+            _parameterValues[@"timerIndicatorDarkYellowBackgroundColor"] = yellowDarkBackgroundColor;
+            
+            NSColor* redColor = [NSColor systemRedColor];
+            NSColor* redTextColor = [redColor colorWithSystemEffect:NSColorSystemEffectDeepPressed];
+            NSColor* redBackgroundColor = redColor;
+            NSColor* redDarkBackgroundColor = [redBackgroundColor colorWithAlphaComponent:darkColorAlpha];
+            _parameterValues[@"timerIndicatorRedTextColor"] = redTextColor;
+            _parameterValues[@"timerIndicatorRedBackgroundColor"] = redBackgroundColor;
+            _parameterValues[@"timerIndicatorDarkRedBackgroundColor"] = redDarkBackgroundColor;
+        }
 #endif
     }
     return _parameterValues;

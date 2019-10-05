@@ -156,6 +156,9 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     UIPickerView* speechTypePicker = [UIPickerView new];
     UITextField* oratorNameTextField = [UITextField new];
     
+    if(@available(iOS 13,*)) {
+        oratorNameTextField.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    }
     oratorNameTextField.placeholder = NSLocalizedString(@"Orator Name",@"Search Bar");
     oratorNameTextField.keyboardType = UIKeyboardTypeNamePhonePad;
     oratorNameTextField.returnKeyType = UIReturnKeyDone;

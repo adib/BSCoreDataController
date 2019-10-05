@@ -108,7 +108,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         if (ctrl.selectedOratorNameChanged) {
             [timerLogic setOratorName:ctrl.selectedOratorName unifiedContactIdentifier:ctrl.selectedOratorUnifiedContactIdentifier];
         }
-        self.speechTypeSelectionViewController = nil;
+        [self.view setNeedsLayout];
     }
 }
 
@@ -249,6 +249,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
     button.backgroundColor = params[@"defaultButtonBackgroundColor"];
     button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    if(@available(iOS 13, *)) {
+        button.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        button.titleLabel.numberOfLines = 0;
+    }
     return button;
 }
 
@@ -868,6 +872,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerProgressView) {
         _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+        [_timerProgressView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressView;
 }
@@ -928,7 +933,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _timerProgressStopLabel = [UILabel new];
         _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
         _timerProgressStopLabel.numberOfLines = 1;
+        _timerProgressStopLabel.text = @" ";
         _timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+        [_timerProgressStopLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressStopLabel;
 }
@@ -981,7 +988,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         // TODO: add orator name and load from the memento.
         [_speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
         [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
-
+        _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        _speechTypeSelectionButton.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     }
     return _speechTypeSelectionButton;
 }

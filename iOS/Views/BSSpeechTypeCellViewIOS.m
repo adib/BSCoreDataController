@@ -232,6 +232,10 @@
     if (!_speechTypeLabel) {
         _speechTypeLabel = [self newLabel];
         _speechTypeLabel.font = [[self class] speechTypeFont];
+        if(@available(iOS 13,*))  {
+            _speechTypeLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            _speechTypeLabel.numberOfLines = 0;
+        }
     }
     return _speechTypeLabel;
 }

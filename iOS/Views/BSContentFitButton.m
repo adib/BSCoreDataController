@@ -18,4 +18,12 @@
 }
 */
 
+-(CGSize) intrinsicContentSize {
+    return self.titleLabel.intrinsicContentSize;
+}
+
+- (void)layoutSubviews {
+    [super layoutSubviews];
+    self.titleLabel.preferredMaxLayoutWidth = self.titleLabel.frame.size.width;
+}
 @end

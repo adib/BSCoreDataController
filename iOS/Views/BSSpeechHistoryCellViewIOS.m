@@ -73,6 +73,14 @@
         [self setNeedsUpdateConstraints];
         self.oratorNameLabel.text = oratorName.length > 0 ? oratorName : nil;
     }
+    void(^configureSpeechDurationLabel)(int) = ^(int expectedNumberOfLines){
+        if(@available(iOS 13,*)) {
+            self.speechDurationLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            self.speechDurationLabel.numberOfLines = 0;
+        } else {
+            self.speechDurationLabel.numberOfLines = expectedNumberOfLines;
+        }
+    };
     
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     switch (timerModel.currentTimeMark) {
@@ -80,19 +88,19 @@
             self.speechDurationLabel.textColor = params[@"timerIndicatorGreenTextColor"];
             self.speechDurationLabel.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
             self.speechDurationLabel.text = timerModel.currentTimeLabel;
-            self.speechDurationLabel.numberOfLines = 1;
+            configureSpeechDurationLabel(1);
             break;
         case BSSpeechTimeMarkYellow:
             self.speechDurationLabel.textColor = params[@"timerIndicatorYellowTextColor"];
             self.speechDurationLabel.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
             self.speechDurationLabel.text = timerModel.currentTimeLabel;
-            self.speechDurationLabel.numberOfLines = 1;
+            configureSpeechDurationLabel(1);
             break;
         case BSSpeechTimeMarkRed:
             self.speechDurationLabel.textColor = params[@"timerIndicatorRedTextColor"];
             self.speechDurationLabel.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
             self.speechDurationLabel.text = timerModel.currentTimeLabel;
-            self.speechDurationLabel.numberOfLines = 1;
+            configureSpeechDurationLabel(1);
             break;
         case BSSpeechTimeMarkBlink:
         case BSSpeechTimeMarkStop:
@@ -110,7 +118,7 @@
                 NSAttributedString* speechDurationSubtitleText  = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",NSLocalizedString(@"blink", @"Time Duration Indicator")] attributes:speechDurationSubtitleAttributes];
                 [speechDurationText appendAttributedString:speechDurationSubtitleText];
                 self.speechDurationLabel.attributedText = speechDurationText;
-                self.speechDurationLabel.numberOfLines = 2;
+                configureSpeechDurationLabel(2);
             }
             break;
         default:
@@ -118,7 +126,7 @@
             self.speechDurationLabel.textColor = params[@"defaultTextColor"];
             self.speechDurationLabel.backgroundColor = [UIColor clearColor];
             self.speechDurationLabel.text = timerModel.currentTimeLabel;
-            self.speechDurationLabel.numberOfLines = 1;
+            configureSpeechDurationLabel(1);
             break;
     }
 }
@@ -138,7 +146,7 @@
         }
     }
     height +=  MAX([[self speechTypeFont] lineHeight],[[self speechDurationFont] lineHeight]) + defaultVerticalGap;
-    return ceilf(height);
+    return ceilf(height / 2) * 2;
 }
 
 
@@ -227,6 +235,10 @@
     if (!_oratorNameLabel) {
         _oratorNameLabel = [self newLabel];
         _oratorNameLabel.font = [[self class] oratorNameFont];
+        if(@available(iOS 13,*))  {
+            _oratorNameLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            _oratorNameLabel.numberOfLines = 0;
+        }
     }
     return _oratorNameLabel;
 }

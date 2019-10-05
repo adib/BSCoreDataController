@@ -3,6 +3,7 @@
 ## Added
  - Dark mode on iOS
  - Ensure even row speech type heights on iOS
+ - iPhone - supporting large text size on iOS 13 and later
  
 #  2019-08-25 Speech Timer for iOS 2.2.3
 

@@ -1,4 +1,4 @@
-# [Unreleased] – Speech Timer for iOS 2.3
+# 2019-10-06 – Speech Timer for iOS 2.3
 
 ## Added
  - Dark mode on iOS

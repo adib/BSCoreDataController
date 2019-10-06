@@ -37,7 +37,8 @@
     
     CGFloat speechTypeHeight = [speechTypeFont lineHeight];
     CGFloat timerLabelHeight = [timerLabelFont lineHeight];
-    return ceilf(speechTypeHeight + defaultVerticalGap + timerLabelHeight + defaultVerticalGap);
+    CGFloat calculatedHeight = ceilf( (speechTypeHeight + defaultVerticalGap + timerLabelHeight + defaultVerticalGap) / 2 ) * 2;
+    return calculatedHeight;
 }
 
 +(UIFont *)speechTypeFont
@@ -231,6 +232,10 @@
     if (!_speechTypeLabel) {
         _speechTypeLabel = [self newLabel];
         _speechTypeLabel.font = [[self class] speechTypeFont];
+        if(@available(iOS 13,*))  {
+            _speechTypeLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            _speechTypeLabel.numberOfLines = 0;
+        }
     }
     return _speechTypeLabel;
 }

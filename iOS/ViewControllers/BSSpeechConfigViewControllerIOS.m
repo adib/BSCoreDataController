@@ -163,8 +163,14 @@
         [tableView setEditing:editing animated:animated];
         if (editing) {
             [tableView insertRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+            if(@available(iOS 13.0,* )) {
+                self.modalInPresentation = YES;
+            }
         } else {
             [tableView deleteRowsAtIndexPaths:indexPaths withRowAnimation:animated ? UITableViewRowAnimationAutomatic : UITableViewRowAnimationNone];
+            if(@available(iOS 13.0,* )) {
+                self.modalInPresentation = NO;
+            }
         }
     };
 #ifdef BETA_VERSION

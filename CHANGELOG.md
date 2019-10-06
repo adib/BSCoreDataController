@@ -1,4 +1,11 @@
-#  [Unreleased]
+# 2019-10-06 – Speech Timer for iOS 2.3
+
+## Added
+ - Dark mode on iOS
+ - Ensure even row speech type heights on iOS
+ - Support large text side on iOS 13 and later.
+ 
+#  2019-08-25 Speech Timer for iOS 2.2.3
 
 ## Changed
 
@@ -8,8 +15,10 @@
 - Make Speech History List modal on iPad
 - Make Speech Type List modal on iPad
 - Don't refresh receipts on startup (iOS)
-- Removed support for Time-A-Light
 
+## Removed
+ - Disabled Core Data on iCloud for iOS 11 and later
+ - Support for Time-a-Light
 
 # 2019-07-17 Speech Timer for macOS 2.3
 

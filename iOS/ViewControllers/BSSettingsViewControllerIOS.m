@@ -154,6 +154,10 @@ enum {
                            action:@selector(switchValueChanged:) forControlEvents:UIControlEventValueChanged];
             cell.accessoryView = switchView;
             cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            if (@available(iOS 13,*)) {
+                cell.textLabel.lineBreakMode = NSLineBreakByWordWrapping;
+                cell.textLabel.numberOfLines = 0;
+            }
             cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
             cell.detailTextLabel.adjustsFontSizeToFitWidth = YES;
             cell.detailTextLabel.numberOfLines = 0;
@@ -169,6 +173,10 @@ enum {
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
             cell.textLabel.textColor = tableView.tintColor;
+            if (@available(iOS 13,*)) {
+                cell.textLabel.lineBreakMode = NSLineBreakByWordWrapping;
+                cell.textLabel.numberOfLines = 0;
+            }
             cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
             cell.detailTextLabel.numberOfLines = 0;
             cell.detailTextLabel.minimumScaleFactor = 0.6f;
@@ -183,6 +191,10 @@ enum {
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellID];
             cell.textLabel.textColor = tableView.tintColor;
+            if (@available(iOS 13,*)) {
+                cell.textLabel.lineBreakMode = NSLineBreakByWordWrapping;
+                cell.textLabel.numberOfLines = 0;
+            }
         }
         return cell;
     };
@@ -307,16 +319,20 @@ enum {
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    const NSInteger section = [indexPath section];
-    switch (section) {
-        case BSSettingsViewControllerSectionAlert:
-            return 90;
-        case BSSettingsViewControllerSectionPurchases:
-            return 68;
-        default:
-            break;
+    if(@available(iOS 13.0,*)) {
+        return UITableViewAutomaticDimension;
+    } else {
+        const NSInteger section = [indexPath section];
+        switch (section) {
+            case BSSettingsViewControllerSectionAlert:
+                return 90;
+            case BSSettingsViewControllerSectionPurchases:
+                return 68;
+            default:
+                break;
+        }
+        return 44;
     }
-    return 44;
 }
 
 

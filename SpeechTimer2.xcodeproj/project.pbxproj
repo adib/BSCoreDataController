@@ -127,6 +127,8 @@
 		C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C078EFF717AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */; };
 		C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */; };
+		C080230D234848CB00E36A62 /* BSContentFitButton.m in Sources */ = {isa = PBXBuildFile; fileRef = C080230C234848CB00E36A62 /* BSContentFitButton.m */; };
+		C080230E234848CB00E36A62 /* BSContentFitButton.m in Sources */ = {isa = PBXBuildFile; fileRef = C080230C234848CB00E36A62 /* BSContentFitButton.m */; };
 		C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
 		C0810C7617D1D67200C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
 		C0882F6B1942039600AC4076 /* BSPangaturKeluwihanMas.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F671942035000AC4076 /* BSPangaturKeluwihanMas.m */; };
@@ -156,6 +158,7 @@
 		C09D6360179AD02000823647 /* BSSpeechTimerLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C09D635D179AD02000823647 /* BSSpeechTimerLogic.m */; };
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
 		C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */; };
+		C0A012DF2343FC59002C338B /* libmTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0AE14422343F83200BADF2B /* libmTemplateEngine.a */; };
 		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
 		C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
@@ -279,6 +282,7 @@
 		C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
 		C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
+		C0AE14452343F83E00BADF2B /* libmTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0AE14422343F83200BADF2B /* libmTemplateEngine.a */; };
 		C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */; };
 		C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CC1773349C002694E4 /* UIKit.framework */; };
 		C0B903CF1773349C002694E4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903CE1773349C002694E4 /* Foundation.framework */; };
@@ -502,6 +506,27 @@
 			remoteGlobalIDString = C094B5D02308FEB3004D4A36;
 			remoteInfo = iTemplateEngine;
 		};
+		C0AE14412343F83200BADF2B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = C0AE14362343F77100BADF2B;
+			remoteInfo = mTemplateEngine;
+		};
+		C0AE14432343F83600BADF2B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C0D0E8FD2343FE6E0032FBA3;
+			remoteInfo = mTemplateEngine;
+		};
+		C0D0E90F2343FEED0032FBA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C0D0E8FD2343FE6E0032FBA3;
+			remoteInfo = mTemplateEngine;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -632,6 +657,8 @@
 		C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechConfigLogic.m; sourceTree = "<group>"; };
 		C07C462518708D6300B0DB4F /* BSSpeechTimerMotionHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerMotionHandler.h; sourceTree = "<group>"; };
 		C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerMotionHandler.m; sourceTree = "<group>"; };
+		C080230B234848CB00E36A62 /* BSContentFitButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSContentFitButton.h; sourceTree = "<group>"; };
+		C080230C234848CB00E36A62 /* BSContentFitButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSContentFitButton.m; sourceTree = "<group>"; };
 		C0810C7317D1D12000C837F9 /* BSSpeechTimerDisplayWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDisplayWindow.h; sourceTree = "<group>"; };
 		C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerDisplayWindow.m; sourceTree = "<group>"; };
 		C0882F611942035000AC4076 /* BSPangaturKeluwihan.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSPangaturKeluwihan.h; sourceTree = "<group>"; };
@@ -893,6 +920,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0A012DF2343FC59002C338B /* libmTemplateEngine.a in Frameworks */,
 				C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */,
 				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
@@ -927,6 +955,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0AE14452343F83E00BADF2B /* libmTemplateEngine.a in Frameworks */,
 				C01D6F0D18E7F758004FA65B /* CoreAudio.framework in Frameworks */,
 				C00232FE189929600073766D /* StoreKit.framework in Frameworks */,
 				C0DA7D86188D34A200D6FE40 /* WebKit.framework in Frameworks */,
@@ -1040,6 +1069,7 @@
 			children = (
 				C06BD6B917B9E919004CB1F8 /* MGTemplateEngine.app */,
 				C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */,
+				C0AE14422343F83200BADF2B /* libmTemplateEngine.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1412,6 +1442,8 @@
 				C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */,
 				C0E8451818792A350021E821 /* BSOverlayView.h */,
 				C0E8451918792A350021E821 /* BSOverlayView.m */,
+				C080230B234848CB00E36A62 /* BSContentFitButton.h */,
+				C080230C234848CB00E36A62 /* BSContentFitButton.m */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1726,6 +1758,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				C0D0E9102343FEED0032FBA3 /* PBXTargetDependency */,
 			);
 			name = SpeechTimer;
 			productName = SpeechTimer;
@@ -1763,6 +1796,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				C0AE14442343F83600BADF2B /* PBXTargetDependency */,
 			);
 			name = SpeechTimerBeta;
 			productName = SpeechTimer;
@@ -1776,7 +1810,7 @@
 			isa = PBXProject;
 			attributes = {
 				CLASSPREFIX = BS;
-				LastUpgradeCheck = 0930;
+				LastUpgradeCheck = 1100;
 				ORGANIZATIONNAME = "Basil Salad Software";
 				TargetAttributes = {
 					C05BD20E23096BD5001B133A = {
@@ -1877,6 +1911,13 @@
 			fileType = archive.ar;
 			path = libiTemplateEngine.a;
 			remoteRef = C094B5E32308FEE7004D4A36 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C0AE14422343F83200BADF2B /* libmTemplateEngine.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libmTemplateEngine.a;
+			remoteRef = C0AE14412343F83200BADF2B /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -2279,6 +2320,7 @@
 				C0A89481188D3B9A0082CE08 /* FoundationAdditions.m in Sources */,
 				C0A89482188D3B9A0082CE08 /* BSSpeechTimerLogic.m in Sources */,
 				C0A89483188D3B9A0082CE08 /* BSTimerPickerViewIOS.m in Sources */,
+				C080230E234848CB00E36A62 /* BSContentFitButton.m in Sources */,
 				C0A89484188D3B9A0082CE08 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C0A89485188D3B9A0082CE08 /* BSSpeechTimeMarkCellIOS.m in Sources */,
 				C0A89486188D3B9A0082CE08 /* SpeechTimerConstants.m in Sources */,
@@ -2358,6 +2400,7 @@
 				C0FE9C6B1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */,
 				C09D635E179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
+				C080230D234848CB00E36A62 /* BSContentFitButton.m in Sources */,
 				C01C1BD1179138A400B17495 /* BSTimerPickerViewIOS.m in Sources */,
 				C0C7B44A1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C01C1BC81790E81800B17495 /* BSSpeechTimeMarkCellIOS.m in Sources */,
@@ -2554,6 +2597,16 @@
 			isa = PBXTargetDependency;
 			name = iTemplateEngine;
 			targetProxy = C094B5E62308FEFC004D4A36 /* PBXContainerItemProxy */;
+		};
+		C0AE14442343F83600BADF2B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = mTemplateEngine;
+			targetProxy = C0AE14432343F83600BADF2B /* PBXContainerItemProxy */;
+		};
+		C0D0E9102343FEED0032FBA3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = mTemplateEngine;
+			targetProxy = C0D0E90F2343FEED0032FBA3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2764,6 +2817,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -2819,6 +2873,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -2851,7 +2906,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 64;
+				CURRENT_PROJECT_VERSION = 65;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -2893,7 +2948,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 64;
+				CURRENT_PROJECT_VERSION = 65;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -2965,6 +3020,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
+				MARKETING_VERSION = 2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3024,6 +3080,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
+				MARKETING_VERSION = 2.3;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",
@@ -3060,6 +3117,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-OSX",
@@ -3088,6 +3146,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MARKETING_VERSION = 2.3.1;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -3118,6 +3177,7 @@
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-OSX",
@@ -3143,6 +3203,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MARKETING_VERSION = 2.3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3165,6 +3226,7 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -3214,6 +3276,7 @@
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -3258,6 +3321,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
@@ -3318,6 +3382,7 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
+				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

@@ -148,17 +148,17 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
-    UIView* view = [UIView new];;
-    if ([UIDevice currentDevice].userInterfaceIdiom == UIUserInterfaceIdiomPhone) {
-        // translucent view doesn't work on iPhone - transparency only appears when the dialog is animating.
-        // so we better use opaque color instead so it won't flicker.
-        view.backgroundColor = params[@"defaultBackgroundColor"];
-    }
+    UIView* view = [UIView new];
+    // dark mode tend to show hole through dialogs – let's be opaque now.
+    view.backgroundColor = params[@"defaultBackgroundColor"];
 
     UITableView* oratorNameSelectionTableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     UIPickerView* speechTypePicker = [UIPickerView new];
     UITextField* oratorNameTextField = [UITextField new];
     
+    if(@available(iOS 13,*)) {
+        oratorNameTextField.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    }
     oratorNameTextField.placeholder = NSLocalizedString(@"Orator Name",@"Search Bar");
     oratorNameTextField.keyboardType = UIKeyboardTypeNamePhonePad;
     oratorNameTextField.returnKeyType = UIReturnKeyDone;

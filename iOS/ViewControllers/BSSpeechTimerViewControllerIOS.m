@@ -8,6 +8,7 @@
 #import <float.h>
 #import <CoreImage/CoreImage.h> 
 #import <AudioToolbox/AudioToolbox.h>
+#import "BSContentFitButton.h"
 
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
@@ -107,7 +108,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         if (ctrl.selectedOratorNameChanged) {
             [timerLogic setOratorName:ctrl.selectedOratorName unifiedContactIdentifier:ctrl.selectedOratorUnifiedContactIdentifier];
         }
-        self.speechTypeSelectionViewController = nil;
+        [self.view setNeedsLayout];
     }
 }
 
@@ -245,9 +246,13 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIButton*) newButton
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    UIButton* button = [UIButton buttonWithType:UIButtonTypeSystem];
+    UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
     button.backgroundColor = params[@"defaultButtonBackgroundColor"];
     button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    if(@available(iOS 13, *)) {
+        button.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        button.titleLabel.numberOfLines = 0;
+    }
     return button;
 }
 
@@ -287,17 +292,20 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         
         NSString* oratorName = logic.speechLog.oratorName;
         if (oratorName.length > 0) {
+            [speechTypeString appendAttributedString:[[NSAttributedString alloc] initWithString:@"\n"]];
             NSDictionary* oratorNameAttributes = @{
                                                    NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
                                                    NSForegroundColorAttributeName : params[@"defaultTextColor"],
                                                    };
-            NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"\n%@",oratorName] attributes:oratorNameAttributes];
+            NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@",oratorName] attributes:oratorNameAttributes];
             [speechTypeString appendAttributedString:oratorNameString];
-            _speechTypeSelectionButton.titleLabel.numberOfLines = 2;
-        } else {
-            _speechTypeSelectionButton.titleLabel.numberOfLines = 1;
+            
         }
+        _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
+
         [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
+        [_speechTypeSelectionButton setNeedsLayout];
     }
 }
 
@@ -864,6 +872,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     if (!_timerProgressView) {
         _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+        [_timerProgressView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressView;
 }
@@ -924,7 +933,9 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         _timerProgressStopLabel = [UILabel new];
         _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
         _timerProgressStopLabel.numberOfLines = 1;
+        _timerProgressStopLabel.text = @" ";
         _timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+        [_timerProgressStopLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressStopLabel;
 }
@@ -977,7 +988,8 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         // TODO: add orator name and load from the memento.
         [_speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
         [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
-
+        _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        _speechTypeSelectionButton.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     }
     return _speechTypeSelectionButton;
 }
@@ -1022,7 +1034,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         
         UILabel* handleTitle = [UILabel new];
         handleTitle.text = NSLocalizedString(@"Lift to Dismiss",@"Overlay View Title");
-        handleTitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+        handleTitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
         handleTitle.textColor = overlayTextColor;
         handleTitle.translatesAutoresizingMaskIntoConstraints = NO;
         
@@ -1030,11 +1042,18 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         handleSubtitle.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
         handleSubtitle.textColor = overlayTextColor;
         handleSubtitle.translatesAutoresizingMaskIntoConstraints = NO;
-        handleSubtitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+        handleSubtitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCallout];
         //handleSubtitle.lineBreakMode = NSLineBreakByWordWrapping;
         handleSubtitle.adjustsFontSizeToFitWidth = YES;
         handleSubtitle.minimumScaleFactor = 0.5f;
         handleSubtitle.numberOfLines = 0;
+        
+        if(@available(iOS 13,*)) {
+            handleSubtitle.minimumScaleFactor = 0.7f;
+            handleTitle.lineBreakMode = NSLineBreakByWordWrapping;
+            handleTitle.numberOfLines = 0;
+            handleSubtitle.lineBreakMode = NSLineBreakByWordWrapping;
+        }
 
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView,handleTitle,handleSubtitle);
 
@@ -1049,8 +1068,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(overlayGrabHandleHeightMetric)]|" options:0 metrics:layoutMetris views:viewBindings]];
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[handleTitle]-0-[handleSubtitle]" options:0 metrics:layoutMetris views:viewBindings]];
 
-        
-        [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleTitle attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:grabHandleImageView attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
         [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:handleTitle attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
         [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:grabHandleImageView attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
 

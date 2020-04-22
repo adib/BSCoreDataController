@@ -1108,22 +1108,22 @@
 			path = Receigen;
 			sourceTree = "<group>";
 		};
-		C07A4E39244FCB1200B932E1 /* BusinessLogic */ = {
+		C07A4E39244FCB1200B932E1 /* 02_BusinessLogic */ = {
 			isa = PBXGroup;
 			children = (
 				C06BD6CE17B9FDF3004CB1F8 /* BSSpeechHistoryReport.h */,
 				C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */,
 			);
-			path = BusinessLogic;
+			path = 02_BusinessLogic;
 			sourceTree = "<group>";
 		};
-		C07A4E3A244FCBEC00B932E1 /* DomainEntities */ = {
+		C07A4E3A244FCBEC00B932E1 /* 01_DomainEntities */ = {
 			isa = PBXGroup;
 			children = (
 				C07A4E3B244FCC3500B932E1 /* BSSpeechTimeEntity.h */,
 				C07A4E3C244FCC3500B932E1 /* BSSpeechTimeEntity.m */,
 			);
-			path = DomainEntities;
+			path = 01_DomainEntities;
 			sourceTree = "<group>";
 		};
 		C07A4E42244FCF5200B932E1 /* AppLogic */ = {
@@ -1243,8 +1243,8 @@
 		C0B903BE1773347F002694E4 = {
 			isa = PBXGroup;
 			children = (
-				C07A4E3A244FCBEC00B932E1 /* DomainEntities */,
-				C07A4E39244FCB1200B932E1 /* BusinessLogic */,
+				C07A4E3A244FCBEC00B932E1 /* 01_DomainEntities */,
+				C07A4E39244FCB1200B932E1 /* 02_BusinessLogic */,
 				C07A4E42244FCF5200B932E1 /* AppLogic */,
 				C037FB68231217A80076432E /* NOTES.md */,
 				C0A990DD22DD3A6300A7A5A5 /* CHANGELOG.md */,

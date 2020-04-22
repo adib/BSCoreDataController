@@ -8,8 +8,28 @@
 
 #import <Foundation/Foundation.h>
 
+#import "BSSpeechTimeEntity.h"
+
 @class WebPreferences;
+@class BSSpeechHistoryReport;
 // ---
+
+@protocol BSTemplateGenerator<NSObject>
+-(NSData*) processTemplateInFile:(NSURL*) file withVariables:(NSDictionary<NSString*,id>*) variables;
+@end
+
+@protocol BSTemplateFileProvider<NSObject>
+-(NSURL*) HTMLTemplateFile;
+-(NSURL*) CSVTemplateFile;
+@end
+
+
+@protocol BSSpeechHistoryReportFactory <NSObject>
+
+-(BSSpeechHistoryReport*) newSpeechHistoryReportWithSpeechTimes:(NSArray<id<BSSpeechTimeEntity>>*) models;
+
+@end
+
 
 @interface BSSpeechHistoryReport : NSObject
 
@@ -29,3 +49,6 @@
 +(NSDictionary*) defaultOptionsForHTML;
 #endif //  !TARGET_OS_IPHONE
 @end
+
+
+

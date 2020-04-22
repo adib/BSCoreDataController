@@ -41,29 +41,6 @@
     return [[BSTimeIntervalFormatter defaultInstance] stringForObjectValue:@(timeInterval)];
 }
 
-+(NSDateFormatter*) shortDateFormatter
-{
-    static NSDateFormatter* fmt;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        fmt = [NSDateFormatter new];
-        fmt.dateStyle = NSDateFormatterShortStyle;
-        fmt.timeStyle = NSDateFormatterNoStyle;
-    });
-    return fmt;
-}
-
-+(NSDateFormatter*) shortTimeFormatter
-{
-    static NSDateFormatter* fmt;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        fmt = [NSDateFormatter new];
-        fmt.dateStyle = NSDateFormatterNoStyle;
-        fmt.timeStyle = NSDateFormatterShortStyle;
-    });
-    return fmt;
-}
 
 #pragma mark Queries
 
@@ -583,61 +560,6 @@
         [self setTimeMark:BSSpeechTimeMarkStop atTime:[timeMarkStop doubleValue]];
         [self didChangeValueForKey:@"timeMarkStop"];
     }
-}
-
-
--(NSString *)currentTimeMarkLabel
-{
-    // TODO: return time mark label
-    switch ([self currentTimeMark]) {
-        case BSSpeechTimeMarkNone:
-        case BSSpeechTimeMarkStarted:
-            return NSLocalizedString(@"Undertimed",@"Time Mark");
-        case BSSpeechTimeMarkGreen:
-            return NSLocalizedString(@"Green",@"Time Mark");
-        case BSSpeechTimeMarkYellow:
-            return NSLocalizedString(@"Yellow", @"Time Mark");
-        case BSSpeechTimeMarkRed:
-            return NSLocalizedString(@"Red",@"Time Mark");
-        case BSSpeechTimeMarkBlink:
-            return NSLocalizedString(@"Blink", @"Time Mark");
-        case BSSpeechTimeMarkStop:
-            return NSLocalizedString(@"Stop", @"Time Mark");
-    }
-    return @"(time mark)";
-}
-/*
-+(NSSet *)keyPathsForValuesAffectingCurrentTimeMarkLabel
-{
-    static NSSet* set;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        set = [NSSet setWithObjects:@"currentTimeMark", nil];
-    });
-    return set;
-}
-
-+(NSSet *)keyPathsForValuesAffectingCurrentTimeMark
-{
-    static NSSet* set;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        set = [NSSet setWithObjects:@"currentTime", BSSpeechTimerModelAttributes.timeMarkGreen,BSSpeechTimerModelAttributes.timeMarkYellow,BSSpeechTimerModelAttributes.timeMarkRed,BSSpeechTimerModelAttributes.timeMarkBlink,BSSpeechTimerModelAttributes.timeMarkStop, nil];
-    });
-    return set;
-}
- */
-
--(NSString *)startTimeShortDateLabel
-{
-    // TODO: return short date label
-    return [[[self class] shortDateFormatter] stringFromDate:self.startTime];
-}
-
--(NSString *)startTimeShortTimeLabel
-{
-    // TODO
-    return [[[self class] shortTimeFormatter] stringFromDate:self.startTime];
 }
 
 

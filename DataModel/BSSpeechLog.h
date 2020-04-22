@@ -1,6 +1,8 @@
 #import "_BSSpeechLog.h"
 
-@interface BSSpeechLog : _BSSpeechLog {}
+#import "BSSpeechLogEntry.h"
+
+@interface BSSpeechLog : _BSSpeechLog <BSSpeechLogEntry> {}
 // Custom logic goes here.
 +(NSArray*) defaultSortDescriptors;
 +(NSArray*) listInManagedObjectContext:(NSManagedObjectContext*) objectContext;

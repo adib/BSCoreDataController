@@ -20,6 +20,8 @@
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechLog.h"
 
+#import "SpeechReportFactory.h"
+
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
@@ -513,12 +515,17 @@ enum {
         [sender setEnabled:NO];
         toggledEnabled = YES;
     }
-    void(^cleanup)() = ^{
+    void(^cleanup)(void) = ^{
         if (toggledEnabled) {
             [sender setEnabled:YES];
         }
     };
-    [speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+    NSDictionary* reportFactories = @{
+        @"csv": [BSSpeechReportFactoryCSV new],
+        @"html": [BSSpeechReportFactoryHTML new]
+    };
+
+    [speechHistoryLogic generateReportWithFactories:reportFactories completionHandler:^(NSDictionary<id,BSSpeechHistoryReport *> *reports, NSError *errorOrNil) {
         if (errorOrNil) {
             DDLogWarn(@"Error generating report: %@",errorOrNil);
             NSAlert* alert = [NSAlert alertWithError:errorOrNil];
@@ -550,14 +557,14 @@ enum {
                 
                 NSString* tempFile = [tempDir stringByAppendingPathComponent:@"report.csv"];
                 NSURL* tempFileURL = [NSURL fileURLWithPath:tempFile];
-                NSData* csv = [report reportCSV];
+                NSData* csv = [reports[@"csv"].reportText dataUsingEncoding:NSUTF8StringEncoding];
                 [csv writeToURL:tempFileURL atomically:NO];
                 
-                NSDictionary* options = [[report class] defaultOptionsForHTML];
-                NSString* htmlText = [report reportHTML];
+                NSDictionary* options = [BSSpeechReportFactoryHTML defaultOptionsForHTML];
+                NSString* htmlText = reports[@"html"].reportText;
                 NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
                 NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
-                NSArray* recipients = [report.mailRecipients copy];
+                NSArray* recipients = [reports[@"html"].mailRecipients copy];
                 
                 dispatch_async(dispatch_get_main_queue(), ^{
                     NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];

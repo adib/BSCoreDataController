@@ -6,7 +6,6 @@
 //
 //
 
-#import "TimeUtilities.h"
 #import "BSTimeIntervalFormatter.h"
 
 @interface BSTimeIntervalFormatter ()

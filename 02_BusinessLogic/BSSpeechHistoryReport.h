@@ -8,47 +8,63 @@
 
 #import <Foundation/Foundation.h>
 
-#import "BSSpeechTimeEntity.h"
+#import "BSSpeechLogEntry.h"
 
 @class WebPreferences;
 @class BSSpeechHistoryReport;
 // ---
 
-@protocol BSTemplateGenerator<NSObject>
--(NSData*) processTemplateInFile:(NSURL*) file withVariables:(NSDictionary<NSString*,id>*) variables;
-@end
-
-@protocol BSTemplateFileProvider<NSObject>
--(NSURL*) HTMLTemplateFile;
--(NSURL*) CSVTemplateFile;
+@protocol BSTemplateProcessor
+-(NSString*) processTemplateInFile:(NSURL*) file withVariables:(NSDictionary<NSString*,id>*) variables;
 @end
 
 
-@protocol BSSpeechHistoryReportFactory <NSObject>
+@protocol BSSpeechReportContextProvider
 
--(BSSpeechHistoryReport*) newSpeechHistoryReportWithSpeechTimes:(NSArray<id<BSSpeechTimeEntity>>*) models;
+-(NSString*) appReferralHyperlink;
+-(NSString*) appFullNameText;
+-(NSString*) emailSubject;
+
+
+@end
+
+
+@protocol BSSpeechHistoryReportFactory
+
+-(BSSpeechHistoryReport*) newReportWithEntries:(NSArray<id<BSSpeechLogEntry>>*) entries;
+
+@end
+
+
+@protocol BSTemplateValueFilter
+
+
+-(NSString*) filterValue:(NSString*) value;
 
 @end
 
 
 @interface BSSpeechHistoryReport : NSObject
 
+-(instancetype) initWithTimerModels:(NSArray<id<BSSpeechLogEntry>>*) timerModels
+                  templateProcessor:(id<BSTemplateProcessor>) templateProcessor
+                    contextProvider:(id<BSSpeechReportContextProvider>) contextProvider
+                             filter:(id<BSTemplateValueFilter>) filter
+                       templateFile:(NSURL*) templateFile;
 
--(id) initWithTimerModels:(NSArray*) timerModels;
+
+//-(instancetype) initWithTimerModels:(NSArray*) timerModels;
 
 -(void) generate;
 
-@property (nonatomic,readonly) NSString* reportHTML;
+//@property (nonatomic,readonly) NSString* reportHTML;
 
-@property (nonatomic,readonly) NSData* reportCSV;
+//@property (nonatomic,readonly) NSData* reportCSV;
+
+@property (nonatomic, readonly) NSString* reportText;
 
 @property (nonatomic,readonly) NSArray* mailRecipients;
 
-#if !TARGET_OS_IPHONE
-+(WebPreferences*) defaultWebPreferences;
-+(NSDictionary*) defaultOptionsForHTML;
-#endif //  !TARGET_OS_IPHONE
+
 @end
-
-
 

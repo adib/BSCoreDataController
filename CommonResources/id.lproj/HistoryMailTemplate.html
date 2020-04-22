@@ -22,17 +22,17 @@
 	</tr>
     {% for item in timerLogs %}
     <tr>
-		<td>{{ item.startTimeShortDateLabel | escape_for_html }}</td>
-		<td>{{ item.startTimeShortTimeLabel | escape_for_html }}</td>
-		<td>{{ item.oratorName | escape_for_html }}</td>
-		<td>{{ item.speechTypeName | escape_for_html }}</td>
-		<td>{{ item.currentTimeLabel | escape_for_html }}</td>
-		<td>{{ item.currentTimeMarkLabel | escape_for_html }}</td>
-		<td>{{ item.timeMarkGreenLabel | escape_for_html }}</td>
-		<td>{{ item.timeMarkYellowLabel | escape_for_html }}</td>
-		<td>{{ item.timeMarkRedLabel | escape_for_html }}</td>
-		<td>{{ item.timeMarkBlinkLabel | escape_for_html }}</td>
-		<td>{{ item.timeMarkStopLabel | escape_for_html }}</td>
+		<td>{{ item.startTimeShortDateLabel  }}</td>
+		<td>{{ item.startTimeShortTimeLabel  }}</td>
+		<td>{{ item.oratorName  }}</td>
+		<td>{{ item.speechTypeName  }}</td>
+		<td>{{ item.currentTimeLabel  }}</td>
+		<td>{{ item.currentTimeMarkLabel  }}</td>
+		<td>{{ item.timeMarkGreenLabel  }}</td>
+		<td>{{ item.timeMarkYellowLabel  }}</td>
+		<td>{{ item.timeMarkRedLabel  }}</td>
+		<td>{{ item.timeMarkBlinkLabel  }}</td>
+		<td>{{ item.timeMarkStopLabel  }}</td>
     </tr>
     {% /for %}
 	</table>

@@ -1,3 +1,12 @@
+
+# [Unreleased]
+
+## Changed
+
+ - Start move to [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+    - Refactor Speech History Report into the  _Business Logic_ layer.
+ 
+
 # 2019-10-06 – Speech Timer for iOS 2.3
 
 ## Added

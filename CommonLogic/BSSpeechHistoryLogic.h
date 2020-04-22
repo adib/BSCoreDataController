@@ -11,6 +11,8 @@
 // ---
 @class BSSpeechTimerModel;
 @class BSSpeechHistoryReport;
+@protocol BSSpeechHistoryReportFactory;
+@class BSSpeechHistoryReport;
 // ---
 
 
@@ -41,7 +43,7 @@
 -(NSString*) formattedHistoryLabelAtIndex:(NSUInteger) historyIndex;
 #endif
 
--(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler;
+-(void) generateReportWithFactories:(NSDictionary<id,id<BSSpeechHistoryReportFactory>>*) factories completionHandler:(void(^) (NSDictionary<id,BSSpeechHistoryReport*>* reports, NSError* errorOrNil)) completionHandler;
 
 #if TARGET_OS_IPHONE
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;

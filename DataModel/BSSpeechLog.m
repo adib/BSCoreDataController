@@ -43,6 +43,19 @@ NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
 
 #pragma mark Property Implementation
 
+-(NSSet<NSString*>* _Nullable) oratorEmailAddressSet {
+    id addresses = self.oratorEmailAddresses;
+    if ([addresses isKindOfClass:[NSSet class]]) {
+        return addresses;
+    }
+    return nil;
+}
+
+-(void) setOratorEmailAddressSet:(NSSet<NSString*>* _Nullable) addresses {
+    self.oratorEmailAddresses = addresses;
+}
+
+
 #if !TARGET_OS_IPHONE
 // these are used only on the Mac
 
@@ -114,6 +127,8 @@ NSString* const BSSpeechLogKey = @"BSSpeechLogKey";
 {
     return [self currentTimeMark] == BSSpeechTimeMarkStop;
 }
+
+
 
 +(NSSet *)keyPathsForValuesAffectingIsTimeMarkStop
 {

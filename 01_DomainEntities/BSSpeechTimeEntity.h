@@ -10,6 +10,20 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+typedef enum {
+    BSSpeechTimeMarkNone,
+    BSSpeechTimeMarkStarted,
+    BSSpeechTimeMarkGreen,
+    BSSpeechTimeMarkYellow,
+    BSSpeechTimeMarkRed,
+    BSSpeechTimeMarkBlink,
+    // The "stop" time mark is primarily set to prevent the device from
+    // running out of batteries due to a runaway timer since we keep the
+    // device turned on while the timer is running.
+    BSSpeechTimeMarkStop
+} BSSpeechTimeMark;
+
+
 @protocol BSSpeechTimeEntity<NSObject>
 
 @end

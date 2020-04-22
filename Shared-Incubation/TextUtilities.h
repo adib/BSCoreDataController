@@ -14,8 +14,6 @@
 
 - (NSString *) MD5String;
 
--(NSString*) stringByEscapingForHTML;
--(NSString*) stringByEscapingForCSV;
 @end
 
 @interface NSMutableString(TextUtilities)

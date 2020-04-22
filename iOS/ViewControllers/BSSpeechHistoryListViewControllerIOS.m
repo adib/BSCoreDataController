@@ -15,6 +15,7 @@
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSAdvertisingManager.h"
+#import "SpeechReportFactory.h"
 
 #import "BSSpeechHistoryListViewControllerIOS_Protected.h"
 
@@ -279,16 +280,20 @@
     UIBarButtonItem* composeButton = self.composeButton;
     clearButton.enabled = NO;
     composeButton.enabled = NO;
-    [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+    NSDictionary* reportFactories = @{
+        @"csv": [BSSpeechReportFactoryCSV new],
+        @"html": [BSSpeechReportFactoryHTML new]
+    };
+    [self.speechHistoryLogic generateReportWithFactories:reportFactories completionHandler:^(NSDictionary<id,BSSpeechHistoryReport *> *reports, NSError *errorOrNil) {
         clearButton.enabled = YES;
         composeButton.enabled = YES;
-        
+                
         MFMailComposeViewController* mailComposer = [MFMailComposeViewController new];
         mailComposer.mailComposeDelegate = self;
         [mailComposer setSubject:NSLocalizedString(@"Speech History",@"speech history e-mail subject")];
-        [mailComposer setMessageBody:report.reportHTML  isHTML:YES];
-        [mailComposer addAttachmentData:report.reportCSV mimeType:@"text/csv" fileName:@"speech_history.csv"];
-        [mailComposer setToRecipients:report.mailRecipients];
+        [mailComposer setMessageBody:reports[@"html"].reportText  isHTML:YES];
+        [mailComposer addAttachmentData:[reports[@"csv"].reportText dataUsingEncoding:NSUTF8StringEncoding] mimeType:@"text/csv" fileName:@"speech_history.csv"];
+        [mailComposer setToRecipients:reports[@"html"].mailRecipients];
         [self presentViewController:mailComposer animated:YES completion:nil];
     }];
     

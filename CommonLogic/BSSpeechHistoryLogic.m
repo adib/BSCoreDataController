@@ -253,8 +253,9 @@
 }
 
 
+    
 
--(void) generateReportWithCompletionHandler:(void(^)(BSSpeechHistoryReport* report,NSError* errorOrNil)) completionHandler
+-(void) generateReportWithFactories:(NSDictionary<id,id<BSSpeechHistoryReportFactory>>*) factories completionHandler:(void(^) (NSDictionary<id,BSSpeechHistoryReport*>* reports, NSError* errorOrNil)) completionHandler
 {
 #if TARGET_OS_IPHONE
     [self loadData];
@@ -282,10 +283,14 @@
 #else //  for mac
         NSArray* items = [BSSpeechLog completedItemsInManagedObjectContext:childContext];
 #endif // TARGET_OS_IPHONE
-        BSSpeechHistoryReport* report = [[BSSpeechHistoryReport alloc] initWithTimerModels:items];
-        [report generate];
+        NSMutableDictionary* results = [NSMutableDictionary dictionaryWithCapacity:factories.count];
+        [factories enumerateKeysAndObjectsUsingBlock:^(id  _Nonnull key, id<BSSpeechHistoryReportFactory>  _Nonnull factory, BOOL * _Nonnull stop) {
+            BSSpeechHistoryReport* report = [factory newReportWithEntries:items];
+            [report generate];
+            [results setObject:report forKey:key];
+        }];
         dispatch_async(dispatch_get_main_queue(), ^{
-            completionHandler(report,nil);
+            completionHandler(results, nil);
         });
     }];
 }

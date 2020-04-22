@@ -243,7 +243,6 @@
 		C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */; };
 		C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
-		C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A89C29179C1C0D006EC71F /* AddressBook.framework */; };
 		C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
 		C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0C7B4561787B66D0077043B /* CoreData.framework */; };
 		C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A677C1177E89C600A5AB68 /* StoreKit.framework */; };
@@ -275,7 +274,6 @@
 		C0A89C26179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
 		C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
 		C0A89C28179B98B0006EC71F /* CoreDataAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */; };
-		C0A89C2A179C1C0D006EC71F /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A89C29179C1C0D006EC71F /* AddressBook.framework */; };
 		C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2C179C1C55006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
@@ -404,7 +402,6 @@
 		C0DA7D8A188D34A200D6FE40 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C026975F17C9ED5800DE36B7 /* QuartzCore.framework */; };
 		C0DA7D8B188D34A200D6FE40 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DD017C925B400F16CA7 /* AudioToolbox.framework */; };
 		C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCC17C9251000F16CA7 /* libicucore.dylib */; };
-		C0DA7D8D188D34A200D6FE40 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */; };
 		C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0B903EC177335D6002694E4 /* Cocoa.framework */; };
 		C0DA7D94188D34A200D6FE40 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
 		C0DA7D95188D34A200D6FE40 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
@@ -875,7 +872,6 @@
 				C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */,
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
-				C0A89495188D3B9A0082CE08 /* AddressBook.framework in Frameworks */,
 				C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
 				C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */,
@@ -903,7 +899,6 @@
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
 				C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */,
 				C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */,
-				C0A89C2A179C1C0D006EC71F /* AddressBook.framework in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
 				C01928271D028E68006A94FC /* Fabric.framework in Frameworks */,
 				C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */,
@@ -964,7 +959,6 @@
 				C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */,
 				C0DA7D8B188D34A200D6FE40 /* AudioToolbox.framework in Frameworks */,
 				C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */,
-				C0DA7D8D188D34A200D6FE40 /* AddressBook.framework in Frameworks */,
 				C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */,
 				D982D9185EFAD9FA3F7BA5BB /* libPods-SpeechTimerBeta.a in Frameworks */,
 			);

@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <AddressBook/AddressBook.h>
 
 #import "BSSpeechTimerModel.h"
 

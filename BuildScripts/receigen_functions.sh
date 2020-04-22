@@ -12,7 +12,8 @@ RECEIGEN="/Applications/Receigen.app/Contents/MacOS/Receigen"
 # Extract Info.plist information
 #IDENTIFIER=`/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$INFOPLIST_FILE"`
 IDENTIFIER="${PRODUCT_BUNDLE_IDENTIFIER}"
-VERSION=`/usr/libexec/PlistBuddy -c "Print ${VERSION_KEY}" "$INFOPLIST_FILE"`
+#VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print ${VERSION_KEY}" "$INFOPLIST_FILE"))
+VERSION=${MARKETING_VERSION}
 
 # Check if the generation is needed
 function check_generate()

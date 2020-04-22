@@ -9,7 +9,6 @@
 #import <WebKit/WebKit.h>
 #endif
 #import <CoreData/CoreData.h>
-#import <AddressBook/AddressBook.h>
 
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerModel.h"

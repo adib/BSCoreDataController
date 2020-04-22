@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <AddressBook/AddressBook.h>
 
 @class BSSpeechType;
 @class BSSpeechTimerLogic;

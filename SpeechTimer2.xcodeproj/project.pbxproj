@@ -32,7 +32,6 @@
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546F17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
-		C01B9DCB17C924FE00F16CA7 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCA17C924FE00F16CA7 /* AddressBook.framework */; };
 		C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DCC17C9251000F16CA7 /* libicucore.dylib */; };
 		C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01B9DD017C925B400F16CA7 /* AudioToolbox.framework */; };
 		C01C1BC81790E81800B17495 /* BSSpeechTimeMarkCellIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C01C1BC71790E81800B17495 /* BSSpeechTimeMarkCellIOS.m */; };
@@ -930,7 +929,6 @@
 				C019283E1D02A9AB006A94FC /* libcrypto.a in Frameworks */,
 				C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */,
 				C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */,
-				C01B9DCB17C924FE00F16CA7 /* AddressBook.framework in Frameworks */,
 				C0B903ED177335D6002694E4 /* Cocoa.framework in Frameworks */,
 				9818E6D34A93BD65B2BE0B36 /* libPods-SpeechTimer.a in Frameworks */,
 			);

@@ -41,19 +41,6 @@
 @implementation BSSpeechTimerViewController_Pad
 
 
--(void) presentInPopover:(UIViewController*) contentCtrl fromSender:(id) sender
-{
-    contentCtrl.modalPresentationStyle = UIModalPresentationPopover;
-    if([sender isKindOfClass:[UIView class]]) {
-        UIView* sourceView = sender;
-        UIPopoverPresentationController* popoverCtrl = contentCtrl.popoverPresentationController;
-        popoverCtrl.sourceView = sourceView;
-        popoverCtrl.sourceRect = [sourceView bounds];
-        popoverCtrl.delegate = self;
-    }
-    [self  presentViewController:contentCtrl animated:YES completion:nil];
-}
-
 -(void) presentFormSheet:(UIViewController*) contentCtrl
 {
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:contentCtrl];

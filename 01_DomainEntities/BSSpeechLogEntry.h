@@ -24,8 +24,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(NSTimeInterval) currentTime;
 
--(NSString*) currentTimeMarkLabel;
-
 -(BSSpeechTimeMark) currentTimeMark;
 
 -(NSTimeInterval) timeMarkGreenValue;

@@ -16,21 +16,6 @@
 #import "BSSpeechHistoryLogic.h"
 #import "BSUserInterfaceDefaults.h"
 
-#if !TARGET_OS_IPHONE
-#import "BSSpeechTimerDisplayWindowController.h"
-#import "BSSpeechTimerControlWindowController.h"
-#import "BSSpeechHistoryListWindowControllerOSX.h"
-#import "BSSpeechConfigWindowControllerOSX.h"
-#else
-#import "BSSpeechTimerViewController_Pad.h"
-#import "BSSpeechTimerViewController_Phone.h"
-#import "BSSpeechConfigViewController_Pad.h"
-#import "BSSpeechConfigViewController_Phone.h"
-#import "BSSpeechHistoryListViewController_Pad.h"
-#import "BSSpeechHistoryListViewController_Phone.h"
-
-#endif
-
 
 @interface BSSpeechTimerDataController ()
 

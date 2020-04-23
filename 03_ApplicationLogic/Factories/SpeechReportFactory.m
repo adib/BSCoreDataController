@@ -6,8 +6,12 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
+
 #if !TARGET_OS_IPHONE
+#import <sys/sysctl.h>
 #import <WebKit/WebKit.h>
+#else
+#import <UIKit/UIKit.h>
 #endif
 
 #import "SpeechReportFactory.h"
@@ -148,8 +152,12 @@
 
 -(NSString*) appFullNameText
 {
-    // TODO: change to "Speech Timer for <platform>"
-    return NSLocalizedString(@"Speech Timer", @"App Full Name");
+    #if !TARGET_OS_IPHONE
+    NSString* systemName = @"macOS";
+    #else
+    NSString* systemName = [[UIDevice currentDevice] systemName];
+    #endif
+    return [NSString localizedStringWithFormat:NSLocalizedString(@"Speech Timer for %@", @"App Full Name"), systemName];
 }
 
 -(NSString*) emailSubject

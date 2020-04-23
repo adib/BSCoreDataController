@@ -67,9 +67,15 @@ templateProcessor:(id<BSTemplateProcessor>) templateProcessor
     id<BSTemplateValueFilter> filter = self.filter;
     BSTimeIntervalFormatter* timeFormatter = self.timeIntervalFormatter;
 
+    NSString* (^emitString)(NSString* source) = ^NSString*(NSString* source) {
+        NSString* f = [filter filterValue:source];
+        return f != nil ? f : @"";
+    };
+
     NSMutableDictionary* templateVariables = [NSMutableDictionary dictionaryWithCapacity:7];
-    [templateVariables setValue:contextProvider.emailSubject forKey:@"email_subject"];
+    [templateVariables setValue:emitString(contextProvider.emailSubject) forKey:@"email_subject"];
     [templateVariables setValue:contextProvider.appReferralHyperlink forKey:@"app_link"];
+    [templateVariables setValue:emitString(contextProvider.appFullNameText) forKey:@"app_designator"];
     
     NSMutableArray* timerLogs = [NSMutableArray arrayWithCapacity:[sortedTimerModels count]];
     
@@ -98,10 +104,6 @@ templateProcessor:(id<BSTemplateProcessor>) templateProcessor
         return @"(time mark)";
     };
     
-    NSString* (^emitString)(NSString* source) = ^NSString*(NSString* source) {
-        NSString* f = [filter filterValue:source];
-        return f != nil ? f : @"";
-    };
     
     NSFormatter* timestampFormatter = ^NSFormatter*(){
         // ISO 8601 date format is not recognized by Excel nor numbers. Just use a plain one.
@@ -137,12 +139,6 @@ templateProcessor:(id<BSTemplateProcessor>) templateProcessor
     }];
     
     [templateVariables setValue:timerLogs forKey:@"timerLogs"];
-
-#if TARGET_OS_IPHONE
-    templateVariables[@"app_platform_designation"] = NSLocalizedString(@"for iOS", @"Speech History Mail");
-#else
-    templateVariables[@"app_platform_designation"] = NSLocalizedString(@"for OS X", @"Speech History Mail");
-#endif
 
     _reportText = [templateEngine processTemplateInFile:self.templateFile withVariables:templateVariables];
 

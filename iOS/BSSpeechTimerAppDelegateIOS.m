@@ -431,7 +431,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 {
     UISceneSessionRole sessionRole = connectingSceneSession.role;
     if([UIWindowSceneSessionRoleApplication isEqual:sessionRole]) {
-        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:@"com.basilsalad.speechtimer.scene.default" sessionRole:connectingSceneSession.role];
         config.delegateClass = [BSSpeechTimerMainScreenSceneDelegate class];
         
         NSDictionary* userInfo = connectingSceneSession.userInfo;

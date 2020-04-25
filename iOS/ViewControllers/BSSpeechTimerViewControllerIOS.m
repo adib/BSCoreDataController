@@ -699,39 +699,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     DDLogDebug(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
-//
-//- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration
-//{
-//    _rotateInProgress = YES;
-//    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
-//    BOOL currentIsPortrait = UIInterfaceOrientationIsPortrait(self.interfaceOrientation);
-//    BOOL nextIsPortrait = UIInterfaceOrientationIsPortrait(toInterfaceOrientation);
-//    if (currentIsPortrait != nextIsPortrait) {
-//        // rotating to different orientation, remove overlay
-//        [self hideOverlayView];
-//    }
-//}
-//
-//
-//-(void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation
-//{
-//    _rotateInProgress = NO;
-//    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
-//    [self.timeIntervalView setNeedsDisplay];
-//    if (_overlayView) {
-//        [_overlayView recacheBackgroundView];
-//    }
-//    dispatch_async(dispatch_get_main_queue(), ^{
-//        if ([self prefersStatusBarHidden]) {
-//            [self handleStatusBarFrameChanged:CGRectZero animated:YES];
-//        } else {
-//            UIApplication* app = [UIApplication sharedApplication];
-//            CGRect statusBarFrame = [app statusBarFrame];
-//            [self handleStatusBarFrameChanged:statusBarFrame animated:YES];
-//        }
-//    });
-//}
-
 - (void)viewWillTransitionToSize:(CGSize)size
        withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
 {

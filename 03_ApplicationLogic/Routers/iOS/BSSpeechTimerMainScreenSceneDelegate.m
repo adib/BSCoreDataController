@@ -11,6 +11,8 @@
 
 #import "BSSpeechTimerDataController.h"
 
+#import "SceneSupport.h"
+
 @interface BSSpeechTimerMainScreenSceneDelegate()
 
 @property (nonatomic, strong, nullable) UIWindow* window;
@@ -76,4 +78,3 @@
 @end
 
 
-NSString* const BSSpeechTimerSceneDataController = @"com.basilsalad.speech-timer.scene.dataController";

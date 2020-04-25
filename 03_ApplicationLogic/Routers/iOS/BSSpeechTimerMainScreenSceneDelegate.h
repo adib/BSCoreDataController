@@ -18,7 +18,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-extern NSString* const BSSpeechTimerSceneDataController;
 
 NS_ASSUME_NONNULL_END
 

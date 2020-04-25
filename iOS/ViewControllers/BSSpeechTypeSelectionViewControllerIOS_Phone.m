@@ -70,6 +70,8 @@
         scrollIndicatorInsets.top = navBarHeight;
         oratorNameSelectionTableView.contentInset = contentInset;
         oratorNameSelectionTableView.scrollIndicatorInsets = scrollIndicatorInsets;
+    } else {
+        self.edgesForExtendedLayout = UIRectEdgeAll;
     }
 }
 

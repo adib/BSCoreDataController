@@ -27,25 +27,7 @@
 
 
 @implementation BSSpeechTimerViewController_Phone {
-    //UIInterfaceOrientation _lastInterfaceOrientation;
-    BOOL _lastOrientationIsLandscape;
-}
-
--(void) layoutForInterfaceIsLandscape:(BOOL) toLandscape fromInterfaceWasLandscape:(UIInterfaceOrientation) currentIsLandscape
-{
-    UIView* view = self.containerView;
-    if (!currentIsLandscape && toLandscape) {
-        // from portrait to landscape
-        [view removeConstraints:self.portraitSpecificLayoutConstraints];
-        [view addConstraints:self.landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeAll;
-//        [self.tabBarController.tabBar setHidden:YES];
-    } else if(currentIsLandscape && !toLandscape) {
-        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
-        [view addConstraints:self.portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeNone;
-//        [self.tabBarController.tabBar setHidden:NO];
-    }
+    
 }
 
 -(void) setupControlsForInterfaceIsLandscape:(BOOL) interfaceIsLandscape
@@ -169,7 +151,7 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     
-    _lastOrientationIsLandscape = true;
+    self.edgesForExtendedLayout = UIRectEdgeTop;
     
     if ([params[@"poseForLaunchImage"] boolValue]) {
         timeIntervalView.hidden = YES;
@@ -190,13 +172,12 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    BOOL isLandscape = [self isLandscape];
-    if (isLandscape != _lastOrientationIsLandscape) {
-        [self setupControlsForInterfaceIsLandscape:isLandscape];
-        [self layoutForInterfaceIsLandscape:isLandscape fromInterfaceWasLandscape:_lastOrientationIsLandscape];
-    }
-    _lastOrientationIsLandscape = isLandscape;
     
+    UIView* view = self.containerView;
+    CGRect viewBounds = view.bounds;
+    BOOL isLandscape = viewBounds.size.width > viewBounds.size.height;
+    [self setupControlsForInterfaceIsLandscape:isLandscape];
+
     [[BSAdvertisingManager defaultInstance] setDelegate:self animated:animated];
 }
 
@@ -205,16 +186,30 @@
        withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
 {
     [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
-    BOOL isLandscape = size.width > size.height;
-    [self layoutForInterfaceIsLandscape:isLandscape fromInterfaceWasLandscape:_lastOrientationIsLandscape];
+    BOOL nextIsLandscape = size.width > size.height;
+    [self.tabBarController.tabBar setHidden:nextIsLandscape];
     [coordinator animateAlongsideTransition:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
+        [self.view setNeedsUpdateConstraints];
         [self setNeedsStatusBarAppearanceUpdate];
-        [self setupControlsForInterfaceIsLandscape:isLandscape];
+        [self setupControlsForInterfaceIsLandscape:nextIsLandscape];
         [self.view layoutIfNeeded];
-        [self.view setNeedsDisplay];
     } completion:^(id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
-        self->_lastOrientationIsLandscape = [self isLandscape];
     }];
+}
+
+-(void) updateViewConstraints
+{
+    UIView* view = self.containerView;
+    CGRect viewBounds = view.bounds;
+    BOOL isLandscape = viewBounds.size.width > viewBounds.size.height;
+    if (isLandscape) {
+        [view removeConstraints:self.portraitSpecificLayoutConstraints];
+        [view addConstraints:self.landscapeSpecificLayoutConstraints];
+    } else {
+        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
+        [view addConstraints:self.portraitSpecificLayoutConstraints];
+    }
+    [super updateViewConstraints];
 }
 
 
@@ -277,7 +272,7 @@
 //        positionFinalLocation();
 //        completeSetup(YES);
 //    }
-//    return YES;
+    return YES;
 }
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) adView animated:(BOOL) animated
@@ -318,7 +313,7 @@
 //        positionFinalLocation();
 //        completeSetup();
 //    }
-//    return YES;
+    return YES;
 }
 
 @end

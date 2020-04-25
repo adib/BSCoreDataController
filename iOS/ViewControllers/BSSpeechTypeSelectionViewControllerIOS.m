@@ -185,9 +185,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) configureLayoutConstraints {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
-    self.edgesForExtendedLayout = UIRectEdgeNone;
-    
+        
     UIView* view = self.view;
     UITableView* oratorNameSelectionTableView = self.oratorNameSelectionTableView;
     UIPickerView* speechTypePicker = self.speechTypePicker;

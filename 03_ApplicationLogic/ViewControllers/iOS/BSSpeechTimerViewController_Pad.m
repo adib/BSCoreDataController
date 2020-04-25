@@ -399,26 +399,26 @@
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    BSSpeechHistoryListViewControllerIOS* ctrl = [self.delegate speechHistoryListViewController];
-    [self presentFormSheet:ctrl];
+    //BSSpeechHistoryListViewControllerIOS* ctrl = [self.delegate speechHistoryListViewController];
+    //[self presentFormSheet:ctrl];
 }
 
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    UIViewController* contentCtrl = self.delegate.speechConfigViewController;
-    [self presentFormSheet:contentCtrl];
+    //UIViewController* contentCtrl = self.delegate.speechConfigViewController;
+    //[self presentFormSheet:contentCtrl];
 }
 
 -(void) onSettingsButton:(id) sender
 {
-    UIViewController* contentCtrl = [self.delegate settingsViewController];
-    [self presentFormSheet:contentCtrl];
+    //UIViewController* contentCtrl = [self.delegate settingsViewController];
+    //[self presentFormSheet:contentCtrl];
 }
 
 -(IBAction) onDismissModalViewController:(id) sender
 {
-    [self dismissViewControllerAnimated:YES completion:nil];
+    //[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 

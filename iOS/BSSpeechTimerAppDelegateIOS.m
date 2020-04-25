@@ -42,7 +42,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 
 
-@interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
+@interface BSSpeechTimerAppDelegateIOS ()
 @property (nonatomic,strong) UIManagedDocument* document;
 // hosts windows that are not in the primary screen.
 @property (nonatomic,strong) NSMutableArray* externalWindows;

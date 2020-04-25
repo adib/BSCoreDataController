@@ -16,16 +16,10 @@
 @class BSSpeechConfigViewControllerIOS;
 @class BSSettingsViewControllerIOS;
 @class BSSpeechTimerLogic;
+@class BSSpeechTimerPresenterIOS;
+
 // ---
 
-@protocol BSSpeechTimerViewControllerDelegate <NSObject>
-
-
--(BSSpeechHistoryListViewControllerIOS*) speechHistoryListViewController;
--(BSSpeechConfigViewControllerIOS*) speechConfigViewController;
--(BSSettingsViewControllerIOS*) settingsViewController;
-
-@end
 
 // ---
 
@@ -51,7 +45,6 @@
 
 @property (nonatomic,strong) UIView* containerView;
 
-@property (nonatomic,weak) id<BSSpeechTimerViewControllerDelegate> delegate;
 
 -(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController;
 

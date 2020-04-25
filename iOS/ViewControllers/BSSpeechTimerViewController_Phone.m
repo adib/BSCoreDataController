@@ -39,12 +39,12 @@
         [view removeConstraints:self.portraitSpecificLayoutConstraints];
         [view addConstraints:self.landscapeSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeAll;
-        [self.tabBarController.tabBar setHidden:YES];
+//        [self.tabBarController.tabBar setHidden:YES];
     } else if(currentIsLandscape && !toLandscape) {
         [view removeConstraints:self.landscapeSpecificLayoutConstraints];
         [view addConstraints:self.portraitSpecificLayoutConstraints];
         self.edgesForExtendedLayout = UIRectEdgeNone;
-        [self.tabBarController.tabBar setHidden:NO];
+//        [self.tabBarController.tabBar setHidden:NO];
     }
 }
 
@@ -169,18 +169,7 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     
-    UIInterfaceOrientation interfaceOrientation = [UIApplication sharedApplication].statusBarOrientation;
-    if (UIInterfaceOrientationIsPortrait(interfaceOrientation)) {
-        [view addConstraints:portraitSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeNone;
-        [self.tabBarController.tabBar setHidden:NO];
-    } else {
-        // landscape
-        [view addConstraints:landscapeSpecificLayoutConstraints];
-        self.edgesForExtendedLayout = UIRectEdgeNone;
-        [self.tabBarController.tabBar setHidden:YES];
-    }
-    _lastOrientationIsLandscape = [self isLandscape];
+    _lastOrientationIsLandscape = true;
     
     if ([params[@"poseForLaunchImage"] boolValue]) {
         timeIntervalView.hidden = YES;
@@ -244,92 +233,92 @@
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
 
 {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSDictionary* layoutMetrics = [params layoutMetrics];
-    UITabBarController* tabBarController = self.tabBarController;
-    UIView* view = tabBarController.view;
-    adView.translatesAutoresizingMaskIntoConstraints = NO;
-
-    CGFloat adViewHeightMetric = [layoutMetrics[@"adViewHeightMetric"] floatValue];
-
-    [view addSubview:adView];
-    
-    NSMutableArray* layoutConstraints = [NSMutableArray new];
-    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView);
-    [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:adViewHeightMetric]];
-    NSLayoutConstraint* adViewBottomConstraint = [NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:0];
-    [layoutConstraints addObject:adViewBottomConstraint];
-    [view addConstraints:layoutConstraints];
-    
-    self.adViewLayoutConstraints = layoutConstraints;
-    self.adViewBottomConstraint = adViewBottomConstraint;
-
-    void(^positionInitialLocation)(void) =  ^{
-        // place off-screen just below the tab bar
-        adViewBottomConstraint.constant = adViewHeightMetric;
-        [view layoutIfNeeded];
-    };
-    
-    void(^positionFinalLocation)(void) = ^{
-        //adView.frame = adViewFinalFrame;
-        adViewBottomConstraint.constant = 0;
-        [view layoutIfNeeded];
-    };
-    
-    void(^completeSetup)(BOOL)  = ^(BOOL animationFinished){
-        // nothing here
-    };
-    
-    if (animated) {
-        positionInitialLocation();
-        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:positionFinalLocation completion:completeSetup];
-    } else {
-        positionFinalLocation();
-        completeSetup(YES);
-    }
-    return YES;
+//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+//    NSDictionary* layoutMetrics = [params layoutMetrics];
+//    UITabBarController* tabBarController = self.tabBarController;
+//    UIView* view = tabBarController.view;
+//    adView.translatesAutoresizingMaskIntoConstraints = NO;
+//
+//    CGFloat adViewHeightMetric = [layoutMetrics[@"adViewHeightMetric"] floatValue];
+//
+//    [view addSubview:adView];
+//
+//    NSMutableArray* layoutConstraints = [NSMutableArray new];
+//    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView);
+//    [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
+//    [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:adViewHeightMetric]];
+//    NSLayoutConstraint* adViewBottomConstraint = [NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:0];
+//    [layoutConstraints addObject:adViewBottomConstraint];
+//    [view addConstraints:layoutConstraints];
+//
+//    self.adViewLayoutConstraints = layoutConstraints;
+//    self.adViewBottomConstraint = adViewBottomConstraint;
+//
+//    void(^positionInitialLocation)(void) =  ^{
+//        // place off-screen just below the tab bar
+//        adViewBottomConstraint.constant = adViewHeightMetric;
+//        [view layoutIfNeeded];
+//    };
+//
+//    void(^positionFinalLocation)(void) = ^{
+//        //adView.frame = adViewFinalFrame;
+//        adViewBottomConstraint.constant = 0;
+//        [view layoutIfNeeded];
+//    };
+//
+//    void(^completeSetup)(BOOL)  = ^(BOOL animationFinished){
+//        // nothing here
+//    };
+//
+//    if (animated) {
+//        positionInitialLocation();
+//        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:positionFinalLocation completion:completeSetup];
+//    } else {
+//        positionFinalLocation();
+//        completeSetup(YES);
+//    }
+//    return YES;
 }
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) adView animated:(BOOL) animated
 {
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    UIView* view = adView.superview;
-    if (!view) {
-        return NO;
-    }
-    
-    CGRect viewBounds = view.bounds;
-    CGRect adViewFinalFrame = adView.frame;
-    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
-    
-    void(^positionFinalLocation)(void) = ^{
-        //adView.frame = adViewFinalFrame;
-        self.adViewBottomConstraint.constant = adViewFinalFrame.size.height;
-        [view layoutIfNeeded];
-    };
-    
-    void(^completeSetup)(void)  = ^{
-        NSArray* layoutConstraints = self.adViewLayoutConstraints;
-        if (layoutConstraints) {
-            [view removeConstraints:layoutConstraints];
-            self.adViewLayoutConstraints = nil;
-        }
-        [adView removeFromSuperview];
-    };
-    
-
-    if (animated) {
-        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
-            positionFinalLocation();
-        } completion:^(BOOL finished) {
-            completeSetup();
-        }];
-    } else {
-        positionFinalLocation();
-        completeSetup();
-    }
-    return YES;
+//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+//    UIView* view = adView.superview;
+//    if (!view) {
+//        return NO;
+//    }
+//
+//    CGRect viewBounds = view.bounds;
+//    CGRect adViewFinalFrame = adView.frame;
+//    adViewFinalFrame.origin.y = viewBounds.origin.y + viewBounds.size.height;
+//
+//    void(^positionFinalLocation)(void) = ^{
+//        //adView.frame = adViewFinalFrame;
+//        self.adViewBottomConstraint.constant = adViewFinalFrame.size.height;
+//        [view layoutIfNeeded];
+//    };
+//
+//    void(^completeSetup)(void)  = ^{
+//        NSArray* layoutConstraints = self.adViewLayoutConstraints;
+//        if (layoutConstraints) {
+//            [view removeConstraints:layoutConstraints];
+//            self.adViewLayoutConstraints = nil;
+//        }
+//        [adView removeFromSuperview];
+//    };
+//
+//
+//    if (animated) {
+//        [UIView animateWithDuration:[params[@"adViewAnimationInterval"] doubleValue] animations:^{
+//            positionFinalLocation();
+//        } completion:^(BOOL finished) {
+//            completeSetup();
+//        }];
+//    } else {
+//        positionFinalLocation();
+//        completeSetup();
+//    }
+//    return YES;
 }
 
 @end

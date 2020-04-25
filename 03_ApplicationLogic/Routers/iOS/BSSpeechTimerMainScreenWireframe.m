@@ -33,6 +33,7 @@
 
 #import "BSSpeechLog.h"
 
+
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
     BSSpeechTimerMainScreenModePad
@@ -108,6 +109,7 @@ typedef enum {
             BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController = [self newSpeechHistoryListViewControllerForMode:mode];
             UINavigationController* speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:speechHistoryListViewController];
             speechHistoryNavigationController.tabBarItem.title = speechHistoryListViewController.title;
+
             speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
             
             BSSpeechConfigViewControllerIOS* speechConfigViewController = [self newSpeechConfigViewControllerForMode:mode];

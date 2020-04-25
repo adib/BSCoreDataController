@@ -553,10 +553,10 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)loadView
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-
+    const CGRect defaultFrame = CGRectMake(0, 0, 320, 320);
     // creation
-    UIView* rootView = [UIView new];
-    UIView* view = [UIView new];
+    UIView* rootView = [[UIView alloc] initWithFrame:defaultFrame];
+    UIView* view = [[UIView alloc] initWithFrame:defaultFrame];
     view.translatesAutoresizingMaskIntoConstraints = NO;
     [rootView addSubview:view];
     

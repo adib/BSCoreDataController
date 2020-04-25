@@ -354,14 +354,22 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 - (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
 {
+    return NO;
     if (self.applicationWantsToCrash) {
         return NO;
     }
     return YES;
 }
 
+- (BOOL)application:(UIApplication *)application shouldSaveSecureApplicationState:(NSCoder *)coder;
+{
+    return NO;
+}
+
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
+    return NO;
+    
     if ([[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue]) {
         return NO;
     } else if([[coder decodeObjectForKey:@"userInterfaceIdiom"] intValue] != (int)[[UIDevice currentDevice] userInterfaceIdiom]) {
@@ -379,6 +387,11 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     }
     
     return shouldRestore;
+}
+
+- (BOOL)application:(UIApplication *)application shouldRestoreSecureApplicationState:(NSCoder *)coder;
+{
+    return NO;
 }
 
 - (void)application:(UIApplication *)application willEncodeRestorableStateWithCoder:(NSCoder *)coder

@@ -54,12 +54,7 @@
 -(void) configureContentViewController:(UIViewController*) contentViewController
 {
     // TODO: animate if visible?
-    UIViewController* currentContent = self.contentViewController;
-    if(currentContent) {
-        [currentContent willMoveToParentViewController:nil];
-        [currentContent.view removeFromSuperview];
-        [currentContent removeFromParentViewController];
-    }
+    UIViewController* oldContent = self.contentViewController;
     
     UIView* childView = contentViewController.view;
     UIView* myView = self.view;
@@ -79,6 +74,14 @@
     [myView addConstraints:horizontalConstraints];
     
     [contentViewController didMoveToParentViewController:self];
+    self.contentViewController = contentViewController;
+    
+    if(oldContent) {
+        [oldContent willMoveToParentViewController:nil];
+        [oldContent.view removeFromSuperview];
+        [oldContent removeFromParentViewController];
+    }
+    [myView setNeedsLayout];
 }
 
 

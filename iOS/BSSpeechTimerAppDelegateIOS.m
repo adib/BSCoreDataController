@@ -230,6 +230,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
     
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
+    [BSSpeechTimerMainScreenSceneDelegate setDataController:ctrl];
     
     
     // There have been instances that the iCloud container is not ready yet and returns nil on configurePersistentCoordinator without reporting an error.
@@ -290,8 +291,9 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     
     if (@available(iOS 13.0, *)) {
         // iOS 13 would use UISceneSession – leave this empty
+        DDLogDebug(@"Less than iOS 13 – would not setup main window.");
     } else {
-        [self.mainScreenSceneDelegate setupMainWindowForScreen:[UIScreen mainScreen] dataController:ctrl];
+        [self.mainScreenSceneDelegate setupMainWindowForScreen:[UIScreen mainScreen]];
     }
     
 
@@ -442,15 +444,13 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 - (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options API_AVAILABLE(ios(13.0));
 {
+    // dataController may not be initialized on second run because the app delegate doesn't get called to set it up
+    // This may not get called in the second run – iOS seems to just keep the scene configuration object.
+
     UISceneSessionRole sessionRole = connectingSceneSession.role;
     if([UIWindowSceneSessionRoleApplication isEqual:sessionRole]) {
         UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:@"com.basilsalad.speechtimer.scene.default" sessionRole:connectingSceneSession.role];
         config.delegateClass = [BSSpeechTimerMainScreenSceneDelegate class];
-        
-        NSDictionary* userInfo = connectingSceneSession.userInfo;
-        NSMutableDictionary* sessionInfo = userInfo != nil ? [NSMutableDictionary dictionaryWithDictionary:userInfo] : [NSMutableDictionary new];
-        [sessionInfo setObject:self.speechTimerDataController forKey:BSSpeechTimerSceneDataController];
-        connectingSceneSession.userInfo = sessionInfo;
         return config;
     } else if([UIWindowSceneSessionRoleExternalDisplay isEqual:sessionRole]) {
         // TODO: handle external display scene

@@ -21,31 +21,46 @@
 
 @end
 
+BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController = nil;
+
 @implementation BSSpeechTimerMainScreenSceneDelegate
 
--(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier dataController:(BSSpeechTimerDataController*) dataController restorationActivity:(NSUserActivity* _Nullable) activity
+-(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
+    BSSpeechTimerDataController* dataController = [[self class] dataController];
     BSSpeechTimerMainScreenWireframe* wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier dataController:dataController];
     self.wireframe = wireframe;
     self.window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
 }
 
--(void) setupMainWindowForScreen:(UIScreen*) screen dataController:(BSSpeechTimerDataController*) dataController;
+-(void) setupMainWindowForScreen:(UIScreen*) screen;
 {
     UIWindow* window = [UIWindow new];
     window.screen = screen;
     self.window = window;
     
-    [self configureWindowWithSessionIdentifier:[NSUUID UUID] dataController:dataController restorationActivity:nil];
+    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
     [window makeKeyAndVisible];
 }
 
 
 // MARK: - Properties
+
 @synthesize window = _window;
 
 @synthesize wireframe = _wireframe;
 
+
++(void)setDataController:(BSSpeechTimerDataController *)dataController
+{
+    BSSpeechTimerMainScreenSceneDelegate_dataController = dataController;
+}
+
+
++(BSSpeechTimerDataController*) dataController
+{
+    return BSSpeechTimerMainScreenSceneDelegate_dataController;
+}
 
 // TODO: UI Restoration?
 
@@ -57,11 +72,8 @@
         UIWindowScene* windowScene = (UIWindowScene*) scene;
         UIWindow* window = [[UIWindow alloc] initWithWindowScene:windowScene];
         self.window = window;
-        BSSpeechTimerDataController* dataController = [session.userInfo objectForKey:BSSpeechTimerSceneDataController];
-        if ([dataController isKindOfClass:[BSSpeechTimerDataController class]]) {
-            [self configureWindowWithSessionIdentifier:session.persistentIdentifier dataController:dataController restorationActivity:session.stateRestorationActivity];
-            [window makeKeyAndVisible];
-        }
+        [self configureWindowWithSessionIdentifier:session.persistentIdentifier  restorationActivity:session.stateRestorationActivity];
+        [window makeKeyAndVisible];
     }
 }
 
@@ -71,7 +83,6 @@
         self.window = nil;
         self.wireframe = nil;
     }
-    
 }
 
 

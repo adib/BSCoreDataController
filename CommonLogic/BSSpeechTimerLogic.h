@@ -42,6 +42,7 @@ typedef enum {
 
 @property (nonatomic,weak) NSManagedObjectContext* managedObjectContext;
 
+
 @property (nonatomic,strong) BSSpeechType* speechType;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState greenButtonState;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState redButtonState;

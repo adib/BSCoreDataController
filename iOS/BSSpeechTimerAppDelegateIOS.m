@@ -34,20 +34,13 @@
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
+#import "BSSpeechTimerMainScreenWireframe.h"
+#import "BSSpeechTimerMainScreenSceneDelegate.h"
 
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
 
 
-NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
-NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
-NSString* const BSSpeechConfigViewControllerRestorationIdentifier = @"BSSpeechConfigViewControllerRestorationIdentifier";
-NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsViewControllerRestorationIdentifier";
 
-NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier = @"BSSpeechHistoryNavigationControllerRestorationIdentifier";
-NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier = @"BSSpeechConfigNavigationControllerRestorationIdentifier";
-NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettingsNavigationControllerRestorationIdentifier";
-
-NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 @interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
 @property (nonatomic,strong) UIManagedDocument* document;
@@ -66,10 +59,11 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 
 @property (nonatomic) BOOL applicationWantsToCrash;
 
+
+@property (nonatomic, strong, readonly) BSSpeechTimerDataController* speechTimerDataController;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS {
-    BSSpeechTimerDataController* _speechTimerDataController;
 }
 
 
@@ -352,7 +346,16 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 }
 
 
-#pragma mark UIApplicationDelegate
+@synthesize speechTimerDataController = _speechTimerDataController;
+
+-(BSSpeechTimerDataController *)speechTimerDataController {
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
+    }
+    return _speechTimerDataController;
+}
+
+// MARK: - UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -373,10 +376,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
     
-    if (!_speechTimerDataController) {
-        _speechTimerDataController = [BSSpeechTimerDataController new];
-    }
-    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
+    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
     
     
     // There have been instances that the iCloud container is not ready yet and returns nil on configurePersistentCoordinator without reporting an error.
@@ -419,7 +419,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                     NSLog(@"Crashing due to data file open failure.");
                     exit(3);
                 }]];
-                [self.window.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
+                //[self.window.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
             }
         }
     };
@@ -427,17 +427,17 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
     
-    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
-    [self setupUserInterface];
-    if (poseForLaunchImage) {
-        UIViewController* mainCtrl = self.window.rootViewController;
-        if ([mainCtrl isKindOfClass:[UITabBarController class]]) {
-            UITabBarController* tabCtrl = (id) mainCtrl;
-            for(UITabBarItem* barItem in tabCtrl.tabBar.items) {
-                barItem.title = @"";
-            }
-        }
-    }
+//    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
+//    [self setupUserInterface];
+//    if (poseForLaunchImage) {
+//        UIViewController* mainCtrl = self.window.rootViewController;
+//        if ([mainCtrl isKindOfClass:[UITabBarController class]]) {
+//            UITabBarController* tabCtrl = (id) mainCtrl;
+//            for(UITabBarItem* barItem in tabCtrl.tabBar.items) {
+//                barItem.title = @"";
+//            }
+//        }
+//    }
     
 
 
@@ -568,5 +568,30 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     }
     
     return nil;
+}
+
+    // MARK: UISceneSession Lifecycle
+
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options API_AVAILABLE(ios(13.0));
+{
+    UISceneSessionRole sessionRole = connectingSceneSession.role;
+    if([UIWindowSceneSessionRoleApplication isEqual:sessionRole]) {
+        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:@"Default Configuration" sessionRole:connectingSceneSession.role];
+        config.delegateClass = [BSSpeechTimerMainScreenSceneDelegate class];
+        
+        NSDictionary* userInfo = connectingSceneSession.userInfo;
+        NSMutableDictionary* sessionInfo = userInfo != nil ? [NSMutableDictionary dictionaryWithDictionary:userInfo] : [NSMutableDictionary new];
+        [sessionInfo setObject:self.speechTimerDataController forKey:BSSpeechTimerSceneDataController];
+        connectingSceneSession.userInfo = sessionInfo;
+        return config;
+    } else if([UIWindowSceneSessionRoleExternalDisplay isEqual:sessionRole]) {
+        // TODO: handle external display scene
+    }
+    return nil;
+}
+
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions;
+{
+    DDLogDebug(@"Discarded scene sessions: %@",sceneSessions);
 }
 @end

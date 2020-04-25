@@ -32,6 +32,28 @@
 +(NSString*) filePackageName { return @"SpeechTimer.data"; }
 
 
+-(BSSpeechTimerLogic*) newSpeechTimerLogic;
+{
+    BSSpeechTimerLogic* obj = [BSSpeechTimerLogic new];
+    obj.managedObjectContext = self.managedObjectContext;
+    return obj;
+    
+}
+
+-(BSSpeechHistoryLogic*) newSpeechHistoryLogic;
+{
+    BSSpeechHistoryLogic* obj = [BSSpeechHistoryLogic new];
+    obj.managedObjectContext = self.managedObjectContext;
+    return obj;
+}
+
+-(BSSpeechConfigLogic*) newSpeechConfigLogic;
+{
+    BSSpeechConfigLogic* obj = [BSSpeechConfigLogic new];
+    obj.managedObjectContext = self.managedObjectContext;
+    return obj;
+}
+
 
 #pragma mark BSCoreDataController
 

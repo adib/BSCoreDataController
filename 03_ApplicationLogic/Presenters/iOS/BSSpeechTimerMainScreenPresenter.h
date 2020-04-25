@@ -13,11 +13,7 @@
 @class BSSpeechHistoryLogic;
 @class BSSpeechConfigLogic;
 
-typedef enum {
-    BSSpeechTimerMainScreenModeUnknown,
-    BSSpeechTimerMainScreenModePhone,
-    BSSpeechTimerMainScreenModePad
-} BSSpeechTimerMainScreenMode;
+@class BSSpeechTimerMainScreenWireframe;
 
 
 
@@ -29,22 +25,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, weak) id<BSSpeechTimerMainScreenPresenterOutput> output;
 
-@property (nonatomic, readonly) BSSpeechTimerMainScreenMode currentMode;
 
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder;
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder;
+-(instancetype) initWithWireframe:(BSSpeechTimerMainScreenWireframe*) wireframe;
+-(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 
-- (void)applicationFinishedRestoringState;
-
-- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection into:(UITraitCollection*) currentTraitCollection;
-
+@property (nonatomic, strong, nullable) NSUserActivity* lastActivity;
 
 @end
 
 
 @protocol BSSpeechTimerMainScreenPresenterOutput
 
--(void) presenter:(BSSpeechTimerMainScreenPresenter*) presenter didChangeModeFrom:(BSSpeechTimerMainScreenMode) previousMode;
+-(void) configureContentViewController:(UIViewController*) contentViewController;
 
 @end
 

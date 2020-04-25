@@ -7,35 +7,35 @@
 //
 
 #import <UIKit/UIKit.h>
-
+#import "BSSpeechTimerMainScreenWireframe.h"
 #import "BSSpeechTimerMainScreenPresenter.h"
+
+@interface BSSpeechTimerMainScreenPresenter ()
+
+@property (nonatomic, readonly, strong) BSSpeechTimerMainScreenWireframe* wireframe;
+@end
+
 
 @implementation BSSpeechTimerMainScreenPresenter
 
-- (void)encodeRestorableStateWithCoder:(NSCoder *)coder
+-(instancetype) initWithWireframe:(BSSpeechTimerMainScreenWireframe*) wireframe;
 {
-    
+    if(self = [super init]) {
+        _wireframe = wireframe;
+    }
+    return self;
 }
 
-- (void)decodeRestorableStateWithCoder:(NSCoder *)coder
-{
-    
-}
 
-- (void)applicationFinishedRestoringState
+-(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 {
-    
-}
-
-- (void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection into:(UITraitCollection*) currentTraitCollection
-{
-    BSSpeechTimerMainScreenMode newMode = currentTraitCollection.horizontalSizeClass == UIUserInterfaceSizeClassCompact;
-    if(_currentMode != newMode) {
-        BSSpeechTimerMainScreenMode oldMode = _currentMode;
-        [self.output presenter:self didChangeModeFrom:oldMode];
+    if(previous == nil || current.horizontalSizeClass != previous.horizontalSizeClass) {
+        UIViewController* content = [self.wireframe newContentViewControllerForActivity:self.lastActivity traits:current];
+        [self.output configureContentViewController:content];
     }
 }
 
-@synthesize currentMode = _currentMode;
+
+@synthesize wireframe = _wireframe;
 
 @end

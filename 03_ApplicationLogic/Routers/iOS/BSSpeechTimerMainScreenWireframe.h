@@ -6,12 +6,38 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
+#import <UIKit/UIKit.h>
+
+@class BSSpeechConfigLogic;
+@class BSSpeechTimerLogic;
+@class BSSpeechHistoryLogic;
+@class BSSpeechTimerDataController;
+
+@class BSSpeechTimerViewControllerIOS;
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerMainScreenWireframe : NSObject
 
+
+-(instancetype) initWithSessionIdentifier:(NSString*) sessionIdentifier dataController:(BSSpeechTimerDataController*) ctrl;
+
+-(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
+
+-(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits;
+
+
 @end
+
+extern NSString* const BSSpeechTimerViewControllerRestorationIdentifier;
+extern NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier;
+extern NSString* const BSSpeechConfigViewControllerRestorationIdentifier;
+extern NSString* const BSSettingsViewControllerRestorationIdentifier;
+
+extern NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier;
+extern NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier;
+extern NSString* const BSSettingsNavigationControllerRestorationIdentifier;
+
+extern NSString* const BSMainTabBarController;
 
 NS_ASSUME_NONNULL_END

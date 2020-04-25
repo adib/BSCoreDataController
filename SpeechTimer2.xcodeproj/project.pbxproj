@@ -1073,6 +1073,13 @@
 		408B42EF245179D00044BFAD /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */,
+				C04E72691781A83800381D0C /* BSSpeechTimerViewControllerIOS_Private.h */,
+				C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */,
+				C0FB68B1177ED31200E1A217 /* BSSpeechTimerViewController_Phone.h */,
+				C0FB68B2177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m */,
+				C04E72661781A7D900381D0C /* BSSpeechTimerViewController_Pad.h */,
+				C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */,
 				408B42F0245179F60044BFAD /* BSSpeechTimerMainScreenViewController.h */,
 				408B42F1245179F60044BFAD /* BSSpeechTimerMainScreenViewController.m */,
 			);
@@ -1527,13 +1534,6 @@
 			isa = PBXGroup;
 			children = (
 				C094B5EB23093BD5004D4A36 /* BSSpeechConfigViewControllerIOS_Protected.h */,
-				C0FB68AF177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.h */,
-				C04E72691781A83800381D0C /* BSSpeechTimerViewControllerIOS_Private.h */,
-				C0FB68B0177ED2DF00E1A217 /* BSSpeechTimerViewControllerIOS.m */,
-				C0FB68B1177ED31200E1A217 /* BSSpeechTimerViewController_Phone.h */,
-				C0FB68B2177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m */,
-				C04E72661781A7D900381D0C /* BSSpeechTimerViewController_Pad.h */,
-				C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */,
 				C03A1A3C1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.h */,
 				C03A1A3D1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m */,
 				C03A1A3F1786FE0400C9EB13 /* BSSpeechHistoryListViewController_Phone.h */,

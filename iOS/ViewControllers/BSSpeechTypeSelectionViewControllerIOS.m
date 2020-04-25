@@ -129,7 +129,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 -(void) documentAvailable:(NSNotification*) notification
 {
     BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechTimerLogic = ctrl.speechTimerLogic;
+//    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
 

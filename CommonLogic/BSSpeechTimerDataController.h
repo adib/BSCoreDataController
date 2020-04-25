@@ -18,11 +18,6 @@
 
 @interface BSSpeechTimerDataController : BSCoreDataController
 
-
-@property (nonatomic,strong,readonly) BSSpeechTimerLogic* speechTimerLogic;
-@property (nonatomic,strong,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
-@property (nonatomic,strong,readonly) BSSpeechConfigLogic* speechConfigLogic;
-
 -(BSSpeechTimerLogic*) newSpeechTimerLogic;
 -(BSSpeechHistoryLogic*) newSpeechHistoryLogic;
 -(BSSpeechConfigLogic*) newSpeechConfigLogic;

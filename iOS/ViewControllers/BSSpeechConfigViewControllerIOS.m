@@ -75,8 +75,8 @@
 
 -(void) documentAvailable:(NSNotification*) notification
 {
-    BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechConfigLogic = ctrl.speechConfigLogic;
+//    BSSpeechTimerDataController* ctrl = notification.object;
+//    self.speechConfigLogic = ctrl.speechConfigLogic;
     [self reloadData];
 }
 

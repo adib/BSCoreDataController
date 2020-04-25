@@ -486,7 +486,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
     BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechTimerLogic = ctrl.speechTimerLogic;
+//    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
 -(void) uprightStatusChanged:(NSNotification*) notification

@@ -45,9 +45,11 @@
 
 -(void) documentAvailable:(NSNotification*) notification
 {
+    // TOOD: Move this into the _presenter_.
     BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechHistoryLogic = ctrl.speechHistoryLogic;
-    [self reloadIfVisible];
+    if (ctrl.managedObjectContext == self.speechHistoryLogic.managedObjectContext) {
+        [self reloadIfVisible];
+    }
 }
 
 -(void) contentSizeCategoryDidChange:(NSNotification*) notification

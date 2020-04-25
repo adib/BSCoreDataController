@@ -34,7 +34,7 @@
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
-#import "BSSpeechTimerMainScreenWireframe.h"
+//#import "BSSpeechTimerMainScreenWireframe.h"
 #import "BSSpeechTimerMainScreenSceneDelegate.h"
 
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
@@ -52,6 +52,9 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 
 @property (nonatomic, strong, readonly) BSSpeechTimerDataController* speechTimerDataController;
+
+// The scene delegate is only used for iOS 12 and earlier.
+@property (nonatomic, strong, readonly) BSSpeechTimerMainScreenSceneDelegate* mainScreenSceneDelegate;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS {
@@ -194,6 +197,17 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     return _speechTimerDataController;
 }
 
+
+@synthesize mainScreenSceneDelegate = _mainScreenSceneDelegate;
+
+-(BSSpeechTimerMainScreenSceneDelegate *)mainScreenSceneDelegate
+{
+    if (!_mainScreenSceneDelegate) {
+        _mainScreenSceneDelegate = [BSSpeechTimerMainScreenSceneDelegate new];
+    }
+    return _mainScreenSceneDelegate;
+}
+
 // MARK: - UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -273,6 +287,12 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 //            }
 //        }
 //    }
+    
+    if (@available(iOS 13.0, *)) {
+        // iOS 13 would use UISceneSession – leave this empty
+    } else {
+        [self.mainScreenSceneDelegate setupMainWindowForScreen:[UIScreen mainScreen] dataController:ctrl];
+    }
     
 
 
@@ -425,7 +445,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     return nil;
 }
 
-- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions;
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions API_AVAILABLE(ios(13.0));
 {
     DDLogDebug(@"Discarded scene sessions: %@",sceneSessions);
 }

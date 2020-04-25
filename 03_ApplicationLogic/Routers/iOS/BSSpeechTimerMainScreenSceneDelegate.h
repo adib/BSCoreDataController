@@ -8,9 +8,13 @@
 
 #import <UIKit/UIKit.h>
 
+@class BSSpeechTimerDataController;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerMainScreenSceneDelegate : NSObject<UISceneDelegate>
+
+-(void) setupMainWindowForScreen:(UIScreen*) screen dataController:(BSSpeechTimerDataController*) dataController;
 
 @end
 

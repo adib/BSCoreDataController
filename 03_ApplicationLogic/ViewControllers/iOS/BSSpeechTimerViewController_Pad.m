@@ -26,14 +26,12 @@
 
 
 
-@interface BSSpeechTimerViewController_Pad ()<UIPopoverPresentationControllerDelegate>
+@interface BSSpeechTimerViewController_Pad ()
 
 @property (nonatomic,weak) UIStackView* timeIndicatorContainerView;
 
 @property (nonatomic,strong) NSArray* portraitSpecificLayoutConstraints;
 @property (nonatomic,strong) NSArray* landscapeSpecificLayoutConstraints;
-
-@property (nonatomic,weak) UIPopoverPresentationController* selectSpeechTypePopover;
 
 @property (nonatomic,strong) NSArray* adViewLayoutConstraints;
 
@@ -379,13 +377,6 @@
 #pragma mark UIPopoverPresentationControllerDelegate
 
 
-- (void)popoverPresentationControllerDidDismissPopover:(UIPopoverPresentationController *)popoverPresentationController;
-{
-    if (popoverPresentationController == self.selectSpeechTypePopover) {
-        //[self updateSpeechTypeSelection];
-        self.selectSpeechTypePopover = nil;
-    }
-}
 
 #pragma mark Action Handlers
 

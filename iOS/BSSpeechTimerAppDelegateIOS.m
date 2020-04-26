@@ -34,7 +34,9 @@
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
+
 #import "BSSpeechTimerMainScreenSceneDelegate.h"
+#import "BSTimerDisplaySceneDelegate.h"
 
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
 
@@ -452,7 +454,9 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
         config.delegateClass = [BSSpeechTimerMainScreenSceneDelegate class];
         return config;
     } else if([UIWindowSceneSessionRoleExternalDisplay isEqual:sessionRole]) {
-        // TODO: handle external display scene
+        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:BSTimerDisplaySceneConfiguration sessionRole:connectingSceneSession.role];
+        config.delegateClass = [BSTimerDisplaySceneDelegate class];
+        return config;
     }
     return nil;
 }

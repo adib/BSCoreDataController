@@ -46,7 +46,7 @@
 -(void) updateTimerLightsText:(NSNotification*) notification
 {
     DDLogDebug(@"green label before: %@",self.timerIndicatorGreenLabel.text);
-    [super updateTimerLightsText:notification];
+    //[super updateTimerLightsText:notification];
     DDLogDebug(@"green label after: %@",self.timerIndicatorGreenLabel.text);
 }
 

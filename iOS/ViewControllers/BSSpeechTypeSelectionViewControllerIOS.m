@@ -108,7 +108,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) updateSpeechTypePickerSelectionAnimated:(BOOL) animated
 {
-    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+    id<BSSpeechTypeEntity> selectedSpeechType = self.selectedSpeechType;
     if (selectedSpeechType) {
         NSUInteger index = [self.speechTypeList indexOfObject:selectedSpeechType];
         if (index != NSNotFound) {
@@ -127,7 +127,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) documentAvailable:(NSNotification*) notification
 {
-    BSSpeechTimerDataController* ctrl = notification.object;
+   // BSSpeechTimerDataController* ctrl = notification.object;
 //    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 

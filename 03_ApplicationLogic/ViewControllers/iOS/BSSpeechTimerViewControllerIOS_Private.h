@@ -20,8 +20,4 @@
 @property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
 @property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
 
--(void) updateTimerLightsText:(NSNotification*) notification;
-
-//@property (nonatomic) BOOL showingAdView;
-
 @end

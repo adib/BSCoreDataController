@@ -15,22 +15,6 @@
 #import "BSAdvertisingManager.h"
 #import "BSSpeechTimerDataController.h"
 
-#import "BSSpeechTimerViewController_Phone.h"
-#import "BSSpeechTimerViewController_Pad.h"
-
-#import "BSSpeechHistoryListViewController_Phone.h"
-#import "BSSpeechHistoryListViewController_Pad.h"
-
-#import "BSSpeechConfigViewController_Phone.h"
-#import "BSSpeechConfigViewController_Pad.h"
-
-#import "BSSettingsViewController_Phone.h"
-#import "BSSettingsViewController_Pad.h"
-
-#import "BSSpeechHistoryLogic.h"
-#import "BSSpeechTimerLogic.h"
-#import "BSSpeechConfigLogic.h"
-#import "BSSpeechTimerMemento.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"

@@ -100,7 +100,6 @@
 		C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C042747C24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m */; };
-		C042747D24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m */; };
 		C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
 		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
 		C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */; };
@@ -302,6 +301,27 @@
 		C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2C179C1C55006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
 		C0A89C2D179C1C56006EC71F /* FoundationAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677CA177E8D9C00A5AB68 /* FoundationAdditions.m */; };
+		C0A8D79224551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */; };
+		C0A8D79324551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */; };
+		C0A8D79424551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */; };
+		C0A8D79524551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */; };
+		C0A8D79724551DE0000C1D94 /* BSSpeechTimerPresenterIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m */; };
+		C0A8D79C2455272D000C1D94 /* BSBlockActionResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */; };
+		C0A8D79D2455272D000C1D94 /* BSBlockActionResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */; };
+		C0A8D79E2455272D000C1D94 /* BSBlockActionResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */; };
+		C0A8D79F2455272D000C1D94 /* BSBlockActionResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */; };
+		C0A8D7A224552DA1000C1D94 /* BSOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */; };
+		C0A8D7A324552DA1000C1D94 /* BSOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */; };
+		C0A8D7A424552DA1000C1D94 /* BSOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */; };
+		C0A8D7A524552DA1000C1D94 /* BSOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */; };
+		C0A8D7A924552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */; };
+		C0A8D7AA24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */; };
+		C0A8D7AB24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */; };
+		C0A8D7AC24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */; };
+		C0A8D7AF24556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
+		C0A8D7B024556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
+		C0A8D7B124556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
+		C0A8D7B224556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
 		C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
 		C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
 		C0AE14452343F83E00BADF2B /* libmTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0AE14422343F83200BADF2B /* libmTemplateEngine.a */; };
@@ -761,6 +781,16 @@
 		C0A89C24179B98B0006EC71F /* CoreDataAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CoreDataAdditions.m; sourceTree = "<group>"; };
 		C0A89C25179B98B0006EC71F /* CoreDataAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreDataAdditions.h; sourceTree = "<group>"; };
 		C0A89C29179C1C0D006EC71F /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/AddressBook.framework; sourceTree = DEVELOPER_DIR; };
+		C0A8D79024551D50000C1D94 /* BSSpeechTypeEntity.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeEntity.h; sourceTree = "<group>"; };
+		C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeEntity.m; sourceTree = "<group>"; };
+		C0A8D79A2455272D000C1D94 /* BSBlockActionResponder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSBlockActionResponder.h; sourceTree = "<group>"; };
+		C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSBlockActionResponder.m; sourceTree = "<group>"; };
+		C0A8D7A024552DA1000C1D94 /* BSOratorIdentity.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSOratorIdentity.h; sourceTree = "<group>"; };
+		C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSOratorIdentity.m; sourceTree = "<group>"; };
+		C0A8D7A724552E89000C1D94 /* BSSimpleOratorIdentity.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSimpleOratorIdentity.h; sourceTree = "<group>"; };
+		C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSimpleOratorIdentity.m; sourceTree = "<group>"; };
+		C0A8D7AD24556188000C1D94 /* RouterSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RouterSupport.h; sourceTree = "<group>"; };
+		C0A8D7AE24556188000C1D94 /* RouterSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RouterSupport.m; sourceTree = "<group>"; };
 		C0A990DD22DD3A6300A7A5A5 /* CHANGELOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CHANGELOG.md; sourceTree = "<group>"; };
 		C0AC6D761DDBD21E008EDF6E /* BSTimerControlTouchBarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimerControlTouchBarController.h; sourceTree = "<group>"; };
 		C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimerControlTouchBarController.m; sourceTree = "<group>"; };
@@ -1045,6 +1075,8 @@
 			isa = PBXGroup;
 			children = (
 				408B42E9245164A20044BFAD /* iOS */,
+				C0A8D7AD24556188000C1D94 /* RouterSupport.h */,
+				C0A8D7AE24556188000C1D94 /* RouterSupport.m */,
 			);
 			path = Routers;
 			sourceTree = "<group>";
@@ -1238,6 +1270,10 @@
 				C07A4E3C244FCC3500B932E1 /* BSSpeechTimeEntity.m */,
 				40F550F0244FF79D00C619D3 /* BSSpeechLogEntry.h */,
 				40F550F1244FF79D00C619D3 /* BSSpeechLogEntry.m */,
+				C0A8D79024551D50000C1D94 /* BSSpeechTypeEntity.h */,
+				C0A8D79124551D50000C1D94 /* BSSpeechTypeEntity.m */,
+				C0A8D7A024552DA1000C1D94 /* BSOratorIdentity.h */,
+				C0A8D7A124552DA1000C1D94 /* BSOratorIdentity.m */,
 			);
 			path = 01_DomainEntities;
 			sourceTree = "<group>";
@@ -1245,6 +1281,8 @@
 		C07A4E42244FCF5200B932E1 /* 03_ApplicationLogic */ = {
 			isa = PBXGroup;
 			children = (
+				C0A8D7A624552E38000C1D94 /* DataModel */,
+				C0A8D798245526FE000C1D94 /* Utilities */,
 				408B42EE245179C70044BFAD /* ViewControllers */,
 				408B42E82451649C0044BFAD /* Routers */,
 				408B42DF245157AE0044BFAD /* Presenters */,
@@ -1359,6 +1397,32 @@
 				C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */,
 			);
 			path = CommonResources;
+			sourceTree = "<group>";
+		};
+		C0A8D798245526FE000C1D94 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				C0A8D79924552705000C1D94 /* iOS */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		C0A8D79924552705000C1D94 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C0A8D79A2455272D000C1D94 /* BSBlockActionResponder.h */,
+				C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		C0A8D7A624552E38000C1D94 /* DataModel */ = {
+			isa = PBXGroup;
+			children = (
+				C0A8D7A724552E89000C1D94 /* BSSimpleOratorIdentity.h */,
+				C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */,
+			);
+			path = DataModel;
 			sourceTree = "<group>";
 		};
 		C0AC6D751DDBD19F008EDF6E /* TouchBarControllers */ = {
@@ -2406,6 +2470,8 @@
 				C0A89448188D3B9A0082CE08 /* BSSpeechTypeEditViewController_Pad.m in Sources */,
 				C0A894D3188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */,
 				C0A89449188D3B9A0082CE08 /* _BSSpeechLogMemo.m in Sources */,
+				C0A8D79724551DE0000C1D94 /* BSSpeechTimerPresenterIOS.m in Sources */,
+				C0A8D79524551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */,
 				C0A8944A188D3B9A0082CE08 /* BSSpeechTimerMemento.m in Sources */,
 				408B42ED245164D50044BFAD /* BSSpeechTimerMainScreenWireframe.m in Sources */,
 				C0A8944B188D3B9A0082CE08 /* BSSpeechTimerDataController.m in Sources */,
@@ -2448,7 +2514,9 @@
 				C0A8946C188D3B9A0082CE08 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C09C418E1D1B6E96005F9A7F /* BSCoreDataController.m in Sources */,
 				C0A8946D188D3B9A0082CE08 /* BSUserInterfaceDefaults.m in Sources */,
+				C0A8D7B224556188000C1D94 /* RouterSupport.m in Sources */,
 				C0A8946E188D3B9A0082CE08 /* BSSpeechTimerViewController_Pad.m in Sources */,
+				C0A8D7A524552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C0A8946F188D3B9A0082CE08 /* BSSpeechConfigViewController_Pad.m in Sources */,
 				C0A89470188D3B9A0082CE08 /* BSPickerViewCellIOS.m in Sources */,
 				C0A89471188D3B9A0082CE08 /* BSSpeechHistoryReport.m in Sources */,
@@ -2456,6 +2524,7 @@
 				C0A89473188D3B9A0082CE08 /* StoreKitExtras.m in Sources */,
 				40F550F6244FF79D00C619D3 /* BSSpeechLogEntry.m in Sources */,
 				C0A89474188D3B9A0082CE08 /* CoreDataAdditions.m in Sources */,
+				C0A8D79F2455272D000C1D94 /* BSBlockActionResponder.m in Sources */,
 				C0A89476188D3B9A0082CE08 /* BSSpeechHistoryListViewController_Pad.m in Sources */,
 				C0A89477188D3B9A0082CE08 /* BSSpeechTypeEditViewControllerIOS.m in Sources */,
 				C0A89478188D3B9A0082CE08 /* BSSpeechHistoryListViewControllerIOS.m in Sources */,
@@ -2468,6 +2537,7 @@
 				C0A8947E188D3B9A0082CE08 /* BSAdvertisingManager.m in Sources */,
 				C0A8947F188D3B9A0082CE08 /* BSSettingsViewControllerIOS.m in Sources */,
 				C0C84DBA1942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */,
+				C0A8D7AC24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */,
 				C0A89480188D3B9A0082CE08 /* _BSSpeechLog.m in Sources */,
 				C0A89481188D3B9A0082CE08 /* FoundationAdditions.m in Sources */,
 				C0A89482188D3B9A0082CE08 /* BSSpeechTimerLogic.m in Sources */,
@@ -2538,13 +2608,17 @@
 				C0FB68B4177ED45900E1A217 /* BSSpeechTimerViewControllerIOS.m in Sources */,
 				C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C04E72681781A7D900381D0C /* BSSpeechTimerViewController_Pad.m in Sources */,
+				C0A8D7AF24556188000C1D94 /* RouterSupport.m in Sources */,
 				C0BF5A51178706B300E66199 /* BSSpeechConfigViewController_Pad.m in Sources */,
+				C0A8D7A224552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C01C1BCE1791368900B17495 /* BSPickerViewCellIOS.m in Sources */,
 				C06BD6D017B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C0E8451A18792A350021E821 /* BSOverlayView.m in Sources */,
+				C0A8D79224551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */,
 				C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */,
 				40F550F2244FF79D00C619D3 /* BSSpeechLogEntry.m in Sources */,
 				C0C84DB71942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */,
+				C0A8D79C2455272D000C1D94 /* BSBlockActionResponder.m in Sources */,
 				C0A89C26179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C0BF5A481786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m in Sources */,
 				C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */,
@@ -2557,6 +2631,7 @@
 				C03BB236178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
 				C03A1A411786FE0400C9EB13 /* BSSpeechHistoryListViewController_Phone.m in Sources */,
 				C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */,
+				C0A8D7A924552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */,
 				C0BF5A5417870EA800E66199 /* BSSettingsViewControllerIOS.m in Sources */,
 				C0FE9C6B1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0A89C2B179C1C54006EC71F /* FoundationAdditions.m in Sources */,
@@ -2579,6 +2654,7 @@
 				C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */,
 				C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */,
 				C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */,
+				C0A8D7A324552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				403CA6D22450171C00B76E41 /* BSTemplateProcessorMG.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
@@ -2593,6 +2669,7 @@
 				C0A89C2C179C1C55006EC71F /* FoundationAdditions.m in Sources */,
 				C0B903F9177335D6002694E4 /* main-osx.m in Sources */,
 				C0F661CE17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */,
+				C0A8D79D2455272D000C1D94 /* BSBlockActionResponder.m in Sources */,
 				C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */,
 				C01C1BD51791407600B17495 /* TimeUtilities.m in Sources */,
 				C026974E17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.m in Sources */,
@@ -2603,6 +2680,7 @@
 				C0A89C27179B98B0006EC71F /* CoreDataAdditions.m in Sources */,
 				C078EFF617AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
 				C073706C1CFDF862008C42B2 /* BSCoreDataController.m in Sources */,
+				C0A8D79324551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */,
 				C07A4E4A245069D200B932E1 /* SpeechReportFactory.m in Sources */,
 				C07A4E3E244FCC3500B932E1 /* BSSpeechTimeEntity.m in Sources */,
 				C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */,
@@ -2621,12 +2699,14 @@
 				C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */,
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
+				C0A8D7B024556188000C1D94 /* RouterSupport.m in Sources */,
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,
 				C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C0C7B44B1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C0AEEF3817DB664B00A9FB31 /* BSLookupTextField.m in Sources */,
 				C0FE9C6C1788055300834A15 /* _BSSpeechLog.m in Sources */,
 				C0C631171789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
+				C0A8D7AA24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */,
 				C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */,
 				C0D3EE82178AE69E00F591F6 /* BSSpeechType.m in Sources */,
 				C026975317C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m in Sources */,
@@ -2690,6 +2770,7 @@
 				C0DA7D50188D34A200D6FE40 /* BSOratorNameTextView.m in Sources */,
 				C04FE9FC18B4E14C0024DB59 /* BSLabel.m in Sources */,
 				C0DA7D51188D34A200D6FE40 /* BSSpeechTimerDataController.m in Sources */,
+				C0A8D7A424552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */,
 				403CA6D42450171D00B76E41 /* BSTemplateProcessorMG.m in Sources */,
 				C0DA7D53188D34A200D6FE40 /* _BSSpeechTimerModel.m in Sources */,
@@ -2704,6 +2785,7 @@
 				C0DA7D5E188D34A200D6FE40 /* main-osx.m in Sources */,
 				C0DA7D5F188D34A200D6FE40 /* SpeechTimerConstants.m in Sources */,
 				C0DA7D60188D34A200D6FE40 /* StoreKitExtras.m in Sources */,
+				C0A8D79E2455272D000C1D94 /* BSBlockActionResponder.m in Sources */,
 				C0DA7D61188D34A200D6FE40 /* TimeUtilities.m in Sources */,
 				C0DA7D62188D34A200D6FE40 /* BSSpeechConfigWindowControllerOSX.m in Sources */,
 				C0DA7D63188D34A200D6FE40 /* RSVerticallyCenteredTextFieldCell.m in Sources */,
@@ -2724,7 +2806,6 @@
 				C0DA7D6E188D34A200D6FE40 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				40F550F5244FF79D00C619D3 /* BSSpeechLogEntry.m in Sources */,
 				C0DA7D6F188D34A200D6FE40 /* BSTimeIntervalFormatter.m in Sources */,
-				C042747D24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m in Sources */,
 				C0DA7D70188D34A200D6FE40 /* _BSManagedObject.m in Sources */,
 				C0C84DB91942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */,
 				C0DA7D72188D34A200D6FE40 /* BSSpeechLogMemo.m in Sources */,
@@ -2734,11 +2815,14 @@
 				C0DA7D76188D34A200D6FE40 /* BSSpeechLog.m in Sources */,
 				C0DA7D77188D34A200D6FE40 /* UIExtras.m in Sources */,
 				C0DA7D78188D34A200D6FE40 /* BSUserInterfaceDefaults.m in Sources */,
+				C0A8D7B124556188000C1D94 /* RouterSupport.m in Sources */,
 				C0DA7D79188D34A200D6FE40 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C0DA7D7B188D34A200D6FE40 /* BSLookupTextField.m in Sources */,
 				C0DA7D7C188D34A200D6FE40 /* _BSSpeechLog.m in Sources */,
 				C0DA7D7D188D34A200D6FE40 /* BSSpeechTimerAppDelegateLogic.m in Sources */,
+				C0A8D79424551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */,
 				C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */,
+				C0A8D7AB24552E89000C1D94 /* BSSimpleOratorIdentity.m in Sources */,
 				C0DA7D7E188D34A200D6FE40 /* BSSpeechType.m in Sources */,
 				C0DA7D7F188D34A200D6FE40 /* BSSpeechTimerSettingsWindowControllerOSX.m in Sources */,
 				C011F6B819E570EB00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */,

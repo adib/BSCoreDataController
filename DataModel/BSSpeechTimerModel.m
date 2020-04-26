@@ -157,29 +157,6 @@
 }
 
 
--(NSTimeInterval) timeMark:(BSSpeechTimeMark)mark
-{
-	switch (mark) {
-		case BSSpeechTimeMarkRed:
-			return self.timeMarkRedValue;
-			break;
-		case BSSpeechTimeMarkGreen:
-			return self.timeMarkGreenValue;
-			break;
-		case BSSpeechTimeMarkYellow:
-			return self.timeMarkYellowValue;
-			break;
-		case BSSpeechTimeMarkBlink:
-			return self.timeMarkBlinkValue;
-			break;
-		case BSSpeechTimeMarkStop:
-			return self.timeMarkStopValue;
-			break;
-		default:
-			return 0;
-			break;
-	}
-}
 
 
 // TODO: get a better name for this
@@ -198,109 +175,9 @@
 }
 
 
--(void) startTimer
-{
-	if (self.stopTime == nil && self.startTime != nil ) {
-		// double start
-        DDLogDebug(@"Double start");
-		return;
-	}
-	
-	if (self.stopTime != nil && self.startTime != nil) {
-		self.accumulatorValue += [self.stopTime timeIntervalSinceDate:self.startTime];
-	}
-    self.startTime = [NSDate date];
-    self.stopTime = nil;
-}
-
-
--(void) pauseTimer
-{
-	if(self.stopTime != nil) {
-		// double pause
-		DDLogDebug(@"double pause.");
-		return;
-	}
-	self.stopTime = [NSDate date];
-}
-
-
--(void) resetTimer
-{
-    self.startTime = nil;
-    self.stopTime = nil;
-    self.accumulator = 0;
-}
-
-
-
--(NSDate*) nextGreenTime
-{
-    NSTimeInterval elapsed = self.currentTime;
-    if (self.timerState != BSSpeechTimerStateRunning) {
-        return nil;
-    }
-    NSTimeInterval remaining = self.timeMarkGreenValue - elapsed;
-    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
-}
-
-
--(NSDate*) nextYellowTime
-{
-    NSTimeInterval elapsed = self.currentTime;
-    if (self.timerState != BSSpeechTimerStateRunning) {
-        return nil;
-    }
-    NSTimeInterval remaining = self.timeMarkYellowValue - elapsed;
-    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
-}
-
-
--(NSDate*) nextRedTime
-{
-    NSTimeInterval elapsed = self.currentTime;
-    if (self.timerState != BSSpeechTimerStateRunning) {
-        return nil;
-    }
-    NSTimeInterval remaining = self.timeMarkRedValue - elapsed;
-    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
-}
-
-
--(NSDate*) nextBlinkTime
-{
-    NSTimeInterval elapsed = self.currentTime;
-    if (self.timerState != BSSpeechTimerStateRunning) {
-        return nil;
-    }
-    NSTimeInterval remaining = self.timeMarkBlinkValue - elapsed;
-    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
-}
-
-
--(NSDate*) nextStopTime
-{
-    NSTimeInterval elapsed = self.currentTime;
-    if (self.timerState != BSSpeechTimerStateRunning) {
-        return nil;
-    }
-    NSTimeInterval remaining = self.timeMarkStopValue - elapsed;
-    return remaining > 0 ? [NSDate dateWithTimeIntervalSinceNow:remaining] : nil;
-}
 
 #pragma mark Property Access
 
-
--(BSSpeechTimerState) timerState
-{
-	if (self.startTime != nil && self.stopTime == nil) {
-		return BSSpeechTimerStateRunning;
-	} else if (self.startTime != nil && self.stopTime != nil) {
-		return BSSpeechTimerStatePaused;
-	} else {
-		return BSSpeechTimerStateStopped;
-	}
-}
 
 
 -(BSSpeechTimeMark) currentTimeMark

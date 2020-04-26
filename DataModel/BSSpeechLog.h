@@ -2,6 +2,8 @@
 
 #import "BSSpeechLogEntry.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 @interface BSSpeechLog : _BSSpeechLog <BSSpeechLogEntry> {}
 // Custom logic goes here.
 +(NSArray*) defaultSortDescriptors;
@@ -18,6 +20,29 @@
 +(BOOL) hasCompletedItemsInManagedObjectContext:(NSManagedObjectContext*) objectContext;
 
 #endif
+
+@property (nonatomic,readonly) BSSpeechTimerState timerState;
+
+
+-(void) startTimer;
+
+-(void) pauseTimer;
+
+-(void) resetTimer;
+
+
+-(NSDate* _Nullable) nextGreenTime;
+-(NSDate* _Nullable) nextYellowTime;
+-(NSDate* _Nullable) nextRedTime;
+-(NSDate* _Nullable) nextBlinkTime;
+-(NSDate* _Nullable) nextStopTime;
+
+-(NSTimeInterval) timeMark:(BSSpeechTimeMark)mark;
+
+
 @end
 
 extern NSString* const BSSpeechLogKey;
+
+NS_ASSUME_NONNULL_END
+

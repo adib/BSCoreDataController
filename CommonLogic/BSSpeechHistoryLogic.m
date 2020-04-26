@@ -67,7 +67,7 @@
                     NSString* speechTypeName = entry[@"speechTypeName"];
                     BSSpeechLog* log = [BSSpeechLog insertInManagedObjectContext:objectContext];
                     BSSpeechType* speechType = [BSSpeechType objectWithSpeechTypeName:speechTypeName inManagedObjectContext:objectContext];
-                    [log setTimeMarkFromSpeechTimerModel:speechType];
+                    [log updateTimeMarkFromSpeechType:speechType];
 
                     log.oratorName = entry[@"oratorName"];
                     log.startTime = [NSDate dateWithTimeIntervalSinceReferenceDate:startTime];

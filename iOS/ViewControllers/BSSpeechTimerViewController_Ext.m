@@ -29,19 +29,19 @@
 
 #pragma mark Notification Handlers
 
--(void) updateButtonTexts:(NSNotification*) notification
-{
-    [super updateButtonTexts:notification];
-    [self updateTimerLightsText:notification];
-    BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    if (notification && notification.object != logic) {
-        return;
-    }
-
-    BSSpeechLog* speechLog = logic.speechLog;
-    self.speechTypeLabel.text = speechLog.speechTypeName;
-    self.oratorNameLabel.text = speechLog.oratorName;    
-}
+//-(void) updateButtonTexts:(NSNotification*) notification
+//{
+//    [super updateButtonTexts:notification];
+//    [self updateTimerLightsText:notification];
+//    //BSSpeechTimerLogic* logic = self.speechTimerLogic;
+//    if (notification && notification.object != logic) {
+//        return;
+//    }
+//
+////    BSSpeechLog* speechLog = logic.speechLog;
+////    self.speechTypeLabel.text = speechLog.speechTypeName;
+////    self.oratorNameLabel.text = speechLog.oratorName;
+//}
 
 -(void) updateTimerLightsText:(NSNotification*) notification
 {

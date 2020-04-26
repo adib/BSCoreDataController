@@ -41,25 +41,16 @@
 
 @property (nonatomic,strong) UIButton* flagTriggerButton;
 
-@property (nonatomic,strong) BSSpeechTypeSelectionViewControllerIOS* speechTypeSelectionViewController;
-
 @property (nonatomic,strong) UIView* containerView;
 
 
--(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController;
-
 -(void) selectSpeechType:(id) sender;
--(void) selectSpeechTypeDone:(id) sender;
 -(void) greenButtonPressed:(id) sender;
 -(void) redButtonPressed:(id) sender;
 
--(void) updateSpeechTypeSelection;
-
--(void) updateButtonTexts:(NSNotification*) notification;
-
-@property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
-
 @property (nonatomic,strong) NSLayoutConstraint* topLayoutConstraint;
+
+@property (nonatomic, strong) BSSpeechTimerPresenterIOS* presenter;
 
 -(CGFloat) initialTopLayoutConstraintHeight;
 

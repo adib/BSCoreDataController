@@ -12,6 +12,8 @@
 
 #import "BSSpeechTimerMainScreenViewController.h"
 #import "BSSpeechTimerMainScreenPresenter.h"
+
+#import "BSSpeechTimerPresenterIOS.h"
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechTimerViewController_Pad.h"
 
@@ -30,9 +32,13 @@
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechConfigLogic.h"
+#import "BSSpeechTypeEntity.h"
 
-#import "BSSpeechLog.h"
+#import "BSBlockActionResponder.h"
 
+#import "BSSpeechLogEntry.h"
+#import "BSSimpleOratorIdentity.h"
+#import "RouterSupport.h"
 
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
@@ -41,7 +47,7 @@ typedef enum {
 
 
 
-@interface BSSpeechTimerMainScreenWireframe()
+@interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter>
 
 @property(nonatomic,readonly) id<NSCoding> sessionIdentifier;
 @property(nonatomic,readonly) BSSpeechTimerDataController* dataController;
@@ -153,9 +159,8 @@ typedef enum {
         ctrl.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
         break;
     }
-    ctrl.speechTimerLogic = self.speechTimerLogic;
+    ctrl.presenter = [[BSSpeechTimerPresenterIOS alloc] initWithLogic:self.speechTimerLogic router:self];
     ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
-    //_speechTimerViewController.delegate = self;
     return ctrl;
 }
 
@@ -238,8 +243,39 @@ typedef enum {
     return ctrl;
 }
 
+// MARK: - Routing
 
-// MARK: Property Access
+// MARK: BSSpeechTimerRouter
+
+
+-(void) showSelectSpeeechTypeFrom:(id<BSPresentationController>) sourceController selectionHandler:(void (^) (_Nullable id<BSSpeechTypeEntity> selectedSpeechType, _Nullable id<BSOratorIdentity> selectedOrator)) selectionHandler {
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
+    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
+
+    BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
+    __weak id<BSPresentationController> weakSourceController = sourceController;
+    BSActionHandlerBlock doneHandler = ^void(id sender) {
+        BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
+        id<BSPresentationController> strongSourceController = weakSourceController;
+        if (!strongSourceController || !strongSelectionCtrl) {
+            return;
+        }
+        id<BSSpeechTypeEntity> selectedSpeechType = strongSelectionCtrl.selectedSpeechTypeChanged ? strongSelectionCtrl.selectedSpeechType : nil;
+        id<BSOratorIdentity> selectedOrator = strongSelectionCtrl.selectedOratorNameChanged ? [[BSSimpleOratorIdentity alloc] initWithOratorName:strongSelectionCtrl.selectedOratorName unifiedContactIdentifier:strongSelectionCtrl.selectedOratorUnifiedContactIdentifier] : nil;
+        [strongSourceController dismissControllerAnimated:YES completion:^{
+            selectionHandler(selectedSpeechType, selectedOrator);
+        }];
+    };
+
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
+    navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    
+    [sourceController presentController:navCtrl animated:YES completion:nil];
+}
+
+// MARK: - Property Access
 
 @synthesize sessionIdentifier = _sessionIdentifier;
 
@@ -289,4 +325,7 @@ NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsView
 NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier = @"BSSpeechHistoryNavigationControllerRestorationIdentifier";
 NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier = @"BSSpeechConfigNavigationControllerRestorationIdentifier";
 NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettingsNavigationControllerRestorationIdentifier";
+
+NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
+
 NSString* const BSMainTabBarController = @"BSMainTabBarController";

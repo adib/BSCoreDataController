@@ -9,7 +9,8 @@
 #import <Foundation/Foundation.h>
 
 #import "BSSpeechTimerModel.h"
-
+#import "BSSpeechLogEntry.h"
+#import "BSSpeechTimeEntity.h"
 
 
 // ---
@@ -19,21 +20,12 @@
 @class BSSpeechLog;
 // ---
 
-typedef enum {
-    BSSpeechTimerControlButtonStateNone,
-    BSSpeechTimerControlButtonStateStart,
-    BSSpeechTimerControlButtonStatePause,
-    BSSpeechTimerControlButtonStateResume,
-    BSSpeechTimerControlButtonStateStop,
-    BSSpeechTimerControlButtonStateReset
-} BSSpeechTimerControlButtonState;
+NS_ASSUME_NONNULL_BEGIN
 
 // ---
 
 @interface BSSpeechTimerLogic : NSObject<NSCoding>
 
-//@property (nonatomic,weak) id<BSSpeechTimerLogicDelegate> delegate;
-//@property (nonatomic,strong) NSManagedObjectContext* managedObjectContext;
 
 -(BOOL) greenButtonPressed:(id) sender;
 -(BOOL) redButtonPressed:(id) sender;
@@ -43,19 +35,18 @@ typedef enum {
 @property (nonatomic,weak) NSManagedObjectContext* managedObjectContext;
 
 
-@property (nonatomic,strong) BSSpeechType* speechType;
+@property (nonatomic,strong, nullable) id<BSSpeechTypeEntity> speechType;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState greenButtonState;
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState redButtonState;
 
-@property (nonatomic,readonly) NSString* oratorName;
-@property (nonatomic,strong,readonly) BSSpeechLog* speechLog;
+@property (nonatomic,strong,readonly, nullable) id<BSSpeechLogEntry> speechLog;
 
 @property (nonatomic,readonly) BOOL showTimeSeparator;
 @property (nonatomic,readonly) NSTimeInterval displayedTime;
 @property (nonatomic,readonly) float currentProgress;
 
 
--(void)setOratorName:(NSString *)oratorName unifiedContactIdentifier:(NSString*)contactIdentifier;
+-(void)setOratorName:(NSString* _Nullable)oratorName unifiedContactIdentifier:(NSString* _Nullable)contactIdentifier;
 
 #if TARGET_OS_IPHONE
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
@@ -115,3 +106,6 @@ extern NSString* const BSSpeechTimerLogicOratorNameTextKey;
 #if !TARGET_OS_IPHONE
 void BSTimerControlButtonUpdateState(NSButton* button,BSSpeechTimerControlButtonState state);
 #endif
+
+NS_ASSUME_NONNULL_END
+

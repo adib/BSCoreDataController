@@ -11,25 +11,18 @@
 #import "BSContentFitButton.h"
 
 #import "SpeechTimerConstants.h"
-#import "BSSpeechTimerDataController.h"
-#import "BSSpeechTimerLogic.h"
-#import "BSSpeechTimerMemento.h"
 #import "BSTimeIntervalView.h"
 #import "FoundationAdditions.h"
 #import "UIKitAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerViewControllerIOS.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
-#import "BSSpeechTypeSelectionViewControllerIOS_Phone.h"
-#import "BSSpeechLog.h"
-#import "BSSpeechType.h"
 #import "UIExtras.h"
 #import "BSOverlayGrabHandleView.h"
 #import "BSSpeechTimerMotionHandler.h"
 #import "BSOverlayView.h"
+#import "RouterSupport.h"
 
-
-NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
 @interface BSSpeechTimerViewControllerIOS ()
 
@@ -92,23 +85,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         default:
             [button setTitle:@"" forState:UIControlStateNormal];
             break;
-    }
-}
-
-
--(void) updateSpeechTypeSelection
-{
-    BSSpeechTypeSelectionViewControllerIOS* ctrl = self.speechTypeSelectionViewController;
-    if (ctrl) {
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-        BSSpeechType* selectedSpeechType = ctrl.selectedSpeechType;
-        if (selectedSpeechType && ctrl.selectedSpeechTypeChanged) {
-            timerLogic.speechType = selectedSpeechType;
-        }
-        if (ctrl.selectedOratorNameChanged) {
-            [timerLogic setOratorName:ctrl.selectedOratorName unifiedContactIdentifier:ctrl.selectedOratorUnifiedContactIdentifier];
-        }
-        [self.view setNeedsLayout];
     }
 }
 
@@ -212,23 +188,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 #pragma mark Factories
 
--(BSSpeechTypeSelectionViewControllerIOS*) newSpeechTypeSelectionViewController
-{
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl;
-    UIUserInterfaceIdiom idiom = [[UIDevice currentDevice] userInterfaceIdiom];
-    if (idiom == UIUserInterfaceIdiomPhone) {
-        selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS_Phone new];
-    } else {
-        selectionCtrl = [BSSpeechTypeSelectionViewControllerIOS new];
-    }
-    selectionCtrl.speechTimerLogic = self.speechTimerLogic;
-    selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
-    selectionCtrl.selectedSpeechType = timerLogic.speechType;
-    selectionCtrl.selectedOratorName = timerLogic.speechLog.oratorName;
-    return selectionCtrl;
-}
-
 
 -(UILabel*) newTimerIndicatorLabel
 {
@@ -269,225 +228,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     }
 }
 
--(void) updateButtonTexts:(NSNotification*) notification
-{
-    BSSpeechTimerLogic* logic = self.speechTimerLogic;
-    if (notification && notification.object != logic) {
-        return;
-    }
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    [self button:self.startButton setSpeechTimerControlState:logic.greenButtonState];
-    [self button:self.stopButton setSpeechTimerControlState:logic.redButtonState];
-
-    // prevent auto-create
-    if (_speechTypeSelectionButton) {
-        BSSpeechLog* speechLog = logic.speechLog;
-        
-        // construct speech type
-        NSDictionary* speechTypeAttributes = @{
-                                               NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
-                                               NSForegroundColorAttributeName : params[@"tintColor"],
-                                               };
-        NSMutableAttributedString* speechTypeString = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(speechLog.speechTypeName) attributes:speechTypeAttributes];
-        
-        NSString* oratorName = logic.speechLog.oratorName;
-        if (oratorName.length > 0) {
-            [speechTypeString appendAttributedString:[[NSAttributedString alloc] initWithString:@"\n"]];
-            NSDictionary* oratorNameAttributes = @{
-                                                   NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
-                                                   NSForegroundColorAttributeName : params[@"defaultTextColor"],
-                                                   };
-            NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@",oratorName] attributes:oratorNameAttributes];
-            [speechTypeString appendAttributedString:oratorNameString];
-            
-        }
-        _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
-        _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
-
-        [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
-        [_speechTypeSelectionButton setNeedsLayout];
-    }
-}
-
-
--(void) updateTimerLightsText:(NSNotification*) notification
-{
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    if (notification && notification.object != timerLogic) {
-        return;
-    }
-
-    BSSpeechType* speechType = timerLogic.speechType;
-    
-    self.timerIndicatorGreenLabel.text = BSNotNilString(speechType.timeMarkGreenLabel);
-    self.timerIndicatorYellowLabel.text = BSNotNilString(speechType.timeMarkYellowLabel);
-    self.timerIndicatorRedLabel.text = BSNotNilString(speechType.timeMarkRedLabel);
-    
-    if (_timerProgressStopLabel) {
-        _timerProgressStopLabel.text = BSNotNilString(timerLogic.speechType.timeMarkBlinkLabel);
-    }
-}
-
-
--(void) updateTimerDisplay:(NSNotification*) notification
-{
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    if (notification && notification.object != timerLogic) {
-        return;
-    }
-    BSTimeIntervalView* timeIntervalView = _timeIntervalView;
-    timeIntervalView.displayedTime = timerLogic.displayedTime;
-    timeIntervalView.separatorDisplayed = timerLogic.showTimeSeparator;
-
-    
-    if (_timerProgressView) {
-        float currentProgress = timerLogic.currentProgress;
-        [_timerProgressView setProgress:currentProgress animated:YES];
-    }
-    /*
-    if (_overlayView && !_overlayView.hidden) {
-        [_overlayView recacheBackgroundView];
-    }*/
-}
-
-
--(void) updateTimeMark:(NSNotification*) notification
-{
-    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
-    if (notification && notification.object != timerLogic) {
-        return;
-    }
-
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSDictionary* userInfo = notification.userInfo;
-    BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
-    BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
-    BSOverlayView* overlayView = self.overlayView;
-
-    NSTimeInterval animationDuration = [params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue];
-    [UIView animateWithDuration:animationDuration animations:^{
-        // update the background color of the layers and not the labels to make animations work.
-        // http://stackoverflow.com/questions/3762561/how-to-animate-the-background-color-of-a-uilabel
-        switch (lastTimeMark) {
-            case BSSpeechTimeMarkGreen:
-                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
-                break;
-            case BSSpeechTimeMarkYellow:
-                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
-                break;
-            case BSSpeechTimeMarkRed:
-                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
-                break;
-            case BSSpeechTimeMarkBlink:
-                [self.blinkTimer  invalidate];
-                self.blinkTimer = nil;
-                break;
-            default:
-                break;
-        }
-        
-        switch (currentTimeMark) {
-            case BSSpeechTimeMarkGreen:
-                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
-                break;
-            case BSSpeechTimeMarkYellow:
-                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
-                break;
-                
-            case BSSpeechTimeMarkRed:
-                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
-                break;
-            case BSSpeechTimeMarkBlink: {
-                NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
-                if ([blinkTimer respondsToSelector:@selector(setTolerance:)]) {
-                    [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]];
-                }
-                [self.blinkTimer invalidate];
-                self.blinkTimer = blinkTimer;
-            }
-                break;
-            case BSSpeechTimeMarkNone:
-            case BSSpeechTimeMarkStarted:
-                // reset
-                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
-                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
-                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
-                break;
-            default:
-                break;
-        }
-    } completion:^(BOOL finished){
-        if (finished) {
-            [overlayView recacheBackgroundView];
-        }
-    }];
-    
-    void (^updateOverlayViewBlock)(void) = ^{
-        switch (currentTimeMark) {
-            case BSSpeechTimeMarkGreen:
-                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
-                overlayView.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
-                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Show this to the orator to indicate that the minimum time has elapsed.", @"Time Mark Subheading");
-                break;
-            case BSSpeechTimeMarkYellow:
-                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
-                overlayView.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
-                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Alert the orator to quickly finish the speech.", @"Time Mark Subheading");
-                break;
-                
-            case BSSpeechTimeMarkRed:
-            case BSSpeechTimeMarkBlink:
-                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
-                overlayView.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
-                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator to step down immediately.", @"Time Mark Subheading");
-                break;
-            case BSSpeechTimeMarkNone:
-            case BSSpeechTimeMarkStarted:
-                // overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
-                overlayView.backgroundColor = params[@"defaultBackgroundColor"];
-                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
-                break;
-            default:
-                break;
-        }
-    };
-    void(^updateOverlayViewCompletionBlock)(BOOL) = ^(BOOL finished) {
-        [overlayView recacheBackgroundView];
-    };
-    
-    if (overlayView.hidden) {
-        // when hidden, just update without animation
-        updateOverlayViewBlock();
-        updateOverlayViewCompletionBlock(YES);
-    } else {
-        // because the blurred background isn't updated real-time, we need to have a shorter animation duration for the overlay so that the delayed update is not noticeable.
-        NSTimeInterval overlayTransitionDuration = animationDuration / 2;
-        [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-            // Tips on fade animation
-            // http://stackoverflow.com/questions/8567420/redrawing-a-uiview-with-a-fade-animation
-
-            updateOverlayViewBlock();
-            [overlayView.layer displayIfNeeded];
-        } completion:^(BOOL finished){
-            if (finished) {
-                [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
-                    [overlayView recacheBackgroundView];
-                    [overlayView.layer displayIfNeeded];
-                } completion:updateOverlayViewCompletionBlock];
-            } else {
-                updateOverlayViewCompletionBlock(finished);
-            }
-        }];
-    }
-}
-
-
--(void) documentAvailable:(NSNotification*) notification
-{
-    // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
-    BSSpeechTimerDataController* ctrl = notification.object;
-//    self.speechTimerLogic = ctrl.speechTimerLogic;
-}
 
 -(void) uprightStatusChanged:(NSNotification*) notification
 {
@@ -582,17 +322,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
     [super viewDidLoad];
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self
-           selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
-    [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
-    [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
-    [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
-    [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
     [nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
     [nc addObserver:self selector:@selector(applicationWillChangeStatusBarFrame:) name:
      UIApplicationWillChangeStatusBarFrameNotification object:nil];
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
-    DDLogDebug(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
+    //DDLogDebug(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
     
     _lastStatusBarFrame = [[UIApplication sharedApplication] statusBarFrame];
 }
@@ -696,7 +430,7 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(void)applicationFinishedRestoringState
 {
     [super applicationFinishedRestoringState];
-    DDLogDebug(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
+    //DDLogDebug(@"Managed Object Context: %@",self.speechTimerLogic.managedObjectContext);
 }
 
 - (void)viewWillTransitionToSize:(CGSize)size
@@ -861,15 +595,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIButton *)startButton
 {
     if (!_startButton) {
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _startButton.backgroundColor = params[@"startButtonBackgroundColor"];
         [_startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
-        //[_startButton setTitle:timerLogic.greenButtonText forState:UIControlStateNormal];
-        [self button:_startButton setSpeechTimerControlState:timerLogic.greenButtonState];
-
         [_startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
         _startButton.titleLabel.font = self.timerControlFont;
     }
@@ -880,14 +610,11 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 -(UIButton *)stopButton
 {
     if (!_stopButton) {
-        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
         _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
         _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
         [_stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
-        [self button:_stopButton setSpeechTimerControlState:timerLogic.redButtonState];
-
         [_stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
         _stopButton.titleLabel.font = self.timerControlFont;
     }
@@ -986,7 +713,6 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         
         _overlayView = overlayView;
         BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
-        //_overlayView = [[UIView alloc] initWithFrame:CGRectZero];
         _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
         
         float timerFlagTextAlphaValue = [defaults[@"timerFlagTextAlphaValue"] floatValue];
@@ -1093,19 +819,18 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
         NSArray* items = @[overlayView];
         _overlayViewBehavior = overlayViewBehavior = [[UIDynamicItemBehavior alloc] initWithItems: items];
         overlayViewBehavior.allowsRotation = NO;
-        //overlayViewBehavior.action = ^{
-        //    [overlayView setNeedsDisplay];
-        //};
-        /*
-        UIDynamicItemBehavior* drawBehavior = [[UIDynamicItemBehavior alloc] initWithItems:items];
-        drawBehavior.action = ^{
-            [overlayView setNeedsDisplay];
-        };
-        [overlayViewBehavior addChildBehavior:drawBehavior];
-         */
-        
     }
     return overlayViewBehavior;
+}
+
+@synthesize presenter = _presenter;
+
+-(void)setPresenter:(BSSpeechTimerPresenterIOS *)presenter
+{
+    if (_presenter != presenter) {
+        _presenter = presenter;
+        presenter.output = self;
+    }
 }
 
 
@@ -1113,43 +838,19 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 
 -(void) selectSpeechType:(id) sender
 {
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewController];
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
-    selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(selectSpeechTypeDone:)];
-    navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    
-    [self presentViewController:navCtrl animated:YES completion:^{
-        self.speechTypeSelectionViewController = selectionCtrl;
-    }];
+    [self.presenter showSpeechTypeSelectionFrom:self];
 }
 
 
 -(void) greenButtonPressed:(id) sender
 {
-    if (![self.speechTimerLogic greenButtonPressed:sender]) {
-        [self selectSpeechType:sender];
-        return;
-    }
+    [self.presenter greeenButtonPressedFrom:self];
 }
 
 
 -(void) redButtonPressed:(id) sender
 {
-    if (![self.speechTimerLogic redButtonPressed:sender]) {
-        [self selectSpeechType:sender];
-    }
-    
-}
-
-
--(void) selectSpeechTypeDone:(id) sender
-{
-    DDLogDebug(@"sender: %@",sender);
-    // TODO: get data from speechTypeSelectionViewController
-    [self dismissViewControllerAnimated:YES completion:^{
-        [self updateSpeechTypeSelection];
-    }];
+    [self.presenter redButtonPressedFrom:self];
 }
 
 
@@ -1177,5 +878,191 @@ NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpe
 {
     return NO;
 }
+
+
+// MARK: - BSSpeechTimerPresenterOutput
+
+-(void) updateGreenButton:(BSSpeechTimerControlButtonState) greenButtonState redButton:(BSSpeechTimerControlButtonState) redButtonState
+{
+    [self button:self.startButton setSpeechTimerControlState:greenButtonState];
+    [self button:self.stopButton setSpeechTimerControlState:redButtonState];
+}
+
+
+-(void) updateSpeechTypeName:(NSString*) speechTypeName oratorName:(NSString*) oratorName;
+{
+    // prevent auto-create
+    if (!_speechTypeSelectionButton) {
+        return;
+    }
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
+    // construct speech type
+    NSDictionary* speechTypeAttributes = @{
+                                           NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline],
+                                           NSForegroundColorAttributeName : params[@"tintColor"],
+                                           };
+    NSMutableAttributedString* speechTypeString = [[NSMutableAttributedString alloc] initWithString:BSNotNilString(speechTypeName) attributes:speechTypeAttributes];
+    
+    if (oratorName.length > 0) {
+        [speechTypeString appendAttributedString:[[NSAttributedString alloc] initWithString:@"\n"]];
+        NSDictionary* oratorNameAttributes = @{
+                                               NSFontAttributeName : [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline],
+                                               NSForegroundColorAttributeName : params[@"defaultTextColor"],
+                                               };
+        NSAttributedString* oratorNameString = [[NSAttributedString alloc] initWithString:[NSString stringWithFormat:@"%@",oratorName] attributes:oratorNameAttributes];
+        [speechTypeString appendAttributedString:oratorNameString];
+        
+    }
+    _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+    _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
+
+    [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
+    [_speechTypeSelectionButton setNeedsLayout];
+    [self.containerView setNeedsLayout];
+}
+
+
+-(void) updateTimeDisplay:(NSTimeInterval) displayedTime showTimeSeparator:(BOOL) showSeparator currentProgress:(float) progress;
+{
+    BSTimeIntervalView* timeIntervalView = _timeIntervalView;
+    timeIntervalView.displayedTime = displayedTime;
+    timeIntervalView.separatorDisplayed = showSeparator;
+    
+    [_timerProgressView setProgress:progress animated:YES];
+}
+
+
+-(void) updateTimeIndicatorGreenLabel:(NSString*) timeMarkGreenLabel yellowLabel:(NSString*) timeMarkYellowLabel redLabel:(NSString*) timeMarkRedLabel;
+{
+    self.timerIndicatorGreenLabel.text = timeMarkGreenLabel;
+    self.timerIndicatorYellowLabel.text = timeMarkYellowLabel;
+    self.timerIndicatorRedLabel.text = timeMarkRedLabel;
+    [self.containerView setNeedsLayout];
+}
+
+
+-(void) updateTimeMarkFrom:(BSSpeechTimeMark) lastTimeMark into:(BSSpeechTimeMark) currentTimeMark;
+{
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    BSOverlayView* overlayView = self.overlayView;
+
+    NSTimeInterval animationDuration = [params[@"timeIndicatorColorChangeAnimationInterval"] doubleValue];
+    [UIView animateWithDuration:animationDuration animations:^{
+        // update the background color of the layers and not the labels to make animations work.
+        // http://stackoverflow.com/questions/3762561/how-to-animate-the-background-color-of-a-uilabel
+        switch (lastTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink:
+                [self.blinkTimer  invalidate];
+                self.blinkTimer = nil;
+                break;
+            default:
+                break;
+        }
+        
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorGreenBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkYellow:
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorYellowBackgroundColor"] CGColor];
+                break;
+                
+            case BSSpeechTimeMarkRed:
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorRedBackgroundColor"] CGColor];
+                break;
+            case BSSpeechTimeMarkBlink: {
+                NSTimer* blinkTimer = [NSTimer scheduledTimerWithTimeInterval:[params[@"timeIndicatorBlinkInterval"] doubleValue]/2 target:self selector:@selector(blinkFromTimer:) userInfo:nil repeats:YES];
+                if ([blinkTimer respondsToSelector:@selector(setTolerance:)]) {
+                    [blinkTimer setTolerance:[params[@"timerIndicatorRefreshInterval"] doubleValue]];
+                }
+                [self.blinkTimer invalidate];
+                self.blinkTimer = blinkTimer;
+            }
+                break;
+            case BSSpeechTimeMarkNone:
+            case BSSpeechTimeMarkStarted:
+                // reset
+                self.timerIndicatorGreenLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkGreenBackgroundColor"] CGColor];
+                self.timerIndicatorYellowLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkYellowBackgroundColor"] CGColor];
+                self.timerIndicatorRedLabel.layer.backgroundColor =  [params[@"timerIndicatorDarkRedBackgroundColor"] CGColor];
+                break;
+            default:
+                break;
+        }
+    } completion:^(BOOL finished){
+        if (finished) {
+            [overlayView recacheBackgroundView];
+        }
+    }];
+    
+    void (^updateOverlayViewBlock)(void) = ^{
+        switch (currentTimeMark) {
+            case BSSpeechTimeMarkGreen:
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorGreenBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorGreenBackgroundColor"];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Show this to the orator to indicate that the minimum time has elapsed.", @"Time Mark Subheading");
+                break;
+            case BSSpeechTimeMarkYellow:
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorYellowBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorYellowBackgroundColor"];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Alert the orator to quickly finish the speech.", @"Time Mark Subheading");
+                break;
+                
+            case BSSpeechTimeMarkRed:
+            case BSSpeechTimeMarkBlink:
+                //overlayView.layer.backgroundColor =  [[params[@"timerIndicatorRedBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"timerIndicatorRedBackgroundColor"];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"Inform the orator to step down immediately.", @"Time Mark Subheading");
+                break;
+            case BSSpeechTimeMarkNone:
+            case BSSpeechTimeMarkStarted:
+                // overlayView.layer.backgroundColor = [[params[@"defaultBackgroundColor"] colorWithAlphaComponent:timerFlagAlphaValue] CGColor];
+                overlayView.backgroundColor = params[@"defaultBackgroundColor"];
+                self.overlayViewSubtitleLabel.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
+                break;
+            default:
+                break;
+        }
+    };
+    void(^updateOverlayViewCompletionBlock)(BOOL) = ^(BOOL finished) {
+        [overlayView recacheBackgroundView];
+    };
+    
+    if (overlayView.hidden) {
+        // when hidden, just update without animation
+        updateOverlayViewBlock();
+        updateOverlayViewCompletionBlock(YES);
+    } else {
+        // because the blurred background isn't updated real-time, we need to have a shorter animation duration for the overlay so that the delayed update is not noticeable.
+        NSTimeInterval overlayTransitionDuration = animationDuration / 2;
+        [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+            // Tips on fade animation
+            // http://stackoverflow.com/questions/8567420/redrawing-a-uiview-with-a-fade-animation
+
+            updateOverlayViewBlock();
+            [overlayView.layer displayIfNeeded];
+        } completion:^(BOOL finished){
+            if (finished) {
+                [UIView transitionWithView:overlayView duration:overlayTransitionDuration options:UIViewAnimationOptionTransitionCrossDissolve animations:^{
+                    [overlayView recacheBackgroundView];
+                    [overlayView.layer displayIfNeeded];
+                } completion:updateOverlayViewCompletionBlock];
+            } else {
+                updateOverlayViewCompletionBlock(finished);
+            }
+        }];
+    }
+}
+
 
 @end

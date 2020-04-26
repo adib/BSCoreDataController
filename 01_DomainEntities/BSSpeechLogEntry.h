@@ -10,6 +10,14 @@
 
 #import "BSSpeechTimeEntity.h"
 
+typedef enum  {
+    BSSpeechTimerStateStopped,
+    BSSpeechTimerStateRunning,
+    BSSpeechTimerStatePaused
+} BSSpeechTimerState;
+
+@protocol BSSpeechTypeEntity;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSSpeechLogEntry
@@ -35,6 +43,28 @@ NS_ASSUME_NONNULL_BEGIN
 -(NSTimeInterval) timeMarkBlinkValue;
 
 -(NSTimeInterval) timeMarkStopValue;
+
+@property (nonatomic,readonly) BSSpeechTimerState timerState;
+
+@property (nonatomic, strong) id oratorEmailAddresses;
+
+-(void) startTimer;
+
+-(void) pauseTimer;
+
+-(void) resetTimer;
+
+-(void) updateTimeMarkFromSpeechType:(id<BSSpeechTypeEntity>) speechType;
+
+
+-(NSDate* _Nullable) nextGreenTime;
+-(NSDate* _Nullable) nextYellowTime;
+-(NSDate* _Nullable) nextRedTime;
+-(NSDate* _Nullable) nextBlinkTime;
+-(NSDate* _Nullable) nextStopTime;
+
+-(NSTimeInterval) timeMark:(BSSpeechTimeMark)mark;
+
 
 @end
 

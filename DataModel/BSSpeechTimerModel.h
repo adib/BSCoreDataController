@@ -3,12 +3,6 @@
 
 // ---
 
-typedef enum  {
-	BSSpeechTimerStateStopped,
-	BSSpeechTimerStateRunning,
-	BSSpeechTimerStatePaused
-} BSSpeechTimerState;
-
 // ---
 
 @interface BSSpeechTimerModel : _BSSpeechTimerModel {}
@@ -18,7 +12,6 @@ typedef enum  {
 @property (nonatomic,readonly) NSTimeInterval currentTime;
 @property (nonatomic,readonly) NSString* currentTimeLabel;
 
-@property (nonatomic,readonly) BSSpeechTimerState timerState;
 
 @property (nonatomic,readonly) NSString* timeMarkGreenLabel;
 @property (nonatomic,readonly) NSString* timeMarkYellowLabel;
@@ -27,26 +20,10 @@ typedef enum  {
 @property (nonatomic,readonly) NSString* timeMarkStopLabel;
 
 
--(NSTimeInterval) timeMark:(BSSpeechTimeMark)mark;
 
 -(BOOL) setTimeMark:(BSSpeechTimeMark) mark atTime:(NSTimeInterval) time;
 
--(void) setTimeMarkFromSpeechTimerModel:(BSSpeechTimerModel*) src;
-
-
-//-(NSTimeInterval) timeMark:(BSSpeechTimerProgress)mark;
-
--(void) startTimer;
-
--(void) pauseTimer;
-
--(void) resetTimer;
-
--(NSDate*) nextGreenTime;
--(NSDate*) nextYellowTime;
--(NSDate*) nextRedTime;
--(NSDate*) nextBlinkTime;
--(NSDate*) nextStopTime;
+//-(void) setTimeMarkFromSpeechTimerModel:(BSSpeechTimerModel*) src;
 
 
 +(instancetype) objectWithSpeechTypeName:(NSString*) speechTypeName inManagedObjectContext:(NSManagedObjectContext*) objectContext;

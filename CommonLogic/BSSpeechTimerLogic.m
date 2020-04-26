@@ -303,7 +303,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void)setOratorName:(NSString *)oratorName unifiedContactIdentifier:(NSString*)contactIdentifier
 {
     DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,contactIdentifier);
-    BSSpeechLog* speechLog = self.speechLog;
+    id<BSSpeechLogEntry> speechLog = self.speechLog;
     speechLog.oratorName = oratorName;
     BSSpeechTimerMemento* memento = self.memento;
     
@@ -442,7 +442,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void) applicationDidEnterBackground:(NSNotification*) notification
 {
     DDLogDebug(@"Enter background");
-    BSSpeechTimerModel* model = self.currentTimerModel;
+    BSSpeechLog* model = self.currentTimerModel;
     if (model.timerState == BSSpeechTimerStateRunning) {
 #if TARGET_OS_MAC && !TARGET_OS_IPHONE
         NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
@@ -685,7 +685,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     return self.memento.redButtonState;
 }
 
--(BSSpeechLog *)speechLog
+-(id<BSSpeechLogEntry>)speechLog
 {
     NSManagedObjectContext* objectContext = self.managedObjectContext;
     // during state restoration, the object context may not exist yet
@@ -697,7 +697,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
             memento.speechLog = speechLog;
             BSSpeechType* selectedSpeechType = memento.speechType;
             if (selectedSpeechType) {
-                [speechLog setTimeMarkFromSpeechTimerModel:selectedSpeechType];
+                [speechLog updateTimeMarkFromSpeechType:selectedSpeechType];
             }
             speechLog.oratorName = memento.lastOratorName;
             speechLog.oratorEmailAddresses = memento.lastOratorEmailAddresses;
@@ -730,7 +730,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(float)currentProgress
 {
     if (_currentProgress == -1) {
-        BSSpeechLog* model = self.speechLog;
+        id<BSSpeechLogEntry> model = self.speechLog;
         if (model) {
             NSTimeInterval maxTime = [model timeMark:BSSpeechTimeMarkBlink];
             NSTimeInterval curTime = model.currentTime;
@@ -747,7 +747,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     [self willChangeValueForKey:@"speechType"];
     self.memento.speechType = speechType;
     [self didChangeValueForKey:@"speechType"];
-    [self.speechLog setTimeMarkFromSpeechTimerModel:speechType];
+    [self.speechLog updateTimeMarkFromSpeechType:speechType];
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:self] postingStyle:NSPostWhenIdle];

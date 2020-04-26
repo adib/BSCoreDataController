@@ -7,26 +7,159 @@
 //
 
 #import "BSSpeechTimerPresenterIOS.h"
+#import "SpeechTimerConstants.h"
+
+#import "BSSpeechTimerLogic.h"
+#import "FoundationAdditionsMacros.h"
+
+#import "BSSpeechTypeEntity.h"
+#import "BSOratorIdentity.h"
+//#import "RouterSupport.h"
 
 @interface BSSpeechTimerPresenterIOS()
 
 @property (nonatomic, readonly, strong) BSSpeechTimerLogic* logic;
+@property (nonatomic, readonly, strong) id<BSSpeechTimerRouter> router;
 
 @end
 
 @implementation BSSpeechTimerPresenterIOS
 
--(instancetype)initWithLogic:(BSSpeechTimerLogic *)logic
+-(instancetype)initWithLogic:(BSSpeechTimerLogic *)logic router:(id<BSSpeechTimerRouter>) router
 {
     if(self = [super init]) {
         _logic = logic;
+        _router = router;
+        
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self
+               selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
+        [nc addObserver:self selector:@selector(updateButtonTexts:) name:BSSpeechTimerLogicUpdateButtonTextsNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimerLightsText:) name:BSSpeechTimerLogicUpdateTimerLightsTextNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:nil];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:nil];
+        //[nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
+
     }
     return self;
 }
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+-(void) greeenButtonPressedFrom:(id<BSPresentationController>) sourceController;
+{
+    if(self.logic.speechType == nil) {
+        [self showSpeechTypeSelectionFrom:sourceController];
+        return;
+    }
+
+    if (![self.logic greenButtonPressed:self]) {
+        [self showSpeechTypeSelectionFrom:sourceController];
+        return;
+    }
+}
+
+
+-(void) redButtonPressedFrom:(id<BSPresentationController>) sourceController;
+{
+    if(self.logic.speechType == nil) {
+        [self showSpeechTypeSelectionFrom:sourceController];
+        return;
+    }
+
+    if (![self.logic redButtonPressed:self]) {
+        [self showSpeechTypeSelectionFrom:sourceController];
+        return;
+    }
+}
+
+-(void) showSpeechTypeSelectionFrom:(id<BSPresentationController>) sourceController;
+{
+    BSSpeechTimerPresenterIOS __weak* weakSelf = self;
+    [self.router showSelectSpeeechTypeFrom:sourceController selectionHandler:^(id<BSSpeechTypeEntity>  _Nullable selectedSpeechType, id<BSOratorIdentity>  _Nullable selectedOrator) {
+        BSSpeechTimerPresenterIOS* strongSelf = weakSelf;
+        if (!strongSelf) {
+            return;
+        }
+        if (selectedSpeechType) {
+            strongSelf.logic.speechType = selectedSpeechType;
+        }
+        if (selectedOrator) {
+            [strongSelf.logic setOratorName:selectedOrator.oratorName unifiedContactIdentifier:selectedOrator.unifiedContactIdentifier];
+        }
+    }];
+}
+
 
 #pragma mark Property Access
 
 @synthesize logic = _logic;
 
 @synthesize output = _output;
+
+@synthesize router = _router;
+
+#pragma mark Notification Handlers
+
+
+-(void) updateButtonTexts:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* logic = self.logic;
+    if (notification && notification.object != logic) {
+        return;
+    }
+    
+    [self.output updateGreenButton:logic.greenButtonState redButton:logic.redButtonState];
+    [self.output updateSpeechTypeName:logic.speechLog.speechTypeName oratorName:logic.speechLog.oratorName];
+}
+
+
+-(void) updateTimerLightsText:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = self.logic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
+    id<BSSpeechTypeEntity> speechType = timerLogic.speechType;
+    // TODO: move formatting into the presenter
+    [self.output updateTimeIndicatorGreenLabel:BSNotNilString(speechType.timeMarkGreenLabel) yellowLabel:BSNotNilString(speechType.timeMarkYellowLabel) redLabel:BSNotNilString(speechType.timeMarkRedLabel)];
+}
+
+
+-(void) updateTimerDisplay:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = self.logic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+    [self.output updateTimeDisplay:timerLogic.displayedTime showTimeSeparator:timerLogic.showTimeSeparator currentProgress:timerLogic.currentProgress];
+}
+
+
+-(void) updateTimeMark:(NSNotification*) notification
+{
+    BSSpeechTimerLogic* timerLogic = self.logic;
+    if (notification && notification.object != timerLogic) {
+        return;
+    }
+
+    NSDictionary* userInfo = notification.userInfo;
+    BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+    BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+    [self.output updateTimeMarkFrom:lastTimeMark into:currentTimeMark];
+}
+
+
+-(void) documentAvailable:(NSNotification*) notification
+{
+    // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
+   // BSSpeechTimerDataController* ctrl = notification.object;
+//    self.speechTimerLogic = ctrl.speechTimerLogic;
+}
+
+
 @end

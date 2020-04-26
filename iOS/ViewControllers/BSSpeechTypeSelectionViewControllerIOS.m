@@ -15,7 +15,6 @@
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
 
-
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechTypeSelectionViewControllerIOS_Protected.h"
 

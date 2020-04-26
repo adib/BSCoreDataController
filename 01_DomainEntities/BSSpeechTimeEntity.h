@@ -24,6 +24,17 @@ typedef enum {
 } BSSpeechTimeMark;
 
 
+typedef enum {
+    BSSpeechTimerControlButtonStateNone,
+    BSSpeechTimerControlButtonStateStart,
+    BSSpeechTimerControlButtonStatePause,
+    BSSpeechTimerControlButtonStateResume,
+    BSSpeechTimerControlButtonStateStop,
+    BSSpeechTimerControlButtonStateReset
+} BSSpeechTimerControlButtonState;
+
+
+
 @protocol BSSpeechTimeEntity<NSObject>
 
 @end

@@ -15,6 +15,11 @@
 
 @class BSSpeechTimerViewControllerIOS;
 
+@protocol BSSpeechTypeEntity;
+@protocol BSOratorIdentity;
+@protocol BSViewController;
+@protocol BSPresentationController;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerMainScreenWireframe : NSObject
@@ -25,7 +30,6 @@ NS_ASSUME_NONNULL_BEGIN
 -(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
 
 -(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits;
-
 
 @end
 
@@ -39,5 +43,7 @@ extern NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier;
 extern NSString* const BSSettingsNavigationControllerRestorationIdentifier;
 
 extern NSString* const BSMainTabBarController;
+
+extern NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID;
 
 NS_ASSUME_NONNULL_END

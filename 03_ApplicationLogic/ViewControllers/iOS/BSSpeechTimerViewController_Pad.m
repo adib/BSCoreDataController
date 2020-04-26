@@ -390,7 +390,7 @@
 - (void)popoverPresentationControllerDidDismissPopover:(UIPopoverPresentationController *)popoverPresentationController;
 {
     if (popoverPresentationController == self.selectSpeechTypePopover) {
-        [self updateSpeechTypeSelection];
+        //[self updateSpeechTypeSelection];
         self.selectSpeechTypePopover = nil;
     }
 }

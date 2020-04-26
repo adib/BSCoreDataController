@@ -222,7 +222,8 @@
 
 -(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr
 {
-    return self.speechTimerLogic.timerStarted;
+    //return self.speechTimerLogic.timerStarted;
+    return NO;
 }
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated

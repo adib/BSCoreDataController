@@ -20,6 +20,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+extern NSString* const BSSpeechTimerMainScreenSceneConfiguration;
 
 NS_ASSUME_NONNULL_END
 

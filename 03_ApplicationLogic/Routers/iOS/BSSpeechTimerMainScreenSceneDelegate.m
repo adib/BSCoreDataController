@@ -89,3 +89,5 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 @end
 
 
+NSString* const BSSpeechTimerMainScreenSceneConfiguration = @"com.basilsalad.speechtimer.scene.default";
+

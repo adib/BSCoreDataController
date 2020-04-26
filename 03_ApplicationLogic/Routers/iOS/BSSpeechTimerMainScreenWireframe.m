@@ -219,8 +219,6 @@ typedef enum {
     }
     selectionCtrl.speechTimerLogic = timerLogic;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
-    selectionCtrl.selectedSpeechType = timerLogic.speechType;
-    selectionCtrl.selectedOratorName = timerLogic.speechLog.oratorName;
     return selectionCtrl;
 }
 
@@ -275,6 +273,76 @@ typedef enum {
     [sourceController presentController:navCtrl animated:YES completion:nil];
 }
 
+
+-(void) showSpeechHistoryFrom:(id<BSPresentationController>) sourceController
+{
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
+    BSSpeechHistoryListViewControllerIOS* historyCtrl = [self newSpeechHistoryListViewControllerForMode:mode];
+    
+    __weak id<BSPresentationController> weakSourceController = sourceController;
+    BSActionHandlerBlock doneHandler = ^void(id sender) {
+        id<BSPresentationController> strongSourceController = weakSourceController;
+        if (!strongSourceController) {
+            return;
+        }
+        [strongSourceController dismissControllerAnimated:YES completion:nil];
+    };
+
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:historyCtrl];
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    navCtrl.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
+    historyCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    
+    [sourceController presentController:navCtrl animated:YES completion:nil];
+}
+
+
+-(void) showSpeechConfigFrom:(id<BSPresentationController>) sourceController
+{
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
+    BSSpeechConfigViewControllerIOS* configCtrl = [self newSpeechConfigViewControllerForMode:mode];
+    
+    __weak id<BSPresentationController> weakSourceController = sourceController;
+    BSActionHandlerBlock doneHandler = ^void(id sender) {
+        id<BSPresentationController> strongSourceController = weakSourceController;
+        if (!strongSourceController) {
+            return;
+        }
+        [strongSourceController dismissControllerAnimated:YES completion:nil];
+    };
+    
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:configCtrl];
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    navCtrl.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
+    configCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    
+    [sourceController presentController:navCtrl animated:YES completion:nil];
+}
+
+
+-(void) showSettingsFrom:(id<BSPresentationController>) sourceController
+{
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
+    BSSettingsViewControllerIOS* settingsCtrl = [self newSettingsViewControllerForMode:mode];
+    
+    __weak id<BSPresentationController> weakSourceController = sourceController;
+    BSActionHandlerBlock doneHandler = ^void(id sender) {
+        id<BSPresentationController> strongSourceController = weakSourceController;
+        if (!strongSourceController) {
+            return;
+        }
+        [strongSourceController dismissControllerAnimated:YES completion:nil];
+    };
+    
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:settingsCtrl];
+    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    navCtrl.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
+    settingsCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    
+    [sourceController presentController:navCtrl animated:YES completion:nil];
+}
+
+
 // MARK: - Property Access
 
 @synthesize sessionIdentifier = _sessionIdentifier;
@@ -286,6 +354,8 @@ typedef enum {
 -(BSSpeechTimerLogic *)speechTimerLogic
 {
     if (!_speechTimerLogic) {
+        // ensure speech types are configured
+        [self speechConfigLogic];
         _speechTimerLogic = [self.dataController newSpeechTimerLogic];
     }
     return _speechTimerLogic;

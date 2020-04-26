@@ -93,6 +93,23 @@
     }];
 }
 
+-(void) showSpeechHistoryFrom:(id<BSPresentationController>) sourceController;
+{
+    [self.router showSpeechHistoryFrom:sourceController];
+}
+
+
+
+-(void) showSpeechConfigFrom:(id<BSPresentationController>) sourceController
+{
+    [self.router showSpeechConfigFrom:sourceController];
+}
+
+-(void) showSettingsFrom:(id<BSPresentationController>) sourceController
+{
+    [self.router showSettingsFrom:sourceController];
+}
+
 
 #pragma mark Property Access
 

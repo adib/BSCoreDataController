@@ -22,6 +22,7 @@
 #import "BSSpeechHistoryListViewController_Pad.h"
 #import "BSSpeechConfigViewController_Pad.h"
 #import "BSSettingsViewController_Pad.h"
+#import "RouterSupport.h"
 
 
 
@@ -40,15 +41,6 @@
 
 @implementation BSSpeechTimerViewController_Pad
 
-
--(void) presentFormSheet:(UIViewController*) contentCtrl
-{
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:contentCtrl];
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    UIBarButtonItem* doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(onDismissModalViewController:)];
-    contentCtrl.navigationItem.rightBarButtonItem = doneButton;
-    [self presentViewController:navCtrl animated:YES completion:nil];
-}
 
 #pragma mark UIViewController
 
@@ -399,26 +391,18 @@
 
 -(void) onSpeechHistoryButton:(id) sender
 {
-    //BSSpeechHistoryListViewControllerIOS* ctrl = [self.delegate speechHistoryListViewController];
-    //[self presentFormSheet:ctrl];
+    [self.presenter showSpeechHistoryFrom:self];
 }
 
 
 -(void) onSpeechTypeListButton:(id) sender
 {
-    //UIViewController* contentCtrl = self.delegate.speechConfigViewController;
-    //[self presentFormSheet:contentCtrl];
+    [self.presenter showSpeechConfigFrom:self];
 }
 
 -(void) onSettingsButton:(id) sender
 {
-    //UIViewController* contentCtrl = [self.delegate settingsViewController];
-    //[self presentFormSheet:contentCtrl];
-}
-
--(IBAction) onDismissModalViewController:(id) sender
-{
-    //[self dismissViewControllerAnimated:YES completion:nil];
+    [self.presenter showSettingsFrom:self];
 }
 
 

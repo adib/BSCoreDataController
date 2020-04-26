@@ -231,6 +231,9 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    self.selectedSpeechType = self.speechTimerLogic.speechType;
+    self.selectedOratorName = self.speechTimerLogic.speechLog.oratorName;
+
     NSString* selectedOratorName = [self.selectedOratorName copy];
     self.oratorNameTextField.text = selectedOratorName;
     _originalOratorText = selectedOratorName;

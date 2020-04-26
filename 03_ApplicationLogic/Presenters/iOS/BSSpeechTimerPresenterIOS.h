@@ -28,6 +28,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) showSpeechTypeSelectionFrom:(id<BSPresentationController>) sourceController;
 
+-(void) showSpeechHistoryFrom:(id<BSPresentationController>) sourceController;
+-(void) showSpeechConfigFrom:(id<BSPresentationController>) sourceController;
+-(void) showSettingsFrom:(id<BSPresentationController>) sourceController;
+
+
 -(void) greeenButtonPressedFrom:(id<BSPresentationController>) sourceController;
 -(void) redButtonPressedFrom:(id<BSPresentationController>) sourceController;
 
@@ -52,6 +57,12 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol BSSpeechTimerRouter
 
 -(void) showSelectSpeeechTypeFrom:(id<BSPresentationController>) sourceController selectionHandler:(void (^) (_Nullable id<BSSpeechTypeEntity> selectedSpeechType, _Nullable id<BSOratorIdentity> selectedOrator)) selectionHandler;
+
+-(void) showSpeechHistoryFrom:(id<BSPresentationController>) sourceController;
+
+-(void) showSpeechConfigFrom:(id<BSPresentationController>) sourceController;
+-(void) showSettingsFrom:(id<BSPresentationController>) sourceController;
+
 
 @end
 

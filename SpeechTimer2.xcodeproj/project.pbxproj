@@ -1402,6 +1402,8 @@
 		C0A8D798245526FE000C1D94 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				C0A8D79A2455272D000C1D94 /* BSBlockActionResponder.h */,
+				C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */,
 				C0A8D79924552705000C1D94 /* iOS */,
 			);
 			path = Utilities;
@@ -1410,8 +1412,6 @@
 		C0A8D79924552705000C1D94 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				C0A8D79A2455272D000C1D94 /* BSBlockActionResponder.h */,
-				C0A8D79B2455272D000C1D94 /* BSBlockActionResponder.m */,
 			);
 			path = iOS;
 			sourceTree = "<group>";

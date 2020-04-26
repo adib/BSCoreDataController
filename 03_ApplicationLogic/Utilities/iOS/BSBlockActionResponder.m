@@ -42,6 +42,7 @@ const char* const BSBlockActionResponderAssociationTag = "BSBlockActionResponder
 @end
 
 
+#if TARGET_OS_IPHONE
 
 @implementation UIBarButtonItem (BSBlockActionResponder)
 
@@ -55,3 +56,7 @@ const char* const BSBlockActionResponderAssociationTag = "BSBlockActionResponder
 }
 
 @end
+
+#endif
+
+

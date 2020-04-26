@@ -19,6 +19,8 @@
 #import "BSLookupTextField.h"
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"
+#import "BSSpeechLogEntry.h"
+#import "BSSpeechTypeEntity.h"
 
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
@@ -183,7 +185,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         addressBook = [CNContactStore new];
     }
 
-    void (^performLookup)() = ^{
+    void (^performLookup)(void) = ^{
         DDLogDebug(@"Searching for: %@",searchString);
         if (addressBook) {
             self.oratorNameLookupInProgress = YES;
@@ -346,7 +348,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         return;
     }
 
-    self.timerBlinkTimeLabel.stringValue = [self.speechTimerLogic.speechLog timeMarkBlinkLabel];
+    self.timerBlinkTimeLabel.stringValue = BSNotNilString([self.speechTimerLogic.speechType timeMarkBlinkLabel]);
     self.timerProgressIndicator.indeterminate = NO;
 }
 
@@ -359,7 +361,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     }
     [self button:self.startButton setSpeechTimerControlState:timerLogic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:timerLogic.redButtonState];
-    BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
+    id<BSSpeechLogEntry> speechLog = self.speechTimerLogic.speechLog;
     if (speechLog) {
         self.oratorNameTextField.stringValue = BSNotNilString(speechLog.oratorName);
     }

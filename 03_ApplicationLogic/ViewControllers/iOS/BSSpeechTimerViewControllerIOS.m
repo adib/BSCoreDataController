@@ -825,7 +825,7 @@
 
 @synthesize presenter = _presenter;
 
--(void)setPresenter:(BSSpeechTimerPresenterIOS *)presenter
+-(void)setPresenter:(BSSpeechTimerPresenter *)presenter
 {
     if (_presenter != presenter) {
         _presenter = presenter;

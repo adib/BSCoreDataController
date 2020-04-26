@@ -8,7 +8,7 @@
 
 #import "BSSpeechTimerViewControllerIOS.h"
 #import "BSAdvertisingManager.h"
-#import "BSSpeechTimerPresenterIOS.h"
+#import "BSSpeechTimerPresenter.h"
 
 @class BSOverlayView;
 

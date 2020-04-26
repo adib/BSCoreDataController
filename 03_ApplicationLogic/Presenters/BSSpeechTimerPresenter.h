@@ -20,7 +20,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSSpeechTimerPresenterIOS : NSObject
+@interface BSSpeechTimerPresenter : NSObject
 
 -(instancetype) initWithLogic:(BSSpeechTimerLogic*) logic router:(id<BSSpeechTimerRouter>) router;
 

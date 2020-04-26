@@ -13,7 +13,7 @@
 #import "BSSpeechTimerMainScreenViewController.h"
 #import "BSSpeechTimerMainScreenPresenter.h"
 
-#import "BSSpeechTimerPresenterIOS.h"
+#import "BSSpeechTimerPresenter.h"
 #import "BSSpeechTimerViewController_Phone.h"
 #import "BSSpeechTimerViewController_Pad.h"
 
@@ -159,7 +159,7 @@ typedef enum {
         ctrl.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
         break;
     }
-    ctrl.presenter = [[BSSpeechTimerPresenterIOS alloc] initWithLogic:self.speechTimerLogic router:self];
+    ctrl.presenter = [[BSSpeechTimerPresenter alloc] initWithLogic:self.speechTimerLogic router:self];
     ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
     return ctrl;
 }

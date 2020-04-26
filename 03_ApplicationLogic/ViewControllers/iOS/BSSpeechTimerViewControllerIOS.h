@@ -16,7 +16,7 @@
 @class BSSpeechConfigViewControllerIOS;
 @class BSSettingsViewControllerIOS;
 @class BSSpeechTimerLogic;
-@class BSSpeechTimerPresenterIOS;
+@class BSSpeechTimerPresenter;
 
 // ---
 
@@ -50,7 +50,7 @@
 
 @property (nonatomic,strong) NSLayoutConstraint* topLayoutConstraint;
 
-@property (nonatomic, strong) BSSpeechTimerPresenterIOS* presenter;
+@property (nonatomic, strong) BSSpeechTimerPresenter* presenter;
 
 -(CGFloat) initialTopLayoutConstraintHeight;
 

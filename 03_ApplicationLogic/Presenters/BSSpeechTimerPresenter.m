@@ -6,7 +6,7 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
-#import "BSSpeechTimerPresenterIOS.h"
+#import "BSSpeechTimerPresenter.h"
 #import "SpeechTimerConstants.h"
 
 #import "BSSpeechTimerLogic.h"
@@ -16,14 +16,14 @@
 #import "BSOratorIdentity.h"
 //#import "RouterSupport.h"
 
-@interface BSSpeechTimerPresenterIOS()
+@interface BSSpeechTimerPresenter()
 
 @property (nonatomic, readonly, strong) BSSpeechTimerLogic* logic;
 @property (nonatomic, readonly, strong) id<BSSpeechTimerRouter> router;
 
 @end
 
-@implementation BSSpeechTimerPresenterIOS
+@implementation BSSpeechTimerPresenter
 
 -(instancetype)initWithLogic:(BSSpeechTimerLogic *)logic router:(id<BSSpeechTimerRouter>) router
 {
@@ -78,9 +78,9 @@
 
 -(void) showSpeechTypeSelectionFrom:(id<BSPresentationController>) sourceController;
 {
-    BSSpeechTimerPresenterIOS __weak* weakSelf = self;
+    BSSpeechTimerPresenter __weak* weakSelf = self;
     [self.router showSelectSpeeechTypeFrom:sourceController selectionHandler:^(id<BSSpeechTypeEntity>  _Nullable selectedSpeechType, id<BSOratorIdentity>  _Nullable selectedOrator) {
-        BSSpeechTimerPresenterIOS* strongSelf = weakSelf;
+        BSSpeechTimerPresenter* strongSelf = weakSelf;
         if (!strongSelf) {
             return;
         }

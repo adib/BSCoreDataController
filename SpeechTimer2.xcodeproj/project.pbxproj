@@ -1055,6 +1055,8 @@
 		408B42DF245157AE0044BFAD /* Presenters */ = {
 			isa = PBXGroup;
 			children = (
+				C042747A24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.h */,
+				C042747B24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m */,
 				408B42E1245157F00044BFAD /* iOS */,
 			);
 			path = Presenters;
@@ -1065,8 +1067,6 @@
 			children = (
 				408B42E2245158AE0044BFAD /* BSSpeechTimerMainScreenPresenter.h */,
 				408B42E3245158AE0044BFAD /* BSSpeechTimerMainScreenPresenter.m */,
-				C042747A24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.h */,
-				C042747B24546A7E00453DC8 /* BSSpeechTimerPresenterIOS.m */,
 			);
 			path = iOS;
 			sourceTree = "<group>";

@@ -18,13 +18,37 @@
 #import "BSTimeIntervalFormatter.h"
 
 @interface BSTimeIntervalView ()
-
+// TODO: accessibility
 
 @end
+
+void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSeparator, NSString** outStandardShortTimeString, NSString** outStandardLongTimeString)
+{
+    static NSString* timeComponentSeparator;
+    static NSString* standardShortTimeString;
+    static NSString* standardLongTimeString;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        BSTimeIntervalFormatter* timeIntervalFormatter = [BSTimeIntervalFormatter defaultInstance];
+
+        // 59 minutes 59 seconds
+        NSTimeInterval standardShortTime = 59 * 60 + 59;
+        // 23 hours 59 minutes 59 seconds
+        NSTimeInterval standardLongTime = 23 * 60*60 + standardShortTime;
+        timeComponentSeparator = [NSLocale timeComponentSeparator];
+        /// use the time component separator as left/right margin buffers for the time display
+        standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
+        standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
+    });
+    *outTimeComponentSeparator = timeComponentSeparator;
+    *outStandardShortTimeString = standardShortTimeString;
+    *outStandardLongTimeString = standardLongTimeString;
+}
 
 @implementation BSTimeIntervalView
 {
     CGRect _lastMeasuredBounds;
+    CGSize _intrinsicSize;
     NSDictionary* _measuredAttributes;
 }
 
@@ -57,96 +81,14 @@
     
     BSTimeIntervalFormatter* timeIntervalFormatter = [BSTimeIntervalFormatter defaultInstance];
     
-    static NSString* timeComponentSeparator;
-    static NSString* standardShortTimeString;
-    static NSString* standardLongTimeString;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        // 59 minutes 59 seconds
-        NSTimeInterval standardShortTime = 59 * 60 + 59;
-        // 23 hours 59 minutes 59 seconds
-        NSTimeInterval standardLongTime = 23 * 60*60 + standardShortTime;
-        timeComponentSeparator = [NSLocale timeComponentSeparator];
-        /// use the time component separator as left/right margin buffers for the time display
-        standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
-        standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
-    });
-    
-    const NSTimeInterval oneHour = 60*60;
+    NSString* timeComponentSeparator = nil;
+    NSString* standardShortTimeString = nil;
+    NSString* standardLongTimeString = nil;
+    BSTimeIntervalView_CalculateStandardStrings(&timeComponentSeparator, &standardShortTimeString, &standardLongTimeString);
     const NSTimeInterval displayedTime = self.displayedTime;
     
-    
-    // measure attributes if needed
-    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
-        if (!self.displayFont) {
-#if TARGET_OS_IPHONE
-            self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
-#else
-            self.displayFont = [NSFont systemFontOfSize:myBounds.size.height];
-#endif
-        }
-#if TARGET_OS_IPHONE
-        UIFont* baseFont = self.displayFont;
-#else
-        NSFont* baseFont = self.displayFont;
-#endif
-        
-        CGSize maxSize = myBounds.size;
+    [self calculateMetrics];
 
-        NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
-        int fontSize = ceilf(myBounds.size.height); // we only use integral font sizes here.
-        CGSize standardSize;
-        do {
-#if TARGET_OS_IPHONE
-            measuredAttributes[NSFontAttributeName] = [baseFont fontWithSize:fontSize];
-#else
-            measuredAttributes[NSFontAttributeName] = [NSFont fontWithDescriptor:[baseFont fontDescriptor] size:fontSize];
-#endif
-            if (displayedTime >= oneHour) {
-                standardSize = [standardLongTimeString sizeWithAttributes:measuredAttributes];
-            } else {
-                standardSize = [standardShortTimeString sizeWithAttributes:measuredAttributes];
-            }
-            standardSize.width = ceilf(standardSize.width/2) * 2;
-            standardSize.height = ceilf(standardSize.height/2) * 2;
-
-            fontSize--;
-        } while(fontSize > 0 && (standardSize.width >= maxSize.width || standardSize.height >= maxSize.height));
-        _measuredAttributes = measuredAttributes;
-        
-#if TARGET_OS_IPHONE
-        UIColor* textColor = self.textColor;
-#else
-        NSColor* textColor = self.textColor;
-#endif
-        if (textColor) {
-            measuredAttributes[NSForegroundColorAttributeName] = textColor;
-        }
-
-        NSMutableParagraphStyle* paragraphStyle = [NSMutableParagraphStyle new];
-        if ([timeComponentSeparator length] >= 1) {
-            // http://stackoverflow.com/a/33488904/199360
-
-            NSRange firstCharRange = [timeComponentSeparator rangeOfComposedCharacterSequenceAtIndex:0];
-            if (firstCharRange.location != NSNotFound) {
-                NSCharacterSet* delimiterCharset = [NSCharacterSet characterSetWithCharactersInString:[timeComponentSeparator substringWithRange:firstCharRange]];
-                NSDictionary* tabOptions =@{NSTabColumnTerminatorsAttributeName:delimiterCharset};
-                if (displayedTime >= oneHour) {
-                    NSTextTab* tab1 = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentCenter location:myBounds.size.width / 3 options:tabOptions];
-
-                    paragraphStyle.tabStops = @[tab1];
-                } else {
-                    NSTextTab* centerTab = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentCenter location:myBounds.size.width / 2 options:tabOptions];
-                    paragraphStyle.tabStops = @[centerTab];
-                }
-            }
-        }
-        measuredAttributes[NSParagraphStyleAttributeName] = paragraphStyle;
-
-        // record measured bounds
-        _lastMeasuredBounds = myBounds;
-    }
-	
     NSDictionary* measuredAttributes = _measuredAttributes;
     
 #if TARGET_OS_IPHONE
@@ -195,8 +137,104 @@
 }
 
 
+
+-(BOOL)isOpaque
+{
+    return NO;
+}
+
+-(CGSize)intrinsicContentSize
+{
+    [self calculateMetrics];
+    return _intrinsicSize;
+}
+
 - (void)dealloc
 {
+}
+
+-(void) calculateMetrics
+{
+    CGRect myBounds = self.bounds;
+        // measure attributes if needed
+    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+        NSString* timeComponentSeparator = nil;
+        NSString* standardShortTimeString = nil;
+        NSString* standardLongTimeString = nil;
+        BSTimeIntervalView_CalculateStandardStrings(&timeComponentSeparator, &standardShortTimeString, &standardLongTimeString);
+
+        const NSTimeInterval oneHour = 60*60;
+        const NSTimeInterval displayedTime = self.displayedTime;
+
+        if (!self.displayFont) {
+#if TARGET_OS_IPHONE
+            self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
+#else
+            self.displayFont = [NSFont systemFontOfSize:myBounds.size.height];
+#endif
+        }
+#if TARGET_OS_IPHONE
+        UIFont* baseFont = self.displayFont;
+#else
+        NSFont* baseFont = self.displayFont;
+#endif
+        
+        CGSize maxSize = myBounds.size;
+
+        NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
+        int fontSize = ceilf(myBounds.size.height); // we only use integral font sizes here.
+        CGSize standardSize;
+        do {
+#if TARGET_OS_IPHONE
+            measuredAttributes[NSFontAttributeName] = [baseFont fontWithSize:fontSize];
+#else
+            measuredAttributes[NSFontAttributeName] = [NSFont fontWithDescriptor:[baseFont fontDescriptor] size:fontSize];
+#endif
+            if (displayedTime >= oneHour) {
+                standardSize = [standardLongTimeString sizeWithAttributes:measuredAttributes];
+            } else {
+                standardSize = [standardShortTimeString sizeWithAttributes:measuredAttributes];
+            }
+            standardSize.width = ceilf(standardSize.width/2) * 2;
+            standardSize.height = ceilf(standardSize.height/2) * 2;
+
+            fontSize--;
+        } while(fontSize > 0 && (standardSize.width >= maxSize.width || standardSize.height >= maxSize.height));
+        _measuredAttributes = measuredAttributes;
+        _intrinsicSize = standardSize;
+        
+#if TARGET_OS_IPHONE
+        UIColor* textColor = self.textColor;
+#else
+        NSColor* textColor = self.textColor;
+#endif
+        if (textColor) {
+            measuredAttributes[NSForegroundColorAttributeName] = textColor;
+        }
+
+        NSMutableParagraphStyle* paragraphStyle = [NSMutableParagraphStyle new];
+        if ([timeComponentSeparator length] >= 1) {
+            // http://stackoverflow.com/a/33488904/199360
+
+            NSRange firstCharRange = [timeComponentSeparator rangeOfComposedCharacterSequenceAtIndex:0];
+            if (firstCharRange.location != NSNotFound) {
+                NSCharacterSet* delimiterCharset = [NSCharacterSet characterSetWithCharactersInString:[timeComponentSeparator substringWithRange:firstCharRange]];
+                NSDictionary* tabOptions =@{NSTabColumnTerminatorsAttributeName:delimiterCharset};
+                if (displayedTime >= oneHour) {
+                    NSTextTab* tab1 = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentCenter location:myBounds.size.width / 3 options:tabOptions];
+
+                    paragraphStyle.tabStops = @[tab1];
+                } else {
+                    NSTextTab* centerTab = [[NSTextTab alloc] initWithTextAlignment:NSTextAlignmentCenter location:myBounds.size.width / 2 options:tabOptions];
+                    paragraphStyle.tabStops = @[centerTab];
+                }
+            }
+        }
+        measuredAttributes[NSParagraphStyleAttributeName] = paragraphStyle;
+
+        // record measured bounds
+        _lastMeasuredBounds = myBounds;
+    }
 }
 
 

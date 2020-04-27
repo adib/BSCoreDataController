@@ -26,14 +26,14 @@
 @interface BSSpeechTimerViewControllerIOS : UIViewController
 
 -(UIButton*) newButton;
--(UILabel*) newTimerIndicatorLabel;
+//-(UILabel*) newTimerIndicatorLabel;
+
 
 // ---
 
 @property (nonatomic,strong) BSTimeIntervalView* timeIntervalView;
 
 @property (nonatomic,strong) UIProgressView* timerProgressView;
-@property (nonatomic,strong) UILabel* timerProgressStopLabel;
 
 @property (nonatomic,strong) UIButton* speechTypeSelectionButton;
 @property (nonatomic,strong) UIButton* startButton;

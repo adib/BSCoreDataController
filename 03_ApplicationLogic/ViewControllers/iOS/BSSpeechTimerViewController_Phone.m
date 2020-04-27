@@ -72,9 +72,9 @@
     
     UIView* view = self.containerView;
 
-    UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
-    UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
-    UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+    BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+    BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+    BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
     UIProgressView* timerProgressView = self.timerProgressView;
     UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
@@ -120,7 +120,7 @@
     
     
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIntervalView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerProgressView]-[timerProgressStopLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerProgressView]-[timerProgressStopLabel(>=timerProgressStopLabelMinWidthMetric)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[flagTriggerButton(timerFlagTriggerButtonWidthMetric@50)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
@@ -160,9 +160,9 @@
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
         timerProgressStopLabel.text = @"    ";
-        timerIndicatorGreenLabel.text = @"";
-        timerIndicatorYellowLabel.text = @"";
-        timerIndicatorRedLabel.text = @"";
+//        timerIndicatorGreenLabel.text = @"";
+//        timerIndicatorYellowLabel.text = @"";
+//        timerIndicatorRedLabel.text = @"";
         
         [flagTriggerButton setTitle:@"" forState:UIControlStateNormal];
     }

@@ -58,12 +58,12 @@
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
     UIView* view = self.containerView;
-    UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
-    UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
-    UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+    BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+    BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+    BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
     UIProgressView* timerProgressView = self.timerProgressView;
-    UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
+    BSTimeIntervalView* timerProgressStopLabel = self.timerProgressStopLabel;
     UIButton* speechTypeSelectionButton = self.speechTypeSelectionButton;
     UIButton* startButton = self.startButton;
     UIButton* stopButton = self.stopButton;
@@ -140,7 +140,7 @@
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[timeIntervalView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"[timerProgressView]-[timerProgressStopLabel]" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"[timerProgressView]-[timerProgressStopLabel(>=timerProgressStopLabelMinWidthMetric)]" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
     
@@ -216,6 +216,9 @@
         [view addConstraints:landscapeSpecificLayoutConstraints];
     }
     
+    [timeIntervalView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
+    [speechTypeSelectionButton setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
+    
     if ([params[@"poseForLaunchImage"] boolValue]) {
         timeIntervalView.hidden = YES;
         [startButton setTitle:@"" forState:UIControlStateNormal];
@@ -225,10 +228,10 @@
         [speechTypeListButton setTitle:@"" forState:UIControlStateNormal];
         [flagTriggerButton setTitle:@"" forState:UIControlStateNormal];
         [settingsButton setTitle:@"" forState:UIControlStateNormal];
-        timerProgressStopLabel.text = @"    ";
-        timerIndicatorGreenLabel.text = @"";
-        timerIndicatorYellowLabel.text = @"";
-        timerIndicatorRedLabel.text = @"";
+//        timerProgressStopLabel.text = @"    ";
+//        timerIndicatorGreenLabel.text = @"";
+//        timerIndicatorYellowLabel.text = @"";
+//        timerIndicatorRedLabel.text = @"";
     }
 }
 

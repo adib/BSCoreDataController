@@ -16,8 +16,18 @@
 
 @property (nonatomic,strong,readonly) BSOverlayView* overlayView;
 
-@property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
-@property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
-@property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
+//@property (nonatomic,strong) UILabel* timerIndicatorGreenLabel;
+//@property (nonatomic,strong) UILabel* timerIndicatorYellowLabel;
+//@property (nonatomic,strong) UILabel* timerIndicatorRedLabel;
+
+@property (nonatomic,strong,readonly) BSTimeIntervalView* timerIndicatorGreenLabel;
+@property (nonatomic,strong,readonly) BSTimeIntervalView* timerIndicatorYellowLabel;
+@property (nonatomic,strong,readonly) BSTimeIntervalView* timerIndicatorRedLabel;
+
+@property (nonatomic,strong) BSTimeIntervalView* timerProgressStopLabel;
+
+
+-(BSTimeIntervalView*) newTimerIndicatorLabel;
+
 
 @end

@@ -189,17 +189,34 @@
 #pragma mark Factories
 
 
--(UILabel*) newTimerIndicatorLabel
+//-(UILabel*) newTimerIndicatorLabel
+//{
+//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+//    UILabel* label = [UILabel new];
+//    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
+//    label.textAlignment = NSTextAlignmentCenter;
+//    label.numberOfLines = 1;
+//    label.adjustsFontSizeToFitWidth = YES;
+//    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
+//    return label;
+//}
+
+-(BSTimeIntervalView*) newTimerIndicatorLabel
 {
+    CGRect defaultFrame = CGRectMake(0, 0, 44, 44);
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    UILabel* label = [UILabel new];
-    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
-    label.textAlignment = NSTextAlignmentCenter;
-    label.numberOfLines = 1;
-    label.adjustsFontSizeToFitWidth = YES;
-    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
+    BSTimeIntervalView* label = [[BSTimeIntervalView alloc] initWithFrame:defaultFrame];
+    //label.wantsLayer = YES;
+    label.contentMode = UIViewContentModeRedraw;
+    label.separatorDisplayed = YES;
+    label.displayFont = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
+    
+    CALayer* layer = label.layer;
+    layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
     return label;
 }
+
+
 
 
 -(UIButton*) newButton
@@ -367,15 +384,15 @@
 {
     [super encodeRestorableStateWithCoder:coder];
     
-    if (_timerIndicatorGreenLabel) {
-        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
-    }
-    if (_timerIndicatorYellowLabel) {
-        [coder encodeObject:_timerIndicatorYellowLabel.text forKey:@"timerIndicatorYellowLabelText"];
-    }
-    if (_timerIndicatorRedLabel) {
-        [coder encodeObject:_timerIndicatorRedLabel.text forKey:@"timerIndicatorRedLabelText"];
-    }
+//    if (_timerIndicatorGreenLabel) {
+//        [coder encodeObject:_timerIndicatorGreenLabel.text forKey:@"timerIndicatorGreenLabelText"];
+//    }
+//    if (_timerIndicatorYellowLabel) {
+//        [coder encodeObject:_timerIndicatorYellowLabel.text forKey:@"timerIndicatorYellowLabelText"];
+//    }
+//    if (_timerIndicatorRedLabel) {
+//        [coder encodeObject:_timerIndicatorRedLabel.text forKey:@"timerIndicatorRedLabelText"];
+//    }
     if (_timeIntervalView) {
         [coder encodeDouble:_timeIntervalView.displayedTime forKey:@"timeIntervalViewDisplayedTime"];
         [coder encodeBool:_timeIntervalView.separatorDisplayed forKey:@"timeIntervalViewSeparatorDisplayed"];
@@ -389,9 +406,9 @@
     if (_timerProgressView) {
         [coder encodeFloat:_timerProgressView.progress forKey:@"timerProgressViewProgress"];
     }
-    if (_timerProgressStopLabel) {
-        [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
-    }
+//    if (_timerProgressStopLabel) {
+//        [coder encodeObject:_timerProgressStopLabel.text forKey:@"timerProgressStopLabelText"];
+//    }
     
     [coder encodeButtonTitle:_speechTypeSelectionButton forKey:@"speechTypeSelectionButtonTitle"];
     
@@ -407,15 +424,15 @@
 -(void)decodeRestorableStateWithCoder:(NSCoder *)coder
 {
     [super decodeRestorableStateWithCoder:coder];
-    if (_timerIndicatorGreenLabel) {
-        _timerIndicatorGreenLabel.text = [coder decodeObjectForKey:@"timerIndicatorGreenLabelText"];
-    }
-    if (_timerIndicatorYellowLabel) {
-        _timerIndicatorYellowLabel.text = [coder decodeObjectForKey:@"timerIndicatorYellowLabelText"];
-    }
-    if (_timerIndicatorRedLabel) {
-        _timerIndicatorRedLabel.text = [coder decodeObjectForKey:@"timerIndicatorRedLabelText"];
-    }
+//    if (_timerIndicatorGreenLabel) {
+//        _timerIndicatorGreenLabel.text = [coder decodeObjectForKey:@"timerIndicatorGreenLabelText"];
+//    }
+//    if (_timerIndicatorYellowLabel) {
+//        _timerIndicatorYellowLabel.text = [coder decodeObjectForKey:@"timerIndicatorYellowLabelText"];
+//    }
+//    if (_timerIndicatorRedLabel) {
+//        _timerIndicatorRedLabel.text = [coder decodeObjectForKey:@"timerIndicatorRedLabelText"];
+//    }
     if (_timeIntervalView) {
         _timeIntervalView.displayedTime = [coder decodeDoubleForKey:@"timeIntervalViewDisplayedTime"];
         _timeIntervalView.separatorDisplayed = [coder decodeBoolForKey:@"timeIntervalViewSeparatorDisplayed"];
@@ -429,9 +446,9 @@
     if (_timerProgressView) {
         _timerProgressView.progress = [coder decodeFloatForKey:@"timerProgressViewProgress"];
     }
-    if (_timerProgressStopLabel) {
-        _timerProgressStopLabel.text = [coder decodeObjectForKey:@"timerProgressStopLabelText"];
-    }
+//    if (_timerProgressStopLabel) {
+//        _timerProgressStopLabel.text = [coder decodeObjectForKey:@"timerProgressStopLabelText"];
+//    }
     [coder decodeButtonTitle:_speechTypeSelectionButton forKey:@"speechTypeSelectionButtonTitle"];
     
     if ([coder decodeBoolForKey:@"blinkTimerActive"]) {
@@ -598,11 +615,12 @@
 -(BSTimeIntervalView *)timeIntervalView
 {
     if (!_timeIntervalView) {
-        _timeIntervalView = [BSTimeIntervalView new];
+        _timeIntervalView = [[BSTimeIntervalView alloc] initWithFrame:CGRectMake(0, 0, 320, 160)];
         _timeIntervalView.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
         _timeIntervalView.backgroundColor = params[@"defaultBackgroundColor"];
         _timeIntervalView.textColor = params[@"defaultTextColor"];
+        _timeIntervalView.contentMode = UIViewContentModeRedraw;
     }
     return _timeIntervalView;
 }
@@ -637,21 +655,38 @@
     return _stopButton;
 }
 
--(UILabel *)timerProgressStopLabel
+@synthesize timerProgressStopLabel = _timerProgressStopLabel;
+
+//-(UILabel *)timerProgressStopLabel
+//{
+//    if (!_timerProgressStopLabel) {
+//        _timerProgressStopLabel = [UILabel new];
+//        _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
+//        _timerProgressStopLabel.numberOfLines = 1;
+//        _timerProgressStopLabel.text = @" ";
+//        _timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+//        [_timerProgressStopLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
+//    }
+//    return _timerProgressStopLabel;
+//}
+
+-(BSTimeIntervalView *)timerProgressStopLabel
 {
     if (!_timerProgressStopLabel) {
-        _timerProgressStopLabel = [UILabel new];
-        _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
-        _timerProgressStopLabel.numberOfLines = 1;
-        _timerProgressStopLabel.text = @" ";
-        _timerProgressStopLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
+        _timerProgressStopLabel = [[BSTimeIntervalView alloc] initWithFrame:CGRectMake(0, 0, 20, 20)];
+//        _timerProgressStopLabel.adjustsFontSizeToFitWidth = YES;
+//        _timerProgressStopLabel.numberOfLines = 1;
+//        _timerProgressStopLabel.text = @" ";
+        _timerProgressStopLabel.displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];
         [_timerProgressStopLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressStopLabel;
 }
 
 
--(UILabel*) timerIndicatorGreenLabel
+@synthesize timerIndicatorGreenLabel = _timerIndicatorGreenLabel;
+
+-(BSTimeIntervalView*) timerIndicatorGreenLabel
 {
     if (!_timerIndicatorGreenLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
@@ -664,7 +699,9 @@
 }
 
 
--(UILabel *)timerIndicatorYellowLabel
+@synthesize timerIndicatorYellowLabel = _timerIndicatorYellowLabel;
+
+-(BSTimeIntervalView *)timerIndicatorYellowLabel
 {
     if (!_timerIndicatorYellowLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
@@ -677,7 +714,9 @@
 }
 
 
--(UILabel *)timerIndicatorRedLabel
+@synthesize timerIndicatorRedLabel = _timerIndicatorRedLabel;
+
+-(BSTimeIntervalView *)timerIndicatorRedLabel
 {
     if (!_timerIndicatorRedLabel) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
@@ -949,12 +988,12 @@
 }
 
 
--(void) updateTimeIndicatorGreenLabel:(NSString*) timeMarkGreenLabel yellowLabel:(NSString*) timeMarkYellowLabel redLabel:(NSString*) timeMarkRedLabel;
+-(void) updateTimeIndicatorGreenValue:(NSTimeInterval) timeMarkGreenValue yellowValue:(NSTimeInterval) timeMarkYellowValue redValue:(NSTimeInterval)  timeMarkRedValue blinkValue:(NSTimeInterval) timeMarkBlinkValue;
 {
-    self.timerIndicatorGreenLabel.text = timeMarkGreenLabel;
-    self.timerIndicatorYellowLabel.text = timeMarkYellowLabel;
-    self.timerIndicatorRedLabel.text = timeMarkRedLabel;
-    [self.containerView setNeedsLayout];
+    self.timerIndicatorGreenLabel.displayedTime = timeMarkGreenValue;
+    self.timerIndicatorYellowLabel.displayedTime = timeMarkYellowValue;
+    self.timerIndicatorRedLabel.displayedTime = timeMarkRedValue;
+    self.timerProgressStopLabel.displayedTime = timeMarkBlinkValue;
 }
 
 

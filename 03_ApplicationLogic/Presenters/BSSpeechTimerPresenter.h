@@ -58,7 +58,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) updateTimeDisplay:(NSTimeInterval) displayedTime showTimeSeparator:(BOOL) showSeparator currentProgress:(float) progress;
 
--(void) updateTimeIndicatorGreenLabel:(NSString*) timeMarkGreenLabel yellowLabel:(NSString*) timeMarkYellowLabel redLabel:(NSString*) timeMarkRedLabel;
+-(void) updateTimeIndicatorGreenValue:(NSTimeInterval) timeMarkGreenValue yellowValue:(NSTimeInterval) timeMarkYellowValue redValue:(NSTimeInterval) timeMarkRedValue blinkValue:(NSTimeInterval) timeMarkBlinkValue;
 
 -(void) updateTimeMarkFrom:(BSSpeechTimeMark) lastTimeMark into:(BSSpeechTimeMark) currentTimeMark;
 

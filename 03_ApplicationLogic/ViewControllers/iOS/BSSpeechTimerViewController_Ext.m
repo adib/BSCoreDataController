@@ -42,12 +42,12 @@
 ////    self.oratorNameLabel.text = speechLog.oratorName;
 //}
 
--(void) updateTimerLightsText:(NSNotification*) notification
-{
-    DDLogDebug(@"green label before: %@",self.timerIndicatorGreenLabel.text);
-    //[super updateTimerLightsText:notification];
-    DDLogDebug(@"green label after: %@",self.timerIndicatorGreenLabel.text);
-}
+//-(void) updateTimerLightsText:(NSNotification*) notification
+//{
+//    DDLogDebug(@"green label before: %@",self.timerIndicatorGreenLabel.text);
+//    //[super updateTimerLightsText:notification];
+//    DDLogDebug(@"green label after: %@",self.timerIndicatorGreenLabel.text);
+//}
 
 
 -(void) speechTimerDidActivate:(NSNotification*) notification
@@ -68,18 +68,18 @@
 #pragma mark Factories
 
 
--(UILabel*) newTimerIndicatorLabel
-{
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    UILabel* label = [UILabel new];
-    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
-    label.textAlignment = NSTextAlignmentCenter;
-    label.numberOfLines = 1;
-    label.adjustsFontSizeToFitWidth = YES;
-    label.minimumScaleFactor = 0.25;
-    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorExternalDisplayFontHeight"] floatValue]];
-    return label;
-}
+//-(UILabel*) newTimerIndicatorLabel
+//{
+//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+//    UILabel* label = [UILabel new];
+//    label.layer.cornerRadius = [params[@"timerIndicatorRoundedRectRadius"] floatValue];
+//    label.textAlignment = NSTextAlignmentCenter;
+//    label.numberOfLines = 1;
+//    label.adjustsFontSizeToFitWidth = YES;
+//    label.minimumScaleFactor = 0.25;
+//    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorExternalDisplayFontHeight"] floatValue]];
+//    return label;
+//}
 
 
 #pragma mark UIViewController
@@ -100,9 +100,9 @@
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     UIView* view = self.containerView;
-    UILabel* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
-    UILabel* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
-    UILabel* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+    BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+    BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+    BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     UILabel* oratorNameLabel = self.oratorNameLabel;
     UILabel* speechTypeLabel = self.speechTypeLabel;
     BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
@@ -145,9 +145,9 @@
 
     //[view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
-    [oratorNameLabel setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
-    
-    [timeIntervalView setContentCompressionResistancePriority:UILayoutPriorityFittingSizeLevel forAxis:UILayoutConstraintAxisVertical];
+    [oratorNameLabel setContentHuggingPriority:UILayoutPriorityDefaultHigh - 50 forAxis:UILayoutConstraintAxisVertical];
+    [speechTypeLabel setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
+    [timeIntervalView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
 
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-0-[timeIntervalView]-0-[speechTypeLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
@@ -160,6 +160,15 @@
     
     NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
     [nc addObserver:self selector:@selector(speechTimerDidActivate:) name:BSSpeechTimerDidActivateNotification object:nil];
+}
+
+-(void)viewWillLayoutSubviews
+{
+    [super viewWillLayoutSubviews];
+    CGRect bounds = self.view.bounds;
+    CGFloat titleFontHeight = ceilf(bounds.size.height / 24) * 2;
+    self.oratorNameLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:titleFontHeight];
+    self.speechTypeLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline] fontWithSize:titleFontHeight];
 }
 
 - (void)didReceiveMemoryWarning
@@ -206,8 +215,10 @@
         _oratorNameLabel = [UILabel new];
         _oratorNameLabel.numberOfLines = 1;
         _oratorNameLabel.adjustsFontSizeToFitWidth = YES;
-        _oratorNameLabel.baselineAdjustment = UIBaselineAdjustmentAlignCenters;
-        _oratorNameLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"defaultExternalDisplayFontHeight"] floatValue]];
+        _oratorNameLabel.baselineAdjustment = UIBaselineAdjustmentAlignBaselines;
+        //_oratorNameLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"defaultExternalDisplayFontHeight"] floatValue]];
+        //_oratorNameLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline];
+
         _oratorNameLabel.textAlignment = NSTextAlignmentRight;
         _oratorNameLabel.lineBreakMode = NSLineBreakByTruncatingMiddle;
     }
@@ -223,11 +234,21 @@
         _speechTypeLabel.numberOfLines = 1;
         _speechTypeLabel.adjustsFontSizeToFitWidth = YES;
         _speechTypeLabel.baselineAdjustment = UIBaselineAdjustmentAlignBaselines;
-        _speechTypeLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline] fontWithSize:[params[@"defaultExternalDisplayFontHeight"] floatValue]];
+//        _speechTypeLabel.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleHeadline] fontWithSize:[params[@"defaultExternalDisplayFontHeight"] floatValue]];
+        //_speechTypeLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
 
         _speechTypeLabel.textAlignment = NSTextAlignmentLeft;
         _speechTypeLabel.lineBreakMode = NSLineBreakByTruncatingMiddle;
     }
     return _speechTypeLabel;
+}
+
+// MARK: - BSSpeechTimerPresenterOutput
+
+-(void) updateSpeechTypeName:(NSString*) speechTypeName oratorName:(NSString*) oratorName;
+{
+    self.speechTypeLabel.text = speechTypeName;
+    self.oratorNameLabel.text = oratorName;
+    [self.view setNeedsLayout];
 }
 @end

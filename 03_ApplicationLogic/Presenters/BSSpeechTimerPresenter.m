@@ -174,8 +174,7 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     }
 
     id<BSSpeechTypeEntity> speechType = timerLogic.speechType;
-    // TODO: move formatting into the presenter
-    [self.output updateTimeIndicatorGreenLabel:BSNotNilString(speechType.timeMarkGreenLabel) yellowLabel:BSNotNilString(speechType.timeMarkYellowLabel) redLabel:BSNotNilString(speechType.timeMarkRedLabel)];
+    [self.output updateTimeIndicatorGreenValue:[speechType.timeMarkGreen doubleValue]  yellowValue:[speechType.timeMarkYellow doubleValue] redValue:[speechType.timeMarkRed doubleValue] blinkValue:[speechType.timeMarkBlink doubleValue]];
 }
 
 

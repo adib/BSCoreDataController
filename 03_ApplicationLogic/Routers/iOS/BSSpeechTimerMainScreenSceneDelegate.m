@@ -10,6 +10,7 @@
 #import "BSSpeechTimerMainScreenWireframe.h"
 
 #import "BSSpeechTimerDataController.h"
+#import "BSUserInterfaceDefaults.h"
 
 @interface BSSpeechTimerMainScreenSceneDelegate()
 
@@ -25,22 +26,18 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 -(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UIWindow* window = self.window;
+    window.backgroundColor = params[@"defaultBackgroundColor"];
+    window.opaque = YES;
+    window.tintColor = params[@"tintColor"];
+    
     BSSpeechTimerDataController* dataController = [[self class] dataController];
     BSSpeechTimerMainScreenWireframe* wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier dataController:dataController];
+    window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
     self.wireframe = wireframe;
-    self.window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
 }
 
--(void) setupMainWindowForScreen:(UIScreen*) screen;
-{
-    CGRect screenBounds = [screen bounds];
-    UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
-    window.screen = screen;
-    self.window = window;
-    
-    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
-    [window makeKeyAndVisible];
-}
 
 
 // MARK: - Properties
@@ -63,6 +60,28 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 // TODO: UI Restoration?
 
+
+
+// MARK: - BSBackwardCompatibleSceneDelegate
+
+-(void) setupWindowForScreen:(UIScreen*) screen;
+{
+    CGRect screenBounds = [screen bounds];
+    UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
+    window.screen = screen;
+    self.window = window;
+    
+    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
+    [window makeKeyAndVisible];
+}
+
+
+-(void) cleanupWindow
+{
+    self.window = nil;
+    self.wireframe = nil;
+}
+
 // MARK: - UISceneDelegate
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions API_AVAILABLE(ios(13.0));
@@ -79,8 +98,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 - (void)sceneDidDisconnect:(UIScene *)scene API_AVAILABLE(ios(13.0));
 {
     if([scene isKindOfClass:[UIWindowScene class]]) {
-        self.window = nil;
-        self.wireframe = nil;
+        [self cleanupWindow];
     }
 }
 

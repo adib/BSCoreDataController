@@ -8,13 +8,14 @@
 
 #import <UIKit/UIKit.h>
 
+#import "BSBackwardCompatibleSceneDelegate.h"
+
 @class BSSpeechTimerDataController;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSSpeechTimerMainScreenSceneDelegate : NSObject<UISceneDelegate>
+@interface BSSpeechTimerMainScreenSceneDelegate : NSObject<UISceneDelegate, BSBackwardCompatibleSceneDelegate>
 
--(void) setupMainWindowForScreen:(UIScreen*) screen;
 
 +(void) setDataController:(BSSpeechTimerDataController*) dataController;
 

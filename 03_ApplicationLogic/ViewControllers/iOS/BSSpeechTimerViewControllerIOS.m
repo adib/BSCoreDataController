@@ -759,10 +759,11 @@
 -(BSOverlayView*) overlayView
 {
     if (!_overlayView) {
+        CGRect defaultFrame = CGRectMake(0, 0, 320, 320);
         UIView* containerView = self.containerView;
         UIView* myView = [self view];
 
-        BSOverlayView* overlayView = [[BSOverlayView alloc] initWithFrame:CGRectZero];
+        BSOverlayView* overlayView = [[BSOverlayView alloc] initWithFrame:defaultFrame];
         overlayView.backgroundView = containerView;
         [myView insertSubview:overlayView aboveSubview:containerView];
         
@@ -774,19 +775,19 @@
         _overlayView.backgroundColor = defaults[@"defaultBackgroundColor"];
         _overlayView.hidden = YES;
         NSDictionary* layoutMetris = [defaults layoutMetrics];
-        BSOverlayGrabHandleView* grabHandleImageView = [BSOverlayGrabHandleView new];
+        BSOverlayGrabHandleView* grabHandleImageView = [[BSOverlayGrabHandleView alloc] initWithFrame:defaultFrame];
         grabHandleImageView.opaque = NO;
         grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
         
         UIColor* overlayTextColor = [defaults[@"defaultTextColor"] colorWithAlphaComponent:timerFlagTextAlphaValue];
         
-        UILabel* handleTitle = [UILabel new];
+        UILabel* handleTitle = [[UILabel alloc] initWithFrame:defaultFrame];
         handleTitle.text = NSLocalizedString(@"Lift to Dismiss",@"Overlay View Title");
         handleTitle.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
         handleTitle.textColor = overlayTextColor;
         handleTitle.translatesAutoresizingMaskIntoConstraints = NO;
         
-        UILabel* handleSubtitle = [UILabel new];
+        UILabel* handleSubtitle = [[UILabel alloc] initWithFrame:defaultFrame];
         handleSubtitle.text = NSLocalizedString(@"This overlay will change color as according to the current time mark.", @"Overlay View Subtitle");
         handleSubtitle.textColor = overlayTextColor;
         handleSubtitle.translatesAutoresizingMaskIntoConstraints = NO;
@@ -803,17 +804,18 @@
             handleSubtitle.lineBreakMode = NSLineBreakByWordWrapping;
         }
 
-        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(_overlayView,grabHandleImageView,handleTitle,handleSubtitle);
+        NSDictionary* viewBindings = NSDictionaryOfVariableBindings(overlayView,grabHandleImageView,handleTitle,handleSubtitle);
+
 
         
         [_overlayView addSubview:grabHandleImageView];
         [_overlayView addSubview:handleTitle];
         [_overlayView addSubview:handleSubtitle];
         
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleTitle]" options:0 metrics:layoutMetris views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleTitle]-(>=0)-|" options:0 metrics:layoutMetris views:viewBindings]];
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleSubtitle]-|" options:0 metrics:layoutMetris views:viewBindings]];
 
-        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[grabHandleImageView(overlayGrabHandleHeightMetric)]|" options:0 metrics:layoutMetris views:viewBindings]];
+        [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-(>=0)-[grabHandleImageView(overlayGrabHandleHeightMetric)]|" options:0 metrics:layoutMetris views:viewBindings]];
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[handleTitle]-0-[handleSubtitle]" options:0 metrics:layoutMetris views:viewBindings]];
 
         [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:handleTitle attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
@@ -822,9 +824,12 @@
         grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
          
         // [myView addSubview:_overlayView];
-        [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[_overlayView]|" options:0 metrics:nil views:viewBindings]];
+        [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[overlayView]|" options:0 metrics:nil views:viewBindings]];
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
+        [overlayView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+        [overlayView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
+        
         self.overlayViewGrabHandle = grabHandleImageView;
         self.overlayViewSubtitleLabel = handleSubtitle;
     }

@@ -40,25 +40,13 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 // The scene delegate is only used for iOS 12 and earlier.
 @property (nonatomic, strong, readonly) BSSpeechTimerMainScreenSceneDelegate* mainScreenSceneDelegate;
+
+@property (nonatomic, strong, readonly) NSMapTable<UIScreen*, id<BSBackwardCompatibleSceneDelegate>>* externalDisplaySceneDelegates;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS {
 }
 
-
--(void) setupUserInterface
-{    
-    [self setupScreenConnectionNotificationHandlers];
-    
-    [[UIScreen screens] enumerateObjectsUsingBlock:^(UIScreen* screen, NSUInteger idx, BOOL *stop) {
-        if (idx > 0) {
-            // skip the main screen at index 0
-            [self setupExternalWindowForScreen:screen];
-        }
-    }];
-
-    [self.window makeKeyAndVisible];
-}
 
 - (void)setupScreenConnectionNotificationHandlers
 {
@@ -68,7 +56,19 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
                    name:UIScreenDidConnectNotification object:nil];
     [center addObserver:self selector:@selector(handleScreenDisconnectNotification:)
                    name:UIScreenDidDisconnectNotification object:nil];
+
+    UIScreen* mainScreen = [UIScreen mainScreen];
+    
+    [[UIScreen screens] enumerateObjectsUsingBlock:^(UIScreen* screen, NSUInteger idx, BOOL *stop) {
+        if (screen == mainScreen) {
+            return;
+        }
+        NSNotification* connectNotification = [NSNotification notificationWithName:UIScreenDidConnectNotification object:screen];
+        [self handleScreenConnectNotification:connectNotification];
+    }];
+
 }
+
 
 
 -(BOOL) setupExternalWindowForScreen:(UIScreen*) newScreen
@@ -96,43 +96,47 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 #pragma mark Factories
 
--(UIWindow*) newWindowForScreen:(UIScreen*) screen
-{
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
-    UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
-    window.screen = screen;
-    window.backgroundColor = params[@"defaultBackgroundColor"];
-    window.opaque = YES;
-
-    // Override point for customization after application launch.
-    window.tintColor = params[@"tintColor"];
-    return window;
-}
+//-(UIWindow*) newWindowForScreen:(UIScreen*) screen
+//{
+//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+//
+//    UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
+//    window.screen = screen;
+//    window.backgroundColor = params[@"defaultBackgroundColor"];
+//    window.opaque = YES;
+//
+//    // Override point for customization after application launch.
+//    window.tintColor = params[@"tintColor"];
+//    return window;
+//}
 
 
 #pragma mark Notification Handlers
 
 - (void)handleScreenConnectNotification:(NSNotification*)aNotification
 {
-    UIScreen*    newScreen = [aNotification object];
-    [self setupExternalWindowForScreen:newScreen];
+    UIScreen* newScreen = [aNotification object];
+    if (![newScreen isKindOfClass:[UIScreen class]]) {
+        return;
+    }
+    id<BSBackwardCompatibleSceneDelegate> sceneDelegate = [self.externalDisplaySceneDelegates objectForKey:newScreen];
+    if (!sceneDelegate) {
+        sceneDelegate = [BSTimerDisplaySceneDelegate new];
+        [sceneDelegate setupWindowForScreen:newScreen];
+        [self.externalDisplaySceneDelegates setObject:sceneDelegate forKey:newScreen];
+    }
 }
 
 
 - (void)handleScreenDisconnectNotification:(NSNotification*)aNotification
 {
     UIScreen* disconnectedScreen = [aNotification object];
-    NSMutableArray* externalWindows = self.externalWindows;
-    NSMutableArray* removingWindows = [NSMutableArray arrayWithCapacity:externalWindows.count];
-    for (UIWindow* window in externalWindows) {
-        if (window.screen == disconnectedScreen) {
-            window.hidden = YES;
-            [removingWindows addObject:window];
-        }
+    if (![disconnectedScreen isKindOfClass:[UIScreen class]]) {
+        return;
     }
-    
-    [externalWindows removeObjectsInArray:removingWindows];
+    id<BSBackwardCompatibleSceneDelegate> sceneDelegate = [self.externalDisplaySceneDelegates objectForKey:disconnectedScreen];
+    [sceneDelegate cleanupWindow];
+    [self.externalDisplaySceneDelegates removeObjectForKey:disconnectedScreen];
 }
 
 
@@ -185,6 +189,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 @synthesize mainScreenSceneDelegate = _mainScreenSceneDelegate;
 
+
 -(BSSpeechTimerMainScreenSceneDelegate *)mainScreenSceneDelegate
 {
     if (!_mainScreenSceneDelegate) {
@@ -192,6 +197,18 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     }
     return _mainScreenSceneDelegate;
 }
+
+@synthesize externalDisplaySceneDelegates = _externalDisplaySceneDelegates;
+
+
+-(NSMapTable<UIScreen*, id<BSBackwardCompatibleSceneDelegate>>*) externalDisplaySceneDelegates
+{
+    if (!_externalDisplaySceneDelegates) {
+        _externalDisplaySceneDelegates = [NSMapTable strongToStrongObjectsMapTable];
+    }
+    return _externalDisplaySceneDelegates;
+}
+
 
 // MARK: - UIApplicationDelegate
 
@@ -261,27 +278,15 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
-    
-//    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
-//    [self setupUserInterface];
-//    if (poseForLaunchImage) {
-//        UIViewController* mainCtrl = self.window.rootViewController;
-//        if ([mainCtrl isKindOfClass:[UITabBarController class]]) {
-//            UITabBarController* tabCtrl = (id) mainCtrl;
-//            for(UITabBarItem* barItem in tabCtrl.tabBar.items) {
-//                barItem.title = @"";
-//            }
-//        }
-//    }
-    
+        
     if (@available(iOS 13.0, *)) {
         // iOS 13 would use UISceneSession – leave this empty
         DDLogDebug(@"Less than iOS 13 – would not setup main window.");
     } else {
-        [self.mainScreenSceneDelegate setupMainWindowForScreen:[UIScreen mainScreen]];
+        [self.mainScreenSceneDelegate setupWindowForScreen:[UIScreen mainScreen]];
+        [self setupScreenConnectionNotificationHandlers];
     }
     
-
 
     if (!poseForLaunchImage) {
         dispatch_async(dispatch_get_main_queue(), ^{

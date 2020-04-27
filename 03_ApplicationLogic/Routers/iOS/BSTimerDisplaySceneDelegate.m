@@ -8,6 +8,7 @@
 
 #import "BSTimerDisplaySceneDelegate.h"
 #import "BSTimerDisplayScreenWireframe.h"
+#import "BSUserInterfaceDefaults.h"
 
 @interface BSTimerDisplaySceneDelegate()
 @property (nonatomic, strong) UIWindow* window;
@@ -21,13 +22,21 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
 
 -(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    UIWindow* window = self.window;
+    window.backgroundColor = params[@"defaultBackgroundColor"];
+    window.opaque = YES;
+    window.tintColor = params[@"tintColor"];
+    
     BSTimerDisplayScreenWireframe* wireframe = [[BSTimerDisplayScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier];
+    window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
     self.wireframe = wireframe;
-    self.window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
+
 }
 
+// MARK: - BSBackwardCompatibleSceneDelegate
 
--(void) setupMainWindowForScreen:(UIScreen*) screen;
+-(void) setupWindowForScreen:(UIScreen*) screen;
 {
     CGRect screenBounds = [screen bounds];
     UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
@@ -37,6 +46,13 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
     [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
     [window makeKeyAndVisible];
 }
+
+-(void) cleanupWindow;
+{
+    self.wireframe = nil;
+    self.window = nil;
+}
+
 
 
 // MARK: - UISceneDelegate
@@ -57,8 +73,7 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
 - (void)sceneDidDisconnect:(UIScene *)scene API_AVAILABLE(ios(13.0));
 {
     if([scene isKindOfClass:[UIWindowScene class]]) {
-        self.window = nil;
-        self.wireframe = nil;
+        [self cleanupWindow];
     }
 }
 

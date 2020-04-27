@@ -8,17 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
-@class BSSpeechConfigLogic;
-@class BSSpeechTimerLogic;
-@class BSSpeechHistoryLogic;
 @class BSSpeechTimerDataController;
 
-@class BSSpeechTimerViewControllerIOS;
-
-@protocol BSSpeechTypeEntity;
-@protocol BSOratorIdentity;
-@protocol BSViewController;
-@protocol BSPresentationController;
 
 NS_ASSUME_NONNULL_BEGIN
 

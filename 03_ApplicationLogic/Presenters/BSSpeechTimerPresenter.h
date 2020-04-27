@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerPresenter : NSObject
 
--(instancetype) initWithLogic:(BSSpeechTimerLogic*) logic router:(id<BSSpeechTimerRouter>) router;
+-(instancetype) initWithLogic:(BSSpeechTimerLogic*) logic router:(id<BSSpeechTimerRouter> _Nullable) router;
 
 @property (nonatomic, weak) id<BSSpeechTimerPresenterOutput> output;
 
@@ -35,6 +35,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) greeenButtonPressedFrom:(id<BSPresentationController>) sourceController;
 -(void) redButtonPressedFrom:(id<BSPresentationController>) sourceController;
+
+-(void) didBecomeActive;
+
++(instancetype _Nullable) lastActivePresenter;
+
+//+(instancetype _Nullable) copyLastActivePresenter;
+
+// call this on the external display view controller
+-(instancetype) copyWithRouter:(id<BSSpeechTimerRouter> _Nullable) router;
 
 @end
 
@@ -51,6 +60,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) updateTimeMarkFrom:(BSSpeechTimeMark) lastTimeMark into:(BSSpeechTimeMark) currentTimeMark;
 
+
 @end
 
 
@@ -65,6 +75,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @end
+
+
+extern NSString* const BSSpeechTimerDidActivateNotification;
 
 NS_ASSUME_NONNULL_END
 

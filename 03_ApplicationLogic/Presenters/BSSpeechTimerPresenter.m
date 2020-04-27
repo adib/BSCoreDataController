@@ -23,6 +23,8 @@
 
 @end
 
+BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
+
 @implementation BSSpeechTimerPresenter
 
 -(instancetype)initWithLogic:(BSSpeechTimerLogic *)logic router:(id<BSSpeechTimerRouter>) router
@@ -43,6 +45,13 @@
     }
     return self;
 }
+
+-(instancetype) copyWithRouter:(id<BSSpeechTimerRouter> _Nullable) router;
+{
+    BSSpeechTimerPresenter* copy = [[[self class] alloc] initWithLogic:self.logic router:router];
+    return copy;
+}
+
 
 -(void)dealloc
 {
@@ -111,6 +120,16 @@
 }
 
 
+-(void) didBecomeActive;
+{
+    if (BSSpeechTimerPresenter_lastActive != self) {
+        BSSpeechTimerPresenter_lastActive = self;
+        // TODO: consume this event in the external display view controller and have that instance clone this one.
+        [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDidActivateNotification object:self];
+    }
+}
+
+
 #pragma mark Property Access
 
 @synthesize logic = _logic;
@@ -118,6 +137,11 @@
 @synthesize output = _output;
 
 @synthesize router = _router;
+
++(instancetype)lastActivePresenter
+{
+    return BSSpeechTimerPresenter_lastActive;
+}
 
 #pragma mark Notification Handlers
 
@@ -180,3 +204,7 @@
 
 
 @end
+
+
+NSString* const BSSpeechTimerDidActivateNotification = @"com.basilsalad.speechtimer.didActivate";
+

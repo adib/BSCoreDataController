@@ -256,6 +256,16 @@
     }
 }
 
+
+-(void) windowDidBecomeKey:(NSNotification*) notification
+{
+    UIWindow* keyWindow = notification.object;
+    if (keyWindow != self.view.window) {
+        return;
+    }
+    [self.presenter didBecomeActive];
+}
+
 #pragma mark Timer Handlers
 
 -(void) blinkFromTimer:(NSTimer*) timer
@@ -325,6 +335,7 @@
     [nc addObserver:self selector:@selector(uprightStatusChanged:) name:BSSpeechTimerMotionDeviceUprightStatusChanged object:nil];
     [nc addObserver:self selector:@selector(applicationWillChangeStatusBarFrame:) name:
      UIApplicationWillChangeStatusBarFrameNotification object:nil];
+    [nc addObserver:self selector:@selector(windowDidBecomeKey:) name:UIWindowDidBecomeKeyNotification object:nil];
     // During restoration, the managed object context is usually nil at this point, so we can't use the data objects
     //DDLogDebug(@"ManagedObjectContext: %@",self.speechTimerLogic.managedObjectContext);
     

@@ -47,7 +47,7 @@ typedef enum {
 
 
 
-@interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter>
+@interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter, BSSpeechTimerMainScreenRouter>
 
 @property(nonatomic,readonly) id<NSCoding> sessionIdentifier;
 @property(nonatomic,readonly) BSSpeechTimerDataController* dataController;
@@ -102,47 +102,6 @@ typedef enum {
     return ctrl;
 }
 
-
--(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits
-{
-    // TODO: handle `activity`.
-    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:traits];
-    switch (mode) {
-        case BSSpeechTimerMainScreenModePad:
-            return [self newSpeechTimerViewControllerForMode:mode];
-            break;
-        case BSSpeechTimerMainScreenModePhone: {
-            BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController = [self newSpeechHistoryListViewControllerForMode:mode];
-            UINavigationController* speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:speechHistoryListViewController];
-            speechHistoryNavigationController.tabBarItem.title = speechHistoryListViewController.title;
-
-            speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
-            
-            BSSpeechConfigViewControllerIOS* speechConfigViewController = [self newSpeechConfigViewControllerForMode:mode];
-            UINavigationController* speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:speechConfigViewController];
-            speechConfigNavigationController.tabBarItem.title = speechConfigNavigationController.title;
-            speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
-            
-            BSSettingsViewControllerIOS* settingsViewController = [self newSettingsViewControllerForMode:mode];
-            UINavigationController* settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:settingsViewController];
-            settingsNavigationController.title = settingsViewController.title;
-            settingsNavigationController.tabBarItem.title = settingsViewController.title;
-            settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
-            
-            BSSpeechTimerViewControllerIOS* speechTimerViewController = [self newSpeechTimerViewControllerForMode:mode];
-            UITabBarController* mainTabBar = [UITabBarController new];
-            mainTabBar.restorationIdentifier = BSMainTabBarController;
-            mainTabBar.viewControllers = @[
-                speechTimerViewController,
-                speechHistoryNavigationController,
-                speechConfigNavigationController,
-                settingsNavigationController
-            ];
-
-            return mainTabBar;
-        }   break;
-    }
-}
 
 
 -(BSSpeechTimerViewControllerIOS *) newSpeechTimerViewControllerForMode:(BSSpeechTimerMainScreenMode) mode
@@ -342,6 +301,49 @@ typedef enum {
     [sourceController presentController:navCtrl animated:YES completion:nil];
 }
 
+// MARK: BSSpeechTimerMainScreenRouter
+
+-(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits
+{
+    // TODO: handle `activity`.
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:traits];
+    switch (mode) {
+        case BSSpeechTimerMainScreenModePad:
+            return [self newSpeechTimerViewControllerForMode:mode];
+            break;
+        case BSSpeechTimerMainScreenModePhone: {
+            BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController = [self newSpeechHistoryListViewControllerForMode:mode];
+            UINavigationController* speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:speechHistoryListViewController];
+            speechHistoryNavigationController.tabBarItem.title = speechHistoryListViewController.title;
+
+            speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
+            
+            BSSpeechConfigViewControllerIOS* speechConfigViewController = [self newSpeechConfigViewControllerForMode:mode];
+            UINavigationController* speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:speechConfigViewController];
+            speechConfigNavigationController.tabBarItem.title = speechConfigNavigationController.title;
+            speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
+            
+            BSSettingsViewControllerIOS* settingsViewController = [self newSettingsViewControllerForMode:mode];
+            UINavigationController* settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:settingsViewController];
+            settingsNavigationController.title = settingsViewController.title;
+            settingsNavigationController.tabBarItem.title = settingsViewController.title;
+            settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
+            
+            BSSpeechTimerViewControllerIOS* speechTimerViewController = [self newSpeechTimerViewControllerForMode:mode];
+            UITabBarController* mainTabBar = [UITabBarController new];
+            mainTabBar.restorationIdentifier = BSMainTabBarController;
+            mainTabBar.viewControllers = @[
+                speechTimerViewController,
+                speechHistoryNavigationController,
+                speechConfigNavigationController,
+                settingsNavigationController
+            ];
+
+            return mainTabBar;
+        }   break;
+    }
+}
+
 
 // MARK: - Property Access
 
@@ -399,3 +401,4 @@ NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettin
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
+

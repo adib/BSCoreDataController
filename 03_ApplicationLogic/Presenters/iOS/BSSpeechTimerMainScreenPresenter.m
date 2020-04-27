@@ -12,13 +12,13 @@
 
 @interface BSSpeechTimerMainScreenPresenter ()
 
-@property (nonatomic, readonly, strong) BSSpeechTimerMainScreenWireframe* wireframe;
+@property (nonatomic, readonly, strong) id<BSSpeechTimerMainScreenRouter> wireframe;
 @end
 
 
 @implementation BSSpeechTimerMainScreenPresenter
 
--(instancetype) initWithWireframe:(BSSpeechTimerMainScreenWireframe*) wireframe;
+-(instancetype) initWithWireframe:(id<BSSpeechTimerMainScreenRouter>) wireframe;
 {
     if(self = [super init]) {
         _wireframe = wireframe;

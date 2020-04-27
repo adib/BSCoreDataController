@@ -29,8 +29,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
 
--(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits;
-
 @end
 
 extern NSString* const BSSpeechTimerViewControllerRestorationIdentifier;

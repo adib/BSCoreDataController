@@ -13,7 +13,7 @@
 @class BSSpeechHistoryLogic;
 @class BSSpeechConfigLogic;
 
-@class BSSpeechTimerMainScreenWireframe;
+@protocol BSSpeechTimerMainScreenRouter;
 
 
 
@@ -26,10 +26,11 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, weak) id<BSSpeechTimerMainScreenPresenterOutput> output;
 
 
--(instancetype) initWithWireframe:(BSSpeechTimerMainScreenWireframe*) wireframe;
+-(instancetype) initWithWireframe:(id<BSSpeechTimerMainScreenRouter>) wireframe;
 -(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 
 @property (nonatomic, strong, nullable) NSUserActivity* lastActivity;
+
 
 @end
 
@@ -37,6 +38,12 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol BSSpeechTimerMainScreenPresenterOutput
 
 -(void) configureContentViewController:(UIViewController*) contentViewController;
+
+@end
+
+@protocol BSSpeechTimerMainScreenRouter
+
+-(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits;
 
 @end
 

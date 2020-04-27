@@ -129,6 +129,14 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     }
 }
 
+-(void) refreshPresentation;
+{
+    [self updateTimeMark:nil];
+    [self updateButtonTexts:nil];
+    [self updateTimerDisplay:nil];
+    [self updateButtonTexts:nil];
+}
+
 
 #pragma mark Property Access
 

@@ -8,9 +8,15 @@
 
 #import <Foundation/Foundation.h>
 
+@class BSSpeechTimerDataController;
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BSTimerDisplayScreenWireframe : NSObject
+
+-(instancetype) initWithSessionIdentifier:(id<NSCoding>) sessionIdentifier;
+
+-(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
 
 @end
 

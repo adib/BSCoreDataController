@@ -33,7 +33,8 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 -(void) setupMainWindowForScreen:(UIScreen*) screen;
 {
-    UIWindow* window = [UIWindow new];
+    CGRect screenBounds = [screen bounds];
+    UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
     window.screen = screen;
     self.window = window;
     

@@ -7,14 +7,13 @@
 //
 #import "FoundationAdditions.h"
 
-#import "BSSpeechLog.h"
-
-#import "BSSpeechTimerLogic.h"
 #import "BSUserInterfaceDefaults.h"
 
 #import "BSTimeIntervalView.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerViewControllerIOS_Private.h"
+
+#import "BSSpeechTimerPresenter.h"
 
 @interface BSSpeechTimerViewController_Ext ()
 
@@ -48,6 +47,22 @@
     DDLogDebug(@"green label before: %@",self.timerIndicatorGreenLabel.text);
     //[super updateTimerLightsText:notification];
     DDLogDebug(@"green label after: %@",self.timerIndicatorGreenLabel.text);
+}
+
+
+-(void) speechTimerDidActivate:(NSNotification*) notification
+{
+    BSSpeechTimerPresenter* activatedPresenter = notification.object;
+    if (![activatedPresenter isKindOfClass:[BSSpeechTimerPresenter class]]) {
+        return;
+    }
+    if (activatedPresenter == self.presenter) {
+        return;
+    }
+    // we don't need a router for the presenter
+    BSSpeechTimerPresenter* newPresenter = [activatedPresenter copyWithRouter:nil];
+    self.presenter = newPresenter;
+    [newPresenter refreshPresentation];
 }
 
 #pragma mark Factories
@@ -142,6 +157,9 @@
 {
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
+    
+    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+    [nc addObserver:self selector:@selector(speechTimerDidActivate:) name:BSSpeechTimerDidActivateNotification object:nil];
 }
 
 - (void)didReceiveMemoryWarning

@@ -38,6 +38,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) didBecomeActive;
 
+-(void) refreshPresentation;
+
 +(instancetype _Nullable) lastActivePresenter;
 
 //+(instancetype _Nullable) copyLastActivePresenter;

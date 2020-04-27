@@ -7,9 +7,11 @@
 //
 
 #import "BSTimerDisplaySceneDelegate.h"
+#import "BSTimerDisplayScreenWireframe.h"
 
 @interface BSTimerDisplaySceneDelegate()
 @property (nonatomic, strong) UIWindow* window;
+@property (nonatomic, strong) BSTimerDisplayScreenWireframe* wireframe;
 @end
 
 BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
@@ -19,14 +21,23 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
 
 -(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
-    self.window.backgroundColor = [UIColor greenColor];
+    BSTimerDisplayScreenWireframe* wireframe = [[BSTimerDisplayScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier];
+    self.wireframe = wireframe;
+    self.window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
 }
 
 
-+(void)setDataController:(BSSpeechTimerDataController *)dataController
+-(void) setupMainWindowForScreen:(UIScreen*) screen;
 {
-    BSTimerDisplaySceneDelegate_dataController = dataController;
+    CGRect screenBounds = [screen bounds];
+    UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
+    window.screen = screen;
+    self.window = window;
+    
+    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
+    [window makeKeyAndVisible];
 }
+
 
 // MARK: - UISceneDelegate
 
@@ -36,7 +47,8 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
         UIWindowScene* windowScene = (UIWindowScene*) scene;
         UIWindow* window = [[UIWindow alloc] initWithWindowScene:windowScene];
         self.window = window;
-        // There is only one scene display per external display – even if the user switch between multiple scenes scenes
+        // There is only one scene display per external display – even if the user switch between multiple scenes scenes.
+        // Thus there's no need to cater one scene in the external display versus the one in the
         [self configureWindowWithSessionIdentifier:session.persistentIdentifier  restorationActivity:session.stateRestorationActivity];
         [window makeKeyAndVisible];
     }
@@ -46,7 +58,7 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
 {
     if([scene isKindOfClass:[UIWindowScene class]]) {
         self.window = nil;
-        //self.wireframe = nil;
+        self.wireframe = nil;
     }
 }
 

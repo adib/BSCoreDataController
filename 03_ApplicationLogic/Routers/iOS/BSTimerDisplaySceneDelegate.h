@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSTimerDisplaySceneDelegate : NSObject<UISceneDelegate>
 
-+(void) setDataController:(BSSpeechTimerDataController*) dataController;
+-(void) setupMainWindowForScreen:(UIScreen*) screen;
 
 @end
 

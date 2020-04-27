@@ -325,8 +325,6 @@
 		C0A8D7B124556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
 		C0A8D7B224556188000C1D94 /* RouterSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7AE24556188000C1D94 /* RouterSupport.m */; };
 		C0A8D7B524559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7B424559378000C1D94 /* BSTimerDisplaySceneDelegate.m */; };
-		C0A8D7B624559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7B424559378000C1D94 /* BSTimerDisplaySceneDelegate.m */; };
-		C0A8D7B724559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7B424559378000C1D94 /* BSTimerDisplaySceneDelegate.m */; };
 		C0A8D7B824559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A8D7B424559378000C1D94 /* BSTimerDisplaySceneDelegate.m */; };
 		C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
 		C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0AC6D771DDBD21E008EDF6E /* BSTimerControlTouchBarController.m */; };
@@ -2665,7 +2663,6 @@
 				C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */,
 				C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */,
 				C0A8D7A324552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
-				C0A8D7B624559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */,
 				C09D635F179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				403CA6D22450171C00B76E41 /* BSTemplateProcessorMG.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
@@ -2782,7 +2779,6 @@
 				C04FE9FC18B4E14C0024DB59 /* BSLabel.m in Sources */,
 				C0DA7D51188D34A200D6FE40 /* BSSpeechTimerDataController.m in Sources */,
 				C0A8D7A424552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
-				C0A8D7B724559378000C1D94 /* BSTimerDisplaySceneDelegate.m in Sources */,
 				C0DA7D52188D34A200D6FE40 /* BSSpeechTimerLogic.m in Sources */,
 				403CA6D42450171D00B76E41 /* BSTemplateProcessorMG.m in Sources */,
 				C0DA7D53188D34A200D6FE40 /* _BSSpeechTimerModel.m in Sources */,

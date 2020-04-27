@@ -1120,6 +1120,8 @@
 				C0FB68B2177ED31200E1A217 /* BSSpeechTimerViewController_Phone.m */,
 				C04E72661781A7D900381D0C /* BSSpeechTimerViewController_Pad.h */,
 				C04E72671781A7D900381D0C /* BSSpeechTimerViewController_Pad.m */,
+				C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */,
+				C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */,
 				408B42F0245179F60044BFAD /* BSSpeechTimerMainScreenViewController.h */,
 				408B42F1245179F60044BFAD /* BSSpeechTimerMainScreenViewController.m */,
 			);
@@ -1632,8 +1634,6 @@
 				C06C6969178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m */,
 				C0379B4B17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.h */,
 				C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */,
-				C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */,
-				C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */,
 				C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */,
 				C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */,
 				C075E41419ED5FB9006D7000 /* BSSpeechTypeSelectionViewControllerIOS_Phone.h */,

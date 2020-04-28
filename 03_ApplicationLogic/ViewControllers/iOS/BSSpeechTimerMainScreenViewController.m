@@ -21,7 +21,9 @@
 -(void) loadView
 {
     UIView* view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 320)];
-    view.translatesAutoresizingMaskIntoConstraints = NO;
+    // Don't change `translatesAutoresizingMaskIntoConstraints` on a root view.
+    // Otherwise full screen modal view controllers (`UIModalPresentationFullScreen`) would break
+    // auto-layout of their _presenting_ view controllers.
     self.view = view;
 }
 
@@ -49,30 +51,39 @@
     }
 }
 
+-(void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    [self.view setNeedsLayout];
+}
 #pragma mark BSSpeechTimerMainScreenPresenterOutput
 
 -(void) configureContentViewController:(UIViewController*) contentViewController
 {
     // TODO: animate if visible?
     UIViewController* oldContent = self.contentViewController;
+    if (oldContent == contentViewController) {
+        return;
+    }
     
-    UIView* childView = contentViewController.view;
     UIView* myView = self.view;
     CGRect myBounds = myView.bounds;
     
-    [childView setFrame:myBounds];
-    childView.translatesAutoresizingMaskIntoConstraints = NO;
-    
     [self addChildViewController:contentViewController];
+    UIView* childView = contentViewController.view;
+
+    childView.translatesAutoresizingMaskIntoConstraints = NO;
+
+    [childView setFrame:myBounds];
     [myView addSubview:childView];
 
     NSDictionary* layoutViews = NSDictionaryOfVariableBindings(childView, myView);
     NSArray* verticalConstraints = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|[childView]|" options:NSLayoutFormatDirectionLeadingToTrailing metrics:nil views:layoutViews];
     NSArray* horizontalConstraints = [NSLayoutConstraint constraintsWithVisualFormat:@"H:|[childView]|" options:NSLayoutFormatDirectionLeadingToTrailing metrics:nil views:layoutViews];
-    
+
     [myView addConstraints:verticalConstraints];
     [myView addConstraints:horizontalConstraints];
-    
+
     [contentViewController didMoveToParentViewController:self];
     self.contentViewController = contentViewController;
     

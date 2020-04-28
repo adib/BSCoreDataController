@@ -103,6 +103,7 @@
 -(void) showOverlayView
 {
     BSOverlayView* overlayView = self.overlayView;
+    self.overlayViewBottomConstraint.active = NO;
     UIView* myView = [self view];
     CGRect viewBounds = myView.bounds;
     CGRect overlayFrame = viewBounds;
@@ -144,6 +145,7 @@
     if (_overlayView) {
         // don't trigger auto-create when hiding
         self.overlayView.hidden = YES;
+        self.overlayViewBottomConstraint.active = YES;
     }
     [self.overlayViewGrabHandle.layer removeAnimationForKey:@"moveAnimation"];
 }
@@ -222,9 +224,11 @@
 -(UIButton*) newButton
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
+    //UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
+    UIButton* button = [UIButton buttonWithType:UIButtonTypeSystem];
     button.backgroundColor = params[@"defaultButtonBackgroundColor"];
     button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    button.translatesAutoresizingMaskIntoConstraints = NO;
     if(@available(iOS 13, *)) {
         button.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
         button.titleLabel.numberOfLines = 0;
@@ -368,13 +372,12 @@
 
 
 - (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    
+{    
     if (_overlayView && _overlayView.hidden) {
         [_overlayView removeFromSuperview];
         _overlayView = nil;
         self.overlayViewGrabbingTouch = nil;
+        self.overlayViewBottomConstraint = nil;
     }
     
 }
@@ -769,16 +772,17 @@
         
         _overlayView = overlayView;
         BSUserInterfaceDefaults* defaults = [BSUserInterfaceDefaults defaultInstance];
-        _overlayView.translatesAutoresizingMaskIntoConstraints = NO;
+        overlayView.translatesAutoresizingMaskIntoConstraints = NO;
         
         float timerFlagTextAlphaValue = [defaults[@"timerFlagTextAlphaValue"] floatValue];
-        _overlayView.backgroundColor = defaults[@"defaultBackgroundColor"];
-        _overlayView.hidden = YES;
+        overlayView.backgroundColor = defaults[@"defaultBackgroundColor"];
+        overlayView.hidden = YES;
         NSDictionary* layoutMetris = [defaults layoutMetrics];
         BSOverlayGrabHandleView* grabHandleImageView = [[BSOverlayGrabHandleView alloc] initWithFrame:defaultFrame];
         grabHandleImageView.opaque = NO;
         grabHandleImageView.translatesAutoresizingMaskIntoConstraints = NO;
-        
+        grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
+
         UIColor* overlayTextColor = [defaults[@"defaultTextColor"] colorWithAlphaComponent:timerFlagTextAlphaValue];
         
         UILabel* handleTitle = [[UILabel alloc] initWithFrame:defaultFrame];
@@ -806,27 +810,34 @@
 
         NSDictionary* viewBindings = NSDictionaryOfVariableBindings(overlayView,grabHandleImageView,handleTitle,handleSubtitle);
 
-
         
         [_overlayView addSubview:grabHandleImageView];
         [_overlayView addSubview:handleTitle];
         [_overlayView addSubview:handleSubtitle];
         
+        // Horizontal constraints
+        
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleTitle]-(>=0)-|" options:0 metrics:layoutMetris views:viewBindings]];
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|-[grabHandleImageView(overlayGrabHandleWidthMetric)]-[handleSubtitle]-|" options:0 metrics:layoutMetris views:viewBindings]];
 
+        // Vertical Constraints
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-(>=0)-[grabHandleImageView(overlayGrabHandleHeightMetric)]|" options:0 metrics:layoutMetris views:viewBindings]];
         [_overlayView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[handleTitle]-0-[handleSubtitle]" options:0 metrics:layoutMetris views:viewBindings]];
 
         [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:handleTitle attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
         [_overlayView addConstraint:[NSLayoutConstraint constraintWithItem:handleSubtitle attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:grabHandleImageView attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
-
-        grabHandleImageView.layer.contentsScale = [UIScreen mainScreen].scale;
+        
+        
          
         // [myView addSubview:_overlayView];
         [myView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[overlayView]|" options:0 metrics:nil views:viewBindings]];
         [myView addConstraint:[NSLayoutConstraint constraintWithItem:_overlayView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
+        // lock bottom
+        NSLayoutConstraint* overlayViewBottomConstraint = [NSLayoutConstraint constraintWithItem:overlayView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:myView attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+        self.overlayViewBottomConstraint = overlayViewBottomConstraint;
+        [myView addConstraint:overlayViewBottomConstraint];
+        
         [overlayView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
         [overlayView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
         
@@ -916,6 +927,7 @@
 
 -(void) toggleFlag:(id) sender
 {
+    
     UIView* overlayView = self.overlayView;
     if (overlayView.hidden) {
         [self showOverlayView];
@@ -978,8 +990,8 @@
     _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
 
     [_speechTypeSelectionButton setAttributedTitle:speechTypeString forState:UIControlStateNormal];
-    [_speechTypeSelectionButton setNeedsLayout];
-    [self.containerView setNeedsLayout];
+    //[_speechTypeSelectionButton setNeedsLayout];
+    //[self.containerView setNeedsLayout];
 }
 
 

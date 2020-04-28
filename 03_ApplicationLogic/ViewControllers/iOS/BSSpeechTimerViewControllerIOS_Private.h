@@ -26,6 +26,8 @@
 
 @property (nonatomic,strong) BSTimeIntervalView* timerProgressStopLabel;
 
+@property (nonatomic, strong) NSLayoutConstraint* overlayViewBottomConstraint;
+
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel;
 

@@ -99,6 +99,8 @@
 		C03BB240178D8D870032FD6B /* TextUtilities.m in Sources */ = {isa = PBXBuildFile; fileRef = C03BB23C178D8D870032FD6B /* TextUtilities.m */; };
 		C03E7D9717E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
+		C03EB0F824572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C03EB0F724572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m */; };
+		C03EB0F924572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = C03EB0F724572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m */; };
 		C042747C24546A7E00453DC8 /* BSSpeechTimerPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */; };
 		C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C045619717B2545700E39CBC /* QuartzCore.framework */; };
 		C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */ = {isa = PBXBuildFile; fileRef = C04BF6D517A40483000712F8 /* BSTimeIntervalView.m */; };
@@ -668,6 +670,8 @@
 		C03BB23D178D8D870032FD6B /* TextUtilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TextUtilities.h; sourceTree = "<group>"; };
 		C03E7D9517E573D400D55C8B /* BSTimeIntervalFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTimeIntervalFormatter.h; sourceTree = "<group>"; };
 		C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTimeIntervalFormatter.m; sourceTree = "<group>"; };
+		C03EB0F624572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSBackwardCompatibleSceneDelegate.h; sourceTree = "<group>"; };
+		C03EB0F724572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSBackwardCompatibleSceneDelegate.m; sourceTree = "<group>"; };
 		C042747A24546A7E00453DC8 /* BSSpeechTimerPresenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerPresenter.h; sourceTree = "<group>"; };
 		C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerPresenter.m; sourceTree = "<group>"; };
 		C045619717B2545700E39CBC /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
@@ -1096,6 +1100,8 @@
 				C0A8D7B424559378000C1D94 /* BSTimerDisplaySceneDelegate.m */,
 				C09550BB245660F300739A6E /* BSTimerDisplayScreenWireframe.h */,
 				C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */,
+				C03EB0F624572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.h */,
+				C03EB0F724572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -2524,6 +2530,7 @@
 				C0A8946E188D3B9A0082CE08 /* BSSpeechTimerViewController_Pad.m in Sources */,
 				C0A8D7A524552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C0A8946F188D3B9A0082CE08 /* BSSpeechConfigViewController_Pad.m in Sources */,
+				C03EB0F924572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m in Sources */,
 				C0A89470188D3B9A0082CE08 /* BSPickerViewCellIOS.m in Sources */,
 				C0A89471188D3B9A0082CE08 /* BSSpeechHistoryReport.m in Sources */,
 				C0A89472188D3B9A0082CE08 /* BSOverlayView.m in Sources */,
@@ -2619,6 +2626,7 @@
 				C0BF5A51178706B300E66199 /* BSSpeechConfigViewController_Pad.m in Sources */,
 				C0A8D7A224552DA1000C1D94 /* BSOratorIdentity.m in Sources */,
 				C01C1BCE1791368900B17495 /* BSPickerViewCellIOS.m in Sources */,
+				C03EB0F824572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m in Sources */,
 				C06BD6D017B9FDF3004CB1F8 /* BSSpeechHistoryReport.m in Sources */,
 				C0E8451A18792A350021E821 /* BSOverlayView.m in Sources */,
 				C0A8D79224551D50000C1D94 /* BSSpeechTypeEntity.m in Sources */,
@@ -3075,7 +3083,7 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
@@ -3131,7 +3139,7 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",

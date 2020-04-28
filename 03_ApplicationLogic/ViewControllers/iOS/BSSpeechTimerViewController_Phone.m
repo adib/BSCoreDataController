@@ -23,8 +23,6 @@
 @property (nonatomic,strong) NSArray* adViewLayoutConstraints;
 @property (nonatomic,weak) NSLayoutConstraint* adViewBottomConstraint;
 
-@property (nonatomic,strong) UIStackView* controlButtonContainerView;
-
 @end
 
 
@@ -35,15 +33,13 @@
 -(void) setupControlsForInterfaceIsLandscape:(BOOL) interfaceIsLandscape
 {
     if (interfaceIsLandscape) {
-//        self.startButton.alpha = 0;
-//        self.stopButton.alpha = 0;
-        self.controlButtonContainerView.alpha = 0;
+        self.startButton.alpha = 0;
+        self.stopButton.alpha = 0;
         self.speechTypeSelectionButton.alpha = 0;
         self.flagTriggerButton.alpha = 0;
     } else {
-//        self.startButton.alpha = 1;
-//        self.stopButton.alpha = 1;
-        self.controlButtonContainerView.alpha = 1;
+        self.startButton.alpha = 1;
+        self.stopButton.alpha = 1;
         self.speechTypeSelectionButton.alpha = 1;
         self.flagTriggerButton.alpha = 1;
     }
@@ -75,52 +71,39 @@
     [super loadView];
     
     UIView* view = self.containerView;
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    NSDictionary* layoutMetrics = [params layoutMetrics];
-
 
     BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
     BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
     BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
     UIProgressView* timerProgressView = self.timerProgressView;
-    BSTimeIntervalView* timerProgressStopLabel = self.timerProgressStopLabel;
+    UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
     UIButton* speechTypeSelectionButton = self.speechTypeSelectionButton;
     UIButton* startButton = self.startButton;
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
     
-//    [view addSubview:timerIndicatorGreenLabel];
-//    [view addSubview:timerIndicatorYellowLabel];
-//    [view addSubview:timerIndicatorRedLabel];
-    UIStackView* timeIndicatorContainerView = [[UIStackView alloc] initWithArrangedSubviews:@[timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel]];
-    timeIndicatorContainerView.axis = UILayoutConstraintAxisHorizontal;
-    timeIndicatorContainerView.distribution = UIStackViewDistributionFillEqually;
-    timeIndicatorContainerView.spacing = [layoutMetrics[@"timerIndicatorHorizontalGapMetric"] floatValue];
-    [view addSubview:timeIndicatorContainerView];
+    [view addSubview:timerIndicatorGreenLabel];
+    [view addSubview:timerIndicatorYellowLabel];
+    [view addSubview:timerIndicatorRedLabel];
 
-    UIStackView* controlButtonContainerView = [[UIStackView alloc] initWithArrangedSubviews:@[startButton, stopButton]];
-    controlButtonContainerView.axis = UILayoutConstraintAxisHorizontal;
-    controlButtonContainerView.distribution = UIStackViewDistributionFillEqually;
-    controlButtonContainerView.spacing = [layoutMetrics[@"defaultButtonHorizontalGapMetric"] floatValue];
-    self.controlButtonContainerView = controlButtonContainerView;
-    [view addSubview:controlButtonContainerView];
-    
     // The TV-Out view controller doesn't have these subviews.
     [view addSubview:timerProgressView];
     [view addSubview:timerProgressStopLabel];
     [view addSubview:speechTypeSelectionButton];
-//    [view addSubview:startButton];
-//    [view addSubview:stopButton];
+    [view addSubview:startButton];
+    [view addSubview:stopButton];
     [view addSubview:flagTriggerButton];
 
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+    NSDictionary* layoutMetrics = [params layoutMetrics];
 
     NSMutableArray* portraitSpecificLayoutConstraints = [NSMutableArray new];
     NSMutableArray* landscapeSpecificLayoutConstraints = [NSMutableArray new];
     self.portraitSpecificLayoutConstraints = portraitSpecificLayoutConstraints;
     self.landscapeSpecificLayoutConstraints = landscapeSpecificLayoutConstraints;
     
-    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,timeIndicatorContainerView,timerProgressView,timerProgressStopLabel,speechTypeSelectionButton,startButton,stopButton,controlButtonContainerView,flagTriggerButton);
+    NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,timerIndicatorGreenLabel,timerIndicatorYellowLabel,timerIndicatorRedLabel,timeIntervalView,timerProgressView,timerProgressStopLabel,speechTypeSelectionButton,startButton,stopButton,flagTriggerButton);
     [viewBindings enumerateKeysAndObjectsUsingBlock:^(id key, UIView* obj, BOOL *stop) {
         if (obj != view && [obj isKindOfClass:[UIView class]]) {
             obj.translatesAutoresizingMaskIntoConstraints = NO;
@@ -128,50 +111,39 @@
     }];
     
     [timeIntervalView setContentCompressionResistancePriority:UILayoutPriorityFittingSizeLevel forAxis:UILayoutConstraintAxisVertical];
-    
-    // square indicators
-    void (^addSquareConstraint)(UIView*) = ^(UIView* item) {
-        NSLayoutConstraint* constraint = [NSLayoutConstraint constraintWithItem:item attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:item attribute:NSLayoutAttributeWidth multiplier:1 constant:0];
-        constraint.priority = UILayoutPriorityDefaultHigh;
-        [view addConstraint:constraint];
-    };
-
     // horizontal constraints
-//    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorYellowLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerIndicatorGreenLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorYellowLabel]-timerIndicatorHorizontalGapMetric@timerIndicatorHorizontalGapPriority-[timerIndicatorRedLabel]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     // width of the indicator lights
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     
     
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIndicatorContainerView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIntervalView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timerProgressView]-[timerProgressStopLabel(>=timerProgressStopLabelMinWidthMetric@timerProgressStopLabelMinWidthPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[flagTriggerButton(timerFlagTriggerButtonWidthMetric@50)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-//    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[controlButtonContainerView]|" options:0 metrics:layoutMetrics views:viewBindings]];
-
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
+    [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"|[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     
     
     // vertical constraints
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressStopLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerProgressView attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
-//
-//
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
-//    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+
+
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorYellowLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorRedLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop multiplier:1 constant:0]];
 
 
     [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
     
     
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timeIndicatorContainerView]-0-[timeIntervalView]-[timerProgressView(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[controlButtonContainerView(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timerIndicatorGreenLabel]-0-[timeIntervalView]-[timerProgressStopLabel(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
-    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timeIndicatorContainerView(timerIndicatorLandscapeHeightMetric@timerIndicatorLandscapeHeightPriority)]-0-[timeIntervalView]-0-[timerProgressView(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(0)]-0-[controlButtonContainerView(0)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timerIndicatorGreenLabel(timerIndicatorLandscapeHeightMetric@timerIndicatorLandscapeHeightPriority)]-0-[timeIntervalView]-0-[timerProgressStopLabel(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(0)]-0-[startButton(0)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
@@ -187,7 +159,7 @@
         [stopButton setTitle:@"" forState:UIControlStateNormal];
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
-        //timerProgressStopLabel.text = @"    ";
+        timerProgressStopLabel.text = @"    ";
 //        timerIndicatorGreenLabel.text = @"";
 //        timerIndicatorYellowLabel.text = @"";
 //        timerIndicatorRedLabel.text = @"";

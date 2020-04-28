@@ -13,19 +13,6 @@
 
 @implementation UIViewController(BSPresentationController)
 
-- (void) presentController:(id<BSPresentationController>)viewControllerToPresent animated: (BOOL)flag completion:(void (^ _Nullable)(void))completion
-{
-    if ([viewControllerToPresent isKindOfClass:[UIViewController class]]) {
-        [self presentViewController:(UIViewController*)viewControllerToPresent animated:flag completion:completion];
-    }
-    // TODO: other contexts?
-}
-
-- (void)dismissControllerAnimated: (BOOL)flag completion: (void (^ __nullable)(void))completion;
-{
-    [self dismissViewControllerAnimated:flag completion:completion];
-}
-
 
 @end
 

@@ -17,10 +17,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSPresentationController<NSObject>
 
-- (void) presentController:(id<BSPresentationController>)viewControllerToPresent animated: (BOOL)flag completion:(void (^ _Nullable)(void))completion;
-
-- (void)dismissControllerAnimated: (BOOL)flag completion: (void (^ __nullable)(void))completion;
-
 #if TARGET_OS_IPHONE
 
 @property(nonatomic,readonly) UITraitCollection *traitCollection;

@@ -71,6 +71,9 @@ typedef enum {
     return self;
 }
 
+
+
+
 // MARK: - Calculations
 
 -(BSSpeechTimerMainScreenMode) modeForTraitCollection:(UITraitCollection*) traits
@@ -99,6 +102,7 @@ typedef enum {
     BSSpeechTimerMainScreenPresenter* presenter = [[BSSpeechTimerMainScreenPresenter alloc] initWithWireframe:self];
     presenter.lastActivity = restorationActivity;
     ctrl.presenter = presenter;
+    ctrl.definesPresentationContext = YES;
     return ctrl;
 }
 
@@ -178,6 +182,10 @@ typedef enum {
     }
     selectionCtrl.speechTimerLogic = timerLogic;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
+    // don't choose `UIModalPresentationFullScreen` (the default), otherwise the presenting view controller's views would get removed.
+    // In turn, that causes auto layout failures when the modal view controller gets dismissed.
+    //selectionCtrl.modalPresentationStyle = UIModalPresentationOverCurrentContext;
+
     return selectionCtrl;
 }
 
@@ -200,36 +208,57 @@ typedef enum {
     return ctrl;
 }
 
+-(UINavigationController*) newModalNavigationControllerForMode:(BSSpeechTimerMainScreenMode) mode rootViewController:(UIViewController*) rootViewController restorationIdentifier:(NSString*) restorationIdentifier doneHandler:(BSActionHandlerBlock) doneHandler;
+{
+    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootViewController];
+    navCtrl.restorationIdentifier = restorationIdentifier;
+
+    if (@available(iOS 13.0, *)) {
+        navCtrl.modalPresentationStyle = UIModalPresentationAutomatic;
+    } else {
+        // Fallback on earlier versions
+        navCtrl.modalPresentationStyle = UIModalPresentationOverCurrentContext;
+    }
+
+    rootViewController.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    return navCtrl;
+}
+
 // MARK: - Routing
 
 // MARK: BSSpeechTimerRouter
 
 
 -(void) showSelectSpeeechTypeFrom:(id<BSPresentationController>) sourceController selectionHandler:(void (^) (_Nullable id<BSSpeechTypeEntity> selectedSpeechType, _Nullable id<BSOratorIdentity> selectedOrator)) selectionHandler {
-    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
+    __weak UIViewController* weakSourceController = (UIViewController*) sourceController;
+    if (![weakSourceController isKindOfClass:[UIViewController class]]) {
+        return;
+    }
+
+    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:weakSourceController.traitCollection];
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
 
     BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
-    __weak id<BSPresentationController> weakSourceController = sourceController;
     BSActionHandlerBlock doneHandler = ^void(id sender) {
         BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
-        id<BSPresentationController> strongSourceController = weakSourceController;
+        UIViewController* strongSourceController = weakSourceController;
         if (!strongSourceController || !strongSelectionCtrl) {
             return;
         }
         id<BSSpeechTypeEntity> selectedSpeechType = strongSelectionCtrl.selectedSpeechTypeChanged ? strongSelectionCtrl.selectedSpeechType : nil;
         id<BSOratorIdentity> selectedOrator = strongSelectionCtrl.selectedOratorNameChanged ? [[BSSimpleOratorIdentity alloc] initWithOratorName:strongSelectionCtrl.selectedOratorName unifiedContactIdentifier:strongSelectionCtrl.selectedOratorUnifiedContactIdentifier] : nil;
-        [strongSourceController dismissControllerAnimated:YES completion:^{
+        [strongSourceController dismissViewControllerAnimated:YES completion:^{
             selectionHandler(selectedSpeechType, selectedOrator);
         }];
     };
 
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
-    navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
-    
-    [sourceController presentController:navCtrl animated:YES completion:nil];
+//    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:selectionCtrl];
+//    navCtrl.restorationIdentifier = BSSpeechTypeSelectionNavigationControllerRestorationID;
+//    navCtrl.modalPresentationStyle = UIModalPresentationOverCurrentContext;
+//    selectionCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+
+    UINavigationController* navCtrl = [self newModalNavigationControllerForMode:mode rootViewController:selectionCtrl restorationIdentifier:BSSpeechTypeSelectionNavigationControllerRestorationID doneHandler:doneHandler];
+    [weakSourceController presentViewController:navCtrl animated:YES completion:nil];
 }
 
 
@@ -238,21 +267,21 @@ typedef enum {
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSpeechHistoryListViewControllerIOS* historyCtrl = [self newSpeechHistoryListViewControllerForMode:mode];
     
-    __weak id<BSPresentationController> weakSourceController = sourceController;
+    __weak UIViewController* weakSourceController = (UIViewController*) sourceController;
+    if (![weakSourceController isKindOfClass:[UIViewController class]]) {
+        return;
+    }
     BSActionHandlerBlock doneHandler = ^void(id sender) {
-        id<BSPresentationController> strongSourceController = weakSourceController;
+        UIViewController* strongSourceController = weakSourceController;
         if (!strongSourceController) {
             return;
         }
-        [strongSourceController dismissControllerAnimated:YES completion:nil];
+        [strongSourceController dismissViewControllerAnimated:YES completion:nil];
     };
 
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:historyCtrl];
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    navCtrl.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
-    historyCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    UINavigationController* navCtrl = [self newModalNavigationControllerForMode:mode rootViewController:historyCtrl restorationIdentifier:BSSpeechHistoryNavigationControllerRestorationIdentifier doneHandler:doneHandler];
     
-    [sourceController presentController:navCtrl animated:YES completion:nil];
+    [weakSourceController presentViewController:navCtrl animated:YES completion:nil];
 }
 
 
@@ -261,21 +290,20 @@ typedef enum {
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSpeechConfigViewControllerIOS* configCtrl = [self newSpeechConfigViewControllerForMode:mode];
     
-    __weak id<BSPresentationController> weakSourceController = sourceController;
+    __weak UIViewController* weakSourceController = (UIViewController*) sourceController;
+    if (![weakSourceController isKindOfClass:[UIViewController class]]) {
+        return;
+    }
     BSActionHandlerBlock doneHandler = ^void(id sender) {
-        id<BSPresentationController> strongSourceController = weakSourceController;
+        UIViewController* strongSourceController = weakSourceController;
         if (!strongSourceController) {
             return;
         }
-        [strongSourceController dismissControllerAnimated:YES completion:nil];
+        [strongSourceController dismissViewControllerAnimated:YES completion:nil];
     };
     
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:configCtrl];
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    navCtrl.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
-    configCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
-    
-    [sourceController presentController:navCtrl animated:YES completion:nil];
+    UINavigationController* navCtrl = [self newModalNavigationControllerForMode:mode rootViewController:configCtrl restorationIdentifier:BSSpeechConfigNavigationControllerRestorationIdentifier doneHandler:doneHandler];
+    [weakSourceController presentViewController:navCtrl animated:YES completion:nil];
 }
 
 
@@ -284,21 +312,21 @@ typedef enum {
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSettingsViewControllerIOS* settingsCtrl = [self newSettingsViewControllerForMode:mode];
     
-    __weak id<BSPresentationController> weakSourceController = sourceController;
+    __weak UIViewController* weakSourceController = (UIViewController*) sourceController;
+    if (![weakSourceController isKindOfClass:[UIViewController class]]) {
+        return;
+    }
     BSActionHandlerBlock doneHandler = ^void(id sender) {
-        id<BSPresentationController> strongSourceController = weakSourceController;
+        UIViewController* strongSourceController = weakSourceController;
         if (!strongSourceController) {
             return;
         }
-        [strongSourceController dismissControllerAnimated:YES completion:nil];
+        [strongSourceController dismissViewControllerAnimated:YES completion:nil];
     };
-    
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:settingsCtrl];
-    navCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
-    navCtrl.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
-    settingsCtrl.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
-    
-    [sourceController presentController:navCtrl animated:YES completion:nil];
+        
+    UINavigationController* navCtrl = [self newModalNavigationControllerForMode:mode rootViewController:settingsCtrl restorationIdentifier:BSSettingsNavigationControllerRestorationIdentifier doneHandler:doneHandler];
+
+    [weakSourceController presentViewController:navCtrl animated:YES completion:nil];
 }
 
 // MARK: BSSpeechTimerMainScreenRouter

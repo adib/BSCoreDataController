@@ -146,7 +146,8 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 -(CGSize)intrinsicContentSize
 {
     [self calculateMetrics];
-    return _intrinsicSize;
+    CGSize size = CGSizeMake(MAX(_intrinsicSize.width, 8), MAX(_intrinsicSize.height, 8));
+    return size;
 }
 
 - (void)dealloc
@@ -157,7 +158,7 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 {
     CGRect myBounds = self.bounds;
         // measure attributes if needed
-    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds) || _intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
         NSString* timeComponentSeparator = nil;
         NSString* standardShortTimeString = nil;
         NSString* standardLongTimeString = nil;

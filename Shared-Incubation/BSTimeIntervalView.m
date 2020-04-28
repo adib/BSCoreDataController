@@ -143,11 +143,10 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
     return NO;
 }
 
+
 -(CGSize)intrinsicContentSize
 {
-    [self calculateMetrics];
-    CGSize size = CGSizeMake(MAX(_intrinsicSize.width, 8), MAX(_intrinsicSize.height, 8));
-    return size;
+    return CGSizeMake(30, 20);
 }
 
 - (void)dealloc

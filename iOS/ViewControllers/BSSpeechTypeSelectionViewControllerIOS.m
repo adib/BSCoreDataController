@@ -209,6 +209,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     
     // vertical
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameTextField(>=oratorNameTextFieldMinHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    self.edgesForExtendedLayout = UIRectEdgeNone;
 }
 
 - (void)viewDidLoad

@@ -84,13 +84,7 @@ typedef enum {
 
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:presentedCtrl];
     navCtrl.restorationIdentifier = modalRestorationIdentifier;
-
-    if (@available(iOS 13.0, *)) {
-        navCtrl.modalPresentationStyle = UIModalPresentationAutomatic;
-    } else {
-        // Fallback on earlier versions
-        navCtrl.modalPresentationStyle = UIModalPresentationOverCurrentContext;
-    }
+    navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
 
     UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
     presentedCtrl.navigationItem.rightBarButtonItem = dismissButton;
@@ -168,6 +162,7 @@ typedef enum {
     ctrl.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
     ctrl.speechHistoryLogic = self.speechHistoryLogic;
     //_speechHistoryListViewController.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
+    ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
 
@@ -189,6 +184,7 @@ typedef enum {
     ctrl.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
     ctrl.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
     ctrl.speechConfigLogic = self.speechConfigLogic;
+    ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
 
@@ -206,6 +202,7 @@ typedef enum {
     }
     selectionCtrl.speechTimerLogic = timerLogic;
     selectionCtrl.title = NSLocalizedString(@"Select Speech Type", @"Control Title");
+    selectionCtrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return selectionCtrl;
 }
 
@@ -225,25 +222,10 @@ typedef enum {
     }
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
     ctrl.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
+    ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
 
--(UINavigationController*) newModalNavigationControllerForMode:(BSSpeechTimerMainScreenMode) mode rootViewController:(UIViewController*) rootViewController restorationIdentifier:(NSString*) restorationIdentifier doneHandler:(BSActionHandlerBlock) doneHandler;
-{
-    UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:rootViewController];
-    navCtrl.restorationIdentifier = restorationIdentifier;
-
-    if (@available(iOS 13.0, *)) {
-        navCtrl.modalPresentationStyle = UIModalPresentationAutomatic;
-    } else {
-        // Fallback on earlier versions
-        // TODO: use `mode` paraneter
-        navCtrl.modalPresentationStyle = UIModalPresentationOverCurrentContext;
-    }
-
-    rootViewController.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
-    return navCtrl;
-}
 
 // MARK: - Routing
 

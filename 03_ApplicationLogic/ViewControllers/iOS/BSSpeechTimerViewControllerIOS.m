@@ -336,7 +336,7 @@
 
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view);
     [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[view]|" options:0 metrics:nil views:viewBindings]];
-    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[view]|" options:0 metrics:nil views:viewBindings]];
+    [rootView addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[view]|" options:0 metrics:nil views:viewBindings]];
     [rootView addConstraint:topLayoutConstraint];
     
     view.backgroundColor = params[@"defaultBackgroundColor"];

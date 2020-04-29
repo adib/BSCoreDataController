@@ -54,7 +54,7 @@
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
-    [self.view setNeedsLayout];
+//    [self.view setNeedsLayout];
 }
 #pragma mark BSSpeechTimerMainScreenPresenterOutput
 

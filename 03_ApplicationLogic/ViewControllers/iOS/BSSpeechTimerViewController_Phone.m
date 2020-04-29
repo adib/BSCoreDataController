@@ -77,7 +77,7 @@
     BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
     BSTimeIntervalView* timeIntervalView = self.timeIntervalView;
     UIProgressView* timerProgressView = self.timerProgressView;
-    UILabel* timerProgressStopLabel = self.timerProgressStopLabel;
+    BSTimeIntervalView* timerProgressStopLabel = self.timerProgressStopLabel;
     UIButton* speechTypeSelectionButton = self.speechTypeSelectionButton;
     UIButton* startButton = self.startButton;
     UIButton* stopButton = self.stopButton;
@@ -159,7 +159,7 @@
         [stopButton setTitle:@"" forState:UIControlStateNormal];
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
         [speechTypeSelectionButton setTitle:@"" forState:UIControlStateNormal];
-        timerProgressStopLabel.text = @"    ";
+        //timerProgressStopLabel.text = @"    ";
 //        timerIndicatorGreenLabel.text = @"";
 //        timerIndicatorYellowLabel.text = @"";
 //        timerIndicatorRedLabel.text = @"";

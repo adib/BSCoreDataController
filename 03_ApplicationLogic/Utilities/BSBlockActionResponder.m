@@ -39,6 +39,11 @@ const char* const BSBlockActionResponderAssociationTag = "BSBlockActionResponder
     self.handlerBlock(sender);
 }
 
+-(void)dealloc
+{
+    DDLogDebug(@"Action deallocated");
+}
+
 @end
 
 

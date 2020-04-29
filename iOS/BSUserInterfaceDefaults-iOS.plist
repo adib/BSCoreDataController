@@ -89,6 +89,8 @@
 	<key>oratorNameTextFieldMinHeightMetric</key>
 	<integer>36</integer>
 	<key>timerProgressStopLabelMinWidthMetric</key>
-	<integer>30</integer>
+	<integer>28</integer>
+	<key>timerProgressStopLabelMinWidthPriority</key>
+	<integer>650</integer>
 </dict>
 </plist>

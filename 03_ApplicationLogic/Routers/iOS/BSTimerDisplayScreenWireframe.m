@@ -13,7 +13,6 @@
 
 @interface BSTimerDisplayScreenWireframe()
 
-@property(nonatomic,readonly) id<NSCoding> sessionIdentifier;
 
 @end
 
@@ -21,7 +20,7 @@
 
 @implementation BSTimerDisplayScreenWireframe
 
--(instancetype) initWithSessionIdentifier:(id<NSCoding>)sessionIdentifier
+-(instancetype) initWithSessionIdentifier:(NSString*)sessionIdentifier
 {
     if(self = [super init]) {
         _sessionIdentifier = sessionIdentifier;

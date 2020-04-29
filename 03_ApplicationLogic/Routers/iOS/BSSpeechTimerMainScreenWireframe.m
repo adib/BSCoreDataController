@@ -49,7 +49,6 @@ typedef enum {
 
 @interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter, BSSpeechTimerMainScreenRouter>
 
-@property(nonatomic,readonly) id<NSCoding> sessionIdentifier;
 @property(nonatomic,readonly) BSSpeechTimerDataController* dataController;
 
 @property(nonatomic,readonly) BSSpeechTimerLogic* speechTimerLogic;
@@ -62,7 +61,7 @@ typedef enum {
 
 @implementation BSSpeechTimerMainScreenWireframe
 
--(instancetype)initWithSessionIdentifier:(id<NSCoding>)sessionIdentifier dataController:(BSSpeechTimerDataController *)ctrl
+-(instancetype)initWithSessionIdentifier:(NSString*)sessionIdentifier dataController:(BSSpeechTimerDataController *)ctrl
 {
     if(self = [super init]) {
         _sessionIdentifier = sessionIdentifier;

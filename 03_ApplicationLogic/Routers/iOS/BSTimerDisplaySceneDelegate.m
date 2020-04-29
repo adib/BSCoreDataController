@@ -20,7 +20,7 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
 
 @implementation BSTimerDisplaySceneDelegate
 
--(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
+-(void) configureWindowWithSessionIdentifier:(NSString*) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     UIWindow* window = self.window;
@@ -28,7 +28,10 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
     window.opaque = YES;
     window.tintColor = params[@"tintColor"];
     
-    BSTimerDisplayScreenWireframe* wireframe = [[BSTimerDisplayScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier];
+    BSTimerDisplayScreenWireframe* wireframe = self.wireframe;
+    if (!wireframe || ![sessionIdentifier isEqual:wireframe.sessionIdentifier]) {
+        wireframe = [[BSTimerDisplayScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier];
+    }
     window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
     self.wireframe = wireframe;
 
@@ -43,13 +46,12 @@ BSSpeechTimerDataController* BSTimerDisplaySceneDelegate_dataController = nil;
     window.screen = screen;
     self.window = window;
     
-    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
+    [self configureWindowWithSessionIdentifier:[[NSUUID UUID] UUIDString] restorationActivity:nil];
     [window makeKeyAndVisible];
 }
 
 -(void) cleanupWindow;
 {
-    self.wireframe = nil;
     self.window = nil;
 }
 

@@ -16,9 +16,11 @@ NS_ASSUME_NONNULL_BEGIN
 @interface BSSpeechTimerMainScreenWireframe : NSObject
 
 
--(instancetype) initWithSessionIdentifier:(id<NSCoding>) sessionIdentifier dataController:(BSSpeechTimerDataController*) ctrl;
+-(instancetype) initWithSessionIdentifier:(NSString*) sessionIdentifier dataController:(BSSpeechTimerDataController*) ctrl;
 
 -(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
+
+@property(nonatomic,readonly) NSString* sessionIdentifier;
 
 @end
 

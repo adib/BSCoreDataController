@@ -24,7 +24,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 @implementation BSSpeechTimerMainScreenSceneDelegate
 
--(void) configureWindowWithSessionIdentifier:(id<NSCoding>) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
+-(void) configureWindowWithSessionIdentifier:(NSString*) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     UIWindow* window = self.window;
@@ -33,7 +33,10 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     window.tintColor = params[@"tintColor"];
     
     BSSpeechTimerDataController* dataController = [[self class] dataController];
-    BSSpeechTimerMainScreenWireframe* wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier dataController:dataController];
+    BSSpeechTimerMainScreenWireframe* wireframe = self.wireframe;
+    if (!wireframe || ![sessionIdentifier isEqual:wireframe.sessionIdentifier]) {
+        wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier dataController:dataController];
+    }
     window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
     self.wireframe = wireframe;
 }
@@ -71,7 +74,8 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     window.screen = screen;
     self.window = window;
     
-    [self configureWindowWithSessionIdentifier:[NSUUID UUID] restorationActivity:nil];
+    NSString* sessionIdentifier = [[NSUUID UUID] UUIDString];
+    [self configureWindowWithSessionIdentifier:sessionIdentifier restorationActivity:nil];
     [window makeKeyAndVisible];
 }
 
@@ -79,7 +83,6 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 -(void) cleanupWindow
 {
     self.window = nil;
-    self.wireframe = nil;
 }
 
 // MARK: - UISceneDelegate
@@ -90,7 +93,9 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
         UIWindowScene* windowScene = (UIWindowScene*) scene;
         UIWindow* window = [[UIWindow alloc] initWithWindowScene:windowScene];
         self.window = window;
-        [self configureWindowWithSessionIdentifier:session.persistentIdentifier  restorationActivity:session.stateRestorationActivity];
+        NSString* sessionIdentifier = session.persistentIdentifier;
+        DDLogDebug(@"Window Scene did connect with ID: %@ - delegate %@", sessionIdentifier, self);
+        [self configureWindowWithSessionIdentifier:sessionIdentifier  restorationActivity:session.stateRestorationActivity];
         [window makeKeyAndVisible];
     }
 }
@@ -98,6 +103,8 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 - (void)sceneDidDisconnect:(UIScene *)scene API_AVAILABLE(ios(13.0));
 {
     if([scene isKindOfClass:[UIWindowScene class]]) {
+        DDLogDebug(@"Window Scene did dis-connect delegate %@", self);
+
         [self cleanupWindow];
     }
 }

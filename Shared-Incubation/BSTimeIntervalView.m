@@ -214,13 +214,6 @@ typedef NSFont XXFont;
         const NSTimeInterval oneHour = 60*60;
         const NSTimeInterval displayedTime = self.displayedTime;
 
-        if (!self.displayFont) {
-#if TARGET_OS_IPHONE
-            self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
-#else
-            self.displayFont = [NSFont systemFontOfSize:myBounds.size.height];
-#endif
-        }
 #if TARGET_OS_IPHONE
         UIFont* baseFont = self.displayFont;
 #else
@@ -354,6 +347,8 @@ typedef NSFont XXFont;
 }
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
 
+@synthesize displayFont = _displayFont;
+
 -(void)setDisplayFont:(XXFont *)displayFont
 {
     if (_displayFont != displayFont) {
@@ -361,5 +356,17 @@ typedef NSFont XXFont;
         _intrinsicSize = CGSizeZero;
         [self invalidateIntrinsicContentSize];
     }
+}
+
+-(XXFont *)displayFont
+{
+    if (!_displayFont) {
+        #if TARGET_OS_IPHONE
+        _displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+        #else
+        _displayFont = [NSFont systemFontOfSize:[NSFont systemFontSize]];
+        #endif
+    }
+    return _displayFont;
 }
 @end

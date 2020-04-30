@@ -40,10 +40,22 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
         standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
         standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
     });
-    *outTimeComponentSeparator = timeComponentSeparator;
-    *outStandardShortTimeString = standardShortTimeString;
-    *outStandardLongTimeString = standardLongTimeString;
+    if(outTimeComponentSeparator) {
+        *outTimeComponentSeparator = timeComponentSeparator;
+    }
+    if(outStandardShortTimeString) {
+        *outStandardShortTimeString = standardShortTimeString;
+    }
+    if (outStandardLongTimeString) {
+        *outStandardLongTimeString = standardLongTimeString;
+    }
 }
+
+#if TARGET_OS_IPHONE
+typedef UIFont XXFont;
+#else
+typedef NSFont XXFont;
+#endif
 
 @implementation BSTimeIntervalView
 {
@@ -137,6 +149,9 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 }
 
 
+-(void) newStringDrawingOptions {
+    
+}
 
 -(BOOL)isOpaque
 {
@@ -146,7 +161,40 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 
 -(CGSize)intrinsicContentSize
 {
-    return CGSizeMake(30, 20);
+    if (_intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
+        XXFont* baseFont = self.displayFont;
+        
+        if (!baseFont) {
+            #if TARGET_OS_IPHONE
+            baseFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+            #else
+            baseFont = [NSFont systemFontOfSize:[NSFont systemFontSize]];
+            
+            #endif
+        }
+        #if TARGET_OS_IPHONE
+        CGFloat fontSize = [[UIFont preferredFontForTextStyle:UIFontTextStyleBody] pointSize];
+        #else
+        CGFloat fontSize = [NSFont systemFontSize];
+        #endif
+
+        NSString* standardLongTimeString = nil;
+        BSTimeIntervalView_CalculateStandardStrings(nil, nil, &standardLongTimeString);
+
+        
+        NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
+        CGSize standardSize;
+#if TARGET_OS_IPHONE
+        measuredAttributes[NSFontAttributeName] = [baseFont fontWithSize:fontSize];
+#else
+        measuredAttributes[NSFontAttributeName] = [NSFont fontWithDescriptor:[baseFont fontDescriptor] size:fontSize];
+#endif
+        standardSize = [standardLongTimeString sizeWithAttributes:measuredAttributes];
+        standardSize.width = ceilf(standardSize.width/2) * 2;
+        standardSize.height = ceilf(standardSize.height/2) * 2;
+        _intrinsicSize = CGSizeMake(MAX(standardSize.width, 4), MAX(standardSize.height, 4));
+    }
+    return _intrinsicSize;
 }
 
 - (void)dealloc
@@ -157,7 +205,7 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 {
     CGRect myBounds = self.bounds;
         // measure attributes if needed
-    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds) || _intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
+    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
         NSString* timeComponentSeparator = nil;
         NSString* standardShortTimeString = nil;
         NSString* standardLongTimeString = nil;
@@ -201,7 +249,6 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
             fontSize--;
         } while(fontSize > 0 && (standardSize.width >= maxSize.width || standardSize.height >= maxSize.height));
         _measuredAttributes = measuredAttributes;
-        _intrinsicSize = standardSize;
         
 #if TARGET_OS_IPHONE
         UIColor* textColor = self.textColor;
@@ -307,4 +354,12 @@ void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSepa
 }
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
 
+-(void)setDisplayFont:(XXFont *)displayFont
+{
+    if (_displayFont != displayFont) {
+        _displayFont = displayFont;
+        _intrinsicSize = CGSizeZero;
+        [self invalidateIntrinsicContentSize];
+    }
+}
 @end

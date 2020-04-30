@@ -163,15 +163,6 @@ typedef NSFont XXFont;
 {
     if (_intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
         XXFont* baseFont = self.displayFont;
-        
-        if (!baseFont) {
-            #if TARGET_OS_IPHONE
-            baseFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
-            #else
-            baseFont = [NSFont systemFontOfSize:[NSFont systemFontSize]];
-            
-            #endif
-        }
         #if TARGET_OS_IPHONE
         CGFloat fontSize = [[UIFont preferredFontForTextStyle:UIFontTextStyleBody] pointSize];
         #else
@@ -361,11 +352,17 @@ typedef NSFont XXFont;
 -(XXFont *)displayFont
 {
     if (!_displayFont) {
-        #if TARGET_OS_IPHONE
-        _displayFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
-        #else
-        _displayFont = [NSFont systemFontOfSize:[NSFont systemFontSize]];
-        #endif
+#if TARGET_OS_IPHONE
+        CGFloat fontSize = [[UIFont preferredFontForTextStyle:UIFontTextStyleBody] pointSize];
+        _displayFont = [UIFont monospacedDigitSystemFontOfSize:fontSize weight:UIFontWeightMedium];
+#else
+        CGFloat fontSize = [NSFont systemFontSize];
+        if(@available(macOS 10.11, *)) {
+            _displayFont = [NSFont monospacedDigitSystemFontOfSize:fontSize weight:NSFontWeightMedium];
+        } else {
+            _displayFont = [NSFont systemFontOfSize:fontSize];
+        }
+#endif
     }
     return _displayFont;
 }

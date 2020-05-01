@@ -15,9 +15,10 @@
 
 // ---
 @class BSSpeechTimerLogic;
-@class BSSpeechTimerMemento;
+@class BSSpeechTimer;
 @class BSSpeechType;
 @class BSSpeechLog;
+@class BSSpeechTimerMemento;
 // ---
 
 NS_ASSUME_NONNULL_BEGIN
@@ -53,6 +54,9 @@ NS_ASSUME_NONNULL_BEGIN
 #else
 @property (nonatomic,weak,readwrite) NSWindow* speechTimerControlWindow;
 #endif // TARGET_OS_IPHONE
+
+@property (nonatomic,strong) BSSpeechTimerMemento* memento;
+
 
 
 -(void) wakeUp;

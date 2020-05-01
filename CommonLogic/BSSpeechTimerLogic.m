@@ -43,7 +43,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic) BOOL timeNotificationsScheduled;
 @property (nonatomic,strong,readonly) CNContactStore* contactStore;
 
-@property (nonatomic,strong) BSSpeechTimerMemento* memento;
 
 @property (nonatomic,readonly) SystemSoundID markGreenSound;
 @property (nonatomic,readonly) SystemSoundID markYellowSound;

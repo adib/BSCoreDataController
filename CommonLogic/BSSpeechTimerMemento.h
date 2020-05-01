@@ -20,7 +20,7 @@
 @end
 // ---
 
-@interface BSSpeechTimerMemento : NSObject<NSCoding>
+@interface BSSpeechTimerMemento : NSObject<NSSecureCoding>
 
 @property (nonatomic) BSSpeechTimeMark lastTimeMark;
 @property (nonatomic) BOOL timerStarted;
@@ -35,7 +35,7 @@
 
 @property (nonatomic,weak) id<BSSpeechTimerMementoDelegate> delegate;
 
-@property (nonatomic,copy) NSSet* lastOratorEmailAddresses;
+@property (nonatomic,copy) NSSet<NSString*>* lastOratorEmailAddresses;
 @property (nonatomic,copy) NSString* lastOratorName;
 
 @end

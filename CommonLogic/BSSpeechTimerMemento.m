@@ -24,16 +24,16 @@
 - (id)initWithCoder:(NSCoder *)decoder
 {
     if (self = [super init]) {
-        _speechLogObjectURI = [decoder decodeObjectForKey:@"speechLogObjectURI"];
-        _speechTypeObjectURI = [decoder decodeObjectForKey:@"speechTypeObjectURI"];
+        _speechLogObjectURI = [decoder decodeObjectOfClass:[NSURL class] forKey:@"speechLogObjectURI"];
+        _speechTypeObjectURI = [decoder decodeObjectOfClass:[NSURL class]  forKey:@"speechTypeObjectURI"];
 		self.timerStarted = [decoder decodeBoolForKey:@"timerStarted"];
 		self.lastTimeMark = [decoder decodeIntForKey:@"lastTimeMark"];
         
         _greenButtonState = [decoder decodeIntForKey:@"greenButtonState"];
         _redButtonState = [decoder decodeIntForKey:@"redButtonState"];
         
-        self.lastOratorName = [decoder decodeObjectForKey:@"lastOratorName"];
-        self.lastOratorEmailAddresses = [decoder decodeObjectForKey:@"lastOratorEmailAddresses"];
+        self.lastOratorName = [decoder  decodeObjectOfClass:[NSURL class] forKey:@"lastOratorName"];
+        self.lastOratorEmailAddresses = [decoder decodeObjectOfClasses:[NSSet setWithObjects:[NSSet class],[NSString class], nil] forKey:@"lastOratorEmailAddresses"];
 
     }
     return self;
@@ -116,6 +116,11 @@
         _speechType = (BSSpeechType*) [self.delegate.managedObjectContext managedObjectForURIRepresentation:_speechTypeObjectURI error:nil];
     }
     return _speechType;
+}
+
++(BOOL)supportsSecureCoding
+{
+    return YES;
 }
 
 

@@ -124,7 +124,6 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
 {
     if (BSSpeechTimerPresenter_lastActive != self) {
         BSSpeechTimerPresenter_lastActive = self;
-        // TODO: consume this event in the external display view controller and have that instance clone this one.
         [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDidActivateNotification object:self];
     }
 }
@@ -134,7 +133,7 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     [self updateTimeMark:nil];
     [self updateButtonTexts:nil];
     [self updateTimerDisplay:nil];
-    [self updateButtonTexts:nil];
+    [self updateTimerLightsText:nil];
 }
 
 

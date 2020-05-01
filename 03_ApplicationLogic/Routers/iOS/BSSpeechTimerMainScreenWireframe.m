@@ -56,6 +56,8 @@ typedef enum {
 @property(nonatomic,readonly) BSSpeechHistoryLogic* speechHistoryLogic;
 
 @property(nonatomic,readonly) BSSpeechConfigLogic* speechConfigLogic;
+
+@property (nonatomic, readonly) NSMapTable<id,BSActionHandlerBlock>* doneHandlers;
 @end
 
 
@@ -78,6 +80,10 @@ typedef enum {
             if (dismissHandler) {
                 dismissHandler();
             }
+            NSUserActivity* activity = sourceViewController.userActivity;
+            if (activity) {
+                self.currentUserActivity = activity;
+            }
         }];
     };
 
@@ -85,10 +91,16 @@ typedef enum {
     navCtrl.restorationIdentifier = modalRestorationIdentifier;
     navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
 
-    UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone handler:doneHandler];
+    UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(handleDone:)];
+    [self.doneHandlers setObject:doneHandler forKey:dismissButton];
     presentedCtrl.navigationItem.rightBarButtonItem = dismissButton;
     
-    [sourceViewController presentViewController:navCtrl animated:YES completion:nil];
+    [sourceViewController presentViewController:navCtrl animated:YES completion:^{
+        NSUserActivity* activity = presentedCtrl.userActivity;
+        if (activity) {
+            self.currentUserActivity = activity;
+        }
+    }];
 }
 
 // MARK: - Calculations
@@ -295,6 +307,18 @@ typedef enum {
     [self presentModalViewController:settingsCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSettingsNavigationControllerRestorationIdentifier dismissHandler:nil];
 }
 
+// MARK: Action Handlers
+
+-(void)handleDone:(id)sender
+{
+    BSActionHandlerBlock doneHandler = [self.doneHandlers objectForKey:sender];
+    if (!doneHandler) {
+        return;
+    }
+    doneHandler(sender);
+    [self.doneHandlers removeObjectForKey:sender];
+}
+
 // MARK: BSSpeechTimerMainScreenRouter
 
 -(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits
@@ -378,6 +402,17 @@ typedef enum {
         [_speechConfigLogic cleanupSpeechTypes];
     }
     return _speechConfigLogic;
+}
+
+@synthesize doneHandlers = _doneHandlers;
+
+
+-(NSMapTable<id,BSActionHandlerBlock> *)doneHandlers
+{
+    if (!_doneHandlers) {
+        _doneHandlers = [NSMapTable strongToStrongObjectsMapTable];
+    }
+    return _doneHandlers;
 }
 
 @end

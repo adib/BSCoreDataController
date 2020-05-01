@@ -22,6 +22,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic,readonly) NSString* sessionIdentifier;
 
+// `userActivity` must contain all view state that the user sees - including modal dialogs
+
+@property (nonatomic, strong) NSUserActivity* userActivity;
+
++(NSString*) activityType;
+
+
 @end
 
 extern NSString* const BSSpeechTimerViewControllerRestorationIdentifier;

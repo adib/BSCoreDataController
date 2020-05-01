@@ -30,7 +30,7 @@
 -(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 {
     if(previous == nil || current.horizontalSizeClass != previous.horizontalSizeClass) {
-        UIViewController* content = [self.wireframe newContentViewControllerForActivity:self.lastActivity traits:current];
+        UIViewController* content = [self.wireframe newContentViewControllerForTraits:current];
         [self.output configureContentViewController:content];
     }
 }

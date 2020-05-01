@@ -18,7 +18,11 @@
 
 @property (nonatomic, strong, nullable) BSSpeechTimerMainScreenWireframe* wireframe;
 
+
+
+
 @end
+
 
 BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController = nil;
 
@@ -73,7 +77,6 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
     window.screen = screen;
     self.window = window;
-    
     NSString* sessionIdentifier = [[NSUUID UUID] UUIDString];
     [self configureWindowWithSessionIdentifier:sessionIdentifier restorationActivity:nil];
     [window makeKeyAndVisible];
@@ -94,6 +97,16 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
         UIWindow* window = [[UIWindow alloc] initWithWindowScene:windowScene];
         self.window = window;
         NSString* sessionIdentifier = session.persistentIdentifier;
+        NSUserActivity* restorationActivity = nil;
+        for (NSUserActivity* activity in connectionOptions.userActivities) {
+            if ([[BSSpeechTimerMainScreenWireframe activityType] isEqual:activity.activityType]) {
+                restorationActivity = activity;
+                break;
+            }
+        }
+        if (!restorationActivity) {
+            restorationActivity = session.stateRestorationActivity;
+        }
         DDLogDebug(@"Window Scene did connect with ID: %@ - delegate %@", sessionIdentifier, self);
         [self configureWindowWithSessionIdentifier:sessionIdentifier  restorationActivity:session.stateRestorationActivity];
         [window makeKeyAndVisible];
@@ -109,7 +122,20 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     }
 }
 
+- (NSUserActivity *)stateRestorationActivityForScene:(UIScene *)scene API_AVAILABLE(ios(13.0));
+{
+    return self.wireframe.userActivity;
+}
 // TODO: autosave on backgrounding.
+
+-(void)sceneWillResignActive:(UIScene *)scene API_AVAILABLE(ios(13.0));
+{
+//    NSUserActivity* currentUserActivity = self.wireframe.userActivity;
+//    if (currentUserActivity) {
+//        [currentUserActivity.delegate userActivityWillSave:currentUserActivity];
+//        scene.userActivity = currentUserActivity;
+//    }
+}
 
 
 @end

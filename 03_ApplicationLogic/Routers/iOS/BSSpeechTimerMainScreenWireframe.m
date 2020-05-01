@@ -30,6 +30,8 @@
 
 
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechTimerMemento.h"
+
 #import "BSSpeechHistoryLogic.h"
 #import "BSSpeechConfigLogic.h"
 #import "BSSpeechTypeEntity.h"
@@ -46,8 +48,26 @@ typedef enum {
 } BSSpeechTimerMainScreenMode;
 
 
+typedef enum {
+    BSSpeechTimerMainScreenActivityUnknown,
+    BSSpeechTimerMainScreenActivityTiming,
+    BSSpeechTimerMainScreenActivitySelectSpeechType,
+    BSSpeechTimerMainScreenActivitySpeechHistory,
+    BSSpeechTimerMainScreenActivitySpeechConfig,
+    BSSpeechTimerMainScreenActivitySettings
+} BSSpeechTimerMainScreenActivity;
 
-@interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter, BSSpeechTimerMainScreenRouter>
+
+typedef enum {
+    BSSpeechTimerTabBarTagUnknown,
+    BSSpeechTimerTabBarTagTimer,
+    BSSpeechTimerTabBarTagHistory,
+    BSSpeechTimerTabBarTagSpeechTypes,
+    BSSpeechTimerTabBarTagSettings
+} BSSpeechTimerTabBarTag;
+
+
+@interface BSSpeechTimerMainScreenWireframe()<BSSpeechTimerRouter, BSSpeechTimerMainScreenRouter, UITabBarControllerDelegate, NSUserActivityDelegate>
 
 @property(nonatomic,readonly) BSSpeechTimerDataController* dataController;
 
@@ -58,7 +78,13 @@ typedef enum {
 @property(nonatomic,readonly) BSSpeechConfigLogic* speechConfigLogic;
 
 @property (nonatomic, readonly) NSMapTable<id,BSActionHandlerBlock>* doneHandlers;
+
+@property (nonatomic) BSSpeechTimerMainScreenActivity currentActivity;
+
 @end
+
+extern NSString* const BSSpeechTimerLogicMementoDataKey;
+extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 
 @implementation BSSpeechTimerMainScreenWireframe
@@ -80,10 +106,7 @@ typedef enum {
             if (dismissHandler) {
                 dismissHandler();
             }
-            NSUserActivity* activity = sourceViewController.userActivity;
-            if (activity) {
-                self.currentUserActivity = activity;
-            }
+            [self didActivateViewController:sourceViewController];
         }];
     };
 
@@ -94,14 +117,63 @@ typedef enum {
     UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(handleDone:)];
     [self.doneHandlers setObject:doneHandler forKey:dismissButton];
     presentedCtrl.navigationItem.rightBarButtonItem = dismissButton;
+    BOOL shouldAnimate = sourceViewController.viewIfLoaded.window != nil;
     
-    [sourceViewController presentViewController:navCtrl animated:YES completion:^{
-        NSUserActivity* activity = presentedCtrl.userActivity;
-        if (activity) {
-            self.currentUserActivity = activity;
-        }
+    [sourceViewController presentViewController:navCtrl animated:shouldAnimate completion:^{
+        [self didActivateViewController:presentedCtrl];
     }];
 }
+
+
+
+-(void) restoreFromActivity:(NSUserActivity*) activity;
+{
+    self.userActivity = activity;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
+    NSDictionary* activityInfo = activity.userInfo;
+    if (timerLogic) {
+        NSData* mementoData = activityInfo[BSSpeechTimerLogicMementoDataKey];
+        if (mementoData) {
+            BSSpeechTimerMemento* memento = nil;
+            NSError* unarchiveError = nil;
+            if (@available(iOS 11.0, macOS 10.13, *)) {
+                memento = [NSKeyedUnarchiver unarchivedObjectOfClass:[BSSpeechTimerMemento class] fromData:mementoData error:&unarchiveError];
+                //mementoData = [NSKeyedArchiver archivedDataWithRootObject:memento requiringSecureCoding:YES error:&archiveError];
+            } else {
+                // Fallback on earlier versions
+                memento = [NSKeyedUnarchiver unarchiveObjectWithData:mementoData];
+            }
+            if (unarchiveError) {
+                DDLogError(@"Error restoring activity: %@", unarchiveError);
+            }
+            if (memento) {
+                timerLogic.memento = memento;
+            }
+        }
+    }
+    NSNumber* activityMode = activityInfo[BSSpeechTimerMainScreenActivityKey];
+    if ([activityMode isKindOfClass:[NSNumber class]]) {
+        self.currentActivity = (BSSpeechTimerMainScreenActivity) [activityMode intValue];
+    }
+}
+
+
+-(void) didActivateViewController:(UIViewController*) viewController
+{
+    // This doesn't work for since `viewcontroller` is likely UINavigationController
+    if ([viewController isKindOfClass:[BSSpeechTimerViewControllerIOS class]]) {
+        self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
+    } else if([viewController isKindOfClass:[BSSpeechHistoryListViewControllerIOS class]]) {
+        self.currentActivity = BSSpeechTimerMainScreenActivitySpeechHistory;
+    } else if([viewController isKindOfClass:[BSSpeechConfigViewControllerIOS class]]) {
+        self.currentActivity = BSSpeechTimerMainScreenActivitySpeechConfig;
+    } else if([viewController isKindOfClass:[BSSettingsViewControllerIOS class]]) {
+        self.currentActivity = BSSpeechTimerMainScreenActivitySettings;
+    } else if([viewController isKindOfClass:[BSSpeechTypeSelectionViewControllerIOS class]]){
+        self.currentActivity = BSSpeechTimerMainScreenActivitySelectSpeechType;
+    }
+}
+
 
 // MARK: - Calculations
 
@@ -129,9 +201,11 @@ typedef enum {
     // TODO: handle restorationActivity
     BSSpeechTimerMainScreenViewController* ctrl = [BSSpeechTimerMainScreenViewController new];
     BSSpeechTimerMainScreenPresenter* presenter = [[BSSpeechTimerMainScreenPresenter alloc] initWithWireframe:self];
-    presenter.lastActivity = restorationActivity;
     ctrl.presenter = presenter;
     ctrl.definesPresentationContext = YES;
+    if (restorationActivity) {
+        [self restoreFromActivity:restorationActivity];
+    }
     return ctrl;
 }
 
@@ -141,17 +215,19 @@ typedef enum {
 {
     BSSpeechTimerViewControllerIOS* ctrl = nil;
     switch (mode) {
-    case BSSpeechTimerMainScreenModePad:
-        ctrl = [BSSpeechTimerViewController_Pad new];
-        break;
-    case BSSpeechTimerMainScreenModePhone:
-        ctrl = [BSSpeechTimerViewController_Phone new];
-        ctrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
-        ctrl.tabBarItem.image = [UIImage imageNamed:@"BSTimerTabBarIcon"];
-        ctrl.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
-        break;
+        case BSSpeechTimerMainScreenModePad:
+            ctrl = [BSSpeechTimerViewController_Pad new];
+            break;
+        case BSSpeechTimerMainScreenModePhone:
+            ctrl = [BSSpeechTimerViewController_Phone new];
+            ctrl.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
+            ctrl.tabBarItem.image = [UIImage imageNamed:@"BSTimerTabBarIcon"];
+            ctrl.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
+            ctrl.tabBarItem.tag = BSSpeechTimerTabBarTagTimer;
+            break;
     }
-    ctrl.presenter = [[BSSpeechTimerPresenter alloc] initWithLogic:self.speechTimerLogic router:self];
+    BSSpeechTimerPresenter* presenter = [[BSSpeechTimerPresenter alloc] initWithLogic:self.speechTimerLogic router:self];
+    ctrl.presenter = presenter;
     ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
     return ctrl;
 }
@@ -249,11 +325,14 @@ typedef enum {
         return;
     }
     
+    self.currentActivity = BSSpeechTimerMainScreenActivitySelectSpeechType;
+    
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceViewController.traitCollection];
     BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
     
     BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
     [self presentModalViewController:selectionCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechTypeSelectionNavigationControllerRestorationID dismissHandler:^{
+        self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
         BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
         if (!strongSelectionCtrl) {
             return;
@@ -273,6 +352,7 @@ typedef enum {
     if (![sourceViewController isKindOfClass:[UIViewController class]]) {
         return;
     }
+    self.currentActivity = BSSpeechTimerMainScreenActivitySpeechHistory;
 
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSpeechHistoryListViewControllerIOS* historyCtrl = [self newSpeechHistoryListViewControllerForMode:mode];
@@ -321,47 +401,134 @@ typedef enum {
 
 // MARK: BSSpeechTimerMainScreenRouter
 
--(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits
+-(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits;
 {
-    // TODO: handle `activity`.
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:traits];
+    BSSpeechTimerViewControllerIOS* speechTimerViewController = [self newSpeechTimerViewControllerForMode:mode];
+
     switch (mode) {
         case BSSpeechTimerMainScreenModePad:
-            return [self newSpeechTimerViewControllerForMode:mode];
+            switch (self.currentActivity) {
+                case BSSpeechTimerMainScreenActivitySelectSpeechType:
+                    //[speechTimerViewController.presenter showSpeechTypeSelectionFrom:speechTimerViewController];
+                    break;
+                case BSSpeechTimerMainScreenActivitySpeechHistory:
+                    //[speechTimerViewController.presenter showSpeechHistoryFrom:speechTimerViewController];
+                    break;
+                case BSSpeechTimerMainScreenActivitySpeechConfig:
+                    //[speechTimerViewController.presenter showSpeechConfigFrom:speechTimerViewController];
+                    break;
+                case BSSpeechTimerMainScreenActivitySettings:
+                    //[speechTimerViewController.presenter showSettingsFrom:speechTimerViewController];
+                    break;
+                default:
+                    break;
+            }
+            return speechTimerViewController;
             break;
         case BSSpeechTimerMainScreenModePhone: {
+
             BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController = [self newSpeechHistoryListViewControllerForMode:mode];
             UINavigationController* speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:speechHistoryListViewController];
             speechHistoryNavigationController.tabBarItem.title = speechHistoryListViewController.title;
+            speechHistoryNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagHistory;
 
-            speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
+            //speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
             
             BSSpeechConfigViewControllerIOS* speechConfigViewController = [self newSpeechConfigViewControllerForMode:mode];
             UINavigationController* speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:speechConfigViewController];
             speechConfigNavigationController.tabBarItem.title = speechConfigNavigationController.title;
-            speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
+            speechConfigNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagSpeechTypes;
+            //speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
             
             BSSettingsViewControllerIOS* settingsViewController = [self newSettingsViewControllerForMode:mode];
             UINavigationController* settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:settingsViewController];
             settingsNavigationController.title = settingsViewController.title;
             settingsNavigationController.tabBarItem.title = settingsViewController.title;
-            settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
+            settingsNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagSettings;
+            //settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
             
-            BSSpeechTimerViewControllerIOS* speechTimerViewController = [self newSpeechTimerViewControllerForMode:mode];
             UITabBarController* mainTabBar = [UITabBarController new];
             mainTabBar.restorationIdentifier = BSMainTabBarController;
+            mainTabBar.delegate = self;
             mainTabBar.viewControllers = @[
                 speechTimerViewController,
                 speechHistoryNavigationController,
                 speechConfigNavigationController,
                 settingsNavigationController
             ];
-
+            switch (self.currentActivity) {
+                case BSSpeechTimerMainScreenActivityTiming:
+                    mainTabBar.selectedIndex = 0;
+                    break;
+                case BSSpeechTimerMainScreenActivitySpeechHistory:
+                    mainTabBar.selectedIndex = 1;
+                    break;
+                case BSSpeechTimerMainScreenActivitySpeechConfig:
+                    mainTabBar.selectedIndex = 2;
+                    break;
+                case BSSpeechTimerMainScreenActivitySettings:
+                    mainTabBar.selectedIndex = 3;
+                    break;
+                case BSSpeechTimerMainScreenActivitySelectSpeechType:
+                    mainTabBar.selectedIndex = 0;
+                    //[speechTimerViewController.presenter showSpeechTypeSelectionFrom:speechTimerViewController];
+                    break;
+                default:
+                    break;
+            }
             return mainTabBar;
         }   break;
     }
 }
 
+// MARK: - UITabBarControllerDelegate
+
+- (void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)selectedViewController;
+{
+    switch (selectedViewController.tabBarItem.tag) {
+        case BSSpeechTimerTabBarTagTimer:
+            self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
+            break;
+        case BSSpeechTimerTabBarTagHistory:
+            self.currentActivity = BSSpeechTimerMainScreenActivitySpeechHistory;
+            break;
+        case BSSpeechTimerTabBarTagSpeechTypes:
+            self.currentActivity = BSSpeechTimerMainScreenActivitySpeechConfig;
+            break;
+        case BSSpeechTimerTabBarTagSettings:
+            self.currentActivity = BSSpeechTimerMainScreenActivitySettings;
+            break;
+        default:
+            break;
+    }
+}
+
+
+// MARK: - NSUserActivityDelegate
+
+- (void)userActivityWillSave:(NSUserActivity *)userActivity;
+{
+    BSSpeechTimerMemento* timerMemento = self.speechTimerLogic.memento;
+    NSMutableDictionary* activityInfo = [NSMutableDictionary new];
+    if (timerMemento) {
+        NSError* archiveError = nil;
+        NSData* mementoData;
+        if (@available(iOS 11.0, macOS 10.13, *)) {
+            mementoData = [NSKeyedArchiver archivedDataWithRootObject:timerMemento requiringSecureCoding:YES error:&archiveError];
+        } else {
+            // Fallback on earlier versions
+            mementoData = [NSKeyedArchiver archivedDataWithRootObject:timerMemento];
+        }
+        if (archiveError) {
+            DDLogError(@"Error archiving activity: %@", archiveError);
+        } else {
+            activityInfo[BSSpeechTimerLogicMementoDataKey] = mementoData;
+        }
+    }
+    activityInfo[BSSpeechTimerMainScreenActivityKey] = @(self.currentActivity);
+    [userActivity addUserInfoEntriesFromDictionary:activityInfo];
+}
 
 // MARK: - Property Access
 
@@ -415,6 +582,35 @@ typedef enum {
     return _doneHandlers;
 }
 
+@synthesize userActivity = _userActivity;
+
+-(NSUserActivity *)userActivity
+{
+    if (!_userActivity) {
+        _userActivity = [[NSUserActivity alloc] initWithActivityType:[[self class] activityType]];
+        _userActivity.title = NSLocalizedString(@"Timing Speech", @"User Activity Title");
+        _userActivity.delegate = self;
+    }
+    return _userActivity;
+}
+
+-(void)setUserActivity:(NSUserActivity *)userActivity
+{
+    if (_userActivity != userActivity) {
+        if ([[[self class] activityType] isEqual:userActivity.activityType]) {
+            _userActivity = userActivity;
+            _userActivity.delegate = self;
+        } else {
+            DDLogError(@"Unknown activity type for: %@", userActivity);
+        }
+    }
+}
+
++(NSString*) activityType
+{
+    return  @"com.basilsalad.speechtimer.activity.main-screen";
+}
+
 @end
 
 
@@ -430,4 +626,9 @@ NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettin
 NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
 
 NSString* const BSMainTabBarController = @"BSMainTabBarController";
+
+
+NSString* const BSSpeechTimerLogicMementoDataKey = @"com.basilsalad.speechtimer.memento.timer-logic";
+
+NSString* const BSSpeechTimerMainScreenActivityKey = @"com.basilsalad.speechtimer.activity.main-screen";
 

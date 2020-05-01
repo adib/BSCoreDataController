@@ -29,8 +29,6 @@ NS_ASSUME_NONNULL_BEGIN
 -(instancetype) initWithWireframe:(id<BSSpeechTimerMainScreenRouter>) wireframe;
 -(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 
-@property (nonatomic, strong, nullable) NSUserActivity* lastActivity;
-
 
 @end
 
@@ -43,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSSpeechTimerMainScreenRouter
 
--(UIViewController*) newContentViewControllerForActivity:(NSUserActivity* _Nullable) activity traits:(UITraitCollection*) traits;
+-(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits;
 
 @end
 

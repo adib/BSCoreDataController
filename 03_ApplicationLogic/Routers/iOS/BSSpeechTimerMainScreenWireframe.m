@@ -118,7 +118,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             if (dismissHandler) {
                 dismissHandler();
             }
-            [self didActivateViewController:sourceViewController];
+            
         }];
     };
 
@@ -132,7 +132,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     BOOL shouldAnimate = sourceViewController.viewIfLoaded.window != nil;
     
     [sourceViewController presentViewController:navCtrl animated:shouldAnimate completion:^{
-        [self didActivateViewController:presentedCtrl];
+
     }];
 }
 
@@ -170,21 +170,29 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 }
 
 
--(void) didActivateViewController:(UIViewController*) viewController
+-(void) didBecomeActive;
 {
-    // This doesn't work for since `viewcontroller` is likely UINavigationController
-    if ([viewController isKindOfClass:[BSSpeechTimerViewControllerIOS class]]) {
-        self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
-    } else if([viewController isKindOfClass:[BSSpeechHistoryListViewControllerIOS class]]) {
-        self.currentActivity = BSSpeechTimerMainScreenActivitySpeechHistory;
-    } else if([viewController isKindOfClass:[BSSpeechConfigViewControllerIOS class]]) {
-        self.currentActivity = BSSpeechTimerMainScreenActivitySpeechConfig;
-    } else if([viewController isKindOfClass:[BSSettingsViewControllerIOS class]]) {
-        self.currentActivity = BSSpeechTimerMainScreenActivitySettings;
-    } else if([viewController isKindOfClass:[BSSpeechTypeSelectionViewControllerIOS class]]){
-        self.currentActivity = BSSpeechTimerMainScreenActivitySelectSpeechType;
-    }
+    // TODO
 }
+
+
+-(void) willResignActive;
+{
+    // TODO: Call Timer Logic to prepare for background mode.
+}
+
+
+-(void) didEnterBackground;
+{
+    // TODO: Call Timer Logic to prepare for background mode.
+
+}
+
+-(void) willEnterForeground;
+{
+    // TODO
+}
+
 
 
 // MARK: - Calculations

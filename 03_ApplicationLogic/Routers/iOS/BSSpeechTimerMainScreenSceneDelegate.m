@@ -47,6 +47,30 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 
 
+-(void) didBecomeActive;
+{
+    // TODO
+}
+
+
+-(void) willResignActive;
+{
+    // TODO: Call Timer Logic to prepare for background mode.
+}
+
+
+-(void) didEnterBackground;
+{
+    // TODO: Call Timer Logic to prepare for background mode.
+
+}
+
+-(void) willEnterForeground;
+{
+    // TODO
+}
+
+
 // MARK: - Properties
 
 @synthesize window = _window;
@@ -130,13 +154,24 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 -(void)sceneWillResignActive:(UIScene *)scene API_AVAILABLE(ios(13.0));
 {
-//    NSUserActivity* currentUserActivity = self.wireframe.userActivity;
-//    if (currentUserActivity) {
-//        [currentUserActivity.delegate userActivityWillSave:currentUserActivity];
-//        scene.userActivity = currentUserActivity;
-//    }
+    DDLogDebug(@"Will Resign Active");
+    [self willResignActive];
 }
 
+-(void)sceneDidBecomeActive:(UIScene *)scene API_AVAILABLE(ios(13.0))
+{
+    [self didBecomeActive];
+}
+
+-(void)sceneDidEnterBackground:(UIScene *)scene API_AVAILABLE(ios(13.0))
+{
+    [self didEnterBackground];
+}
+
+-(void)sceneWillEnterForeground:(UIScene *)scene API_AVAILABLE(ios(13.0))
+{
+    [self willEnterForeground];
+}
 
 @end
 

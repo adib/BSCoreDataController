@@ -26,6 +26,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) NSUserActivity* userActivity;
 
+-(void) didBecomeActive;
+-(void) willResignActive;
+
+-(void) didEnterBackground;
+-(void) willEnterForeground;
+
 +(NSString*) activityType;
 
 

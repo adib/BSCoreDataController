@@ -44,6 +44,8 @@
 #import "BSSimpleOratorIdentity.h"
 #import "RouterSupport.h"
 
+#import "SpeechTimerConstants.h"
+
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
     BSSpeechTimerMainScreenModePad
@@ -96,8 +98,16 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     if(self = [super init]) {
         _sessionIdentifier = sessionIdentifier;
         _dataController = ctrl;
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self
+               selector:@selector(documentAvailable:) name:BSSpeechTimerDataAvailableNotification object:nil];
     }
     return self;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
 
@@ -540,6 +550,16 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     [userActivity addUserInfoEntriesFromDictionary:activityInfo];
 }
 
+// MARK: - Notification Handlers
+
+-(void) documentAvailable:(NSNotification*) notification
+{
+    BSSpeechConfigLogic* configLogic = self.speechConfigLogic;
+    [configLogic setupSpeechTypes];
+    [configLogic cleanupSpeechTypes];
+}
+
+
 // MARK: - Property Access
 
 @synthesize sessionIdentifier = _sessionIdentifier;
@@ -575,8 +595,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 {
     if (!_speechConfigLogic) {
         _speechConfigLogic = [self.dataController newSpeechConfigLogic];
-        [_speechConfigLogic setupSpeechTypes];
-        [_speechConfigLogic cleanupSpeechTypes];
     }
     return _speechConfigLogic;
 }

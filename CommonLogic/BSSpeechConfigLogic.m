@@ -44,7 +44,7 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
 -(void) setupSpeechTypes
 {
     NSManagedObjectContext* managedObjectContext = self.managedObjectContext;
-    if (!managedObjectContext) {
+    if (managedObjectContext.persistentStoreCoordinator.persistentStores.count == 0) {
         return;
     }
     
@@ -107,7 +107,10 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
 -(void) cleanupSpeechTypes
 {
     NSManagedObjectContext* managedObjectContext = self.managedObjectContext;
-    
+    if (managedObjectContext.persistentStoreCoordinator.persistentStores.count == 0) {
+        return;
+    }
+
     static NSArray* sortDescriptors;
     static NSPredicate* predicate;
     static dispatch_once_t onceToken;
@@ -128,8 +131,14 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
     NSArray* result = [managedObjectContext executeFetchRequest:fetch error:nil];
     for (BSSpeechType* current in result) {
         if (lastOne) {
-            if (lastOne != current && [lastOne.speechTypeName isEqualToString:current.speechTypeName]) {
-                // we found a newer one with exactly the same type name. Let's delete this one.
+            if (lastOne != current
+                && [lastOne.speechTypeName isEqualToString:current.speechTypeName]
+                && [lastOne.timeMarkGreen isEqual:current.timeMarkGreen]
+                && [lastOne.timeMarkYellow isEqual:current.timeMarkYellow]
+                && [lastOne.timeMarkRed isEqual:current.timeMarkRed]
+                && [lastOne.timeMarkBlink isEqual:current.timeMarkBlink]
+                && [lastOne.timeMarkStop isEqual:current.timeMarkStop]) {
+                // we found a newer one with exactly the content. Let's delete this one.
                 if (!objectsToDelete) {
                     objectsToDelete = [NSMutableSet new];
                 }

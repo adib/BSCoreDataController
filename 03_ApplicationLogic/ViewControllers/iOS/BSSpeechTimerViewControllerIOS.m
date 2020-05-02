@@ -1001,7 +1001,10 @@
     timeIntervalView.displayedTime = displayedTime;
     timeIntervalView.separatorDisplayed = showSeparator;
     
-    [_timerProgressView setProgress:progress animated:YES];
+    BOOL isViewLoaded = self.viewIfLoaded.window != nil;
+    // if progress == 0 meaning that the view could be resuming – don't animate the change.
+    BOOL animated = _timerProgressView.progress != 0 && isViewLoaded;
+    [_timerProgressView setProgress:progress animated:animated];
 }
 
 

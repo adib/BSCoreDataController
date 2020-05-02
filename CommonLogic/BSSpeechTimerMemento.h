@@ -38,4 +38,6 @@
 @property (nonatomic,copy) NSSet<NSString*>* lastOratorEmailAddresses;
 @property (nonatomic,copy) NSString* lastOratorName;
 
+@property (nonatomic,strong,readonly) NSMutableSet<NSString*>* pendingNotificationRequestIdentifiers;
+
 @end

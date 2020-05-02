@@ -35,6 +35,8 @@
         self.lastOratorName = [decoder  decodeObjectOfClass:[NSURL class] forKey:@"lastOratorName"];
         self.lastOratorEmailAddresses = [decoder decodeObjectOfClasses:[NSSet setWithObjects:[NSSet class],[NSString class], nil] forKey:@"lastOratorEmailAddresses"];
 
+        NSSet* pendingNotificationRequestIdentifiers = [decoder decodeObjectOfClasses:[NSSet setWithObjects:[NSSet class], [NSString class], nil] forKey:@"pendingNotificationRequestIdentifiers"];
+        [self.pendingNotificationRequestIdentifiers unionSet:pendingNotificationRequestIdentifiers];
     }
     return self;
 }
@@ -67,6 +69,11 @@
     if (_speechTypeObjectURI) {
         [encoder encodeObject:_speechTypeObjectURI forKey:@"speechTypeObjectURI"];
     }
+    
+    if (_pendingNotificationRequestIdentifiers) {
+        [encoder encodeObject:_pendingNotificationRequestIdentifiers forKey:@"pendingNotificationRequestIdentifiers"];
+    }
+    
 	[encoder encodeBool:self.timerStarted forKey:@"timerStarted"];
 	[encoder encodeInt:self.lastTimeMark forKey:@"lastTimeMark"];
     [encoder encodeInt:self.greenButtonState forKey:@"greenButtonState"];
@@ -132,6 +139,7 @@
     }
 }
 
+
 -(BSSpeechTimerControlButtonState)greenButtonState
 {
     return _greenButtonState ==  BSSpeechTimerControlButtonStateNone ? BSSpeechTimerControlButtonStateStart : _greenButtonState;
@@ -142,4 +150,13 @@
     return _redButtonState  ==  BSSpeechTimerControlButtonStateNone ? BSSpeechTimerControlButtonStateStop : _redButtonState;
 }
 
+@synthesize pendingNotificationRequestIdentifiers = _pendingNotificationRequestIdentifiers;
+
+-(NSMutableSet<NSString *> *)pendingNotificationRequestIdentifiers
+{
+    if (!_pendingNotificationRequestIdentifiers) {
+        _pendingNotificationRequestIdentifiers = [NSMutableSet new];
+    }
+    return _pendingNotificationRequestIdentifiers;
+}
 @end

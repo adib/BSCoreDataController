@@ -6,6 +6,8 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
+#import <UserNotifications/UserNotifications.h>
+
 #import "BSSpeechTimerMainScreenWireframe.h"
 
 #import "BSSpeechTimerDataController.h"
@@ -325,24 +327,35 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         return;
     }
     
-    self.currentActivity = BSSpeechTimerMainScreenActivitySelectSpeechType;
-    
-    BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceViewController.traitCollection];
-    BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
-    
-    BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
-    [self presentModalViewController:selectionCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechTypeSelectionNavigationControllerRestorationID dismissHandler:^{
-        self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
-        BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
-        if (!strongSelectionCtrl) {
-            return;
-        }
-        id<BSSpeechTypeEntity> selectedSpeechType = strongSelectionCtrl.selectedSpeechTypeChanged ? strongSelectionCtrl.selectedSpeechType : nil;
-        id<BSOratorIdentity> selectedOrator = strongSelectionCtrl.selectedOratorNameChanged
-            ? [[BSSimpleOratorIdentity alloc] initWithOratorName:strongSelectionCtrl.selectedOratorName unifiedContactIdentifier:strongSelectionCtrl.selectedOratorUnifiedContactIdentifier]
-            : nil;
-        selectionHandler(selectedSpeechType, selectedOrator);
-    }];
+    void (^speechTypeSelectionBlock)(void) = ^{
+        self.currentActivity = BSSpeechTimerMainScreenActivitySelectSpeechType;
+        
+        BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceViewController.traitCollection];
+        BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
+        
+        BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
+        [self presentModalViewController:selectionCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechTypeSelectionNavigationControllerRestorationID dismissHandler:^{
+            self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
+            BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
+            if (!strongSelectionCtrl) {
+                return;
+            }
+            id<BSSpeechTypeEntity> selectedSpeechType = strongSelectionCtrl.selectedSpeechTypeChanged ? strongSelectionCtrl.selectedSpeechType : nil;
+            id<BSOratorIdentity> selectedOrator = strongSelectionCtrl.selectedOratorNameChanged
+                ? [[BSSimpleOratorIdentity alloc] initWithOratorName:strongSelectionCtrl.selectedOratorName unifiedContactIdentifier:strongSelectionCtrl.selectedOratorUnifiedContactIdentifier]
+                : nil;
+            selectionHandler(selectedSpeechType, selectedOrator);
+        }];
+    };
+    if (@available(iOS 10.0, macOS 10.14, *)) {
+        // TODO: move the notification permission request into an on-boarding dialog.
+        [[UNUserNotificationCenter currentNotificationCenter] requestAuthorizationWithOptions:UNAuthorizationOptionSound | UNAlertStyleBanner completionHandler:^(BOOL granted, NSError * _Nullable error) {
+            DDLogDebug(@"Authorization granted: %d error: %@", granted,error);
+            dispatch_async(dispatch_get_main_queue(), speechTypeSelectionBlock);
+         }];
+    } else {
+        speechTypeSelectionBlock();
+    }
 }
 
 

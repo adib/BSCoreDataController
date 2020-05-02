@@ -3,8 +3,18 @@
 
 ## Changed
 
- - Start move to [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+- Start move to [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
     - Refactor Speech History Report into the  _Business Logic_ layer.
+- Time Mark Notifications
+    - Use `UNUserNotificationCenter` in systems that use it.
+    - Show speech type and orator name in notification body (even for older notification systems).
+- Updated UI Restoration to use  `NSUserActivity`-based restoration.
+    - TODO: restoration support for iOS 12 and earlier.
+- Time Signal Display
+    - iOS use `BSTimeIntervalView` for time light displays to make it consistent with the macOS app
+    - Use monospaced digit as time interval font.
+    
+    
  
  ## Added
  

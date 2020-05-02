@@ -167,14 +167,10 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
         }
     }
 #if TARGET_OS_IPHONE
-    if(@available(iOS 13, *)) {
-        // nothing here
-    } else {
-        // Apparently having having an activity token may not be sufficient for some iPhone devices
-        // When testing on Mark Aranovich's iPhone 4 on iOS 7.0.3, the screen locks even with the activity token set.
-        // Although I couldn't repeat this, it's better safe than sorry and use idleTimerDisabled anyway.
-        [UIApplication sharedApplication].idleTimerDisabled = awake;
-    }
+    // Apparently having having an activity token may not be sufficient for some iPhone devices
+    // When testing on Mark Aranovich's iPhone 4 on iOS 7.0.3, the screen locks even with the activity token set.
+    // This is still true on iOS 13 – `NSActivityIdleDisplaySleepDisabled` isn't enough to prevent screen lock.
+    [UIApplication sharedApplication].idleTimerDisabled = awake;
 #endif // TARGET_OS_IPHONE
 }
 

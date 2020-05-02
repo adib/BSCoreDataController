@@ -522,7 +522,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
                 alarm.deliveryDate = fireDate;
                 alarm.title = alertTitle;
                 alarm.subtitle = notificationBody;
-                // TODO: display speech info in subtitle?
                 alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
                 
                 if (!localNotifications) {

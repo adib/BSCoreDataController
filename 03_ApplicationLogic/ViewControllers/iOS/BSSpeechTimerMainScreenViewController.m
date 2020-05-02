@@ -91,6 +91,7 @@
         [oldContent willMoveToParentViewController:nil];
         [oldContent.view removeFromSuperview];
         [oldContent removeFromParentViewController];
+        self.contentViewController = nil;
     }
     [myView setNeedsLayout];
 }

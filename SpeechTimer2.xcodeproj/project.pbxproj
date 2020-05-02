@@ -84,6 +84,8 @@
 		C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC217758634001F3F23 /* QuartzCore.framework */; };
 		C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC41775863D001F3F23 /* CoreGraphics.framework */; };
 		C0334D6A18853D09006F2C0A /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0334D6918853D09006F2C0A /* MacImages.xcassets */; };
+		C036BC00245BD91C008AA592 /* BSSpeechTimerPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */; };
+		C036BC02245BD921008AA592 /* BSSpeechTimerPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */; };
 		C0379B4A17973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */; };
 		C0379B5217983563004F15B3 /* UIKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B5117983563004F15B3 /* UIKitAdditions.m */; };
 		C03A1A3E1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C03A1A3D1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m */; };
@@ -2708,6 +2710,7 @@
 				40F550F3244FF79D00C619D3 /* BSSpeechLogEntry.m in Sources */,
 				C0B90400177335D6002694E4 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				C03E7D9817E573D400D55C8B /* BSTimeIntervalFormatter.m in Sources */,
+				C036BC00245BD91C008AA592 /* BSSpeechTimerPresenter.m in Sources */,
 				C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */,
 				C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
@@ -2824,6 +2827,7 @@
 				C0DA7D6F188D34A200D6FE40 /* BSTimeIntervalFormatter.m in Sources */,
 				C0DA7D70188D34A200D6FE40 /* _BSManagedObject.m in Sources */,
 				C0C84DB91942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */,
+				C036BC02245BD921008AA592 /* BSSpeechTimerPresenter.m in Sources */,
 				C0DA7D72188D34A200D6FE40 /* BSSpeechLogMemo.m in Sources */,
 				C0DA7D73188D34A200D6FE40 /* BSDisplayTextField.m in Sources */,
 				C0DA7D74188D34A200D6FE40 /* BSTranslucentColorFilter.m in Sources */,

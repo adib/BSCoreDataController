@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSSpeechTimerMainScreenRouter
 
--(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits;
+-(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits replacingViewController:(UIViewController* _Nullable) oldContent;
 
 @end
 

@@ -156,17 +156,25 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void) keepAwake:(BOOL) awake
 {
     NSProcessInfo* processInfo = [NSProcessInfo processInfo];
-    if (awake && !_timerActivityToken) {
-        _timerActivityToken = [processInfo beginActivityWithOptions:NSActivityIdleDisplaySleepDisabled|NSActivityUserInitiated reason:@"Speech Timing"];
-    } else if(!awake && _timerActivityToken) {
-        [processInfo endActivity:_timerActivityToken];
-        _timerActivityToken = nil;
+    if (awake) {
+        if (!_timerActivityToken) {
+            _timerActivityToken = [processInfo beginActivityWithOptions:NSActivityIdleDisplaySleepDisabled|NSActivityUserInitiated reason:@"Speech Timing"];
+        }
+    } else if(!awake) {
+        if (_timerActivityToken) {
+            [processInfo endActivity:_timerActivityToken];
+            _timerActivityToken = nil;
+        }
     }
-    // Apparently having having an activity token may not be sufficient for some iPhone devices
-    // When testing on Mark Aranovich's iPhone 4 on iOS 7.0.3, the screen locks even with the activity token set.
-    // Although I couldn't repeat this, it's better safe than sorry and use idleTimerDisabled anyway.
 #if TARGET_OS_IPHONE
-    [UIApplication sharedApplication].idleTimerDisabled = awake;
+    if(@available(iOS 13, *)) {
+        // nothing here
+    } else {
+        // Apparently having having an activity token may not be sufficient for some iPhone devices
+        // When testing on Mark Aranovich's iPhone 4 on iOS 7.0.3, the screen locks even with the activity token set.
+        // Although I couldn't repeat this, it's better safe than sorry and use idleTimerDisabled anyway.
+        [UIApplication sharedApplication].idleTimerDisabled = awake;
+    }
 #endif // TARGET_OS_IPHONE
 }
 
@@ -222,6 +230,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 {
     BSSpeechTimerMemento* memento = self.memento;
     memento.speechLog = nil;
+    [self autoCreateSpeechLog];
 }
 
 
@@ -302,7 +311,12 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void)setOratorName:(NSString *)oratorName unifiedContactIdentifier:(NSString*)contactIdentifier
 {
     DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,contactIdentifier);
+    [self autoCreateSpeechLog];
     id<BSSpeechLogEntry> speechLog = self.speechLog;
+    if (speechLog) {
+        DDLogDebug(@"Cannot auto-create speech log");
+        return;
+    }
     speechLog.oratorName = oratorName;
     BSSpeechTimerMemento* memento = self.memento;
     
@@ -333,6 +347,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
     [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self] postingStyle:NSPostWhenIdle];
+    [nq enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 
@@ -343,6 +358,11 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     if (memento.speechType == nil) {
         // TODO: select speech type.
         DDLogDebug(@"Selecting speech type");
+        return NO;
+    }
+    [self autoCreateSpeechLog];
+    BSSpeechLog* timerModel = memento.speechLog;
+    if (!timerModel) {
         return NO;
     }
     switch (self.speechLog.timerState) {
@@ -395,6 +415,9 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 	if (memento.speechType == nil) {
 		return NO;
 	}
+    if (!timerModel) {
+        return NO;
+    }
 	switch (timerModel.timerState) {
 		case BSSpeechTimerStateRunning:
 			// stop
@@ -417,7 +440,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 		case BSSpeechTimerStateStopped:
 			[self.updateTimer invalidate];
 			self.updateTimer = nil;
-            
 			[self resetTimer];
 			memento.timerStarted = NO;
             [self keepAwake:NO];
@@ -595,9 +617,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
         }
     }
 #endif
-    [self updateTimerControlButtonLabels];
-
-    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerLogicUpdateTimerDisplayNotification object:self] postingStyle:NSPostASAP];
 }
 
 -(void) cleanupSystemSounds
@@ -618,6 +637,28 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
         AudioServicesDisposeSystemSoundID(_markBlinkSound);
         _markBlinkSound = 0;
     }
+}
+
+-(void) autoCreateSpeechLog
+{
+    id<BSSpeechLogEntry> speechLog = self.speechLog;
+    if (speechLog) {
+        return;
+    }
+    NSManagedObjectContext* objectContext = self.managedObjectContext;
+    if (objectContext.persistentStoreCoordinator.persistentStores.count == 0) {
+        DDLogDebug(@"No persistent store.");
+        return;
+    }
+    BSSpeechTimerMemento* memento = self.memento;
+    speechLog = [BSSpeechLog insertInManagedObjectContext:objectContext];
+    memento.speechLog = (BSSpeechLog*) speechLog;
+    BSSpeechType* selectedSpeechType = memento.speechType;
+    if (selectedSpeechType) {
+        [speechLog updateTimeMarkFromSpeechType:selectedSpeechType];
+    }
+    speechLog.oratorName = memento.lastOratorName;
+    speechLog.oratorEmailAddresses = memento.lastOratorEmailAddresses;
 }
 
 -(void) cleanupAddressBook
@@ -691,16 +732,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     if (objectContext) {
         BSSpeechTimerMemento* memento = self.memento;
         BSSpeechLog* speechLog = memento.speechLog;
-        if (!speechLog) {
-            speechLog = [BSSpeechLog insertInManagedObjectContext:self.managedObjectContext];
-            memento.speechLog = speechLog;
-            BSSpeechType* selectedSpeechType = memento.speechType;
-            if (selectedSpeechType) {
-                [speechLog updateTimeMarkFromSpeechType:selectedSpeechType];
-            }
-            speechLog.oratorName = memento.lastOratorName;
-            speechLog.oratorEmailAddresses = memento.lastOratorEmailAddresses;
-        }
+        // don't auto-create unless based on user action. Otherwise it may be created when document is not yet ready.
         return speechLog;
     } else {
         DDLogDebug(@"Empty object context");

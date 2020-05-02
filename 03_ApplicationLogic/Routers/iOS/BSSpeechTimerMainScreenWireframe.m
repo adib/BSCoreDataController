@@ -308,7 +308,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             break;
     }
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
-    ctrl.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
+    //ctrl.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
@@ -401,30 +401,17 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 // MARK: BSSpeechTimerMainScreenRouter
 
--(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits;
+-(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits replacingViewController:(UIViewController* _Nullable) oldContent;
 {
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:traits];
     BSSpeechTimerViewControllerIOS* speechTimerViewController = [self newSpeechTimerViewControllerForMode:mode];
 
+    UIViewController* newContentViewController = nil;
     switch (mode) {
         case BSSpeechTimerMainScreenModePad:
-            switch (self.currentActivity) {
-                case BSSpeechTimerMainScreenActivitySelectSpeechType:
-                    //[speechTimerViewController.presenter showSpeechTypeSelectionFrom:speechTimerViewController];
-                    break;
-                case BSSpeechTimerMainScreenActivitySpeechHistory:
-                    //[speechTimerViewController.presenter showSpeechHistoryFrom:speechTimerViewController];
-                    break;
-                case BSSpeechTimerMainScreenActivitySpeechConfig:
-                    //[speechTimerViewController.presenter showSpeechConfigFrom:speechTimerViewController];
-                    break;
-                case BSSpeechTimerMainScreenActivitySettings:
-                    //[speechTimerViewController.presenter showSettingsFrom:speechTimerViewController];
-                    break;
-                default:
-                    break;
-            }
-            return speechTimerViewController;
+            // TODO: show the modal dialogs based on current activity? Maybe in the future.
+            // Problem is we can't show the modal dialogs here.
+            newContentViewController = speechTimerViewController;
             break;
         case BSSpeechTimerMainScreenModePhone: {
 
@@ -477,9 +464,19 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
                 default:
                     break;
             }
-            return mainTabBar;
+            newContentViewController = mainTabBar;
         }   break;
     }
+    if (oldContent) {
+        if (oldContent.presentedViewController) {
+            [oldContent dismissViewControllerAnimated:NO completion:nil];
+            UIBarButtonItem* rightBarButtonItem = oldContent.navigationItem.rightBarButtonItem;
+            if (rightBarButtonItem) {
+                [self.doneHandlers removeObjectForKey:rightBarButtonItem];
+            }
+        }
+    }
+    return newContentViewController;
 }
 
 // MARK: - UITabBarControllerDelegate
@@ -577,7 +574,9 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 -(NSMapTable<id,BSActionHandlerBlock> *)doneHandlers
 {
     if (!_doneHandlers) {
-        _doneHandlers = [NSMapTable strongToStrongObjectsMapTable];
+        // Use weak-to-strong map because modal dialogs can be dismissed via other ways than the `done` button.
+        // (i.e. by swiping it down.
+        _doneHandlers = [NSMapTable weakToStrongObjectsMapTable];
     }
     return _doneHandlers;
 }

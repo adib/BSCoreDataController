@@ -13,6 +13,9 @@
 @interface BSSpeechTimerMainScreenPresenter ()
 
 @property (nonatomic, readonly, strong) id<BSSpeechTimerMainScreenRouter> wireframe;
+
+@property (nonatomic, strong) UIViewController* contentViewController;
+
 @end
 
 
@@ -30,8 +33,10 @@
 -(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 {
     if(previous == nil || current.horizontalSizeClass != previous.horizontalSizeClass) {
-        UIViewController* content = [self.wireframe newContentViewControllerForTraits:current];
-        [self.output configureContentViewController:content];
+        UIViewController* oldContent = self.contentViewController;
+        UIViewController* newContent = [self.wireframe newContentViewControllerForTraits:current replacingViewController:oldContent];
+        [self.output configureContentViewController:newContent];
+        self.contentViewController = newContent;
     }
 }
 

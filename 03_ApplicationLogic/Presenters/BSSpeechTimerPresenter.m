@@ -145,10 +145,13 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
 
 @synthesize router = _router;
 
+
+
 +(instancetype)lastActivePresenter
 {
     return BSSpeechTimerPresenter_lastActive;
 }
+
 
 #pragma mark Notification Handlers
 
@@ -161,7 +164,10 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     }
     
     [self.output updateGreenButton:logic.greenButtonState redButton:logic.redButtonState];
-    [self.output updateSpeechTypeName:logic.speechLog.speechTypeName oratorName:logic.speechLog.oratorName];
+    id<BSSpeechLogEntry> speechLog = logic.speechLog;
+    if (speechLog) {
+        [self.output updateSpeechTypeName:speechLog.speechTypeName oratorName:speechLog.oratorName];
+    }
 }
 
 
@@ -172,8 +178,10 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
         return;
     }
 
-    id<BSSpeechTypeEntity> speechType = timerLogic.speechType;
-    [self.output updateTimeIndicatorGreenValue:[speechType.timeMarkGreen doubleValue]  yellowValue:[speechType.timeMarkYellow doubleValue] redValue:[speechType.timeMarkRed doubleValue] blinkValue:[speechType.timeMarkBlink doubleValue]];
+    id<BSSpeechLogEntry> speechLog = timerLogic.speechLog;
+    if (speechLog) {
+        [self.output updateTimeIndicatorGreenValue:speechLog.timeMarkGreenValue  yellowValue:speechLog.timeMarkYellowValue redValue:speechLog.timeMarkRedValue blinkValue:speechLog.timeMarkBlinkValue];
+    }
 }
 
 
@@ -183,7 +191,10 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     if (notification && notification.object != timerLogic) {
         return;
     }
-    [self.output updateTimeDisplay:timerLogic.displayedTime showTimeSeparator:timerLogic.showTimeSeparator currentProgress:timerLogic.currentProgress];
+    id<BSSpeechLogEntry> speechLog = timerLogic.speechLog;
+    if (speechLog) {
+        [self.output updateTimeDisplay:speechLog.currentTime showTimeSeparator:timerLogic.showTimeSeparator currentProgress:timerLogic.currentProgress];
+    }
 }
 
 
@@ -195,9 +206,13 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
     }
 
     NSDictionary* userInfo = notification.userInfo;
-    BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
-    BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
-    [self.output updateTimeMarkFrom:lastTimeMark into:currentTimeMark];
+    if (userInfo) {
+        BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+        BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+        [self.output updateTimeMarkFrom:lastTimeMark into:currentTimeMark];
+    } else {
+        [self.output updateTimeMarkFrom:BSSpeechTimeMarkNone into:timerLogic.speechLog.currentTimeMark];
+    }
 }
 
 
@@ -205,7 +220,8 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
 {
     // The managed object context may not be available when state restoration is going on, thus we rely on this method to check it.
    // BSSpeechTimerDataController* ctrl = notification.object;
-//    self.speechTimerLogic = ctrl.speechTimerLogic;
+    [self.logic wakeUp];
+    [self refreshPresentation];
 }
 
 
@@ -213,4 +229,5 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
 
 
 NSString* const BSSpeechTimerDidActivateNotification = @"com.basilsalad.speechtimer.didActivate";
+
 

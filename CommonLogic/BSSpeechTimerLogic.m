@@ -659,6 +659,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     }
     speechLog.oratorName = memento.lastOratorName;
     speechLog.oratorEmailAddresses = memento.lastOratorEmailAddresses;
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
 -(void) cleanupAddressBook
@@ -775,6 +776,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 -(void)setSpeechType:(BSSpeechType *)speechType
 {
+    [self autoCreateSpeechLog];
     [self willChangeValueForKey:@"speechType"];
     self.memento.speechType = speechType;
     [self didChangeValueForKey:@"speechType"];

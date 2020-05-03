@@ -72,6 +72,11 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 }
 
 
+-(NSUserActivity *)stateRestorationActivity
+{
+    return self.wireframe.userActivity;
+}
+
 
 -(void) didBecomeActive;
 {
@@ -131,13 +136,13 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 // MARK: - BSBackwardCompatibleSceneDelegate
 
--(void) setupWindowForScreen:(UIScreen*) screen;
+-(void) setupWindowForScreen:(UIScreen*) screen stateRestorationActivity:(NSUserActivity* _Nullable) userActivity;
 {
     CGRect screenBounds = [screen bounds];
     UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
     window.screen = screen;
     self.window = window;
-    [self configureWindowWithSessionRestorationActivity:nil];
+    [self configureWindowWithSessionRestorationActivity:userActivity];
     [window makeKeyAndVisible];
 }
 
@@ -233,7 +238,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 - (NSUserActivity *)stateRestorationActivityForScene:(UIScene *)scene API_AVAILABLE(ios(13.0));
 {
-    return self.wireframe.userActivity;
+    return [self stateRestorationActivity];
 }
 // TODO: autosave on backgrounding.
 

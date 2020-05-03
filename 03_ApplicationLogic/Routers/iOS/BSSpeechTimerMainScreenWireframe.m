@@ -122,7 +122,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     };
 
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:presentedCtrl];
-    navCtrl.restorationIdentifier = modalRestorationIdentifier;
+    //navCtrl.restorationIdentifier = modalRestorationIdentifier;
     navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
 
     UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(handleDone:)];
@@ -246,7 +246,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     }
     BSSpeechTimerPresenter* presenter = [[BSSpeechTimerPresenter alloc] initWithLogic:self.speechTimerLogic router:self];
     ctrl.presenter = presenter;
-    ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
+    //ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
     return ctrl;
 }
 
@@ -287,7 +287,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         break;
     }
     ctrl.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
-    ctrl.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
+    //ctrl.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
     ctrl.speechConfigLogic = self.speechConfigLogic;
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;

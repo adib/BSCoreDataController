@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSBackwardCompatibleSceneDelegate
 
--(void) setupWindowForScreen:(UIScreen*) screen;
+-(void) setupWindowForScreen:(UIScreen*) screen stateRestorationActivity:(NSUserActivity* _Nullable) userActivity;
 
 -(void) cleanupWindow;
 

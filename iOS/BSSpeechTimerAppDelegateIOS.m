@@ -25,6 +25,11 @@
 NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
 
 
+NSString* const BSSpeechTimerAppDelegateRestorationBundleVersionKey = @"com.basilsalad.speechtimer.restore.bundle-version";
+
+NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey = @"com.basilsalad.speechtimer.restore.main-scene.activity-type";
+
+NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey = @"com.basilsalad.speechtimer.restore.main-scene.activity-info";
 
 
 @interface BSSpeechTimerAppDelegateIOS ()
@@ -36,6 +41,8 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 
 @property (nonatomic) BOOL applicationWantsToCrash;
+
+@property (nonatomic, strong, nullable) NSUserActivity* stateRestorationActivity;
 
 
 @property (nonatomic, strong, readonly) BSSpeechTimerDataController* speechTimerDataController;
@@ -124,7 +131,7 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     id<BSBackwardCompatibleSceneDelegate> sceneDelegate = [self.externalDisplaySceneDelegates objectForKey:newScreen];
     if (!sceneDelegate) {
         sceneDelegate = [BSTimerDisplaySceneDelegate new];
-        [sceneDelegate setupWindowForScreen:newScreen];
+        [sceneDelegate setupWindowForScreen:newScreen stateRestorationActivity:nil];
         [self.externalDisplaySceneDelegates setObject:sceneDelegate forKey:newScreen];
     }
 }
@@ -280,12 +287,11 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
-        
     if (@available(iOS 13.0, *)) {
         // iOS 13 would use UISceneSession – leave this empty
         DDLogDebug(@"Less than iOS 13 – would not setup main window.");
     } else {
-        [self.mainScreenSceneDelegate setupWindowForScreen:[UIScreen mainScreen]];
+        [self.mainScreenSceneDelegate setupWindowForScreen:[UIScreen mainScreen] stateRestorationActivity:self.stateRestorationActivity];
         [self setupScreenConnectionNotificationHandlers];
     }
     
@@ -355,7 +361,6 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 - (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
 {
-    return NO;
     if (self.applicationWantsToCrash) {
         return NO;
     }
@@ -364,27 +369,25 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 - (BOOL)application:(UIApplication *)application shouldSaveSecureApplicationState:(NSCoder *)coder;
 {
-    return NO;
+    if (self.applicationWantsToCrash) {
+        return NO;
+    }
+    return YES;
 }
 
 - (BOOL)application:(UIApplication *)application shouldRestoreApplicationState:(NSCoder *)coder
 {
-    return NO;
-    
     if ([[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue]) {
-        return NO;
-    } else if([[coder decodeObjectForKey:@"userInterfaceIdiom"] intValue] != (int)[[UIDevice currentDevice] userInterfaceIdiom]) {
-        // The iOS simulator allows switching UI idioms, so prevent UI restore if the idiom changes otherwise the UI controller classes aren't restored properly.
         return NO;
     }
     
     // check if the bundle IDs differ. if it is, don't restore state.
     NSBundle* mainBundle = [NSBundle mainBundle];
     NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
-    NSString* savedBundleVersion = [coder decodeObjectForKey:BSAppBuildNumberRestorationKey];
+    NSString* savedBundleVersion = [coder decodeObjectForKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
     BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
-    if (shouldRestore) {
-        //_mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
+    if (!shouldRestore) {
+        return NO;
     }
     
     return shouldRestore;
@@ -392,6 +395,15 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 - (BOOL)application:(UIApplication *)application shouldRestoreSecureApplicationState:(NSCoder *)coder;
 {
+    // check if the bundle IDs differ. if it is, don't restore state.
+    NSBundle* mainBundle = [NSBundle mainBundle];
+    NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
+    NSString* savedBundleVersion = [coder decodeObjectOfClass:[NSString class] forKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
+    BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
+    if (!shouldRestore) {
+        return NO;
+    }
+
     return NO;
 }
 
@@ -400,16 +412,57 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     NSBundle* mainBundle = [NSBundle mainBundle];
     NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
     if (bundleVersion) {
-        [coder encodeObject:bundleVersion forKey:BSAppBuildNumberRestorationKey];
+        [coder encodeObject:bundleVersion forKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
     }
-    // don't save/restore speechTimerDataController since the app folder may be different on next launch.
     
-    [coder encodeObject:@([[UIDevice currentDevice] userInterfaceIdiom]) forKey:@"userInterfaceIdiom"];
+    NSUserActivity* restorationActivity = [self.mainScreenSceneDelegate stateRestorationActivity];
+    id<NSUserActivityDelegate> restorationActivityDelegate = [restorationActivity delegate];
+    if (restorationActivityDelegate) {
+        [restorationActivityDelegate userActivityWillSave:restorationActivity];
+    }
+    NSError* activityEncodeError = nil;
+    NSData* userActivityInfoData;
+    if (@available(iOS 11.0, *)) {
+        userActivityInfoData = [NSKeyedArchiver archivedDataWithRootObject:restorationActivity.userInfo requiringSecureCoding:YES error:&activityEncodeError];
+    } else {
+        // Fallback on earlier versions
+        userActivityInfoData = [NSKeyedArchiver archivedDataWithRootObject:restorationActivity.userInfo];
+    }
+    if (activityEncodeError) {
+        DDLogError(@"Error encoding activity: %@", activityEncodeError);
+    }
+    if (userActivityInfoData) {
+        [coder encodeObject:userActivityInfoData forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        [coder encodeObject:restorationActivity.activityType forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
+    }
+    self.stateRestorationActivity = restorationActivity;
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    
+    NSString* restorationActivityType = [coder decodeObjectOfClass:[NSString class] forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
+    if (restorationActivityType) {
+        NSData* restorationActivityData = [coder decodeObjectOfClass:[NSData class] forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        if (restorationActivityData) {
+            NSDictionary* userInfo;
+            NSError* unarchiveError = nil;
+            if (@available(iOS 11.0, *)) {
+                /// see `[NSUserActivity userInfo]` for list of allowed classes.
+                NSSet* allowedClasses = [NSSet setWithObjects:[NSArray class], [NSData class],[NSDate class], [NSDictionary class], [NSNull class], [NSNumber class], [NSSet class], [NSString class], [NSURL class], nil];
+                userInfo = [NSKeyedUnarchiver unarchivedObjectOfClasses:allowedClasses fromData:restorationActivityData error:&unarchiveError];
+            } else {
+                userInfo = [NSKeyedUnarchiver unarchiveObjectWithData:restorationActivityData];
+            }
+            if (unarchiveError) {
+                DDLogError(@"Error decoding restoration activity info: %@", unarchiveError);
+            }
+            if (userInfo) {
+                NSUserActivity* restorationActivity = [[NSUserActivity alloc] initWithActivityType:restorationActivityType];
+                [restorationActivity addUserInfoEntriesFromDictionary:userInfo];
+                self.stateRestorationActivity = restorationActivity;
+            }
+        }
+    }
 }
 
 

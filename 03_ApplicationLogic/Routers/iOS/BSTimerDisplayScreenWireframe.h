@@ -14,7 +14,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSTimerDisplayScreenWireframe : NSObject
 
--(instancetype) initWithSessionIdentifier:(NSString*) sessionIdentifier;
 
 -(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
 

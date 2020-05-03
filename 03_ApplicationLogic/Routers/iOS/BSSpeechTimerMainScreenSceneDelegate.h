@@ -16,7 +16,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerMainScreenSceneDelegate : NSObject<UISceneDelegate, BSBackwardCompatibleSceneDelegate>
 
-
+-(NSUserActivity*) stateRestorationActivity;
 
 +(void) setDataController:(BSSpeechTimerDataController*) dataController;
 

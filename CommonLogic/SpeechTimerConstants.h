@@ -25,7 +25,6 @@ NSString* BSAppMailReferralURLString(void);
 
 extern NSString* const BSAppStoreURLString;
 
-extern NSString* const BSAppBuildNumberRestorationKey;
 
 extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
 

@@ -19,7 +19,6 @@ NSString* const BSSpeechTimerPrefKeyTimeMarkAlert = @"timeMarkSound";
 //NSString* const BSSpeechTimerPrefKeyAlertBlinkSound = @"BSSpeechTimerPrefKeyAlertBlinkSound";
 NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag = @"liftToFlag";
 
-NSString* const BSAppBuildNumberRestorationKey  = @"BSAppBuildNumberRestorationKey";
 
 NSString* const BSSpeechTimerRetentionMessageKey = @"BSSpeechTimerRetentionMessageKey";
 

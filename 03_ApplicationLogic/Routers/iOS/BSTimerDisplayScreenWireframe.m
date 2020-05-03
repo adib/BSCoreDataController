@@ -20,13 +20,6 @@
 
 @implementation BSTimerDisplayScreenWireframe
 
--(instancetype) initWithSessionIdentifier:(NSString*)sessionIdentifier
-{
-    if(self = [super init]) {
-        _sessionIdentifier = sessionIdentifier;
-    }
-    return self;
-}
 
 // MARK: - Factories
 

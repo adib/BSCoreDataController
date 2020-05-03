@@ -1271,6 +1271,8 @@
 				C06BD6CF17B9FDF3004CB1F8 /* BSSpeechHistoryReport.m */,
 				C037F2AD245EE64D003F0B8E /* BSSettingsLogic.h */,
 				C037F2AE245EE64D003F0B8E /* BSSettingsLogic.m */,
+				C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */,
+				C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */,
 			);
 			path = 02_BusinessLogic;
 			sourceTree = "<group>";
@@ -1859,8 +1861,6 @@
 			children = (
 				C0C631141789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.h */,
 				C0C631151789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m */,
-				C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */,
-				C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */,
 				C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */,
 				C0F661CC17AFD447006DB8B6 /* SpeechTimerConstants.m */,
 				C0D41647182F730C006B73BD /* BSSpeechTimerDataController.h */,

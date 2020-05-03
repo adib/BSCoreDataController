@@ -13,4 +13,21 @@
 
 @implementation BSAppCenterAnalyticsAdapter
 
+// MARK: - BSSpeechTimerLogicAnalytics
+
+- (void)recordStartTiming
+{
+    // TODO: call App Center
+ //
+    DDLogDebug(@"Start Timing");
+}
+
+- (void)recordStopTiming
+{
+    // TODO: call App Center
+   // <#code#>
+    DDLogDebug(@"Stop Timing");
+
+}
+
 @end

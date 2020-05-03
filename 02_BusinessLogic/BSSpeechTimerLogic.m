@@ -13,10 +13,6 @@
 #import <IOKit/pwr_mgt/IOPMLib.h>
 #endif
 
-#if TARGET_OS_IPHONE
-#import "Flurry.h"
-#endif
-
 
 #import "BSSpeechTimerDataController.h"
 
@@ -56,7 +52,9 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 @property (nonatomic, strong) NSData* archivedMemento;
 
-@property (nonatomic, strong) id<BSSpeechTimerLogicAnalytics> analytics;
+@property (nonatomic, strong, readonly) id<BSSpeechTimerLogicAnalytics> analytics;
+
+//-(void) commonInit;
 
 @end
 
@@ -69,6 +67,16 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     id<NSObject> _timerActivityToken;
 }
 
+-(instancetype) initWithAnalytics:(id<BSSpeechTimerLogicAnalytics>) analytics;
+{
+    if (self = [super init]) {
+        _analytics = analytics;
+        [self commonInit];
+    }
+    return self;
+}
+
+
 -(void) commonInit
 {
     _currentProgress = -1;
@@ -78,8 +86,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 #if TARGET_OS_IPHONE
     [defaultCenter addObserver:self selector:@selector(didReceiveMemoryWarning:) name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
 #else
-    [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
-    [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:NSApplicationWillBecomeActiveNotification object:nil];
+    
 #endif // TARGET_OS_IPHONE
     
     [defaultCenter addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
@@ -501,14 +508,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
             [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeForeground];
             memento.timerStarted = YES;
             memento.lastTimeMark = BSSpeechTimeMarkNone;
-            // TODO: add analytics for OS X as well
-#if TARGET_OS_IPHONE
-        {
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:nil timed:YES];
-        }
-#else
-            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-start"];
-#endif
+            [self.analytics recordStartTiming];
             break;
         case BSSpeechTimerStateRunning:
             // pause
@@ -554,13 +554,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 			[self pauseTimer];
 			memento.timerStarted = NO;
 			[self saveTimerHistory];
-            // TODO: add analytics for OS X as well
-#if TARGET_OS_IPHONE
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTimingSession timed:YES];
-            [Flurry endTimedEvent:BSAnalyticsBeaconSpeechTimingSession withParameters:nil];
-#else
-            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconSpeechTimingSession content:@"" term:@"timing-end"];
-#endif
+            [self.analytics recordStopTiming];
 			break;
 		case BSSpeechTimerStatePaused:
 			if (memento.timerStarted) {
@@ -764,13 +758,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 #pragma mark NSObject
 
--(id)init
-{
-    if (self = [super init]) {
-        [self commonInit];
-    }
-    return self;
-}
 
 -(void)dealloc
 {
@@ -952,6 +939,8 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     }
     return _contactStore;
 }
+
+@synthesize analytics = _analytics;
 
 #pragma mark NSCoding
 

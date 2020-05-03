@@ -28,6 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSpeechTimerLogic : NSObject
 
+-(instancetype) initWithAnalytics:(id<BSSpeechTimerLogicAnalytics>) analytics;
 
 -(BOOL) greenButtonPressed:(id) sender;
 -(BOOL) redButtonPressed:(id) sender;
@@ -72,6 +73,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @protocol BSSpeechTimerLogicAnalytics
+
+-(void) recordStartTiming;
+
+-(void) recordStopTiming;
 
 @end
 

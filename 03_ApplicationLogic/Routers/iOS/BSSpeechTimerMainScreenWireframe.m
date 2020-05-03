@@ -44,6 +44,8 @@
 #import "BSSimpleOratorIdentity.h"
 #import "RouterSupport.h"
 
+#import "BSAppCenterAnalyticsAdapter.h"
+
 #import "SpeechTimerConstants.h"
 
 typedef enum {
@@ -84,6 +86,8 @@ typedef enum {
 @property (nonatomic, readonly) NSMapTable<id,BSActionHandlerBlock>* doneHandlers;
 
 @property (nonatomic) BSSpeechTimerMainScreenActivity currentActivity;
+
+@property (nonatomic, readonly) BSAppCenterAnalyticsAdapter* appCenterAnalyticsAdapter;
 
 @end
 
@@ -573,6 +577,15 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 // MARK: - Property Access
 
+@synthesize appCenterAnalyticsAdapter = _appCenterAnalyticsAdapter;
+
+-(BSAppCenterAnalyticsAdapter *)appCenterAnalyticsAdapter {
+    if (!_appCenterAnalyticsAdapter) {
+        _appCenterAnalyticsAdapter = [BSAppCenterAnalyticsAdapter new];
+    }
+    return _appCenterAnalyticsAdapter;
+}
+
 
 @synthesize dataController = _dataController;
 
@@ -581,7 +594,8 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 -(BSSpeechTimerLogic *)speechTimerLogic
 {
     if (!_speechTimerLogic) {
-        _speechTimerLogic = [self.dataController newSpeechTimerLogic];
+        _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+        _speechTimerLogic.managedObjectContext = self.dataController.managedObjectContext;
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
     }

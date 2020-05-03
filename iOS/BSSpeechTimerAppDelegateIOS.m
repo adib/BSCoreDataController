@@ -28,6 +28,8 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
 
 
 @interface BSSpeechTimerAppDelegateIOS ()
+
+
 @property (nonatomic,strong) UIManagedDocument* document;
 // hosts windows that are not in the primary screen.
 @property (nonatomic,strong) NSMutableArray* externalWindows;
@@ -330,21 +332,18 @@ NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176
     // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later. 
     // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
     DDLogDebug(@"Did Enter Background");
-    [self.mainScreenSceneDelegate didEnterBackground];
 
 }
 
 - (void)applicationWillEnterForeground:(UIApplication *)application
 {
     // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
-    [self.mainScreenSceneDelegate willEnterForeground];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
      DDLogDebug(@"Did Become Active");
-    [self.mainScreenSceneDelegate didBecomeActive];
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application

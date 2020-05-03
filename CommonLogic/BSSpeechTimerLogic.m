@@ -74,8 +74,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
     
 #if TARGET_OS_IPHONE
-    [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:nil];
-    [defaultCenter addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:nil];
     [defaultCenter addObserver:self selector:@selector(didReceiveMemoryWarning:) name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
 #else
     [defaultCenter addObserver:self selector:@selector(applicationDidEnterBackground:) name:NSApplicationDidResignActiveNotification object:nil];
@@ -589,18 +587,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 
 #pragma mark Notification Handlers
-
--(void) applicationDidEnterBackground:(NSNotification*) notification
-{
-
-}
-
-
--(void) applicationWillEnterForeground:(NSNotification*) notification
-{
-    DDLogDebug(@"Enter foreground");
-    [self clearTimerNotifications];
-}
 
 
 -(void) coreDataControllerStoresWillChange:(NSNotification*) notification

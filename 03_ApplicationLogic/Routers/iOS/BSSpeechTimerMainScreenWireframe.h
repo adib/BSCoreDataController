@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 
 @class BSSpeechTimerDataController;
+@protocol BSSpeechTimerMainScreenWireframeDelegate;
 
 
 NS_ASSUME_NONNULL_BEGIN
@@ -16,11 +17,11 @@ NS_ASSUME_NONNULL_BEGIN
 @interface BSSpeechTimerMainScreenWireframe : NSObject
 
 
--(instancetype) initWithSessionIdentifier:(NSString*) sessionIdentifier dataController:(BSSpeechTimerDataController*) ctrl;
+-(instancetype) initWithDataController:(BSSpeechTimerDataController*) ctrl;
 
 -(UIViewController*) newInitialViewControllerWithStateRestorationActivity:(NSUserActivity* _Nullable) activity;
 
-@property(nonatomic,readonly) NSString* sessionIdentifier;
+@property (nonatomic, weak) id<BSSpeechTimerMainScreenWireframeDelegate> delegate;
 
 // `userActivity` must contain all view state that the user sees - including modal dialogs
 
@@ -34,6 +35,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(NSString*) activityType;
 
+
+@end
+
+
+@protocol BSSpeechTimerMainScreenWireframeDelegate
+
+-(void) wireframeRequestSceneRefresh:(BSSpeechTimerMainScreenWireframe*) wireframe;
 
 @end
 

@@ -12,14 +12,23 @@
 #import "BSSpeechTimerDataController.h"
 #import "BSUserInterfaceDefaults.h"
 
-@interface BSSpeechTimerMainScreenSceneDelegate()
+#import "SpeechTimerConstants.h"
+
+@interface BSSpeechTimerMainScreenSceneDelegate()<BSSpeechTimerMainScreenWireframeDelegate>
+
+-(void) didBecomeActive;
+-(void) willResignActive;
+
+-(void) didEnterBackground;
+-(void) willEnterForeground;
 
 @property (nonatomic, strong, nullable) UIWindow* window;
 
-@property (nonatomic, strong, nullable) BSSpeechTimerMainScreenWireframe* wireframe;
+@property (nonatomic, strong, null_resettable) BSSpeechTimerMainScreenWireframe* wireframe;
 
+@property (nonatomic, strong, nullable) UISceneSession* sceneSession API_AVAILABLE(ios(13.0));
 
-
+@property (nonatomic) BOOL isBackground;
 
 @end
 
@@ -28,7 +37,30 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 @implementation BSSpeechTimerMainScreenSceneDelegate
 
--(void) configureWindowWithSessionIdentifier:(NSString*) sessionIdentifier restorationActivity:(NSUserActivity* _Nullable) activity
+-(instancetype)init
+{
+    if (self = [super init]) {
+        if (@available(iOS 13.0, *)) {
+            // nothing
+        } else {
+            // setup UIApplication notifications since the scene delegate methods won't get called
+            NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+            [nc addObserver:self selector:@selector(applicationWillResignActive:) name:UIApplicationWillResignActiveNotification object:self];
+            [nc addObserver:self selector:@selector(applicationDidBecomeActive:) name:UIApplicationDidBecomeActiveNotification object:self];
+            [nc addObserver:self selector:@selector(applicationWillEnterForeground:) name:UIApplicationWillEnterForegroundNotification object:self];
+            [nc addObserver:self selector:@selector(applicationDidEnterBackground:) name:UIApplicationDidEnterBackgroundNotification object:self];
+        }
+
+    }
+    return self;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+-(void) configureWindowWithSessionRestorationActivity:(NSUserActivity* _Nullable) activity
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     UIWindow* window = self.window;
@@ -36,13 +68,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     window.opaque = YES;
     window.tintColor = params[@"tintColor"];
     
-    BSSpeechTimerDataController* dataController = [[self class] dataController];
-    BSSpeechTimerMainScreenWireframe* wireframe = self.wireframe;
-    if (!wireframe || ![sessionIdentifier isEqual:wireframe.sessionIdentifier]) {
-        wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithSessionIdentifier:sessionIdentifier dataController:dataController];
-    }
-    window.rootViewController = [wireframe newInitialViewControllerWithStateRestorationActivity:activity];
-    self.wireframe = wireframe;
+    window.rootViewController = [self.wireframe newInitialViewControllerWithStateRestorationActivity:activity];
 }
 
 
@@ -62,6 +88,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 -(void) didEnterBackground;
 {
     [self.wireframe didEnterBackground];
+    [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostASAP];
 }
 
 -(void) willEnterForeground;
@@ -75,6 +102,16 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 @synthesize window = _window;
 
 @synthesize wireframe = _wireframe;
+
+-(BSSpeechTimerMainScreenWireframe *)wireframe
+{
+    if (!_wireframe) {
+        BSSpeechTimerDataController* dataController = [[self class] dataController];
+        _wireframe = [[BSSpeechTimerMainScreenWireframe alloc] initWithDataController:dataController];
+        _wireframe.delegate = self;
+    }
+    return _wireframe;
+}
 
 
 +(void)setDataController:(BSSpeechTimerDataController *)dataController
@@ -100,8 +137,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     UIWindow* window = [[UIWindow alloc] initWithFrame:screenBounds];
     window.screen = screen;
     self.window = window;
-    NSString* sessionIdentifier = [[NSUUID UUID] UUIDString];
-    [self configureWindowWithSessionIdentifier:sessionIdentifier restorationActivity:nil];
+    [self configureWindowWithSessionRestorationActivity:nil];
     [window makeKeyAndVisible];
 }
 
@@ -111,6 +147,56 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
     self.window = nil;
 }
 
+// MARK: - Notification Handlers
+
+// MARK: Application Event Notifications - only for iOS 12 or less
+
+
+
+- (void)applicationWillResignActive:(NSNotification *)notification
+{
+    // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
+    // Use this method to pause ongoing tasks, disable timers, and throttle down OpenGL ES frame rates. Games should use this method to pause the game.
+    DDLogDebug(@"Will resign active");
+    [self willResignActive];
+}
+
+- (void)applicationDidEnterBackground:(NSNotification *)notification
+{
+    // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later.
+    // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+    DDLogDebug(@"Did Enter Background");
+    [self didEnterBackground];
+
+}
+
+- (void)applicationWillEnterForeground:(NSNotification *)notification
+{
+    // Called as part of the transition from the background to the inactive state; here you can undo many of the changes made on entering the background.
+    [self willEnterForeground];
+}
+
+- (void)applicationDidBecomeActive:(NSNotification *)notification
+{
+    // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+     DDLogDebug(@"Did Become Active");
+    [self didBecomeActive];
+}
+
+
+// MARK: - BSSpeechTimerMainScreenWireframeDelegate
+
+-(void)wireframeRequestSceneRefresh:(BSSpeechTimerMainScreenWireframe *)wireframe
+{
+    if (@available(iOS 13.0, *)) {
+        UISceneSession* session = self.sceneSession;
+        if (session && self.isBackground) {
+            [[UIApplication sharedApplication] requestSceneSessionRefresh:session];
+        }
+    } else {
+        // Fallback on earlier versions
+    }
+}
 // MARK: - UISceneDelegate
 
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)connectionOptions API_AVAILABLE(ios(13.0));
@@ -131,7 +217,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
             restorationActivity = session.stateRestorationActivity;
         }
         DDLogDebug(@"Window Scene did connect with ID: %@ - delegate %@", sessionIdentifier, self);
-        [self configureWindowWithSessionIdentifier:sessionIdentifier  restorationActivity:session.stateRestorationActivity];
+        [self configureWindowWithSessionRestorationActivity:session.stateRestorationActivity];
         [window makeKeyAndVisible];
     }
 }
@@ -170,6 +256,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 -(void)sceneWillEnterForeground:(UIScene *)scene API_AVAILABLE(ios(13.0))
 {
     [self willEnterForeground];
+    self.isBackground = NO;
 }
 
 @end

@@ -306,6 +306,18 @@ enum {
     return NO;
 }
 
+
+- (void)applicationWillResignActive:(NSNotification *)notification;
+{
+    [self.speechTimerLogic willResignActive];
+}
+
+
+- (void)applicationDidBecomeActive:(NSNotification *)notification;
+{
+    [self.speechTimerLogic didBecomeActive];
+}
+
 #pragma mark State Restoration
 
 - (void)application:(NSApplication *)app willEncodeRestorableState:(NSCoder *)coder

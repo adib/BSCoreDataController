@@ -93,10 +93,9 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 @implementation BSSpeechTimerMainScreenWireframe
 
--(instancetype)initWithSessionIdentifier:(NSString*)sessionIdentifier dataController:(BSSpeechTimerDataController *)ctrl
+-(instancetype) initWithDataController:(BSSpeechTimerDataController*) ctrl;
 {
     if(self = [super init]) {
-        _sessionIdentifier = sessionIdentifier;
         _dataController = ctrl;
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
         [nc addObserver:self
@@ -567,9 +566,24 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 }
 
 
+-(void) updateTimeMark:(NSNotification*) notification
+{
+    NSDictionary* userInfo = notification.userInfo;
+    if (userInfo) {
+        BSSpeechTimeMark lastTimeMark = [userInfo[BSSpeechTimerLogicPreviousTimeMarkKey] intValue];
+        BSSpeechTimeMark currentTimeMark = [userInfo[BSSpeechTimerLogicCurrentTimeMarkKey] intValue];
+        if (lastTimeMark != currentTimeMark) {
+            [self.delegate wireframeRequestSceneRefresh: self];
+        }
+    } else {
+        [self.delegate wireframeRequestSceneRefresh: self];
+    }
+}
+
+
+
 // MARK: - Property Access
 
-@synthesize sessionIdentifier = _sessionIdentifier;
 
 @synthesize dataController = _dataController;
 
@@ -578,9 +592,9 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 -(BSSpeechTimerLogic *)speechTimerLogic
 {
     if (!_speechTimerLogic) {
-        // ensure speech types are configured
-        [self speechConfigLogic];
         _speechTimerLogic = [self.dataController newSpeechTimerLogic];
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
     }
     return _speechTimerLogic;
 }

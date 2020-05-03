@@ -1253,6 +1253,8 @@
 		C07A4E39244FCB1200B932E1 /* 02_BusinessLogic */ = {
 			isa = PBXGroup;
 			children = (
+				C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */,
+				C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */,
 				C09D6358179ACB9800823647 /* BSSpeechTimerMemento.h */,
 				C09D6359179ACB9800823647 /* BSSpeechTimerMemento.m */,
 				C09D635C179AD02000823647 /* BSSpeechTimerLogic.h */,
@@ -1849,8 +1851,6 @@
 			children = (
 				C0C631141789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.h */,
 				C0C631151789A63500DEFA67 /* BSSpeechTimerAppDelegateLogic.m */,
-				C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */,
-				C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */,
 				C078EFF317AE4B0F006368FE /* BSSpeechConfigLogic.h */,
 				C078EFF417AE4B0F006368FE /* BSSpeechConfigLogic.m */,
 				C0F661CB17AFD447006DB8B6 /* SpeechTimerConstants.h */,

@@ -416,52 +416,33 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
     }
     
     NSUserActivity* restorationActivity = [self.mainScreenSceneDelegate stateRestorationActivity];
-    id<NSUserActivityDelegate> restorationActivityDelegate = [restorationActivity delegate];
-    if (restorationActivityDelegate) {
-        [restorationActivityDelegate userActivityWillSave:restorationActivity];
-    }
-    NSError* activityEncodeError = nil;
-    NSData* userActivityInfoData;
-    if (@available(iOS 11.0, *)) {
-        userActivityInfoData = [NSKeyedArchiver archivedDataWithRootObject:restorationActivity.userInfo requiringSecureCoding:YES error:&activityEncodeError];
-    } else {
-        // Fallback on earlier versions
-        userActivityInfoData = [NSKeyedArchiver archivedDataWithRootObject:restorationActivity.userInfo];
-    }
-    if (activityEncodeError) {
-        DDLogError(@"Error encoding activity: %@", activityEncodeError);
-    }
-    if (userActivityInfoData) {
-        [coder encodeObject:userActivityInfoData forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+    if (restorationActivity) {
+        id<NSUserActivityDelegate> restorationActivityDelegate = [restorationActivity delegate];
+        if (restorationActivityDelegate) {
+            [restorationActivityDelegate userActivityWillSave:restorationActivity];
+        }
         [coder encodeObject:restorationActivity.activityType forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
+        
+        NSDictionary* activityInfo = [restorationActivity userInfo];
+        if (activityInfo) {
+            [coder encodeObject:activityInfo forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        }
+        self.stateRestorationActivity = restorationActivity;
     }
-    self.stateRestorationActivity = restorationActivity;
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
 {
     NSString* restorationActivityType = [coder decodeObjectOfClass:[NSString class] forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
     if (restorationActivityType) {
-        NSData* restorationActivityData = [coder decodeObjectOfClass:[NSData class] forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
-        if (restorationActivityData) {
-            NSDictionary* userInfo;
-            NSError* unarchiveError = nil;
-            if (@available(iOS 11.0, *)) {
-                /// see `[NSUserActivity userInfo]` for list of allowed classes.
-                NSSet* allowedClasses = [NSSet setWithObjects:[NSArray class], [NSData class],[NSDate class], [NSDictionary class], [NSNull class], [NSNumber class], [NSSet class], [NSString class], [NSURL class], nil];
-                userInfo = [NSKeyedUnarchiver unarchivedObjectOfClasses:allowedClasses fromData:restorationActivityData error:&unarchiveError];
-            } else {
-                userInfo = [NSKeyedUnarchiver unarchiveObjectWithData:restorationActivityData];
-            }
-            if (unarchiveError) {
-                DDLogError(@"Error decoding restoration activity info: %@", unarchiveError);
-            }
-            if (userInfo) {
-                NSUserActivity* restorationActivity = [[NSUserActivity alloc] initWithActivityType:restorationActivityType];
-                [restorationActivity addUserInfoEntriesFromDictionary:userInfo];
-                self.stateRestorationActivity = restorationActivity;
-            }
+        /// see `[NSUserActivity userInfo]` for list of allowed classes.
+        NSSet* allowedClasses = [NSSet setWithObjects:[NSArray class], [NSData class],[NSDate class], [NSDictionary class], [NSNull class], [NSNumber class], [NSSet class], [NSString class], [NSURL class], nil];
+        NSDictionary* restorationActivityInfo = [coder decodeObjectOfClasses:allowedClasses forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        NSUserActivity* restorationActivity = [[NSUserActivity alloc] initWithActivityType:restorationActivityType];
+        if (restorationActivityInfo) {
+            [restorationActivity addUserInfoEntriesFromDictionary:restorationActivityInfo];
         }
+        self.stateRestorationActivity = restorationActivity;
     }
 }
 

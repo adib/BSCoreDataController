@@ -594,10 +594,13 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 -(BSSpeechTimerLogic *)speechTimerLogic
 {
     if (!_speechTimerLogic) {
-        _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
-        _speechTimerLogic.managedObjectContext = self.dataController.managedObjectContext;
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+        BSSpeechTimerDataController* dataController = self.dataController;
+        if (dataController) {
+            _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechTimerLogic.managedObjectContext = dataController.managedObjectContext;
+            NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+            [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+        }
     }
     return _speechTimerLogic;
 }

@@ -29,6 +29,8 @@
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
 
+#import "BSAppCenterAnalyticsAdapter.h"
+
 @interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations>
 
 @property (weak) IBOutlet NSMenu *windowMenu;
@@ -55,6 +57,9 @@
 @property (nonatomic, strong, readonly) BSSpeechTimerLogic* speechTimerLogic;
 @property (nonatomic, strong, readonly) BSSpeechHistoryLogic* speechHistoryLogic;
 @property (nonatomic, strong, readonly) BSSpeechConfigLogic* speechConfigLogic;
+
+@property (nonatomic, readonly) BSAppCenterAnalyticsAdapter* appCenterAnalyticsAdapter;
+
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
@@ -468,7 +473,10 @@ enum {
 -(BSSpeechTimerLogic *)speechTimerLogic
 {
     if (!_speechTimerLogic) {
-        _speechTimerLogic = [_speechTimerDataController newSpeechTimerLogic];
+        if (_speechTimerDataController) {
+            _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechTimerLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
     }
     return _speechTimerLogic;
 }
@@ -495,6 +503,17 @@ enum {
     }
     return _speechConfigLogic;
 }
+
+
+@synthesize appCenterAnalyticsAdapter = _appCenterAnalyticsAdapter;
+
+-(BSAppCenterAnalyticsAdapter *)appCenterAnalyticsAdapter {
+    if (!_appCenterAnalyticsAdapter) {
+        _appCenterAnalyticsAdapter = [BSAppCenterAnalyticsAdapter new];
+    }
+    return _appCenterAnalyticsAdapter;
+}
+
 
 #pragma mark NSUserInterfaceValidations
 

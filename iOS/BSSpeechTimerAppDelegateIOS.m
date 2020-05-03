@@ -10,7 +10,6 @@
 #import <AppCenterAnalytics/AppCenterAnalytics.h>
 #import <AppCenterCrashes/AppCenterCrashes.h>
 
-#import "Flurry.h"
 #import "BSPangaturKeluwihan.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
@@ -25,9 +24,6 @@
 
 #import "BSSpeechTimerMainScreenSceneDelegate.h"
 #import "BSTimerDisplaySceneDelegate.h"
-
-NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
-
 
 NSString* const BSSpeechTimerAppDelegateRestorationBundleVersionKey = @"com.basilsalad.speechtimer.restore.bundle-version";
 
@@ -202,8 +198,6 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
 {
     [self applicationDidFinishLaunching];
     // we're using CrashLytics here
-    [Flurry setCrashReportingEnabled:NO];
-    [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
     
     [MSAppCenter start:@"68bf1f1c-ad92-4249-911c-e1c1e992b9fc" withServices:@[
         [MSAnalytics class],
@@ -239,8 +233,7 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
                 DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
-                [Flurry logEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
-                
+                [MSAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
                 dataControllerOpenCompletionBlock = nil;
                 UIApplication* app = [UIApplication sharedApplication];
                 [app ignoreSnapshotOnNextApplicationLaunch];
@@ -291,7 +284,8 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
 {
     NSDictionary* userInfo = notification.userInfo;
     if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-        [Flurry logEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+        [MSAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+
     }
 }
 

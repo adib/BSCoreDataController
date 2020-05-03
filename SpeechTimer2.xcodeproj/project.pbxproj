@@ -34,7 +34,6 @@
 		C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */ = {isa = PBXBuildFile; fileRef = C00E5FE518EFE27300F83758 /* BSToolbar.m */; };
 		C011F6B819E570EB00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
-		C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C01928271D028E68006A94FC /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
 		C01928361D02A837006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01928371D02A837006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
@@ -114,7 +113,6 @@
 		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05AEDCA18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
 		C05AEDCB18968F9F00C0745A /* BSWebTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = C05AEDC918968F9F00C0745A /* BSWebTracker.m */; };
-		C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928241D028E68006A94FC /* Crashlytics.framework */; };
 		C05B53741D1D3CD400DBC311 /* Fabric.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928251D028E68006A94FC /* Fabric.framework */; };
 		C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21123096BD5001B133A /* CommonLogicTests.m */; };
 		C05BD21A23096C75001B133A /* BSSpeechHistoryReportTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */; };
@@ -602,7 +600,6 @@
 		C00561B3187153CB00EC3E38 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreImage.framework; sourceTree = DEVELOPER_DIR; };
 		C00E5FE418EFE27300F83758 /* BSToolbar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSToolbar.h; sourceTree = "<group>"; };
 		C00E5FE518EFE27300F83758 /* BSToolbar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSToolbar.m; sourceTree = "<group>"; };
-		C01928241D028E68006A94FC /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = "Externals/CrashLytics-iOS/Crashlytics.framework"; sourceTree = "<group>"; };
 		C01928251D028E68006A94FC /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = "Externals/CrashLytics-iOS/Fabric.framework"; sourceTree = "<group>"; };
 		C019282E1D02A1E0006A94FC /* libFlurry_7.6.3.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libFlurry_7.6.3.a; path = Flurry/libFlurry_7.6.3.a; sourceTree = "<group>"; };
 		C01928341D02A837006A94FC /* libcrypto.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libcrypto.a; path = "Externals/openssl-1.0.2g-iOS/lib/libcrypto.a"; sourceTree = "<group>"; };
@@ -948,7 +945,6 @@
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
 				C0A8948D188D3B9A0082CE08 /* CoreImage.framework in Frameworks */,
 				C0A8948E188D3B9A0082CE08 /* CoreMotion.framework in Frameworks */,
-				C05B53731D1D3CC100DBC311 /* Crashlytics.framework in Frameworks */,
 				C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */,
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
@@ -977,7 +973,6 @@
 				C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */,
 				C01928361D02A837006A94FC /* libcrypto.a in Frameworks */,
 				C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */,
-				C01928261D028E68006A94FC /* Crashlytics.framework in Frameworks */,
 				C045619817B2545700E39CBC /* QuartzCore.framework in Frameworks */,
 				C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */,
 				C01928271D028E68006A94FC /* Fabric.framework in Frameworks */,
@@ -1133,7 +1128,6 @@
 			children = (
 				C01928341D02A837006A94FC /* libcrypto.a */,
 				C01928351D02A837006A94FC /* libssl.a */,
-				C01928241D028E68006A94FC /* Crashlytics.framework */,
 				C01928251D028E68006A94FC /* Fabric.framework */,
 			);
 			name = "Frameworks-iOS";
@@ -1154,20 +1148,6 @@
 				C0334D6918853D09006F2C0A /* MacImages.xcassets */,
 			);
 			path = Resources;
-			sourceTree = "<group>";
-		};
-		C033AFD9184E2F500023E313 /* CrashLytics-iOS */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "CrashLytics-iOS";
-			sourceTree = "<group>";
-		};
-		C04EAE50184E314E004A9193 /* CrashLytics-OSX */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "CrashLytics-OSX";
 			sourceTree = "<group>";
 		};
 		C0556B7D17F323D0005856A7 /* AppLogic */ = {
@@ -1784,8 +1764,6 @@
 				C0E84510187925DC0021E821 /* UIImageEffects */,
 				C0F5651E1873F825009233F7 /* FlurryAnalytics */,
 				C06F7CC1186ABD430027E9BB /* OpenSSL */,
-				C04EAE50184E314E004A9193 /* CrashLytics-OSX */,
-				C033AFD9184E2F500023E313 /* CrashLytics-iOS */,
 				C0E16949183E454500021E9F /* BSCoreDataController */,
 				C09FE32317D372D9009CFC9E /* BSManagedDocument */,
 				C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */,

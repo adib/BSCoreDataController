@@ -10,15 +10,12 @@ PODS:
   - CocoaLumberjack (3.5.3):
     - CocoaLumberjack/Core (= 3.5.3)
   - CocoaLumberjack/Core (3.5.3)
-  - Crashlytics (3.13.1):
-    - Fabric (~> 1.10.1)
   - Fabric (1.10.1)
   - Flurry-iOS-SDK/FlurrySDK (9.3.1)
 
 DEPENDENCIES:
-  - AppCenter
+  - AppCenter (= 2.2.0)
   - CocoaLumberjack (= 3.5.3)
-  - Crashlytics (= 3.13.1)
   - Fabric (= 1.10.1)
   - Flurry-iOS-SDK/FlurrySDK
 
@@ -26,17 +23,15 @@ SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - AppCenter
     - CocoaLumberjack
-    - Crashlytics
     - Fabric
     - Flurry-iOS-SDK
 
 SPEC CHECKSUMS:
   AppCenter: c809e69d93218b9861b4f8e54ded8dcf4d2131e7
   CocoaLumberjack: 2f44e60eb91c176d471fdba43b9e3eae6a721947
-  Crashlytics: 5aa8e90dcbf2f34898b4f5a0037787531246cca0
   Fabric: f6f21452846788bb44595d73e9909d79d328e617
   Flurry-iOS-SDK: 5d782d740c5e95389c327d38245b3db4bb471fd7
 
-PODFILE CHECKSUM: 42df9c477e5b9829f34e5896e51c0b42e1814832
+PODFILE CHECKSUM: a07a64ce3c2dbcc915dea2437d0fd6a6b651a6a8
 
 COCOAPODS: 1.9.1

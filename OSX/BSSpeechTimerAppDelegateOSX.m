@@ -7,6 +7,10 @@
 //
 #import <QuartzCore/QuartzCore.h>
 
+#import <AppCenter/AppCenter.h>
+#import <AppCenterAnalytics/AppCenterAnalytics.h>
+#import <AppCenterCrashes/AppCenterCrashes.h>
+
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
@@ -181,7 +185,10 @@ enum {
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
     [self applicationDidFinishLaunching];
-
+    [MSAppCenter start:@"1810b372-9ac3-410d-a40f-d7e95d06b2cd" withServices:@[
+      [MSAnalytics class],
+      [MSCrashes class]
+    ]];
 
     NSDictionary* userInfo = aNotification.userInfo;
     self.launchInfo = userInfo;

@@ -13,8 +13,8 @@
 - Time Signal Display
     - iOS use `BSTimeIntervalView` for time light displays to make it consistent with the macOS app
     - Use monospaced digit as time interval font.
- - Crash Reporting moved from CrashLytics to App Center
- - Analytics moved from Flurry to App Center
+ - Crash Reporting moved from CrashLytics to App Center  (iOS and macOS)
+ - Analytics moved from Flurry to App Center (iOS)
  
  ## Removed
  

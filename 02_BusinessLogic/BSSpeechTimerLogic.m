@@ -56,6 +56,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 @property (nonatomic, strong) NSData* archivedMemento;
 
+@property (nonatomic, strong) id<BSSpeechTimerLogicAnalytics> analytics;
+
 @end
 
 

@@ -18,6 +18,7 @@ target "SpeechTimerHDbeta" do
 
 	pod 'CocoaLumberjack', '3.5.3'
 	pod 'Fabric', '1.10.1'
+	pod 'AppCenter', '2.2.0'
 end
 
 target "SpeechTimer" do
@@ -38,6 +39,7 @@ target "SpeechTimerBeta" do
 	platform :osx, "10.10"
 	pod 'CocoaLumberjack', '3.5.3'
 	pod 'Fabric', '1.10.1'
+	pod 'AppCenter', '2.2.0'
 end
 
 

@@ -128,6 +128,10 @@
 		C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6963178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m */; };
 		C06C6967178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6966178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m */; };
 		C06C696A178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m in Sources */ = {isa = PBXBuildFile; fileRef = C06C6969178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m */; };
+		C06D3B3E245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */; };
+		C06D3B3F245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */; };
+		C06D3B40245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */; };
+		C06D3B41245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */; };
 		C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C072544B187184930018FD96 /* BSOverlayGrabHandleView.m in Sources */ = {isa = PBXBuildFile; fileRef = C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */; };
@@ -698,6 +702,8 @@
 		C06C6966178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeEditViewController_Phone.m; sourceTree = "<group>"; };
 		C06C6968178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeEditViewController_Pad.h; sourceTree = "<group>"; };
 		C06C6969178EE61F00F495F4 /* BSSpeechTypeEditViewController_Pad.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTypeEditViewController_Pad.m; sourceTree = "<group>"; };
+		C06D3B3C245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSAppCenterAnalyticsAdapter.h; sourceTree = "<group>"; };
+		C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSAppCenterAnalyticsAdapter.m; sourceTree = "<group>"; };
 		C06F7CCD186AC0310027E9BB /* StoreKitExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreKitExtras.h; sourceTree = "<group>"; };
 		C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreKitExtras.m; sourceTree = "<group>"; };
 		C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayGrabHandleView.h; sourceTree = "<group>"; };
@@ -1047,6 +1053,8 @@
 			children = (
 				403CA6CF2450171700B76E41 /* BSTemplateProcessorMG.h */,
 				403CA6D02450171700B76E41 /* BSTemplateProcessorMG.m */,
+				C06D3B3C245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.h */,
+				C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */,
 			);
 			path = Adapters;
 			sourceTree = "<group>";
@@ -2469,6 +2477,7 @@
 				C0A89450188D3B9A0082CE08 /* UIKitAdditions.m in Sources */,
 				C0A89451188D3B9A0082CE08 /* BSSettingsViewController_Phone.m in Sources */,
 				C0A89452188D3B9A0082CE08 /* UIExtras.m in Sources */,
+				C06D3B41245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */,
 				C0A89453188D3B9A0082CE08 /* BSSpeechConfigViewControllerIOS.m in Sources */,
 				C0A89454188D3B9A0082CE08 /* KSExtensibleManagedObject.m in Sources */,
 				C0A89455188D3B9A0082CE08 /* BSSettingsViewController_Pad.m in Sources */,
@@ -2564,6 +2573,7 @@
 				C0882F6B1942039600AC4076 /* BSPangaturKeluwihanMas.m in Sources */,
 				C08D9B071784689B003F6276 /* UIExtras.m in Sources */,
 				C0BF5A4B1787059800E66199 /* BSSpeechConfigViewControllerIOS.m in Sources */,
+				C06D3B3E245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */,
 				C0C7B4531787B4CB0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0BF5A5A17870ED100E66199 /* BSSettingsViewController_Pad.m in Sources */,
 				C01C1BCB1790F0CB00B17495 /* BSTextFieldCellIOS.m in Sources */,
@@ -2686,6 +2696,7 @@
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C0A8D7B024556188000C1D94 /* RouterSupport.m in Sources */,
+				C06D3B3F245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */,
 				C08D9B081784689B003F6276 /* UIExtras.m in Sources */,
 				C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */,
 				C0C7B44B1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
@@ -2802,6 +2813,7 @@
 				C0DA7D77188D34A200D6FE40 /* UIExtras.m in Sources */,
 				C0DA7D78188D34A200D6FE40 /* BSUserInterfaceDefaults.m in Sources */,
 				C0A8D7B124556188000C1D94 /* RouterSupport.m in Sources */,
+				C06D3B40245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */,
 				C0DA7D79188D34A200D6FE40 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C0DA7D7B188D34A200D6FE40 /* BSLookupTextField.m in Sources */,
 				C0DA7D7C188D34A200D6FE40 /* _BSSpeechLog.m in Sources */,

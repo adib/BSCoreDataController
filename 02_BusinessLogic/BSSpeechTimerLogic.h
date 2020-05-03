@@ -19,13 +19,14 @@
 @class BSSpeechType;
 @class BSSpeechLog;
 @class BSSpeechTimerMemento;
+@protocol BSSpeechTimerLogicAnalytics;
 // ---
 
 NS_ASSUME_NONNULL_BEGIN
 
 // ---
 
-@interface BSSpeechTimerLogic : NSObject<NSCoding>
+@interface BSSpeechTimerLogic : NSObject
 
 
 -(BOOL) greenButtonPressed:(id) sender;
@@ -68,6 +69,12 @@ NS_ASSUME_NONNULL_BEGIN
 -(void) wakeUp;
 
 @end
+
+
+@protocol BSSpeechTimerLogicAnalytics
+
+@end
+
 
 #if !TARGET_OS_IPHONE
 @interface NSObject (SpeechTimerLogic)

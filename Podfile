@@ -4,7 +4,6 @@ source 'https://github.com/CocoaPods/Specs.git'
 
 target "SpeechTimerHD" do
 	platform :ios, "9.3"
-	pod 'Flurry-iOS-SDK/FlurrySDK' #Analytics Pod
 
 	pod 'CocoaLumberjack', '3.5.3'
 	pod 'Fabric', '1.10.1'
@@ -14,8 +13,6 @@ end
 
 target "SpeechTimerHDbeta" do
 	platform :ios, "9.3"
-	pod 'Flurry-iOS-SDK/FlurrySDK' #Analytics Pod
-
 	pod 'CocoaLumberjack', '3.5.3'
 	pod 'Fabric', '1.10.1'
 	pod 'AppCenter', '2.2.0'

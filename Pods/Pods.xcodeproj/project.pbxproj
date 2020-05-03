@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXAggregateTarget section */
+		1A2D25FD135BF892974EB061CE1B0000 /* AppCenter-macOS */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 02367F80815FC1F435BAA31F20757A41 /* Build configuration list for PBXAggregateTarget "AppCenter-macOS" */;
+			buildPhases = (
+			);
+			dependencies = (
+			);
+			name = "AppCenter-macOS";
+		};
 		3C017F5714912E78F8E12CD7690F4C03 /* Fabric-macOS */ = {
 			isa = PBXAggregateTarget;
 			buildConfigurationList = 60331B4F1326E38EB0EBA95B7B8D1184 /* Build configuration list for PBXAggregateTarget "Fabric-macOS" */;
@@ -15,7 +24,6 @@
 			dependencies = (
 			);
 			name = "Fabric-macOS";
-			productName = "Fabric-macOS";
 		};
 		4B935428109CA2E82F142C06C1EAA4F3 /* Crashlytics-iOS */ = {
 			isa = PBXAggregateTarget;
@@ -26,7 +34,6 @@
 				397E30D99A4DAFC582E54BFC6F666522 /* PBXTargetDependency */,
 			);
 			name = "Crashlytics-iOS";
-			productName = "Crashlytics-iOS";
 		};
 		72A5DE2C8996B647F2BA952A9D21F4D0 /* Fabric-iOS */ = {
 			isa = PBXAggregateTarget;
@@ -36,7 +43,6 @@
 			dependencies = (
 			);
 			name = "Fabric-iOS";
-			productName = "Fabric-iOS";
 		};
 		D7D67A0720C8BF098A37A61315FEA5D7 /* Crashlytics-macOS */ = {
 			isa = PBXAggregateTarget;
@@ -47,87 +53,95 @@
 				06999F069AB507C89837D2C5A0943AB6 /* PBXTargetDependency */,
 			);
 			name = "Crashlytics-macOS";
-			productName = "Crashlytics-macOS";
+		};
+		E09FDA313FBAD6D9E13895033456ECAA /* AppCenter-iOS */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 80F7912B07514AECE91A3B4B04F3B3F1 /* Build configuration list for PBXAggregateTarget "AppCenter-iOS" */;
+			buildPhases = (
+			);
+			dependencies = (
+			);
+			name = "AppCenter-iOS";
 		};
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
 		00E660B3495042B0B53403ABFD7D6AB8 /* Pods-SpeechTimerScaffold-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = CE2BD78ED33D5339167A464ADFC0F162 /* Pods-SpeechTimerScaffold-dummy.m */; };
-		0405B10F73954FB213D469A5197F8C2C /* DDFileLogger+Buffering.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B33D3BF75DCECE98B8C763E16C421B8 /* DDFileLogger+Buffering.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		0712C8153FB5C0DB59C758E85E8EF5E0 /* DDLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 364AA5C06A34468E68CED658688B3474 /* DDLog.m */; };
-		0D9DFC9DEC803449B64E00B801F5B67F /* CLIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 35CCC0C63BE6F879B354643419835BBB /* CLIColor.m */; };
-		12796ED9D99A61C3BC69A0B67F7217E2 /* DDOSLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 771E313A7818F3A2EE7C808A86B08D08 /* DDOSLogger.m */; };
-		13FB84A9332A79CA3F1979BDFA87E504 /* DDFileLogger+Buffering.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A9058F65E95C9CFD2BA1ECCC88DDAA9 /* DDFileLogger+Buffering.m */; };
-		1862A8BB2C6490E5509E9D971A9DDD45 /* CLIColor.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B8538E47A6C2DE973101484838ECA4E /* CLIColor.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		20B80F117D98085484FE451272DAD37A /* DDLegacyMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = E415D486B00BA5DCBBA317C863390011 /* DDLegacyMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		23CD3FC3E720D940B933F2188C1EDFC9 /* Pods-SpeechTimerHD-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CE589B89865884921F144A5D83AE100 /* Pods-SpeechTimerHD-dummy.m */; };
-		256318230A12B1091BB08130998F324E /* DDLoggerNames.h in Headers */ = {isa = PBXBuildFile; fileRef = D6465C94429B62C10425E8339EF67EBC /* DDLoggerNames.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		25F85C7A31DF5DF7142D74558F1F7DA4 /* DDFileLogger+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B149D1AE3D7FF0B88BBCC8E923FFD9B /* DDFileLogger+Internal.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		263CE42B175FF0438CA8E26A226879A8 /* DDASLLogCapture.h in Headers */ = {isa = PBXBuildFile; fileRef = 172BAA86ADA6713B7BA357C46970A1CB /* DDASLLogCapture.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		33DC0EEE0C12595E2BD842B2CB0EB6EB /* DDOSLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 8143E078987AF74DE9F6AAD5AC8B24C4 /* DDOSLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		358F49D01ADA3337D57F59BBE41D665F /* CocoaLumberjack-iOS-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = A817385DD8F0B7002411C9734B051136 /* CocoaLumberjack-iOS-dummy.m */; };
+		0405B10F73954FB213D469A5197F8C2C /* DDFileLogger+Buffering.h in Headers */ = {isa = PBXBuildFile; fileRef = 5BC31FFFD093A2FD24209B9070ABAA61 /* DDFileLogger+Buffering.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		0712C8153FB5C0DB59C758E85E8EF5E0 /* DDLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 011DF59E6C743BB2535A749A09F9C2AE /* DDLog.m */; };
+		0D9DFC9DEC803449B64E00B801F5B67F /* CLIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 46EF78A498C1C717B2521973DFEB4418 /* CLIColor.m */; };
+		12796ED9D99A61C3BC69A0B67F7217E2 /* DDOSLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 373DA18A3464EC7D8A3ACCFB4C9502F3 /* DDOSLogger.m */; };
+		13FB84A9332A79CA3F1979BDFA87E504 /* DDFileLogger+Buffering.m in Sources */ = {isa = PBXBuildFile; fileRef = FFD07F7199C24561199852A57B1A749F /* DDFileLogger+Buffering.m */; };
+		1862A8BB2C6490E5509E9D971A9DDD45 /* CLIColor.h in Headers */ = {isa = PBXBuildFile; fileRef = 54C50BFF3EC05BBA716F70AFEEC12E94 /* CLIColor.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		20B80F117D98085484FE451272DAD37A /* DDLegacyMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = BA40F5FA55D214A9E8453116B87DCD28 /* DDLegacyMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		256318230A12B1091BB08130998F324E /* DDLoggerNames.h in Headers */ = {isa = PBXBuildFile; fileRef = 98643F4941C0AC28225DB303FB7B74C9 /* DDLoggerNames.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		25F85C7A31DF5DF7142D74558F1F7DA4 /* DDFileLogger+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 988EA48C08568E9219EE76791F2FF010 /* DDFileLogger+Internal.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		263CE42B175FF0438CA8E26A226879A8 /* DDASLLogCapture.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C0A9E808468C2862C2B17AFF5D7AF85 /* DDASLLogCapture.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		2F084FDA84546A3FE886C14A4CCECF8D /* Pods-SpeechTimer-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 9E7B854CF5E76CACAFBC123759CAD0CC /* Pods-SpeechTimer-dummy.m */; };
+		33DC0EEE0C12595E2BD842B2CB0EB6EB /* DDOSLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 7EA3E9FDB11AB5005D7BB6489E43C108 /* DDOSLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		358F49D01ADA3337D57F59BBE41D665F /* CocoaLumberjack-iOS-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = DE70E8787624757CAD986F36DC7097FA /* CocoaLumberjack-iOS-dummy.m */; };
 		3984055E1359B99FE31A4BBA79FDA95C /* Pods-SpeechTimerHDbeta-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 376C78D6DA02B21E9D978CBB5DC2DE74 /* Pods-SpeechTimerHDbeta-dummy.m */; };
-		3DB0C4F371F624C5EB9DF37CF12C0477 /* DDContextFilterLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 1DD6FB3D64ED7EB411CEC54059B6610F /* DDContextFilterLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		3FAAE2D73F2908F53D907062D9FFB6F3 /* DDFileLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B23E0B938FC41CEF56D745740749F16 /* DDFileLogger.m */; };
-		4C585520457FCF249C7293074FC3FCBD /* DDLoggerNames.h in Headers */ = {isa = PBXBuildFile; fileRef = D6465C94429B62C10425E8339EF67EBC /* DDLoggerNames.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		54641C1D43F6CADD5DA118C4ACC13D1D /* DDMultiFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 08B7D89EFAFFEBE026D5019463154911 /* DDMultiFormatter.m */; };
-		58D61C2D9113CF2964E20360D4B77903 /* DDLoggerNames.m in Sources */ = {isa = PBXBuildFile; fileRef = DC46DC78FE6A9B10B144A8C9091D0DE8 /* DDLoggerNames.m */; };
-		59CA28C2F4DBC46849AB1B6CCBC71734 /* DDASLLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 2F136DD9D05AF7B47601352630C81F57 /* DDASLLogger.m */; };
-		602C65DA1263BFA1B72D5D0CCC580D94 /* DDFileLogger+Buffering.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B33D3BF75DCECE98B8C763E16C421B8 /* DDFileLogger+Buffering.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		6216D599C0DD53670E7963742941C798 /* DDLogMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 173C3D538ED8CBC2C734EE5720A8004D /* DDLogMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		66E643C93B52C146FDF7070FC5BCA0D8 /* CLIColor.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B8538E47A6C2DE973101484838ECA4E /* CLIColor.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		6846F706BCC5C692550F16A5D654562D /* DDASLLogCapture.h in Headers */ = {isa = PBXBuildFile; fileRef = 172BAA86ADA6713B7BA357C46970A1CB /* DDASLLogCapture.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		69DAB306DFBFAF7E61A323C49D795AF4 /* CocoaLumberjack.h in Headers */ = {isa = PBXBuildFile; fileRef = 551E1C66B36F470FFF4ECB5A0F023A53 /* CocoaLumberjack.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		6AB0C6D87E6A2E3F298A7180B6D01DCE /* DDFileLogger+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B149D1AE3D7FF0B88BBCC8E923FFD9B /* DDFileLogger+Internal.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		6FABDABBB559362CB6D8A0E420C2F63B /* DDContextFilterLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4849FF947A621226F50D21BA4A28F28F /* DDContextFilterLogFormatter.m */; };
-		7022CE58CB7E9E31E6CE7CAD4563F226 /* DDASLLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = B9BF7006B6311B014BBE070D5CEA773C /* DDASLLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		73B84C6332BD08614264B7E8947A082A /* DDContextFilterLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 4849FF947A621226F50D21BA4A28F28F /* DDContextFilterLogFormatter.m */; };
-		74151F65E63F4A230BCA75F3B83D488B /* DDDispatchQueueLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 24E924EDC1CDEC44F6DD414B872A1594 /* DDDispatchQueueLogFormatter.m */; };
-		7A2755B55A5FD06419323D5FFD1141CD /* DDLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 3305EC065BE4008AE070D3E1CE82A790 /* DDLog.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		7E497B95C643C78557775EBBA926B511 /* DDLog+LOGV.h in Headers */ = {isa = PBXBuildFile; fileRef = 01654842DDAFC05631D7B4B06709A06D /* DDLog+LOGV.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		810AFB0E81F75DFB872D8E01CF9FDA46 /* CLIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 35CCC0C63BE6F879B354643419835BBB /* CLIColor.m */; };
-		814020F2C1F3F8FA6443E55A2A5F4337 /* DDASLLogCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = 65740B41128393360692B9F48F517C21 /* DDASLLogCapture.m */; };
-		8442F97364BB2BEB8BEC57B509EC7FEF /* DDFileLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B23E0B938FC41CEF56D745740749F16 /* DDFileLogger.m */; };
-		89FDD2AE830BF783EB53A4326F39130F /* DDLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 3305EC065BE4008AE070D3E1CE82A790 /* DDLog.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		8B17B853488469DDDB80EB9ACF21976D /* DDFileLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = DF94240E57BF8A45C06DBB1DF93EBF51 /* DDFileLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		8EED1B258FF7A54DDBC54DB120B30125 /* FlurrySessionBuilder.h in Headers */ = {isa = PBXBuildFile; fileRef = A4AFEEBBDF7AE780C7492EE5A7A21912 /* FlurrySessionBuilder.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		90FD03BA80FB873EB97A7A8633F6F0E4 /* DDDispatchQueueLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 24E924EDC1CDEC44F6DD414B872A1594 /* DDDispatchQueueLogFormatter.m */; };
-		9A7903D4338EC1BA734520F7820ED009 /* DDFileLogger+Buffering.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A9058F65E95C9CFD2BA1ECCC88DDAA9 /* DDFileLogger+Buffering.m */; };
+		3DB0C4F371F624C5EB9DF37CF12C0477 /* DDContextFilterLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = E3157D8C31AA2C8D823D8045E7DDFE26 /* DDContextFilterLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		3FAAE2D73F2908F53D907062D9FFB6F3 /* DDFileLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 09AC3B9E30EC702236EB2CA95DE6F830 /* DDFileLogger.m */; };
+		4C585520457FCF249C7293074FC3FCBD /* DDLoggerNames.h in Headers */ = {isa = PBXBuildFile; fileRef = 98643F4941C0AC28225DB303FB7B74C9 /* DDLoggerNames.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		54641C1D43F6CADD5DA118C4ACC13D1D /* DDMultiFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = E9987EC46304E295A9C9B15DE83DD76C /* DDMultiFormatter.m */; };
+		58D61C2D9113CF2964E20360D4B77903 /* DDLoggerNames.m in Sources */ = {isa = PBXBuildFile; fileRef = AA080E3FA24DD82B429FF120FAB7399F /* DDLoggerNames.m */; };
+		59CA28C2F4DBC46849AB1B6CCBC71734 /* DDASLLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 4EC5500FA933B030DE5A69E57CF993C4 /* DDASLLogger.m */; };
+		602C65DA1263BFA1B72D5D0CCC580D94 /* DDFileLogger+Buffering.h in Headers */ = {isa = PBXBuildFile; fileRef = 5BC31FFFD093A2FD24209B9070ABAA61 /* DDFileLogger+Buffering.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		6216D599C0DD53670E7963742941C798 /* DDLogMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 9603D623DBD4B5BF742292F6ED78645A /* DDLogMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		66E643C93B52C146FDF7070FC5BCA0D8 /* CLIColor.h in Headers */ = {isa = PBXBuildFile; fileRef = 54C50BFF3EC05BBA716F70AFEEC12E94 /* CLIColor.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		6846F706BCC5C692550F16A5D654562D /* DDASLLogCapture.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C0A9E808468C2862C2B17AFF5D7AF85 /* DDASLLogCapture.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		69DAB306DFBFAF7E61A323C49D795AF4 /* CocoaLumberjack.h in Headers */ = {isa = PBXBuildFile; fileRef = 11433E171C4E8E006A34C50AFB4B60DE /* CocoaLumberjack.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		6AB0C6D87E6A2E3F298A7180B6D01DCE /* DDFileLogger+Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 988EA48C08568E9219EE76791F2FF010 /* DDFileLogger+Internal.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		6FABDABBB559362CB6D8A0E420C2F63B /* DDContextFilterLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 790E2B6310EED81F8078B38DFE704BD9 /* DDContextFilterLogFormatter.m */; };
+		7022CE58CB7E9E31E6CE7CAD4563F226 /* DDASLLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 459AA160A1E4C41784B8563508527EDE /* DDASLLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		73B84C6332BD08614264B7E8947A082A /* DDContextFilterLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 790E2B6310EED81F8078B38DFE704BD9 /* DDContextFilterLogFormatter.m */; };
+		74151F65E63F4A230BCA75F3B83D488B /* DDDispatchQueueLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = ED03E9640A898E27C332B6723704A917 /* DDDispatchQueueLogFormatter.m */; };
+		7A2755B55A5FD06419323D5FFD1141CD /* DDLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BDA0C45843A3675247630A84BC7D295 /* DDLog.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		7E497B95C643C78557775EBBA926B511 /* DDLog+LOGV.h in Headers */ = {isa = PBXBuildFile; fileRef = BC320C8A4F392F1830D09148C960AC18 /* DDLog+LOGV.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		810AFB0E81F75DFB872D8E01CF9FDA46 /* CLIColor.m in Sources */ = {isa = PBXBuildFile; fileRef = 46EF78A498C1C717B2521973DFEB4418 /* CLIColor.m */; };
+		814020F2C1F3F8FA6443E55A2A5F4337 /* DDASLLogCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = B310D41423A05047451C101BE6CB9AF0 /* DDASLLogCapture.m */; };
+		8442F97364BB2BEB8BEC57B509EC7FEF /* DDFileLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 09AC3B9E30EC702236EB2CA95DE6F830 /* DDFileLogger.m */; };
+		89FDD2AE830BF783EB53A4326F39130F /* DDLog.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BDA0C45843A3675247630A84BC7D295 /* DDLog.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		8B17B853488469DDDB80EB9ACF21976D /* DDFileLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 189E4F8261011402EA964E6B979ECD21 /* DDFileLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		8EED1B258FF7A54DDBC54DB120B30125 /* FlurrySessionBuilder.h in Headers */ = {isa = PBXBuildFile; fileRef = 6DC8490C6AAC14B47C4729A588CADCF1 /* FlurrySessionBuilder.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		90FD03BA80FB873EB97A7A8633F6F0E4 /* DDDispatchQueueLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = ED03E9640A898E27C332B6723704A917 /* DDDispatchQueueLogFormatter.m */; };
+		9A7903D4338EC1BA734520F7820ED009 /* DDFileLogger+Buffering.m in Sources */ = {isa = PBXBuildFile; fileRef = FFD07F7199C24561199852A57B1A749F /* DDFileLogger+Buffering.m */; };
 		A0B3DCDD79B6BA23638CD122876A7487 /* Pods-SpeechTimerBeta-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A40C314864BB3A402C2BB273AE4C2ED /* Pods-SpeechTimerBeta-dummy.m */; };
-		A1721D37885C50C3D286346CB5393375 /* CocoaLumberjack-macOS-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5D84FB86CA5B9CE50E677E8A55D56ECE /* CocoaLumberjack-macOS-dummy.m */; };
-		A33E3237FA1D19B10D99CD3B2ECA35FC /* DDLoggerNames.m in Sources */ = {isa = PBXBuildFile; fileRef = DC46DC78FE6A9B10B144A8C9091D0DE8 /* DDLoggerNames.m */; };
-		A65908F8750198447C8E6EC2C45538D7 /* Pods-SpeechTimer-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 9E7B854CF5E76CACAFBC123759CAD0CC /* Pods-SpeechTimer-dummy.m */; };
-		A8A8DC882B66722582CC84E2147A90E4 /* DDMultiFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = B3A478DD761B20F10F57916BDB08DD16 /* DDMultiFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		AA8FD13ECB07DE508CDF4D6B72393E3D /* DDLogMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 173C3D538ED8CBC2C734EE5720A8004D /* DDLogMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		AB35938D20D6BD6CC5F29C74D3042476 /* DDAbstractDatabaseLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = A2F54F35AC37B3AABFAB1DF33E2874F1 /* DDAbstractDatabaseLogger.m */; };
-		B3C19E177181C3894260F68FF6D34FCA /* DDTTYLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = E3128E2147B0A0CF318A3C1364C97B1C /* DDTTYLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		B49EEAAF004D94C0E32B6DFF291974A3 /* DDLog+LOGV.h in Headers */ = {isa = PBXBuildFile; fileRef = 01654842DDAFC05631D7B4B06709A06D /* DDLog+LOGV.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		B635070D13A9B1FAB757F95A8F68BCDA /* DDAbstractDatabaseLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 437B1CB3795971DFC84BE657657BC741 /* DDAbstractDatabaseLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		B6C88620EC3EACE706063100DA147052 /* DDLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 364AA5C06A34468E68CED658688B3474 /* DDLog.m */; };
-		B6E12D717A6FCD1C1494A3F5CA397474 /* DDDispatchQueueLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 42723527E2D8481B2D562097382904BF /* DDDispatchQueueLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		B83C9CFCE35E0B74769D7931D040799C /* DDMultiFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = 08B7D89EFAFFEBE026D5019463154911 /* DDMultiFormatter.m */; };
-		B852E45FB1F0359EFE104331BF782F2A /* DDOSLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 771E313A7818F3A2EE7C808A86B08D08 /* DDOSLogger.m */; };
-		B861C33BCFD536C1327E3AEE2F8BD992 /* DDLegacyMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = E415D486B00BA5DCBBA317C863390011 /* DDLegacyMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		BA31EE8F081327A18FDC3A61CC4C92A1 /* CocoaLumberjack.h in Headers */ = {isa = PBXBuildFile; fileRef = 551E1C66B36F470FFF4ECB5A0F023A53 /* CocoaLumberjack.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		C14B621B78BC12EE22CC7ED2C93819A6 /* DDTTYLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = E3128E2147B0A0CF318A3C1364C97B1C /* DDTTYLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		C1F9DEC62E4E21767BD1D7BA8E1B34B2 /* FlurryEmpty.m in Sources */ = {isa = PBXBuildFile; fileRef = C1FF50DADAD2C7806C61B8BFDEE41254 /* FlurryEmpty.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
-		C22CC69112770BE2DD6F701698B8BDA1 /* DDFileLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = DF94240E57BF8A45C06DBB1DF93EBF51 /* DDFileLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		C2746B353610740197C6183983910AA5 /* DDASLLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = B9BF7006B6311B014BBE070D5CEA773C /* DDASLLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		CEACEB589A894754946643E6FEF7CDF3 /* DDDispatchQueueLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 42723527E2D8481B2D562097382904BF /* DDDispatchQueueLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		D5293BC5CD61CDC462456DF6D264C10F /* DDAbstractDatabaseLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = A2F54F35AC37B3AABFAB1DF33E2874F1 /* DDAbstractDatabaseLogger.m */; };
-		D65E30881D3F92FA27D233DEF5BDD2F1 /* DDContextFilterLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 1DD6FB3D64ED7EB411CEC54059B6610F /* DDContextFilterLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		DBAE3C9E8CBBDFC642281FB0A09F9F4E /* DDAssertMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 364764202641E82105311806ABA1535C /* DDAssertMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		DD2C0C4672BB6E7A1DE5FA16CCDDFAD2 /* DDTTYLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 07C8ABB481CA18DD219F18E6B23D65A2 /* DDTTYLogger.m */; };
-		DE317CCEB87DA9C1E013FDC06052EC49 /* DDOSLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 8143E078987AF74DE9F6AAD5AC8B24C4 /* DDOSLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		DF54CDD7E3441DB231BFF234B88B6BE8 /* Flurry.h in Headers */ = {isa = PBXBuildFile; fileRef = 6BFDF2F540F1DE20A171A7B58F696FE3 /* Flurry.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		E77240B96A7381D002859382052390E2 /* DDMultiFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = B3A478DD761B20F10F57916BDB08DD16 /* DDMultiFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		EA988037AD0A7AAD26C90A80CF406A16 /* Flurry-iOS-SDK-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = F33EEAE868B32B55F1F8C5B00DFD5865 /* Flurry-iOS-SDK-dummy.m */; };
-		F1D08C6259E616C6E31BCF989099392C /* DDASLLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 2F136DD9D05AF7B47601352630C81F57 /* DDASLLogger.m */; };
-		F319583BA775B6F7379F29C6AE21D106 /* DDTTYLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 07C8ABB481CA18DD219F18E6B23D65A2 /* DDTTYLogger.m */; };
-		F56AEAA587E7BD5B9A1AF15993B16B25 /* DDAssertMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 364764202641E82105311806ABA1535C /* DDAssertMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		FD9FD40758034449C3778CEE0717DF09 /* DDAbstractDatabaseLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 437B1CB3795971DFC84BE657657BC741 /* DDAbstractDatabaseLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
-		FEE28EA3EEDD6CDA38BCA95B7ED4A264 /* DDASLLogCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = 65740B41128393360692B9F48F517C21 /* DDASLLogCapture.m */; };
-		FFB68EC620EDD93B112D460F96B7B7D6 /* FlurryConsent.h in Headers */ = {isa = PBXBuildFile; fileRef = 54F8A4A8F95DE268A284DE2553380AD1 /* FlurryConsent.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		A1721D37885C50C3D286346CB5393375 /* CocoaLumberjack-macOS-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = E0EF6993DD4C84FB94A0FBA8D2441004 /* CocoaLumberjack-macOS-dummy.m */; };
+		A33E3237FA1D19B10D99CD3B2ECA35FC /* DDLoggerNames.m in Sources */ = {isa = PBXBuildFile; fileRef = AA080E3FA24DD82B429FF120FAB7399F /* DDLoggerNames.m */; };
+		A8A8DC882B66722582CC84E2147A90E4 /* DDMultiFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 6B93306A88293431A4856C608DD6EC49 /* DDMultiFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		AA8FD13ECB07DE508CDF4D6B72393E3D /* DDLogMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 9603D623DBD4B5BF742292F6ED78645A /* DDLogMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		AB35938D20D6BD6CC5F29C74D3042476 /* DDAbstractDatabaseLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = D8B06E850CA71853AF1F968CFAE11E13 /* DDAbstractDatabaseLogger.m */; };
+		B3C19E177181C3894260F68FF6D34FCA /* DDTTYLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A36E85348945FF3E1FA3F1D6CC0EC10 /* DDTTYLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		B49EEAAF004D94C0E32B6DFF291974A3 /* DDLog+LOGV.h in Headers */ = {isa = PBXBuildFile; fileRef = BC320C8A4F392F1830D09148C960AC18 /* DDLog+LOGV.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		B549187B093BD0B277205619F29B079F /* Pods-SpeechTimerHD-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CE589B89865884921F144A5D83AE100 /* Pods-SpeechTimerHD-dummy.m */; };
+		B635070D13A9B1FAB757F95A8F68BCDA /* DDAbstractDatabaseLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 16A715D93B0F475F84A03AB107AA18A0 /* DDAbstractDatabaseLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		B6C88620EC3EACE706063100DA147052 /* DDLog.m in Sources */ = {isa = PBXBuildFile; fileRef = 011DF59E6C743BB2535A749A09F9C2AE /* DDLog.m */; };
+		B6E12D717A6FCD1C1494A3F5CA397474 /* DDDispatchQueueLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = B531914F7C71332A9DABE577C6888F74 /* DDDispatchQueueLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		B83C9CFCE35E0B74769D7931D040799C /* DDMultiFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = E9987EC46304E295A9C9B15DE83DD76C /* DDMultiFormatter.m */; };
+		B852E45FB1F0359EFE104331BF782F2A /* DDOSLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 373DA18A3464EC7D8A3ACCFB4C9502F3 /* DDOSLogger.m */; };
+		B861C33BCFD536C1327E3AEE2F8BD992 /* DDLegacyMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = BA40F5FA55D214A9E8453116B87DCD28 /* DDLegacyMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		BA31EE8F081327A18FDC3A61CC4C92A1 /* CocoaLumberjack.h in Headers */ = {isa = PBXBuildFile; fileRef = 11433E171C4E8E006A34C50AFB4B60DE /* CocoaLumberjack.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		C14B621B78BC12EE22CC7ED2C93819A6 /* DDTTYLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 8A36E85348945FF3E1FA3F1D6CC0EC10 /* DDTTYLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		C1F9DEC62E4E21767BD1D7BA8E1B34B2 /* FlurryEmpty.m in Sources */ = {isa = PBXBuildFile; fileRef = B00F10E22B6C79C708CA8B5904A2547C /* FlurryEmpty.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
+		C22CC69112770BE2DD6F701698B8BDA1 /* DDFileLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 189E4F8261011402EA964E6B979ECD21 /* DDFileLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		C2746B353610740197C6183983910AA5 /* DDASLLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 459AA160A1E4C41784B8563508527EDE /* DDASLLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		CEACEB589A894754946643E6FEF7CDF3 /* DDDispatchQueueLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = B531914F7C71332A9DABE577C6888F74 /* DDDispatchQueueLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		D5293BC5CD61CDC462456DF6D264C10F /* DDAbstractDatabaseLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = D8B06E850CA71853AF1F968CFAE11E13 /* DDAbstractDatabaseLogger.m */; };
+		D65E30881D3F92FA27D233DEF5BDD2F1 /* DDContextFilterLogFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = E3157D8C31AA2C8D823D8045E7DDFE26 /* DDContextFilterLogFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		DBAE3C9E8CBBDFC642281FB0A09F9F4E /* DDAssertMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 89D66E392328FD417162CFD5B1715005 /* DDAssertMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		DD2C0C4672BB6E7A1DE5FA16CCDDFAD2 /* DDTTYLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 800C5ECDDF91D474142023147FC7CD31 /* DDTTYLogger.m */; };
+		DE317CCEB87DA9C1E013FDC06052EC49 /* DDOSLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 7EA3E9FDB11AB5005D7BB6489E43C108 /* DDOSLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		DF54CDD7E3441DB231BFF234B88B6BE8 /* Flurry.h in Headers */ = {isa = PBXBuildFile; fileRef = D813C972382E513792052850EB252211 /* Flurry.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		E77240B96A7381D002859382052390E2 /* DDMultiFormatter.h in Headers */ = {isa = PBXBuildFile; fileRef = 6B93306A88293431A4856C608DD6EC49 /* DDMultiFormatter.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		EA988037AD0A7AAD26C90A80CF406A16 /* Flurry-iOS-SDK-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = B4ED2E961E3DC0CE5301988EB33C1CA1 /* Flurry-iOS-SDK-dummy.m */; };
+		F1D08C6259E616C6E31BCF989099392C /* DDASLLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 4EC5500FA933B030DE5A69E57CF993C4 /* DDASLLogger.m */; };
+		F319583BA775B6F7379F29C6AE21D106 /* DDTTYLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 800C5ECDDF91D474142023147FC7CD31 /* DDTTYLogger.m */; };
+		F56AEAA587E7BD5B9A1AF15993B16B25 /* DDAssertMacros.h in Headers */ = {isa = PBXBuildFile; fileRef = 89D66E392328FD417162CFD5B1715005 /* DDAssertMacros.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		FD9FD40758034449C3778CEE0717DF09 /* DDAbstractDatabaseLogger.h in Headers */ = {isa = PBXBuildFile; fileRef = 16A715D93B0F475F84A03AB107AA18A0 /* DDAbstractDatabaseLogger.h */; settings = {ATTRIBUTES = (Project, ); }; };
+		FEE28EA3EEDD6CDA38BCA95B7ED4A264 /* DDASLLogCapture.m in Sources */ = {isa = PBXBuildFile; fileRef = B310D41423A05047451C101BE6CB9AF0 /* DDASLLogCapture.m */; };
+		FFB68EC620EDD93B112D460F96B7B7D6 /* FlurryConsent.h in Headers */ = {isa = PBXBuildFile; fileRef = 11246A0ED20228664541FC064F3FCCB3 /* FlurryConsent.h */; settings = {ATTRIBUTES = (Project, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -145,12 +159,26 @@
 			remoteGlobalIDString = 72A5DE2C8996B647F2BA952A9D21F4D0;
 			remoteInfo = "Fabric-iOS";
 		};
+		1A1C12DAB2F03A90C14FE7CA6B1C635D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D1165BCE944BB911E03BF62CB52B947;
+			remoteInfo = "CocoaLumberjack-iOS";
+		};
 		2C904DFA648DF36D01F4E49009EDEAEA /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 0D4D088FF185F9C7CB6A3A1E004F8978;
 			remoteInfo = "CocoaLumberjack-macOS";
+		};
+		32F704856B4402A964E71EC734DFB173 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B935428109CA2E82F142C06C1EAA4F3;
+			remoteInfo = "Crashlytics-iOS";
 		};
 		4D4289877E7DAD3DAD63E8B637572046 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -173,12 +201,26 @@
 			remoteGlobalIDString = 3C017F5714912E78F8E12CD7690F4C03;
 			remoteInfo = "Fabric-macOS";
 		};
+		69C8E77A7A70BB50712976347D13753C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7D67A0720C8BF098A37A61315FEA5D7;
+			remoteInfo = "Crashlytics-macOS";
+		};
 		6D6C22A40F79E9B061C7F79D823229B8 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 0D4D088FF185F9C7CB6A3A1E004F8978;
 			remoteInfo = "CocoaLumberjack-macOS";
+		};
+		86ED6A295EFB240B3521A05B3CA805B3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3C017F5714912E78F8E12CD7690F4C03;
+			remoteInfo = "Fabric-macOS";
 		};
 		8790566D5975778CC2D3F3372378E4A3 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -187,33 +229,26 @@
 			remoteGlobalIDString = D7D67A0720C8BF098A37A61315FEA5D7;
 			remoteInfo = "Crashlytics-macOS";
 		};
-		8C12988A92C1F697AA20A5CDDAA52ED1 /* PBXContainerItemProxy */ = {
+		8C60A3E0115C6ADE88ABA4F57C30A649 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = D7D67A0720C8BF098A37A61315FEA5D7;
-			remoteInfo = "Crashlytics-macOS";
+			remoteGlobalIDString = 1A2D25FD135BF892974EB061CE1B0000;
+			remoteInfo = "AppCenter-macOS";
 		};
-		94B0ACC0E1CAC306E9FF08BAC3761FF2 /* PBXContainerItemProxy */ = {
+		8DCA31D3FF37E1B1B76187B32A7DF39F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 72A5DE2C8996B647F2BA952A9D21F4D0;
-			remoteInfo = "Fabric-iOS";
+			remoteGlobalIDString = 0D4D088FF185F9C7CB6A3A1E004F8978;
+			remoteInfo = "CocoaLumberjack-macOS";
 		};
-		96F4357DF0E1FC644C7C2C6C97F83085 /* PBXContainerItemProxy */ = {
+		B7C57D5D188786D4AAB47C84FE90EC3D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 3C017F5714912E78F8E12CD7690F4C03;
-			remoteInfo = "Fabric-macOS";
-		};
-		AEEA12D55F312D59651455B892024947 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8D1165BCE944BB911E03BF62CB52B947;
-			remoteInfo = "CocoaLumberjack-iOS";
+			remoteGlobalIDString = 23EE62D8F7B4475F49FFAC72AEF81FAF;
+			remoteInfo = "Flurry-iOS-SDK";
 		};
 		DABCF1E9573EE0290C73F54CBEC0E260 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -229,140 +264,150 @@
 			remoteGlobalIDString = 4B935428109CA2E82F142C06C1EAA4F3;
 			remoteInfo = "Crashlytics-iOS";
 		};
-		E0F5E20B1E673A7B806611E838FB86DC /* PBXContainerItemProxy */ = {
+		F25AB3334956B4A14CB20ACCE787A612 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 0D4D088FF185F9C7CB6A3A1E004F8978;
-			remoteInfo = "CocoaLumberjack-macOS";
+			remoteGlobalIDString = 72A5DE2C8996B647F2BA952A9D21F4D0;
+			remoteInfo = "Fabric-iOS";
 		};
-		EB6EBC44973A5E1B7D85C6E56DA4D09F /* PBXContainerItemProxy */ = {
+		F7EA242A7A25A76C300E7DCCE0B8A508 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 23EE62D8F7B4475F49FFAC72AEF81FAF;
-			remoteInfo = "Flurry-iOS-SDK";
-		};
-		F4702D0F8799F7899C04C4F18AF77190 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4B935428109CA2E82F142C06C1EAA4F3;
-			remoteInfo = "Crashlytics-iOS";
+			remoteGlobalIDString = E09FDA313FBAD6D9E13895033456ECAA;
+			remoteInfo = "AppCenter-iOS";
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		00AF2F5E7FCA8D1DD0DAE33BE68B6956 /* Crashlytics-macOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Crashlytics-macOS.xcconfig"; path = "../Crashlytics-macOS/Crashlytics-macOS.xcconfig"; sourceTree = "<group>"; };
+		011DF59E6C743BB2535A749A09F9C2AE /* DDLog.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDLog.m; path = Classes/DDLog.m; sourceTree = "<group>"; };
 		012100B270B14162DB43AF71E4D76730 /* Pods-SpeechTimerHD.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerHD.debug.xcconfig"; sourceTree = "<group>"; };
-		012FD4C4A72C31B63A8AC73394EAC84B /* CocoaLumberjack-iOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "CocoaLumberjack-iOS.xcconfig"; sourceTree = "<group>"; };
-		01654842DDAFC05631D7B4B06709A06D /* DDLog+LOGV.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDLog+LOGV.h"; path = "Classes/DDLog+LOGV.h"; sourceTree = "<group>"; };
-		0335D4777728838382529E758958F71F /* libPods-SpeechTimer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimer.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		07C8ABB481CA18DD219F18E6B23D65A2 /* DDTTYLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDTTYLogger.m; path = Classes/DDTTYLogger.m; sourceTree = "<group>"; };
-		08B7D89EFAFFEBE026D5019463154911 /* DDMultiFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDMultiFormatter.m; path = Classes/Extensions/DDMultiFormatter.m; sourceTree = "<group>"; };
+		015A31424FFD10479799FECC232BE0DF /* Fabric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Fabric.h; path = OSX/Fabric.framework/Versions/A/Headers/Fabric.h; sourceTree = "<group>"; };
+		0335D4777728838382529E758958F71F /* libPods-SpeechTimer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libPods-SpeechTimer.a"; path = "libPods-SpeechTimer.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		040ECF0C4DA36E591956B836AD7A36EB /* CocoaLumberjack-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "CocoaLumberjack-macOS.release.xcconfig"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		09AC3B9E30EC702236EB2CA95DE6F830 /* DDFileLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDFileLogger.m; path = Classes/DDFileLogger.m; sourceTree = "<group>"; };
 		0C0DECF92245AF0A4C4C9AF8D55BDF39 /* Pods-SpeechTimerScaffold.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerScaffold.debug.xcconfig"; sourceTree = "<group>"; };
+		10F49B4451F218CF4CF58CA22538CF40 /* Fabric-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Fabric-macOS.debug.xcconfig"; path = "../Fabric-macOS/Fabric-macOS.debug.xcconfig"; sourceTree = "<group>"; };
+		11246A0ED20228664541FC064F3FCCB3 /* FlurryConsent.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FlurryConsent.h; path = Flurry/FlurryConsent.h; sourceTree = "<group>"; };
+		11433E171C4E8E006A34C50AFB4B60DE /* CocoaLumberjack.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CocoaLumberjack.h; path = Classes/CocoaLumberjack.h; sourceTree = "<group>"; };
 		130A11639363F66ECBC96D2B858D5193 /* Pods-SpeechTimerScaffold-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-SpeechTimerScaffold-acknowledgements.markdown"; sourceTree = "<group>"; };
-		172BAA86ADA6713B7BA357C46970A1CB /* DDASLLogCapture.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDASLLogCapture.h; path = Classes/DDASLLogCapture.h; sourceTree = "<group>"; };
-		173C3D538ED8CBC2C734EE5720A8004D /* DDLogMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLogMacros.h; path = Classes/DDLogMacros.h; sourceTree = "<group>"; };
-		1B149D1AE3D7FF0B88BBCC8E923FFD9B /* DDFileLogger+Internal.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDFileLogger+Internal.h"; path = "Classes/DDFileLogger+Internal.h"; sourceTree = "<group>"; };
-		1B33D3BF75DCECE98B8C763E16C421B8 /* DDFileLogger+Buffering.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDFileLogger+Buffering.h"; path = "Classes/Extensions/DDFileLogger+Buffering.h"; sourceTree = "<group>"; };
-		1DD6FB3D64ED7EB411CEC54059B6610F /* DDContextFilterLogFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDContextFilterLogFormatter.h; path = Classes/Extensions/DDContextFilterLogFormatter.h; sourceTree = "<group>"; };
-		2141CA12884ECAA81A532F1748CFD413 /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = iOS/Fabric.framework; sourceTree = "<group>"; };
-		2195812209A21C5B99D25422A58562B1 /* FABAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FABAttributes.h; path = OSX/Fabric.framework/Versions/A/Headers/FABAttributes.h; sourceTree = "<group>"; };
-		24E924EDC1CDEC44F6DD414B872A1594 /* DDDispatchQueueLogFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDDispatchQueueLogFormatter.m; path = Classes/Extensions/DDDispatchQueueLogFormatter.m; sourceTree = "<group>"; };
-		270B703B69C9EAA25982F639A28F4413 /* libFlurry_9.3.1.a */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = archive.ar; name = libFlurry_9.3.1.a; path = Flurry/libFlurry_9.3.1.a; sourceTree = "<group>"; };
+		132EA9EE6E3C035FCC08FC97711F78E0 /* AppCenter-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "AppCenter-macOS.debug.xcconfig"; path = "../AppCenter-macOS/AppCenter-macOS.debug.xcconfig"; sourceTree = "<group>"; };
+		16A715D93B0F475F84A03AB107AA18A0 /* DDAbstractDatabaseLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDAbstractDatabaseLogger.h; path = Classes/DDAbstractDatabaseLogger.h; sourceTree = "<group>"; };
+		16F33E78704929C5FD02AD9D238710FF /* CocoaLumberjack-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "CocoaLumberjack-macOS.debug.xcconfig"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS.debug.xcconfig"; sourceTree = "<group>"; };
+		189E4F8261011402EA964E6B979ECD21 /* DDFileLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDFileLogger.h; path = Classes/DDFileLogger.h; sourceTree = "<group>"; };
+		1FC9C2621BC3B2EE0588F2888EE828B6 /* Answers.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Answers.h; path = iOS/Crashlytics.framework/Headers/Answers.h; sourceTree = "<group>"; };
+		235A7FF82AB2422D2FA1D080715934B2 /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = iOS/Crashlytics.framework; sourceTree = "<group>"; };
+		257F846D51D9701EDD37225BF0383FEF /* AppCenterCrashes.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenterCrashes.framework; path = "AppCenter-SDK-Apple/macOS/AppCenterCrashes.framework"; sourceTree = "<group>"; };
 		2A40C314864BB3A402C2BB273AE4C2ED /* Pods-SpeechTimerBeta-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-SpeechTimerBeta-dummy.m"; sourceTree = "<group>"; };
-		2A9058F65E95C9CFD2BA1ECCC88DDAA9 /* DDFileLogger+Buffering.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "DDFileLogger+Buffering.m"; path = "Classes/Extensions/DDFileLogger+Buffering.m"; sourceTree = "<group>"; };
-		2BA6C13D28B4A47433D6BE5808E88F02 /* CocoaLumberjack-iOS-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "CocoaLumberjack-iOS-prefix.pch"; sourceTree = "<group>"; };
-		2BD4B98428C5B36FD4BA2947AAB60B79 /* Answers.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Answers.h; path = OSX/Crashlytics.framework/Versions/A/Headers/Answers.h; sourceTree = "<group>"; };
 		2C31DEDBEFE573BB02EF41196150F2CA /* Pods-SpeechTimerHD-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-SpeechTimerHD-acknowledgements.plist"; sourceTree = "<group>"; };
-		2F136DD9D05AF7B47601352630C81F57 /* DDASLLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDASLLogger.m; path = Classes/DDASLLogger.m; sourceTree = "<group>"; };
+		2D2150A1DD233B7E373BE60E985AC620 /* Flurry-iOS-SDK-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Flurry-iOS-SDK-prefix.pch"; sourceTree = "<group>"; };
+		30728D9CFBAFE591E05F197F842402C2 /* ANSCompatibility.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ANSCompatibility.h; path = OSX/Crashlytics.framework/Versions/A/Headers/ANSCompatibility.h; sourceTree = "<group>"; };
 		311D1CB04C787E05D82966014082D3AF /* Pods-SpeechTimerHD.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerHD.release.xcconfig"; sourceTree = "<group>"; };
-		3305EC065BE4008AE070D3E1CE82A790 /* DDLog.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLog.h; path = Classes/DDLog.h; sourceTree = "<group>"; };
-		349872817A3FEBB6DA8A08B84822E18E /* libCocoaLumberjack-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libCocoaLumberjack-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		35CCC0C63BE6F879B354643419835BBB /* CLIColor.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = CLIColor.m; path = Classes/CLI/CLIColor.m; sourceTree = "<group>"; };
-		364764202641E82105311806ABA1535C /* DDAssertMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDAssertMacros.h; path = Classes/DDAssertMacros.h; sourceTree = "<group>"; };
-		364AA5C06A34468E68CED658688B3474 /* DDLog.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDLog.m; path = Classes/DDLog.m; sourceTree = "<group>"; };
+		349872817A3FEBB6DA8A08B84822E18E /* libCocoaLumberjack-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libCocoaLumberjack-macOS.a"; path = "libCocoaLumberjack-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		365B463277231721E3D653E93C8A8444 /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = OSX/Crashlytics.framework; sourceTree = "<group>"; };
+		373DA18A3464EC7D8A3ACCFB4C9502F3 /* DDOSLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDOSLogger.m; path = Classes/DDOSLogger.m; sourceTree = "<group>"; };
 		376C78D6DA02B21E9D978CBB5DC2DE74 /* Pods-SpeechTimerHDbeta-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-SpeechTimerHDbeta-dummy.m"; sourceTree = "<group>"; };
 		38374E71DDB924D1E95A89DF280BD313 /* Pods-SpeechTimerBeta-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-SpeechTimerBeta-acknowledgements.markdown"; sourceTree = "<group>"; };
+		3ABB933B64D6A8EA934C28486794CF05 /* Crashlytics-iOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Crashlytics-iOS.debug.xcconfig"; sourceTree = "<group>"; };
 		3AE664B26AA9EDD4BEE1C304451C3987 /* Pods-SpeechTimer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimer.debug.xcconfig"; sourceTree = "<group>"; };
-		3DFDE6CB9D31ED5F5E24D302340AE215 /* libPods-SpeechTimerHDbeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerHDbeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		40F694279899D5DE08A1D633DAFE496B /* libFlurry-iOS-SDK.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libFlurry-iOS-SDK.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		42723527E2D8481B2D562097382904BF /* DDDispatchQueueLogFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDDispatchQueueLogFormatter.h; path = Classes/Extensions/DDDispatchQueueLogFormatter.h; sourceTree = "<group>"; };
-		437B1CB3795971DFC84BE657657BC741 /* DDAbstractDatabaseLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDAbstractDatabaseLogger.h; path = Classes/DDAbstractDatabaseLogger.h; sourceTree = "<group>"; };
+		3CBFB4D06D46CCBFFDB3E2096CB9A83A /* AppCenter.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenter.framework; path = "AppCenter-SDK-Apple/macOS/AppCenter.framework"; sourceTree = "<group>"; };
+		3DFDE6CB9D31ED5F5E24D302340AE215 /* libPods-SpeechTimerHDbeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libPods-SpeechTimerHDbeta.a"; path = "libPods-SpeechTimerHDbeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		40F694279899D5DE08A1D633DAFE496B /* libFlurry-iOS-SDK.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libFlurry-iOS-SDK.a"; path = "libFlurry-iOS-SDK.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		41ADFFA636A646254BFE68DDC558E897 /* CocoaLumberjack-macOS-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "CocoaLumberjack-macOS-prefix.pch"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS-prefix.pch"; sourceTree = "<group>"; };
+		42630325DE3A0B862C1C2A6DD039A4A8 /* Crashlytics-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Crashlytics-macOS.release.xcconfig"; path = "../Crashlytics-macOS/Crashlytics-macOS.release.xcconfig"; sourceTree = "<group>"; };
 		448194C456125EEDB0C72F9CBC6430E9 /* Pods-SpeechTimerBeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerBeta.debug.xcconfig"; sourceTree = "<group>"; };
-		44D7D19965BFFFB7651FD16FB5DF561E /* Crashlytics.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Crashlytics.h; path = OSX/Crashlytics.framework/Versions/A/Headers/Crashlytics.h; sourceTree = "<group>"; };
-		46997F4C2D1BCD5E0712DDB288056395 /* Fabric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Fabric.h; path = iOS/Fabric.framework/Headers/Fabric.h; sourceTree = "<group>"; };
+		459AA160A1E4C41784B8563508527EDE /* DDASLLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDASLLogger.h; path = Classes/DDASLLogger.h; sourceTree = "<group>"; };
+		46EF78A498C1C717B2521973DFEB4418 /* CLIColor.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = CLIColor.m; path = Classes/CLI/CLIColor.m; sourceTree = "<group>"; };
 		46F813A9B472F89023DDAC37F9F1FC7A /* Pods-SpeechTimerHDbeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerHDbeta.debug.xcconfig"; sourceTree = "<group>"; };
-		4849FF947A621226F50D21BA4A28F28F /* DDContextFilterLogFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDContextFilterLogFormatter.m; path = Classes/Extensions/DDContextFilterLogFormatter.m; sourceTree = "<group>"; };
-		4CB238C3226980F058F32CAACACD2B80 /* CLSLogging.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSLogging.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSLogging.h; sourceTree = "<group>"; };
+		48336E3EE416FFFF51FB48A835B5ABDF /* Flurry-iOS-SDK.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Flurry-iOS-SDK.release.xcconfig"; sourceTree = "<group>"; };
+		4A00DA5469419CF021409F11735CAF6D /* Crashlytics-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Crashlytics-iOS.release.xcconfig"; sourceTree = "<group>"; };
 		4CE589B89865884921F144A5D83AE100 /* Pods-SpeechTimerHD-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-SpeechTimerHD-dummy.m"; sourceTree = "<group>"; };
-		4F179E24BDD3C404027AE7D98972DD55 /* CLSAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSAttributes.h; path = iOS/Crashlytics.framework/Headers/CLSAttributes.h; sourceTree = "<group>"; };
-		529A7EBDE15D8622E8C464F30CCB8C7F /* CocoaLumberjack-macOS-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "CocoaLumberjack-macOS-prefix.pch"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS-prefix.pch"; sourceTree = "<group>"; };
-		54F8A4A8F95DE268A284DE2553380AD1 /* FlurryConsent.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FlurryConsent.h; path = Flurry/FlurryConsent.h; sourceTree = "<group>"; };
-		551E1C66B36F470FFF4ECB5A0F023A53 /* CocoaLumberjack.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CocoaLumberjack.h; path = Classes/CocoaLumberjack.h; sourceTree = "<group>"; };
-		557353182580619C9A8A835E935B5F9E /* CocoaLumberjack-macOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "CocoaLumberjack-macOS.xcconfig"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS.xcconfig"; sourceTree = "<group>"; };
-		5D84FB86CA5B9CE50E677E8A55D56ECE /* CocoaLumberjack-macOS-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "CocoaLumberjack-macOS-dummy.m"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS-dummy.m"; sourceTree = "<group>"; };
+		4EC5500FA933B030DE5A69E57CF993C4 /* DDASLLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDASLLogger.m; path = Classes/DDASLLogger.m; sourceTree = "<group>"; };
+		54C50BFF3EC05BBA716F70AFEEC12E94 /* CLIColor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLIColor.h; path = Classes/CLI/CLIColor.h; sourceTree = "<group>"; };
+		551ECF9FE6F214929FA70646BB073FDB /* AppCenterAnalytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenterAnalytics.framework; path = "AppCenter-SDK-Apple/macOS/AppCenterAnalytics.framework"; sourceTree = "<group>"; };
+		5834092DDF4C55E87D2CE8CFD644A4F6 /* FABAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FABAttributes.h; path = OSX/Fabric.framework/Versions/A/Headers/FABAttributes.h; sourceTree = "<group>"; };
+		5B826EF7E8D85817588223D9476CAE2B /* CocoaLumberjack-iOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "CocoaLumberjack-iOS.debug.xcconfig"; sourceTree = "<group>"; };
+		5BC31FFFD093A2FD24209B9070ABAA61 /* DDFileLogger+Buffering.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDFileLogger+Buffering.h"; path = "Classes/Extensions/DDFileLogger+Buffering.h"; sourceTree = "<group>"; };
 		60CAF41007CA34EBC666946F07592F81 /* Pods-SpeechTimerScaffold-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-SpeechTimerScaffold-acknowledgements.plist"; sourceTree = "<group>"; };
-		62CA4C476ECDDDBE978C9F5B7A6A769F /* Fabric-iOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Fabric-iOS.xcconfig"; sourceTree = "<group>"; };
-		65740B41128393360692B9F48F517C21 /* DDASLLogCapture.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDASLLogCapture.m; path = Classes/DDASLLogCapture.m; sourceTree = "<group>"; };
-		6B23E0B938FC41CEF56D745740749F16 /* DDFileLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDFileLogger.m; path = Classes/DDFileLogger.m; sourceTree = "<group>"; };
-		6BFDF2F540F1DE20A171A7B58F696FE3 /* Flurry.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Flurry.h; path = Flurry/Flurry.h; sourceTree = "<group>"; };
-		6C86E1017DB76DE63A342C9958B5A442 /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = iOS/Crashlytics.framework; sourceTree = "<group>"; };
-		6F4CF146218781A06F3D4C0F5DF077FB /* ANSCompatibility.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ANSCompatibility.h; path = iOS/Crashlytics.framework/Headers/ANSCompatibility.h; sourceTree = "<group>"; };
-		771E313A7818F3A2EE7C808A86B08D08 /* DDOSLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDOSLogger.m; path = Classes/DDOSLogger.m; sourceTree = "<group>"; };
-		80F09E678A54D9B222422BD7C3E0DA7E /* libPods-SpeechTimerHD.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerHD.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		8143E078987AF74DE9F6AAD5AC8B24C4 /* DDOSLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDOSLogger.h; path = Classes/DDOSLogger.h; sourceTree = "<group>"; };
+		60E6A3ABA0D9385FA2F34BB2C6C2E98A /* libFlurry_9.3.1.a */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = archive.ar; name = libFlurry_9.3.1.a; path = Flurry/libFlurry_9.3.1.a; sourceTree = "<group>"; };
+		6AC0B7E4625CC69997007C6712057A59 /* Fabric-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Fabric-iOS.release.xcconfig"; sourceTree = "<group>"; };
+		6B93306A88293431A4856C608DD6EC49 /* DDMultiFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDMultiFormatter.h; path = Classes/Extensions/DDMultiFormatter.h; sourceTree = "<group>"; };
+		6DC8490C6AAC14B47C4729A588CADCF1 /* FlurrySessionBuilder.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FlurrySessionBuilder.h; path = Flurry/FlurrySessionBuilder.h; sourceTree = "<group>"; };
+		71C145DC8B5252540A9173BD407CF5B9 /* AppCenter.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenter.framework; path = "AppCenter-SDK-Apple/iOS/AppCenter.framework"; sourceTree = "<group>"; };
+		73140592E0395C0214FAFF3B59BF42FC /* Fabric-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Fabric-macOS.release.xcconfig"; path = "../Fabric-macOS/Fabric-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		740BF54426F5E98052F9735D3FC806E1 /* AppCenter-iOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "AppCenter-iOS.debug.xcconfig"; sourceTree = "<group>"; };
+		76C244EA1828DDCAB44E565ED5E7E331 /* CocoaLumberjack-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "CocoaLumberjack-iOS.release.xcconfig"; sourceTree = "<group>"; };
+		790E2B6310EED81F8078B38DFE704BD9 /* DDContextFilterLogFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDContextFilterLogFormatter.m; path = Classes/Extensions/DDContextFilterLogFormatter.m; sourceTree = "<group>"; };
+		7EA3E9FDB11AB5005D7BB6489E43C108 /* DDOSLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDOSLogger.h; path = Classes/DDOSLogger.h; sourceTree = "<group>"; };
+		7EF4DE0CD511CF0D37ADA5FDB391D9EB /* AppCenterAnalytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenterAnalytics.framework; path = "AppCenter-SDK-Apple/iOS/AppCenterAnalytics.framework"; sourceTree = "<group>"; };
+		7F19D2D8E81360A1DEF7F5712D6D74AF /* Fabric-iOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Fabric-iOS.debug.xcconfig"; sourceTree = "<group>"; };
+		800C5ECDDF91D474142023147FC7CD31 /* DDTTYLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDTTYLogger.m; path = Classes/DDTTYLogger.m; sourceTree = "<group>"; };
+		80F09E678A54D9B222422BD7C3E0DA7E /* libPods-SpeechTimerHD.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libPods-SpeechTimerHD.a"; path = "libPods-SpeechTimerHD.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		81B154420CECA6402E84F645FCD864A1 /* Crashlytics.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Crashlytics.h; path = iOS/Crashlytics.framework/Headers/Crashlytics.h; sourceTree = "<group>"; };
+		8356080DF458B58BEEB59DE9A5629118 /* Crashlytics-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Crashlytics-macOS.debug.xcconfig"; path = "../Crashlytics-macOS/Crashlytics-macOS.debug.xcconfig"; sourceTree = "<group>"; };
 		8543C76817BCEE4716B0DD364F63E64D /* Pods-SpeechTimerScaffold.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerScaffold.release.xcconfig"; sourceTree = "<group>"; };
-		8C312A5BBA5E02164983E9C7BDC36BCD /* Crashlytics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Crashlytics.framework; path = OSX/Crashlytics.framework; sourceTree = "<group>"; };
-		8F74D1202946E241BAE70232B33545DB /* CLSStackFrame.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSStackFrame.h; path = iOS/Crashlytics.framework/Headers/CLSStackFrame.h; sourceTree = "<group>"; };
-		9278D15FD5363A291C94C0020701300E /* CLSReport.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSReport.h; path = iOS/Crashlytics.framework/Headers/CLSReport.h; sourceTree = "<group>"; };
+		8753F311460A8EDB1000A11179DE2B69 /* ANSCompatibility.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ANSCompatibility.h; path = iOS/Crashlytics.framework/Headers/ANSCompatibility.h; sourceTree = "<group>"; };
+		89D66E392328FD417162CFD5B1715005 /* DDAssertMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDAssertMacros.h; path = Classes/DDAssertMacros.h; sourceTree = "<group>"; };
+		8A36E85348945FF3E1FA3F1D6CC0EC10 /* DDTTYLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDTTYLogger.h; path = Classes/DDTTYLogger.h; sourceTree = "<group>"; };
+		8AF87C7E28221E3213974FB1526DEC9C /* CLSLogging.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSLogging.h; path = iOS/Crashlytics.framework/Headers/CLSLogging.h; sourceTree = "<group>"; };
+		8C0A9E808468C2862C2B17AFF5D7AF85 /* DDASLLogCapture.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDASLLogCapture.h; path = Classes/DDASLLogCapture.h; sourceTree = "<group>"; };
+		90846DFCAA4C7EAECC304B47A5E29738 /* CLSStackFrame.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSStackFrame.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSStackFrame.h; sourceTree = "<group>"; };
+		916B9D32C4E45887966C31AFBABB1384 /* CLSReport.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSReport.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSReport.h; sourceTree = "<group>"; };
 		9376580C79673904F6F976E0EB7DB3EC /* Pods-SpeechTimerHDbeta-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-SpeechTimerHDbeta-acknowledgements.plist"; sourceTree = "<group>"; };
+		93FFF6A81E6A6D67E587A68D7FCDA464 /* CocoaLumberjack-iOS-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "CocoaLumberjack-iOS-prefix.pch"; sourceTree = "<group>"; };
+		9603D623DBD4B5BF742292F6ED78645A /* DDLogMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLogMacros.h; path = Classes/DDLogMacros.h; sourceTree = "<group>"; };
 		9673F6C0574C874273EBA028B61E046F /* Pods-SpeechTimerHDbeta-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-SpeechTimerHDbeta-acknowledgements.markdown"; sourceTree = "<group>"; };
-		9B8538E47A6C2DE973101484838ECA4E /* CLIColor.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLIColor.h; path = Classes/CLI/CLIColor.h; sourceTree = "<group>"; };
+		981058E63A53D098DAB86EFEF32949A7 /* Fabric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Fabric.h; path = iOS/Fabric.framework/Headers/Fabric.h; sourceTree = "<group>"; };
+		98643F4941C0AC28225DB303FB7B74C9 /* DDLoggerNames.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLoggerNames.h; path = Classes/DDLoggerNames.h; sourceTree = "<group>"; };
+		988EA48C08568E9219EE76791F2FF010 /* DDFileLogger+Internal.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDFileLogger+Internal.h"; path = "Classes/DDFileLogger+Internal.h"; sourceTree = "<group>"; };
 		9BD773D9927BBE0F24A383AF6BE9BECA /* Pods-SpeechTimerBeta.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerBeta.release.xcconfig"; sourceTree = "<group>"; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9BDA0C45843A3675247630A84BC7D295 /* DDLog.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLog.h; path = Classes/DDLog.h; sourceTree = "<group>"; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9E7B854CF5E76CACAFBC123759CAD0CC /* Pods-SpeechTimer-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-SpeechTimer-dummy.m"; sourceTree = "<group>"; };
-		A0F982859B8C553AE0BF7331B30A54A8 /* CLSAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSAttributes.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSAttributes.h; sourceTree = "<group>"; };
-		A118D05F57C7D6256D3215F42802DD5F /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = OSX/Fabric.framework; sourceTree = "<group>"; };
-		A2F54F35AC37B3AABFAB1DF33E2874F1 /* DDAbstractDatabaseLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDAbstractDatabaseLogger.m; path = Classes/DDAbstractDatabaseLogger.m; sourceTree = "<group>"; };
-		A30908E3D53AC7A8E8E5D4B02DF667E6 /* Crashlytics.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Crashlytics.h; path = iOS/Crashlytics.framework/Headers/Crashlytics.h; sourceTree = "<group>"; };
-		A4AFEEBBDF7AE780C7492EE5A7A21912 /* FlurrySessionBuilder.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FlurrySessionBuilder.h; path = Flurry/FlurrySessionBuilder.h; sourceTree = "<group>"; };
+		A581D34AD58A9E9D9FDC3B125F1DD707 /* FABAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FABAttributes.h; path = iOS/Fabric.framework/Headers/FABAttributes.h; sourceTree = "<group>"; };
 		A6906C69039C1F3E799B41ACEE7996CE /* Pods-SpeechTimerHD-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-SpeechTimerHD-acknowledgements.markdown"; sourceTree = "<group>"; };
 		A7ADC89222242C39507A9908279ADD44 /* Pods-SpeechTimer-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-SpeechTimer-acknowledgements.markdown"; sourceTree = "<group>"; };
-		A817385DD8F0B7002411C9734B051136 /* CocoaLumberjack-iOS-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "CocoaLumberjack-iOS-dummy.m"; sourceTree = "<group>"; };
-		AB38A133CCCEA9B83B7085BBBBD9A4C6 /* Flurry-iOS-SDK.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Flurry-iOS-SDK.xcconfig"; sourceTree = "<group>"; };
-		ABC0900F4CA408E6E2D6A7464964AB63 /* CLSLogging.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSLogging.h; path = iOS/Crashlytics.framework/Headers/CLSLogging.h; sourceTree = "<group>"; };
+		A809B62DD08C7DAD27ACD3D5DCE0C504 /* AppCenter-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "AppCenter-macOS.release.xcconfig"; path = "../AppCenter-macOS/AppCenter-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		AA080E3FA24DD82B429FF120FAB7399F /* DDLoggerNames.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDLoggerNames.m; path = Classes/DDLoggerNames.m; sourceTree = "<group>"; };
+		AD63E243260A9ED6AB4035E270F945FB /* Flurry-iOS-SDK.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Flurry-iOS-SDK.debug.xcconfig"; sourceTree = "<group>"; };
 		ADAE27F43F93CF9887E5680D0FECC87C /* Pods-SpeechTimer-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-SpeechTimer-acknowledgements.plist"; sourceTree = "<group>"; };
-		B300FE94B349DA9A06DEE9AA3CE2FB46 /* Fabric-macOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Fabric-macOS.xcconfig"; path = "../Fabric-macOS/Fabric-macOS.xcconfig"; sourceTree = "<group>"; };
-		B3A478DD761B20F10F57916BDB08DD16 /* DDMultiFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDMultiFormatter.h; path = Classes/Extensions/DDMultiFormatter.h; sourceTree = "<group>"; };
-		B9BF7006B6311B014BBE070D5CEA773C /* DDASLLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDASLLogger.h; path = Classes/DDASLLogger.h; sourceTree = "<group>"; };
-		B9D5655F2CDC32FD38FEE16CA3ACAA63 /* Flurry-iOS-SDK-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Flurry-iOS-SDK-prefix.pch"; sourceTree = "<group>"; };
-		BC5975D040B8C5D8ADA07903C0AB4852 /* libPods-SpeechTimerScaffold.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerScaffold.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00F10E22B6C79C708CA8B5904A2547C /* FlurryEmpty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FlurryEmpty.m; path = Flurry/FlurryEmpty.m; sourceTree = "<group>"; };
+		B310D41423A05047451C101BE6CB9AF0 /* DDASLLogCapture.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDASLLogCapture.m; path = Classes/DDASLLogCapture.m; sourceTree = "<group>"; };
+		B4ED2E961E3DC0CE5301988EB33C1CA1 /* Flurry-iOS-SDK-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Flurry-iOS-SDK-dummy.m"; sourceTree = "<group>"; };
+		B531914F7C71332A9DABE577C6888F74 /* DDDispatchQueueLogFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDDispatchQueueLogFormatter.h; path = Classes/Extensions/DDDispatchQueueLogFormatter.h; sourceTree = "<group>"; };
+		BA40F5FA55D214A9E8453116B87DCD28 /* DDLegacyMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLegacyMacros.h; path = Classes/DDLegacyMacros.h; sourceTree = "<group>"; };
+		BB06D32E799690D7277E1F537052B9D7 /* AppCenter-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "AppCenter-iOS.release.xcconfig"; sourceTree = "<group>"; };
+		BC320C8A4F392F1830D09148C960AC18 /* DDLog+LOGV.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = "DDLog+LOGV.h"; path = "Classes/DDLog+LOGV.h"; sourceTree = "<group>"; };
+		BC5975D040B8C5D8ADA07903C0AB4852 /* libPods-SpeechTimerScaffold.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libPods-SpeechTimerScaffold.a"; path = "libPods-SpeechTimerScaffold.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1806F19A3A89EA233251D115112B680 /* CLSStackFrame.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSStackFrame.h; path = iOS/Crashlytics.framework/Headers/CLSStackFrame.h; sourceTree = "<group>"; };
 		C1A3EB481D68E4BFC436D06F08F81042 /* Pods-SpeechTimerBeta-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-SpeechTimerBeta-acknowledgements.plist"; sourceTree = "<group>"; };
-		C1FF50DADAD2C7806C61B8BFDEE41254 /* FlurryEmpty.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = FlurryEmpty.m; path = Flurry/FlurryEmpty.m; sourceTree = "<group>"; };
-		C38C7C7C2261EB576AA1D302949AFE5D /* CLSStackFrame.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSStackFrame.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSStackFrame.h; sourceTree = "<group>"; };
-		CA7A300AA8B86B66081B4824C640B4D7 /* FABAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = FABAttributes.h; path = iOS/Fabric.framework/Headers/FABAttributes.h; sourceTree = "<group>"; };
+		C1F9C1EA45833B99B761522CA33B4ACD /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = iOS/Fabric.framework; sourceTree = "<group>"; };
+		CB10CA2730ADCB0628A43F7AFD85CA57 /* CLSReport.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSReport.h; path = iOS/Crashlytics.framework/Headers/CLSReport.h; sourceTree = "<group>"; };
+		CE29DC6D55F11CB56ECC46F2D20CD2B7 /* CLSLogging.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSLogging.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSLogging.h; sourceTree = "<group>"; };
 		CE2BD78ED33D5339167A464ADFC0F162 /* Pods-SpeechTimerScaffold-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-SpeechTimerScaffold-dummy.m"; sourceTree = "<group>"; };
+		CED13F4C6CB9785177E3A38AFF63BFFC /* Answers.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Answers.h; path = OSX/Crashlytics.framework/Versions/A/Headers/Answers.h; sourceTree = "<group>"; };
 		D1B6B427444915D034AF070E64D4760D /* Pods-SpeechTimerHDbeta.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimerHDbeta.release.xcconfig"; sourceTree = "<group>"; };
-		D57BF1A9823FFC0D2BFBCF2E92825B27 /* ANSCompatibility.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = ANSCompatibility.h; path = OSX/Crashlytics.framework/Versions/A/Headers/ANSCompatibility.h; sourceTree = "<group>"; };
-		D6465C94429B62C10425E8339EF67EBC /* DDLoggerNames.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLoggerNames.h; path = Classes/DDLoggerNames.h; sourceTree = "<group>"; };
-		DC46DC78FE6A9B10B144A8C9091D0DE8 /* DDLoggerNames.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDLoggerNames.m; path = Classes/DDLoggerNames.m; sourceTree = "<group>"; };
-		DCD598DB81A1E3014B13C46E0D7F06AF /* Fabric.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Fabric.h; path = OSX/Fabric.framework/Versions/A/Headers/Fabric.h; sourceTree = "<group>"; };
-		DE243C8BA38376C39D6AA7ED55460B00 /* Answers.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Answers.h; path = iOS/Crashlytics.framework/Headers/Answers.h; sourceTree = "<group>"; };
-		DF94240E57BF8A45C06DBB1DF93EBF51 /* DDFileLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDFileLogger.h; path = Classes/DDFileLogger.h; sourceTree = "<group>"; };
-		E3128E2147B0A0CF318A3C1364C97B1C /* DDTTYLogger.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDTTYLogger.h; path = Classes/DDTTYLogger.h; sourceTree = "<group>"; };
-		E415D486B00BA5DCBBA317C863390011 /* DDLegacyMacros.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDLegacyMacros.h; path = Classes/DDLegacyMacros.h; sourceTree = "<group>"; };
-		E901C5286403221ADE0CA3EE8B849660 /* libCocoaLumberjack-iOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libCocoaLumberjack-iOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		EA1A765A244E28AAC5B45355EFCAED1B /* CLSReport.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSReport.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSReport.h; sourceTree = "<group>"; };
-		F1A0B58F6DACBB83809D1B8AB771A87F /* libPods-SpeechTimerBeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SpeechTimerBeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F33EEAE868B32B55F1F8C5B00DFD5865 /* Flurry-iOS-SDK-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Flurry-iOS-SDK-dummy.m"; sourceTree = "<group>"; };
-		FC6EAF70A6118B7359457147C253ED53 /* Crashlytics-iOS.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Crashlytics-iOS.xcconfig"; sourceTree = "<group>"; };
+		D4AC4245F3E3935B796D2468C2B8E345 /* Crashlytics.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Crashlytics.h; path = OSX/Crashlytics.framework/Versions/A/Headers/Crashlytics.h; sourceTree = "<group>"; };
+		D813C972382E513792052850EB252211 /* Flurry.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = Flurry.h; path = Flurry/Flurry.h; sourceTree = "<group>"; };
+		D8B06E850CA71853AF1F968CFAE11E13 /* DDAbstractDatabaseLogger.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDAbstractDatabaseLogger.m; path = Classes/DDAbstractDatabaseLogger.m; sourceTree = "<group>"; };
+		DE70E8787624757CAD986F36DC7097FA /* CocoaLumberjack-iOS-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "CocoaLumberjack-iOS-dummy.m"; sourceTree = "<group>"; };
+		E0EF6993DD4C84FB94A0FBA8D2441004 /* CocoaLumberjack-macOS-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "CocoaLumberjack-macOS-dummy.m"; path = "../CocoaLumberjack-macOS/CocoaLumberjack-macOS-dummy.m"; sourceTree = "<group>"; };
+		E3157D8C31AA2C8D823D8045E7DDFE26 /* DDContextFilterLogFormatter.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = DDContextFilterLogFormatter.h; path = Classes/Extensions/DDContextFilterLogFormatter.h; sourceTree = "<group>"; };
+		E3E19ED54CC937E7E637CBBAA91A0C1E /* Fabric.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Fabric.framework; path = OSX/Fabric.framework; sourceTree = "<group>"; };
+		E78B6D38E68357A2C071CAA73EB1DBC8 /* CLSAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSAttributes.h; path = OSX/Crashlytics.framework/Versions/A/Headers/CLSAttributes.h; sourceTree = "<group>"; };
+		E79BF4366A9C42F5152C3409BC332805 /* CLSAttributes.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = CLSAttributes.h; path = iOS/Crashlytics.framework/Headers/CLSAttributes.h; sourceTree = "<group>"; };
+		E901C5286403221ADE0CA3EE8B849660 /* libCocoaLumberjack-iOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libCocoaLumberjack-iOS.a"; path = "libCocoaLumberjack-iOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9987EC46304E295A9C9B15DE83DD76C /* DDMultiFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDMultiFormatter.m; path = Classes/Extensions/DDMultiFormatter.m; sourceTree = "<group>"; };
+		ED03E9640A898E27C332B6723704A917 /* DDDispatchQueueLogFormatter.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = DDDispatchQueueLogFormatter.m; path = Classes/Extensions/DDDispatchQueueLogFormatter.m; sourceTree = "<group>"; };
+		EFFD91CF5E35414876F8B6C40527743A /* AppCenterCrashes.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppCenterCrashes.framework; path = "AppCenter-SDK-Apple/iOS/AppCenterCrashes.framework"; sourceTree = "<group>"; };
+		F1A0B58F6DACBB83809D1B8AB771A87F /* libPods-SpeechTimerBeta.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; name = "libPods-SpeechTimerBeta.a"; path = "libPods-SpeechTimerBeta.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FD1B180C34EF47A7BDA5E0E38202EF21 /* Pods-SpeechTimer.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-SpeechTimer.release.xcconfig"; sourceTree = "<group>"; };
+		FFD07F7199C24561199852A57B1A749F /* DDFileLogger+Buffering.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "DDFileLogger+Buffering.m"; path = "Classes/Extensions/DDFileLogger+Buffering.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		5141DA8379754854FCF5500FB419F423 /* Frameworks */ = {
+		4FB7A91A50560E6FF24D2A2FCDC576C4 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -397,14 +442,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		8A28EBFFCEB57F7994BA8E709BED0D53 /* Frameworks */ = {
+		CCA25A6BEE7C3B250AEB918C4C4375A6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		CCA25A6BEE7C3B250AEB918C4C4375A6 /* Frameworks */ = {
+		D51DC58928CF986687FAE6C03ED8280C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -421,22 +466,46 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		08AB79C0179676314FCDC66874E308AD /* Flurry-iOS-SDK */ = {
+		01FAA6B83528F76D1E461AFA38B4D71A /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				C5AE6DE0A1BD52F1B76C979CE5FA325A /* FlurrySDK */,
-				D21E82667A10149B8C553800150A4826 /* Support Files */,
+				3FBEB1EF12DB208DBA3B4733D65436C2 /* AppCenter */,
+				3DCB70CC2C2306F746E0E76CF69AD511 /* CocoaLumberjack */,
+				5009616E767492AD033EF2E31078E7CC /* Crashlytics */,
+				BC2F0F71B9884F9A3F0ACC5A94C03DF1 /* Fabric */,
+				1B178F21D0EC54FB2193992C478F0366 /* Flurry-iOS-SDK */,
 			);
-			path = "Flurry-iOS-SDK";
+			name = Pods;
 			sourceTree = "<group>";
 		};
-		0EB16FCF78CE5FA1E93F8A4DF5559BEE /* Frameworks */ = {
+		0EDD0D060F0C6AFD392664DB1513E986 /* FlurrySDK */ = {
 			isa = PBXGroup;
 			children = (
-				2141CA12884ECAA81A532F1748CFD413 /* Fabric.framework */,
-				A118D05F57C7D6256D3215F42802DD5F /* Fabric.framework */,
+				D813C972382E513792052850EB252211 /* Flurry.h */,
+				11246A0ED20228664541FC064F3FCCB3 /* FlurryConsent.h */,
+				B00F10E22B6C79C708CA8B5904A2547C /* FlurryEmpty.m */,
+				6DC8490C6AAC14B47C4729A588CADCF1 /* FlurrySessionBuilder.h */,
+				59BB081F98B8C28E70321E33A5B3B567 /* Frameworks */,
 			);
-			name = Frameworks;
+			name = FlurrySDK;
+			sourceTree = "<group>";
+		};
+		18A09E0AE1E48263CC70518F7422929F /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				BE40E2F8F7C2AA689EAEA8408DB321A2 /* Frameworks */,
+			);
+			name = Analytics;
+			sourceTree = "<group>";
+		};
+		1B178F21D0EC54FB2193992C478F0366 /* Flurry-iOS-SDK */ = {
+			isa = PBXGroup;
+			children = (
+				0EDD0D060F0C6AFD392664DB1513E986 /* FlurrySDK */,
+				8C8BED32EE4C3BDB29EEF24F6A1AB563 /* Support Files */,
+			);
+			name = "Flurry-iOS-SDK";
+			path = "Flurry-iOS-SDK";
 			sourceTree = "<group>";
 		};
 		289B156ED8CF2FA30262E31F1CFC12E1 /* Pods-SpeechTimer */ = {
@@ -452,85 +521,122 @@
 			path = "Target Support Files/Pods-SpeechTimer";
 			sourceTree = "<group>";
 		};
-		2F8F0CFEA9B9FF597CE1EA930793D74D /* Core */ = {
+		3DCB70CC2C2306F746E0E76CF69AD511 /* CocoaLumberjack */ = {
 			isa = PBXGroup;
 			children = (
-				9B8538E47A6C2DE973101484838ECA4E /* CLIColor.h */,
-				35CCC0C63BE6F879B354643419835BBB /* CLIColor.m */,
-				551E1C66B36F470FFF4ECB5A0F023A53 /* CocoaLumberjack.h */,
-				437B1CB3795971DFC84BE657657BC741 /* DDAbstractDatabaseLogger.h */,
-				A2F54F35AC37B3AABFAB1DF33E2874F1 /* DDAbstractDatabaseLogger.m */,
-				172BAA86ADA6713B7BA357C46970A1CB /* DDASLLogCapture.h */,
-				65740B41128393360692B9F48F517C21 /* DDASLLogCapture.m */,
-				B9BF7006B6311B014BBE070D5CEA773C /* DDASLLogger.h */,
-				2F136DD9D05AF7B47601352630C81F57 /* DDASLLogger.m */,
-				364764202641E82105311806ABA1535C /* DDAssertMacros.h */,
-				1DD6FB3D64ED7EB411CEC54059B6610F /* DDContextFilterLogFormatter.h */,
-				4849FF947A621226F50D21BA4A28F28F /* DDContextFilterLogFormatter.m */,
-				42723527E2D8481B2D562097382904BF /* DDDispatchQueueLogFormatter.h */,
-				24E924EDC1CDEC44F6DD414B872A1594 /* DDDispatchQueueLogFormatter.m */,
-				DF94240E57BF8A45C06DBB1DF93EBF51 /* DDFileLogger.h */,
-				6B23E0B938FC41CEF56D745740749F16 /* DDFileLogger.m */,
-				1B33D3BF75DCECE98B8C763E16C421B8 /* DDFileLogger+Buffering.h */,
-				2A9058F65E95C9CFD2BA1ECCC88DDAA9 /* DDFileLogger+Buffering.m */,
-				1B149D1AE3D7FF0B88BBCC8E923FFD9B /* DDFileLogger+Internal.h */,
-				E415D486B00BA5DCBBA317C863390011 /* DDLegacyMacros.h */,
-				3305EC065BE4008AE070D3E1CE82A790 /* DDLog.h */,
-				364AA5C06A34468E68CED658688B3474 /* DDLog.m */,
-				01654842DDAFC05631D7B4B06709A06D /* DDLog+LOGV.h */,
-				D6465C94429B62C10425E8339EF67EBC /* DDLoggerNames.h */,
-				DC46DC78FE6A9B10B144A8C9091D0DE8 /* DDLoggerNames.m */,
-				173C3D538ED8CBC2C734EE5720A8004D /* DDLogMacros.h */,
-				B3A478DD761B20F10F57916BDB08DD16 /* DDMultiFormatter.h */,
-				08B7D89EFAFFEBE026D5019463154911 /* DDMultiFormatter.m */,
-				8143E078987AF74DE9F6AAD5AC8B24C4 /* DDOSLogger.h */,
-				771E313A7818F3A2EE7C808A86B08D08 /* DDOSLogger.m */,
-				E3128E2147B0A0CF318A3C1364C97B1C /* DDTTYLogger.h */,
-				07C8ABB481CA18DD219F18E6B23D65A2 /* DDTTYLogger.m */,
+				5C9BBD67A896BEE34EB38EA683D9CF1E /* Core */,
+				69272612D0BFCE90F37ECB0F1B0BE3B3 /* Support Files */,
 			);
-			name = Core;
-			sourceTree = "<group>";
-		};
-		4307E4CF6A41A281C36904100A3C9904 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				012FD4C4A72C31B63A8AC73394EAC84B /* CocoaLumberjack-iOS.xcconfig */,
-				A817385DD8F0B7002411C9734B051136 /* CocoaLumberjack-iOS-dummy.m */,
-				2BA6C13D28B4A47433D6BE5808E88F02 /* CocoaLumberjack-iOS-prefix.pch */,
-				557353182580619C9A8A835E935B5F9E /* CocoaLumberjack-macOS.xcconfig */,
-				5D84FB86CA5B9CE50E677E8A55D56ECE /* CocoaLumberjack-macOS-dummy.m */,
-				529A7EBDE15D8622E8C464F30CCB8C7F /* CocoaLumberjack-macOS-prefix.pch */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/CocoaLumberjack-iOS";
-			sourceTree = "<group>";
-		};
-		466CFFF5E8F07D369D3A08EFECAD05F4 /* CocoaLumberjack */ = {
-			isa = PBXGroup;
-			children = (
-				2F8F0CFEA9B9FF597CE1EA930793D74D /* Core */,
-				4307E4CF6A41A281C36904100A3C9904 /* Support Files */,
-			);
+			name = CocoaLumberjack;
 			path = CocoaLumberjack;
 			sourceTree = "<group>";
 		};
-		6757AA55154C03420B4FAD785C064BFC /* Frameworks */ = {
+		3FBEB1EF12DB208DBA3B4733D65436C2 /* AppCenter */ = {
 			isa = PBXGroup;
 			children = (
-				6C86E1017DB76DE63A342C9958B5A442 /* Crashlytics.framework */,
-				8C312A5BBA5E02164983E9C7BDC36BCD /* Crashlytics.framework */,
+				18A09E0AE1E48263CC70518F7422929F /* Analytics */,
+				F87CB7F313DAA841504F850582B795DD /* Core */,
+				823135C8F6EF842C323BC65BF3A11375 /* Crashes */,
+				A9F6AF5BE3CA0CCCA14C7773D409699B /* Support Files */,
+			);
+			name = AppCenter;
+			path = AppCenter;
+			sourceTree = "<group>";
+		};
+		4731354AB44869964D4D869B6B10A82E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EFFD91CF5E35414876F8B6C40527743A /* AppCenterCrashes.framework */,
+				257F846D51D9701EDD37225BF0383FEF /* AppCenterCrashes.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		702283D9E22380CA79516A9CB0F94B9E /* Support Files */ = {
+		5009616E767492AD033EF2E31078E7CC /* Crashlytics */ = {
 			isa = PBXGroup;
 			children = (
-				FC6EAF70A6118B7359457147C253ED53 /* Crashlytics-iOS.xcconfig */,
-				00AF2F5E7FCA8D1DD0DAE33BE68B6956 /* Crashlytics-macOS.xcconfig */,
+				8753F311460A8EDB1000A11179DE2B69 /* ANSCompatibility.h */,
+				30728D9CFBAFE591E05F197F842402C2 /* ANSCompatibility.h */,
+				CED13F4C6CB9785177E3A38AFF63BFFC /* Answers.h */,
+				1FC9C2621BC3B2EE0588F2888EE828B6 /* Answers.h */,
+				E79BF4366A9C42F5152C3409BC332805 /* CLSAttributes.h */,
+				E78B6D38E68357A2C071CAA73EB1DBC8 /* CLSAttributes.h */,
+				CE29DC6D55F11CB56ECC46F2D20CD2B7 /* CLSLogging.h */,
+				8AF87C7E28221E3213974FB1526DEC9C /* CLSLogging.h */,
+				CB10CA2730ADCB0628A43F7AFD85CA57 /* CLSReport.h */,
+				916B9D32C4E45887966C31AFBABB1384 /* CLSReport.h */,
+				C1806F19A3A89EA233251D115112B680 /* CLSStackFrame.h */,
+				90846DFCAA4C7EAECC304B47A5E29738 /* CLSStackFrame.h */,
+				D4AC4245F3E3935B796D2468C2B8E345 /* Crashlytics.h */,
+				81B154420CECA6402E84F645FCD864A1 /* Crashlytics.h */,
+				DBE10CEED5658564EC86D02D4D165947 /* Frameworks */,
+				9AF1EAD2AE05C73A0B1AE2BC44FAC334 /* Support Files */,
+			);
+			name = Crashlytics;
+			path = Crashlytics;
+			sourceTree = "<group>";
+		};
+		59BB081F98B8C28E70321E33A5B3B567 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				60E6A3ABA0D9385FA2F34BB2C6C2E98A /* libFlurry_9.3.1.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5C9BBD67A896BEE34EB38EA683D9CF1E /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				54C50BFF3EC05BBA716F70AFEEC12E94 /* CLIColor.h */,
+				46EF78A498C1C717B2521973DFEB4418 /* CLIColor.m */,
+				11433E171C4E8E006A34C50AFB4B60DE /* CocoaLumberjack.h */,
+				16A715D93B0F475F84A03AB107AA18A0 /* DDAbstractDatabaseLogger.h */,
+				D8B06E850CA71853AF1F968CFAE11E13 /* DDAbstractDatabaseLogger.m */,
+				8C0A9E808468C2862C2B17AFF5D7AF85 /* DDASLLogCapture.h */,
+				B310D41423A05047451C101BE6CB9AF0 /* DDASLLogCapture.m */,
+				459AA160A1E4C41784B8563508527EDE /* DDASLLogger.h */,
+				4EC5500FA933B030DE5A69E57CF993C4 /* DDASLLogger.m */,
+				89D66E392328FD417162CFD5B1715005 /* DDAssertMacros.h */,
+				E3157D8C31AA2C8D823D8045E7DDFE26 /* DDContextFilterLogFormatter.h */,
+				790E2B6310EED81F8078B38DFE704BD9 /* DDContextFilterLogFormatter.m */,
+				B531914F7C71332A9DABE577C6888F74 /* DDDispatchQueueLogFormatter.h */,
+				ED03E9640A898E27C332B6723704A917 /* DDDispatchQueueLogFormatter.m */,
+				189E4F8261011402EA964E6B979ECD21 /* DDFileLogger.h */,
+				09AC3B9E30EC702236EB2CA95DE6F830 /* DDFileLogger.m */,
+				5BC31FFFD093A2FD24209B9070ABAA61 /* DDFileLogger+Buffering.h */,
+				FFD07F7199C24561199852A57B1A749F /* DDFileLogger+Buffering.m */,
+				988EA48C08568E9219EE76791F2FF010 /* DDFileLogger+Internal.h */,
+				BA40F5FA55D214A9E8453116B87DCD28 /* DDLegacyMacros.h */,
+				9BDA0C45843A3675247630A84BC7D295 /* DDLog.h */,
+				011DF59E6C743BB2535A749A09F9C2AE /* DDLog.m */,
+				BC320C8A4F392F1830D09148C960AC18 /* DDLog+LOGV.h */,
+				98643F4941C0AC28225DB303FB7B74C9 /* DDLoggerNames.h */,
+				AA080E3FA24DD82B429FF120FAB7399F /* DDLoggerNames.m */,
+				9603D623DBD4B5BF742292F6ED78645A /* DDLogMacros.h */,
+				6B93306A88293431A4856C608DD6EC49 /* DDMultiFormatter.h */,
+				E9987EC46304E295A9C9B15DE83DD76C /* DDMultiFormatter.m */,
+				7EA3E9FDB11AB5005D7BB6489E43C108 /* DDOSLogger.h */,
+				373DA18A3464EC7D8A3ACCFB4C9502F3 /* DDOSLogger.m */,
+				8A36E85348945FF3E1FA3F1D6CC0EC10 /* DDTTYLogger.h */,
+				800C5ECDDF91D474142023147FC7CD31 /* DDTTYLogger.m */,
+			);
+			name = Core;
+			sourceTree = "<group>";
+		};
+		69272612D0BFCE90F37ECB0F1B0BE3B3 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				DE70E8787624757CAD986F36DC7097FA /* CocoaLumberjack-iOS-dummy.m */,
+				93FFF6A81E6A6D67E587A68D7FCDA464 /* CocoaLumberjack-iOS-prefix.pch */,
+				5B826EF7E8D85817588223D9476CAE2B /* CocoaLumberjack-iOS.debug.xcconfig */,
+				76C244EA1828DDCAB44E565ED5E7E331 /* CocoaLumberjack-iOS.release.xcconfig */,
+				E0EF6993DD4C84FB94A0FBA8D2441004 /* CocoaLumberjack-macOS-dummy.m */,
+				41ADFFA636A646254BFE68DDC558E897 /* CocoaLumberjack-macOS-prefix.pch */,
+				16F33E78704929C5FD02AD9D238710FF /* CocoaLumberjack-macOS.debug.xcconfig */,
+				040ECF0C4DA36E591956B836AD7A36EB /* CocoaLumberjack-macOS.release.xcconfig */,
 			);
 			name = "Support Files";
-			path = "../Target Support Files/Crashlytics-iOS";
+			path = "../Target Support Files/CocoaLumberjack-iOS";
 			sourceTree = "<group>";
 		};
 		78FE39F5ED7B204F3938871CB90A0BCF /* Pods-SpeechTimerHDbeta */ = {
@@ -546,59 +652,48 @@
 			path = "Target Support Files/Pods-SpeechTimerHDbeta";
 			sourceTree = "<group>";
 		};
-		7A594F92FE1FEAD0B546CE1B398216DA /* Fabric */ = {
+		823135C8F6EF842C323BC65BF3A11375 /* Crashes */ = {
 			isa = PBXGroup;
 			children = (
-				CA7A300AA8B86B66081B4824C640B4D7 /* FABAttributes.h */,
-				2195812209A21C5B99D25422A58562B1 /* FABAttributes.h */,
-				46997F4C2D1BCD5E0712DDB288056395 /* Fabric.h */,
-				DCD598DB81A1E3014B13C46E0D7F06AF /* Fabric.h */,
-				0EB16FCF78CE5FA1E93F8A4DF5559BEE /* Frameworks */,
-				FF8C46C650EE028C92C60BC81DBA1BFE /* Support Files */,
+				4731354AB44869964D4D869B6B10A82E /* Frameworks */,
 			);
-			path = Fabric;
+			name = Crashes;
 			sourceTree = "<group>";
 		};
-		804537B9F58F1C72E1F6F1A7941C7CE1 /* Crashlytics */ = {
+		8C8BED32EE4C3BDB29EEF24F6A1AB563 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				6F4CF146218781A06F3D4C0F5DF077FB /* ANSCompatibility.h */,
-				D57BF1A9823FFC0D2BFBCF2E92825B27 /* ANSCompatibility.h */,
-				2BD4B98428C5B36FD4BA2947AAB60B79 /* Answers.h */,
-				DE243C8BA38376C39D6AA7ED55460B00 /* Answers.h */,
-				4F179E24BDD3C404027AE7D98972DD55 /* CLSAttributes.h */,
-				A0F982859B8C553AE0BF7331B30A54A8 /* CLSAttributes.h */,
-				4CB238C3226980F058F32CAACACD2B80 /* CLSLogging.h */,
-				ABC0900F4CA408E6E2D6A7464964AB63 /* CLSLogging.h */,
-				9278D15FD5363A291C94C0020701300E /* CLSReport.h */,
-				EA1A765A244E28AAC5B45355EFCAED1B /* CLSReport.h */,
-				8F74D1202946E241BAE70232B33545DB /* CLSStackFrame.h */,
-				C38C7C7C2261EB576AA1D302949AFE5D /* CLSStackFrame.h */,
-				44D7D19965BFFFB7651FD16FB5DF561E /* Crashlytics.h */,
-				A30908E3D53AC7A8E8E5D4B02DF667E6 /* Crashlytics.h */,
-				6757AA55154C03420B4FAD785C064BFC /* Frameworks */,
-				702283D9E22380CA79516A9CB0F94B9E /* Support Files */,
+				B4ED2E961E3DC0CE5301988EB33C1CA1 /* Flurry-iOS-SDK-dummy.m */,
+				2D2150A1DD233B7E373BE60E985AC620 /* Flurry-iOS-SDK-prefix.pch */,
+				AD63E243260A9ED6AB4035E270F945FB /* Flurry-iOS-SDK.debug.xcconfig */,
+				48336E3EE416FFFF51FB48A835B5ABDF /* Flurry-iOS-SDK.release.xcconfig */,
 			);
-			path = Crashlytics;
+			name = "Support Files";
+			path = "../Target Support Files/Flurry-iOS-SDK";
 			sourceTree = "<group>";
 		};
-		85160188523304BC1F0F4B3A952B1D03 /* Pods */ = {
+		964BC822D7033373740B488B53AF9E95 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				466CFFF5E8F07D369D3A08EFECAD05F4 /* CocoaLumberjack */,
-				804537B9F58F1C72E1F6F1A7941C7CE1 /* Crashlytics */,
-				7A594F92FE1FEAD0B546CE1B398216DA /* Fabric */,
-				08AB79C0179676314FCDC66874E308AD /* Flurry-iOS-SDK */,
+				7F19D2D8E81360A1DEF7F5712D6D74AF /* Fabric-iOS.debug.xcconfig */,
+				6AC0B7E4625CC69997007C6712057A59 /* Fabric-iOS.release.xcconfig */,
+				10F49B4451F218CF4CF58CA22538CF40 /* Fabric-macOS.debug.xcconfig */,
+				73140592E0395C0214FAFF3B59BF42FC /* Fabric-macOS.release.xcconfig */,
 			);
-			name = Pods;
+			name = "Support Files";
+			path = "../Target Support Files/Fabric-iOS";
 			sourceTree = "<group>";
 		};
-		8E975C28F899612330673F609A2A62E8 /* Frameworks */ = {
+		9AF1EAD2AE05C73A0B1AE2BC44FAC334 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				270B703B69C9EAA25982F639A28F4413 /* libFlurry_9.3.1.a */,
+				3ABB933B64D6A8EA934C28486794CF05 /* Crashlytics-iOS.debug.xcconfig */,
+				4A00DA5469419CF021409F11735CAF6D /* Crashlytics-iOS.release.xcconfig */,
+				8356080DF458B58BEEB59DE9A5629118 /* Crashlytics-macOS.debug.xcconfig */,
+				42630325DE3A0B862C1C2A6DD039A4A8 /* Crashlytics-macOS.release.xcconfig */,
 			);
-			name = Frameworks;
+			name = "Support Files";
+			path = "../Target Support Files/Crashlytics-iOS";
 			sourceTree = "<group>";
 		};
 		9FA3C5D45C3F747A4DABEF14BB7E719E /* Pods-SpeechTimerBeta */ = {
@@ -614,16 +709,48 @@
 			path = "Target Support Files/Pods-SpeechTimerBeta";
 			sourceTree = "<group>";
 		};
-		C5AE6DE0A1BD52F1B76C979CE5FA325A /* FlurrySDK */ = {
+		A35556206B479FE2108F0D3755E79FFA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				6BFDF2F540F1DE20A171A7B58F696FE3 /* Flurry.h */,
-				54F8A4A8F95DE268A284DE2553380AD1 /* FlurryConsent.h */,
-				C1FF50DADAD2C7806C61B8BFDEE41254 /* FlurryEmpty.m */,
-				A4AFEEBBDF7AE780C7492EE5A7A21912 /* FlurrySessionBuilder.h */,
-				8E975C28F899612330673F609A2A62E8 /* Frameworks */,
+				C1F9C1EA45833B99B761522CA33B4ACD /* Fabric.framework */,
+				E3E19ED54CC937E7E637CBBAA91A0C1E /* Fabric.framework */,
 			);
-			name = FlurrySDK;
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A9F6AF5BE3CA0CCCA14C7773D409699B /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				740BF54426F5E98052F9735D3FC806E1 /* AppCenter-iOS.debug.xcconfig */,
+				BB06D32E799690D7277E1F537052B9D7 /* AppCenter-iOS.release.xcconfig */,
+				132EA9EE6E3C035FCC08FC97711F78E0 /* AppCenter-macOS.debug.xcconfig */,
+				A809B62DD08C7DAD27ACD3D5DCE0C504 /* AppCenter-macOS.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/AppCenter-iOS";
+			sourceTree = "<group>";
+		};
+		BC2F0F71B9884F9A3F0ACC5A94C03DF1 /* Fabric */ = {
+			isa = PBXGroup;
+			children = (
+				A581D34AD58A9E9D9FDC3B125F1DD707 /* FABAttributes.h */,
+				5834092DDF4C55E87D2CE8CFD644A4F6 /* FABAttributes.h */,
+				981058E63A53D098DAB86EFEF32949A7 /* Fabric.h */,
+				015A31424FFD10479799FECC232BE0DF /* Fabric.h */,
+				A35556206B479FE2108F0D3755E79FFA /* Frameworks */,
+				964BC822D7033373740B488B53AF9E95 /* Support Files */,
+			);
+			name = Fabric;
+			path = Fabric;
+			sourceTree = "<group>";
+		};
+		BE40E2F8F7C2AA689EAEA8408DB321A2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7EF4DE0CD511CF0D37ADA5FDB391D9EB /* AppCenterAnalytics.framework */,
+				551ECF9FE6F214929FA70646BB073FDB /* AppCenterAnalytics.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -631,7 +758,7 @@
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D89477F20FB1DE18A04690586D7808C4 /* Frameworks */,
-				85160188523304BC1F0F4B3A952B1D03 /* Pods */,
+				01FAA6B83528F76D1E461AFA38B4D71A /* Pods */,
 				E8171624A1C96C79FBC5E4A2DAF88E43 /* Products */,
 				DAA0D102E6D22347293DEA7EBB3DB02E /* Targets Support Files */,
 			);
@@ -648,17 +775,6 @@
 			);
 			name = "Pods-SpeechTimerHD";
 			path = "Target Support Files/Pods-SpeechTimerHD";
-			sourceTree = "<group>";
-		};
-		D21E82667A10149B8C553800150A4826 /* Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				AB38A133CCCEA9B83B7085BBBBD9A4C6 /* Flurry-iOS-SDK.xcconfig */,
-				F33EEAE868B32B55F1F8C5B00DFD5865 /* Flurry-iOS-SDK-dummy.m */,
-				B9D5655F2CDC32FD38FEE16CA3ACAA63 /* Flurry-iOS-SDK-prefix.pch */,
-			);
-			name = "Support Files";
-			path = "../Target Support Files/Flurry-iOS-SDK";
 			sourceTree = "<group>";
 		};
 		D89477F20FB1DE18A04690586D7808C4 /* Frameworks */ = {
@@ -693,6 +809,24 @@
 			name = "Targets Support Files";
 			sourceTree = "<group>";
 		};
+		DBE10CEED5658564EC86D02D4D165947 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				235A7FF82AB2422D2FA1D080715934B2 /* Crashlytics.framework */,
+				365B463277231721E3D653E93C8A8444 /* Crashlytics.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E16DA464E83460EF741B7447685B7E57 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				71C145DC8B5252540A9173BD407CF5B9 /* AppCenter.framework */,
+				3CBFB4D06D46CCBFFDB3E2096CB9A83A /* AppCenter.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		E8171624A1C96C79FBC5E4A2DAF88E43 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -708,19 +842,24 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		FF8C46C650EE028C92C60BC81DBA1BFE /* Support Files */ = {
+		F87CB7F313DAA841504F850582B795DD /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				62CA4C476ECDDDBE978C9F5B7A6A769F /* Fabric-iOS.xcconfig */,
-				B300FE94B349DA9A06DEE9AA3CE2FB46 /* Fabric-macOS.xcconfig */,
+				E16DA464E83460EF741B7447685B7E57 /* Frameworks */,
 			);
-			name = "Support Files";
-			path = "../Target Support Files/Fabric-iOS";
+			name = Core;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
+		600728060855031D269A6E31597E6501 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7CE54DFBCAEAD55265ABFF8F01264CC5 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -747,21 +886,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9EDD7169B66CD2B53652E03E1201AD8D /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A22E51F3BE808A087E8C696E39B753AE /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A5A863F2508AE52F5A22206FB90C2E90 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -811,6 +936,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F905D034F2A78BC2093EF5FD296966CD /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FDC0A6EEA5AF5F020007E00A92346A8B /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
@@ -823,18 +955,19 @@
 /* Begin PBXNativeTarget section */
 		0ABA29970C6B038E2BC88BBD4AAB8006 /* Pods-SpeechTimer */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 42A11A0CF879EF481E705A05A2DEA2CF /* Build configuration list for PBXNativeTarget "Pods-SpeechTimer" */;
+			buildConfigurationList = 0FD1630A43A9C79776E113B0A9D9AA3C /* Build configuration list for PBXNativeTarget "Pods-SpeechTimer" */;
 			buildPhases = (
-				A5A863F2508AE52F5A22206FB90C2E90 /* Headers */,
-				7295867E3220FD0B9B1E806F0B663B3B /* Sources */,
-				5141DA8379754854FCF5500FB419F423 /* Frameworks */,
+				600728060855031D269A6E31597E6501 /* Headers */,
+				D0683298B7A1588B635715B72FB54B2D /* Sources */,
+				D51DC58928CF986687FAE6C03ED8280C /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				45FA520A1A3EE280E733E3CC5E7B19A0 /* PBXTargetDependency */,
-				EFB99219DEEF08390608AFBD36CACC32 /* PBXTargetDependency */,
-				C962D27B139C2427271F768FD7352FE3 /* PBXTargetDependency */,
+				A2E13A0453730A3457E2B13D97657E47 /* PBXTargetDependency */,
+				B89E8BA16C015F6C132795F6B489553F /* PBXTargetDependency */,
+				C66FE185DD4675A2BAE79101BBA28B80 /* PBXTargetDependency */,
+				70953A77DC7F00B1F9B531006F865126 /* PBXTargetDependency */,
 			);
 			name = "Pods-SpeechTimer";
 			productName = "Pods-SpeechTimer";
@@ -915,19 +1048,20 @@
 		};
 		C6A3173C43E68F4BAF96483CAE0D06C2 /* Pods-SpeechTimerHD */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D1E05007FFB2EA85CAA175214918DDF9 /* Build configuration list for PBXNativeTarget "Pods-SpeechTimerHD" */;
+			buildConfigurationList = 07A58E4C1B506FC018EA4DE9F451D295 /* Build configuration list for PBXNativeTarget "Pods-SpeechTimerHD" */;
 			buildPhases = (
-				9EDD7169B66CD2B53652E03E1201AD8D /* Headers */,
-				A16DBF3B5F77981E42EE04D6D04E1D74 /* Sources */,
-				8A28EBFFCEB57F7994BA8E709BED0D53 /* Frameworks */,
+				F905D034F2A78BC2093EF5FD296966CD /* Headers */,
+				16857F5A333B0930B74348C8273B7AFA /* Sources */,
+				4FB7A91A50560E6FF24D2A2FCDC576C4 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				BD6B8C6DC420D319030323275BA490B8 /* PBXTargetDependency */,
-				F3A410670714921ABCB6D479B5827AE8 /* PBXTargetDependency */,
-				24A9548E548F97FEC98A088EAAF0D22E /* PBXTargetDependency */,
-				145778F5C3286FC072F3122D8BCD1D76 /* PBXTargetDependency */,
+				411441F7F02E6AF5BB09A6224DED1CE3 /* PBXTargetDependency */,
+				E8AF6702A84162B5F0BFED15ED95F1DD /* PBXTargetDependency */,
+				5204285D38E1530747D3531585692ADC /* PBXTargetDependency */,
+				F83197382BE77F803200BC07C1D5CEC1 /* PBXTargetDependency */,
+				1B0A369AF12BE7F6BB3CA4086A660914 /* PBXTargetDependency */,
 			);
 			name = "Pods-SpeechTimerHD";
 			productName = "Pods-SpeechTimerHD";
@@ -994,6 +1128,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				E09FDA313FBAD6D9E13895033456ECAA /* AppCenter-iOS */,
+				1A2D25FD135BF892974EB061CE1B0000 /* AppCenter-macOS */,
 				8D1165BCE944BB911E03BF62CB52B947 /* CocoaLumberjack-iOS */,
 				0D4D088FF185F9C7CB6A3A1E004F8978 /* CocoaLumberjack-macOS */,
 				4B935428109CA2E82F142C06C1EAA4F3 /* Crashlytics-iOS */,
@@ -1011,6 +1147,14 @@
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		16857F5A333B0930B74348C8273B7AFA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B549187B093BD0B277205619F29B079F /* Pods-SpeechTimerHD-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1AB69BDD15392AD5E443B34F2DD7B52E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1035,28 +1179,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7295867E3220FD0B9B1E806F0B663B3B /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A65908F8750198447C8E6EC2C45538D7 /* Pods-SpeechTimer-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A16DBF3B5F77981E42EE04D6D04E1D74 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				23CD3FC3E720D940B933F2188C1EDFC9 /* Pods-SpeechTimerHD-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		AD726278CDA7118FB6627BEC2784B1B3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				EA988037AD0A7AAD26C90A80CF406A16 /* Flurry-iOS-SDK-dummy.m in Sources */,
 				C1F9DEC62E4E21767BD1D7BA8E1B34B2 /* FlurryEmpty.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D0683298B7A1588B635715B72FB54B2D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F084FDA84546A3FE886C14A4CCECF8D /* Pods-SpeechTimer-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1111,17 +1247,11 @@
 			target = 3C017F5714912E78F8E12CD7690F4C03 /* Fabric-macOS */;
 			targetProxy = 5B2E77EF82402EBF5295A71D7C9D76FF /* PBXContainerItemProxy */;
 		};
-		145778F5C3286FC072F3122D8BCD1D76 /* PBXTargetDependency */ = {
+		1B0A369AF12BE7F6BB3CA4086A660914 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Flurry-iOS-SDK";
 			target = 23EE62D8F7B4475F49FFAC72AEF81FAF /* Flurry-iOS-SDK */;
-			targetProxy = EB6EBC44973A5E1B7D85C6E56DA4D09F /* PBXContainerItemProxy */;
-		};
-		24A9548E548F97FEC98A088EAAF0D22E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "Fabric-iOS";
-			target = 72A5DE2C8996B647F2BA952A9D21F4D0 /* Fabric-iOS */;
-			targetProxy = 94B0ACC0E1CAC306E9FF08BAC3761FF2 /* PBXContainerItemProxy */;
+			targetProxy = B7C57D5D188786D4AAB47C84FE90EC3D /* PBXContainerItemProxy */;
 		};
 		255392F7E851B79EA097FE7D5147F934 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1135,11 +1265,11 @@
 			target = 72A5DE2C8996B647F2BA952A9D21F4D0 /* Fabric-iOS */;
 			targetProxy = DABCF1E9573EE0290C73F54CBEC0E260 /* PBXContainerItemProxy */;
 		};
-		45FA520A1A3EE280E733E3CC5E7B19A0 /* PBXTargetDependency */ = {
+		411441F7F02E6AF5BB09A6224DED1CE3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = "CocoaLumberjack-macOS";
-			target = 0D4D088FF185F9C7CB6A3A1E004F8978 /* CocoaLumberjack-macOS */;
-			targetProxy = E0F5E20B1E673A7B806611E838FB86DC /* PBXContainerItemProxy */;
+			name = "AppCenter-iOS";
+			target = E09FDA313FBAD6D9E13895033456ECAA /* AppCenter-iOS */;
+			targetProxy = F7EA242A7A25A76C300E7DCCE0B8A508 /* PBXContainerItemProxy */;
 		};
 		4F7C8C5CBF50F2193EB54FD4A6FFCD5E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1153,11 +1283,29 @@
 			target = 3C017F5714912E78F8E12CD7690F4C03 /* Fabric-macOS */;
 			targetProxy = 4D4289877E7DAD3DAD63E8B637572046 /* PBXContainerItemProxy */;
 		};
+		5204285D38E1530747D3531585692ADC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Crashlytics-iOS";
+			target = 4B935428109CA2E82F142C06C1EAA4F3 /* Crashlytics-iOS */;
+			targetProxy = 32F704856B4402A964E71EC734DFB173 /* PBXContainerItemProxy */;
+		};
+		70953A77DC7F00B1F9B531006F865126 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Fabric-macOS";
+			target = 3C017F5714912E78F8E12CD7690F4C03 /* Fabric-macOS */;
+			targetProxy = 86ED6A295EFB240B3521A05B3CA805B3 /* PBXContainerItemProxy */;
+		};
 		9E1AF0E36715B0934B867EFC78326921 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Crashlytics-macOS";
 			target = D7D67A0720C8BF098A37A61315FEA5D7 /* Crashlytics-macOS */;
 			targetProxy = 8790566D5975778CC2D3F3372378E4A3 /* PBXContainerItemProxy */;
+		};
+		A2E13A0453730A3457E2B13D97657E47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "AppCenter-macOS";
+			target = 1A2D25FD135BF892974EB061CE1B0000 /* AppCenter-macOS */;
+			targetProxy = 8C60A3E0115C6ADE88ABA4F57C30A649 /* PBXContainerItemProxy */;
 		};
 		B1C7981EDCD476FA5ACAEF9AD1DAABEF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1171,11 +1319,11 @@
 			target = 23EE62D8F7B4475F49FFAC72AEF81FAF /* Flurry-iOS-SDK */;
 			targetProxy = 17AD62259AB389195B84CE809AC7B2F1 /* PBXContainerItemProxy */;
 		};
-		BD6B8C6DC420D319030323275BA490B8 /* PBXTargetDependency */ = {
+		B89E8BA16C015F6C132795F6B489553F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = "CocoaLumberjack-iOS";
-			target = 8D1165BCE944BB911E03BF62CB52B947 /* CocoaLumberjack-iOS */;
-			targetProxy = AEEA12D55F312D59651455B892024947 /* PBXContainerItemProxy */;
+			name = "CocoaLumberjack-macOS";
+			target = 0D4D088FF185F9C7CB6A3A1E004F8978 /* CocoaLumberjack-macOS */;
+			targetProxy = 8DCA31D3FF37E1B1B76187B32A7DF39F /* PBXContainerItemProxy */;
 		};
 		C2AE60C14C028760C0A47D5FF23E8CC1 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1189,79 +1337,67 @@
 			target = 0D4D088FF185F9C7CB6A3A1E004F8978 /* CocoaLumberjack-macOS */;
 			targetProxy = 6D6C22A40F79E9B061C7F79D823229B8 /* PBXContainerItemProxy */;
 		};
-		C962D27B139C2427271F768FD7352FE3 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "Fabric-macOS";
-			target = 3C017F5714912E78F8E12CD7690F4C03 /* Fabric-macOS */;
-			targetProxy = 96F4357DF0E1FC644C7C2C6C97F83085 /* PBXContainerItemProxy */;
-		};
-		EFB99219DEEF08390608AFBD36CACC32 /* PBXTargetDependency */ = {
+		C66FE185DD4675A2BAE79101BBA28B80 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Crashlytics-macOS";
 			target = D7D67A0720C8BF098A37A61315FEA5D7 /* Crashlytics-macOS */;
-			targetProxy = 8C12988A92C1F697AA20A5CDDAA52ED1 /* PBXContainerItemProxy */;
+			targetProxy = 69C8E77A7A70BB50712976347D13753C /* PBXContainerItemProxy */;
 		};
-		F3A410670714921ABCB6D479B5827AE8 /* PBXTargetDependency */ = {
+		E8AF6702A84162B5F0BFED15ED95F1DD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = "Crashlytics-iOS";
-			target = 4B935428109CA2E82F142C06C1EAA4F3 /* Crashlytics-iOS */;
-			targetProxy = F4702D0F8799F7899C04C4F18AF77190 /* PBXContainerItemProxy */;
+			name = "CocoaLumberjack-iOS";
+			target = 8D1165BCE944BB911E03BF62CB52B947 /* CocoaLumberjack-iOS */;
+			targetProxy = 1A1C12DAB2F03A90C14FE7CA6B1C635D /* PBXContainerItemProxy */;
+		};
+		F83197382BE77F803200BC07C1D5CEC1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Fabric-iOS";
+			target = 72A5DE2C8996B647F2BA952A9D21F4D0 /* Fabric-iOS */;
+			targetProxy = F25AB3334956B4A14CB20ACCE787A612 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		077C57F99BCACC2DC48226BA7281E0B0 /* Release */ = {
+		05B9F9656BDED1CDBAE30B5A427BCD49 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 62CA4C476ECDDDBE978C9F5B7A6A769F /* Fabric-iOS.xcconfig */;
+			baseConfigurationReference = 7F19D2D8E81360A1DEF7F5712D6D74AF /* Fabric-iOS.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		08C6353282C5442192A1DF8DA53A402E /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FC6EAF70A6118B7359457147C253ED53 /* Crashlytics-iOS.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		100CE016AFA8C6C729008EFCB9201BD5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 557353182580619C9A8A835E935B5F9E /* CocoaLumberjack-macOS.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_IDENTITY = "-";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				EXECUTABLE_PREFIX = lib;
-				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-macOS/CocoaLumberjack-macOS-prefix.pch";
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = CocoaLumberjack;
-				PRODUCT_NAME = "CocoaLumberjack-macOS";
-				PUBLIC_HEADERS_FOLDER_PATH = "";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
+		};
+		088C633FAFD9CD4978783B025451F147 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73140592E0395C0214FAFF3B59BF42FC /* Fabric-macOS.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		11A64A9D3DF064147C6E4110A3525BF4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 42630325DE3A0B862C1C2A6DD039A4A8 /* Crashlytics-macOS.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				SDKROOT = macosx;
+			};
+			name = Release;
 		};
 		14C02E3B0F0D0DA11E956038FBE3E950 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1317,94 +1453,60 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRIP_INSTALLED_PRODUCT = NO;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				SYMROOT = "${SRCROOT}/../build";
 			};
 			name = Release;
 		};
-		2095F63211D3C79CF6748B249044A554 /* Release */ = {
+		1B71C5992A27D5E5FF4FC9BF752D9C2A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B300FE94B349DA9A06DEE9AA3CE2FB46 /* Fabric-macOS.xcconfig */;
+			baseConfigurationReference = 6AC0B7E4625CC69997007C6712057A59 /* Fabric-iOS.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "-";
-				COMBINE_HIDPI_IMAGES = YES;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		254C674083C4D8E593FBAF51A4EC5CCA /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 311D1CB04C787E05D82966014082D3AF /* Pods-SpeechTimerHD.release.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
-				MACH_O_TYPE = staticlib;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		286D804B0C6B699BC270B241765BE5C4 /* Debug */ = {
+		26A6B29B7C5B3716CEDBC74A3462731C /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 012FD4C4A72C31B63A8AC73394EAC84B /* CocoaLumberjack-iOS.xcconfig */;
+			baseConfigurationReference = AD63E243260A9ED6AB4035E270F945FB /* Flurry-iOS-SDK.debug.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-iOS/CocoaLumberjack-iOS-prefix.pch";
+				GCC_PREFIX_HEADER = "Target Support Files/Flurry-iOS-SDK/Flurry-iOS-SDK-prefix.pch";
 				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = CocoaLumberjack;
-				PRODUCT_NAME = "CocoaLumberjack-iOS";
+				PRODUCT_MODULE_NAME = Flurry_iOS_SDK;
+				PRODUCT_NAME = "Flurry-iOS-SDK";
 				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
-		388C5CC024FEF5766F8CFE4AD0EDF3A7 /* Debug */ = {
+		35BC86559FDA3860912D598A29FE1380 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 00AF2F5E7FCA8D1DD0DAE33BE68B6956 /* Crashlytics-macOS.xcconfig */;
+			baseConfigurationReference = 740BF54426F5E98052F9735D3FC806E1 /* AppCenter-iOS.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "-";
-				COMBINE_HIDPI_IMAGES = YES;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
-				SDKROOT = macosx;
-			};
-			name = Debug;
-		};
-		3A5B8CDFBF6995676ACC63D2B550F1EB /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = B300FE94B349DA9A06DEE9AA3CE2FB46 /* Fabric-macOS.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "-";
-				COMBINE_HIDPI_IMAGES = YES;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
-				SDKROOT = macosx;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1413,6 +1515,7 @@
 			baseConfigurationReference = 0C0DECF92245AF0A4C4C9AF8D55BDF39 /* Pods-SpeechTimerScaffold.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1430,36 +1533,26 @@
 			};
 			name = Debug;
 		};
-		58B22EC1C0FB0FC534E66778643AC69F /* Debug */ = {
+		65B60A0D2ECB76B7558CBFBFE3BBDEB8 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = FC6EAF70A6118B7359457147C253ED53 /* Crashlytics-iOS.xcconfig */;
+			baseConfigurationReference = 5B826EF7E8D85817588223D9476CAE2B /* CocoaLumberjack-iOS.debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		5AE9383824C2E9D7144722AB038F4676 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 012100B270B14162DB43AF71E4D76730 /* Pods-SpeechTimerHD.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
-				MACH_O_TYPE = staticlib;
+				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-iOS/CocoaLumberjack-iOS-prefix.pch";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = CocoaLumberjack;
+				PRODUCT_NAME = "CocoaLumberjack-iOS";
+				PUBLIC_HEADERS_FOLDER_PATH = "";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -1486,23 +1579,11 @@
 			};
 			name = Release;
 		};
-		74DFE27808987B8EBAD785A50700F0F6 /* Release */ = {
+		70BB98E387632430F15AE5FE71A87AF4 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 00AF2F5E7FCA8D1DD0DAE33BE68B6956 /* Crashlytics-macOS.xcconfig */;
+			baseConfigurationReference = 040ECF0C4DA36E591956B836AD7A36EB /* CocoaLumberjack-macOS.release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "-";
-				COMBINE_HIDPI_IMAGES = YES;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 10.7;
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		768B701AD28297EF965E02A65DB10C98 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 557353182580619C9A8A835E935B5F9E /* CocoaLumberjack-macOS.xcconfig */;
-			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1524,11 +1605,26 @@
 			};
 			name = Release;
 		};
+		7578D19662AA40E5E2A6AF67093B0190 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A809B62DD08C7DAD27ACD3D5DCE0C504 /* AppCenter-macOS.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
 		8756EA6E2D7F0B0118231A1A378FFBB8 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9BD773D9927BBE0F24A383AF6BE9BECA /* Pods-SpeechTimerBeta.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1546,60 +1642,83 @@
 			};
 			name = Release;
 		};
-		8B77597B5EA420AB8A43E57F8CF95BA3 /* Release */ = {
+		8E0BB9D5F390BBBF6245541EC1E491EA /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 012FD4C4A72C31B63A8AC73394EAC84B /* CocoaLumberjack-iOS.xcconfig */;
+			baseConfigurationReference = 311D1CB04C787E05D82966014082D3AF /* Pods-SpeechTimerHD.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-iOS/CocoaLumberjack-iOS-prefix.pch";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				MACH_O_TYPE = staticlib;
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = CocoaLumberjack;
-				PRODUCT_NAME = "CocoaLumberjack-iOS";
-				PUBLIC_HEADERS_FOLDER_PATH = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		A3A57D0D49181B0A8559DC4E7E185035 /* Release */ = {
+		927DE6A04DF0A31EF357D6E6E269D5F9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AB38A133CCCEA9B83B7085BBBBD9A4C6 /* Flurry-iOS-SDK.xcconfig */;
+			baseConfigurationReference = 4A00DA5469419CF021409F11735CAF6D /* Crashlytics-iOS.release.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				GCC_PREFIX_HEADER = "Target Support Files/Flurry-iOS-SDK/Flurry-iOS-SDK-prefix.pch";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = Flurry_iOS_SDK;
-				PRODUCT_NAME = "Flurry-iOS-SDK";
-				PUBLIC_HEADERS_FOLDER_PATH = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		A65AC844493C0E30A1DBDD4F9AFA5316 /* Release */ = {
+		9485AB613AB92F85DC50CBC219349B62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 012100B270B14162DB43AF71E4D76730 /* Pods-SpeechTimerHD.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				MACH_O_TYPE = staticlib;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9BD329F4B9AD3DCEA5018514BCC502C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 10F49B4451F218CF4CF58CA22538CF40 /* Fabric-macOS.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AC954CA47E4DE867E8BE2D0FB87E2A14 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FD1B180C34EF47A7BDA5E0E38202EF21 /* Pods-SpeechTimer.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1616,57 +1735,13 @@
 				SKIP_INSTALL = YES;
 			};
 			name = Release;
-		};
-		BB041A3A18F4124B0F3BBEDE40E26FC8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = AB38A133CCCEA9B83B7085BBBBD9A4C6 /* Flurry-iOS-SDK.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				GCC_PREFIX_HEADER = "Target Support Files/Flurry-iOS-SDK/Flurry-iOS-SDK-prefix.pch";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PRIVATE_HEADERS_FOLDER_PATH = "";
-				PRODUCT_MODULE_NAME = Flurry_iOS_SDK;
-				PRODUCT_NAME = "Flurry-iOS-SDK";
-				PUBLIC_HEADERS_FOLDER_PATH = "";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		BF9ACEFDDC573CC98495331040F469E1 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3AE664B26AA9EDD4BEE1C304451C3987 /* Pods-SpeechTimer.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_IDENTITY = "-";
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				EXECUTABLE_PREFIX = lib;
-				MACH_O_TYPE = staticlib;
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-			};
-			name = Debug;
 		};
 		C302BD220C480A42A32DA7259384A9C0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 448194C456125EEDB0C72F9CBC6430E9 /* Pods-SpeechTimerBeta.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1710,6 +1785,7 @@
 			baseConfigurationReference = 8543C76817BCEE4716B0DD364F63E64D /* Pods-SpeechTimerScaffold.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
@@ -1726,6 +1802,159 @@
 				SKIP_INSTALL = YES;
 			};
 			name = Release;
+		};
+		D04ADF2675816EAFDCC8189961C7295C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 76C244EA1828DDCAB44E565ED5E7E331 /* CocoaLumberjack-iOS.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-iOS/CocoaLumberjack-iOS-prefix.pch";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = CocoaLumberjack;
+				PRODUCT_NAME = "CocoaLumberjack-iOS";
+				PUBLIC_HEADERS_FOLDER_PATH = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D0897F83F5326FDBB2AA2C480F981042 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB06D32E799690D7277E1F537052B9D7 /* AppCenter-iOS.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D09D1EAF90680E0BE44E48D75068E063 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48336E3EE416FFFF51FB48A835B5ABDF /* Flurry-iOS-SDK.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				GCC_PREFIX_HEADER = "Target Support Files/Flurry-iOS-SDK/Flurry-iOS-SDK-prefix.pch";
+				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = Flurry_iOS_SDK;
+				PRODUCT_NAME = "Flurry-iOS-SDK";
+				PUBLIC_HEADERS_FOLDER_PATH = "";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E529DCD41EC491A10E4FDA9963342D91 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 132EA9EE6E3C035FCC08FC97711F78E0 /* AppCenter-macOS.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E9464076F2846E160A28F10E49983B3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 16F33E78704929C5FD02AD9D238710FF /* CocoaLumberjack-macOS.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				EXECUTABLE_PREFIX = lib;
+				GCC_PREFIX_HEADER = "Target Support Files/CocoaLumberjack-macOS/CocoaLumberjack-macOS-prefix.pch";
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PRIVATE_HEADERS_FOLDER_PATH = "";
+				PRODUCT_MODULE_NAME = CocoaLumberjack;
+				PRODUCT_NAME = "CocoaLumberjack-macOS";
+				PUBLIC_HEADERS_FOLDER_PATH = "";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EC5055634E8D020CBFAC2771FC3632F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3AE664B26AA9EDD4BEE1C304451C3987 /* Pods-SpeechTimer.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				EXECUTABLE_PREFIX = lib;
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		F1CC9D3E8183F6914B67ED94F9CB9789 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8356080DF458B58BEEB59DE9A5629118 /* Crashlytics-macOS.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F607CDC7553603EBBFD5F51ABBEF599B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3ABB933B64D6A8EA934C28486794CF05 /* Crashlytics-iOS.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				IPHONEOS_DEPLOYMENT_TARGET = 7.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		FD5FA7C9B4D15E7CAF86A3EDBE82D157 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1792,27 +2021,41 @@
 			};
 			name = Debug;
 		};
-		FE7CF671EDC3156897E80DE7333A62C2 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 62CA4C476ECDDDBE978C9F5B7A6A769F /* Fabric-iOS.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				IPHONEOS_DEPLOYMENT_TARGET = 8.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		02367F80815FC1F435BAA31F20757A41 /* Build configuration list for PBXAggregateTarget "AppCenter-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E529DCD41EC491A10E4FDA9963342D91 /* Debug */,
+				7578D19662AA40E5E2A6AF67093B0190 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		07A58E4C1B506FC018EA4DE9F451D295 /* Build configuration list for PBXNativeTarget "Pods-SpeechTimerHD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9485AB613AB92F85DC50CBC219349B62 /* Debug */,
+				8E0BB9D5F390BBBF6245541EC1E491EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0FD1630A43A9C79776E113B0A9D9AA3C /* Build configuration list for PBXNativeTarget "Pods-SpeechTimer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC5055634E8D020CBFAC2771FC3632F0 /* Debug */,
+				AC954CA47E4DE867E8BE2D0FB87E2A14 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		130A08D7E070DE9CF1F6601ED8128CCE /* Build configuration list for PBXAggregateTarget "Crashlytics-macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				388C5CC024FEF5766F8CFE4AD0EDF3A7 /* Debug */,
-				74DFE27808987B8EBAD785A50700F0F6 /* Release */,
+				F1CC9D3E8183F6914B67ED94F9CB9789 /* Debug */,
+				11A64A9D3DF064147C6E4110A3525BF4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1820,8 +2063,8 @@
 		2D3EF19D6C4707AF00D0865E25A1A909 /* Build configuration list for PBXAggregateTarget "Fabric-iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FE7CF671EDC3156897E80DE7333A62C2 /* Debug */,
-				077C57F99BCACC2DC48226BA7281E0B0 /* Release */,
+				05B9F9656BDED1CDBAE30B5A427BCD49 /* Debug */,
+				1B71C5992A27D5E5FF4FC9BF752D9C2A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1835,20 +2078,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		42A11A0CF879EF481E705A05A2DEA2CF /* Build configuration list for PBXNativeTarget "Pods-SpeechTimer" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				BF9ACEFDDC573CC98495331040F469E1 /* Debug */,
-				A65AC844493C0E30A1DBDD4F9AFA5316 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		452EBA9DFFA5E1BE9D26E7769344ED7D /* Build configuration list for PBXNativeTarget "Flurry-iOS-SDK" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BB041A3A18F4124B0F3BBEDE40E26FC8 /* Debug */,
-				A3A57D0D49181B0A8559DC4E7E185035 /* Release */,
+				26A6B29B7C5B3716CEDBC74A3462731C /* Debug */,
+				D09D1EAF90680E0BE44E48D75068E063 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1865,8 +2099,8 @@
 		60331B4F1326E38EB0EBA95B7B8D1184 /* Build configuration list for PBXAggregateTarget "Fabric-macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				3A5B8CDFBF6995676ACC63D2B550F1EB /* Debug */,
-				2095F63211D3C79CF6748B249044A554 /* Release */,
+				9BD329F4B9AD3DCEA5018514BCC502C0 /* Debug */,
+				088C633FAFD9CD4978783B025451F147 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1874,8 +2108,17 @@
 		75ADA2001E27D7E8F48F0B6FE94E3E8D /* Build configuration list for PBXNativeTarget "CocoaLumberjack-iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				286D804B0C6B699BC270B241765BE5C4 /* Debug */,
-				8B77597B5EA420AB8A43E57F8CF95BA3 /* Release */,
+				65B60A0D2ECB76B7558CBFBFE3BBDEB8 /* Debug */,
+				D04ADF2675816EAFDCC8189961C7295C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80F7912B07514AECE91A3B4B04F3B3F1 /* Build configuration list for PBXAggregateTarget "AppCenter-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				35BC86559FDA3860912D598A29FE1380 /* Debug */,
+				D0897F83F5326FDBB2AA2C480F981042 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1892,8 +2135,8 @@
 		A21E345A7F657715F88ACB6740DFAA3F /* Build configuration list for PBXAggregateTarget "Crashlytics-iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				58B22EC1C0FB0FC534E66778643AC69F /* Debug */,
-				08C6353282C5442192A1DF8DA53A402E /* Release */,
+				F607CDC7553603EBBFD5F51ABBEF599B /* Debug */,
+				927DE6A04DF0A31EF357D6E6E269D5F9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -1907,20 +2150,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D1E05007FFB2EA85CAA175214918DDF9 /* Build configuration list for PBXNativeTarget "Pods-SpeechTimerHD" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				5AE9383824C2E9D7144722AB038F4676 /* Debug */,
-				254C674083C4D8E593FBAF51A4EC5CCA /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		E5B36C4EF2F44744F241775488810F33 /* Build configuration list for PBXNativeTarget "CocoaLumberjack-macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				100CE016AFA8C6C729008EFCB9201BD5 /* Debug */,
-				768B701AD28297EF965E02A65DB10C98 /* Release */,
+				E9464076F2846E160A28F10E49983B3F /* Debug */,
+				70BB98E387632430F15AE5FE71A87AF4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

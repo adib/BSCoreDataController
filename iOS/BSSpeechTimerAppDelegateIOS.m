@@ -6,6 +6,10 @@
 //
 //
 
+#import <AppCenter/AppCenter.h>
+#import <AppCenterAnalytics/AppCenterAnalytics.h>
+#import <AppCenterCrashes/AppCenterCrashes.h>
+
 #import "Flurry.h"
 #import "BSPangaturKeluwihan.h"
 #import "FoundationAdditions.h"
@@ -200,6 +204,12 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
     // we're using CrashLytics here
     [Flurry setCrashReportingEnabled:NO];
     [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
+    
+    [MSAppCenter start:@"68bf1f1c-ad92-4249-911c-e1c1e992b9fc" withServices:@[
+        [MSAnalytics class],
+        [MSCrashes class]
+    ]];
+    
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
     
     BSSpeechTimerDataController* ctrl = self.speechTimerDataController;

@@ -10,24 +10,20 @@ PODS:
   - CocoaLumberjack (3.5.3):
     - CocoaLumberjack/Core (= 3.5.3)
   - CocoaLumberjack/Core (3.5.3)
-  - Fabric (1.10.1)
 
 DEPENDENCIES:
   - AppCenter (= 2.2.0)
   - CocoaLumberjack (= 3.5.3)
-  - Fabric (= 1.10.1)
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - AppCenter
     - CocoaLumberjack
-    - Fabric
 
 SPEC CHECKSUMS:
   AppCenter: c809e69d93218b9861b4f8e54ded8dcf4d2131e7
   CocoaLumberjack: 2f44e60eb91c176d471fdba43b9e3eae6a721947
-  Fabric: f6f21452846788bb44595d73e9909d79d328e617
 
-PODFILE CHECKSUM: e95bfe7d0f81b6f2be6708c41b77234b9d92a6b5
+PODFILE CHECKSUM: 4f13eb7db5e6ea5539989f9de9d9a8b965b039ed
 
 COCOAPODS: 1.9.1

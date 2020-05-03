@@ -18,7 +18,6 @@
 
 @interface BSSpeechTimerDataController : BSCoreDataController
 
--(BSSpeechHistoryLogic*) newSpeechHistoryLogic;
 -(BSSpeechConfigLogic*) newSpeechConfigLogic;
 
 @end

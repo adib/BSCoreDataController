@@ -9,10 +9,11 @@
 #import <Foundation/Foundation.h>
 
 #import "BSSpeechTimerLogic.h"
+#import "BSSpeechHistoryLogic.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSAppCenterAnalyticsAdapter : NSObject<BSSpeechTimerLogicAnalytics>
+@interface BSAppCenterAnalyticsAdapter : NSObject<BSSpeechTimerLogicAnalytics, BSSpeechHistoryLogicAnalytics>
 
 @end
 

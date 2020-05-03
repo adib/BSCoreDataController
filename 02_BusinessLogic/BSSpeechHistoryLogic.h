@@ -13,11 +13,14 @@
 @class BSSpeechHistoryReport;
 @protocol BSSpeechHistoryReportFactory;
 @class BSSpeechHistoryReport;
+@protocol BSSpeechHistoryLogicAnalytics;
 // ---
 
+NS_ASSUME_NONNULL_BEGIN
 
+@interface BSSpeechHistoryLogic : NSObject
 
-@interface BSSpeechHistoryLogic : NSObject<NSCoding>
+-(instancetype) initWithAnalytics:(id<BSSpeechHistoryLogicAnalytics>) analytics;
 
 // removes cached data from memory 
 -(void) clearData;
@@ -52,4 +55,12 @@
 @end
 
 
+@protocol BSSpeechHistoryLogicAnalytics
+
+-(void) recordClearSpeechHistory;
+-(void) recordGenerateReport;
+@end
+
 extern NSString *const BSSpeechHistoryLogicReloadHistoryNotification;
+
+NS_ASSUME_NONNULL_END

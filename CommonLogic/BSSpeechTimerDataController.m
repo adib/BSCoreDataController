@@ -31,14 +31,6 @@
 
 +(NSString*) filePackageName { return @"SpeechTimer.data"; }
 
-
--(BSSpeechHistoryLogic*) newSpeechHistoryLogic;
-{
-    BSSpeechHistoryLogic* obj = [BSSpeechHistoryLogic new];
-    obj.managedObjectContext = self.managedObjectContext;
-    return obj;
-}
-
 -(BSSpeechConfigLogic*) newSpeechConfigLogic;
 {
     BSSpeechConfigLogic* obj = [BSSpeechConfigLogic new];

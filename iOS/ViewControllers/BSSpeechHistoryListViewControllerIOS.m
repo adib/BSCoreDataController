@@ -6,7 +6,6 @@
 //
 //
 #import <MessageUI/MessageUI.h>
-#import "Flurry.h"
 #import "FoundationAdditions.h"
 #import "BSSpeechHistoryListViewControllerIOS.h"
 #import "BSSpeechHistoryLogic.h"
@@ -299,10 +298,6 @@
         [self presentViewController:mailComposer animated:YES completion:nil];
     }];
     
-#if TARGET_OS_IPHONE
-    [Flurry logEvent:BSAnalyticsBeaconExport timed:NO];
-#endif
-
 }
 
 

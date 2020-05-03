@@ -37,4 +37,15 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
              }];
 }
 
+// MARK: - BSSpeechHistoryLogicAnalytics
+
+-(void) recordClearSpeechHistory;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconClearSpeechHistory];
+}
+
+-(void) recordGenerateReport;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconExport];
+}
 @end

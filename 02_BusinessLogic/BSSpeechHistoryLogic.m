@@ -5,9 +5,6 @@
 //  Created by Sasmito Adibowo on 18-07-13.
 //
 //
-#if TARGET_OS_IPHONE
-#import "Flurry.h"
-#endif
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
 #import "BSCoreDataController.h"
@@ -22,8 +19,23 @@
 
 #import "BSSpeechHistoryLogic_Protected.h"
 
+@interface BSSpeechHistoryLogic()
+
+@property (nonatomic, readonly) id<BSSpeechHistoryLogicAnalytics> analytics;
+
+@end
+
 @implementation BSSpeechHistoryLogic {
     BOOL _loaded;
+}
+
+-(instancetype) initWithAnalytics:(id<BSSpeechHistoryLogicAnalytics>) analytics;
+{
+    if (self = [super init]) {
+        _analytics = analytics;
+        [self commonInit];
+    }
+    return self;
 }
 
 -(void) commonInit
@@ -205,12 +217,7 @@
 #endif
     [self clearData];
     
-    // TODO: add analytics for OS X as well
-#if TARGET_OS_IPHONE
-    [Flurry logEvent:BSAnalyticsBeaconClearSpeechHistory timed:NO];
-#else
-    [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconClearSpeechHistory content:@"" term:@""];
-#endif
+    [self.analytics recordClearSpeechHistory];
 
     for (NSManagedObject* obj in objectsToRemove) {
         NSManagedObjectContext* context = obj.managedObjectContext;
@@ -290,6 +297,7 @@
             [results setObject:report forKey:key];
         }];
         dispatch_async(dispatch_get_main_queue(), ^{
+            [self.analytics recordGenerateReport];
             completionHandler(results, nil);
         });
     }];
@@ -399,33 +407,10 @@
 #endif // TARGET_OS_IPHONE
 
 
-#pragma mark NSCoding
-
-
--(id)initWithCoder:(NSCoder *)aDecoder
-{
-    if (self = [super init]) {
-        [self commonInit];
-    }
-    return self;
-}
-
--(void)encodeWithCoder:(NSCoder *)aCoder
-{
-    // nothing yet
-}
+@synthesize analytics = _analytics;
 
 
 #pragma mark NSObject
-
--(id)init
-{
-    if((self = [super init])) {
-        [self commonInit];
-
-    }
-    return self;
-}
 
 -(void)dealloc
 {
@@ -436,5 +421,3 @@
 
 //
 NSString* const BSSpeechHistoryLogicReloadHistoryNotification = @"BSSpeechHistoryLogicReloadHistoryNotification";
-
-SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSSpeechHistoryLogic)

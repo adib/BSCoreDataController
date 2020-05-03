@@ -487,7 +487,10 @@ enum {
 -(BSSpeechHistoryLogic *)speechHistoryLogic
 {
     if (!_speechHistoryLogic) {
-        _speechHistoryLogic = [_speechTimerDataController newSpeechHistoryLogic];
+        if (_speechTimerDataController) {
+            _speechHistoryLogic = [[BSSpeechHistoryLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechHistoryLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
     }
     return _speechHistoryLogic;
 }

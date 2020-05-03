@@ -79,45 +79,7 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
 }
 
 
-
--(BOOL) setupExternalWindowForScreen:(UIScreen*) newScreen
-{
-//    NSMutableArray* externalWindows = self.externalWindows;
-//    for (UIWindow* existingWindow in externalWindows) {
-//        if (existingWindow.screen == newScreen) {
-//            existingWindow.hidden = NO;
-//            return NO;
-//        }
-//    }
-//    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
-//    newScreen.overscanCompensation = UIScreenOverscanCompensationInsetBounds;
-//    UIWindow* secondWindow = [self newWindowForScreen:newScreen];
-//    BSSpeechTimerViewController_Ext* ctrl = [BSSpeechTimerViewController_Ext new];
-//    // TODO: test this
-//    ctrl.delegate = self;
-//    ctrl.speechTimerLogic = timerLogic;
-//    secondWindow.rootViewController = ctrl;
-//
-//    [externalWindows addObject:secondWindow];
-//    secondWindow.hidden = NO;
-    return YES;
-}
-
 #pragma mark Factories
-
-//-(UIWindow*) newWindowForScreen:(UIScreen*) screen
-//{
-//    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-//
-//    UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
-//    window.screen = screen;
-//    window.backgroundColor = params[@"defaultBackgroundColor"];
-//    window.opaque = YES;
-//
-//    // Override point for customization after application launch.
-//    window.tintColor = params[@"tintColor"];
-//    return window;
-//}
 
 
 #pragma mark Notification Handlers
@@ -280,7 +242,6 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
                     NSLog(@"Crashing due to data file open failure.");
                     exit(3);
                 }]];
-                //[self.window.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
             }
         }
     };
@@ -446,32 +407,6 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
     }
 }
 
-
-//- (UIViewController *)application:(UIApplication *)application viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
-//{
-//    DDLogDebug(@"restorationIdentifierPath: %@",identifierComponents);
-//
-//    NSString* restorationIdentifier = [identifierComponents lastObject];
-//    if ([BSSpeechTimerViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.speechTimerViewController;
-//    } else if([BSSpeechHistoryListViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.speechHistoryListViewController;
-//    } else if([BSSpeechConfigViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.speechConfigViewController;
-//    } else if([BSSettingsViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.settingsViewController;
-//    } else if([BSMainTabBarController isEqualToString:restorationIdentifier]) {
-//        return self.mainTabBarController;
-//    } else if([BSSpeechHistoryNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.speechHistoryNavigationController;
-//    } else if([BSSpeechConfigNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.speechConfigNavigationController;
-//    } else if([BSSettingsNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-//        return self.settingsNavigationController;
-//    }
-//
-//    return nil;
-//}
 
     // MARK: UISceneSession Lifecycle
 

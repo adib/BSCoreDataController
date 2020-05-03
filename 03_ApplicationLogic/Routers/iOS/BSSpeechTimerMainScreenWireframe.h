@@ -45,17 +45,5 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-extern NSString* const BSSpeechTimerViewControllerRestorationIdentifier;
-extern NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier;
-extern NSString* const BSSpeechConfigViewControllerRestorationIdentifier;
-extern NSString* const BSSettingsViewControllerRestorationIdentifier;
-
-extern NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier;
-extern NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier;
-extern NSString* const BSSettingsNavigationControllerRestorationIdentifier;
-
-extern NSString* const BSMainTabBarController;
-
-extern NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID;
 
 NS_ASSUME_NONNULL_END

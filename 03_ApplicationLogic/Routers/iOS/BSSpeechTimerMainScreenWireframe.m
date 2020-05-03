@@ -110,7 +110,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 }
 
 
--(void) presentModalViewController:(UIViewController*) presentedCtrl fromViewController:(UIViewController*) sourceViewController modalRestorationIdentifier:(NSString*) modalRestorationIdentifier dismissHandler:(void (^_Nullable)(void)) dismissHandler;
+-(void) presentModalViewController:(UIViewController*) presentedCtrl fromViewController:(UIViewController*) sourceViewController  dismissHandler:(void (^_Nullable)(void)) dismissHandler;
 {
     BSActionHandlerBlock doneHandler = ^void(id sender) {
         [sourceViewController dismissViewControllerAnimated:YES completion:^{
@@ -122,7 +122,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     };
 
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:presentedCtrl];
-    //navCtrl.restorationIdentifier = modalRestorationIdentifier;
     navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
 
     UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(handleDone:)];
@@ -246,7 +245,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     }
     BSSpeechTimerPresenter* presenter = [[BSSpeechTimerPresenter alloc] initWithLogic:self.speechTimerLogic router:self];
     ctrl.presenter = presenter;
-    //ctrl.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
     return ctrl;
 }
 
@@ -264,9 +262,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         break;
     }
     ctrl.title = NSLocalizedString(@"Speech History",@"Tab Bar Item");
-    ctrl.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
     ctrl.speechHistoryLogic = self.speechHistoryLogic;
-    //_speechHistoryListViewController.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
@@ -287,7 +283,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         break;
     }
     ctrl.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
-    //ctrl.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
     ctrl.speechConfigLogic = self.speechConfigLogic;
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
@@ -326,7 +321,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             break;
     }
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
-    //ctrl.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     return ctrl;
 }
@@ -350,7 +344,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         BSSpeechTypeSelectionViewControllerIOS* selectionCtrl = [self newSpeechTypeSelectionViewControllerForMode:mode];
         
         BSSpeechTypeSelectionViewControllerIOS __weak* weakSelectionCtrl = selectionCtrl;
-        [self presentModalViewController:selectionCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechTypeSelectionNavigationControllerRestorationID dismissHandler:^{
+        [self presentModalViewController:selectionCtrl fromViewController:sourceViewController dismissHandler:^{
             self.currentActivity = BSSpeechTimerMainScreenActivityTiming;
             BSSpeechTypeSelectionViewControllerIOS* strongSelectionCtrl = weakSelectionCtrl;
             if (!strongSelectionCtrl) {
@@ -385,7 +379,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSpeechHistoryListViewControllerIOS* historyCtrl = [self newSpeechHistoryListViewControllerForMode:mode];
-    [self presentModalViewController:historyCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechHistoryNavigationControllerRestorationIdentifier dismissHandler:nil];
+    [self presentModalViewController:historyCtrl fromViewController:sourceViewController  dismissHandler:nil];
 }
 
 
@@ -399,7 +393,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSpeechConfigViewControllerIOS* configCtrl = [self newSpeechConfigViewControllerForMode:mode];
 
-    [self presentModalViewController:configCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSpeechConfigNavigationControllerRestorationIdentifier dismissHandler:nil];
+    [self presentModalViewController:configCtrl fromViewController:sourceViewController  dismissHandler:nil];
 }
 
 
@@ -413,7 +407,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     BSSpeechTimerMainScreenMode mode = [self modeForTraitCollection:sourceController.traitCollection];
     BSSettingsViewControllerIOS* settingsCtrl = [self newSettingsViewControllerForMode:mode];
         
-    [self presentModalViewController:settingsCtrl fromViewController:sourceViewController modalRestorationIdentifier:BSSettingsNavigationControllerRestorationIdentifier dismissHandler:nil];
+    [self presentModalViewController:settingsCtrl fromViewController:sourceViewController dismissHandler:nil];
 }
 
 // MARK: Action Handlers
@@ -448,24 +442,19 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             UINavigationController* speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:speechHistoryListViewController];
             speechHistoryNavigationController.tabBarItem.title = speechHistoryListViewController.title;
             speechHistoryNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagHistory;
-
-            //speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
             
             BSSpeechConfigViewControllerIOS* speechConfigViewController = [self newSpeechConfigViewControllerForMode:mode];
             UINavigationController* speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:speechConfigViewController];
             speechConfigNavigationController.tabBarItem.title = speechConfigNavigationController.title;
             speechConfigNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagSpeechTypes;
-            //speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
             
             BSSettingsViewControllerIOS* settingsViewController = [self newSettingsViewControllerForMode:mode];
             UINavigationController* settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:settingsViewController];
             settingsNavigationController.title = settingsViewController.title;
             settingsNavigationController.tabBarItem.title = settingsViewController.title;
             settingsNavigationController.tabBarItem.tag = BSSpeechTimerTabBarTagSettings;
-            //settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
             
             UITabBarController* mainTabBar = [UITabBarController new];
-            mainTabBar.restorationIdentifier = BSMainTabBarController;
             mainTabBar.delegate = self;
             mainTabBar.viewControllers = @[
                 speechTimerViewController,
@@ -664,22 +653,6 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 @end
 
-
-NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
-NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
-NSString* const BSSpeechConfigViewControllerRestorationIdentifier = @"BSSpeechConfigViewControllerRestorationIdentifier";
-NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsViewControllerRestorationIdentifier";
-
-NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier = @"BSSpeechHistoryNavigationControllerRestorationIdentifier";
-NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier = @"BSSpeechConfigNavigationControllerRestorationIdentifier";
-NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettingsNavigationControllerRestorationIdentifier";
-
-NSString* const BSSpeechTypeSelectionNavigationControllerRestorationID = @"BSSpeechTypeSelectionNavigationControllerRestorationID";
-
-NSString* const BSMainTabBarController = @"BSMainTabBarController";
-
-
 NSString* const BSSpeechTimerLogicMementoDataKey = @"com.basilsalad.speechtimer.memento.timer-logic";
 
 NSString* const BSSpeechTimerMainScreenActivityKey = @"com.basilsalad.speechtimer.activity.main-screen";
-

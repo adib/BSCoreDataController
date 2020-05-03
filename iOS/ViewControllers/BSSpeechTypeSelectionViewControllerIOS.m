@@ -270,8 +270,6 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 +(instancetype) new
 {
     BSSpeechTypeSelectionViewControllerIOS* ctrl = [[self alloc] initWithNibName:@"BSSpeechTypeSelectionViewControllerIOS" bundle:nil];
-    ctrl.restorationClass = self;
-    ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
 }
 

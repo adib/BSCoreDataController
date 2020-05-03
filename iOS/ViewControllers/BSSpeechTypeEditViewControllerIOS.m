@@ -168,8 +168,6 @@ enum BSSpeechTypeEditViewTag {
     } else {
         ctrl = [[BSSpeechTypeEditViewController_Phone alloc] init];
     }
-    ctrl.restorationClass = [ctrl class];
-    ctrl.restorationIdentifier = NSStringFromClass([ctrl class]);
     return ctrl;
 }
 
@@ -519,18 +517,6 @@ enum BSSpeechTypeEditViewTag {
             break;
     }
     self.dirty = YES;
-}
-
-#pragma mark UIViewControllerRestoration
-
-+ (UIViewController *) viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
-{
-    NSString* identifier = [identifierComponents lastObject];
-    Class cls = NSClassFromString(identifier);
-    if (cls) {
-        return [cls new];
-    }
-    return nil;
 }
 
 @end

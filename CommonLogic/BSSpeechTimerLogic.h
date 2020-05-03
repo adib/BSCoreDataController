@@ -57,6 +57,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic,strong) BSSpeechTimerMemento* memento;
 
+-(void) didBecomeActive;
+-(void) willResignActive;
+
+-(void) didEnterBackground;
+-(void) willEnterForeground;
+
 
 
 -(void) wakeUp;

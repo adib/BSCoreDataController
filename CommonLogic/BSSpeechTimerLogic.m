@@ -29,6 +29,11 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechType.h"
 
+typedef enum {
+    BSSpeechTimerLogicUpdateModeForeground,
+    BSSpeechTimerLogicUpdateModeBackground
+} BSSpeechTimerLogicUpdateMode;
+
 // the timer display doesn't need to know about import events because timers are not supposed to be shared.
 
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
@@ -86,7 +91,10 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void) updateDisplay:(NSTimer*) timer
 {
     BSSpeechTimerMemento* memento = self.memento;
-	BSSpeechLog* model = self.speechLog;
+    BSSpeechLog* model = memento.speechLog;
+    if (!model) {
+        return;
+    }
 	BSSpeechTimeMark currentProgress = model.currentTimeMark;
 	BOOL stateChanged = currentProgress != memento.lastTimeMark;
     
@@ -175,19 +183,35 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 }
 
 
--(void) scheduleTimer
+-(void) scheduleTimerForMode:(BSSpeechTimerLogicUpdateMode) mode;
 {
     BSUserInterfaceDefaults* params  = [BSUserInterfaceDefaults defaultInstance];
-    [self keepAwake:YES];
+    BOOL keepAwake;
+    NSTimeInterval timerRefreshInterval;
+    NSTimeInterval timerRefreshTolerance;
+
+    switch (mode) {
+        case BSSpeechTimerLogicUpdateModeForeground:
+            keepAwake = YES;
+            timerRefreshInterval = [params[@"timerIndicatorRefreshInterval"] doubleValue];
+            timerRefreshTolerance = [params[@"timerIndicatorRefreshToleranceInterval"] doubleValue];
+            break;
+        case BSSpeechTimerLogicUpdateModeBackground:
+            keepAwake = NO;
+            timerRefreshInterval = [params[@"timerIndicatorBackgroundRefreshInterval"] doubleValue];
+            timerRefreshTolerance = [params[@"timerIndicatorBackgroundRefreshToleranceInterval"] doubleValue];
+            break;
+    }
+    [self keepAwake:keepAwake];
     [self.updateTimer invalidate];
     NSTimer* updateTimer = [NSTimer
-						scheduledTimerWithTimeInterval:[params[@"timerIndicatorRefreshInterval"] doubleValue]
+						scheduledTimerWithTimeInterval:timerRefreshInterval
 						target:self
 						selector:@selector(updateDisplay:)
 						userInfo:nil
 						repeats:YES];
     if ([updateTimer respondsToSelector:@selector(setTolerance:)]) {
-        [updateTimer setTolerance:[params[@"timerIndicatorRefreshToleranceInterval"] doubleValue]];
+        [updateTimer setTolerance:timerRefreshTolerance];
     }
     self.updateTimer = updateTimer;
 #if BETA_VERSION
@@ -267,6 +291,110 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerLogicUpdateButtonTextsNotification object:self userInfo:nil];
 }
 
+
+-(void) setupTimerNotifications
+{
+    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
+    BSSpeechLog* model = self.memento.speechLog;
+    if (model && model.timerState == BSSpeechTimerStateRunning) {
+        NSString* notificationBody;
+        if ([model.speechTypeName length] > 0 && [model.oratorName length] > 0) {
+            notificationBody = [NSString stringWithFormat:@"%@ — %@", model.speechTypeName, model.oratorName];
+        } else {
+            notificationBody = [NSString stringWithFormat:@"%@", model.speechTypeName];
+        }
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+        NSMutableArray __block* localNotifications = nil;
+#endif
+        void (^scheduleLocalNotification)(NSDate* fireDate,NSString* alertBody) = ^(NSDate* fireDate,NSString* alertTitle){
+            if (@available(iOS 10.0, macOS 10.14, *)) {
+                id<NSObject> notificationRequestActivity = [processInfo beginActivityWithOptions:NSActivityBackground reason:[NSString stringWithFormat:@"Scheduling Notification at %@", fireDate]];
+
+                UNUserNotificationCenter* notificationCenter = [UNUserNotificationCenter currentNotificationCenter];
+                UNMutableNotificationContent* notificationContent = [UNMutableNotificationContent new];
+                notificationContent.title = alertTitle;
+                notificationContent.body = notificationBody;
+                notificationContent.sound = [UNNotificationSound soundNamed:@"pop.aif"];
+                // TODO: initialize targetContentIdentifier to point to the proper window.
+                NSString* notificationIdentifier = [NSString stringWithFormat:@"com.basilsalad.speechtimer.notification.time-mark.%d", (int)round([fireDate timeIntervalSinceReferenceDate])];
+
+                NSDate* now = [NSDate date];
+                NSTimeInterval fireTime = [fireDate timeIntervalSinceDate:now];
+                UNTimeIntervalNotificationTrigger* notificationTrigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:fireTime repeats:NO];
+                UNNotificationRequest* notificationRequest = [UNNotificationRequest requestWithIdentifier:notificationIdentifier content:notificationContent trigger:notificationTrigger];
+                [notificationCenter addNotificationRequest:notificationRequest withCompletionHandler:^(NSError * _Nullable notificationError) {
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        if (notificationError) {
+                            DDLogError(@"Could not schedule notification at %@ error: %@", fireDate, notificationError);
+                        } else {
+                            [self.memento.pendingNotificationRequestIdentifiers addObject:notificationIdentifier];
+                        }
+                        [processInfo endActivity:notificationRequestActivity];
+                    });
+                }];
+            } else {
+#if TARGET_OS_IPHONE
+                UILocalNotification* alarm = [UILocalNotification new];
+                alarm.soundName = @"pop.aif";
+                alarm.applicationIconBadgeNumber = 1;
+                alarm.fireDate = fireDate;
+                alarm.alertTitle = alertTitle;
+                alarm.alertBody = notificationBody;
+                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
+                [[UIApplication sharedApplication] scheduleLocalNotification:alarm];
+#else
+                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
+                NSUserNotification* alarm = [NSUserNotification new];
+                alarm.soundName = @"pop.aif";
+                alarm.deliveryDate = fireDate;
+                alarm.title = alertTitle;
+                alarm.subtitle = notificationBody;
+                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
+                
+                if (!localNotifications) {
+                    localNotifications = [NSMutableArray arrayWithArray:userNotificationCenter.scheduledNotifications];
+                }
+                [localNotifications addObject:alarm];
+#endif
+                self.timeNotificationsScheduled = YES;
+            }
+        };
+        if (!self.timeNotificationsScheduled) {
+            DDLogDebug(@"Scheduling timer notification.");
+            NSDate* greenTime = [model nextGreenTime];
+            if (greenTime) {
+                scheduleLocalNotification(greenTime,NSLocalizedString(@"Green time elapsed", @"Speech time flag notification"));
+            }
+            
+            NSDate* yellowTime = [model nextYellowTime];
+            if (yellowTime) {
+                scheduleLocalNotification(yellowTime,NSLocalizedString(@"Yellow time elapsed", @"Speech time flag notification"));
+            }
+            
+            NSDate* redTime = [model nextRedTime];
+            if (redTime) {
+                scheduleLocalNotification(redTime,NSLocalizedString(@"Red time elapsed", @"Speech time flag notification"));
+            }
+            
+            NSDate* blinkTime = [model nextBlinkTime];
+            if (blinkTime) {
+                scheduleLocalNotification(blinkTime,NSLocalizedString(@"Blink time elapsed", @"Speech time flag notification"));
+            }
+            
+            NSDate* stopTime = [model nextStopTime];
+            if (stopTime) {
+                scheduleLocalNotification(stopTime,NSLocalizedString(@"Maximum timer value exceeded", @"Speech time flag notification"));
+            }
+            
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+            if (localNotifications) {
+                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
+                userNotificationCenter.scheduledNotifications = localNotifications;
+            }
+#endif
+        }
+    }
+}
 
 -(void) clearTimerNotifications
 {
@@ -370,7 +498,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     switch (self.speechLog.timerState) {
         case BSSpeechTimerStateStopped:
             [self.speechLog startTimer];
-            [self scheduleTimer];
+            [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeForeground];
             memento.timerStarted = YES;
             memento.lastTimeMark = BSSpeechTimeMarkNone;
             // TODO: add analytics for OS X as well
@@ -393,7 +521,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
             }
             // resume
             [self.speechLog startTimer];
-            [self scheduleTimer];
+            [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeForeground];
             memento.timerStarted = YES;
             break;
         default:
@@ -464,109 +592,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 -(void) applicationDidEnterBackground:(NSNotification*) notification
 {
-    DDLogDebug(@"Enter background");
-    // TODO: move this to scene
-    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
-    BSSpeechLog* model = self.memento.speechLog;
-    if (model && model.timerState == BSSpeechTimerStateRunning) {
-        NSString* notificationBody;
-        if ([model.speechTypeName length] > 0 && [model.oratorName length] > 0) {
-            notificationBody = [NSString stringWithFormat:@"%@ — %@", model.speechTypeName, model.oratorName];
-        } else {
-            notificationBody = [NSString stringWithFormat:@"%@", model.speechTypeName];
-        }
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-        NSMutableArray __block* localNotifications = nil;
-#endif
-        void (^scheduleLocalNotification)(NSDate* fireDate,NSString* alertBody) = ^(NSDate* fireDate,NSString* alertTitle){
-            if (@available(iOS 10.0, macOS 10.14, *)) {
-                id<NSObject> notificationRequestActivity = [processInfo beginActivityWithOptions:NSActivityBackground reason:[NSString stringWithFormat:@"Scheduling Notification at %@", fireDate]];
 
-                UNUserNotificationCenter* notificationCenter = [UNUserNotificationCenter currentNotificationCenter];
-                UNMutableNotificationContent* notificationContent = [UNMutableNotificationContent new];
-                notificationContent.title = alertTitle;
-                notificationContent.body = notificationBody;
-                notificationContent.sound = [UNNotificationSound soundNamed:@"pop.aif"];
-                // TODO: initialize targetContentIdentifier to point to the proper window.
-                NSString* notificationIdentifier = [NSString stringWithFormat:@"com.basilsalad.speechtimer.notification.time-mark.%d", (int)round([fireDate timeIntervalSinceReferenceDate])];
-
-                NSDate* now = [NSDate date];
-                NSTimeInterval fireTime = [fireDate timeIntervalSinceDate:now];
-                UNTimeIntervalNotificationTrigger* notificationTrigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:fireTime repeats:NO];
-                UNNotificationRequest* notificationRequest = [UNNotificationRequest requestWithIdentifier:notificationIdentifier content:notificationContent trigger:notificationTrigger];
-                [notificationCenter addNotificationRequest:notificationRequest withCompletionHandler:^(NSError * _Nullable notificationError) {
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        if (notificationError) {
-                            DDLogError(@"Could not schedule notification at %@ error: %@", fireDate, notificationError);
-                        } else {
-                            [self.memento.pendingNotificationRequestIdentifiers addObject:notificationIdentifier];
-                        }
-                        [processInfo endActivity:notificationRequestActivity];
-                    });
-                }];
-            } else {
-#if TARGET_OS_IPHONE
-                
-                UILocalNotification* alarm = [UILocalNotification new];
-                alarm.soundName = @"pop.aif";
-                alarm.applicationIconBadgeNumber = 1;
-                alarm.fireDate = fireDate;
-                alarm.alertTitle = alertTitle;
-                alarm.alertBody = notificationBody;
-                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
-                [[UIApplication sharedApplication] scheduleLocalNotification:alarm];
-#else
-                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-                NSUserNotification* alarm = [NSUserNotification new];
-                alarm.soundName = @"pop.aif";
-                alarm.deliveryDate = fireDate;
-                alarm.title = alertTitle;
-                alarm.subtitle = notificationBody;
-                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
-                
-                if (!localNotifications) {
-                    localNotifications = [NSMutableArray arrayWithArray:userNotificationCenter.scheduledNotifications];
-                }
-                [localNotifications addObject:alarm];
-#endif
-                self.timeNotificationsScheduled = YES;
-            }
-        };
-        if (!self.timeNotificationsScheduled) {
-            DDLogDebug(@"Scheduling timer notification.");
-            NSDate* greenTime = [model nextGreenTime];
-            if (greenTime) {
-                scheduleLocalNotification(greenTime,NSLocalizedString(@"Green time elapsed", @"Speech time flag notification"));
-            }
-            
-            NSDate* yellowTime = [model nextYellowTime];
-            if (yellowTime) {
-                scheduleLocalNotification(yellowTime,NSLocalizedString(@"Yellow time elapsed", @"Speech time flag notification"));
-            }
-            
-            NSDate* redTime = [model nextRedTime];
-            if (redTime) {
-                scheduleLocalNotification(redTime,NSLocalizedString(@"Red time elapsed", @"Speech time flag notification"));
-            }
-            
-            NSDate* blinkTime = [model nextBlinkTime];
-            if (blinkTime) {
-                scheduleLocalNotification(blinkTime,NSLocalizedString(@"Blink time elapsed", @"Speech time flag notification"));
-            }
-            
-            NSDate* stopTime = [model nextStopTime];
-            if (stopTime) {
-                scheduleLocalNotification(stopTime,NSLocalizedString(@"Maximum timer value exceeded", @"Speech time flag notification"));
-            }
-            
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-            if (localNotifications) {
-                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-                userNotificationCenter.scheduledNotifications = localNotifications;
-            }
-#endif
-        }
-    }
 }
 
 
@@ -629,8 +655,12 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 -(void)wakeUp
 {
+    if (self.managedObjectContext.persistentStoreCoordinator.persistentStores.count == 0) {
+        DDLogDebug(@"No persistent store.");
+        return;
+    }
     if (self.memento.timerStarted && !self.updateTimer) {
-        [self scheduleTimer];
+        [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeForeground];
     }
 #if BETA_VERSION
     {
@@ -711,6 +741,38 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 {
     return self.memento.timerStarted;
 }
+
+
+-(void) didBecomeActive;
+{
+    if (self.updateTimer) {
+        [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeForeground];
+    }
+    [self clearTimerNotifications];
+}
+
+
+-(void) willResignActive;
+{
+    [self setupTimerNotifications];
+    if (self.updateTimer) {
+        [self scheduleTimerForMode:BSSpeechTimerLogicUpdateModeBackground];
+    }
+}
+
+
+-(void) willEnterForeground;
+{
+    [self wakeUp];
+}
+
+
+-(void) didEnterBackground;
+{
+    [self.updateTimer invalidate];
+    self.updateTimer = nil;
+}
+
 
 #pragma mark NSObject
 

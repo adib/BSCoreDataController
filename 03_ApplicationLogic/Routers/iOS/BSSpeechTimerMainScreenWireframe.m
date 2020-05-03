@@ -172,25 +172,24 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 -(void) didBecomeActive;
 {
-    // TODO
+    [self.speechTimerLogic didBecomeActive];
 }
 
 
 -(void) willResignActive;
 {
-    // TODO: Call Timer Logic to prepare for background mode.
+    [self.speechTimerLogic willResignActive];
 }
 
 
 -(void) didEnterBackground;
 {
-    // TODO: Call Timer Logic to prepare for background mode.
-
+    [self.speechTimerLogic didEnterBackground];
 }
 
 -(void) willEnterForeground;
 {
-    // TODO
+    [self.speechTimerLogic willEnterForeground];
 }
 
 

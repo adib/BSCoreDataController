@@ -49,25 +49,24 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
 -(void) didBecomeActive;
 {
-    // TODO
+    [self.wireframe didBecomeActive];
 }
 
 
 -(void) willResignActive;
 {
-    // TODO: Call Timer Logic to prepare for background mode.
+    [self.wireframe willResignActive];
 }
 
 
 -(void) didEnterBackground;
 {
-    // TODO: Call Timer Logic to prepare for background mode.
-
+    [self.wireframe didEnterBackground];
 }
 
 -(void) willEnterForeground;
 {
-    // TODO
+    [self.wireframe willEnterForeground];
 }
 
 

@@ -84,39 +84,6 @@
 
 #pragma mark Property Access
 
-@synthesize speechTimerLogic = _speechTimerLogic;
-
--(BSSpeechTimerLogic *)speechTimerLogic
-{
-    if (!_speechTimerLogic) {
-        _speechTimerLogic = [BSSpeechTimerLogic new];
-        _speechTimerLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechTimerLogic;
-}
-
-@synthesize speechHistoryLogic = _speechHistoryLogic;
-
--(BSSpeechHistoryLogic *)speechHistoryLogic
-{
-    if (!_speechHistoryLogic) {
-        _speechHistoryLogic = [BSSpeechHistoryLogic new];
-        _speechHistoryLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechHistoryLogic;
-}
-
-@synthesize speechConfigLogic = _speechConfigLogic;
-
--(BSSpeechConfigLogic *)speechConfigLogic
-{
-    if (!_speechConfigLogic) {
-        _speechConfigLogic = [BSSpeechConfigLogic new];
-        _speechConfigLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechConfigLogic;
-}
-
 
 #pragma mark NSCoding
 
@@ -125,15 +92,6 @@
 {
     [super encodeWithCoder:coder];
     
-    if (_speechTimerLogic) {
-        [coder encodeObject:_speechTimerLogic forKey:@"speechTimerLogic"];
-    }
-    if (_speechConfigLogic) {
-        [coder encodeObject:_speechConfigLogic forKey:@"speechConfigLogic"];
-    }
-    if (_speechHistoryLogic) {
-        [coder encodeObject:_speechHistoryLogic forKey:@"speechHistoryLogic"];
-    }
 }
 
 
@@ -144,22 +102,7 @@
         return nil;
     }
     
-    NSManagedObjectContext* objectContext = self.managedObjectContext;
-    BSSpeechTimerLogic* timerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
-    if (timerLogic) {
-        timerLogic.managedObjectContext = objectContext;
-        _speechTimerLogic = timerLogic;
-    }
-    BSSpeechHistoryLogic* historyLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
-    if (historyLogic) {
-        historyLogic.managedObjectContext = objectContext;
-        _speechHistoryLogic = historyLogic;
-    }
-    BSSpeechConfigLogic* configLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
-    if (configLogic) {
-        configLogic.managedObjectContext = objectContext;
-        _speechConfigLogic = configLogic;
-    }
+ 
     
     return self;
 }

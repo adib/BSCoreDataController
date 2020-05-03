@@ -509,7 +509,10 @@ enum {
 -(BSSpeechConfigLogic *)speechConfigLogic
 {
     if (!_speechConfigLogic) {
-        _speechConfigLogic = [_speechTimerDataController newSpeechConfigLogic];
+        if (_speechTimerDataController) {
+            _speechConfigLogic = [[BSSpeechConfigLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechConfigLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
     }
     return _speechConfigLogic;
 }

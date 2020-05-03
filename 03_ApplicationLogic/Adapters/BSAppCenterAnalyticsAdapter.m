@@ -48,4 +48,36 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 {
     [MSAnalytics trackEvent:BSAnalyticsBeaconExport];
 }
+
+// MARK: - BSSettingsLogicAnalytics
+
+
+-(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconInAppPurchaseAttempt
+             withProperties:@{
+                 BSAnalyticsParameterProductIDKey: productID
+             }];
+}
+
+-(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID validated:(BOOL) validated;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconInAppPurchaseAttempt
+             withProperties:@{
+                 BSAnalyticsParameterProductIDKey: productID,
+                 BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
+             }];
+}
+
+-(void) recordDisplayTips;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconDisplayTips];
+}
+
+-(void) recordDisplayMobileStore;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconDisplayMobileStore];
+}
+
+
 @end

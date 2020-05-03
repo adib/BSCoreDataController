@@ -8,6 +8,10 @@
 
 #import <UIKit/UIKit.h>
 
+@protocol BSSettingsLogicAnalytics;
+
 @interface BSSettingsViewControllerIOS : UITableViewController
+
+@property (nonatomic, strong, nullable) id<BSSettingsLogicAnalytics> analytics;
 
 @end

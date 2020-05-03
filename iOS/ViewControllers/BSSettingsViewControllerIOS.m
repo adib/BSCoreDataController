@@ -6,7 +6,6 @@
 //
 //
 #import <StoreKit/StoreKit.h>
-#import "Flurry.h"
 
 #import "BSSettingsViewControllerIOS.h"
 #import "SpeechTimerConstants.h"
@@ -14,6 +13,7 @@
 #import "BSAdvertisingManager.h"
 #import "FoundationAdditions.h"
 
+#import "BSSettingsLogic.h"
 
 enum {
     BSSettingsViewControllerSectionAlert,
@@ -362,10 +362,10 @@ enum {
 #endif
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    [Flurry logEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID} timed:YES];
+                    [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID];
 #ifndef BETA_VERSION
                     BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
-                        [Flurry endTimedEvent:BSAnalyticsBeaconInAppPurchaseAttempt withParameters:@{BSAnalyticsParameterProductIDKey: BSSpeechTimerInAppCustomSpeechTypesProductID, BSAnalyticsParameterFeatureValidated: @(featureValid)}];
+                        [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID validated:featureValid];
                         self.proUpgradeDone = featureValid;
                         [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
                         if (featureValid) {
@@ -380,11 +380,11 @@ enum {
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
-                    [Flurry logEvent:BSAnalyticsBeaconDisplayTips];
+                    [self.analytics recordDisplayTips];
                     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
-                    [Flurry logEvent:BSAnalyticsBeaconDisplayMobileStore];
+                    [self.analytics recordDisplayMobileStore];
                     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
                     break;
             }

@@ -7,7 +7,3 @@
 //
 
 #import "BSSettingsLogic.h"
-
-@implementation BSSettingsLogic
-
-@end

@@ -10,7 +10,16 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSSettingsLogic : NSObject
+
+@protocol BSSettingsLogicAnalytics
+
+-(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID;
+
+-(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID validated:(BOOL) validated;
+
+-(void) recordDisplayTips;
+
+-(void) recordDisplayMobileStore;
 
 @end
 

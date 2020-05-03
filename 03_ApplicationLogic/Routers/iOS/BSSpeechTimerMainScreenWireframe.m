@@ -326,6 +326,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     }
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
+    ctrl.analytics = self.appCenterAnalyticsAdapter;
     return ctrl;
 }
 

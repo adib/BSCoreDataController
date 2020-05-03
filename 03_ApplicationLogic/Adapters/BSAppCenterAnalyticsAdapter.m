@@ -11,23 +11,30 @@
 
 #import "BSAppCenterAnalyticsAdapter.h"
 
+#import "SpeechTimerConstants.h"
+
+NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
+
 @implementation BSAppCenterAnalyticsAdapter
 
 // MARK: - BSSpeechTimerLogicAnalytics
 
 - (void)recordStartTiming
 {
-    // TODO: call App Center
- //
     DDLogDebug(@"Start Timing");
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTimingSession
+             withProperties:@{
+                 BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey: @"timing-start"
+             }];
 }
 
 - (void)recordStopTiming
 {
-    // TODO: call App Center
-   // <#code#>
     DDLogDebug(@"Stop Timing");
-
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTimingSession
+             withProperties:@{
+                 BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey: @"timing-end"
+             }];
 }
 
 @end

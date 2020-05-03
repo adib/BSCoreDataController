@@ -626,7 +626,11 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 -(BSSpeechConfigLogic *)speechConfigLogic
 {
     if (!_speechConfigLogic) {
-        _speechConfigLogic = [self.dataController newSpeechConfigLogic];
+        BSSpeechTimerDataController* dataController = self.dataController;
+        if (dataController) {
+            _speechConfigLogic = [[BSSpeechConfigLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechConfigLogic.managedObjectContext = dataController.managedObjectContext;
+        }
     }
     return _speechConfigLogic;
 }

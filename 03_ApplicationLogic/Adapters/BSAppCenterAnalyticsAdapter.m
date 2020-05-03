@@ -79,5 +79,45 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
     [MSAnalytics trackEvent:BSAnalyticsBeaconDisplayMobileStore];
 }
 
+// MARK: - BSSpeechConfigLogicAnalytics
+
+-(void) recordSpeechTypeToggleEditMode:(BOOL) editing featureValid:(BOOL) validated;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeListEditMode
+             withProperties:@{
+                 BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false",
+                 BSAnalyticsParameterSpeechTypeEditMode: editing ? @"true" : @"false"
+             }];
+
+}
+
+
+-(void) recordSpeechTypeEditCompletedWithFeatureValid:(BOOL) validated;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeEdit
+             withProperties:@{
+                 BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
+             }];
+
+}
+
+
+-(void) recordSpeechTypeDeleteCompletedWithFeatureValid:(BOOL) validated;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeDelete
+             withProperties:@{
+                 BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
+             }];
+}
+
+
+-(void) recordSpeechTypeCreateWithFeatureValid:(BOOL) validated;
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeCreate
+             withProperties:@{
+                 BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
+             }];
+}
+
 
 @end

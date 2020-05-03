@@ -31,6 +31,14 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
     NSMutableDictionary* _reloadNotificationUserInfo;
 }
 
+-(instancetype) initWithAnalytics:(id<BSSpeechConfigLogicAnalytics>) analytics;
+{
+    if (self = [super init]) {
+        _analytics = analytics;
+    }
+    return self;
+}
+
 -(NSPredicate*) createFilterPredicate
 {
     if (_addedObjects.count > 0) {
@@ -263,24 +271,10 @@ NSString* const BSSpeechConfigSetupCompletedForAccountKey = @"BSSpeechConfigSetu
 
 #pragma mark Property Access
 
+@synthesize analytics = _analytics;
 
 #pragma mark State Restoration
 
-
--(void)encodeWithCoder:(NSCoder *)aCoder
-{
-    // TODO
-}
-
-
--(id)initWithCoder:(NSCoder *)aDecoder
-{
-    if (!(self = [super init])) {
-        return nil;
-    }
-    // TODO
-    return self;
-}
 
 
 @end

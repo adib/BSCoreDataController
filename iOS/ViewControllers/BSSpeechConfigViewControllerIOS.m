@@ -5,7 +5,6 @@
 //  Created by Sasmito Adibowo on 05-07-13.
 //
 //
-#import "Flurry.h"
 
 #import "FoundationAdditions.h"
 #import "CoreDataAdditions.h"
@@ -147,11 +146,7 @@
 -(void)setEditing:(BOOL)editing animated:(BOOL)animated
 {
     void(^editingHandler)(BOOL) = ^(BOOL featureValid) {
-        [Flurry logEvent:BSAnalyticsBeaconSpeechTypeListEditMode
-          withParameters:@{
-                           BSAnalyticsParameterSpeechTypeEditMode: @(editing),
-                           BSAnalyticsParameterFeatureValidated: @(featureValid)
-                           }];
+        [self.speechConfigLogic.analytics recordSpeechTypeToggleEditMode:editing featureValid:featureValid];
         UITableView* tableView = self.tableView;
         if (!featureValid) {
             [super setEditing:NO animated:animated];
@@ -325,15 +320,9 @@
 {
     void(^validHandler)(BOOL) = ^(BOOL featureValid) {
         if (editingStyle == UITableViewCellEditingStyleDelete) {
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTypeEdit
-              withParameters:@{
-                               BSAnalyticsParameterFeatureValidated: @(featureValid)
-                               }];
+            [self.speechConfigLogic.analytics recordSpeechTypeEditCompletedWithFeatureValid:featureValid];
         } else if(editingStyle == UITableViewCellEditingStyleInsert) {
-            [Flurry logEvent:BSAnalyticsBeaconSpeechTypeDelete
-              withParameters:@{
-                               BSAnalyticsParameterFeatureValidated: @(featureValid)
-                               }];
+            [self.speechConfigLogic.analytics recordSpeechTypeDeleteCompletedWithFeatureValid:featureValid];
         }
         
         if (!featureValid) {
@@ -448,11 +437,7 @@
 -(void) handleAddSpeechType:(id) sender
 {
     void(^validHandler)(BOOL) = ^(BOOL featureValid) {
-        [Flurry logEvent:BSAnalyticsBeaconSpeechTypeCreate
-          withParameters:@{
-                           BSAnalyticsParameterFeatureValidated: @(featureValid)
-                           }];
-        
+        [self.speechConfigLogic.analytics recordSpeechTypeCreateWithFeatureValid:featureValid];
         if (!featureValid) {
             return;
         }

@@ -9,16 +9,10 @@
 
 #import "BSCoreDataController.h"
 
-
-@class BSSpeechTimerLogic;
-@class BSSpeechHistoryLogic;
-@class BSSpeechConfigLogic;
-
 // ---
 
 @interface BSSpeechTimerDataController : BSCoreDataController
 
--(BSSpeechConfigLogic*) newSpeechConfigLogic;
 
 @end
 

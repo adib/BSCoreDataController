@@ -20,9 +20,6 @@
 @interface BSSpeechTimerDataController ()
 
 
-@property (nonatomic,strong,readwrite) BSSpeechTimerLogic* speechTimerLogic;
-@property (nonatomic,strong,readwrite) BSSpeechHistoryLogic* speechHistoryLogic;
-@property (nonatomic,strong,readwrite) BSSpeechConfigLogic* speechConfigLogic;
 
 
 @end
@@ -31,12 +28,6 @@
 
 +(NSString*) filePackageName { return @"SpeechTimer.data"; }
 
--(BSSpeechConfigLogic*) newSpeechConfigLogic;
-{
-    BSSpeechConfigLogic* obj = [BSSpeechConfigLogic new];
-    obj.managedObjectContext = self.managedObjectContext;
-    return obj;
-}
 
 
 #pragma mark BSCoreDataController
@@ -71,25 +62,6 @@
 
 #pragma mark NSCoding
 
-
--(void)encodeWithCoder:(NSCoder *)coder
-{
-    [super encodeWithCoder:coder];
-    
-}
-
-
-- (id)initWithCoder:(NSCoder *)coder
-{
-    self = [super initWithCoder:coder];
-    if (!self) {
-        return nil;
-    }
-    
- 
-    
-    return self;
-}
 
 
 

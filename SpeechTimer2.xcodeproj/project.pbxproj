@@ -379,10 +379,6 @@
 		C0C84DB81942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */; };
 		C0C84DB91942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */; };
 		C0C84DBA1942B48300AF4C00 /* BSLineNumberLogFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */; };
-		C0C84DBD1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
-		C0C84DBE1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
-		C0C84DBF1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
-		C0C84DC01942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */; };
 		C0C84DC21942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
 		C0C84DC31942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
 		C0C84DC41942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
@@ -870,8 +866,6 @@
 		C0C7B4561787B66D0077043B /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/CoreData.framework; sourceTree = DEVELOPER_DIR; };
 		C0C84DB51942B48300AF4C00 /* BSLineNumberLogFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLineNumberLogFormatter.h; sourceTree = "<group>"; };
 		C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLineNumberLogFormatter.m; sourceTree = "<group>"; };
-		C0C84DBB1942B4C300AF4C00 /* BSCrashLyticsLogger.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSCrashLyticsLogger.h; sourceTree = "<group>"; };
-		C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSCrashLyticsLogger.m; sourceTree = "<group>"; };
 		C0C84DC11942B82700AF4C00 /* feedback-template.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "feedback-template.txt"; sourceTree = "<group>"; };
 		C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSBannerHostingTableViewController.h; sourceTree = "<group>"; };
 		C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSBannerHostingTableViewController.m; sourceTree = "<group>"; };
@@ -1389,8 +1383,6 @@
 				C0AEEF3717DB664B00A9FB31 /* BSLookupTextField.m */,
 				C09EB46C1874515F00A63485 /* BSAdvertisingManager.h */,
 				C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */,
-				C0C84DBB1942B4C300AF4C00 /* BSCrashLyticsLogger.h */,
-				C0C84DBC1942B4C300AF4C00 /* BSCrashLyticsLogger.m */,
 			);
 			path = "Shared-Incubation";
 			sourceTree = "<group>";
@@ -2544,7 +2536,6 @@
 				C0A89477188D3B9A0082CE08 /* BSSpeechTypeEditViewControllerIOS.m in Sources */,
 				C0A89478188D3B9A0082CE08 /* BSSpeechHistoryListViewControllerIOS.m in Sources */,
 				C0A8947A188D3B9A0082CE08 /* BSSpeechConfigViewController_Phone.m in Sources */,
-				C0C84DC01942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */,
 				C0A8947B188D3B9A0082CE08 /* BSSpeechLogNoiseWord.m in Sources */,
 				C07A4E4D245069D200B932E1 /* SpeechReportFactory.m in Sources */,
 				C0A8947C188D3B9A0082CE08 /* BSSpeechTimerModel.m in Sources */,
@@ -2640,7 +2631,6 @@
 				C0BF5A481786FE8B00E66199 /* BSSpeechHistoryListViewController_Pad.m in Sources */,
 				C06C6964178EE5F000F495F4 /* BSSpeechTypeEditViewControllerIOS.m in Sources */,
 				C03A1A3E1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m in Sources */,
-				C0C84DBD1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */,
 				C073706B1CFDF857008C42B2 /* BSCoreDataController.m in Sources */,
 				C07A4E49245069D200B932E1 /* SpeechReportFactory.m in Sources */,
 				C0BF5A4E1787069900E66199 /* BSSpeechConfigViewController_Phone.m in Sources */,
@@ -2677,7 +2667,6 @@
 				403CA6D22450171C00B76E41 /* BSTemplateProcessorMG.m in Sources */,
 				C03BB23A178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C03BB23F178D8D870032FD6B /* TextUtilities.m in Sources */,
-				C0C84DBE1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */,
 				C026976717CA116500DE36B7 /* BSTimeIntervalView.m in Sources */,
 				C026974217C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m in Sources */,
 				C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */,
@@ -2821,7 +2810,6 @@
 				C0DA7D6B188D34A200D6FE40 /* BSSpeechHistoryReport.m in Sources */,
 				C0DA7D6C188D34A200D6FE40 /* BSSpeechTimerMemento.m in Sources */,
 				C00E5FE718EFE27300F83758 /* BSToolbar.m in Sources */,
-				C0C84DBF1942B4C300AF4C00 /* BSCrashLyticsLogger.m in Sources */,
 				C0DA7D6E188D34A200D6FE40 /* BSSpeechTimerAppDelegateOSX.m in Sources */,
 				40F550F5244FF79D00C619D3 /* BSSpeechLogEntry.m in Sources */,
 				C0DA7D6F188D34A200D6FE40 /* BSTimeIntervalFormatter.m in Sources */,

@@ -6,7 +6,6 @@
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
 
-#import <Crashlytics/Crashlytics.h>
 #import <DDFileLogger.h>
 #import <DDTTYLogger.h>
 
@@ -15,7 +14,6 @@
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
 #import "BSLineNumberLogFormatter.h"
-#import "BSCrashLyticsLogger.h"
 
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
 
@@ -128,11 +126,7 @@
 
 -(void) applicationDidFinishLaunching
 {
-    [Crashlytics startWithAPIKey:@"7d4879a85a7c0641f192d541cf263f0337c3b02c"];
     
-    BSCrashLyticsLogger* clsLogger = [BSCrashLyticsLogger new];
-    [clsLogger setLogFormatter:[BSLineNumberLogFormatter new]];
-    [DDLog addLogger:clsLogger];
 }
 
 

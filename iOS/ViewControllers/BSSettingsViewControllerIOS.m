@@ -265,7 +265,11 @@ enum {
                     // setting corner radius here has no effect.
                     //cell.imageView.layer.cornerRadius = 2;
                     cell.textLabel.text = BSGetAppDisplayName();
+#if BETA_VERSION
+                    cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Beta Version %@ (%@)", @"Beta Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
+#else
                     cell.detailTextLabel.text = [NSString stringWithFormat:NSLocalizedString(@"Version %@ (%@)", @"Version Info"),infoDictionary[@"CFBundleShortVersionString"],infoDictionary[@"CFBundleVersion"]];
+#endif
                 }   break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
                     cell = simpleActionCell();

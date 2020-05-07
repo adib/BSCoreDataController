@@ -15,6 +15,7 @@
     - Use monospaced digit as time interval font.
  - Crash Reporting moved from CrashLytics to App Center  (iOS and macOS)
  - Analytics moved from Flurry to App Center (iOS)
+ - Tab Bar icons updated to comply with iOS HIG of 25pt*25pt
  
  ## Removed
  

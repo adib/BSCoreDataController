@@ -3077,7 +3077,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3133,7 +3133,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3280,7 +3280,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3345,7 +3345,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MARKETING_VERSION = 2.3;
+				MARKETING_VERSION = 2.4;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",

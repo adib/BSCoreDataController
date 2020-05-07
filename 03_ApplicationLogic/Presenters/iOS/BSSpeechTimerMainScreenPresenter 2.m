@@ -1,0 +1,46 @@
+//
+//  BSSpeechTimerMainScreenPresenter.m
+//  SpeechTimer2
+//
+//  Created by Sasmito Adibowo on 23/4/20.
+//  Copyright © 2020 Basil Salad Software. All rights reserved.
+//
+
+#import <UIKit/UIKit.h>
+#import "BSSpeechTimerMainScreenWireframe.h"
+#import "BSSpeechTimerMainScreenPresenter.h"
+
+@interface BSSpeechTimerMainScreenPresenter ()
+
+@property (nonatomic, readonly, strong) id<BSSpeechTimerMainScreenRouter> wireframe;
+
+@property (nonatomic, strong) UIViewController* contentViewController;
+
+@end
+
+
+@implementation BSSpeechTimerMainScreenPresenter
+
+-(instancetype) initWithWireframe:(id<BSSpeechTimerMainScreenRouter>) wireframe;
+{
+    if(self = [super init]) {
+        _wireframe = wireframe;
+    }
+    return self;
+}
+
+
+-(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
+{
+    if(previous == nil || current.horizontalSizeClass != previous.horizontalSizeClass) {
+        UIViewController* oldContent = self.contentViewController;
+        UIViewController* newContent = [self.wireframe newContentViewControllerForTraits:current replacingViewController:oldContent];
+        [self.output configureContentViewController:newContent];
+        self.contentViewController = newContent;
+    }
+}
+
+
+@synthesize wireframe = _wireframe;
+
+@end

@@ -1,8 +1,19 @@
 {
   "images" : [
     {
-      "filename" : "BSSettingsTabBarIcon.pdf",
-      "idiom" : "universal"
+      "filename" : "BSSettingsTabBarIcon.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "BSSettingsTabBarIcon@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "BSSettingsTabBarIcon@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

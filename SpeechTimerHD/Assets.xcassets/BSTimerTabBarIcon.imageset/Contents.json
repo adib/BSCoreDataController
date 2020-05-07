@@ -1,8 +1,19 @@
 {
   "images" : [
     {
-      "filename" : "BSTimerTabBarIcon.pdf",
-      "idiom" : "universal"
+      "filename" : "BSTimerTabBarIcon.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "BSTimerTabBarIcon@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "BSTimerTabBarIcon@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {

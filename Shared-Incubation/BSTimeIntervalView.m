@@ -346,6 +346,11 @@ typedef NSFont XXFont;
         _displayFont = displayFont;
         _intrinsicSize = CGSizeZero;
         [self invalidateIntrinsicContentSize];
+        #if TARGET_OS_IPHONE
+                [self setNeedsDisplay];
+        #else
+                [self setNeedsDisplay:YES];
+        #endif
     }
 }
 

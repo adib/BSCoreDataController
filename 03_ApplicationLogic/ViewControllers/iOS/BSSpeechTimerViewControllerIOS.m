@@ -618,7 +618,6 @@
 {
     if (!_timerProgressView) {
         _timerProgressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
-        [_timerProgressView setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisVertical];
     }
     return _timerProgressView;
 }

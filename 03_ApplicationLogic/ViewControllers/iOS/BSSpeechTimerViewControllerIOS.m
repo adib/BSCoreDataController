@@ -229,11 +229,7 @@
     //UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
     UIButton* button = [UIButton buttonWithType:UIButtonTypeSystem];
     button.backgroundColor = params[@"defaultButtonBackgroundColor"];
-    if (@available(iOS 9, *)) {
-        button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
-    } else {
-        button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
-    }
+    button.titleLabel.font = [self buttonFont];
     button.translatesAutoresizingMaskIntoConstraints = NO;
     CGFloat innerSpacing = [params[@"controlButtonInset"] doubleValue];
     button.contentEdgeInsets = UIEdgeInsetsMake(innerSpacing, innerSpacing, innerSpacing, innerSpacing);
@@ -602,7 +598,11 @@
 
 -(UIFont*) buttonFont
 {
-    return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    if (@available(iOS 9, *)) {
+        return [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
+    } else {
+        return [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    }
 }
 
 -(UIFont*) timerControlFont
@@ -643,7 +643,7 @@
     if (!_startButton) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
-        _startButton = [UIButton buttonWithType:UIButtonTypeSystem];
+        _startButton = [self newButton];
         _startButton.backgroundColor = params[@"startButtonBackgroundColor"];
         [_startButton setTitleColor:params[@"startButtonTextColor"] forState:UIControlStateNormal];
         [_startButton addTarget:self action:@selector(greenButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
@@ -658,7 +658,7 @@
     if (!_stopButton) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
 
-        _stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
+        _stopButton = [self newButton];
         _stopButton.backgroundColor = params[@"stopButtonBackgroundColor"];
         [_stopButton setTitleColor:params[@"stopButtonTextColor"] forState:UIControlStateNormal];
         [_stopButton addTarget:self action:@selector(redButtonPressed:) forControlEvents:UIControlEventTouchUpInside];

@@ -144,13 +144,15 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
     
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    
+    // portrait button bars
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[startButton]-0-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
 
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[startButton]-0-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
-
-    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    // landscape button bars
+    [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechHistoryListButton(timerSetupButtonWidthMetric@timerSetupButtonWidthPriority)]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[speechTypeListButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[settingsButton]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[startButton]-defaultButtonHorizontalGapMetric@defaultButtonHorizontalGapPriority-[stopButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
 
@@ -174,7 +176,7 @@
     addSquareConstraint(timerIndicatorYellowLabel);
     addSquareConstraint(timerIndicatorRedLabel);
 
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timeIndicatorContainerView]-0-[timeIntervalView]-0-[timerProgressView(>=timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(>=speechTypeSelectionButtonHeightMetric)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(>=timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timeIndicatorContainerView]-0-[timeIntervalView]-0-[timerProgressView(>=timerProgressViewHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[speechTypeSelectionButton(>=speechTypeSelectionButtonHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[startButton(>=timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timeIndicatorContainerView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
@@ -184,12 +186,16 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    [landscapeSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
 
-    [view addConstraint:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
+    [landscapeSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
+    
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];

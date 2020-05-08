@@ -16,6 +16,12 @@
  - Crash Reporting moved from CrashLytics to App Center  (iOS and macOS)
  - Analytics moved from Flurry to App Center (iOS)
  - Tab Bar icons updated to comply with iOS HIG of 25pt*25pt
+ - Added button insets
+ - Flag button on iPad
+    - Location is now on the leftmost of control buttons (to prevent accidental pushes)
+    - On portrait mode, the button is to the left of the speech types button.
+ - Buttons uses the Title 1 font instead of Headline font.
+ 
  
  ## Removed
  

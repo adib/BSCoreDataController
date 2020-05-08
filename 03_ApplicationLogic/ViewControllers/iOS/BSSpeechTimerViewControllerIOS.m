@@ -229,10 +229,17 @@
     //UIButton* button = [BSContentFitButton buttonWithType:UIButtonTypeSystem];
     UIButton* button = [UIButton buttonWithType:UIButtonTypeSystem];
     button.backgroundColor = params[@"defaultButtonBackgroundColor"];
-    button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    if (@available(iOS 9, *)) {
+        button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
+    } else {
+        button.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
+    }
     button.translatesAutoresizingMaskIntoConstraints = NO;
+    CGFloat innerSpacing = [params[@"controlButtonInset"] doubleValue];
+    button.contentEdgeInsets = UIEdgeInsetsMake(innerSpacing, innerSpacing, innerSpacing, innerSpacing);
     if(@available(iOS 13, *)) {
         button.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        button.titleLabel.textAlignment = NSTextAlignmentCenter;
         button.titleLabel.numberOfLines = 0;
     }
     return button;

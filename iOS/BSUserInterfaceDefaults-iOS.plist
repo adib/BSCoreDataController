@@ -92,5 +92,7 @@
 	<integer>28</integer>
 	<key>timerProgressStopLabelMinWidthPriority</key>
 	<integer>650</integer>
+	<key>controlButtonInset</key>
+	<integer>4</integer>
 </dict>
 </plist>

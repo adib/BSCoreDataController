@@ -329,7 +329,7 @@
 -(void)loadView
 {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    const CGRect defaultFrame = CGRectMake(0, 0, 320, 320);
+    const CGRect defaultFrame = CGRectMake(0, 0, 320, 480);
     // creation
     UIView* rootView = [[UIView alloc] initWithFrame:defaultFrame];
     UIView* view = [[UIView alloc] initWithFrame:defaultFrame];

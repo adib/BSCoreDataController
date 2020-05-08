@@ -20,7 +20,7 @@
 
 -(void) loadView
 {
-    UIView* view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 320)];
+    UIView* view = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 480)];
     // Don't change `translatesAutoresizingMaskIntoConstraints` on a root view.
     // Otherwise full screen modal view controllers (`UIModalPresentationFullScreen`) would break
     // auto-layout of their _presenting_ view controllers.

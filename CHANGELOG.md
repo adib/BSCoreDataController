@@ -1,6 +1,7 @@
 
-# [Unreleased]
+# [Unreleased] - Speech Timer for iOS 2.4
 
+ 
 ## Changed
 
 - Start move to [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
@@ -31,6 +32,11 @@
  ## Added
  
  - Support for multiple windows and scenes.
+ - Launch Image for iPhone
+
+## Known Issues
+
+- Launch Storyboard for iPad is blank. There is no way to differentiate layout constraints between portrait and landscape in iPad since both has the same set of size classes.
   
 # 2019-10-06 – Speech Timer for iOS 2.3
 

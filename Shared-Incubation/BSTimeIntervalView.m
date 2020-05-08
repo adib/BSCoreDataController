@@ -163,23 +163,12 @@ typedef NSFont XXFont;
 {
     if (_intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
         XXFont* baseFont = self.displayFont;
-        #if TARGET_OS_IPHONE
-        CGFloat fontSize = [[UIFont preferredFontForTextStyle:UIFontTextStyleBody] pointSize];
-        #else
-        CGFloat fontSize = [NSFont systemFontSize];
-        #endif
-
         NSString* standardLongTimeString = nil;
         BSTimeIntervalView_CalculateStandardStrings(nil, nil, &standardLongTimeString);
 
-        
         NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
         CGSize standardSize;
-#if TARGET_OS_IPHONE
-        measuredAttributes[NSFontAttributeName] = [baseFont fontWithSize:fontSize];
-#else
-        measuredAttributes[NSFontAttributeName] = [NSFont fontWithDescriptor:[baseFont fontDescriptor] size:fontSize];
-#endif
+        measuredAttributes[NSFontAttributeName] = baseFont;
         standardSize = [standardLongTimeString sizeWithAttributes:measuredAttributes];
         standardSize.width = ceilf(standardSize.width/2) * 2;
         standardSize.height = ceilf(standardSize.height/2) * 2;

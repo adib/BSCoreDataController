@@ -55,7 +55,7 @@
 	<key>timerIndicatorRefreshInterval</key>
 	<real>0.5</real>
 	<key>timerIndicatorRefreshToleranceInterval</key>
-	<real>0.3</real>
+	<real>0.04</real>
 	<key>timerIndicatorBackgroundRefreshInterval</key>
 	<integer>10</integer>
 	<key>timerIndicatorBackgroundRefreshToleranceInterval</key>

@@ -21,6 +21,7 @@
 enum {
     BSSettingsViewControllerSectionAlert,
     BSSettingsViewControllerSectionPurchases,
+    BSSettingsViewControllerSectionPurchaseMeta,
     BSSettingsViewControllerSectionInfo,
     BSSettingsViewControllerSectionEnd
 };
@@ -32,9 +33,13 @@ enum {
 };
 
 enum {
-    BSSettingsViewControllerSectionPurchasesRestore,
+    BSSettingsViewControllerSectionPurchasesMetaRestore,
+    BSSettingsViewControllerSectionPurchasesMetaEnd
+};
+
+enum {
     BSSettingsViewControllerSectionPurchasesUpgradePro,
-    BSSettingsViewControllerSectionPurchasesEnd
+    BSSettingsViewControllerSectionPurchasesEnd,
 };
 
 enum {
@@ -124,8 +129,10 @@ enum {
         case BSSettingsViewControllerSectionAlert:
             return BSSettingsViewControllerSectionAlertEnd;
             break;
+        case BSSettingsViewControllerSectionPurchaseMeta:
+            return BSSettingsViewControllerSectionPurchasesMetaEnd;
         case BSSettingsViewControllerSectionPurchases:
-            return BSSettingsViewControllerSectionPurchasesEnd;
+            return BSSettingsViewControllerSectionPurchasesMetaEnd;
             break;
         case BSSettingsViewControllerSectionInfo:
             return BSSettingsViewControllerSectionInfoEnd;
@@ -140,6 +147,9 @@ enum {
     switch (section) {
         case BSSettingsViewControllerSectionAlert:
             return NSLocalizedString(@"Alerts", @"Cell Header");
+            break;
+        case BSSettingsViewControllerSectionPurchaseMeta:
+            return @"";
             break;
         case BSSettingsViewControllerSectionPurchases:
             return NSLocalizedString(@"Purchases",@"Cell Header");
@@ -252,10 +262,6 @@ enum {
         case BSSettingsViewControllerSectionPurchases: {
             cell = detailActionCell();
             switch (row) {
-                case BSSettingsViewControllerSectionPurchasesRestore:
-                    cell.textLabel.text = NSLocalizedString(@"Restore Purchases", @"Action");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Validates your current in-app purchases and re-activates features that you have purchased.", @"Action Detail");
-                    break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     cell.textLabel.text = NSLocalizedString(@"Upgrade: Custom Speech Types", @"Action");
                     cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values. This will also disable advertisements.", @"Action Detail");
@@ -264,6 +270,15 @@ enum {
             }
             
         }   break;
+        case BSSettingsViewControllerSectionPurchaseMeta:
+            cell = detailActionCell();
+            switch (row) {
+                case BSSettingsViewControllerSectionPurchasesMetaRestore:
+                    cell.textLabel.text = NSLocalizedString(@"Restore Purchases", @"Action");
+                    cell.detailTextLabel.text = NSLocalizedString(@"Validates your current in-app purchases and re-activates features that you have purchased.", @"Action Detail");
+                    break;
+            }
+            break;
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
@@ -372,12 +387,15 @@ enum {
     const NSInteger section = [indexPath section];
     const NSInteger row = [indexPath row];
     switch (section) {
+        case BSSettingsViewControllerSectionPurchaseMeta:
+            switch (row) {
+                case BSSettingsViewControllerSectionPurchasesMetaRestore:
+                    [self.presenter commandRestoreTransactions];
+                    break;
+            }
         case BSSettingsViewControllerSectionPurchases:
         // todo: show purchases
             switch (row) {
-                case BSSettingsViewControllerSectionPurchasesRestore:
-                    [self.presenter commandRestoreTransactions];
-                    break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID];
 #ifndef BETA_VERSION

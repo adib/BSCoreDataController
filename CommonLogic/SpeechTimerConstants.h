@@ -27,6 +27,7 @@ extern NSString* const BSAppStoreURLString;
 
 
 extern NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID;
+extern NSString* const BSSpeechTimerInAppCustomSpeechTypesPromotionProductID;
 
 extern NSString* const BSSpeechTimerShouldSaveNotification;
 

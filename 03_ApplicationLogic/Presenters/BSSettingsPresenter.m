@@ -63,6 +63,24 @@
     }];
 }
 
+-(void) removeProductIdentifier:(NSString*) productID
+{
+    NSUInteger __block productIndex = NSNotFound;
+    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+        if (![productID isEqual:productItem.productIdentifier]) {
+            return;
+        }
+        productIndex = idx;
+        *stop = YES;
+    }];
+    if (productIndex == NSNotFound) {
+        return;
+    }
+    [self.productItems removeObjectAtIndex:productIndex];
+    [self.output presenter:self didDeleteProductItemAtIndex:productIndex];
+
+}
+
 -(void) updateProduct:(SKProduct*) product;
 {
     // TODO: strike out the normal in-app purchase is promo product is available
@@ -108,9 +126,6 @@
 {
     if (!_productItems) {
         _productItems = [NSMutableArray new];
-        BSProductItemViewModel* customSpeechType = [[BSProductItemViewModel alloc] initWithProductIdentifier:BSSpeechTimerInAppCustomSpeechTypesProductID];;
-        customSpeechType.priceDisplayMode = BSProductPriceDisplayModePriceString;
-        [_productItems addObject:customSpeechType];
     }
     return _productItems;
 }
@@ -191,7 +206,11 @@
 
 -(void) commandRefreshProductItems;
 {
-    NSSet* productIdentifiers = [NSSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil];
+    NSMutableSet* productIdentifiers = [NSMutableSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil];
+    
+    // TODO: make a web call to check BSSpeechTimerInAppCustomSpeechTypesPromotionProductID
+    // TODO: refresh all receipts first by calling `BSFMValidateFeature` on all features
+    [productIdentifiers addObject:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
     SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
     request.delegate = self;
     [request start];

@@ -81,8 +81,11 @@ NSString* const BSAppStoreURLString = @"https://itunes.apple.com/app/speech-time
 // these product ID strings must correspond to the in-app purchase items in iTunes Connect
 #if TARGET_OS_IPHONE
 NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types.ios";
+NSString* const BSSpeechTimerInAppCustomSpeechTypesPromotionProductID = @"com.basilsalad.speechtimer.inapp.speech.types.ios.promo";
 #else
 NSString* const BSSpeechTimerInAppCustomSpeechTypesProductID = @"com.basilsalad.speechtimer.inapp.speech.types.osx";
+NSString* const BSSpeechTimerInAppCustomSpeechTypesPromotionProductID = @"com.basilsalad.speechtimer.inapp.speech.types.osx.promo";
+
 #endif
 
 

@@ -248,7 +248,9 @@ enum {
         UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
         if (!cell) {
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
-            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            cell.selectionStyle = UITableViewCellSelectionStyleDefault;
+            cell.textLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.textLabel.numberOfLines = 0;
             cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
             cell.detailTextLabel.numberOfLines = 0;
             cell.detailTextLabel.minimumScaleFactor = 0.6f;
@@ -293,15 +295,29 @@ enum {
                 case BSProductPriceDisplayModePriceString: {
                     cell.accessoryType = UITableViewCellAccessoryNone;
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    if (@available(iOS 13.0, *)) {
+                        accessoryLabel.textColor = [UIColor labelColor];
+                    } else {
+                        // Fallback on earlier versions
+                        accessoryLabel.textColor = [UIColor blackColor];
+                    }
+                    accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
                     accessoryLabel.text = productModel.productPrice;
                 } break;
                 case BSProductPriceDisplayModePriceStringStrikethrough: {
                     cell.accessoryType = UITableViewCellAccessoryNone;
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    if (@available(iOS 13.0, *)) {
+                        accessoryLabel.textColor = [UIColor labelColor];
+                    } else {
+                        // Fallback on earlier versions
+                        accessoryLabel.textColor = [UIColor blackColor];
+                    }
                     NSString* productPrice = productModel.productPrice;
                     if (productPrice) {
                         NSDictionary* priceAttributes = @{
-                            NSStrikethroughStyleAttributeName : @(NSUnderlineStyleSingle)
+                            NSStrikethroughStyleAttributeName : @(NSUnderlineStyleSingle),
+                            NSFontAttributeName: [UIFont preferredFontForTextStyle:UIFontTextStyleBody]
                         };
                         NSAttributedString* priceStr = [[NSAttributedString alloc] initWithString:productPrice attributes:priceAttributes];
                         accessoryLabel.attributedText = priceStr;
@@ -313,9 +329,7 @@ enum {
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
                     accessoryLabel.text = @"✔︎";
                     accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
-                    UIColor* textColor;
-                    textColor = [UIColor systemGreenColor];
-                    accessoryLabel.textColor = textColor;
+                    accessoryLabel.textColor = [UIColor systemGreenColor];
                     cell.accessoryType = UITableViewCellAccessoryCheckmark;
                 }
                     break;
@@ -410,6 +424,15 @@ enum {
 */
 #pragma mark Table View Delegate
 
+const CGFloat BSSettingsViewControllerSectionAlertCellHeight = 90;
+
+const CGFloat BSSettingsViewControllerSectionPurchasesCellHeight = 74;
+
+const CGFloat BSSettingsViewControllerSectionPurchaseMetaCellHeight = 68;
+
+const CGFloat BSSettingsViewControllerDefaultCellHeight = 44;
+
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if(@available(iOS 13.0,*)) {
@@ -418,15 +441,15 @@ enum {
         const NSInteger section = [indexPath section];
         switch (section) {
             case BSSettingsViewControllerSectionAlert:
-                return 90;
+                return BSSettingsViewControllerSectionAlertCellHeight;
             case BSSettingsViewControllerSectionPurchases:
-                return 74;
+                return BSSettingsViewControllerSectionPurchasesCellHeight;
             case BSSettingsViewControllerSectionPurchaseMeta:
-                return 68;
+                return BSSettingsViewControllerSectionPurchaseMetaCellHeight;
             default:
                 break;
         }
-        return 44;
+        return BSSettingsViewControllerDefaultCellHeight;
     }
 }
 
@@ -435,15 +458,15 @@ enum {
     const NSInteger section = [indexPath section];
     switch (section) {
         case BSSettingsViewControllerSectionAlert:
-            return 90;
+            return BSSettingsViewControllerSectionAlertCellHeight;
         case BSSettingsViewControllerSectionPurchases:
-            return 74;
+            return BSSettingsViewControllerSectionPurchasesCellHeight;
         case BSSettingsViewControllerSectionPurchaseMeta:
-            return 68;
+            return BSSettingsViewControllerSectionPurchaseMetaCellHeight;
         default:
             break;
     }
-    return 44;
+    return BSSettingsViewControllerDefaultCellHeight;
 }
 
 - (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath

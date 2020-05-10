@@ -32,6 +32,7 @@
  ## Added
  
  - Support for multiple windows and scenes.
+    - Notification would show the correct scene
  - Launch Image for iPhone
 
 ## Known Issues

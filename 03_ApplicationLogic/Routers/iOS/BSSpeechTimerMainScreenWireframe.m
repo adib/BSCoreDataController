@@ -588,6 +588,11 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     }
 }
 
+-(void) updateTimerDisplay:(NSNotification*) notification
+{
+    [self.delegate wireframeRequestSceneRefresh: self];
+}
+
 
 
 // MARK: - Property Access
@@ -615,6 +620,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             _speechTimerLogic.managedObjectContext = dataController.managedObjectContext;
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
+            [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];
         }
     }
     return _speechTimerLogic;

@@ -225,6 +225,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
         [self configureWindowWithSessionRestorationActivity:session.stateRestorationActivity];
         [window makeKeyAndVisible];
     }
+    self.sceneSession = session;
 }
 
 - (void)sceneDidDisconnect:(UIScene *)scene API_AVAILABLE(ios(13.0));
@@ -234,6 +235,7 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 
         [self cleanupWindow];
     }
+    self.sceneSession = nil;
 }
 
 - (NSUserActivity *)stateRestorationActivityForScene:(UIScene *)scene API_AVAILABLE(ios(13.0));

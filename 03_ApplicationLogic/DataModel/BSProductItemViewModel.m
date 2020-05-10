@@ -10,4 +10,12 @@
 
 @implementation BSProductItemViewModel
 
+-(instancetype) initWithProductIdentifier:(NSString*) productIdentifier;
+{
+    if (self = [super init]) {
+        _productIdentifier = productIdentifier;
+    }
+    return self;
+}
+
 @end

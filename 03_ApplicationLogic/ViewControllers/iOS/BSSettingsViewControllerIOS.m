@@ -12,7 +12,7 @@
 #import "BSPangaturKeluwihan.h"
 #import "BSAdvertisingManager.h"
 #import "FoundationAdditions.h"
-
+#import "BSProductItemViewModel.h"
 #import "BSSettingsLogic.h"
 
 #import "BSSettingsPresenter.h"
@@ -73,29 +73,35 @@ enum {
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-    [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
+//    NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+//    [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
+//
+//    // Uncomment the following line to preserve selection between presentations.
+//    // self.clearsSelectionOnViewWillAppear = NO;
+//
+//    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
+//    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
+//#ifdef BETA_VERSION
+//    self.proUpgradeDone = YES;
+//#else
+//    BSSettingsViewControllerIOS __weak* weakSelf = self;
+//    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL enabled) {
+//        BSSettingsViewControllerIOS* strongSelf = weakSelf;
+//        if(!strongSelf) {
+//            return;
+//        }
+//        strongSelf.proUpgradeDone = enabled;
+//        if(strongSelf.tableView) {
+//            [strongSelf.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+//        }
+//    });
+//#endif
+}
 
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
-#ifdef BETA_VERSION
-    self.proUpgradeDone = YES;
-#else
-    BSSettingsViewControllerIOS __weak* weakSelf = self;
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL enabled) {
-        BSSettingsViewControllerIOS* strongSelf = weakSelf;
-        if(!strongSelf) {
-            return;
-        }
-        strongSelf.proUpgradeDone = enabled;
-        if(strongSelf.tableView) {
-            [strongSelf.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
-        }
-    });
-#endif
+- (void)viewWillAppear:(BOOL)animated;
+{
+    [super viewWillAppear:animated];
+    [self.presenter commandRefreshProductItems];
 }
 
 - (void)didReceiveMemoryWarning
@@ -132,7 +138,7 @@ enum {
         case BSSettingsViewControllerSectionPurchaseMeta:
             return BSSettingsViewControllerSectionPurchasesMetaEnd;
         case BSSettingsViewControllerSectionPurchases:
-            return BSSettingsViewControllerSectionPurchasesMetaEnd;
+            return [self.presenter countOfProductItems];
             break;
         case BSSettingsViewControllerSectionInfo:
             return BSSettingsViewControllerSectionInfoEnd;
@@ -166,7 +172,6 @@ enum {
 {
     const NSInteger section = [indexPath section];
     const NSInteger row = [indexPath row];
-    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
     
     UITableViewCell* (^switchCell)(void) = ^{
         NSString* const cellID = @"switchCell";
@@ -238,6 +243,26 @@ enum {
         return cell;
     };
 
+    UITableViewCell* (^productItemCell)(void) = ^{
+        NSString* const cellID = @"productItemCellCell";
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:cellID];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellID];
+            cell.selectionStyle = UITableViewCellSelectionStyleNone;
+            cell.detailTextLabel.lineBreakMode = NSLineBreakByWordWrapping;
+            cell.detailTextLabel.numberOfLines = 0;
+            cell.detailTextLabel.minimumScaleFactor = 0.6f;
+            UILabel* priceLabel = [[UILabel alloc] initWithFrame:CGRectMake(0,0,60,44)];
+            priceLabel.numberOfLines = 1;
+            priceLabel.adjustsFontSizeToFitWidth = YES;
+            priceLabel.textAlignment = NSTextAlignmentRight;
+            [priceLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
+            priceLabel.translatesAutoresizingMaskIntoConstraints = NO;
+            cell.accessoryView = priceLabel;
+        }
+        return cell;
+    };
+
     UITableViewCell *cell;
     switch (section) {
         case BSSettingsViewControllerSectionAlert: {
@@ -260,14 +285,41 @@ enum {
             }
         }   break;
         case BSSettingsViewControllerSectionPurchases: {
-            cell = detailActionCell();
-            switch (row) {
-                case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    cell.textLabel.text = NSLocalizedString(@"Upgrade: Custom Speech Types", @"Action");
-                    cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values. This will also disable advertisements.", @"Action Detail");
-                    cell.accessoryType = self.proUpgradeDone ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
+            cell = productItemCell();
+            BSProductItemViewModel* productModel = [self.presenter productItemAtIndex:row];
+            cell.textLabel.text = productModel.productTitle;
+            cell.detailTextLabel.text = productModel.productDescription;
+            switch(productModel.priceDisplayMode) {
+                case BSProductPriceDisplayModePriceString: {
+                    cell.accessoryType = UITableViewCellAccessoryNone;
+                    UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    accessoryLabel.text = productModel.productPrice;
+                } break;
+                case BSProductPriceDisplayModePriceStringStrikethrough: {
+                    cell.accessoryType = UITableViewCellAccessoryNone;
+                    UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    NSString* productPrice = productModel.productPrice;
+                    if (productPrice) {
+                        NSDictionary* priceAttributes = @{
+                            NSStrikethroughStyleAttributeName : @(NSUnderlineStyleSingle)
+                        };
+                        NSAttributedString* priceStr = [[NSAttributedString alloc] initWithString:productPrice attributes:priceAttributes];
+                        accessoryLabel.attributedText = priceStr;
+                    } else {
+                        accessoryLabel.text = @"";
+                    }
+                } break;
+                case BSProductPriceDisplayModeCheckmark:
+                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
                     break;
             }
+//            switch (row) {
+//                case BSSettingsViewControllerSectionPurchasesUpgradePro:
+//                    cell.textLabel.text = NSLocalizedString(@"Upgrade: Custom Speech Types", @"Action");
+//                    cell.detailTextLabel.text = NSLocalizedString(@"Allows you to define your own speech types and customize their time mark values. This will also disable advertisements.", @"Action Detail");
+//                    cell.accessoryType = self.proUpgradeDone ? UITableViewCellAccessoryCheckmark : UITableViewCellAccessoryNone;
+//                    break;
+//            }
             
         }   break;
         case BSSettingsViewControllerSectionPurchaseMeta:
@@ -469,4 +521,20 @@ enum {
     }
 }
 
+// MARK: - BSSettingsPresenterOutput
+
+-(void) presenter:(BSSettingsPresenter*) presenter didUpdateProductItemAtIndex:(NSUInteger) index
+{
+    [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:index inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+}
+
+-(void) presenter:(BSSettingsPresenter*) presenter didInsertProductItemAtIndex:(NSUInteger) index;
+{
+    [self.tableView insertRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:index inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+}
+
+-(void) presenter:(BSSettingsPresenter*) presenter didDeleteProductItemAtIndex:(NSUInteger) index;
+{
+    [self.tableView deleteRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:index inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
+}
 @end

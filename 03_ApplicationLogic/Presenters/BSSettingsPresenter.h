@@ -10,6 +10,7 @@
 
 @protocol BSSettingsPresenterOutput;
 @protocol BSSettingsLogicAnalytics;
+@class BSProductItemViewModel;
 
 
 NS_ASSUME_NONNULL_BEGIN
@@ -31,18 +32,29 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) commandUpdateLiftToFlagEnabled:(BOOL) enabled;
 
+-(void) commandRefreshProductItems;
 
 -(BOOL) statusTimeMarkAlertEnabled;
 
 -(BOOL) statusLiftToFlagEnabled;
 
+-(NSUInteger) countOfProductItems;
+
+-(BSProductItemViewModel*) productItemAtIndex:(NSUInteger) index;
+
+
 @end
 
-NS_ASSUME_NONNULL_END
 
 @protocol BSSettingsPresenterOutput
 
+-(void) presenter:(BSSettingsPresenter*) presenter didUpdateProductItemAtIndex:(NSUInteger) index;
+
+-(void) presenter:(BSSettingsPresenter*) presenter didInsertProductItemAtIndex:(NSUInteger) index;
+
+-(void) presenter:(BSSettingsPresenter*) presenter didDeleteProductItemAtIndex:(NSUInteger) index;
+
 
 @end
 
-
+NS_ASSUME_NONNULL_END

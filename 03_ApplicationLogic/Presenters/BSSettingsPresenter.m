@@ -17,13 +17,19 @@
 
 #import "BSSettingsPresenter.h"
 #import "BSSettingsLogic.h"
+#import "BSProductItemViewModel.h"
 
 
-@interface BSSettingsPresenter()
+@interface BSSettingsPresenter()<SKProductsRequestDelegate>
 
 @property (nonatomic, strong, readonly) id<BSSettingsLogicAnalytics> analytics;
 
+@property (nonatomic, strong, readonly) NSMutableArray<BSProductItemViewModel*>* productItems;
+
+@property (nonatomic, strong, readonly) NSNumberFormatter* productPriceFormatter;
+
 @end
+
 
 @implementation BSSettingsPresenter
 
@@ -31,8 +37,77 @@
 {
     if(self = [super init]) {
         _analytics = analytics;
+        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
+        [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
     }
     return self;
+}
+
+-(void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+-(void) updateProduct:(SKProduct*) product;
+{
+    void(^updateProductViewModel)(BSProductItemViewModel*) = ^(BSProductItemViewModel* viewModel) {
+        NSNumberFormatter* priceFormatter = self.productPriceFormatter;
+        priceFormatter.locale = product.priceLocale;
+        viewModel.productPrice = [priceFormatter stringFromNumber:product.price];
+        NSString* productTitle = product.localizedTitle;
+        if (productTitle) {
+            viewModel.productTitle = productTitle;
+        }
+        NSString* productDescription = product.localizedDescription;
+        if (productDescription) {
+            viewModel.productDescription = productDescription;
+        }
+    };
+    NSString* productID = product.productIdentifier;
+    BOOL __block productFound = NO;
+    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+        if (![productID isEqual:obj.productIdentifier]) {
+            return;
+        }
+        updateProductViewModel(obj);
+        [self.output presenter:self didUpdateProductItemAtIndex:idx];
+        productFound = YES;
+        *stop = YES;
+    }];
+    if (!productFound) {
+        BSProductItemViewModel* newModel = [[BSProductItemViewModel alloc] initWithProductIdentifier:product.productIdentifier];
+        updateProductViewModel(newModel);
+        NSUInteger insertIndex = [self.productItems count];
+        [self.productItems addObject:newModel];
+        [self.output presenter:self didInsertProductItemAtIndex:insertIndex];
+    }
+}
+
+// MARK: - Properties
+
+@synthesize productItems = _productItems;
+
+-(NSMutableArray *)productItems
+{
+    if (!_productItems) {
+        _productItems = [NSMutableArray new];
+        BSProductItemViewModel* customSpeechType = [[BSProductItemViewModel alloc] initWithProductIdentifier:BSSpeechTimerInAppCustomSpeechTypesProductID];;
+        customSpeechType.priceDisplayMode = BSProductPriceDisplayModePriceString;
+        [_productItems addObject:customSpeechType];
+    }
+    return _productItems;
+}
+
+@synthesize productPriceFormatter = _productPriceFormatter;
+
+-(NSNumberFormatter *)productPriceFormatter
+{
+    if (!_productPriceFormatter) {
+        _productPriceFormatter = [[NSNumberFormatter alloc] init];
+        _productPriceFormatter.formatterBehavior = NSNumberFormatterBehavior10_4;
+        _productPriceFormatter.numberStyle = NSNumberFormatterCurrencyStyle;
+    }
+    return _productPriceFormatter;
 }
 
 // MARK: - View Model
@@ -49,6 +124,15 @@
     return [userDefaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
 }
 
+-(NSUInteger)countOfProductItems
+{
+    return self.productItems.count;
+}
+
+-(BSProductItemViewModel *)productItemAtIndex:(NSUInteger)index
+{
+    return self.productItems[index];
+}
 
 // MARK: - Commands
 
@@ -88,5 +172,50 @@
     [userDefaults setBool:enabled  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
 }
 
+-(void) commandRefreshProductItems;
+{
+    SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil]];
+    request.delegate = self;
+    [request start];
+}
+
+
+// MARK: - Notification Handlers
+
+-(void) featureValidation:(NSNotification*) notification {
+    NSDictionary* userInfo = notification.userInfo;
+    //BSSpeechTimerInAppCustomSpeechTypesProductID
+    NSString* featureID = userInfo[BSFMFeatureIDKey];
+    if (![featureID isKindOfClass:[NSString class]]) {
+        return;
+    }
+    BOOL __block found = FALSE;
+    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+        if ([featureID isEqual:obj.productIdentifier]) {
+            NSNumber* featureEnabled = userInfo[BSFMFeatureEnabledKey];
+            if (featureEnabled) {
+                if ([featureEnabled boolValue]) {
+                    obj.priceDisplayMode = BSProductPriceDisplayModeCheckmark;
+                    [self.output presenter:self didUpdateProductItemAtIndex:idx];
+                }
+            }
+            found = false;
+            *stop = YES;
+        }
+    }];
+}
+
+// MARK: - SKProductsRequestDelegate
+
+- (void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response;
+{
+    [response.products enumerateObjectsUsingBlock:^(SKProduct * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self updateProduct:obj];
+        });
+    }];
+}
+
 
 @end
+

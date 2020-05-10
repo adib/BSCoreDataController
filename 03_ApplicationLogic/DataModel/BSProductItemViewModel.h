@@ -16,7 +16,7 @@ typedef enum {
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSProductViewModel : NSObject
+@interface BSProductItemViewModel : NSObject
 
 @property (nonatomic, strong) NSString* productIdentifier;
 

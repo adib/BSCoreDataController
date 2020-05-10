@@ -6,8 +6,8 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
-#import "BSProductViewModel.h"
+#import "BSProductItemViewModel.h"
 
-@implementation BSProductViewModel
+@implementation BSProductItemViewModel
 
 @end

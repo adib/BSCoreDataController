@@ -136,10 +136,10 @@
 		C06D3B41245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m in Sources */ = {isa = PBXBuildFile; fileRef = C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */; };
 		C06F7CCF186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
 		C06F7CD0186AC0310027E9BB /* StoreKitExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */; };
-		C0701EBC2467BC690016A98C /* BSProductViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductViewModel.m */; };
-		C0701EBD2467BC690016A98C /* BSProductViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductViewModel.m */; };
-		C0701EBE2467BC690016A98C /* BSProductViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductViewModel.m */; };
-		C0701EBF2467BC690016A98C /* BSProductViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductViewModel.m */; };
+		C0701EBC2467BC690016A98C /* BSProductItemViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */; };
+		C0701EBD2467BC690016A98C /* BSProductItemViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */; };
+		C0701EBE2467BC690016A98C /* BSProductItemViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */; };
+		C0701EBF2467BC690016A98C /* BSProductItemViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */; };
 		C0701EC32467BD600016A98C /* BSSettingsPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EC22467BD600016A98C /* BSSettingsPresenter.m */; };
 		C0701EC42467BD600016A98C /* BSSettingsPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EC22467BD600016A98C /* BSSettingsPresenter.m */; };
 		C0701EC52467BD600016A98C /* BSSettingsPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0701EC22467BD600016A98C /* BSSettingsPresenter.m */; };
@@ -717,8 +717,8 @@
 		C06D3B3D245EB4CE0098D256 /* BSAppCenterAnalyticsAdapter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSAppCenterAnalyticsAdapter.m; sourceTree = "<group>"; };
 		C06F7CCD186AC0310027E9BB /* StoreKitExtras.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StoreKitExtras.h; sourceTree = "<group>"; };
 		C06F7CCE186AC0310027E9BB /* StoreKitExtras.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StoreKitExtras.m; sourceTree = "<group>"; };
-		C0701EBA2467BC690016A98C /* BSProductViewModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSProductViewModel.h; sourceTree = "<group>"; };
-		C0701EBB2467BC690016A98C /* BSProductViewModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSProductViewModel.m; sourceTree = "<group>"; };
+		C0701EBA2467BC690016A98C /* BSProductItemViewModel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSProductItemViewModel.h; sourceTree = "<group>"; };
+		C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSProductItemViewModel.m; sourceTree = "<group>"; };
 		C0701EC12467BD600016A98C /* BSSettingsPresenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSettingsPresenter.h; sourceTree = "<group>"; };
 		C0701EC22467BD600016A98C /* BSSettingsPresenter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSettingsPresenter.m; sourceTree = "<group>"; };
 		C0701EC72467CBB30016A98C /* BSSettingsViewControllerIOS_Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSettingsViewControllerIOS_Private.h; sourceTree = "<group>"; };
@@ -1449,8 +1449,8 @@
 			children = (
 				C0A8D7A724552E89000C1D94 /* BSSimpleOratorIdentity.h */,
 				C0A8D7A824552E89000C1D94 /* BSSimpleOratorIdentity.m */,
-				C0701EBA2467BC690016A98C /* BSProductViewModel.h */,
-				C0701EBB2467BC690016A98C /* BSProductViewModel.m */,
+				C0701EBA2467BC690016A98C /* BSProductItemViewModel.h */,
+				C0701EBB2467BC690016A98C /* BSProductItemViewModel.m */,
 			);
 			path = DataModel;
 			sourceTree = "<group>";
@@ -2562,7 +2562,7 @@
 				C0A89484188D3B9A0082CE08 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C0A89485188D3B9A0082CE08 /* BSSpeechTimeMarkCellIOS.m in Sources */,
 				C0A89486188D3B9A0082CE08 /* SpeechTimerConstants.m in Sources */,
-				C0701EBF2467BC690016A98C /* BSProductViewModel.m in Sources */,
+				C0701EBF2467BC690016A98C /* BSProductItemViewModel.m in Sources */,
 				C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */,
 				C0A89487188D3B9A0082CE08 /* BSTimeIntervalView.m in Sources */,
 				C0A89488188D3B9A0082CE08 /* BSManagedObject.m in Sources */,
@@ -2661,7 +2661,7 @@
 				C01C1BD1179138A400B17495 /* BSTimerPickerViewIOS.m in Sources */,
 				C0C7B44A1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C01C1BC81790E81800B17495 /* BSSpeechTimeMarkCellIOS.m in Sources */,
-				C0701EBC2467BC690016A98C /* BSProductViewModel.m in Sources */,
+				C0701EBC2467BC690016A98C /* BSProductItemViewModel.m in Sources */,
 				C0F661CD17AFD447006DB8B6 /* SpeechTimerConstants.m in Sources */,
 				C04BF6D717A4048B000712F8 /* BSTimeIntervalView.m in Sources */,
 				C0FE9C5F1788055300834A15 /* BSManagedObject.m in Sources */,
@@ -2742,7 +2742,7 @@
 				C03BB237178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
 				C078657017973631003A6D02 /* BSSpeechHistoryLogic.m in Sources */,
 				C0A894D1188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */,
-				C0701EBD2467BC690016A98C /* BSProductViewModel.m in Sources */,
+				C0701EBD2467BC690016A98C /* BSProductItemViewModel.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2862,7 +2862,7 @@
 				C0DA7D84188D34A200D6FE40 /* BSSpeechHistoryLogic.m in Sources */,
 				C0AC6D791DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */,
 				C0A894D2188D480F0082CE08 /* BSSpeechTimerAppDelegate.m in Sources */,
-				C0701EBE2467BC690016A98C /* BSProductViewModel.m in Sources */,
+				C0701EBE2467BC690016A98C /* BSProductItemViewModel.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

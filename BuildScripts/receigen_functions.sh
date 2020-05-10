@@ -14,9 +14,11 @@ RECEIGEN="/Applications/Receigen.app/Contents/MacOS/Receigen"
 IDENTIFIER="${PRODUCT_BUNDLE_IDENTIFIER}"
 #VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print ${VERSION_KEY}" "$INFOPLIST_FILE"))
 if [[ "${PLATFORM_NAME}" == "iphoneos" ]]; then
-    VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$INFOPLIST_FILE"))
+    VERSION_KEY="CFBundleVersion"
+    VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print ${VERSION_KEY}" "$INFOPLIST_FILE"))
 else
     VERSION="${MARKETING_VERSION}"
+    VERSION_KEY="CFBundleVersion"
 fi
 
 # Check if the generation is needed
@@ -27,12 +29,13 @@ function check_generate()
     local RECEIGEN_FAIL="$3"
     local HEADER="$4"
     if [ -e "$HEADER" ]; then
-    IDENTIFIER_MATCH=`egrep -q  "Bundle Version\\s*\\:\\s*$IDENTIFIER" "$HEADER" && echo "1"`
-    VERSION_MATCH=`egrep -q "${VERSION_KEY}\\s*\\:\\s*$VERSION" "$HEADER" && echo "1"`
-    PARAMETERS_MATCH="$IDENTIFIER_MATCH$VERSION_MATCH"
-    if [ "x$PARAMETERS_MATCH" = "x11" ]; then
-    SKIP="YES"
-    fi
+        IDENTIFIER_MATCH=`egrep -q  "Bundle Identifier\\s*\\:\\s*$IDENTIFIER" "$HEADER" && echo "1"`
+        VERSION_MATCH=`egrep -q "Bundle Version\\s*\\:\\s*$VERSION" "$HEADER" && echo "1"`
+        PARAMETERS_MATCH="$IDENTIFIER_MATCH$VERSION_MATCH"
+        echo "Identifier match: ${IDENTIFIER_MATCH} version match: ${VERSION_MATCH}"
+        if [ "x$PARAMETERS_MATCH" = "x11" ]; then
+            SKIP="YES"
+        fi
     fi
     
     # Generate the header file if needed

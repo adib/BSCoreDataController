@@ -337,7 +337,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
         return nil;
     }
     NSString* speechLogString = [speechLogURL absoluteString];
-    NSPredicate* activationPredicate = [NSPredicate predicateWithFormat:@"SELF == %@", speechLogString];
+    NSPredicate* activationPredicate = [NSPredicate predicateWithFormat:@"self == %@", speechLogString];
     UISceneActivationConditions* activationCondition = [UISceneActivationConditions new];
     activationCondition.prefersToActivateForTargetContentIdentifierPredicate = activationPredicate;
     activationCondition.canActivateForTargetContentIdentifierPredicate = activationPredicate;

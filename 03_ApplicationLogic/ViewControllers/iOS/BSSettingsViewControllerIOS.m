@@ -376,9 +376,7 @@ enum {
         // todo: show purchases
             switch (row) {
                 case BSSettingsViewControllerSectionPurchasesRestore:
-#ifndef BETA_VERSION
-                    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
-#endif
+                    [self.presenter commandRestoreTransactions];
                     break;
                 case BSSettingsViewControllerSectionPurchasesUpgradePro:
                     [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID];

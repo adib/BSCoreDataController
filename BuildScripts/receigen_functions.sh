@@ -13,7 +13,11 @@ RECEIGEN="/Applications/Receigen.app/Contents/MacOS/Receigen"
 #IDENTIFIER=`/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$INFOPLIST_FILE"`
 IDENTIFIER="${PRODUCT_BUNDLE_IDENTIFIER}"
 #VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print ${VERSION_KEY}" "$INFOPLIST_FILE"))
-VERSION=${MARKETING_VERSION}
+if [[ "${PLATFORM_NAME}" == "iphoneos" ]]; then
+    VERSION=$(echo $(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$INFOPLIST_FILE"))
+else
+    VERSION="${MARKETING_VERSION}"
+fi
 
 # Check if the generation is needed
 function check_generate()

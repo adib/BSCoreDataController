@@ -49,6 +49,20 @@
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
+-(void) updateProductIdentifier:(NSString*) productID withValidationStatus:(BOOL) status
+{
+    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+        if (![productID isEqual:productItem.productIdentifier]) {
+            return;
+        }
+        if (status && productItem.priceDisplayMode != BSProductPriceDisplayModeCheckmark) {
+            productItem.priceDisplayMode = BSProductPriceDisplayModeCheckmark;
+            [self.output presenter:self didUpdateProductItemAtIndex:idx];
+        }
+        *stop = YES;
+    }];
+}
+
 -(void) updateProduct:(SKProduct*) product;
 {
     // TODO: strike out the normal in-app purchase is promo product is available
@@ -177,9 +191,20 @@
 
 -(void) commandRefreshProductItems;
 {
-    SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil]];
+    NSSet* productIdentifiers = [NSSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil];
+    SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
     request.delegate = self;
     [request start];
+    #ifndef BETA_VERSION
+    for (NSString* productID in productIdentifiers) {
+        BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self updateProductIdentifier:productID withValidationStatus:featureValid];
+            });
+        });
+    }
+    #endif
+
 }
 
 -(void) commandPurchaseProductItemAtIndex:(NSUInteger) index;

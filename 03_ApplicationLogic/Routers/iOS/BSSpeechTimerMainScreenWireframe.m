@@ -27,6 +27,7 @@
 
 #import "BSSettingsViewController_Phone.h"
 #import "BSSettingsViewController_Pad.h"
+#import "BSSettingsPresenter.h"
 
 #import "BSSpeechTypeSelectionViewControllerIOS_Phone.h"
 
@@ -327,6 +328,8 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     ctrl.analytics = self.appCenterAnalyticsAdapter;
+    BSSettingsPresenter* presenter = [[BSSettingsPresenter alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+    ctrl.presenter = presenter;
     return ctrl;
 }
 

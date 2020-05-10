@@ -721,6 +721,7 @@
 		C0701EBB2467BC690016A98C /* BSProductViewModel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSProductViewModel.m; sourceTree = "<group>"; };
 		C0701EC12467BD600016A98C /* BSSettingsPresenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSettingsPresenter.h; sourceTree = "<group>"; };
 		C0701EC22467BD600016A98C /* BSSettingsPresenter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSettingsPresenter.m; sourceTree = "<group>"; };
+		C0701EC72467CBB30016A98C /* BSSettingsViewControllerIOS_Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSettingsViewControllerIOS_Private.h; sourceTree = "<group>"; };
 		C0725449187184930018FD96 /* BSOverlayGrabHandleView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayGrabHandleView.h; sourceTree = "<group>"; };
 		C072544A187184930018FD96 /* BSOverlayGrabHandleView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSOverlayGrabHandleView.m; sourceTree = "<group>"; };
 		C07370691CFDF857008C42B2 /* BSCoreDataController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = BSCoreDataController.m; path = Classes/BSCoreDataController.m; sourceTree = "<group>"; };
@@ -1148,6 +1149,7 @@
 				C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */,
 				408B42F0245179F60044BFAD /* BSSpeechTimerMainScreenViewController.h */,
 				408B42F1245179F60044BFAD /* BSSpeechTimerMainScreenViewController.m */,
+				C0701EC72467CBB30016A98C /* BSSettingsViewControllerIOS_Private.h */,
 			);
 			path = iOS;
 			sourceTree = "<group>";

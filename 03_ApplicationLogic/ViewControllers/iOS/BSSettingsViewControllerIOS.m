@@ -15,6 +15,9 @@
 
 #import "BSSettingsLogic.h"
 
+#import "BSSettingsPresenter.h"
+#import "BSSettingsViewControllerIOS_Private.h"
+
 enum {
     BSSettingsViewControllerSectionAlert,
     BSSettingsViewControllerSectionPurchases,
@@ -94,6 +97,18 @@ enum {
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+// MARK: - Property Access
+
+@synthesize presenter = _presenter;
+
+-(void) setPresenter:(BSSettingsPresenter*) p
+{
+    if (_presenter != p) {
+        _presenter = p;
+        p.output = self;
+    }
 }
 
 #pragma mark - Table view data source
@@ -384,12 +399,10 @@ enum {
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:
-                    [self.analytics recordDisplayTips];
-                    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
+                    [self.presenter commandShowTips];
                     break;
                 case BSSettingsViewControllerSectionInfoMoreApplications:
-                    [self.analytics recordDisplayMobileStore];
-                    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
+                    [self.presenter commandShowAppStore];
                     break;
             }
             [tableView deselectRowAtIndexPath:indexPath animated:YES];

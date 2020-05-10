@@ -9,13 +9,23 @@
 #import <Foundation/Foundation.h>
 
 @protocol BSSettingsPresenterOutput;
+@protocol BSSettingsLogicAnalytics;
+
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface BSSettingsPresenter : NSObject
 
 
--(instancetype)initWithOutput:(id<BSSettingsPresenterOutput>) output;
+-(instancetype) initWithAnalytics:(id<BSSettingsLogicAnalytics>) analytics;
+
+@property (nonatomic, weak) id<BSSettingsPresenterOutput> output;
+
+-(void) commandRestoreTransactions;
+
+-(void) commandShowTips;
+
+-(void) commandShowAppStore;
 
 @end
 

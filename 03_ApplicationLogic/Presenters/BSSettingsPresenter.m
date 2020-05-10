@@ -6,19 +6,55 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
+#if TARGET_OS_IPHONE
+#import <UIKit/UIKit.h>
+#endif
+
+#import "SpeechTimerConstants.h"
+#import "BSPangaturKeluwihan.h"
+
 #import "BSSettingsPresenter.h"
+#import "BSSettingsLogic.h"
+
 
 @interface BSSettingsPresenter()
-@property (nonatomic, weak) id<BSSettingsPresenterOutput> output;
+
+@property (nonatomic, strong, readonly) id<BSSettingsLogicAnalytics> analytics;
+
 @end
 
 @implementation BSSettingsPresenter
 
--(instancetype)initWithOutput:(id<BSSettingsPresenterOutput>)output
+-(instancetype)initWithAnalytics:(id<BSSettingsLogicAnalytics>)analytics
 {
-    if (self = [super init]) {
-        _output = output;
+    if(self = [super init]) {
+        _analytics = analytics;
     }
     return self;
 }
+
+// MARK: - Commands
+
+-(void) commandRestoreTransactions
+{
+    
+}
+
+-(void) commandShowTips
+{
+    [self.analytics recordDisplayTips];
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
+#endif
+
+}
+
+-(void) commandShowAppStore
+{
+    [self.analytics recordDisplayMobileStore];
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
+#endif
+}
+
 @end

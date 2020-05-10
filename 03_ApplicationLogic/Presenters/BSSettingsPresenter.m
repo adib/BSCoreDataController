@@ -35,6 +35,21 @@
     return self;
 }
 
+// MARK: - View Model
+
+-(BOOL) statusTimeMarkAlertEnabled
+{
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    return [userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+}
+
+-(BOOL) statusLiftToFlagEnabled
+{
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    return [userDefaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
+}
+
+
 // MARK: - Commands
 
 -(void) commandRestoreTransactions
@@ -60,5 +75,18 @@
     [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
 #endif
 }
+
+-(void) commandUpdateTimeMarkAlertEnabled:(BOOL) enabled;
+{
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    [userDefaults setBool:enabled  forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+}
+
+-(void) commandUpdateLiftToFlagEnabled:(BOOL) enabled;
+{
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    [userDefaults setBool:enabled  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
+}
+
 
 @end

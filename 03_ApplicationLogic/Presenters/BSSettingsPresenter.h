@@ -27,6 +27,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) commandShowAppStore;
 
+-(void) commandUpdateTimeMarkAlertEnabled:(BOOL) enabled;
+
+-(void) commandUpdateLiftToFlagEnabled:(BOOL) enabled;
+
+
+-(BOOL) statusTimeMarkAlertEnabled;
+
+-(BOOL) statusLiftToFlagEnabled;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -247,13 +247,13 @@ enum {
             switch (row) {
                 case BSSettingsViewControllerSectionTimeMarkSound:
                     switchView.tag = BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch;
-                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert]];
+                    [switchView setOn:[self.presenter statusTimeMarkAlertEnabled]];
                     cell.textLabel.text = NSLocalizedString(@"Beep on Change", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Plays sound (or vibrates) when the time mark changes.", @"Cell Text");
                     break;
                 case BSSettingsViewControllerSectionAlertLiftToFlag:
                     switchView.tag = BSSettingsViewControllerViewTagLiftToFlag;
-                    [switchView setOn:[userDefaults boolForKey:BSSpeechTimerPrefKeyAlertLiftToFlag]];
+                    [switchView setOn:[self.presenter statusLiftToFlagEnabled]];
                     cell.textLabel.text = NSLocalizedString(@"Lift to Flag", @"Cell Text");
                     cell.detailTextLabel.text = NSLocalizedString(@"Automatically color the entire screen as according to the current time mark (green, yellow, or red) when the device is held upright.", @"Cell Text");
                     break;
@@ -457,15 +457,13 @@ enum {
 -(void) switchValueChanged:(id) sender
 {
     if ([sender isKindOfClass:[UISwitch class]]) {
-        NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
-
         UISwitch* switchView = sender;
         switch (switchView.tag) {
             case BSSettingsViewControllerViewTagAlertTimeMarkSoundSwitch:
-                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+                [self.presenter commandUpdateTimeMarkAlertEnabled:switchView.on];
                 break;
             case BSSettingsViewControllerViewTagLiftToFlag:
-                [userDefaults setBool:switchView.on  forKey:BSSpeechTimerPrefKeyAlertLiftToFlag];
+                [self.presenter commandUpdateLiftToFlagEnabled:switchView.on];
                 break;
         }
     }

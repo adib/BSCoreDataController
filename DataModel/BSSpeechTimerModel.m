@@ -73,28 +73,28 @@
 	BOOL success = NO;
 	switch (mark) {
 		case BSSpeechTimeMarkGreen:
-			delta = time - self.primitiveTimeMarkGreenValue;
-			self.primitiveTimeMarkGreenValue = time;
+			delta = time - self.timeMarkGreenValue;
+			self.timeMarkGreenValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkYellow:
-			delta = time - self.primitiveTimeMarkYellowValue;
-			self.primitiveTimeMarkYellowValue = time;
+			delta = time - self.timeMarkYellowValue;
+			self.timeMarkYellowValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkRed:
-			delta = time - self.primitiveTimeMarkRedValue;
-			self.primitiveTimeMarkRedValue = time;
+			delta = time - self.timeMarkRedValue;
+			self.timeMarkRedValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkBlink:
-			delta = time - self.primitiveTimeMarkBlinkValue;
-			self.primitiveTimeMarkBlinkValue = time;
+			delta = time - self.timeMarkBlinkValue;
+			self.timeMarkBlinkValue = time;
 			success = YES;
 			break;
 		case BSSpeechTimeMarkStop:
-			delta = time - self.primitiveTimeMarkStopValue;
-			self.primitiveTimeMarkStopValue = time;
+			delta = time - self.timeMarkStopValue;
+			self.timeMarkStopValue = time;
 			success = YES;
 			break;
 		default:
@@ -105,49 +105,49 @@
         const NSTimeInterval stopBlinkDelta = 5;
         if (delta > 0) {
             // increase in time
-            if (self.primitiveTimeMarkGreenValue > self.primitiveTimeMarkYellowValue) {
+            if (self.timeMarkGreenValue > self.timeMarkYellowValue) {
                 self.timeMarkYellow = self.timeMarkGreen;
             }
-            if (self.primitiveTimeMarkYellowValue > self.primitiveTimeMarkRedValue) {
+            if (self.timeMarkYellowValue > self.timeMarkRedValue) {
                 self.timeMarkRed = self.timeMarkYellow;
             }
-            if (self.primitiveTimeMarkRedValue > self.primitiveTimeMarkBlinkValue + redBlinkDelta) {
-                self.primitiveTimeMarkBlinkValue = self.primitiveTimeMarkRedValue + redBlinkDelta;
+            if (self.timeMarkRedValue > self.timeMarkBlinkValue + redBlinkDelta) {
+                self.timeMarkBlinkValue = self.timeMarkRedValue + redBlinkDelta;
             }
-            if (self.primitiveTimeMarkBlinkValue > self.primitiveTimeMarkStopValue + stopBlinkDelta) {
-                self.primitiveTimeMarkStopValue = self.primitiveTimeMarkBlinkValue + stopBlinkDelta;
+            if (self.timeMarkBlinkValue > self.timeMarkStopValue + stopBlinkDelta) {
+                self.timeMarkStopValue = self.timeMarkBlinkValue + stopBlinkDelta;
             }
         } else if (delta < 0) {
             // decrease in time
-            if (self.primitiveTimeMarkStopValue < self.primitiveTimeMarkBlinkValue) {
+            if (self.timeMarkStopValue < self.timeMarkBlinkValue) {
                 self.timeMarkBlink = self.timeMarkStop;
             }
-            if (self.primitiveTimeMarkBlinkValue < self.primitiveTimeMarkRedValue) {
+            if (self.timeMarkBlinkValue < self.timeMarkRedValue) {
                 self.timeMarkRed = self.timeMarkBlink;
             }
-            if (self.primitiveTimeMarkRedValue < self.primitiveTimeMarkYellowValue) {
+            if (self.timeMarkRedValue < self.timeMarkYellowValue) {
                 self.timeMarkYellow = self.timeMarkRed;
             }
             
-            if (self.primitiveTimeMarkYellowValue < self.primitiveTimeMarkGreenValue) {
+            if (self.timeMarkYellowValue < self.timeMarkGreenValue) {
                 self.timeMarkGreen = self.timeMarkYellow;
             }
         }
 
-		if (self.primitiveTimeMarkGreenValue < 0) {
-			self.primitiveTimeMarkGreenValue = 0;
+		if (self.timeMarkGreenValue < 0) {
+			self.timeMarkGreenValue = 0;
 		}
-		if (self.primitiveTimeMarkYellowValue < 0) {
-			self.primitiveTimeMarkYellowValue = 0;
+		if (self.timeMarkYellowValue < 0) {
+			self.timeMarkYellowValue = 0;
 		}
-		if (self.primitiveTimeMarkRedValue < 0) {
-			self.primitiveTimeMarkRedValue = 0;
+		if (self.timeMarkRedValue < 0) {
+			self.timeMarkRedValue = 0;
 		}
-		if (self.primitiveTimeMarkBlinkValue < 0) {
-			self.primitiveTimeMarkBlinkValue = 0;
+		if (self.timeMarkBlinkValue < 0) {
+			self.timeMarkBlinkValue = 0;
 		}
-		if (self.primitiveTimeMarkStopValue < 0) {
-			self.primitiveTimeMarkStopValue = 0;
+		if (self.timeMarkStopValue < 0) {
+			self.timeMarkStopValue = 0;
 		}
 		
         
@@ -374,70 +374,6 @@
 }
 
 
--(void)setTimeMarkGreen:(NSNumber *)timeMarkGreen
-{
-    if (!timeMarkGreen) {
-        return;
-    }
-    if (![self.timeMarkGreen isEqual:timeMarkGreen]) {
-        [self willChangeValueForKey:@"timeMarkGreen"];
-        [self setTimeMark:BSSpeechTimeMarkGreen atTime:[timeMarkGreen doubleValue]];
-        [self didChangeValueForKey:@"timeMarkGreen"];
-    }
-}
-
-
--(void)setTimeMarkYellow:(NSNumber *)timeMarkYellow
-{
-    if (!timeMarkYellow) {
-        return;
-    }
-
-    if (![self.timeMarkYellow isEqual:timeMarkYellow]) {
-        [self willChangeValueForKey:@"timeMarkYellow"];
-        [self setTimeMark:BSSpeechTimeMarkYellow atTime:[timeMarkYellow doubleValue]];
-        [self didChangeValueForKey:@"timeMarkYellow"];
-    }
-}
-
-
--(void)setTimeMarkRed:(NSNumber *)timeMarkRed
-{
-    if (!timeMarkRed) {
-        return;
-    }
-
-    if (![self.timeMarkRed isEqual:timeMarkRed]) {
-        [self willChangeValueForKey:@"timeMarkRed"];
-        [self setTimeMark:BSSpeechTimeMarkRed atTime:[timeMarkRed doubleValue]];
-        [self didChangeValueForKey:@"timeMarkRed"];
-    }
-}
-
-
--(void)setTimeMarkBlink:(NSNumber *)timeMarkBlink
-{
-    // may be null, so just use isEqual
-    if (![self.timeMarkBlink isEqual:timeMarkBlink]) {
-        [self willChangeValueForKey:@"timeMarkBlink"];
-        [self setTimeMark:BSSpeechTimeMarkBlink atTime:[timeMarkBlink doubleValue]];
-        [self didChangeValueForKey:@"timeMarkBlink"];
-    }
-}
-
-
--(void)setTimeMarkStop:(NSNumber *)timeMarkStop
-{
-    if (!timeMarkStop) {
-        return;
-    }
-
-    if (![self.timeMarkStop isEqual:timeMarkStop]) {
-        [self willChangeValueForKey:@"timeMarkStop"];
-        [self setTimeMark:BSSpeechTimeMarkStop atTime:[timeMarkStop doubleValue]];
-        [self didChangeValueForKey:@"timeMarkStop"];
-    }
-}
 
 
 #pragma mark NSManagedObject

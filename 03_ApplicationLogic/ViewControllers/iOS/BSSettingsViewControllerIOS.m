@@ -426,7 +426,7 @@ enum {
 
 const CGFloat BSSettingsViewControllerSectionAlertCellHeight = 90;
 
-const CGFloat BSSettingsViewControllerSectionPurchasesCellHeight = 74;
+const CGFloat BSSettingsViewControllerSectionPurchasesCellHeight = 76;
 
 const CGFloat BSSettingsViewControllerSectionPurchaseMetaCellHeight = 68;
 

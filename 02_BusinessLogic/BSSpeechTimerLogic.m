@@ -322,7 +322,14 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
                 notificationContent.title = alertTitle;
                 notificationContent.body = notificationBody;
                 notificationContent.sound = [UNNotificationSound soundNamed:@"pop.aif"];
-                // TODO: initialize targetContentIdentifier to point to the proper window.
+                if (@available(iOS 13.0, *)) {
+                    NSURL* speechLogID = [self currentSpeechLogIdentifier];
+                    if (speechLogID) {
+                        notificationContent.targetContentIdentifier = [speechLogID absoluteString];
+                    }
+                } else {
+                    // Fallback on earlier versions
+                }
                 NSString* notificationIdentifier = [NSString stringWithFormat:@"com.basilsalad.speechtimer.notification.time-mark.%d", (int)round([fireDate timeIntervalSinceReferenceDate])];
 
                 NSDate* now = [NSDate date];
@@ -753,6 +760,21 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 {
     [self.updateTimer invalidate];
     self.updateTimer = nil;
+}
+
+
+-(NSURL* _Nullable) currentSpeechLogIdentifier;
+{
+    BSSpeechLog* speechLog = self.memento.speechLog;
+    if (!speechLog) {
+        return nil;
+    }
+    NSError* objectContextError = nil;
+    [self.managedObjectContext obtainPermanentIDsForObjects:@[speechLog] error:&objectContextError];
+    if (objectContextError) {
+        return nil;
+    }
+    return [[speechLog objectID] URIRepresentation];
 }
 
 

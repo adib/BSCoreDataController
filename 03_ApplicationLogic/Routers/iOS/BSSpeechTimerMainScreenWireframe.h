@@ -35,6 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 +(NSString*) activityType;
 
+-(UISceneActivationConditions* _Nullable) newSceneActivationConditions API_AVAILABLE(ios(13.0));
 
 @end
 

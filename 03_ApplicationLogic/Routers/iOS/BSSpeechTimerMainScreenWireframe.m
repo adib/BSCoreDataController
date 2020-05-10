@@ -330,6 +330,20 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     return ctrl;
 }
 
+-(UISceneActivationConditions* _Nullable) newSceneActivationConditions API_AVAILABLE(ios(13.0))
+{
+    NSURL* speechLogURL = [self.speechTimerLogic currentSpeechLogIdentifier];
+    if (!speechLogURL) {
+        return nil;
+    }
+    NSString* speechLogString = [speechLogURL absoluteString];
+    NSPredicate* activationPredicate = [NSPredicate predicateWithFormat:@"SELF == %@", speechLogString];
+    UISceneActivationConditions* activationCondition = [UISceneActivationConditions new];
+    activationCondition.prefersToActivateForTargetContentIdentifierPredicate = activationPredicate;
+    activationCondition.canActivateForTargetContentIdentifierPredicate = activationPredicate;
+    return activationCondition;
+}
+
 
 // MARK: - Routing
 

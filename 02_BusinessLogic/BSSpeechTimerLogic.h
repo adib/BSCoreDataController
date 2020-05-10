@@ -48,6 +48,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic,readonly) NSTimeInterval displayedTime;
 @property (nonatomic,readonly) float currentProgress;
 
+-(NSURL* _Nullable) currentSpeechLogIdentifier;
 
 -(void)setOratorName:(NSString* _Nullable)oratorName unifiedContactIdentifier:(NSString* _Nullable)contactIdentifier;
 

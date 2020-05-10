@@ -246,6 +246,10 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 {
     DDLogDebug(@"Will Resign Active");
     [self willResignActive];
+    UISceneActivationConditions* activationConditions = [self.wireframe newSceneActivationConditions];
+    if (activationConditions) {
+        scene.activationConditions = activationConditions;
+    }
 }
 
 -(void)sceneDidBecomeActive:(UIScene *)scene API_AVAILABLE(ios(13.0))
@@ -256,6 +260,10 @@ BSSpeechTimerDataController* BSSpeechTimerMainScreenSceneDelegate_dataController
 -(void)sceneDidEnterBackground:(UIScene *)scene API_AVAILABLE(ios(13.0))
 {
     [self didEnterBackground];
+    UISceneActivationConditions* activationConditions = [self.wireframe newSceneActivationConditions];
+    if (activationConditions) {
+        scene.activationConditions = activationConditions;
+    }
 }
 
 -(void)sceneWillEnterForeground:(UIScene *)scene API_AVAILABLE(ios(13.0))

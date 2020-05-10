@@ -18,6 +18,7 @@
 #import "BSSettingsPresenter.h"
 #import "BSSettingsLogic.h"
 #import "BSProductItemViewModel.h"
+#import "BSAdvertisingManager.h"
 
 
 @interface BSSettingsPresenter()<SKProductsRequestDelegate>
@@ -50,6 +51,8 @@
 
 -(void) updateProduct:(SKProduct*) product;
 {
+    // TODO: strike out the normal in-app purchase is promo product is available
+
     void(^updateProductViewModel)(BSProductItemViewModel*) = ^(BSProductItemViewModel* viewModel) {
         NSNumberFormatter* priceFormatter = self.productPriceFormatter;
         priceFormatter.locale = product.priceLocale;
@@ -177,6 +180,24 @@
     SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:[NSSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil]];
     request.delegate = self;
     [request start];
+}
+
+-(void) commandPurchaseProductItemAtIndex:(NSUInteger) index;
+{
+    BSProductItemViewModel* productItem = [self.productItems objectAtIndex:index];
+    NSString* productID = productItem.productIdentifier;
+    [self.analytics recordInAppPurchaseAttemptWithProductID:productID];
+#ifndef BETA_VERSION
+    BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self.analytics recordInAppPurchaseAttemptWithProductID:productID validated:featureValid];
+            if (featureValid) {
+                [[BSAdvertisingManager defaultInstance] stopAdvertising];
+            }
+            [self.output presenter:self didUpdateProductItemAtIndex:index];
+        });
+    });
+#endif
 }
 
 

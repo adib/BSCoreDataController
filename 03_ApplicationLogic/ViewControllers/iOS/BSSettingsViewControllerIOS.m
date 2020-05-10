@@ -309,8 +309,15 @@ enum {
                         accessoryLabel.text = @"";
                     }
                 } break;
-                case BSProductPriceDisplayModeCheckmark:
+                case BSProductPriceDisplayModeCheckmark: {
+                    UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    accessoryLabel.text = @"✔︎";
+                    accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];
+                    UIColor* textColor;
+                    textColor = [UIColor systemGreenColor];
+                    accessoryLabel.textColor = textColor;
                     cell.accessoryType = UITableViewCellAccessoryCheckmark;
+                }
                     break;
             }
 //            switch (row) {
@@ -413,6 +420,8 @@ enum {
             case BSSettingsViewControllerSectionAlert:
                 return 90;
             case BSSettingsViewControllerSectionPurchases:
+                return 74;
+            case BSSettingsViewControllerSectionPurchaseMeta:
                 return 68;
             default:
                 break;
@@ -421,6 +430,21 @@ enum {
     }
 }
 
+- (CGFloat)tableView:(UITableView *)tableView estimatedHeightForRowAtIndexPath:(NSIndexPath *)indexPath;
+{
+    const NSInteger section = [indexPath section];
+    switch (section) {
+        case BSSettingsViewControllerSectionAlert:
+            return 90;
+        case BSSettingsViewControllerSectionPurchases:
+            return 74;
+        case BSSettingsViewControllerSectionPurchaseMeta:
+            return 68;
+        default:
+            break;
+    }
+    return 44;
+}
 
 - (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
@@ -446,22 +470,7 @@ enum {
                     break;
             }
         case BSSettingsViewControllerSectionPurchases:
-        // todo: show purchases
-            switch (row) {
-                case BSSettingsViewControllerSectionPurchasesUpgradePro:
-                    [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID];
-#ifndef BETA_VERSION
-                    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
-                        [self.analytics recordInAppPurchaseAttemptWithProductID:BSSpeechTimerInAppCustomSpeechTypesProductID validated:featureValid];
-                        self.proUpgradeDone = featureValid;
-                        [tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
-                        if (featureValid) {
-                            [[BSAdvertisingManager defaultInstance] stopAdvertising];
-                        }
-                    });
-#endif
-                    break;
-            }
+            [self.presenter commandPurchaseProductItemAtIndex:row];
             [tableView deselectRowAtIndexPath:indexPath animated:YES];
         break;
         case BSSettingsViewControllerSectionInfo:
@@ -491,18 +500,6 @@ enum {
 
 #pragma mark Notification Handlers
 
--(void) featureValidation:(NSNotification*) notification {
-    NSDictionary* userInfo = notification.userInfo;
-    //BSSpeechTimerInAppCustomSpeechTypesProductID
-    NSString* featureID = userInfo[BSFMFeatureIDKey];
-    if([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]){
-        NSNumber* featureEnabled = userInfo[BSFMFeatureEnabledKey];
-        if(featureEnabled) {
-            self.proUpgradeDone = [featureEnabled boolValue];
-            [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSSettingsViewControllerSectionPurchasesUpgradePro inSection:BSSettingsViewControllerSectionPurchases]] withRowAnimation:UITableViewRowAnimationAutomatic];
-        }
-    }
-}
 
 #pragma mark Action Handlers
 

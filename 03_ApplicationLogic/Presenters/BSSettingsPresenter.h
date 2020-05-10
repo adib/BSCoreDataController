@@ -32,6 +32,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) commandUpdateLiftToFlagEnabled:(BOOL) enabled;
 
+-(void) commandPurchaseProductItemAtIndex:(NSUInteger) index;
+
 -(void) commandRefreshProductItems;
 
 -(BOOL) statusTimeMarkAlertEnabled;

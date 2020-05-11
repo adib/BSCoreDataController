@@ -210,7 +210,9 @@
     
     // TODO: make a web call to check BSSpeechTimerInAppCustomSpeechTypesPromotionProductID
     // TODO: refresh all receipts first by calling `BSFMValidateFeature` on all features
+#if !(BETA_VERSION)
     [productIdentifiers addObject:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
+#endif
     SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
     request.delegate = self;
     [request start];

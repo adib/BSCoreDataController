@@ -83,6 +83,7 @@
     UIButton* stopButton = self.stopButton;
     UIButton* flagTriggerButton = self.flagTriggerButton;
     
+    
     [view addSubview:timerIndicatorGreenLabel];
     [view addSubview:timerIndicatorYellowLabel];
     [view addSubview:timerIndicatorRedLabel];
@@ -146,8 +147,21 @@
 
     [portraitSpecificLayoutConstraints addObject:portraitSquareLabel];
     
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[timerIndicatorGreenLabel]-0-[timeIntervalView]-[timerProgressStopLabel(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
-    
+    NSLayoutConstraint* topConstraint;
+    if(@available(iOS 11.0,* )) {
+        UILayoutGuide* layoutGuide = view.safeAreaLayoutGuide;
+        topConstraint = [NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:layoutGuide attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+    } else {
+        // There isn't any way to offset the timer lights to be below the status bar.
+        // `topLayoutGuide` can't be a layout constraint since `view` is a container view and not the root view controller's view.
+        // Furthermore `[topLayoutGuide length]` keep returning zero, thus can't really find the offset
+        // So for iOS 10, just leave the lights to be under the time indicator
+        topConstraint = [NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+    }
+    [portraitSpecificLayoutConstraints addObject:topConstraint];
+
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:[timerIndicatorGreenLabel]-0-[timeIntervalView]-[timerProgressStopLabel(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(speechTypeSelectionButtonHeightMetric@speechTypeSelectionButtonHeightPriority)]-defaultButtonVerticalGapMetric@defaultButtonVerticalGapPriority-[startButton(timerControlButtonHeightMetric@timerControlButtonHeightPriority)]|" options:0 metrics:layoutMetrics views:viewBindings]];
+        
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-0-[timerIndicatorGreenLabel(timerIndicatorLandscapeHeightMetric@timerIndicatorLandscapeHeightPriority)]-0-[timeIntervalView]-0-[timerProgressStopLabel(>=timerProgressViewHeightMetric)]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypeSelectionButton(0)]-0-[startButton(0)]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
@@ -161,9 +175,15 @@
     
     [timeIntervalView setContentHuggingPriority:UILayoutPriorityFittingSizeLevel-10 forAxis:UILayoutConstraintAxisVertical];
 
+    // Setup portrait / landscape
+    
+    [view addConstraints:portraitSpecificLayoutConstraints];
+    [view addConstraints:landscapeSpecificLayoutConstraints];
+    [NSLayoutConstraint deactivateConstraints:landscapeSpecificLayoutConstraints];
+
     // Layout Ends
     
-    self.edgesForExtendedLayout = UIRectEdgeTop;
+    self.edgesForExtendedLayout = UIRectEdgeNone;
     
     if ([params[@"poseForLaunchImage"] boolValue]) {
         timeIntervalView.hidden = YES;
@@ -178,6 +198,7 @@
         
         [flagTriggerButton setTitle:@"" forState:UIControlStateNormal];
     }
+    [view setNeedsUpdateConstraints];
 }
 
 
@@ -211,17 +232,17 @@
 
 -(void) updateViewConstraints
 {
+    [super updateViewConstraints];
     UIView* view = self.containerView;
     CGRect viewBounds = view.bounds;
     BOOL isLandscape = viewBounds.size.width > viewBounds.size.height;
     if (isLandscape) {
-        [view removeConstraints:self.portraitSpecificLayoutConstraints];
-        [view addConstraints:self.landscapeSpecificLayoutConstraints];
+        [NSLayoutConstraint activateConstraints:self.landscapeSpecificLayoutConstraints];
+        [NSLayoutConstraint deactivateConstraints:self.portraitSpecificLayoutConstraints];
     } else {
-        [view removeConstraints:self.landscapeSpecificLayoutConstraints];
-        [view addConstraints:self.portraitSpecificLayoutConstraints];
+        [NSLayoutConstraint activateConstraints:self.portraitSpecificLayoutConstraints];
+        [NSLayoutConstraint deactivateConstraints:self.landscapeSpecificLayoutConstraints];
     }
-    [super updateViewConstraints];
 }
 
 

@@ -41,6 +41,7 @@ typedef enum {
 
 -(void) purchaseProductItemIdentifier:(NSString*) productIdentifier purchaseResult:(void(^)(BOOL isPurchased)) resultHandler;
 
+-(void) restoreTransactions;
 
 @end
 
@@ -77,6 +78,10 @@ typedef void (^BSProductItemResultReceiver)(NSArray<id<BSProductItemMaster>>* re
 -(void) validatePurchaseOfProductItemsWithIdentifiers:(NSSet<NSString*>*) productIdentifiers validationReceiver:(void(^)(NSSet<NSString*>* purchasedProducts, NSSet<NSString*>* unPurchasedProducts)) resultHandler;
 
 -(void) purchaseProductItemIdentifier:(NSString*) productIdentifier purchaseResult:(void(^)(BOOL isPyrch)) resultHandler;
+
+-(void) fetchValidDisplayDatesOfProductItemIdentifiers:(NSSet<NSString*>*) productIdentifiers completionHandler:(void(^)(NSDictionary<NSString*,NSDate*>* displayDates)) completionHandler;
+
+-(void) restoreTransactions;
 @end
 
 NS_ASSUME_NONNULL_END

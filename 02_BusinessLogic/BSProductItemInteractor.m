@@ -15,6 +15,8 @@
 
 @property (nonatomic, readonly) NSMutableDictionary<NSString*,id<BSProductItemMaster>>* productItems;
 
+@property (nonatomic, strong) NSDictionary<NSString*,NSDate*>* productDisplayDates;
+
 @property (nonatomic, readonly) NSMutableSet<NSString*>* purchasedProductItemIdentifiers;
 
 @property (nonatomic, readonly) id<BSProductItemDataStore> dataStore;
@@ -37,6 +39,11 @@
 -(void)dealloc
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+-(NSDate*) currentDate
+{
+    return [NSDate date];
 }
 
 
@@ -63,7 +70,6 @@
         return NO;
     }
 
-    // TODO: validate availability of product item
     BOOL productIsPurchased = [self.purchasedProductItemIdentifiers containsObject:productItemIdentifier];
     if (productIsPurchased) {
         return YES;
@@ -74,7 +80,15 @@
         if (nonPromoIsPurchased) {
             return NO;
         }
-        // TODO: check the validity date using a remote call
+        NSDate* displayDate = [self.productDisplayDates objectForKey:productItemIdentifier];
+        if (!displayDate) {
+            return NO;
+        }
+        NSDate* currentDate = [self currentDate];
+        if ([currentDate timeIntervalSinceDate:displayDate] > 0) {
+            // already expired
+            return NO;
+        }
     }
     return YES;
 }
@@ -128,9 +142,6 @@
 }
 
 
-
-
-
 -(void) refreshProductItems
 {
     NSMutableSet* productIdentifiers = [NSMutableSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil];
@@ -160,12 +171,20 @@
             for (NSString* productID in purchasedProducts) {
                 [self.purchasedProductItemIdentifiers addObject:productID];
             }
-            updateProductStatus();
+            [self.dataStore fetchValidDisplayDatesOfProductItemIdentifiers:productIdentifiers completionHandler:^(NSDictionary<NSString *,NSDate *> * _Nonnull displayDates) {
+                self.productDisplayDates = displayDates;
+                updateProductStatus();
+            }];
         }];
 #else
         updateProductStatus();
 #endif
     }];
+}
+
+-(void) restoreTransactions
+{
+    [self.dataStore restoreTransactions];
 }
 
 // MARK: - Notification Handlers

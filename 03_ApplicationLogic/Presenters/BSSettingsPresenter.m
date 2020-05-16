@@ -6,12 +6,6 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
-#import <StoreKit/StoreKit.h>
-
-#if TARGET_OS_IPHONE
-#import <UIKit/UIKit.h>
-#endif
-
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
 
@@ -187,9 +181,7 @@
 
 -(void) commandRestoreTransactions
 {
-#if !(BETA_VERSION)
-    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
-#endif
+    [self.productItemInteractor restoreTransactions];
 }
 
 -(void) commandShowTips

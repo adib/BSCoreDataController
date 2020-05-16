@@ -67,6 +67,24 @@ const char* const ProductReceiverHandler = "BSStoreKitProductItemDataStore.recei
     });
 }
 
+-(void) restoreTransactions
+{
+#if !(BETA_VERSION)
+    [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
+#endif
+}
+
+
+-(void) fetchValidDisplayDatesOfProductItemIdentifiers:(NSSet<NSString*>*) productIdentifiers completionHandler:(void(^)(NSDictionary<NSString*,NSDate*>* displayDates)) completionHandler;
+{
+    // TODO: make a web call
+    NSDate* displayDate = [NSDate distantFuture];
+    NSMutableDictionary* resultDictionary = [NSMutableDictionary dictionaryWithCapacity:productIdentifiers.count];
+    for (NSString* productID in productIdentifiers) {
+        resultDictionary[productID] = displayDate;
+    }
+    completionHandler(resultDictionary);
+}
 
 // MARK: - SKProductsRequestDelegate
 

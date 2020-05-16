@@ -49,6 +49,8 @@
 
 #import "SpeechTimerConstants.h"
 
+#import "BSStoreKitProductItemDataStore.h"
+
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
     BSSpeechTimerMainScreenModePad
@@ -328,7 +330,9 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     ctrl.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
     ctrl.modalPresentationStyle = UIModalPresentationFormSheet;
     ctrl.analytics = self.appCenterAnalyticsAdapter;
-    BSSettingsPresenter* presenter = [[BSSettingsPresenter alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+    BSStoreKitProductItemDataStore* dataStore = [BSStoreKitProductItemDataStore new];
+    BSProductItemInteractor* productInteractor = [[BSProductItemInteractor alloc] initWithDataStore:dataStore];
+    BSSettingsPresenter* presenter = [[BSSettingsPresenter alloc] initWithAnalytics:self.appCenterAnalyticsAdapter productItemInteractor:productInteractor];
     ctrl.presenter = presenter;
     return ctrl;
 }

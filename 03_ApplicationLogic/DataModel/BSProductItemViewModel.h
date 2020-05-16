@@ -8,12 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-
-typedef enum {
-    BSProductPriceDisplayModePriceString,
-    BSProductPriceDisplayModePriceStringStrikethrough,
-    BSProductPriceDisplayModeCheckmark
-} BSProductPriceDisplayMode;
+#import "BSProductItemInteractor.h"
 
 
 
@@ -24,6 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(instancetype) initWithProductIdentifier:(NSString*) productIdentifier;
 
 
+
 @property (nonatomic, strong, readonly) NSString* productIdentifier;
 
 @property (nonatomic, strong) NSString* productTitle;
@@ -32,7 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong, nullable) NSString* productPrice;
 
-@property (nonatomic) BSProductPriceDisplayMode priceDisplayMode;
+@property (nonatomic) BSProductItemPriceDisplayMode priceDisplayMode;
 
 @end
 

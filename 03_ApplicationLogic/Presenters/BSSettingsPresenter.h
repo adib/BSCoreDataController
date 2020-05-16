@@ -11,6 +11,7 @@
 @protocol BSSettingsPresenterOutput;
 @protocol BSSettingsLogicAnalytics;
 @class BSProductItemViewModel;
+@class BSProductItemInteractor;
 
 
 NS_ASSUME_NONNULL_BEGIN
@@ -18,7 +19,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface BSSettingsPresenter : NSObject
 
 
--(instancetype) initWithAnalytics:(id<BSSettingsLogicAnalytics>) analytics;
+-(instancetype) initWithAnalytics:(id<BSSettingsLogicAnalytics>) analytics  productItemInteractor:(BSProductItemInteractor*) interactor;
 
 @property (nonatomic, weak) id<BSSettingsPresenterOutput> output;
 

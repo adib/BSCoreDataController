@@ -19,9 +19,9 @@
 #import "BSSettingsLogic.h"
 #import "BSProductItemViewModel.h"
 #import "BSAdvertisingManager.h"
+#import "BSProductItemInteractor.h"
 
-
-@interface BSSettingsPresenter()<SKProductsRequestDelegate>
+@interface BSSettingsPresenter()<BSProductItemInteractorOutput>
 
 @property (nonatomic, strong, readonly) id<BSSettingsLogicAnalytics> analytics;
 
@@ -29,17 +29,19 @@
 
 @property (nonatomic, strong, readonly) NSNumberFormatter* productPriceFormatter;
 
+@property (nonatomic, strong, readonly) BSProductItemInteractor* productItemInteractor;
+
 @end
 
 
 @implementation BSSettingsPresenter
 
--(instancetype)initWithAnalytics:(id<BSSettingsLogicAnalytics>)analytics
+-(instancetype)initWithAnalytics:(id<BSSettingsLogicAnalytics>)analytics  productItemInteractor:(BSProductItemInteractor*) interactor;
 {
     if(self = [super init]) {
         _analytics = analytics;
-        NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
-        [nc addObserver:self selector:@selector(featureValidation:) name:BSFMFeatureValidationNotification object:nil];
+        _productItemInteractor = interactor;
+        interactor.output = self;
     }
     return self;
 }
@@ -55,8 +57,8 @@
         if (![productID isEqual:productItem.productIdentifier]) {
             return;
         }
-        if (status && productItem.priceDisplayMode != BSProductPriceDisplayModeCheckmark) {
-            productItem.priceDisplayMode = BSProductPriceDisplayModeCheckmark;
+        if (status && productItem.priceDisplayMode != BSProductItemPriceDisplayModeCheckmark) {
+            productItem.priceDisplayMode = BSProductItemPriceDisplayModeCheckmark;
             [self.output presenter:self didUpdateProductItemAtIndex:idx];
         }
         *stop = YES;
@@ -78,44 +80,23 @@
     }
     [self.productItems removeObjectAtIndex:productIndex];
     [self.output presenter:self didDeleteProductItemAtIndex:productIndex];
-
 }
 
--(void) updateProduct:(SKProduct*) product;
-{
-    // TODO: strike out the normal in-app purchase is promo product is available
 
-    void(^updateProductViewModel)(BSProductItemViewModel*) = ^(BSProductItemViewModel* viewModel) {
-        NSNumberFormatter* priceFormatter = self.productPriceFormatter;
-        priceFormatter.locale = product.priceLocale;
-        viewModel.productPrice = [priceFormatter stringFromNumber:product.price];
-        NSString* productTitle = product.localizedTitle;
-        if (productTitle) {
-            viewModel.productTitle = productTitle;
-        }
-        NSString* productDescription = product.localizedDescription;
-        if (productDescription) {
-            viewModel.productDescription = productDescription;
-        }
-    };
-    NSString* productID = product.productIdentifier;
-    BOOL __block productFound = NO;
-    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
-        if (![productID isEqual:obj.productIdentifier]) {
-            return;
-        }
-        updateProductViewModel(obj);
-        [self.output presenter:self didUpdateProductItemAtIndex:idx];
-        productFound = YES;
-        *stop = YES;
-    }];
-    if (!productFound) {
-        BSProductItemViewModel* newModel = [[BSProductItemViewModel alloc] initWithProductIdentifier:product.productIdentifier];
-        updateProductViewModel(newModel);
-        NSUInteger insertIndex = [self.productItems count];
-        [self.productItems addObject:newModel];
-        [self.output presenter:self didInsertProductItemAtIndex:insertIndex];
-    }
+-(void) updateProductViewModel:(BSProductItemViewModel*) model
+{
+    NSString* productID = model.productIdentifier;
+    BSProductItemInteractor* interactor = self.productItemInteractor;
+    model.priceDisplayMode = [interactor priceDisplayModeForProductItemIdentifier:productID];
+    model.productDescription = [interactor descriptionForProductItemIdentifier:productID];
+    model.productTitle = [interactor titleForProductItemIdentifier:productID];
+    
+    NSLocale* priceLocale = nil;
+    NSDecimalNumber* price = nil;
+    [interactor productItemIdentifier:productID getPriceLocale:&priceLocale getPrice:&price];
+    NSNumberFormatter* priceFormatter = self.productPriceFormatter;
+    priceFormatter.locale = priceLocale;
+    model.productPrice = [priceFormatter stringFromNumber:price];
 }
 
 // MARK: - Properties
@@ -170,7 +151,7 @@
 
 -(void) commandRestoreTransactions
 {
-#ifndef BETA_VERSION
+#if !(BETA_VERSION)
     [[SKPaymentQueue defaultQueue] restoreCompletedTransactions];
 #endif
 }
@@ -206,25 +187,8 @@
 
 -(void) commandRefreshProductItems;
 {
-    NSMutableSet* productIdentifiers = [NSMutableSet setWithObjects:BSSpeechTimerInAppCustomSpeechTypesProductID, nil];
-    
-    // TODO: make a web call to check BSSpeechTimerInAppCustomSpeechTypesPromotionProductID
-    // TODO: refresh all receipts first by calling `BSFMValidateFeature` on all features
-#if !(BETA_VERSION)
-    [productIdentifiers addObject:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
-#endif
-    SKProductsRequest* request = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
-    request.delegate = self;
-    [request start];
-    #ifndef BETA_VERSION
-    for (NSString* productID in productIdentifiers) {
-        BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [self updateProductIdentifier:productID withValidationStatus:featureValid];
-            });
-        });
-    }
-    #endif
+    [self.productItemInteractor refreshProductItems];
+
 
 }
 
@@ -233,56 +197,68 @@
     BSProductItemViewModel* productItem = [self.productItems objectAtIndex:index];
     NSString* productID = productItem.productIdentifier;
     [self.analytics recordInAppPurchaseAttemptWithProductID:productID];
-#ifndef BETA_VERSION
-    BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self.analytics recordInAppPurchaseAttemptWithProductID:productID validated:featureValid];
-            if (featureValid) {
-                [[BSAdvertisingManager defaultInstance] stopAdvertising];
-            }
-            [self.output presenter:self didUpdateProductItemAtIndex:index];
-        });
-    });
-#endif
+    [self.productItemInteractor purchaseProductItemIdentifier:productID purchaseResult:^(BOOL isPurchased) {
+        [self.analytics recordInAppPurchaseAttemptWithProductID:productID validated:isPurchased];
+    }];
 }
 
 
-// MARK: - Notification Handlers
 
--(void) featureValidation:(NSNotification*) notification {
-    NSDictionary* userInfo = notification.userInfo;
-    //BSSpeechTimerInAppCustomSpeechTypesProductID
-    NSString* featureID = userInfo[BSFMFeatureIDKey];
-    if (![featureID isKindOfClass:[NSString class]]) {
-        return;
-    }
-    BOOL __block found = FALSE;
-    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
-        if ([featureID isEqual:obj.productIdentifier]) {
-            NSNumber* featureEnabled = userInfo[BSFMFeatureEnabledKey];
-            if (featureEnabled) {
-                if ([featureEnabled boolValue]) {
-                    obj.priceDisplayMode = BSProductPriceDisplayModeCheckmark;
-                    [self.output presenter:self didUpdateProductItemAtIndex:idx];
-                }
+
+
+
+// MARK: - BSProductItemInteractorOutput
+
+-(void) productItemInteractor:(BSProductItemInteractor*) interactor didAddProductItemIdentifier:(NSString*) productItemIdentifier;
+{
+    NSMutableArray<BSProductItemViewModel*>* productItems = self.productItems;
+    NSUInteger insertIndex = [productItems count];
+    if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItemIdentifier]) {
+        // find the  non-promotion product index and insert below it
+        NSUInteger __block nonPromoProductIndex = NSNotFound;
+        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+            if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItem.productIdentifier]) {
+                nonPromoProductIndex = idx;
+                *stop = YES;
             }
-            found = false;
+        }];
+        if (nonPromoProductIndex != NSNotFound) {
+            insertIndex = nonPromoProductIndex + 1;
+        }
+    } else if([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItemIdentifier]) {
+        // Find the promotion product and insert above it
+        NSUInteger __block promoProductIndex = NSNotFound;
+        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+            if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItem.productIdentifier]) {
+                promoProductIndex = idx;
+                *stop = YES;
+            }
+        }];
+        if (promoProductIndex != NSNotFound) {
+            insertIndex = promoProductIndex;
+        }
+    }
+    BSProductItemViewModel* productItem = [[BSProductItemViewModel alloc] initWithProductIdentifier:productItemIdentifier];
+    [productItems insertObject:productItem atIndex:insertIndex];
+    [self updateProductViewModel:productItem];
+    [self.output presenter:self didInsertProductItemAtIndex:insertIndex];
+}
+
+
+-(void) productItemInteractor:(BSProductItemInteractor*) interactor didUpdateProductItemIdentifier:(NSString*) productItemIdentifier;
+{
+    NSUInteger __block itemIndex = NSNotFound;
+    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+        if ([productItemIdentifier isEqual:obj.productIdentifier]) {
+            [self updateProductViewModel:obj];
+            itemIndex = idx;
             *stop = YES;
         }
     }];
-}
-
-// MARK: - SKProductsRequestDelegate
-
-- (void)productsRequest:(SKProductsRequest *)request didReceiveResponse:(SKProductsResponse *)response;
-{
-    [response.products enumerateObjectsUsingBlock:^(SKProduct * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self updateProduct:obj];
-        });
-    }];
+    if (itemIndex != NSNotFound) {
+        [self.output presenter:self didUpdateProductItemAtIndex:itemIndex];
+    }
 }
 
 
 @end
-

@@ -8,6 +8,11 @@
 
 #import "BSProductItemViewModel.h"
 
+@interface BSProductItemViewModel()
+
+
+@end
+
 @implementation BSProductItemViewModel
 
 -(instancetype) initWithProductIdentifier:(NSString*) productIdentifier;
@@ -17,5 +22,7 @@
     }
     return self;
 }
+
+@synthesize productIdentifier = _productIdentifier;
 
 @end

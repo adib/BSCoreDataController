@@ -292,9 +292,10 @@ enum {
             cell.textLabel.text = productModel.productTitle;
             cell.detailTextLabel.text = productModel.productDescription;
             switch(productModel.priceDisplayMode) {
-                case BSProductPriceDisplayModePriceString: {
+                case BSProductItemPriceDisplayModePriceString: {
                     cell.accessoryType = UITableViewCellAccessoryNone;
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
+                    accessoryLabel.attributedText = nil;
                     if (@available(iOS 13.0, *)) {
                         accessoryLabel.textColor = [UIColor labelColor];
                     } else {
@@ -304,7 +305,7 @@ enum {
                     accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
                     accessoryLabel.text = productModel.productPrice;
                 } break;
-                case BSProductPriceDisplayModePriceStringStrikethrough: {
+                case BSProductItemPriceDisplayModePriceStringStrikethrough: {
                     cell.accessoryType = UITableViewCellAccessoryNone;
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
                     if (@available(iOS 13.0, *)) {
@@ -325,7 +326,7 @@ enum {
                         accessoryLabel.text = @"";
                     }
                 } break;
-                case BSProductPriceDisplayModeCheckmark: {
+                case BSProductItemPriceDisplayModeCheckmark: {
                     UILabel* accessoryLabel = (UILabel*) cell.accessoryView;
                     accessoryLabel.text = @"✔︎";
                     accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle1];

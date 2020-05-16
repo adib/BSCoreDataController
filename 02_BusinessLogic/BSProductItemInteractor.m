@@ -58,6 +58,11 @@
 
 -(BOOL) shouldDisplayProductItemIdentifier:(NSString*) productItemIdentifier
 {
+    id<BSProductItemMaster> product = self.productItems[productItemIdentifier];
+    if (!product) {
+        return NO;
+    }
+
     // TODO: validate availability of product item
     BOOL productIsPurchased = [self.purchasedProductItemIdentifiers containsObject:productItemIdentifier];
     if (productIsPurchased) {
@@ -137,24 +142,13 @@
 #endif
 
     [self.dataStore refreshProductItemsWithIdentifiers:productIdentifiers completionHandler:^(NSArray<id<BSProductItemMaster>> * _Nonnull results) {
-        NSMutableSet* addedProducts = [NSMutableSet setWithCapacity:results.count];
-        NSMutableSet* updatedProducts = [NSMutableSet setWithCapacity:results.count];
         void(^updateProductStatus)(void) = ^{
-            for (id<BSProductItemMaster> product in addedProducts) {
-                [self.output productItemInteractor:self didAddProductItemIdentifier:product.productIdentifier];
-            }
-            for (id<BSProductItemMaster> product in updatedProducts) {
+            for (id<BSProductItemMaster> product in results) {
                 [self.output productItemInteractor:self didUpdateProductItemIdentifier:product.productIdentifier];
             }
         };
         for (id<BSProductItemMaster> productItem in results) {
             NSString* productID = productItem.productIdentifier;
-            BOOL existing = self.productItems[productID] != nil;
-            if (existing) {
-                [updatedProducts addObject:productItem];
-            } else {
-                [addedProducts addObject:productItem];
-            }
             [self.productItems setObject:productItem forKey:productID];
         }
             
@@ -184,6 +178,9 @@
     }
     [self.purchasedProductItemIdentifiers addObject:featureID];
     [self.output productItemInteractor:self didUpdateProductItemIdentifier:featureID];
+    if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]) {
+        [self.output productItemInteractor:self didUpdateProductItemIdentifier:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
+    }
 }
 
 // MARK: - Properties

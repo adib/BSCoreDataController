@@ -47,8 +47,6 @@ typedef enum {
 
 @protocol BSProductItemInteractorOutput
 
--(void) productItemInteractor:(BSProductItemInteractor*) interactor didAddProductItemIdentifier:(NSString*) productItemIdentifier;
-
 -(void) productItemInteractor:(BSProductItemInteractor*) interactor didUpdateProductItemIdentifier:(NSString*) productItemIdentifier;
 
 

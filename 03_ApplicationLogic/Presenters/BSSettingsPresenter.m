@@ -99,6 +99,42 @@
     model.productPrice = [priceFormatter stringFromNumber:price];
 }
 
+
+-(NSUInteger) insertProductViewModelWithIdentifier:(NSString*) productItemIdentifier
+{
+    NSMutableArray<BSProductItemViewModel*>* productItems = self.productItems;
+    NSUInteger insertIndex = [productItems count];
+    if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItemIdentifier]) {
+        // find the  non-promotion product index and insert below it
+        NSUInteger __block nonPromoProductIndex = NSNotFound;
+        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+            if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItem.productIdentifier]) {
+                nonPromoProductIndex = idx;
+                *stop = YES;
+            }
+        }];
+        if (nonPromoProductIndex != NSNotFound) {
+            insertIndex = nonPromoProductIndex + 1;
+        }
+    } else if([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItemIdentifier]) {
+        // Find the promotion product and insert above it
+        NSUInteger __block promoProductIndex = NSNotFound;
+        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
+            if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItem.productIdentifier]) {
+                promoProductIndex = idx;
+                *stop = YES;
+            }
+        }];
+        if (promoProductIndex != NSNotFound) {
+            insertIndex = promoProductIndex;
+        }
+    }
+    BSProductItemViewModel* productItem = [[BSProductItemViewModel alloc] initWithProductIdentifier:productItemIdentifier];
+    [self updateProductViewModel:productItem];
+    [productItems insertObject:productItem atIndex:insertIndex];
+    return insertIndex;
+}
+
 // MARK: - Properties
 
 @synthesize productItems = _productItems;
@@ -209,54 +245,36 @@
 
 // MARK: - BSProductItemInteractorOutput
 
--(void) productItemInteractor:(BSProductItemInteractor*) interactor didAddProductItemIdentifier:(NSString*) productItemIdentifier;
-{
-    NSMutableArray<BSProductItemViewModel*>* productItems = self.productItems;
-    NSUInteger insertIndex = [productItems count];
-    if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItemIdentifier]) {
-        // find the  non-promotion product index and insert below it
-        NSUInteger __block nonPromoProductIndex = NSNotFound;
-        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
-            if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItem.productIdentifier]) {
-                nonPromoProductIndex = idx;
-                *stop = YES;
-            }
-        }];
-        if (nonPromoProductIndex != NSNotFound) {
-            insertIndex = nonPromoProductIndex + 1;
-        }
-    } else if([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:productItemIdentifier]) {
-        // Find the promotion product and insert above it
-        NSUInteger __block promoProductIndex = NSNotFound;
-        [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull productItem, NSUInteger idx, BOOL * _Nonnull stop) {
-            if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productItem.productIdentifier]) {
-                promoProductIndex = idx;
-                *stop = YES;
-            }
-        }];
-        if (promoProductIndex != NSNotFound) {
-            insertIndex = promoProductIndex;
-        }
-    }
-    BSProductItemViewModel* productItem = [[BSProductItemViewModel alloc] initWithProductIdentifier:productItemIdentifier];
-    [productItems insertObject:productItem atIndex:insertIndex];
-    [self updateProductViewModel:productItem];
-    [self.output presenter:self didInsertProductItemAtIndex:insertIndex];
-}
 
 
 -(void) productItemInteractor:(BSProductItemInteractor*) interactor didUpdateProductItemIdentifier:(NSString*) productItemIdentifier;
 {
+    NSMutableArray<BSProductItemViewModel*>* productItems = self.productItems;
     NSUInteger __block itemIndex = NSNotFound;
-    [self.productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+    BSProductItemViewModel __block* productItem = nil;
+    [productItems enumerateObjectsUsingBlock:^(BSProductItemViewModel * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
         if ([productItemIdentifier isEqual:obj.productIdentifier]) {
-            [self updateProductViewModel:obj];
             itemIndex = idx;
+            productItem = obj;
             *stop = YES;
         }
     }];
     if (itemIndex != NSNotFound) {
-        [self.output presenter:self didUpdateProductItemAtIndex:itemIndex];
+        // already shown in list
+        if ([interactor shouldDisplayProductItemIdentifier:productItemIdentifier]) {
+            [self updateProductViewModel:productItem];
+            [self.output presenter:self didUpdateProductItemAtIndex:itemIndex];
+        } else {
+            // remove it from display
+            [productItems removeObjectAtIndex:itemIndex];
+            [self.output presenter:self didDeleteProductItemAtIndex:itemIndex];
+        }
+    } else {
+        // not seen product before
+        if ([interactor shouldDisplayProductItemIdentifier:productItemIdentifier]) {
+            NSUInteger insertIndex = [self insertProductViewModelWithIdentifier:productItemIdentifier];
+            [self.output presenter:self didInsertProductItemAtIndex:insertIndex];
+        }
     }
 }
 

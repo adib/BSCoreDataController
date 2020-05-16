@@ -171,14 +171,18 @@
             for (NSString* productID in purchasedProducts) {
                 [self.purchasedProductItemIdentifiers addObject:productID];
             }
-            [self.dataStore fetchValidDisplayDatesOfProductItemIdentifiers:productIdentifiers completionHandler:^(NSDictionary<NSString *,NSDate *> * _Nonnull displayDates) {
-                self.productDisplayDates = displayDates;
-                updateProductStatus();
-            }];
+            updateProductStatus();
         }];
 #else
         updateProductStatus();
 #endif
+    }];
+    
+    [self.dataStore fetchValidDisplayDatesOfProductItemIdentifiers:productIdentifiers completionHandler:^(NSDictionary<NSString *,NSDate *> * _Nonnull displayDates) {
+        self.productDisplayDates = displayDates;
+        for (NSString* productID in [displayDates keyEnumerator]) {
+            [self.output productItemInteractor:self didUpdateProductItemIdentifier:productID];
+        }
     }];
 }
 

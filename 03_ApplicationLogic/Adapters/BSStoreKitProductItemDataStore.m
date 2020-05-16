@@ -15,10 +15,20 @@ const char* const ProductReceiverHandler = "BSStoreKitProductItemDataStore.recei
 
 @interface BSStoreKitProductItemDataStore()<SKProductsRequestDelegate>
 
+-(NSURLSessionConfiguration*) sessionConfiguration;
+
+@property (nonatomic, readonly) NSURLSession* urlSession;
+
 @end
 
 
 @implementation BSStoreKitProductItemDataStore
+
+-(NSURLSessionConfiguration*) sessionConfiguration
+{
+    return [NSURLSessionConfiguration defaultSessionConfiguration];
+}
+
 
 -(void) refreshProductItemsWithIdentifiers:(NSSet<NSString*>*) productIdentifiers completionHandler:(BSProductItemResultReceiver) receiver;
 {
@@ -78,12 +88,63 @@ const char* const ProductReceiverHandler = "BSStoreKitProductItemDataStore.recei
 -(void) fetchValidDisplayDatesOfProductItemIdentifiers:(NSSet<NSString*>*) productIdentifiers completionHandler:(void(^)(NSDictionary<NSString*,NSDate*>* displayDates)) completionHandler;
 {
     // TODO: make a web call
-    NSDate* displayDate = [NSDate distantFuture];
-    NSMutableDictionary* resultDictionary = [NSMutableDictionary dictionaryWithCapacity:productIdentifiers.count];
-    for (NSString* productID in productIdentifiers) {
-        resultDictionary[productID] = displayDate;
+    NSURL* productInfoURL = [NSURL URLWithString:@"https://speechtimer.app/resources/download/ProductInfo.plist"];
+    NSURLRequestCachePolicy cachePolicy;
+    if (@available(iOS 13, macOS 10.15, *)) {
+        cachePolicy = NSURLRequestReloadRevalidatingCacheData;
+    } else {
+        cachePolicy = NSURLRequestReturnCacheDataElseLoad;
     }
-    completionHandler(resultDictionary);
+    NSMutableURLRequest* request = [NSMutableURLRequest requestWithURL:productInfoURL cachePolicy:cachePolicy timeoutInterval:3];
+    request.networkServiceType = NSURLNetworkServiceTypeResponsiveData;
+    
+    NSURLSessionDataTask* task = [self.urlSession dataTaskWithRequest:request completionHandler:^(NSData * _Nullable data, NSURLResponse * _Nullable response, NSError * _Nullable error) {
+        NSMutableDictionary* resultDictionary = [NSMutableDictionary dictionaryWithCapacity:productIdentifiers.count];
+        if ([response isKindOfClass:[NSHTTPURLResponse class]]) {
+            NSHTTPURLResponse* httpResponse = (NSHTTPURLResponse*) response;
+            if (httpResponse.statusCode == 200 && data != nil) {
+                NSError* propertyListError = nil;
+                id propertyList = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:nil error:&propertyList];
+                if (propertyListError) {
+                    DDLogError(@"Failed parsing products: %@",propertyListError);
+                }
+                if ([propertyList isKindOfClass:[NSDictionary class]]) {
+                    NSDictionary* propertyDict = propertyList;
+                    NSArray* productsList = propertyDict[@"products"];
+                    if ([productsList isKindOfClass:[NSArray class]]) {
+                        for (NSDictionary* productEntry in productsList) {
+                            if (![productEntry isKindOfClass:[NSDictionary class]]) {
+                                continue;
+                            }
+                            NSString* productIdentifier = productEntry[@"productIdentifier"];
+                            NSDate* displayUntilDate = productEntry[@"displayUntilDate"];
+                            if ([productIdentifier isKindOfClass:[NSString class]] && [displayUntilDate isKindOfClass:[NSDate class]]) {
+                                if ([productIdentifiers containsObject:productIdentifier]) {
+                                    resultDictionary[productIdentifier] = displayUntilDate;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{
+            completionHandler(resultDictionary);
+        });
+    }];
+    [task resume];
+}
+
+// MARK: - Properties
+
+@synthesize urlSession = _urlSession;
+
+-(NSURLSession *)urlSession
+{
+    if (!_urlSession) {
+        _urlSession = [NSURLSession sessionWithConfiguration:[self sessionConfiguration]];
+    }
+    return _urlSession;
 }
 
 // MARK: - SKProductsRequestDelegate

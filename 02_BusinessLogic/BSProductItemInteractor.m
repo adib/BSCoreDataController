@@ -182,6 +182,9 @@
         self.productDisplayDates = displayDates;
         for (NSString* productID in [displayDates keyEnumerator]) {
             [self.output productItemInteractor:self didUpdateProductItemIdentifier:productID];
+            if ([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:productID]) {
+                [self.output productItemInteractor:self didUpdateProductItemIdentifier:BSSpeechTimerInAppCustomSpeechTypesProductID];
+            }
         }
     }];
 }
@@ -196,12 +199,19 @@
 -(void) featureValidation:(NSNotification*) notification {
     NSDictionary* userInfo = notification.userInfo;
     NSString* featureID = userInfo[BSFMFeatureIDKey];
-    if (![featureID isKindOfClass:[NSString class]]) {
+    NSNumber* featureEnabled = userInfo[BSFMFeatureEnabledKey];
+    if (![featureID isKindOfClass:[NSString class]] && ![featureEnabled isKindOfClass:[NSNumber class]]) {
         return;
     }
-    [self.purchasedProductItemIdentifiers addObject:featureID];
+    if ([featureEnabled boolValue]) {
+        [self.purchasedProductItemIdentifiers addObject:featureID];
+    } else {
+        [self.purchasedProductItemIdentifiers removeObject:featureID];
+    }
     [self.output productItemInteractor:self didUpdateProductItemIdentifier:featureID];
     if ([BSSpeechTimerInAppCustomSpeechTypesProductID isEqual:featureID]) {
+        [self.output productItemInteractor:self didUpdateProductItemIdentifier:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
+    } else if([BSSpeechTimerInAppCustomSpeechTypesPromotionProductID isEqual:featureID]) {
         [self.output productItemInteractor:self didUpdateProductItemIdentifier:BSSpeechTimerInAppCustomSpeechTypesPromotionProductID];
     }
 }

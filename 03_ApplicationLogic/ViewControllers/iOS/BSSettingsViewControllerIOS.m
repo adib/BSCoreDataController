@@ -493,10 +493,12 @@ const CGFloat BSSettingsViewControllerDefaultCellHeight = 44;
                     [self.presenter commandRestoreTransactions];
                     break;
             }
+            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+            break;
         case BSSettingsViewControllerSectionPurchases:
             [self.presenter commandPurchaseProductItemAtIndex:row];
             [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        break;
+            break;
         case BSSettingsViewControllerSectionInfo:
             switch (row) {
                 case BSSettingsViewControllerSectionInfoTips:

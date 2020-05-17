@@ -171,7 +171,13 @@
 #ifdef BETA_VERSION
     editingHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,editingHandler);
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+        if (featureValid) {
+            editingHandler(YES);
+        } else {
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,editingHandler);
+        }
+    });
 #endif
 }
 
@@ -349,8 +355,13 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
-
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+        if (featureValid) {
+            validHandler(YES);
+        } else {
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+        }
+    });
 #endif
 }
 
@@ -446,8 +457,13 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
-
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+        if (featureValid) {
+            validHandler(YES);
+        } else {
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+        }
+    });
 #endif
 }
 

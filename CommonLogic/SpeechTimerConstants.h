@@ -16,6 +16,7 @@ extern NSString* const BSSpeechTimerDataAvailableNotification;
 extern NSString* const BSSpeechTimerPrefKeyTimeMarkAlert;
 extern NSString* const BSSpeechTimerPrefKeyAlertBlinkSound;
 extern NSString* const BSSpeechTimerPrefKeyAlertLiftToFlag;
+extern NSString* const BSSpeechTimerPrefKeyOnboardingCompleted;
 
 extern NSString* const BSSpeechTimerPrefKeyScreenshotMode;
 

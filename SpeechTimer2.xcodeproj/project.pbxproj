@@ -404,6 +404,16 @@
 		C0C84DC31942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
 		C0C84DC41942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
 		C0C84DC51942B82700AF4C00 /* feedback-template.txt in Resources */ = {isa = PBXBuildFile; fileRef = C0C84DC11942B82700AF4C00 /* feedback-template.txt */; };
+		C0C96F9E2470FBEB0085EF34 /* BSOnboardingIOS.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0C96F9D2470FBEB0085EF34 /* BSOnboardingIOS.storyboard */; };
+		C0C96F9F2470FBEB0085EF34 /* BSOnboardingIOS.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0C96F9D2470FBEB0085EF34 /* BSOnboardingIOS.storyboard */; };
+		C0C96FA32470FD100085EF34 /* BSWelcomeViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FA22470FD100085EF34 /* BSWelcomeViewControllerIOS.m */; };
+		C0C96FA42470FD100085EF34 /* BSWelcomeViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FA22470FD100085EF34 /* BSWelcomeViewControllerIOS.m */; };
+		C0C96FA7247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FA6247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m */; };
+		C0C96FA8247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FA6247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m */; };
+		C0C96FAF2471024C0085EF34 /* BSNotificationSetupPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FAE2471024C0085EF34 /* BSNotificationSetupPresenter.m */; };
+		C0C96FB02471024C0085EF34 /* BSNotificationSetupPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FAE2471024C0085EF34 /* BSNotificationSetupPresenter.m */; };
+		C0C96FB3247105520085EF34 /* BSWelcomePresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FB2247105520085EF34 /* BSWelcomePresenter.m */; };
+		C0C96FB4247105520085EF34 /* BSWelcomePresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C96FB2247105520085EF34 /* BSWelcomePresenter.m */; };
 		C0D08DB01877E82300EDEAE1 /* BSBannerHostingTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */; };
 		C0D3EE7B178ADDFD00F591F6 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
 		C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
@@ -900,6 +910,15 @@
 		C0C84DB51942B48300AF4C00 /* BSLineNumberLogFormatter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLineNumberLogFormatter.h; sourceTree = "<group>"; };
 		C0C84DB61942B48300AF4C00 /* BSLineNumberLogFormatter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLineNumberLogFormatter.m; sourceTree = "<group>"; };
 		C0C84DC11942B82700AF4C00 /* feedback-template.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "feedback-template.txt"; sourceTree = "<group>"; };
+		C0C96F9D2470FBEB0085EF34 /* BSOnboardingIOS.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = BSOnboardingIOS.storyboard; sourceTree = "<group>"; };
+		C0C96FA12470FD100085EF34 /* BSWelcomeViewControllerIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSWelcomeViewControllerIOS.h; sourceTree = "<group>"; };
+		C0C96FA22470FD100085EF34 /* BSWelcomeViewControllerIOS.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSWelcomeViewControllerIOS.m; sourceTree = "<group>"; };
+		C0C96FA5247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSNotificationSetupViewControllerIOS.h; sourceTree = "<group>"; };
+		C0C96FA6247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSNotificationSetupViewControllerIOS.m; sourceTree = "<group>"; };
+		C0C96FAD2471024C0085EF34 /* BSNotificationSetupPresenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSNotificationSetupPresenter.h; sourceTree = "<group>"; };
+		C0C96FAE2471024C0085EF34 /* BSNotificationSetupPresenter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSNotificationSetupPresenter.m; sourceTree = "<group>"; };
+		C0C96FB1247105520085EF34 /* BSWelcomePresenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSWelcomePresenter.h; sourceTree = "<group>"; };
+		C0C96FB2247105520085EF34 /* BSWelcomePresenter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSWelcomePresenter.m; sourceTree = "<group>"; };
 		C0D08DAE1877E82300EDEAE1 /* BSBannerHostingTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSBannerHostingTableViewController.h; sourceTree = "<group>"; };
 		C0D08DAF1877E82300EDEAE1 /* BSBannerHostingTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSBannerHostingTableViewController.m; sourceTree = "<group>"; };
 		C0D36A831893876E00DB4BD6 /* SpeechTimerBeta.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = SpeechTimerBeta.entitlements; sourceTree = SOURCE_ROOT; };
@@ -1097,6 +1116,10 @@
 				408B42E1245157F00044BFAD /* iOS */,
 				C0701EC12467BD600016A98C /* BSSettingsPresenter.h */,
 				C0701EC22467BD600016A98C /* BSSettingsPresenter.m */,
+				C0C96FAD2471024C0085EF34 /* BSNotificationSetupPresenter.h */,
+				C0C96FAE2471024C0085EF34 /* BSNotificationSetupPresenter.m */,
+				C0C96FB1247105520085EF34 /* BSWelcomePresenter.h */,
+				C0C96FB2247105520085EF34 /* BSWelcomePresenter.m */,
 			);
 			path = Presenters;
 			sourceTree = "<group>";
@@ -1133,6 +1156,7 @@
 				C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */,
 				C03EB0F624572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.h */,
 				C03EB0F724572F2A000315E2 /* BSBackwardCompatibleSceneDelegate.m */,
+				C0C96F9D2470FBEB0085EF34 /* BSOnboardingIOS.storyboard */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -1166,6 +1190,10 @@
 				408B42F0245179F60044BFAD /* BSSpeechTimerMainScreenViewController.h */,
 				408B42F1245179F60044BFAD /* BSSpeechTimerMainScreenViewController.m */,
 				C0701EC72467CBB30016A98C /* BSSettingsViewControllerIOS_Private.h */,
+				C0C96FA12470FD100085EF34 /* BSWelcomeViewControllerIOS.h */,
+				C0C96FA22470FD100085EF34 /* BSWelcomeViewControllerIOS.m */,
+				C0C96FA5247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.h */,
+				C0C96FA6247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -2185,6 +2213,7 @@
 				C0A894AD188D3B9A0082CE08 /* mark-red.wav in Resources */,
 				C0A894AE188D3B9A0082CE08 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0A894AF188D3B9A0082CE08 /* BSUserInterfaceDefaults-iPad.plist in Resources */,
+				C0C96F9F2470FBEB0085EF34 /* BSOnboardingIOS.storyboard in Resources */,
 				C0C84DC51942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0A894B0188D3B9A0082CE08 /* Default.png in Resources */,
 				C0A894B2188D3B9A0082CE08 /* alarm.aif in Resources */,
@@ -2220,6 +2249,7 @@
 				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
+				C0C96F9E2470FBEB0085EF34 /* BSOnboardingIOS.storyboard in Resources */,
 				C0289F711D1AD23E00CE52D3 /* LaunchStoryboard.storyboard in Resources */,
 				C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */,
 			);
@@ -2511,6 +2541,7 @@
 				408B42ED245164D50044BFAD /* BSSpeechTimerMainScreenWireframe.m in Sources */,
 				C0A8944B188D3B9A0082CE08 /* BSSpeechTimerDataController.m in Sources */,
 				C0A8944C188D3B9A0082CE08 /* BSSpeechConfigLogic.m in Sources */,
+				C0C96FA42470FD100085EF34 /* BSWelcomeViewControllerIOS.m in Sources */,
 				C0A8944D188D3B9A0082CE08 /* _BSSpeechTimerModel.m in Sources */,
 				C0A8944E188D3B9A0082CE08 /* _BSSpeechLogNoiseWord.m in Sources */,
 				C0C4FCAE2451B35800437412 /* BSSpeechTimerMainScreenSceneDelegate.m in Sources */,
@@ -2569,6 +2600,7 @@
 				C0A8947A188D3B9A0082CE08 /* BSSpeechConfigViewController_Phone.m in Sources */,
 				C0A8947B188D3B9A0082CE08 /* BSSpeechLogNoiseWord.m in Sources */,
 				C07A4E4D245069D200B932E1 /* SpeechReportFactory.m in Sources */,
+				C0C96FB4247105520085EF34 /* BSWelcomePresenter.m in Sources */,
 				C0A8947C188D3B9A0082CE08 /* BSSpeechTimerModel.m in Sources */,
 				C0A8947D188D3B9A0082CE08 /* BSSpeechHistoryListViewController_Phone.m in Sources */,
 				C0A8947E188D3B9A0082CE08 /* BSAdvertisingManager.m in Sources */,
@@ -2582,6 +2614,8 @@
 				C0A89483188D3B9A0082CE08 /* BSTimerPickerViewIOS.m in Sources */,
 				C080230E234848CB00E36A62 /* BSContentFitButton.m in Sources */,
 				C0A89484188D3B9A0082CE08 /* SpeechTimerDataModel.xcdatamodeld in Sources */,
+				C0C96FA8247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m in Sources */,
+				C0C96FB02471024C0085EF34 /* BSNotificationSetupPresenter.m in Sources */,
 				C0A89485188D3B9A0082CE08 /* BSSpeechTimeMarkCellIOS.m in Sources */,
 				C0A89486188D3B9A0082CE08 /* SpeechTimerConstants.m in Sources */,
 				C0701EBF2467BC690016A98C /* BSProductItemViewModel.m in Sources */,
@@ -2612,6 +2646,7 @@
 				C078EFF517AE4B0F006368FE /* BSSpeechConfigLogic.m in Sources */,
 				C03BB239178C525D0032FD6B /* _BSSpeechTimerModel.m in Sources */,
 				C0FE9C651788055300834A15 /* _BSSpeechLogNoiseWord.m in Sources */,
+				C0C96FA32470FD100085EF34 /* BSWelcomeViewControllerIOS.m in Sources */,
 				C0C4FCAD2451B35800437412 /* BSSpeechTimerMainScreenSceneDelegate.m in Sources */,
 				C06C6967178EE60A00F495F4 /* BSSpeechTypeEditViewController_Phone.m in Sources */,
 				408B42E4245158AE0044BFAD /* BSSpeechTimerMainScreenPresenter.m in Sources */,
@@ -2670,6 +2705,7 @@
 				C03A1A3E1786FDE800C9EB13 /* BSSpeechHistoryListViewControllerIOS.m in Sources */,
 				C073706B1CFDF857008C42B2 /* BSCoreDataController.m in Sources */,
 				C07A4E49245069D200B932E1 /* SpeechReportFactory.m in Sources */,
+				C0C96FB3247105520085EF34 /* BSWelcomePresenter.m in Sources */,
 				C0BF5A4E1787069900E66199 /* BSSpeechConfigViewController_Phone.m in Sources */,
 				C0D3EE84178AE69E00F591F6 /* BSSpeechLogNoiseWord.m in Sources */,
 				C03BB236178C525D0032FD6B /* BSSpeechTimerModel.m in Sources */,
@@ -2683,6 +2719,8 @@
 				C09D635E179AD02000823647 /* BSSpeechTimerLogic.m in Sources */,
 				C080230D234848CB00E36A62 /* BSContentFitButton.m in Sources */,
 				C01C1BD1179138A400B17495 /* BSTimerPickerViewIOS.m in Sources */,
+				C0C96FA7247100AC0085EF34 /* BSNotificationSetupViewControllerIOS.m in Sources */,
+				C0C96FAF2471024C0085EF34 /* BSNotificationSetupPresenter.m in Sources */,
 				C0C7B44A1787AEE30077043B /* SpeechTimerDataModel.xcdatamodeld in Sources */,
 				C01C1BC81790E81800B17495 /* BSSpeechTimeMarkCellIOS.m in Sources */,
 				C0701EBC2467BC690016A98C /* BSProductItemViewModel.m in Sources */,

@@ -51,6 +51,9 @@
 
 #import "BSStoreKitProductItemDataStore.h"
 
+#import "BSWelcomeViewControllerIOS.h"
+#import "BSWelcomePresenter.h"
+
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
     BSSpeechTimerMainScreenModePad
@@ -383,15 +386,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             selectionHandler(selectedSpeechType, selectedOrator);
         }];
     };
-    if (@available(iOS 10.0, macOS 10.14, *)) {
-        // TODO: move the notification permission request into an on-boarding dialog.
-        [[UNUserNotificationCenter currentNotificationCenter] requestAuthorizationWithOptions:UNAuthorizationOptionSound | UNAlertStyleBanner completionHandler:^(BOOL granted, NSError * _Nullable error) {
-            DDLogDebug(@"Authorization granted: %d error: %@", granted,error);
-            dispatch_async(dispatch_get_main_queue(), speechTypeSelectionBlock);
-         }];
-    } else {
-        speechTypeSelectionBlock();
-    }
+    speechTypeSelectionBlock();
 }
 
 
@@ -522,6 +517,18 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     }
     return newContentViewController;
 }
+
+
+-(void) presentOnboardingFrom:(UIViewController*) invokingViewController;
+{
+    NSBundle* bundle = [NSBundle bundleForClass:[self class]];
+    UIStoryboard* onboardingStoryboard = [UIStoryboard storyboardWithName:@"BSOnboardingIOS" bundle:bundle];
+    UINavigationController* navCtrl = [onboardingStoryboard instantiateInitialViewController];
+    BSWelcomeViewControllerIOS* welcomeCtrl = navCtrl.viewControllers.firstObject;
+    welcomeCtrl.presenter = [BSWelcomePresenter new];
+    [invokingViewController presentViewController:navCtrl animated:YES completion:nil];
+}
+
 
 // MARK: - UITabBarControllerDelegate
 

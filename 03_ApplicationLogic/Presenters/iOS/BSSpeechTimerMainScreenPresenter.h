@@ -29,6 +29,8 @@ NS_ASSUME_NONNULL_BEGIN
 -(instancetype) initWithWireframe:(id<BSSpeechTimerMainScreenRouter>) wireframe;
 -(void) traitCollectionDidChangeTo:(UITraitCollection*) current from:(UITraitCollection* _Nullable) previous;
 
+-(void) viewControllerDidAppear:(UIViewController*) ctrl;
+
 
 @end
 
@@ -42,6 +44,8 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol BSSpeechTimerMainScreenRouter
 
 -(UIViewController*) newContentViewControllerForTraits:(UITraitCollection*) traits replacingViewController:(UIViewController* _Nullable) oldContent;
+
+-(void) presentOnboardingFrom:(UIViewController*) invokingViewController;
 
 @end
 

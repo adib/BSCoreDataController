@@ -33,6 +33,7 @@
     [self.presenter traitCollectionDidChangeTo:self.traitCollection from:nil];
 }
 
+
 -(void)traitCollectionDidChange:(UITraitCollection *)previousTraitCollection
 {
     [super traitCollectionDidChange:previousTraitCollection];
@@ -56,6 +57,13 @@
     [super viewWillAppear:animated];
 //    [self.view setNeedsLayout];
 }
+
+-(void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    [self.presenter viewControllerDidAppear:self];
+}
+
 #pragma mark BSSpeechTimerMainScreenPresenterOutput
 
 -(void) configureContentViewController:(UIViewController*) contentViewController

@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 25/4/20.
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
+#import <UserNotifications/UserNotifications.h>
 
 #import "BSSpeechTimerPresenter.h"
 #import "SpeechTimerConstants.h"
@@ -86,19 +87,22 @@ BSSpeechTimerPresenter __weak* BSSpeechTimerPresenter_lastActive = nil;
 
 -(void) showSpeechTypeSelectionFrom:(id<BSPresentationController>) sourceController;
 {
-    BSSpeechTimerPresenter __weak* weakSelf = self;
-    [self.router showSelectSpeeechTypeFrom:sourceController selectionHandler:^(id<BSSpeechTypeEntity>  _Nullable selectedSpeechType, id<BSOratorIdentity>  _Nullable selectedOrator) {
-        BSSpeechTimerPresenter* strongSelf = weakSelf;
-        if (!strongSelf) {
-            return;
-        }
-        if (selectedSpeechType) {
-            strongSelf.logic.speechType = selectedSpeechType;
-        }
-        if (selectedOrator) {
-            [strongSelf.logic setOratorName:selectedOrator.oratorName unifiedContactIdentifier:selectedOrator.unifiedContactIdentifier];
-        }
-    }];
+    void (^speechTypeSelectionBlock)(void) = ^{
+        BSSpeechTimerPresenter __weak* weakSelf = self;
+        [self.router showSelectSpeeechTypeFrom:sourceController selectionHandler:^(id<BSSpeechTypeEntity>  _Nullable selectedSpeechType, id<BSOratorIdentity>  _Nullable selectedOrator) {
+            BSSpeechTimerPresenter* strongSelf = weakSelf;
+            if (!strongSelf) {
+                return;
+            }
+            if (selectedSpeechType) {
+                strongSelf.logic.speechType = selectedSpeechType;
+            }
+            if (selectedOrator) {
+                [strongSelf.logic setOratorName:selectedOrator.oratorName unifiedContactIdentifier:selectedOrator.unifiedContactIdentifier];
+            }
+        }];
+    };
+    speechTypeSelectionBlock();
 }
 
 -(void) showSpeechHistoryFrom:(id<BSPresentationController>) sourceController;

@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "BSSpeechTimerMainScreenWireframe.h"
 #import "BSSpeechTimerMainScreenPresenter.h"
+#import "SpeechTimerConstants.h"
 
 @interface BSSpeechTimerMainScreenPresenter ()
 
@@ -42,5 +43,14 @@
 
 
 @synthesize wireframe = _wireframe;
+
+-(void) viewControllerDidAppear:(UIViewController*) ctrl;
+{
+    // TODO: check User Defaults whether to show onboarding or not.
+    NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
+    if (![userDefaults boolForKey:BSSpeechTimerPrefKeyOnboardingCompleted]) {
+        [self.wireframe presentOnboardingFrom:ctrl];
+    }
+}
 
 @end

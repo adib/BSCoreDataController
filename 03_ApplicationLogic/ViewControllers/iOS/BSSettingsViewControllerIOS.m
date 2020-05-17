@@ -258,8 +258,10 @@ enum {
             priceLabel.numberOfLines = 1;
             priceLabel.adjustsFontSizeToFitWidth = YES;
             priceLabel.textAlignment = NSTextAlignmentRight;
-            [priceLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
-            priceLabel.translatesAutoresizingMaskIntoConstraints = NO;
+            priceLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+            priceLabel.text = @"----";
+            //[priceLabel setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
+            //priceLabel.translatesAutoresizingMaskIntoConstraints = NO;
             cell.accessoryView = priceLabel;
         }
         return cell;

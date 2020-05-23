@@ -21,7 +21,7 @@
 
 -(void)configureOutput
 {
-    [self.output setNotificationInfoText:NSLocalizedString(@"Please Enable Notifications", @"Notification Info Label")];
+    [self.output setNotificationInfoText:NSLocalizedString(@"Please enable notifications so that Speech Timer can notify you when it is time to alert the speaker when the application is running in the background.", @"Notification Info Label")];
     [self updateNotificationEnabled:NO];
 }
 

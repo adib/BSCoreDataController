@@ -524,6 +524,11 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
     NSBundle* bundle = [NSBundle bundleForClass:[self class]];
     UIStoryboard* onboardingStoryboard = [UIStoryboard storyboardWithName:@"BSOnboardingIOS" bundle:bundle];
     UINavigationController* navCtrl = [onboardingStoryboard instantiateInitialViewController];
+    if (@available(iOS 11.0, *)) {
+        navCtrl.navigationBar.prefersLargeTitles = YES;
+    } else {
+        // Fallback on earlier versions
+    }
     BSWelcomeViewControllerIOS* welcomeCtrl = navCtrl.viewControllers.firstObject;
     welcomeCtrl.presenter = [BSWelcomePresenter new];
     [invokingViewController presentViewController:navCtrl animated:YES completion:nil];

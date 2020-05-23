@@ -6,6 +6,8 @@
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
 
+#import <QuartzCore/QuartzCore.h>
+
 #import "BSNotificationSetupViewControllerIOS.h"
 #import "BSNotificationSetupPresenter.h"
 
@@ -24,9 +26,18 @@
     if (@available(iOS 10,*)) {
         self.notificationInfoLabel.adjustsFontForContentSizeCategory = YES;
     }
-    
     // Do any additional setup after loading the view.
     [self.presenter configureOutput];
+}
+
+-(void)viewWillAppear:(BOOL)animated
+{
+    [super viewWillAppear:animated];
+    CALayer* notificationButtonLayer = self.notificationButton.layer;
+    notificationButtonLayer.cornerRadius = 4;
+    notificationButtonLayer.borderColor = [self.navigationController.view.window.tintColor CGColor];
+    notificationButtonLayer.borderWidth = 1;
+    notificationButtonLayer.masksToBounds = YES;
 }
 
 /*

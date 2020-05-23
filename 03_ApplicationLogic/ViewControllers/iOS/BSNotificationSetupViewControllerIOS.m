@@ -21,6 +21,9 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    if (@available(iOS 10,*)) {
+        self.notificationInfoLabel.adjustsFontForContentSizeCategory = YES;
+    }
     
     // Do any additional setup after loading the view.
     [self.presenter configureOutput];

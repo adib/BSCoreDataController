@@ -66,8 +66,7 @@
 -(void) commandOnboardingCompleted;
 {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
-    // TODO: set preference when done
-    //[defaults setBool:YES forKey:BSSpeechTimerPrefKeyOnboardingCompleted];
+    [defaults setBool:YES forKey:BSSpeechTimerPrefKeyOnboardingCompleted];
     [self.output dismiss];
 }
 

@@ -24,11 +24,11 @@
             </objects>
             <point key="canvasLocation" x="-13" y="116"/>
         </scene>
-        <!--Risus-->
+        <!--Welcome-->
         <scene sceneID="ID4-Nv-oNE">
             <objects>
-                <viewController id="sq6-pj-kkR" customClass="BSWelcomeViewControllerIOS" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="sfR-hc-Ovq">
+                <viewController id="sq6-pj-kkR" userLabel="Welcome" customClass="BSWelcomeViewControllerIOS" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="sfR-hc-Ovq">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -202,7 +202,7 @@
             </objects>
             <point key="canvasLocation" x="963.75" y="115.14084507042254"/>
         </scene>
-        <!--Notification Setup-->
+        <!--Malesuada Amet-->
         <scene sceneID="zk7-1Y-4OD">
             <objects>
                 <viewController id="eDp-A0-Hhm" customClass="BSNotificationSetupViewControllerIOS" sceneMemberID="viewController">
@@ -239,7 +239,7 @@
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="IjI-ya-1XW"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Notification Setup" id="RgB-nd-gaa">
+                    <navigationItem key="navigationItem" title="Malesuada Amet" id="RgB-nd-gaa">
                         <barButtonItem key="rightBarButtonItem" systemItem="done" id="elC-pq-jfK">
                             <connections>
                                 <action selector="dismiss:" destination="eDp-A0-Hhm" id="nxi-3D-6xx"/>

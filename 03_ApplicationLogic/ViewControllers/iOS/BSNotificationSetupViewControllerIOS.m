@@ -95,4 +95,9 @@
 }
 
 
+- (void)setNavigationTitle:(nonnull NSString *)title
+{
+    self.navigationItem.title = title;
+}
+
 @end

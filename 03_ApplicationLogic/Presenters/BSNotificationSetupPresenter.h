@@ -33,6 +33,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 -(void) setNotificationInfoText:(NSString*) text;
 
+- (void)setNavigationTitle:(nonnull NSString *)title;
+
 -(void) dismiss;
 
 @end

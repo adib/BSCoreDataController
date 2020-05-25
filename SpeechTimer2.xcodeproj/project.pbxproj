@@ -504,6 +504,10 @@
 		C0DA7DB1188D34A200D6FE40 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */ = {isa = PBXBuildFile; fileRef = C026974817C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib */; };
 		C0DA7DB2188D34A200D6FE40 /* BSSpeechConfigWindowControllerOSX.xib in Resources */ = {isa = PBXBuildFile; fileRef = C026974D17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib */; };
 		C0DE0B4817BBB2BE00D8DAA6 /* libicucore.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */; };
+		C0E5C023247B6BA300BFD029 /* CommonAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */; };
+		C0E5C024247B6BA300BFD029 /* CommonAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */; };
+		C0E5C025247B6BA300BFD029 /* CommonAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */; };
+		C0E5C026247B6BA300BFD029 /* CommonAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */; };
 		C0E84517187926000021E821 /* UIImage+ImageEffects.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E84516187926000021E821 /* UIImage+ImageEffects.m */; };
 		C0E8451A18792A350021E821 /* BSOverlayView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0E8451918792A350021E821 /* BSOverlayView.m */; };
 		C0F269D017B8BADC004AE113 /* mark-yellow.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0F269CD17B8BADC004AE113 /* mark-yellow.wav */; };
@@ -937,6 +941,7 @@
 		C0DA7DB7188D34A200D6FE40 /* SpeechTimerBeta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpeechTimerBeta.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0DA7DB8188D34A200D6FE40 /* SpeechTimerBeta-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "SpeechTimerBeta-Info.plist"; path = "/Users/adib/Dropbox/Projects/SpeechTimer2/OSX/SpeechTimerBeta-Info.plist"; sourceTree = "<absolute>"; };
 		C0DE0B4717BBB2BE00D8DAA6 /* libicucore.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libicucore.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/usr/lib/libicucore.dylib; sourceTree = DEVELOPER_DIR; };
+		C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = CommonAssets.xcassets; sourceTree = "<group>"; };
 		C0E84515187926000021E821 /* UIImage+ImageEffects.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImage+ImageEffects.h"; path = "UIImageEffects/UIImage+ImageEffects.h"; sourceTree = "<group>"; };
 		C0E84516187926000021E821 /* UIImage+ImageEffects.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImage+ImageEffects.m"; path = "UIImageEffects/UIImage+ImageEffects.m"; sourceTree = "<group>"; };
 		C0E8451818792A350021E821 /* BSOverlayView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSOverlayView.h; sourceTree = "<group>"; };
@@ -1358,6 +1363,7 @@
 		C07A4E42244FCF5200B932E1 /* 03_ApplicationLogic */ = {
 			isa = PBXGroup;
 			children = (
+				C0E5C020247B6B8900BFD029 /* Resources */,
 				C0A8D7A624552E38000C1D94 /* DataModel */,
 				C0A8D798245526FE000C1D94 /* Utilities */,
 				408B42EE245179C70044BFAD /* ViewControllers */,
@@ -1885,6 +1891,14 @@
 			path = BSCoreDataController;
 			sourceTree = "<group>";
 		};
+		C0E5C020247B6B8900BFD029 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C0E5C022247B6BA300BFD029 /* CommonAssets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		C0E84510187925DC0021E821 /* UIImageEffects */ = {
 			isa = PBXGroup;
 			children = (
@@ -2205,6 +2219,7 @@
 				C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
 				C0A894A1188D3B9A0082CE08 /* UserDefaults.plist in Resources */,
 				C0A894A3188D3B9A0082CE08 /* pop.aif in Resources */,
+				C0E5C026247B6BA300BFD029 /* CommonAssets.xcassets in Resources */,
 				C0A894A8188D3B9A0082CE08 /* Preload.plist in Resources */,
 				C0A894AA188D3B9A0082CE08 /* Assets.xcassets in Resources */,
 				C0A894AB188D3B9A0082CE08 /* BSUserInterfaceDefaults-iOS.plist in Resources */,
@@ -2248,6 +2263,7 @@
 				C0B903E31773349D002694E4 /* Default-568h@2x.png in Resources */,
 				C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
 				C09D6352179ABF8C00823647 /* doorbell.aif in Resources */,
+				C0E5C023247B6BA300BFD029 /* CommonAssets.xcassets in Resources */,
 				C0F269D417B8BADC004AE113 /* mark-green.wav in Resources */,
 				C0C96F9E2470FBEB0085EF34 /* BSOnboardingIOS.storyboard in Resources */,
 				C0289F711D1AD23E00CE52D3 /* LaunchStoryboard.storyboard in Resources */,
@@ -2260,6 +2276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C06BD6CC17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */,
+				C0E5C024247B6BA300BFD029 /* CommonAssets.xcassets in Resources */,
 				C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
 				C09D6350179ABF8C00823647 /* pop.aif in Resources */,
 				C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */,
@@ -2318,6 +2335,7 @@
 				C0DA7DA9188D34A200D6FE40 /* BSUserInterfaceDefaults.plist in Resources */,
 				C0C84DC41942B82700AF4C00 /* feedback-template.txt in Resources */,
 				C0DA7DAA188D34A200D6FE40 /* BSSpeechTimerSettingsWindowControllerOSX.xib in Resources */,
+				C0E5C025247B6BA300BFD029 /* CommonAssets.xcassets in Resources */,
 				C0DA7DAB188D34A200D6FE40 /* mark-red.wav in Resources */,
 				C0DA7DB0188D34A200D6FE40 /* MainMenu.xib in Resources */,
 				C0DA7DB1188D34A200D6FE40 /* BSSpeechHistoryListWindowControllerOSX.xib in Resources */,
@@ -3256,7 +3274,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 68;
+				CURRENT_PROJECT_VERSION = 69;
 				ENABLE_BITCODE = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -3300,7 +3318,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 68;
+				CURRENT_PROJECT_VERSION = 69;
 				ENABLE_BITCODE = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3470,7 +3488,6 @@
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
-				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
@@ -3530,7 +3547,6 @@
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerMac.entitlements;
 				CODE_SIGN_IDENTITY = "Mac Developer";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
-				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";

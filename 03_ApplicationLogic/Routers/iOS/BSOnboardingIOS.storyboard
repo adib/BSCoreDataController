@@ -24,7 +24,7 @@
             </objects>
             <point key="canvasLocation" x="-13" y="116"/>
         </scene>
-        <!--Welcome-->
+        <!--Risus-->
         <scene sceneID="ID4-Nv-oNE">
             <objects>
                 <viewController id="sq6-pj-kkR" customClass="BSWelcomeViewControllerIOS" sceneMemberID="viewController">
@@ -179,13 +179,24 @@
                         </constraints>
                         <viewLayoutGuide key="safeArea" id="aTH-si-3hN"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Welcome" id="7eX-0B-gDh">
-                        <barButtonItem key="rightBarButtonItem" title="Next" id="cO4-YU-zhd">
+                    <navigationItem key="navigationItem" title="Risus" id="7eX-0B-gDh">
+                        <barButtonItem key="rightBarButtonItem" title="Tristique" id="cO4-YU-zhd">
                             <connections>
                                 <segue destination="eDp-A0-Hhm" kind="show" id="VqM-na-KHh"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="continueBarButtonItem" destination="cO4-YU-zhd" id="Oze-Mc-3Xi"/>
+                        <outlet property="flagSpeakerDetailLabel" destination="ffe-Q9-7ek" id="QFY-FT-cMx"/>
+                        <outlet property="flagSpeakerTitleLabel" destination="Phw-uM-kQN" id="Ng9-8X-LRk"/>
+                        <outlet property="introDetailLabel" destination="OAL-GU-N5D" id="Bpi-0A-FZx"/>
+                        <outlet property="introTitleLabel" destination="T7y-5K-tb6" id="rNW-MT-ksk"/>
+                        <outlet property="timeSignalDetailLabel" destination="Plp-hL-B3Y" id="dZT-oz-D21"/>
+                        <outlet property="timeSignalTitleLabel" destination="CVD-bd-y9y" id="C0i-OS-erj"/>
+                        <outlet property="timerReportDetailLabel" destination="eOq-7P-yfq" id="eJo-Rw-3yo"/>
+                        <outlet property="timerReportTitleLabel" destination="Nfd-ln-LpN" id="Otw-js-haU"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="bhv-c6-Lyq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

@@ -13,6 +13,17 @@
 
 @interface BSWelcomeViewControllerIOS ()<BSWelcomePresenterOutput>
 
+@property (weak, nonatomic) IBOutlet UILabel *introTitleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *introDetailLabel;
+@property (weak, nonatomic) IBOutlet UILabel *timeSignalTitleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *timeSignalDetailLabel;
+@property (weak, nonatomic) IBOutlet UILabel *flagSpeakerTitleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *flagSpeakerDetailLabel;
+@property (weak, nonatomic) IBOutlet UILabel *timerReportTitleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *timerReportDetailLabel;
+
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *continueBarButtonItem;
+
 @end
 
 @implementation BSWelcomeViewControllerIOS
@@ -20,6 +31,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
+    [self.presenter setupOutput];
 }
 
 #pragma mark - Navigation
@@ -47,4 +59,45 @@
     }
 }
 
+
+- (void)setContinueButtonTitle:(nonnull NSString *)title
+{
+    self.continueBarButtonItem.title = title;
+}
+
+
+- (void)setNavigationTitle:(nonnull NSString *)title
+{
+    self.navigationItem.title = title;
+}
+
+- (void)setOpeningSentence:(nonnull NSString *)openingSentence paragraph:(nonnull NSString *)paragraph
+{
+    self.introTitleLabel.text = openingSentence;
+    self.introDetailLabel.text = paragraph;
+}
+
+
+- (void)setSpeakerFlagTitle:(nonnull NSString *)title description:(nonnull NSString *)description
+{
+    self.flagSpeakerTitleLabel.text = title;
+    self.flagSpeakerDetailLabel.text = description;
+}
+
+
+- (void)setTimeSignalTitle:(nonnull NSString *)title description:(nonnull NSString *)description
+{
+    self.timeSignalTitleLabel.text = title;
+    self.timeSignalDetailLabel.text = description;
+}
+
+
+- (void)setTimerReportTitle:(nonnull NSString *)title description:(nonnull NSString *)description
+{
+    self.timerReportTitleLabel.text = title;
+    self.timerReportDetailLabel.text = description;
+}
+
 @end
+
+

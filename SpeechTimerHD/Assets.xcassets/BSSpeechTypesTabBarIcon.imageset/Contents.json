@@ -1,13 +1,24 @@
 {
   "images" : [
     {
-      "idiom" : "iphone",
-      "filename" : "BSSpeechTypesTabBarIcon.pdf"
+      "filename" : "BSSpeechTypesTabBarIcon.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "BSSpeechTypesTabBarIcon@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "BSSpeechTypesTabBarIcon@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
-    "version" : 1,
-    "author" : "xcode"
+    "author" : "xcode",
+    "version" : 1
   },
   "properties" : {
     "template-rendering-intent" : "template"

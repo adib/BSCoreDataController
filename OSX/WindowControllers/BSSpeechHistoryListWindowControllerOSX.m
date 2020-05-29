@@ -16,6 +16,8 @@
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechTimerWindowControllerOSX_Private.h"
 
+#import "SpeechReportFactory.h"
+
 @interface BSSpeechHistoryListWindowControllerOSX () <NSSharingServiceDelegate,NSWindowDelegate,NSUserInterfaceValidations>
 
 @property (strong) IBOutlet NSArrayController *speechHistoryListArrayController;
@@ -64,7 +66,7 @@
 -(void) dataAvailable:(NSNotification*) notification
 {
     BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechHistoryLogic = ctrl.speechHistoryLogic;
+    //self.speechHistoryLogic = ctrl.speechHistoryLogic;
     [self reload:self];
 }
 
@@ -144,6 +146,7 @@
             [sender setEnabled:YES];
         }
     };
+    
 
     NSSavePanel* savePanel = [NSSavePanel savePanel];
     savePanel.allowedFileTypes = @[@"csv"];
@@ -154,7 +157,11 @@
         if (result == NSFileHandlingPanelOKButton) {
             [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconExport content:@"" term:@"export-csv"];
             NSURL* saveURL = savePanel.URL;
-            [self.speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+            
+            NSDictionary* reportFactories = @{
+                @"csv": [BSSpeechReportFactoryCSV new],
+            };
+            [self.speechHistoryLogic generateReportWithFactories:reportFactories completionHandler:^(NSDictionary<id,BSSpeechHistoryReport *> *reports, NSError *errorOrNil) {
                 if (errorOrNil) {
                     DDLogWarn(@"Error generating report: %@",errorOrNil);
                     NSAlert* alert = [NSAlert alertWithError:errorOrNil];
@@ -163,7 +170,7 @@
                     }];
                 } else {
                     [[NSOperationQueue defaultInstance] addOperationWithBlock:^{
-                        NSData* csv = [report reportCSV];
+                        NSData* csv = [reports[@"csv"].reportText dataUsingEncoding:NSUTF8StringEncoding];
                         [csv writeToURL:saveURL atomically:YES];
                         cleanup();
                     }];

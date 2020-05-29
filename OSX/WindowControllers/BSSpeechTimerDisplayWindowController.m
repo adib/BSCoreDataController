@@ -342,6 +342,8 @@
         //[view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeBaseline relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeBaseline multiplier:1 constant:0]];
 
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+        
+        [currentTimeView setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
 
         [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];

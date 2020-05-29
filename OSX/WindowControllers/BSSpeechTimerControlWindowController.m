@@ -19,6 +19,8 @@
 #import "BSLookupTextField.h"
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"
+#import "BSSpeechLogEntry.h"
+#import "BSSpeechTypeEntity.h"
 
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
@@ -183,7 +185,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         addressBook = [CNContactStore new];
     }
 
-    void (^performLookup)() = ^{
+    void (^performLookup)(void) = ^{
         DDLogDebug(@"Searching for: %@",searchString);
         if (addressBook) {
             self.oratorNameLookupInProgress = YES;
@@ -346,7 +348,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         return;
     }
 
-    self.timerBlinkTimeLabel.stringValue = [self.speechTimerLogic.speechLog timeMarkBlinkLabel];
+    self.timerBlinkTimeLabel.stringValue = BSNotNilString([self.speechTimerLogic.speechType timeMarkBlinkLabel]);
     self.timerProgressIndicator.indeterminate = NO;
 }
 
@@ -359,7 +361,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     }
     [self button:self.startButton setSpeechTimerControlState:timerLogic.greenButtonState];
     [self button:self.stopButton setSpeechTimerControlState:timerLogic.redButtonState];
-    BSSpeechLog* speechLog = self.speechTimerLogic.speechLog;
+    id<BSSpeechLogEntry> speechLog = self.speechTimerLogic.speechLog;
     if (speechLog) {
         self.oratorNameTextField.stringValue = BSNotNilString(speechLog.oratorName);
     }
@@ -497,7 +499,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationLessThanOrEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeWidth multiplier:1 constant:0]];
 
         
-        [view addConstraint:[NSLayoutConstraint constraintWithItem:currentTimeView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1.62f constant:0]];
+        [view addConstraint:[NSLayoutConstraint constraintWithItem:currentTimeView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:timerIndicatorGreenLabel attribute:NSLayoutAttributeHeight multiplier:1.62f constant:0]];
 
         // progress bar
         [view addConstraint:[NSLayoutConstraint constraintWithItem:timerBlinkTimeLabel attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressIndicator attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
@@ -509,6 +511,10 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
         [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|-defaultVerticalMarginMetric-[timerIndicatorGreenLabel]-0-[currentTimeView]-0-[timerProgressIndicator]-[oratorNameLabel]-[oratorNameTextField]-[speechTypeLabel]-0-[speechTypePopUpButton]-[startButton]-defaultVerticalMarginMetric-|" options:0 metrics:layoutMetrics views:viewBindings]];
         
+        [currentTimeView setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
+        [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
+        [timerProgressIndicator setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
+        [timerBlinkTimeLabel setContentHuggingPriority:NSLayoutPriorityDefaultHigh forOrientation:NSLayoutConstraintOrientationVertical];
         // ---
         
         NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];

@@ -15,7 +15,6 @@
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
 
-
 #import "BSSpeechTypeSelectionViewControllerIOS.h"
 #import "BSSpeechTypeSelectionViewControllerIOS_Protected.h"
 
@@ -109,7 +108,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) updateSpeechTypePickerSelectionAnimated:(BOOL) animated
 {
-    BSSpeechType* selectedSpeechType = self.selectedSpeechType;
+    id<BSSpeechTypeEntity> selectedSpeechType = self.selectedSpeechType;
     if (selectedSpeechType) {
         NSUInteger index = [self.speechTypeList indexOfObject:selectedSpeechType];
         if (index != NSNotFound) {
@@ -128,8 +127,8 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) documentAvailable:(NSNotification*) notification
 {
-    BSSpeechTimerDataController* ctrl = notification.object;
-    self.speechTimerLogic = ctrl.speechTimerLogic;
+   // BSSpeechTimerDataController* ctrl = notification.object;
+//    self.speechTimerLogic = ctrl.speechTimerLogic;
 }
 
 
@@ -185,9 +184,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 
 -(void) configureLayoutConstraints {
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
-    self.edgesForExtendedLayout = UIRectEdgeNone;
-    
+        
     UIView* view = self.view;
     UITableView* oratorNameSelectionTableView = self.oratorNameSelectionTableView;
     UIPickerView* speechTypePicker = self.speechTypePicker;
@@ -212,6 +209,7 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
     
     // vertical
     [view addConstraints:[NSLayoutConstraint constraintsWithVisualFormat:@"V:|[oratorNameTextField(>=oratorNameTextFieldMinHeightMetric)]-separatorVerticalGapMetric@separatorVerticalGapPriority-[oratorNameSelectionTableView]-defaultVerticalGapMetric@defaultVerticalGapPriority-[speechTypePicker]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    self.edgesForExtendedLayout = UIRectEdgeNone;
 }
 
 - (void)viewDidLoad
@@ -234,6 +232,9 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 -(void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    self.selectedSpeechType = self.speechTimerLogic.speechType;
+    self.selectedOratorName = self.speechTimerLogic.speechLog.oratorName;
+
     NSString* selectedOratorName = [self.selectedOratorName copy];
     self.oratorNameTextField.text = selectedOratorName;
     _originalOratorText = selectedOratorName;
@@ -269,8 +270,6 @@ static const CNContactFormatterStyle kContactDisplayStyle = CNContactFormatterSt
 +(instancetype) new
 {
     BSSpeechTypeSelectionViewControllerIOS* ctrl = [[self alloc] initWithNibName:@"BSSpeechTypeSelectionViewControllerIOS" bundle:nil];
-    ctrl.restorationClass = self;
-    ctrl.restorationIdentifier = NSStringFromClass(self);
     return ctrl;
 }
 

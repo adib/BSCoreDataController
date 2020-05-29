@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>products</key>
+	<array>
+		<dict>
+			<key>productIdentifier</key>
+			<string>com.basilsalad.speechtimer.inapp.speech.types.ios.promo</string>
+			<key>displayUntilDate</key>
+			<date>2020-06-29T16:00:00Z</date>
+		</dict>
+	</array>
+</dict>
+</plist>

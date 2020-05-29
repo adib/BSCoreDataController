@@ -88,5 +88,11 @@
 	<real>0.25</real>
 	<key>oratorNameTextFieldMinHeightMetric</key>
 	<integer>36</integer>
+	<key>timerProgressStopLabelMinWidthMetric</key>
+	<integer>28</integer>
+	<key>timerProgressStopLabelMinWidthPriority</key>
+	<integer>650</integer>
+	<key>controlButtonInset</key>
+	<integer>4</integer>
 </dict>
 </plist>

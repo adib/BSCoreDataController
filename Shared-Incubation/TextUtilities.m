@@ -50,18 +50,6 @@
 			];
 }
 
--(NSString*) stringByEscapingForHTML
-{
-	return [[[self stringByReplacingOccurrencesOfString:@"&" withString:@"&#38;"]
-			 stringByReplacingOccurrencesOfString:@"<" withString:@"&#60;"]
-			stringByReplacingOccurrencesOfString:@">" withString:@"&#62;"];
-}
-
--(NSString*) stringByEscapingForCSV
-{
-    return [self stringByReplacingOccurrencesOfString:@"\"" withString:@"\"\""];
-}
-
 
 @end
 

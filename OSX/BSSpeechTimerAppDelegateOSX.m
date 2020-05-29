@@ -7,6 +7,10 @@
 //
 #import <QuartzCore/QuartzCore.h>
 
+#import <AppCenter/AppCenter.h>
+#import <AppCenterAnalytics/AppCenterAnalytics.h>
+#import <AppCenterCrashes/AppCenterCrashes.h>
+
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
@@ -20,12 +24,16 @@
 #import "BSSpeechHistoryReport.h"
 #import "BSSpeechLog.h"
 
+#import "SpeechReportFactory.h"
+
 #import "BSSpeechTimerAppDelegateOSX.h"
 #import "BSSpeechTimerDisplayWindowController.h"
 #import "BSSpeechTimerControlWindowController.h"
 #import "BSSpeechHistoryListWindowControllerOSX.h"
 #import "BSSpeechConfigWindowControllerOSX.h"
 #import "BSSpeechTimerSettingsWindowControllerOSX.h"
+
+#import "BSAppCenterAnalyticsAdapter.h"
 
 @interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations>
 
@@ -49,6 +57,13 @@
 @property (nonatomic,strong,readonly) BSSpeechTimerControlWindowController* speechTimerControlWindowController;
 @property (nonatomic,strong,readonly) BSSpeechHistoryListWindowControllerOSX* speechHistoryListWindowController;
 @property (nonatomic,strong,readonly) BSSpeechConfigWindowControllerOSX* speechConfigWindowController;
+
+@property (nonatomic, strong, readonly) BSSpeechTimerLogic* speechTimerLogic;
+@property (nonatomic, strong, readonly) BSSpeechHistoryLogic* speechHistoryLogic;
+@property (nonatomic, strong, readonly) BSSpeechConfigLogic* speechConfigLogic;
+
+@property (nonatomic, readonly) BSAppCenterAnalyticsAdapter* appCenterAnalyticsAdapter;
+
 
 @property (nonatomic,copy) NSDictionary* launchInfo;
 
@@ -137,7 +152,7 @@ enum {
 
 -(void) updateButtonTexts:(NSNotification*) notification
 {
-    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     if (notification && notification.object != timerLogic) {
         return;
     }
@@ -170,7 +185,10 @@ enum {
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
     [self applicationDidFinishLaunching];
-
+    [MSAppCenter start:@"1810b372-9ac3-410d-a40f-d7e95d06b2cd" withServices:@[
+      [MSAnalytics class],
+      [MSCrashes class]
+    ]];
 
     NSDictionary* userInfo = aNotification.userInfo;
     self.launchInfo = userInfo;
@@ -195,8 +213,8 @@ enum {
         DDLogDebug(@"Open success: %@",@(success));
         if(success) {
             dataControllerOpenCompletionBlock  = nil;
-            [ctrl.speechConfigLogic setupSpeechTypes];
-            [ctrl.speechTimerLogic wakeUp];
+            [self.speechConfigLogic setupSpeechTypes];
+            [self.speechTimerLogic wakeUp];
             [[NSNotificationCenter defaultCenter] postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             
             if ([userInfo[NSApplicationLaunchIsDefaultLaunchKey] boolValue]) {
@@ -245,14 +263,14 @@ enum {
         return NSTerminateNow;
     }
     
-    void (^saveAndQuit)() = ^{
-        [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+    void (^saveAndQuit)(void) = ^{
+        [self->_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
             [app replyToApplicationShouldTerminate:success];
         }];
     };
     
     // don't depend whether UI preservation was done or not, ask anyway if the timing is in progress since the user may lose data if not.
-    if ([_speechTimerDataController.speechTimerLogic timerStarted]) {
+    if ([self.speechTimerLogic timerStarted]) {
 
         NSWindow* keyWindow = [app keyWindow];
         NSString* otherButtonMessage = nil;
@@ -298,6 +316,18 @@ enum {
     }
     [self.speechTimerControlWindowController.window makeKeyAndOrderFront:self];
     return NO;
+}
+
+
+- (void)applicationWillResignActive:(NSNotification *)notification;
+{
+    [self.speechTimerLogic willResignActive];
+}
+
+
+- (void)applicationDidBecomeActive:(NSNotification *)notification;
+{
+    [self.speechTimerLogic didBecomeActive];
 }
 
 #pragma mark State Restoration
@@ -380,7 +410,7 @@ enum {
 {
     if (!_speechTimerDisplayWindowController) {
     	BSSpeechTimerDisplayWindowController* ctrl = [BSSpeechTimerDisplayWindowController new];
-        ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+        ctrl.speechTimerLogic = self.speechTimerLogic;
         [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerDisplayWindowIdentifier];
         _speechTimerDisplayWindowController  = ctrl;
     }
@@ -394,7 +424,7 @@ enum {
     if (!_speechTimerControlWindowController) {
     	BSSpeechTimerControlWindowController* ctrl = [BSSpeechTimerControlWindowController new];
         if (_speechTimerDataController) {
-            ctrl.speechTimerLogic = _speechTimerDataController.speechTimerLogic;
+            ctrl.speechTimerLogic = self.speechTimerLogic;
             [ctrl reloadData];
         }
         [self setupWindowController:ctrl restorationIdentifier:BSSpeechTimerControlWindowIdentifier];
@@ -409,7 +439,7 @@ enum {
 {
     if (!_speechHistoryListWindowController) {
     	BSSpeechHistoryListWindowControllerOSX* ctrl = [BSSpeechHistoryListWindowControllerOSX new];
-        ctrl.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
+        ctrl.speechHistoryLogic = self.speechHistoryLogic;
         [self setupWindowController:ctrl restorationIdentifier:BSSpeechHistoryListWindowIdentifier];
         _speechHistoryListWindowController = ctrl;
     }
@@ -444,18 +474,72 @@ enum {
 }
 
 
+@synthesize speechTimerLogic = _speechTimerLogic;
+
+
+-(BSSpeechTimerLogic *)speechTimerLogic
+{
+    if (!_speechTimerLogic) {
+        if (_speechTimerDataController) {
+            _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechTimerLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
+    }
+    return _speechTimerLogic;
+}
+
+
+@synthesize speechHistoryLogic = _speechHistoryLogic;
+
+-(BSSpeechHistoryLogic *)speechHistoryLogic
+{
+    if (!_speechHistoryLogic) {
+        if (_speechTimerDataController) {
+            _speechHistoryLogic = [[BSSpeechHistoryLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechHistoryLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
+    }
+    return _speechHistoryLogic;
+}
+
+
+@synthesize speechConfigLogic = _speechConfigLogic;
+
+
+-(BSSpeechConfigLogic *)speechConfigLogic
+{
+    if (!_speechConfigLogic) {
+        if (_speechTimerDataController) {
+            _speechConfigLogic = [[BSSpeechConfigLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
+            _speechConfigLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
+        }
+    }
+    return _speechConfigLogic;
+}
+
+
+@synthesize appCenterAnalyticsAdapter = _appCenterAnalyticsAdapter;
+
+-(BSAppCenterAnalyticsAdapter *)appCenterAnalyticsAdapter {
+    if (!_appCenterAnalyticsAdapter) {
+        _appCenterAnalyticsAdapter = [BSAppCenterAnalyticsAdapter new];
+    }
+    return _appCenterAnalyticsAdapter;
+}
+
+
 #pragma mark NSUserInterfaceValidations
 
 - (BOOL)validateUserInterfaceItem:(id < NSValidatedUserInterfaceItem >)anItem
 {
     SEL action = [anItem action];
     if (action == @selector(greenButtonPressed:) || action == @selector(redButtonPressed:)) {
-        BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+        BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
         return timerLogic.speechType != nil;
     } else if(action == @selector(flagButtonPressed:)) {
         return _speechTimerDisplayWindowController.window.isVisible;
     } else if(action == @selector(mailSpeechHistory:)) {
-        NSManagedObjectContext* objectContext = _speechTimerDataController.speechHistoryLogic.managedObjectContext;
+        NSManagedObjectContext* objectContext = self.speechHistoryLogic.managedObjectContext;
         if (!objectContext) {
             return NO;
         }
@@ -470,19 +554,19 @@ enum {
 
 -(IBAction) greenButtonPressed:(id)sender
 {
-    [_speechTimerDataController.speechTimerLogic greenButtonPressed:sender];
+    [self.speechTimerLogic greenButtonPressed:sender];
 }
 
 
 -(IBAction) redButtonPressed:(id) sender
 {
-    [_speechTimerDataController.speechTimerLogic redButtonPressed:sender];
+    [self.speechTimerLogic redButtonPressed:sender];
 }
 
 -(IBAction) flagButtonPressed:(id) sender
 {
     DDLogDebug(@"Flag button: %@",sender);
-    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
+    BSSpeechTimerLogic* timerLogic = self.speechTimerLogic;
     if (!timerLogic) {
         return;
     }
@@ -502,7 +586,7 @@ enum {
 
 -(IBAction)mailSpeechHistory:(id)sender
 {
-    BSSpeechHistoryLogic* speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
+    BSSpeechHistoryLogic* speechHistoryLogic = self.speechHistoryLogic;
     if (!speechHistoryLogic) {
         DDLogDebug(@"Empty speech history logic.");
         return;
@@ -513,12 +597,17 @@ enum {
         [sender setEnabled:NO];
         toggledEnabled = YES;
     }
-    void(^cleanup)() = ^{
+    void(^cleanup)(void) = ^{
         if (toggledEnabled) {
             [sender setEnabled:YES];
         }
     };
-    [speechHistoryLogic generateReportWithCompletionHandler:^(BSSpeechHistoryReport *report, NSError *errorOrNil) {
+    NSDictionary* reportFactories = @{
+        @"csv": [BSSpeechReportFactoryCSV new],
+        @"html": [BSSpeechReportFactoryHTML new]
+    };
+
+    [speechHistoryLogic generateReportWithFactories:reportFactories completionHandler:^(NSDictionary<id,BSSpeechHistoryReport *> *reports, NSError *errorOrNil) {
         if (errorOrNil) {
             DDLogWarn(@"Error generating report: %@",errorOrNil);
             NSAlert* alert = [NSAlert alertWithError:errorOrNil];
@@ -550,14 +639,14 @@ enum {
                 
                 NSString* tempFile = [tempDir stringByAppendingPathComponent:@"report.csv"];
                 NSURL* tempFileURL = [NSURL fileURLWithPath:tempFile];
-                NSData* csv = [report reportCSV];
+                NSData* csv = [reports[@"csv"].reportText dataUsingEncoding:NSUTF8StringEncoding];
                 [csv writeToURL:tempFileURL atomically:NO];
                 
-                NSDictionary* options = [[report class] defaultOptionsForHTML];
-                NSString* htmlText = [report reportHTML];
+                NSDictionary* options = [BSSpeechReportFactoryHTML defaultOptionsForHTML];
+                NSString* htmlText = reports[@"html"].reportText;
                 NSData* textData = [NSData dataWithBytes:[htmlText UTF8String] length:[htmlText lengthOfBytesUsingEncoding:NSUTF8StringEncoding]];
                 NSAttributedString* textAttributedString = [[NSAttributedString alloc] initWithHTML:textData options:options documentAttributes:nil];
-                NSArray* recipients = [report.mailRecipients copy];
+                NSArray* recipients = [reports[@"html"].mailRecipients copy];
                 
                 dispatch_async(dispatch_get_main_queue(), ^{
                     NSSharingService* mailShare = [NSSharingService sharingServiceNamed:NSSharingServiceNameComposeEmail];

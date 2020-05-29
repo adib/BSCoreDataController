@@ -7,9 +7,8 @@
 //
 
 #import <UIKit/UIKit.h>
-#import <AddressBook/AddressBook.h>
 
-@class BSSpeechType;
+@protocol BSSpeechTypeEntity;
 @class BSSpeechTimerLogic;
 // ---
 
@@ -20,7 +19,7 @@
 // -- properties
 @property (nonatomic,weak) BSSpeechTimerLogic* speechTimerLogic;
 
-@property (nonatomic,strong) BSSpeechType* selectedSpeechType;
+@property (nonatomic,strong) id<BSSpeechTypeEntity> selectedSpeechType;
 @property (nonatomic) NSString* selectedOratorUnifiedContactIdentifier;
 @property (nonatomic,strong) NSString* selectedOratorName;
 

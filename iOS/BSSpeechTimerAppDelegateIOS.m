@@ -6,7 +6,10 @@
 //
 //
 
-#import "Flurry.h"
+#import <AppCenter/AppCenter.h>
+#import <AppCenterAnalytics/AppCenterAnalytics.h>
+#import <AppCenterCrashes/AppCenterCrashes.h>
+
 #import "BSPangaturKeluwihan.h"
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"
@@ -15,86 +18,44 @@
 #import "BSAdvertisingManager.h"
 #import "BSSpeechTimerDataController.h"
 
-#import "BSSpeechTimerViewController_Phone.h"
-#import "BSSpeechTimerViewController_Pad.h"
-
-#import "BSSpeechHistoryListViewController_Phone.h"
-#import "BSSpeechHistoryListViewController_Pad.h"
-
-#import "BSSpeechConfigViewController_Phone.h"
-#import "BSSpeechConfigViewController_Pad.h"
-
-#import "BSSettingsViewController_Phone.h"
-#import "BSSettingsViewController_Pad.h"
-
-#import "BSSpeechHistoryLogic.h"
-#import "BSSpeechTimerLogic.h"
-#import "BSSpeechConfigLogic.h"
-#import "BSSpeechTimerMemento.h"
 #import "BSSpeechTimerAppDelegateLogic.h"
 #import "BSSpeechTimerViewController_Ext.h"
 #import "BSSpeechTimerMotionHandler.h"
 
-NSString* const BSSpeechTimerFlurryAnalyticsID = @"35f99c46e2fe183637eef45e85176148";
+#import "BSSpeechTimerMainScreenSceneDelegate.h"
+#import "BSTimerDisplaySceneDelegate.h"
+
+NSString* const BSSpeechTimerAppDelegateRestorationBundleVersionKey = @"com.basilsalad.speechtimer.restore.bundle-version";
+
+NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey = @"com.basilsalad.speechtimer.restore.main-scene.activity-type";
+
+NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey = @"com.basilsalad.speechtimer.restore.main-scene.activity-info";
 
 
-NSString* const BSSpeechTimerViewControllerRestorationIdentifier = @"BSSpeechTimerViewControllerRestorationIdentifier";
-NSString* const BSSpeechHistoryListViewControllerRestorationIdentifier = @"BSSpeechHistoryListViewControllerRestorationIdentifier";
-NSString* const BSSpeechConfigViewControllerRestorationIdentifier = @"BSSpeechConfigViewControllerRestorationIdentifier";
-NSString* const BSSettingsViewControllerRestorationIdentifier = @"BSSettingsViewControllerRestorationIdentifier";
+@interface BSSpeechTimerAppDelegateIOS ()
 
-NSString* const BSSpeechHistoryNavigationControllerRestorationIdentifier = @"BSSpeechHistoryNavigationControllerRestorationIdentifier";
-NSString* const BSSpeechConfigNavigationControllerRestorationIdentifier = @"BSSpeechConfigNavigationControllerRestorationIdentifier";
-NSString* const BSSettingsNavigationControllerRestorationIdentifier = @"BSSettingsNavigationControllerRestorationIdentifier";
 
-NSString* const BSMainTabBarController = @"BSMainTabBarController";
-
-@interface BSSpeechTimerAppDelegateIOS () <BSSpeechTimerViewControllerDelegate>
 @property (nonatomic,strong) UIManagedDocument* document;
 // hosts windows that are not in the primary screen.
 @property (nonatomic,strong) NSMutableArray* externalWindows;
 
-@property (nonatomic,strong,readonly) BSSpeechTimerViewControllerIOS* speechTimerViewController;
-@property (nonatomic,strong,readonly) BSSpeechHistoryListViewControllerIOS* speechHistoryListViewController;
-@property (nonatomic,strong,readonly) BSSpeechConfigViewControllerIOS* speechConfigViewController;
-@property (nonatomic,strong,readonly) BSSettingsViewControllerIOS* settingsViewController;
-
-@property (nonatomic,strong,readonly) UITabBarController* mainTabBarController;
-@property (nonatomic,strong,readonly) UINavigationController* speechHistoryNavigationController;
-@property (nonatomic,strong,readonly) UINavigationController* speechConfigNavigationController;
-@property (nonatomic,strong,readonly) UINavigationController* settingsNavigationController;
 
 @property (nonatomic) BOOL applicationWantsToCrash;
 
+@property (nonatomic, strong, nullable) NSUserActivity* stateRestorationActivity;
+
+
+@property (nonatomic, strong, readonly) BSSpeechTimerDataController* speechTimerDataController;
+
+// The scene delegate is only used for iOS 12 and earlier.
+@property (nonatomic, strong, readonly) BSSpeechTimerMainScreenSceneDelegate* mainScreenSceneDelegate;
+
+@property (nonatomic, strong, readonly) NSMapTable<UIScreen*, id<BSBackwardCompatibleSceneDelegate>>* externalDisplaySceneDelegates;
 @end
 
 @implementation BSSpeechTimerAppDelegateIOS {
-    BSSpeechTimerDataController* _speechTimerDataController;
 }
 
-
--(void) setupUserInterface
-{    
-    const UIUserInterfaceIdiom userInterfaceIdiom =[UIDevice currentDevice].userInterfaceIdiom;
-    UIViewController* rootViewController = nil;
-    if (userInterfaceIdiom == UIUserInterfaceIdiomPad) {
-        BSSpeechTimerViewControllerIOS* ctrl = self.speechTimerViewController;
-        rootViewController = ctrl;
-    } else {
-        rootViewController = self.mainTabBarController;
-    }
-    self.window.rootViewController = rootViewController;
-    [self setupScreenConnectionNotificationHandlers];
-    
-    [[UIScreen screens] enumerateObjectsUsingBlock:^(UIScreen* screen, NSUInteger idx, BOOL *stop) {
-        if (idx > 0) {
-            // skip the main screen at index 0
-            [self setupExternalWindowForScreen:screen];
-        }
-    }];
-
-    [self.window makeKeyAndVisible];
-}
 
 - (void)setupScreenConnectionNotificationHandlers
 {
@@ -104,71 +65,49 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                    name:UIScreenDidConnectNotification object:nil];
     [center addObserver:self selector:@selector(handleScreenDisconnectNotification:)
                    name:UIScreenDidDisconnectNotification object:nil];
-}
 
-
--(BOOL) setupExternalWindowForScreen:(UIScreen*) newScreen
-{
-    NSMutableArray* externalWindows = self.externalWindows;
-    for (UIWindow* existingWindow in externalWindows) {
-        if (existingWindow.screen == newScreen) {
-            existingWindow.hidden = NO;
-            return NO;
-        }
-    }
-    BSSpeechTimerLogic* timerLogic = _speechTimerDataController.speechTimerLogic;
-    newScreen.overscanCompensation = UIScreenOverscanCompensationInsetBounds;
-    UIWindow* secondWindow = [self newWindowForScreen:newScreen];
-    BSSpeechTimerViewController_Ext* ctrl = [BSSpeechTimerViewController_Ext new];
-    // TODO: test this
-    ctrl.delegate = self;
-    ctrl.speechTimerLogic = timerLogic;
-    secondWindow.rootViewController = ctrl;
+    UIScreen* mainScreen = [UIScreen mainScreen];
     
-    [externalWindows addObject:secondWindow];
-    secondWindow.hidden = NO;
-    return YES;
+    [[UIScreen screens] enumerateObjectsUsingBlock:^(UIScreen* screen, NSUInteger idx, BOOL *stop) {
+        if (screen == mainScreen) {
+            return;
+        }
+        NSNotification* connectNotification = [NSNotification notificationWithName:UIScreenDidConnectNotification object:screen];
+        [self handleScreenConnectNotification:connectNotification];
+    }];
+
 }
+
 
 #pragma mark Factories
-
--(UIWindow*) newWindowForScreen:(UIScreen*) screen
-{
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
-    UIWindow* window = [[UIWindow alloc] initWithFrame:[screen bounds]];
-    window.screen = screen;
-    window.backgroundColor = params[@"defaultBackgroundColor"];
-    window.opaque = YES;
-
-    // Override point for customization after application launch.
-    window.tintColor = params[@"tintColor"];
-    return window;
-}
 
 
 #pragma mark Notification Handlers
 
 - (void)handleScreenConnectNotification:(NSNotification*)aNotification
 {
-    UIScreen*    newScreen = [aNotification object];
-    [self setupExternalWindowForScreen:newScreen];
+    UIScreen* newScreen = [aNotification object];
+    if (![newScreen isKindOfClass:[UIScreen class]]) {
+        return;
+    }
+    id<BSBackwardCompatibleSceneDelegate> sceneDelegate = [self.externalDisplaySceneDelegates objectForKey:newScreen];
+    if (!sceneDelegate) {
+        sceneDelegate = [BSTimerDisplaySceneDelegate new];
+        [sceneDelegate setupWindowForScreen:newScreen stateRestorationActivity:nil];
+        [self.externalDisplaySceneDelegates setObject:sceneDelegate forKey:newScreen];
+    }
 }
 
 
 - (void)handleScreenDisconnectNotification:(NSNotification*)aNotification
 {
     UIScreen* disconnectedScreen = [aNotification object];
-    NSMutableArray* externalWindows = self.externalWindows;
-    NSMutableArray* removingWindows = [NSMutableArray arrayWithCapacity:externalWindows.count];
-    for (UIWindow* window in externalWindows) {
-        if (window.screen == disconnectedScreen) {
-            window.hidden = YES;
-            [removingWindows addObject:window];
-        }
+    if (![disconnectedScreen isKindOfClass:[UIScreen class]]) {
+        return;
     }
-    
-    [externalWindows removeObjectsInArray:removingWindows];
+    id<BSBackwardCompatibleSceneDelegate> sceneDelegate = [self.externalDisplaySceneDelegates objectForKey:disconnectedScreen];
+    [sceneDelegate cleanupWindow];
+    [self.externalDisplaySceneDelegates removeObjectForKey:disconnectedScreen];
 }
 
 
@@ -207,152 +146,42 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     return _externalWindows;
 }
 
-@synthesize speechTimerViewController = _speechTimerViewController;
 
--(BSSpeechTimerViewControllerIOS *)speechTimerViewController
-{
-    if (!_speechTimerViewController) {
-        switch ([UIDevice currentDevice].userInterfaceIdiom) {
-            case UIUserInterfaceIdiomPad:
-                _speechTimerViewController = [BSSpeechTimerViewController_Pad new];
-                break;
-            default:
-                _speechTimerViewController = [BSSpeechTimerViewController_Phone new];
-                _speechTimerViewController.tabBarItem.title = NSLocalizedString(@"Timer", @"Tab Bar Item");
-                _speechTimerViewController.tabBarItem.image = [UIImage imageNamed:@"BSTimerTabBarIcon"];
-                _speechTimerViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSTimerSelectedTabBarIcon"];
-                break;
-        }
-        
-        _speechTimerViewController.restorationIdentifier = BSSpeechTimerViewControllerRestorationIdentifier;
-        _speechTimerViewController.delegate = self;
+
+@synthesize speechTimerDataController = _speechTimerDataController;
+
+-(BSSpeechTimerDataController *)speechTimerDataController {
+    if (!_speechTimerDataController) {
+        _speechTimerDataController = [BSSpeechTimerDataController new];
     }
-    return _speechTimerViewController;
-}
-
-@synthesize speechHistoryListViewController = _speechHistoryListViewController;
-
--(BSSpeechHistoryListViewControllerIOS *)speechHistoryListViewController
-{
-    if (!_speechHistoryListViewController) {
-        switch ([UIDevice currentDevice].userInterfaceIdiom) {
-            case UIUserInterfaceIdiomPad:
-                _speechHistoryListViewController = [BSSpeechHistoryListViewController_Pad new];
-                break;
-            default:
-                _speechHistoryListViewController = [BSSpeechHistoryListViewController_Phone new];
-                _speechHistoryListViewController.tabBarItem = [[UITabBarItem alloc] initWithTabBarSystemItem:UITabBarSystemItemHistory tag:0];
-                break;
-        }
-        _speechHistoryListViewController.title = NSLocalizedString(@"Speech History",@"Tab Bar Item");
-        _speechHistoryListViewController.restorationIdentifier = BSSpeechHistoryListViewControllerRestorationIdentifier;
-        _speechHistoryListViewController.speechHistoryLogic = _speechTimerDataController.speechHistoryLogic;
-    }
-    return _speechHistoryListViewController;
+    return _speechTimerDataController;
 }
 
 
-@synthesize speechConfigViewController = _speechConfigViewController;
+@synthesize mainScreenSceneDelegate = _mainScreenSceneDelegate;
 
--(BSSpeechConfigViewControllerIOS *)speechConfigViewController
+
+-(BSSpeechTimerMainScreenSceneDelegate *)mainScreenSceneDelegate
 {
-    if (!_speechConfigViewController) {
-        switch ([UIDevice currentDevice].userInterfaceIdiom) {
-            case UIUserInterfaceIdiomPad:
-                _speechConfigViewController = [BSSpeechConfigViewController_Pad new];
-                break;
-            default:
-                _speechConfigViewController = [BSSpeechConfigViewController_Phone new];
-                _speechConfigViewController.tabBarItem.image = [UIImage imageNamed:@"BSSpeechTypesTabBarIcon"];
-                _speechConfigViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSSpeechTypesSelectedTabBarIcon"];
-                break;
-        }
-        _speechConfigViewController.title = NSLocalizedString(@"Speech Types",@"Tab Bar Item");
-        _speechConfigViewController.restorationIdentifier = BSSpeechConfigViewControllerRestorationIdentifier;
-        _speechConfigViewController.speechConfigLogic = _speechTimerDataController.speechConfigLogic;
+    if (!_mainScreenSceneDelegate) {
+        _mainScreenSceneDelegate = [BSSpeechTimerMainScreenSceneDelegate new];
     }
-    return _speechConfigViewController;
+    return _mainScreenSceneDelegate;
+}
+
+@synthesize externalDisplaySceneDelegates = _externalDisplaySceneDelegates;
+
+
+-(NSMapTable<UIScreen*, id<BSBackwardCompatibleSceneDelegate>>*) externalDisplaySceneDelegates
+{
+    if (!_externalDisplaySceneDelegates) {
+        _externalDisplaySceneDelegates = [NSMapTable strongToStrongObjectsMapTable];
+    }
+    return _externalDisplaySceneDelegates;
 }
 
 
-@synthesize settingsViewController = _settingsViewController;
-
--(BSSettingsViewControllerIOS *)settingsViewController
-{
-    if (!_settingsViewController) {
-        switch ([UIDevice currentDevice].userInterfaceIdiom) {
-            case UIUserInterfaceIdiomPad:
-                _settingsViewController = [BSSettingsViewController_Pad new];
-                break;
-            default:
-                _settingsViewController = [BSSettingsViewController_Phone new];
-                _settingsViewController.tabBarItem.image = [UIImage imageNamed:@"BSSettingsTabBarIcon"];
-                _settingsViewController.tabBarItem.selectedImage = [UIImage imageNamed:@"BSSettingsSelectedTabBarIcon"];
-                break;
-        }
-        _settingsViewController.title = NSLocalizedString(@"Settings",@"Tab Bar Item");
-        _settingsViewController.restorationIdentifier = BSSettingsViewControllerRestorationIdentifier;
-    }
-    return _settingsViewController;
-}
-
-
-@synthesize mainTabBarController = _mainTabBarController;
-
--(UITabBarController *)mainTabBarController
-{
-    if (!_mainTabBarController) {
-        UITabBarController* tabBarController = [UITabBarController new];
-        tabBarController.restorationIdentifier = BSMainTabBarController;
-        tabBarController.viewControllers = @[
-                                             self.speechTimerViewController,
-                                             self.speechHistoryNavigationController,
-                                             self.speechConfigNavigationController,
-                                             self.settingsNavigationController
-                                             ];
-        _mainTabBarController = tabBarController;
-    }
-    return _mainTabBarController;
-}
-
-@synthesize speechHistoryNavigationController = _speechHistoryNavigationController;
-
--(UINavigationController *)speechHistoryNavigationController
-{
-    if (!_speechHistoryNavigationController) {
-        _speechHistoryNavigationController = [[UINavigationController alloc] initWithRootViewController:self.speechHistoryListViewController];
-        _speechHistoryNavigationController.tabBarItem.title = self.speechHistoryListViewController.title;
-        _speechHistoryNavigationController.restorationIdentifier = BSSpeechHistoryNavigationControllerRestorationIdentifier;
-    }
-    return _speechHistoryNavigationController;
-}
-
-@synthesize speechConfigNavigationController = _speechConfigNavigationController;
-
--(UINavigationController *)speechConfigNavigationController
-{
-    if (!_speechConfigNavigationController) {
-        _speechConfigNavigationController = [[UINavigationController alloc] initWithRootViewController:self.speechConfigViewController];
-        _speechConfigNavigationController.tabBarItem.title = self.speechConfigViewController.title;
-        _speechConfigNavigationController.restorationIdentifier = BSSpeechConfigNavigationControllerRestorationIdentifier;
-    }
-    return _speechConfigNavigationController;
-}
-
-@synthesize settingsNavigationController = _settingsNavigationController;
-
--(UINavigationController *)settingsNavigationController
-{
-    if (!_settingsNavigationController) {
-        _settingsNavigationController = [[UINavigationController alloc] initWithRootViewController:self.settingsViewController];
-        _settingsNavigationController.tabBarItem.title = self.settingsViewController.title;
-        _settingsNavigationController.restorationIdentifier = BSSettingsNavigationControllerRestorationIdentifier;
-    }
-    return _settingsNavigationController;
-}
-
-
-#pragma mark UIApplicationDelegate
+// MARK: - UIApplicationDelegate
 
 - (BOOL)application:(UIApplication *)application willFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
@@ -369,14 +198,16 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     [self applicationDidFinishLaunching];
     // we're using CrashLytics here
-    [Flurry setCrashReportingEnabled:NO];
-    [Flurry startSession:BSSpeechTimerFlurryAnalyticsID];
+    
+    [MSAppCenter start:@"68bf1f1c-ad92-4249-911c-e1c1e992b9fc" withServices:@[
+        [MSAnalytics class],
+        [MSCrashes class]
+    ]];
+    
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
     
-    if (!_speechTimerDataController) {
-        _speechTimerDataController = [BSSpeechTimerDataController new];
-    }
-    BSSpeechTimerDataController* ctrl = _speechTimerDataController;
+    BSSpeechTimerDataController* ctrl = self.speechTimerDataController;
+    [BSSpeechTimerMainScreenSceneDelegate setDataController:ctrl];
     
     
     // There have been instances that the iCloud container is not ready yet and returns nil on configurePersistentCoordinator without reporting an error.
@@ -390,13 +221,9 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(handleShouldSave:) name:BSSpeechTimerShouldSaveNotification object:nil];
             
-            BSSpeechConfigLogic* speechConfigLogic = ctrl.speechConfigLogic;
-            [speechConfigLogic setupSpeechTypes];
-            [speechConfigLogic cleanupSpeechTypes];
-            
-            if (!poseForLaunchImage) {
-                [ctrl.speechTimerLogic wakeUp];
-            }
+//            if (!poseForLaunchImage) {
+//                [ctrl.speechTimerLogic wakeUp];
+//            }
             
             [nc postNotificationName:BSSpeechTimerDataAvailableNotification object:ctrl];
             [BSSpeechTimerMotionHandler defaultInstance];
@@ -406,8 +233,7 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                 DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
-                [Flurry logEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
-                
+                [MSAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
                 dataControllerOpenCompletionBlock = nil;
                 UIApplication* app = [UIApplication sharedApplication];
                 [app ignoreSnapshotOnNextApplicationLaunch];
@@ -419,27 +245,20 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
                     NSLog(@"Crashing due to data file open failure.");
                     exit(3);
                 }]];
-                [self.window.rootViewController presentViewController:alertCtrl animated:YES completion:nil];
             }
         }
     };
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
     
-    
-    self.window = [self newWindowForScreen:[UIScreen mainScreen]];
-    [self setupUserInterface];
-    if (poseForLaunchImage) {
-        UIViewController* mainCtrl = self.window.rootViewController;
-        if ([mainCtrl isKindOfClass:[UITabBarController class]]) {
-            UITabBarController* tabCtrl = (id) mainCtrl;
-            for(UITabBarItem* barItem in tabCtrl.tabBar.items) {
-                barItem.title = @"";
-            }
-        }
+    if (@available(iOS 13.0, *)) {
+        // iOS 13 would use UISceneSession – leave this empty
+        DDLogDebug(@"Less than iOS 13 – would not setup main window.");
+    } else {
+        [self.mainScreenSceneDelegate setupWindowForScreen:[UIScreen mainScreen] stateRestorationActivity:self.stateRestorationActivity];
+        [self setupScreenConnectionNotificationHandlers];
     }
     
-
 
     if (!poseForLaunchImage) {
         dispatch_async(dispatch_get_main_queue(), ^{
@@ -465,7 +284,8 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     NSDictionary* userInfo = notification.userInfo;
     if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-        [Flurry logEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+        [MSAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+
     }
 }
 
@@ -474,12 +294,15 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
     // Use this method to pause ongoing tasks, disable timers, and throttle down OpenGL ES frame rates. Games should use this method to pause the game.
+    DDLogDebug(@"Will resign active");
 }
 
 - (void)applicationDidEnterBackground:(UIApplication *)application
 {
     // Use this method to release shared resources, save user data, invalidate timers, and store enough application state information to restore your application to its current state in case it is terminated later. 
     // If your application supports background execution, this method is called instead of applicationWillTerminate: when the user quits.
+    DDLogDebug(@"Did Enter Background");
+
 }
 
 - (void)applicationWillEnterForeground:(UIApplication *)application
@@ -490,14 +313,26 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
     // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+     DDLogDebug(@"Did Become Active");
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
 {
     // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
+    [_speechTimerDataController autosaveWithCompletionHandler:^(BOOL success) {
+        DDLogDebug(@"Autosave success: %@",@(success));
+    }];
 }
 
 - (BOOL)application:(UIApplication *)application shouldSaveApplicationState:(NSCoder *)coder
+{
+    if (self.applicationWantsToCrash) {
+        return NO;
+    }
+    return YES;
+}
+
+- (BOOL)application:(UIApplication *)application shouldSaveSecureApplicationState:(NSCoder *)coder;
 {
     if (self.applicationWantsToCrash) {
         return NO;
@@ -509,21 +344,32 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
 {
     if ([[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue]) {
         return NO;
-    } else if([[coder decodeObjectForKey:@"userInterfaceIdiom"] intValue] != (int)[[UIDevice currentDevice] userInterfaceIdiom]) {
-        // The iOS simulator allows switching UI idioms, so prevent UI restore if the idiom changes otherwise the UI controller classes aren't restored properly.
-        return NO;
     }
     
     // check if the bundle IDs differ. if it is, don't restore state.
     NSBundle* mainBundle = [NSBundle mainBundle];
     NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
-    NSString* savedBundleVersion = [coder decodeObjectForKey:BSAppBuildNumberRestorationKey];
+    NSString* savedBundleVersion = [coder decodeObjectForKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
     BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
-    if (shouldRestore) {
-        //_mainTabBarController = [coder decodeObjectForKey:@"mainTabBarController"];
+    if (!shouldRestore) {
+        return NO;
     }
     
     return shouldRestore;
+}
+
+- (BOOL)application:(UIApplication *)application shouldRestoreSecureApplicationState:(NSCoder *)coder;
+{
+    // check if the bundle IDs differ. if it is, don't restore state.
+    NSBundle* mainBundle = [NSBundle mainBundle];
+    NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
+    NSString* savedBundleVersion = [coder decodeObjectOfClass:[NSString class] forKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
+    BOOL shouldRestore = [bundleVersion isEqual:savedBundleVersion];
+    if (!shouldRestore) {
+        return NO;
+    }
+
+    return NO;
 }
 
 - (void)application:(UIApplication *)application willEncodeRestorableStateWithCoder:(NSCoder *)coder
@@ -531,42 +377,63 @@ NSString* const BSMainTabBarController = @"BSMainTabBarController";
     NSBundle* mainBundle = [NSBundle mainBundle];
     NSString* bundleVersion = [mainBundle objectForInfoDictionaryKey:(__bridge id)kCFBundleVersionKey];
     if (bundleVersion) {
-        [coder encodeObject:bundleVersion forKey:BSAppBuildNumberRestorationKey];
+        [coder encodeObject:bundleVersion forKey:BSSpeechTimerAppDelegateRestorationBundleVersionKey];
     }
-    // don't save/restore speechTimerDataController since the app folder may be different on next launch.
     
-    [coder encodeObject:@([[UIDevice currentDevice] userInterfaceIdiom]) forKey:@"userInterfaceIdiom"];
+    NSUserActivity* restorationActivity = [self.mainScreenSceneDelegate stateRestorationActivity];
+    if (restorationActivity) {
+        id<NSUserActivityDelegate> restorationActivityDelegate = [restorationActivity delegate];
+        if (restorationActivityDelegate) {
+            [restorationActivityDelegate userActivityWillSave:restorationActivity];
+        }
+        [coder encodeObject:restorationActivity.activityType forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
+        
+        NSDictionary* activityInfo = [restorationActivity userInfo];
+        if (activityInfo) {
+            [coder encodeObject:activityInfo forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        }
+        self.stateRestorationActivity = restorationActivity;
+    }
 }
 
 - (void)application:(UIApplication *)application didDecodeRestorableStateWithCoder:(NSCoder *)coder
 {
-    
+    NSString* restorationActivityType = [coder decodeObjectOfClass:[NSString class] forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityTypeKey];
+    if (restorationActivityType) {
+        /// see `[NSUserActivity userInfo]` for list of allowed classes.
+        NSSet* allowedClasses = [NSSet setWithObjects:[NSArray class], [NSData class],[NSDate class], [NSDictionary class], [NSNull class], [NSNumber class], [NSSet class], [NSString class], [NSURL class], nil];
+        NSDictionary* restorationActivityInfo = [coder decodeObjectOfClasses:allowedClasses forKey:BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey];
+        NSUserActivity* restorationActivity = [[NSUserActivity alloc] initWithActivityType:restorationActivityType];
+        if (restorationActivityInfo) {
+            [restorationActivity addUserInfoEntriesFromDictionary:restorationActivityInfo];
+        }
+        self.stateRestorationActivity = restorationActivity;
+    }
 }
 
 
-- (UIViewController *)application:(UIApplication *)application viewControllerWithRestorationIdentifierPath:(NSArray *)identifierComponents coder:(NSCoder *)coder
+    // MARK: UISceneSession Lifecycle
+
+- (UISceneConfiguration *)application:(UIApplication *)application configurationForConnectingSceneSession:(UISceneSession *)connectingSceneSession options:(UISceneConnectionOptions *)options API_AVAILABLE(ios(13.0));
 {
-    DDLogDebug(@"restorationIdentifierPath: %@",identifierComponents);
-    
-    NSString* restorationIdentifier = [identifierComponents lastObject];
-    if ([BSSpeechTimerViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.speechTimerViewController;
-    } else if([BSSpeechHistoryListViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.speechHistoryListViewController;
-    } else if([BSSpeechConfigViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.speechConfigViewController;
-    } else if([BSSettingsViewControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.settingsViewController;
-    } else if([BSMainTabBarController isEqualToString:restorationIdentifier]) {
-        return self.mainTabBarController;
-    } else if([BSSpeechHistoryNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.speechHistoryNavigationController;
-    } else if([BSSpeechConfigNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.speechConfigNavigationController;
-    } else if([BSSettingsNavigationControllerRestorationIdentifier isEqualToString:restorationIdentifier]) {
-        return self.settingsNavigationController;
+    // dataController may not be initialized on second run because the app delegate doesn't get called to set it up
+    // This may not get called in the second run – iOS seems to just keep the scene configuration object.
+
+    UISceneSessionRole sessionRole = connectingSceneSession.role;
+    if([UIWindowSceneSessionRoleApplication isEqual:sessionRole]) {
+        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:BSSpeechTimerMainScreenSceneConfiguration sessionRole:connectingSceneSession.role];
+        config.delegateClass = [BSSpeechTimerMainScreenSceneDelegate class];
+        return config;
+    } else if([UIWindowSceneSessionRoleExternalDisplay isEqual:sessionRole]) {
+        UISceneConfiguration* config = [[UISceneConfiguration alloc] initWithName:BSTimerDisplaySceneConfiguration sessionRole:connectingSceneSession.role];
+        config.delegateClass = [BSTimerDisplaySceneDelegate class];
+        return config;
     }
-    
     return nil;
+}
+
+- (void)application:(UIApplication *)application didDiscardSceneSessions:(NSSet<UISceneSession *> *)sceneSessions API_AVAILABLE(ios(13.0));
+{
+    DDLogDebug(@"Discarded scene sessions: %@",sceneSessions);
 }
 @end

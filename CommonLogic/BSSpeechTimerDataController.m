@@ -16,28 +16,10 @@
 #import "BSSpeechHistoryLogic.h"
 #import "BSUserInterfaceDefaults.h"
 
-#if !TARGET_OS_IPHONE
-#import "BSSpeechTimerDisplayWindowController.h"
-#import "BSSpeechTimerControlWindowController.h"
-#import "BSSpeechHistoryListWindowControllerOSX.h"
-#import "BSSpeechConfigWindowControllerOSX.h"
-#else
-#import "BSSpeechTimerViewController_Pad.h"
-#import "BSSpeechTimerViewController_Phone.h"
-#import "BSSpeechConfigViewController_Pad.h"
-#import "BSSpeechConfigViewController_Phone.h"
-#import "BSSpeechHistoryListViewController_Pad.h"
-#import "BSSpeechHistoryListViewController_Phone.h"
-
-#endif
-
 
 @interface BSSpeechTimerDataController ()
 
 
-@property (nonatomic,strong,readwrite) BSSpeechTimerLogic* speechTimerLogic;
-@property (nonatomic,strong,readwrite) BSSpeechHistoryLogic* speechHistoryLogic;
-@property (nonatomic,strong,readwrite) BSSpeechConfigLogic* speechConfigLogic;
 
 
 @end
@@ -77,85 +59,9 @@
 
 #pragma mark Property Access
 
-@synthesize speechTimerLogic = _speechTimerLogic;
-
--(BSSpeechTimerLogic *)speechTimerLogic
-{
-    if (!_speechTimerLogic) {
-        _speechTimerLogic = [BSSpeechTimerLogic new];
-        _speechTimerLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechTimerLogic;
-}
-
-@synthesize speechHistoryLogic = _speechHistoryLogic;
-
--(BSSpeechHistoryLogic *)speechHistoryLogic
-{
-    if (!_speechHistoryLogic) {
-        _speechHistoryLogic = [BSSpeechHistoryLogic new];
-        _speechHistoryLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechHistoryLogic;
-}
-
-@synthesize speechConfigLogic = _speechConfigLogic;
-
--(BSSpeechConfigLogic *)speechConfigLogic
-{
-    if (!_speechConfigLogic) {
-        _speechConfigLogic = [BSSpeechConfigLogic new];
-        _speechConfigLogic.managedObjectContext = self.managedObjectContext;
-    }
-    return _speechConfigLogic;
-}
-
 
 #pragma mark NSCoding
 
-
--(void)encodeWithCoder:(NSCoder *)coder
-{
-    [super encodeWithCoder:coder];
-    
-    if (_speechTimerLogic) {
-        [coder encodeObject:_speechTimerLogic forKey:@"speechTimerLogic"];
-    }
-    if (_speechConfigLogic) {
-        [coder encodeObject:_speechConfigLogic forKey:@"speechConfigLogic"];
-    }
-    if (_speechHistoryLogic) {
-        [coder encodeObject:_speechHistoryLogic forKey:@"speechHistoryLogic"];
-    }
-}
-
-
-- (id)initWithCoder:(NSCoder *)coder
-{
-    self = [super initWithCoder:coder];
-    if (!self) {
-        return nil;
-    }
-    
-    NSManagedObjectContext* objectContext = self.managedObjectContext;
-    BSSpeechTimerLogic* timerLogic = [coder decodeObjectForKey:@"speechTimerLogic"];
-    if (timerLogic) {
-        timerLogic.managedObjectContext = objectContext;
-        _speechTimerLogic = timerLogic;
-    }
-    BSSpeechHistoryLogic* historyLogic = [coder decodeObjectForKey:@"speechHistoryLogic"];
-    if (historyLogic) {
-        historyLogic.managedObjectContext = objectContext;
-        _speechHistoryLogic = historyLogic;
-    }
-    BSSpeechConfigLogic* configLogic = [coder decodeObjectForKey:@"speechConfigLogic"];
-    if (configLogic) {
-        configLogic.managedObjectContext = objectContext;
-        _speechConfigLogic = configLogic;
-    }
-    
-    return self;
-}
 
 
 

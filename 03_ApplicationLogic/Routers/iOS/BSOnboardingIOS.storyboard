@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="16097" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Kuc-PW-PYC">
+    <device id="retina4_0" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="mcy-Ia-eTT">
+            <objects>
+                <navigationController modalPresentationStyle="formSheet" id="Kuc-PW-PYC" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="jPF-W4-o3Q">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="sq6-pj-kkR" kind="relationship" relationship="rootViewController" id="EQp-vs-ZC9"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rkF-MR-sM5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-13" y="116"/>
+        </scene>
+        <!--Welcome-->
+        <scene sceneID="ID4-Nv-oNE">
+            <objects>
+                <viewController id="sq6-pj-kkR" userLabel="Welcome" customClass="BSWelcomeViewControllerIOS" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="sfR-hc-Ovq">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="bDi-ZI-eca">
+                                <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1VA-nm-nZ5" userLabel="Content View">
+                                        <rect key="frame" x="0.0" y="101" width="320" height="568"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="mC0-60-vei">
+                                                <rect key="frame" x="20" y="9" width="320" height="716"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Justo Fringilla Ullamcorper Pellentesque Risus" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T7y-5K-tb6">
+                                                        <rect key="frame" x="0.0" y="0.0" width="320" height="42.5"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Etiam porta sem malesuada magna mollis euismod. Maecenas sed diam eget risus varius blandit sit amet non magna." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OAL-GU-N5D">
+                                                        <rect key="frame" x="0.0" y="50.5" width="320" height="64.5"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="0nv-ZO-dfN">
+                                                        <rect key="frame" x="0.0" y="123" width="320" height="173"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="600" verticalHuggingPriority="600" horizontalCompressionResistancePriority="800" verticalCompressionResistancePriority="800" image="welcome.time-signal" translatesAutoresizingMaskIntoConstraints="NO" id="3dj-UP-SfQ">
+                                                                <rect key="frame" x="0.0" y="42.5" width="88" height="88"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" secondItem="3dj-UP-SfQ" secondAttribute="height" multiplier="1:1" id="rou-s2-VEq"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="LmC-Km-1g2">
+                                                                <rect key="frame" x="96" y="0.0" width="224" height="173"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dapibus Fermentum Egestas" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CVD-bd-y9y">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="224" height="42.5"/>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Plp-hL-B3Y">
+                                                                        <rect key="frame" x="0.0" y="42.5" width="224" height="130.5"/>
+                                                                        <string key="text">Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</string>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" id="kXA-yd-0xW">
+                                                        <rect key="frame" x="0.0" y="304" width="320" height="173"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="600" verticalHuggingPriority="600" horizontalCompressionResistancePriority="800" verticalCompressionResistancePriority="800" image="welcome.flag-speaker" translatesAutoresizingMaskIntoConstraints="NO" id="WHh-76-IlS">
+                                                                <rect key="frame" x="0.0" y="42.5" width="88" height="88"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" secondItem="WHh-76-IlS" secondAttribute="height" multiplier="1:1" id="w7t-hg-AN3"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="SPX-OF-bAD">
+                                                                <rect key="frame" x="96" y="0.0" width="224" height="173"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dapibus Fermentum Egestas" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Phw-uM-kQN">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="224" height="42.5"/>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ffe-Q9-7ek">
+                                                                        <rect key="frame" x="0.0" y="42.5" width="224" height="130.5"/>
+                                                                        <string key="text">Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</string>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <viewLayoutGuide key="safeArea" id="tHc-rk-BmO"/>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" id="Zg4-VL-z5j">
+                                                        <rect key="frame" x="0.0" y="485" width="320" height="173"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="600" verticalHuggingPriority="600" horizontalCompressionResistancePriority="800" verticalCompressionResistancePriority="800" image="welcome.timer-report" translatesAutoresizingMaskIntoConstraints="NO" id="8ax-Hc-jZp">
+                                                                <rect key="frame" x="0.0" y="42" width="89" height="89"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" secondItem="8ax-Hc-jZp" secondAttribute="height" multiplier="1:1" id="6Y9-a0-kW9"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="2Z2-fr-h6r">
+                                                                <rect key="frame" x="97" y="0.0" width="223" height="173"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dapibus Fermentum Egestas" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nfd-ln-LpN">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="223" height="42.5"/>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eOq-7P-yfq">
+                                                                        <rect key="frame" x="0.0" y="42.5" width="223" height="130.5"/>
+                                                                        <string key="text">Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</string>
+                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <viewLayoutGuide key="safeArea" id="BJL-Wy-jOB"/>
+                                                    </stackView>
+                                                    <view contentMode="scaleToFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="BdR-CI-2fw" userLabel="Bottom Filler">
+                                                        <rect key="frame" x="0.0" y="666" width="320" height="50"/>
+                                                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                                    </view>
+                                                </subviews>
+                                                <viewLayoutGuide key="safeArea" id="fWJ-lq-FmZ"/>
+                                            </stackView>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                                        <constraints>
+                                            <constraint firstItem="mC0-60-vei" firstAttribute="top" secondItem="1VA-nm-nZ5" secondAttribute="top" id="N90-lW-d4R"/>
+                                            <constraint firstAttribute="bottom" secondItem="mC0-60-vei" secondAttribute="bottom" id="QdZ-hq-Qdj"/>
+                                            <constraint firstAttribute="trailing" secondItem="mC0-60-vei" secondAttribute="trailing" constant="20" symbolic="YES" id="Rqa-au-rz3"/>
+                                            <constraint firstItem="mC0-60-vei" firstAttribute="leading" secondItem="1VA-nm-nZ5" secondAttribute="leading" constant="20" symbolic="YES" id="wpa-q5-fAP"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="trailing" secondItem="1VA-nm-nZ5" secondAttribute="trailing" id="7Zi-mt-2nM"/>
+                                    <constraint firstItem="1VA-nm-nZ5" firstAttribute="leading" secondItem="bDi-ZI-eca" secondAttribute="leading" id="imW-0O-pCb"/>
+                                    <constraint firstItem="1VA-nm-nZ5" firstAttribute="width" secondItem="bDi-ZI-eca" secondAttribute="width" id="q3L-MB-bxA"/>
+                                    <constraint firstAttribute="bottom" secondItem="1VA-nm-nZ5" secondAttribute="bottom" id="rha-Ja-eyX"/>
+                                    <constraint firstItem="1VA-nm-nZ5" firstAttribute="top" secondItem="bDi-ZI-eca" secondAttribute="top" id="t53-Yo-L1I"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <constraints>
+                            <constraint firstItem="bDi-ZI-eca" firstAttribute="top" secondItem="sfR-hc-Ovq" secondAttribute="top" id="EqU-Jr-Ynj"/>
+                            <constraint firstItem="bDi-ZI-eca" firstAttribute="bottom" secondItem="sfR-hc-Ovq" secondAttribute="bottom" id="Q0h-WI-gGt"/>
+                            <constraint firstItem="bDi-ZI-eca" firstAttribute="trailing" secondItem="sfR-hc-Ovq" secondAttribute="trailing" id="cdP-sr-Wk8"/>
+                            <constraint firstItem="bDi-ZI-eca" firstAttribute="leading" secondItem="sfR-hc-Ovq" secondAttribute="leading" id="zae-j9-7Rd"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="aTH-si-3hN"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Risus" id="7eX-0B-gDh">
+                        <barButtonItem key="rightBarButtonItem" title="Tristique" id="cO4-YU-zhd">
+                            <connections>
+                                <segue destination="eDp-A0-Hhm" kind="show" id="VqM-na-KHh"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="continueBarButtonItem" destination="cO4-YU-zhd" id="Oze-Mc-3Xi"/>
+                        <outlet property="flagSpeakerDetailLabel" destination="ffe-Q9-7ek" id="QFY-FT-cMx"/>
+                        <outlet property="flagSpeakerTitleLabel" destination="Phw-uM-kQN" id="Ng9-8X-LRk"/>
+                        <outlet property="introDetailLabel" destination="OAL-GU-N5D" id="Bpi-0A-FZx"/>
+                        <outlet property="introTitleLabel" destination="T7y-5K-tb6" id="rNW-MT-ksk"/>
+                        <outlet property="timeSignalDetailLabel" destination="Plp-hL-B3Y" id="dZT-oz-D21"/>
+                        <outlet property="timeSignalTitleLabel" destination="CVD-bd-y9y" id="C0i-OS-erj"/>
+                        <outlet property="timerReportDetailLabel" destination="eOq-7P-yfq" id="eJo-Rw-3yo"/>
+                        <outlet property="timerReportTitleLabel" destination="Nfd-ln-LpN" id="Otw-js-haU"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bhv-c6-Lyq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="963.75" y="115.14084507042254"/>
+        </scene>
+        <!--Malesuada Amet-->
+        <scene sceneID="zk7-1Y-4OD">
+            <objects>
+                <viewController id="eDp-A0-Hhm" customClass="BSNotificationSetupViewControllerIOS" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Snx-9a-Qzh">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MKO-Vw-PQW">
+                                <rect key="frame" x="20" y="397.5" width="280" height="33"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                <state key="normal" title="&lt;&lt;Notification Button Enabler&gt;&gt;"/>
+                                <connections>
+                                    <action selector="tapNotificationButton:" destination="eDp-A0-Hhm" eventType="touchUpInside" id="uLz-To-Iwq"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oJM-Uj-6Lf">
+                                <rect key="frame" x="17" y="61" width="286" height="328.5"/>
+                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <constraints>
+                            <constraint firstItem="MKO-Vw-PQW" firstAttribute="top" relation="greaterThanOrEqual" secondItem="oJM-Uj-6Lf" secondAttribute="bottom" constant="8" symbolic="YES" id="51t-mP-eOx"/>
+                            <constraint firstItem="MKO-Vw-PQW" firstAttribute="leading" secondItem="IjI-ya-1XW" secondAttribute="leading" constant="20" id="EeE-R8-lcl"/>
+                            <constraint firstItem="IjI-ya-1XW" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="MKO-Vw-PQW" secondAttribute="bottom" id="MVQ-9v-cZw"/>
+                            <constraint firstItem="oJM-Uj-6Lf" firstAttribute="leading" secondItem="IjI-ya-1XW" secondAttribute="leading" constant="17" id="d0o-gh-48L"/>
+                            <constraint firstItem="IjI-ya-1XW" firstAttribute="trailing" secondItem="MKO-Vw-PQW" secondAttribute="trailing" constant="20" id="dGn-7J-SnO"/>
+                            <constraint firstItem="MKO-Vw-PQW" firstAttribute="centerY" secondItem="IjI-ya-1XW" secondAttribute="centerY" priority="700" id="gHT-69-27V"/>
+                            <constraint firstItem="oJM-Uj-6Lf" firstAttribute="top" secondItem="IjI-ya-1XW" secondAttribute="top" constant="17" id="qJ9-R0-t3S"/>
+                            <constraint firstItem="IjI-ya-1XW" firstAttribute="trailing" secondItem="oJM-Uj-6Lf" secondAttribute="trailing" constant="17" id="qhK-Gi-JYk"/>
+                        </constraints>
+                        <viewLayoutGuide key="safeArea" id="IjI-ya-1XW"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Malesuada Amet" id="RgB-nd-gaa">
+                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="elC-pq-jfK">
+                            <connections>
+                                <action selector="dismiss:" destination="eDp-A0-Hhm" id="nxi-3D-6xx"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="notificationButton" destination="MKO-Vw-PQW" id="FyC-i1-AQK"/>
+                        <outlet property="notificationInfoLabel" destination="oJM-Uj-6Lf" id="XO4-vp-gHV"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="zmD-PG-lYm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1895.6521739130437" y="115.84821428571428"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="welcome.flag-speaker" width="88" height="88"/>
+        <image name="welcome.time-signal" width="88" height="88"/>
+        <image name="welcome.timer-report" width="89" height="88"/>
+    </resources>
+</document>

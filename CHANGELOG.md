@@ -1,3 +1,44 @@
+
+# [Unreleased] - Speech Timer for iOS 2.4
+
+ 
+## Changed
+
+- Start move to [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+    - Refactor Speech History Report into the  _Business Logic_ layer.
+- Time Mark Notifications
+    - Use `UNUserNotificationCenter` in systems that use it.
+    - Show speech type and orator name in notification body (even for older notification systems).
+- Updated UI Restoration to use  `NSUserActivity`-based restoration.
+    - TODO: restoration support for iOS 12 and earlier.
+- Time Signal Display
+    - iOS use `BSTimeIntervalView` for time light displays to make it consistent with the macOS app
+    - Use monospaced digit as time interval font.
+ - Crash Reporting moved from CrashLytics to App Center  (iOS and macOS)
+ - Analytics moved from Flurry to App Center (iOS)
+ - Tab Bar icons updated to comply with iOS HIG of 25pt*25pt
+ - Added button insets
+ - Flag button on iPad
+    - Location is now on the leftmost of control buttons (to prevent accidental pushes)
+    - On portrait mode, the button is to the left of the speech types button.
+ - Buttons uses the Title 1 font instead of Headline font.
+ 
+ 
+ ## Removed
+ 
+ - Restoration of modal dialogs – too hard to do for now.
+
+
+ ## Added
+ 
+ - Support for multiple windows and scenes.
+    - Notification would show the correct scene
+ - Launch Image for iPhone
+
+## Known Issues
+
+- Launch Storyboard for iPad is blank. There is no way to differentiate layout constraints between portrait and landscape in iPad since both has the same set of size classes.
+  
 # 2019-10-06 – Speech Timer for iOS 2.3
 
 ## Added

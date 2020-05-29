@@ -18,13 +18,49 @@
 #import "BSTimeIntervalFormatter.h"
 
 @interface BSTimeIntervalView ()
-
+// TODO: accessibility
 
 @end
+
+void BSTimeIntervalView_CalculateStandardStrings(NSString** outTimeComponentSeparator, NSString** outStandardShortTimeString, NSString** outStandardLongTimeString)
+{
+    static NSString* timeComponentSeparator;
+    static NSString* standardShortTimeString;
+    static NSString* standardLongTimeString;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        BSTimeIntervalFormatter* timeIntervalFormatter = [BSTimeIntervalFormatter defaultInstance];
+
+        // 59 minutes 59 seconds
+        NSTimeInterval standardShortTime = 59 * 60 + 59;
+        // 23 hours 59 minutes 59 seconds
+        NSTimeInterval standardLongTime = 23 * 60*60 + standardShortTime;
+        timeComponentSeparator = [NSLocale timeComponentSeparator];
+        /// use the time component separator as left/right margin buffers for the time display
+        standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
+        standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
+    });
+    if(outTimeComponentSeparator) {
+        *outTimeComponentSeparator = timeComponentSeparator;
+    }
+    if(outStandardShortTimeString) {
+        *outStandardShortTimeString = standardShortTimeString;
+    }
+    if (outStandardLongTimeString) {
+        *outStandardLongTimeString = standardLongTimeString;
+    }
+}
+
+#if TARGET_OS_IPHONE
+typedef UIFont XXFont;
+#else
+typedef NSFont XXFont;
+#endif
 
 @implementation BSTimeIntervalView
 {
     CGRect _lastMeasuredBounds;
+    CGSize _intrinsicSize;
     NSDictionary* _measuredAttributes;
 }
 
@@ -57,34 +93,107 @@
     
     BSTimeIntervalFormatter* timeIntervalFormatter = [BSTimeIntervalFormatter defaultInstance];
     
-    static NSString* timeComponentSeparator;
-    static NSString* standardShortTimeString;
-    static NSString* standardLongTimeString;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        // 59 minutes 59 seconds
-        NSTimeInterval standardShortTime = 59 * 60 + 59;
-        // 23 hours 59 minutes 59 seconds
-        NSTimeInterval standardLongTime = 23 * 60*60 + standardShortTime;
-        timeComponentSeparator = [NSLocale timeComponentSeparator];
-        /// use the time component separator as left/right margin buffers for the time display
-        standardShortTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardShortTime],timeComponentSeparator];
-        standardLongTimeString = [NSString stringWithFormat:@"%@%@%@",timeComponentSeparator,[timeIntervalFormatter stringFromTimeInterval:standardLongTime],timeComponentSeparator];
-    });
-    
-    const NSTimeInterval oneHour = 60*60;
+    NSString* timeComponentSeparator = nil;
+    NSString* standardShortTimeString = nil;
+    NSString* standardLongTimeString = nil;
+    BSTimeIntervalView_CalculateStandardStrings(&timeComponentSeparator, &standardShortTimeString, &standardLongTimeString);
     const NSTimeInterval displayedTime = self.displayedTime;
     
+    [self calculateMetrics];
+
+    NSDictionary* measuredAttributes = _measuredAttributes;
     
-    // measure attributes if needed
-    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
-        if (!self.displayFont) {
 #if TARGET_OS_IPHONE
-            self.displayFont = [UIFont boldSystemFontOfSize:myBounds.size.height];
+    UIColor* backgroundColor = self.backgroundColor;
 #else
-            self.displayFont = [NSFont systemFontOfSize:myBounds.size.height];
+    NSColor* backgroundColor = self.backgroundColor;
 #endif
+
+    if (backgroundColor) {
+        [backgroundColor setFill];
+        CGContextFillRect(context, myBounds);
+    }
+    
+    NSString* timeString = [NSString stringWithFormat:@"\t%@",[timeIntervalFormatter stringFromTimeInterval:displayedTime]];
+    NSMutableAttributedString* attributedTimeString = [[NSMutableAttributedString alloc] initWithString:timeString attributes:measuredAttributes];
+    timeString = [attributedTimeString string];
+    [attributedTimeString beginEditing];
+    if(!self.separatorDisplayed) {
+        // hide the minute separator using clear color
+        NSRange separatorRange = [timeString rangeOfString:timeComponentSeparator options:NSCaseInsensitiveSearch|NSDiacriticInsensitiveSearch];
+        if (separatorRange.location != NSNotFound) {
+#if TARGET_OS_IPHONE
+            UIColor* clearColor = [UIColor clearColor];
+#else
+            NSColor* clearColor = [NSColor clearColor];
+#endif
+            NSMutableDictionary* separatorAttributes = [measuredAttributes mutableCopy];
+            separatorAttributes[NSForegroundColorAttributeName] = clearColor;
+            [attributedTimeString setAttributes:separatorAttributes range:separatorRange];
         }
+    }
+    
+    [attributedTimeString endEditing];
+
+    NSStringDrawingContext* timeStringDrawingContext = [NSStringDrawingContext new];
+    const NSStringDrawingOptions stringDrawingOptions = NSStringDrawingUsesLineFragmentOrigin ;
+    CGRect timeStringRect = [attributedTimeString boundingRectWithSize:myBounds.size options:stringDrawingOptions context:timeStringDrawingContext];
+    
+    CGRect drawingRect;
+    drawingRect.size.width = timeStringRect.size.width;
+    drawingRect.size.height = timeStringRect.size.height;
+    drawingRect.origin.x = timeStringRect.origin.x;
+    drawingRect.origin.y = timeStringRect.origin.y + (myBounds.size.height - timeStringRect.size.height) / 2;
+    
+    [attributedTimeString drawWithRect:drawingRect options:stringDrawingOptions context:timeStringDrawingContext];
+}
+
+
+-(void) newStringDrawingOptions {
+    
+}
+
+-(BOOL)isOpaque
+{
+    return NO;
+}
+
+
+-(CGSize)intrinsicContentSize
+{
+    if (_intrinsicSize.width == 0 || _intrinsicSize.height == 0) {
+        XXFont* baseFont = self.displayFont;
+        NSString* standardLongTimeString = nil;
+        BSTimeIntervalView_CalculateStandardStrings(nil, nil, &standardLongTimeString);
+
+        NSMutableDictionary* measuredAttributes = [NSMutableDictionary new];
+        CGSize standardSize;
+        measuredAttributes[NSFontAttributeName] = baseFont;
+        standardSize = [standardLongTimeString sizeWithAttributes:measuredAttributes];
+        standardSize.width = ceilf(standardSize.width/2) * 2;
+        standardSize.height = ceilf(standardSize.height/2) * 2;
+        _intrinsicSize = CGSizeMake(MAX(standardSize.width, 4), MAX(standardSize.height, 4));
+    }
+    return _intrinsicSize;
+}
+
+- (void)dealloc
+{
+}
+
+-(void) calculateMetrics
+{
+    CGRect myBounds = self.bounds;
+        // measure attributes if needed
+    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+        NSString* timeComponentSeparator = nil;
+        NSString* standardShortTimeString = nil;
+        NSString* standardLongTimeString = nil;
+        BSTimeIntervalView_CalculateStandardStrings(&timeComponentSeparator, &standardShortTimeString, &standardLongTimeString);
+
+        const NSTimeInterval oneHour = 60*60;
+        const NSTimeInterval displayedTime = self.displayedTime;
+
 #if TARGET_OS_IPHONE
         UIFont* baseFont = self.displayFont;
 #else
@@ -146,57 +255,6 @@
         // record measured bounds
         _lastMeasuredBounds = myBounds;
     }
-	
-    NSDictionary* measuredAttributes = _measuredAttributes;
-    
-#if TARGET_OS_IPHONE
-    UIColor* backgroundColor = self.backgroundColor;
-#else
-    NSColor* backgroundColor = self.backgroundColor;
-#endif
-
-    if (backgroundColor) {
-        [backgroundColor setFill];
-        CGContextFillRect(context, myBounds);
-    }
-    
-    NSString* timeString = [NSString stringWithFormat:@"\t%@",[timeIntervalFormatter stringFromTimeInterval:displayedTime]];
-    NSMutableAttributedString* attributedTimeString = [[NSMutableAttributedString alloc] initWithString:timeString attributes:measuredAttributes];
-    timeString = [attributedTimeString string];
-    [attributedTimeString beginEditing];
-    if(!self.separatorDisplayed) {
-        // hide the minute separator using clear color
-        NSRange separatorRange = [timeString rangeOfString:timeComponentSeparator options:NSCaseInsensitiveSearch|NSDiacriticInsensitiveSearch];
-        if (separatorRange.location != NSNotFound) {
-#if TARGET_OS_IPHONE
-            UIColor* clearColor = [UIColor clearColor];
-#else
-            NSColor* clearColor = [NSColor clearColor];
-#endif
-            NSMutableDictionary* separatorAttributes = [measuredAttributes mutableCopy];
-            separatorAttributes[NSForegroundColorAttributeName] = clearColor;
-            [attributedTimeString setAttributes:separatorAttributes range:separatorRange];
-        }
-    }
-    
-    [attributedTimeString endEditing];
-
-    NSStringDrawingContext* timeStringDrawingContext = [NSStringDrawingContext new];
-    const NSStringDrawingOptions stringDrawingOptions = NSStringDrawingUsesLineFragmentOrigin ;
-    CGRect timeStringRect = [attributedTimeString boundingRectWithSize:myBounds.size options:stringDrawingOptions context:timeStringDrawingContext];
-    
-    CGRect drawingRect;
-    drawingRect.size.width = timeStringRect.size.width;
-    drawingRect.size.height = timeStringRect.size.height;
-    drawingRect.origin.x = timeStringRect.origin.x;
-    drawingRect.origin.y = timeStringRect.origin.y + (myBounds.size.height - timeStringRect.size.height) / 2;
-    
-    [attributedTimeString drawWithRect:drawingRect options:stringDrawingOptions context:timeStringDrawingContext];
-}
-
-
-- (void)dealloc
-{
 }
 
 
@@ -269,4 +327,37 @@
 }
 #endif // TARGET_OS_MAC && !TARGET_OS_IPHONE
 
+@synthesize displayFont = _displayFont;
+
+-(void)setDisplayFont:(XXFont *)displayFont
+{
+    if (_displayFont != displayFont) {
+        _displayFont = displayFont;
+        _intrinsicSize = CGSizeZero;
+        [self invalidateIntrinsicContentSize];
+        #if TARGET_OS_IPHONE
+                [self setNeedsDisplay];
+        #else
+                [self setNeedsDisplay:YES];
+        #endif
+    }
+}
+
+-(XXFont *)displayFont
+{
+    if (!_displayFont) {
+#if TARGET_OS_IPHONE
+        CGFloat fontSize = [[UIFont preferredFontForTextStyle:UIFontTextStyleBody] pointSize];
+        _displayFont = [UIFont monospacedDigitSystemFontOfSize:fontSize weight:UIFontWeightMedium];
+#else
+        CGFloat fontSize = [NSFont systemFontSize];
+        if(@available(macOS 10.11, *)) {
+            _displayFont = [NSFont monospacedDigitSystemFontOfSize:fontSize weight:NSFontWeightMedium];
+        } else {
+            _displayFont = [NSFont systemFontOfSize:fontSize];
+        }
+#endif
+    }
+    return _displayFont;
+}
 @end

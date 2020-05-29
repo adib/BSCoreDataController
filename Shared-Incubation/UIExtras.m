@@ -30,18 +30,18 @@
 
 -(BOOL) isLandscape
 {
-    CGRect bounds = CGRectZero;
-    UIWindow* window = self.view.window;
-    if (window) {
-        bounds = [window bounds];
-    } else {
-        bounds = [[UIScreen mainScreen] bounds];
-    }
-    if (!CGRectIsEmpty(bounds)) {
-        return bounds.size.width > bounds.size.height;
-    }
-
-    return false;
+//    CGRect bounds = CGRectZero;
+//    UIWindow* window = self.view.window;
+//    if (window) {
+//        bounds = [window bounds];
+//    } else {
+//        bounds = [[UIScreen mainScreen] bounds];
+//    }
+//    if (!CGRectIsEmpty(bounds)) {
+//        return bounds.size.width > bounds.size.height;
+//    }
+    CGRect bounds = self.view.bounds;
+    return bounds.size.width > bounds.size.height;
 }
 
 @end

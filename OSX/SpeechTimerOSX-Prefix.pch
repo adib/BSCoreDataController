@@ -8,12 +8,13 @@
 
 
 #ifdef __OBJC__
-#import <DDLog.h>
+#import <CocoaLumberjack/CocoaLumberjack.h>
 
 #ifndef NDEBUG
-static const int ddLogLevel = LOG_LEVEL_VERBOSE;
+static const int ddLogLevel = DDLogLevelVerbose;
 #else
-static const int ddLogLevel = LOG_LEVEL_INFO;
+static const int ddLogLevel = DDLogLevelWarning;
 #endif
+
 #endif
 

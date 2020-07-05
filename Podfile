@@ -6,7 +6,7 @@ abstract_target 'All' do
 	use_frameworks!
 
 	pod 'CocoaLumberjack', '3.6.1'
-	pod 'AppCenter', '2.2.0'
+	pod 'AppCenter', '3.3.1'
 
 	target "SpeechTimerHD" do
 		platform :ios, "9.3"

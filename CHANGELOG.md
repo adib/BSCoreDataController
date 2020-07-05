@@ -1,5 +1,12 @@
 
-# [Unreleased] - Speech Timer for iOS 2.4
+# [Unreleased] - Speech Timer for macOS 2.4
+
+
+## Changed
+
+- Updated crash reporting library to App Center 3.3.1
+
+# 2020-05-28 - Speech Timer for iOS 2.4
 
  
 ## Changed

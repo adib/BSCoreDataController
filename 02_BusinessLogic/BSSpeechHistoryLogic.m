@@ -15,7 +15,6 @@
 #import "BSSpeechHistoryReport.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechType.h"
-#import "MGTemplateEngine.h"
 
 #import "BSSpeechHistoryLogic_Protected.h"
 

@@ -2,9 +2,15 @@
 # [Unreleased] - Speech Timer for macOS 2.4
 
 
+## Added
+
+- Menu bar item "Enter Presentation Screen" and related shortcut key.
+
 ## Changed
 
 - Updated crash reporting library to App Center 3.3.1
+- Renamed "Full Screen in Largest Screen" to "Enter Presentation Screen" because it would move the window to the iPad Mini since the system reports it to have the largest physical size.
+
 
 ## Fixed
 

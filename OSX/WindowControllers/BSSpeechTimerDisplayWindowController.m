@@ -368,7 +368,7 @@
         timerIndicatorRedLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
         
         NSMenu* windowMenu = [[NSMenu alloc] initWithTitle:@""];
-        NSMenuItem* fullScreenInLargestScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Full Screen in Largest Screen", @"Menu Item") action:@selector(fullScreenInLargestScreen:) keyEquivalent:@""];
+        NSMenuItem* fullScreenInLargestScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Enter Presentation Screen", @"Menu Item") action:@selector(fullScreenInLargestScreen:) keyEquivalent:@""];
         NSMenuItem* toggleFullScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Toggle Full Screen", @"Menu Item") action:@selector(toggleFullScreen:) keyEquivalent:@""];
 
         [windowMenu addItem:toggleFullScreenMenuItem];
@@ -497,7 +497,7 @@
         }
         return [NSScreen screens].count > 1;
     }
-    return YES;
+    return [self respondsToSelector:action];
 }
 
 

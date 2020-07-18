@@ -1167,6 +1167,7 @@
 		408B42EE245179C70044BFAD /* ViewControllers */ = {
 			isa = PBXGroup;
 			children = (
+				C06A66D924C2A5C50061B4E5 /* macOS */,
 				408B42EF245179D00044BFAD /* iOS */,
 			);
 			path = ViewControllers;
@@ -1265,6 +1266,16 @@
 				C06330FB18B4E7A6006ABF50 /* ILTranslucentView.m */,
 			);
 			path = ILTranslucentView;
+			sourceTree = "<group>";
+		};
+		C06A66D924C2A5C50061B4E5 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				C026974B17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.h */,
+				C026974C17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.m */,
+				C026974D17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib */,
+			);
+			path = macOS;
 			sourceTree = "<group>";
 		};
 		C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */ = {
@@ -1756,9 +1767,6 @@
 				C026974617C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.h */,
 				C026974717C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m */,
 				C026974817C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib */,
-				C026974B17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.h */,
-				C026974C17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.m */,
-				C026974D17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib */,
 				C026975017C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.h */,
 				C026975117C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m */,
 				C026975217C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib */,

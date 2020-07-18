@@ -243,6 +243,9 @@
         if (selectedRow < 0) {
             return;
         }
+        if(selectedColumn == -1) {
+            selectedColumn = 0;
+        }
         [tableView.window makeFirstResponder:tableView];
         [tableView editColumn:selectedColumn row:selectedRow withEvent:nil select:YES];
     };

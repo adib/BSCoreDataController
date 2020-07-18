@@ -175,10 +175,7 @@ enum {
 -(void)applicationWillFinishLaunching:(NSNotification *)notification
 {
     [self applicationWillFinishLaunching];
-    
-    // UX defaults config
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
+        
 }
 
 

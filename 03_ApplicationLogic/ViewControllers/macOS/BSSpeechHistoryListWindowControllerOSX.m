@@ -65,8 +65,6 @@
 
 -(void) dataAvailable:(NSNotification*) notification
 {
-    BSSpeechTimerDataController* ctrl = notification.object;
-    //self.speechHistoryLogic = ctrl.speechHistoryLogic;
     [self reload:self];
 }
 

@@ -207,7 +207,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
 #endif
 }
 

@@ -6,6 +6,12 @@
 
 - Updated crash reporting library to App Center 3.3.1
 
+## Fixed
+
+ - Orator Name not updated in timer display
+ - Calling UI not on main thread during speech history export
+ - Mis-aligned orator name and speech type on timer display
+
 # 2020-05-28 - Speech Timer for iOS 2.4
 
  

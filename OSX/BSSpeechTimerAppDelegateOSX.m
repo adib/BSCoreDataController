@@ -175,10 +175,7 @@ enum {
 -(void)applicationWillFinishLaunching:(NSNotification *)notification
 {
     [self applicationWillFinishLaunching];
-    
-    // UX defaults config
-    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-    
+        
 }
 
 
@@ -227,7 +224,7 @@ enum {
                 DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
-                [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconDataOpenFailOnLaunch content:nil term:nil];
+                [self.appCenterAnalyticsAdapter recordDataOpenFailOnLaunch];
                 DDLogWarn(@"Error opening data file.");
 
                 dataControllerOpenCompletionBlock  = nil;
@@ -252,7 +249,7 @@ enum {
     if (launchNotification) {
         NSDictionary* launchNotificationInfo = launchNotification.userInfo;
         if ([launchNotificationInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconRetentionMessageLaunch content:nil term:nil];
+            [self.appCenterAnalyticsAdapter recordRetentionMessageLaunch];
         }
     }
 }
@@ -455,6 +452,7 @@ enum {
         _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
         _speechConfigWindowController.managedObjectContext = _speechTimerDataController.managedObjectContext;
         [self setupWindowController:_speechConfigWindowController restorationIdentifier:BSSpeechConfigWindowIdentifier];
+        _speechConfigWindowController.analytics = self.speechConfigLogic.analytics;
     }
     return _speechConfigWindowController;
 }
@@ -653,7 +651,7 @@ enum {
                     mailShare.recipients = recipients;
                     NSArray* shareItems = @[textAttributedString,tempFileURL];
                     [mailShare performWithItems:shareItems];
-                    [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconExport content:@"" term:@"export-mail"];
+                    [self.speechHistoryLogic.analytics recordGenerateReport];
                     cleanup();
                 });
             });

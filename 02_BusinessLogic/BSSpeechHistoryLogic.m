@@ -15,13 +15,11 @@
 #import "BSSpeechHistoryReport.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSSpeechType.h"
-#import "MGTemplateEngine.h"
 
 #import "BSSpeechHistoryLogic_Protected.h"
 
 @interface BSSpeechHistoryLogic()
 
-@property (nonatomic, readonly) id<BSSpeechHistoryLogicAnalytics> analytics;
 
 @end
 

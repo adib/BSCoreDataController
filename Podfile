@@ -2,37 +2,32 @@
 # platform :ios, "6.0"
 source 'https://github.com/CocoaPods/Specs.git'
 
-target "SpeechTimerHD" do
-	platform :ios, "9.3"
+abstract_target 'All' do
+	use_frameworks!
 
-	pod 'CocoaLumberjack', '3.5.3'
-	pod 'AppCenter', '2.2.0'
-end
+	pod 'CocoaLumberjack', '3.6.1'
+	pod 'AppCenter', '3.3.1'
+
+	target "SpeechTimerHD" do
+		platform :ios, "9.3"
+	end
 
 
-target "SpeechTimerHDbeta" do
-	platform :ios, "9.3"
-	pod 'CocoaLumberjack', '3.5.3'
-	pod 'AppCenter', '2.2.0'
-end
+	target "SpeechTimerHDbeta" do
+		platform :ios, "9.3"
+	end
 
-target "SpeechTimer" do
-	platform :osx, "10.10"
-	pod 'CocoaLumberjack', '3.5.3'
-	pod 'AppCenter', '2.2.0'
-end
+	target "SpeechTimer" do
+		platform :osx, "10.10"
+	end
 
-target "SpeechTimerScaffold" do
-platform :osx, "10.10"
+	target "SpeechTimerScaffold" do
+		platform :osx, "10.10"
+	end
 
-pod 'CocoaLumberjack', '3.5.3'
-
-end
-
-target "SpeechTimerBeta" do
-	platform :osx, "10.10"
-	pod 'CocoaLumberjack', '3.5.3'
-	pod 'AppCenter', '2.2.0'
+	target "SpeechTimerBeta" do
+		platform :osx, "10.10"
+	end
 end
 
 

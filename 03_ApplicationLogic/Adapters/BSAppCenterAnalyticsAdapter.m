@@ -17,6 +17,20 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 @implementation BSAppCenterAnalyticsAdapter
 
+
+-(void)recordRetentionMessageLaunch
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch
+             withProperties:@{
+             }];
+}
+
+-(void)recordDataOpenFailOnLaunch
+{
+    [MSAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch
+             withProperties:@{
+             }];
+}
 // MARK: - BSSpeechTimerLogicAnalytics
 
 - (void)recordStartTiming

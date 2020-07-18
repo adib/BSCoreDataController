@@ -8,8 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import <DDLog.h>
-
+@protocol DDLogFormatter;
 
 @interface BSLineNumberLogFormatter : NSObject<DDLogFormatter>
 

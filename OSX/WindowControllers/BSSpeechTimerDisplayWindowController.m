@@ -343,14 +343,14 @@
 
         [view addConstraint:[NSLayoutConstraint constraintWithItem:oratorNameLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeLabel attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
         
-        [currentTimeView setContentHuggingPriority:NSLayoutPriorityDefaultLow forOrientation:NSLayoutConstraintOrientationVertical];
+        [currentTimeView setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression forOrientation:NSLayoutConstraintOrientationVertical];
 
         [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         
-        [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
-        [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
-        
+        [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow+20 forOrientation:NSLayoutConstraintOrientationVertical];
+        [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow+20 forOrientation:NSLayoutConstraintOrientationVertical];
+
         [speechTypeLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+20 forOrientation:NSLayoutConstraintOrientationVertical];
         [oratorNameLabel setContentCompressionResistancePriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
 
@@ -368,7 +368,7 @@
         timerIndicatorRedLabel.horizontalInsetRatio  = timeIndicatorHorizontalInsetRatio;
         
         NSMenu* windowMenu = [[NSMenu alloc] initWithTitle:@""];
-        NSMenuItem* fullScreenInLargestScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Full Screen in Largest Screen", @"Menu Item") action:@selector(fullScreenInLargestScreen:) keyEquivalent:@""];
+        NSMenuItem* fullScreenInLargestScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Enter Presentation Screen", @"Menu Item") action:@selector(fullScreenInLargestScreen:) keyEquivalent:@""];
         NSMenuItem* toggleFullScreenMenuItem = [[NSMenuItem alloc] initWithTitle:NSLocalizedString(@"Toggle Full Screen", @"Menu Item") action:@selector(toggleFullScreen:) keyEquivalent:@""];
 
         [windowMenu addItem:toggleFullScreenMenuItem];
@@ -497,7 +497,7 @@
         }
         return [NSScreen screens].count > 1;
     }
-    return YES;
+    return [self respondsToSelector:action];
 }
 
 

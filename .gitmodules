@@ -1,18 +1,16 @@
 [submodule "Externals/KSExtensibleManagedObject"]
 	path = Externals/KSExtensibleManagedObject
 	url = https://github.com/adib/KSExtensibleManagedObject
-[submodule "Externals/MGTemplateEngine"]
-	path = Externals/MGTemplateEngine
-	url = https://github.com/adib/MGTemplateEngine.git
 [submodule "Externals/BSManagedDocument"]
 	path = Externals/BSManagedDocument
 	url = https://github.com/adib/BSManagedDocument
 [submodule "Externals/BSCoreDataController"]
 	path = Externals/BSCoreDataController
 url=ssh://adib@alexandria.yishun.cutecoder.org/shares/githome/BSCoreDataController.git
-[submodule "Externals/WebTracker"]
-	path = Externals/WebTracker
-	url = adib@alexandria.local:/shares/githome/WebTracker.git
 [submodule "Externals/ILTranslucentView"]
 	path = Externals/ILTranslucentView
 	url = https://github.com/adib/ILTranslucentView.git
+[submodule "Externals/MGTemplateEngine"]
+	path = Externals/MGTemplateEngine
+	url = ssh://adib@alexandria.local/shares/githome/MGTemplateEngine.git
+	branch = projects/speechtimer2/develop

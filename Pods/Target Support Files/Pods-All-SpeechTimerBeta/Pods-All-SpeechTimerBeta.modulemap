@@ -1,0 +1,6 @@
+framework module Pods_All_SpeechTimerBeta {
+  umbrella header "Pods-All-SpeechTimerBeta-umbrella.h"
+
+  export *
+  module * { export * }
+}

@@ -16,9 +16,11 @@
 @protocol BSAdvertisingManagerDelegate <NSObject>
 
 
+#if TARGET_OS_IPHONE
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) bannerView animated:(BOOL) animated;
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr removeBannerAdView:(UIView*) bannerView animated:(BOOL) animated;
+#endif // TARGET_OS_IPHONE
 
 @optional;
 -(BOOL) advertisingManagerShouldDisplayAd:(BSAdvertisingManager*) mgr;

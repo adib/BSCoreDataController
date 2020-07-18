@@ -457,7 +457,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     DDLogDebug(@"orator name: %@ address book ID: %@",oratorName,contactIdentifier);
     [self autoCreateSpeechLog];
     id<BSSpeechLogEntry> speechLog = self.speechLog;
-    if (speechLog) {
+    if (!speechLog) {
         DDLogDebug(@"Cannot auto-create speech log");
         return;
     }

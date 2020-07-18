@@ -6,7 +6,10 @@
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
 
+#import <CocoaLumberjack/CocoaLumberjack.h>
+
 #import "BSLineNumberLogFormatter.h"
+
 
 @implementation BSLineNumberLogFormatter {
     NSDateFormatter* _dateFormatter;

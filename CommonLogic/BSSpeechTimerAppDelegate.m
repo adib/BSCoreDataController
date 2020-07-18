@@ -6,8 +6,7 @@
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
 
-#import <DDFileLogger.h>
-#import <DDTTYLogger.h>
+#import <CocoaLumberjack/CocoaLumberjack.h>
 
 #import "BSSpeechTimerAppDelegate.h"
 #import "FoundationAdditions.h"

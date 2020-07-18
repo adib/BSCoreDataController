@@ -1,5 +1,24 @@
 
-# [Unreleased] - Speech Timer for iOS 2.4
+# [Unreleased] - Speech Timer for macOS 2.4
+
+
+## Added
+
+- Menu bar item "Enter Presentation Screen" and related shortcut key.
+
+## Changed
+
+- Updated crash reporting library to App Center 3.3.1
+- Renamed "Full Screen in Largest Screen" to "Enter Presentation Screen" because it would move the window to the iPad Mini since the system reports it to have the largest physical size.
+
+
+## Fixed
+
+ - Orator Name not updated in timer display
+ - Calling UI not on main thread during speech history export
+ - Mis-aligned orator name and speech type on timer display
+
+# 2020-05-28 - Speech Timer for iOS 2.4
 
  
 ## Changed

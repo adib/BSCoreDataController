@@ -11,6 +11,7 @@
 #import "SpeechTimerConstants.h"
 #import "BSSpeechTimerDataController.h"
 #import "BSSpeechType.h"
+#import "BSSpeechConfigLogic.h"
 #import "BSPangaturKeluwihan.h"
 
 #import "BSSpeechConfigWindowControllerOSX.h"
@@ -184,8 +185,8 @@
 {
     NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
     void (^handler)(BOOL) = ^(BOOL featureValid){
-        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"add"];
-
+        [self.analytics recordSpeechTypeCreateWithFeatureValid: featureValid];
+        
         if (!featureValid) {
             return;
         }
@@ -214,7 +215,8 @@
 {
     NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
     void(^handler)(BOOL) = ^(BOOL featureValid){
-        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"remove"];
+        [self.analytics recordSpeechTypeDeleteCompletedWithFeatureValid: featureValid];
+
         if (!featureValid) {
             return;
         }
@@ -224,7 +226,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
 
 #endif
 }
@@ -233,7 +235,8 @@
 {
     NSString* const feature = BSSpeechTimerInAppCustomSpeechTypesProductID;
     void(^handler)(BOOL) = ^(BOOL featureValid){
-        [[BSWebTracker defaultInstance] trackName:BSAnalyticsParameterSpeechTypeEditMode content:[NSString stringWithFormat:@"%@:%@",feature,@(featureValid)] term:@"edit"];
+        [self.analytics recordSpeechTypeToggleEditMode:true featureValid:featureValid];
+
         if (!featureValid) {
             return;
         }

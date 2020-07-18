@@ -455,6 +455,7 @@ enum {
         _speechConfigWindowController= [BSSpeechConfigWindowControllerOSX new];
         _speechConfigWindowController.managedObjectContext = _speechTimerDataController.managedObjectContext;
         [self setupWindowController:_speechConfigWindowController restorationIdentifier:BSSpeechConfigWindowIdentifier];
+        _speechConfigWindowController.analytics = self.speechConfigLogic.analytics;
     }
     return _speechConfigWindowController;
 }

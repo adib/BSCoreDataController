@@ -143,7 +143,9 @@
     }
     void(^cleanup)(void) = ^{
         if (toggledEnabled) {
-            [sender setEnabled:YES];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [sender setEnabled:YES];
+            });
         }
     };
     

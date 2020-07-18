@@ -227,7 +227,7 @@ enum {
                 DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
-                [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconDataOpenFailOnLaunch content:nil term:nil];
+                [self.appCenterAnalyticsAdapter recordDataOpenFailOnLaunch];
                 DDLogWarn(@"Error opening data file.");
 
                 dataControllerOpenCompletionBlock  = nil;
@@ -252,7 +252,7 @@ enum {
     if (launchNotification) {
         NSDictionary* launchNotificationInfo = launchNotification.userInfo;
         if ([launchNotificationInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconRetentionMessageLaunch content:nil term:nil];
+            [self.appCenterAnalyticsAdapter recordRetentionMessageLaunch];
         }
     }
 }
@@ -654,7 +654,7 @@ enum {
                     mailShare.recipients = recipients;
                     NSArray* shareItems = @[textAttributedString,tempFileURL];
                     [mailShare performWithItems:shareItems];
-                    [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconExport content:@"" term:@"export-mail"];
+                    [self.speechHistoryLogic.analytics recordGenerateReport];
                     cleanup();
                 });
             });

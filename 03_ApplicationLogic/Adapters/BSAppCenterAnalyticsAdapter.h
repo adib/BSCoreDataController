@@ -17,6 +17,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface BSAppCenterAnalyticsAdapter : NSObject<BSSpeechTimerLogicAnalytics, BSSpeechHistoryLogicAnalytics, BSSettingsLogicAnalytics,BSSpeechConfigLogicAnalytics>
 
+
+-(void) recordRetentionMessageLaunch;
+
+-(void) recordDataOpenFailOnLaunch;
+
 @end
 
 NS_ASSUME_NONNULL_END

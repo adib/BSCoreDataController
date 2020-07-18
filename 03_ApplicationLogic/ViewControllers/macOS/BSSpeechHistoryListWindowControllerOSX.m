@@ -157,7 +157,7 @@
     savePanel.nameFieldStringValue = @"speech-history.csv";
     [savePanel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result) {
         if (result == NSFileHandlingPanelOKButton) {
-            [[BSWebTracker defaultInstance] trackName:BSAnalyticsBeaconExport content:@"" term:@"export-csv"];
+            [self.speechHistoryLogic.analytics recordGenerateReport];
             NSURL* saveURL = savePanel.URL;
             
             NSDictionary* reportFactories = @{

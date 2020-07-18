@@ -52,6 +52,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
 #endif // TARGET_OS_IPHONE
 
+@property (nonatomic, readonly) id<BSSpeechHistoryLogicAnalytics> analytics;
+
 @end
 
 

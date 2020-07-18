@@ -20,7 +20,6 @@
 
 @interface BSSpeechHistoryLogic()
 
-@property (nonatomic, readonly) id<BSSpeechHistoryLogicAnalytics> analytics;
 
 @end
 

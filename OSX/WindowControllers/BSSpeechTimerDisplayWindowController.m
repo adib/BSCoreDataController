@@ -348,9 +348,6 @@
         [speechTypeLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         [oratorNameLabel setContentHuggingPriority:1 forOrientation:NSLayoutConstraintOrientationHorizontal];
         
-//        [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
-//        [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityFittingSizeCompression+1 forOrientation:NSLayoutConstraintOrientationVertical];
-
         [speechTypeLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow+20 forOrientation:NSLayoutConstraintOrientationVertical];
         [oratorNameLabel setContentHuggingPriority:NSLayoutPriorityDefaultLow+20 forOrientation:NSLayoutConstraintOrientationVertical];
 

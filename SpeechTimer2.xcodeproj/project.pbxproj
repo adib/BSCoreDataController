@@ -1271,6 +1271,9 @@
 		C06A66D924C2A5C50061B4E5 /* macOS */ = {
 			isa = PBXGroup;
 			children = (
+				C026974617C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.h */,
+				C026974717C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m */,
+				C026974817C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib */,
 				C026974B17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.h */,
 				C026974C17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.m */,
 				C026974D17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib */,
@@ -1764,9 +1767,6 @@
 				C026974117C9E12300DE36B7 /* BSSpeechTimerDisplayWindowController.m */,
 				C026974317C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.h */,
 				C026974417C9E14D00DE36B7 /* BSSpeechTimerControlWindowController.m */,
-				C026974617C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.h */,
-				C026974717C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.m */,
-				C026974817C9E16E00DE36B7 /* BSSpeechHistoryListWindowControllerOSX.xib */,
 				C026975017C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.h */,
 				C026975117C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.m */,
 				C026975217C9E1C100DE36B7 /* BSSpeechTimerSettingsWindowControllerOSX.xib */,

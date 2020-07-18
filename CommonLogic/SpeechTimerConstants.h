@@ -66,10 +66,6 @@ extern NSString* const BSAnalyticsParameterTimeLightEnabled;
 
 #if !TARGET_OS_IPHONE
 
-@interface BSWebTracker (SpeechTimerConstants)
-
-+(instancetype) defaultInstance;
-@end
 
 #endif // !TARGET_OS_IPHONE
 

@@ -423,6 +423,7 @@
 		C0D3EE8B178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */; };
 		C0D41649182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
+		C0D4E99224C2C49D00F14FA7 /* libTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0D4E98D24C2C35A00F14FA7 /* libTemplateEngine.a */; };
 		C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */; };
 		C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
 		C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
@@ -603,6 +604,13 @@
 			proxyType = 2;
 			remoteGlobalIDString = C01D85C317C8F6F50074C3CF;
 			remoteInfo = TemplateEngineTests;
+		};
+		C0D4E99024C2C43C00F14FA7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = C01D85B517C8F6F50074C3CF;
+			remoteInfo = TemplateEngine;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -1053,6 +1061,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0D4E99224C2C49D00F14FA7 /* libTemplateEngine.a in Frameworks */,
 				C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */,
 				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
@@ -2066,6 +2075,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				C0D4E99124C2C43C00F14FA7 /* PBXTargetDependency */,
 			);
 			name = SpeechTimer;
 			productName = SpeechTimer;
@@ -3096,6 +3106,11 @@
 			isa = PBXTargetDependency;
 			name = iTemplateEngine;
 			targetProxy = C094B5E62308FEFC004D4A36 /* PBXContainerItemProxy */;
+		};
+		C0D4E99124C2C43C00F14FA7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TemplateEngine;
+			targetProxy = C0D4E99024C2C43C00F14FA7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 

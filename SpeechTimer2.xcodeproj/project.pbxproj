@@ -37,9 +37,7 @@
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C01928361D02A837006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01928371D02A837006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
-		C019283E1D02A9AB006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928381D02A93F006A94FC /* libcrypto.a */; };
 		C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928381D02A93F006A94FC /* libcrypto.a */; };
-		C01928401D02A9B1006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928391D02A93F006A94FC /* libssl.a */; };
 		C01928411D02A9B3006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928391D02A93F006A94FC /* libssl.a */; };
 		C01928421D02A9C0006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
 		C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
@@ -691,6 +689,167 @@
 		C026976117C9ED6100DE36B7 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		C027E60918589A3F0073C2B3 /* UserDefaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = UserDefaults.plist; sourceTree = "<group>"; };
 		C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchStoryboard.storyboard; sourceTree = "<group>"; };
+		C02B831224E919C200A6E79F /* md32_common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = md32_common.h; sourceTree = "<group>"; };
+		C02B831324E919C200A6E79F /* err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = err.h; sourceTree = "<group>"; };
+		C02B831424E919C200A6E79F /* bn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bn.h; sourceTree = "<group>"; };
+		C02B831524E919C200A6E79F /* engine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = engine.h; sourceTree = "<group>"; };
+		C02B831624E919C200A6E79F /* x509.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509.h; sourceTree = "<group>"; };
+		C02B831724E919C200A6E79F /* bn_conf.h.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = bn_conf.h.in; sourceTree = "<group>"; };
+		C02B831824E919C200A6E79F /* sha.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sha.h; sourceTree = "<group>"; };
+		C02B831924E919C200A6E79F /* asn1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1.h; sourceTree = "<group>"; };
+		C02B831A24E919C200A6E79F /* chacha.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = chacha.h; sourceTree = "<group>"; };
+		C02B831B24E919C200A6E79F /* dso_conf.h.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = dso_conf.h.in; sourceTree = "<group>"; };
+		C02B831C24E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_PROLOGUE.H; sourceTree = "<group>"; };
+		C02B831D24E919C200A6E79F /* poly1305.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = poly1305.h; sourceTree = "<group>"; };
+		C02B831E24E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_EPILOGUE.H; sourceTree = "<group>"; };
+		C02B831F24E919C200A6E79F /* siphash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = siphash.h; sourceTree = "<group>"; };
+		C02B832024E919C200A6E79F /* bn_conf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bn_conf.h; sourceTree = "<group>"; };
+		C02B832124E919C200A6E79F /* dso_conf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dso_conf.h; sourceTree = "<group>"; };
+		C02B832224E919C200A6E79F /* sm2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sm2.h; sourceTree = "<group>"; };
+		C02B832324E919C200A6E79F /* objects.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = objects.h; sourceTree = "<group>"; };
+		C02B832424E919C200A6E79F /* bn_srp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bn_srp.h; sourceTree = "<group>"; };
+		C02B832524E919C200A6E79F /* async.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = async.h; sourceTree = "<group>"; };
+		C02B832624E919C200A6E79F /* evp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = evp.h; sourceTree = "<group>"; };
+		C02B832724E919C200A6E79F /* ctype.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ctype.h; sourceTree = "<group>"; };
+		C02B832824E919C200A6E79F /* sm2err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sm2err.h; sourceTree = "<group>"; };
+		C02B832924E919C200A6E79F /* sm3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sm3.h; sourceTree = "<group>"; };
+		C02B832A24E919C200A6E79F /* cryptlib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cryptlib.h; sourceTree = "<group>"; };
+		C02B832B24E919C200A6E79F /* ec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ec.h; sourceTree = "<group>"; };
+		C02B832C24E919C200A6E79F /* rand.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rand.h; sourceTree = "<group>"; };
+		C02B832D24E919C200A6E79F /* bn_dh.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bn_dh.h; sourceTree = "<group>"; };
+		C02B832E24E919C200A6E79F /* sm4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sm4.h; sourceTree = "<group>"; };
+		C02B832F24E919C200A6E79F /* aria.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = aria.h; sourceTree = "<group>"; };
+		C02B833024E919C200A6E79F /* store.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = store.h; sourceTree = "<group>"; };
+		C02B833124E919C200A6E79F /* lhash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lhash.h; sourceTree = "<group>"; };
+		C02B833324E919C200A6E79F /* tsan_assist.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = tsan_assist.h; sourceTree = "<group>"; };
+		C02B833424E919C200A6E79F /* err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = err.h; sourceTree = "<group>"; };
+		C02B833524E919C200A6E79F /* numbers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = numbers.h; sourceTree = "<group>"; };
+		C02B833624E919C200A6E79F /* dsoerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dsoerr.h; sourceTree = "<group>"; };
+		C02B833724E919C200A6E79F /* bio.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bio.h; sourceTree = "<group>"; };
+		C02B833824E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_PROLOGUE.H; sourceTree = "<group>"; };
+		C02B833924E919C200A6E79F /* conf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = conf.h; sourceTree = "<group>"; };
+		C02B833A24E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_EPILOGUE.H; sourceTree = "<group>"; };
+		C02B833B24E919C200A6E79F /* dane.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dane.h; sourceTree = "<group>"; };
+		C02B833C24E919C200A6E79F /* constant_time.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = constant_time.h; sourceTree = "<group>"; };
+		C02B833D24E919C200A6E79F /* sockets.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sockets.h; sourceTree = "<group>"; };
+		C02B833E24E919C200A6E79F /* comp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = comp.h; sourceTree = "<group>"; };
+		C02B833F24E919C200A6E79F /* cryptlib.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cryptlib.h; sourceTree = "<group>"; };
+		C02B834024E919C200A6E79F /* nelem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nelem.h; sourceTree = "<group>"; };
+		C02B834124E919C200A6E79F /* sslconf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sslconf.h; sourceTree = "<group>"; };
+		C02B834224E919C200A6E79F /* dso.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dso.h; sourceTree = "<group>"; };
+		C02B834324E919C200A6E79F /* refcount.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = refcount.h; sourceTree = "<group>"; };
+		C02B834424E919C200A6E79F /* o_dir.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = o_dir.h; sourceTree = "<group>"; };
+		C02B834524E919C200A6E79F /* thread_once.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = thread_once.h; sourceTree = "<group>"; };
+		C02B834624E919C200A6E79F /* o_str.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = o_str.h; sourceTree = "<group>"; };
+		C02B834824E919C200A6E79F /* pem2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pem2.h; sourceTree = "<group>"; };
+		C02B834924E919C200A6E79F /* kdf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kdf.h; sourceTree = "<group>"; };
+		C02B834A24E919C200A6E79F /* pem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pem.h; sourceTree = "<group>"; };
+		C02B834B24E919C200A6E79F /* asyncerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asyncerr.h; sourceTree = "<group>"; };
+		C02B834C24E919C200A6E79F /* md2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = md2.h; sourceTree = "<group>"; };
+		C02B834D24E919C200A6E79F /* ssl3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ssl3.h; sourceTree = "<group>"; };
+		C02B834E24E919C200A6E79F /* ossl_typ.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ossl_typ.h; sourceTree = "<group>"; };
+		C02B834F24E919C200A6E79F /* dtls1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dtls1.h; sourceTree = "<group>"; };
+		C02B835024E919C200A6E79F /* err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = err.h; sourceTree = "<group>"; };
+		C02B835124E919C200A6E79F /* bn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bn.h; sourceTree = "<group>"; };
+		C02B835224E919C200A6E79F /* blowfish.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = blowfish.h; sourceTree = "<group>"; };
+		C02B835324E919C200A6E79F /* cms.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cms.h; sourceTree = "<group>"; };
+		C02B835424E919C200A6E79F /* engine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = engine.h; sourceTree = "<group>"; };
+		C02B835524E919C200A6E79F /* conf_api.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = conf_api.h; sourceTree = "<group>"; };
+		C02B835624E919C200A6E79F /* x509.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509.h; sourceTree = "<group>"; };
+		C02B835724E919C200A6E79F /* asn1_mac.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1_mac.h; sourceTree = "<group>"; };
+		C02B835824E919C200A6E79F /* objectserr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = objectserr.h; sourceTree = "<group>"; };
+		C02B835924E919C200A6E79F /* cmserr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cmserr.h; sourceTree = "<group>"; };
+		C02B835A24E919C200A6E79F /* ui.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ui.h; sourceTree = "<group>"; };
+		C02B835B24E919C200A6E79F /* sha.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sha.h; sourceTree = "<group>"; };
+		C02B835C24E919C200A6E79F /* symhacks.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = symhacks.h; sourceTree = "<group>"; };
+		C02B835D24E919C200A6E79F /* asn1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1.h; sourceTree = "<group>"; };
+		C02B835E24E919C200A6E79F /* bioerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bioerr.h; sourceTree = "<group>"; };
+		C02B835F24E919C200A6E79F /* opensslconf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = opensslconf.h; sourceTree = "<group>"; };
+		C02B836024E919C200A6E79F /* bio.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bio.h; sourceTree = "<group>"; };
+		C02B836124E919C200A6E79F /* rc2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rc2.h; sourceTree = "<group>"; };
+		C02B836224E919C200A6E79F /* dh.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dh.h; sourceTree = "<group>"; };
+		C02B836324E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_PROLOGUE.H; sourceTree = "<group>"; };
+		C02B836424E919C200A6E79F /* x509v3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509v3.h; sourceTree = "<group>"; };
+		C02B836524E919C200A6E79F /* conf.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = conf.h; sourceTree = "<group>"; };
+		C02B836624E919C200A6E79F /* rand_drbg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rand_drbg.h; sourceTree = "<group>"; };
+		C02B836724E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = __DECC_INCLUDE_EPILOGUE.H; sourceTree = "<group>"; };
+		C02B836824E919C200A6E79F /* md5.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = md5.h; sourceTree = "<group>"; };
+		C02B836924E919C200A6E79F /* pemerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pemerr.h; sourceTree = "<group>"; };
+		C02B836A24E919C200A6E79F /* x509_vfy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509_vfy.h; sourceTree = "<group>"; };
+		C02B836B24E919C200A6E79F /* txt_db.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = txt_db.h; sourceTree = "<group>"; };
+		C02B836C24E919C200A6E79F /* comperr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = comperr.h; sourceTree = "<group>"; };
+		C02B836D24E919C200A6E79F /* cterr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cterr.h; sourceTree = "<group>"; };
+		C02B836E24E919C200A6E79F /* safestack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = safestack.h; sourceTree = "<group>"; };
+		C02B836F24E919C200A6E79F /* ecdsa.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ecdsa.h; sourceTree = "<group>"; };
+		C02B837024E919C200A6E79F /* sslerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sslerr.h; sourceTree = "<group>"; };
+		C02B837124E919C200A6E79F /* rc5.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rc5.h; sourceTree = "<group>"; };
+		C02B837224E919C200A6E79F /* uierr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uierr.h; sourceTree = "<group>"; };
+		C02B837324E919C200A6E79F /* x509v3err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509v3err.h; sourceTree = "<group>"; };
+		C02B837424E919C200A6E79F /* objects.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = objects.h; sourceTree = "<group>"; };
+		C02B837524E919C200A6E79F /* pkcs12.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pkcs12.h; sourceTree = "<group>"; };
+		C02B837624E919C200A6E79F /* crypto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = crypto.h; sourceTree = "<group>"; };
+		C02B837724E919C200A6E79F /* opensslv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = opensslv.h; sourceTree = "<group>"; };
+		C02B837824E919C200A6E79F /* evperr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = evperr.h; sourceTree = "<group>"; };
+		C02B837924E919C200A6E79F /* pkcs7.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pkcs7.h; sourceTree = "<group>"; };
+		C02B837A24E919C200A6E79F /* obj_mac.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = obj_mac.h; sourceTree = "<group>"; };
+		C02B837B24E919C200A6E79F /* ct.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ct.h; sourceTree = "<group>"; };
+		C02B837C24E919C200A6E79F /* async.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = async.h; sourceTree = "<group>"; };
+		C02B837D24E919C200A6E79F /* buffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = buffer.h; sourceTree = "<group>"; };
+		C02B837E24E919C200A6E79F /* ssl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ssl.h; sourceTree = "<group>"; };
+		C02B837F24E919C200A6E79F /* srp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = srp.h; sourceTree = "<group>"; };
+		C02B838024E919C200A6E79F /* camellia.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = camellia.h; sourceTree = "<group>"; };
+		C02B838124E919C200A6E79F /* opensslconf.h.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = opensslconf.h.in; sourceTree = "<group>"; };
+		C02B838224E919C200A6E79F /* dherr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dherr.h; sourceTree = "<group>"; };
+		C02B838324E919C300A6E79F /* evp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = evp.h; sourceTree = "<group>"; };
+		C02B838424E919C300A6E79F /* e_os2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = e_os2.h; sourceTree = "<group>"; };
+		C02B838524E919C300A6E79F /* md4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = md4.h; sourceTree = "<group>"; };
+		C02B838624E919C300A6E79F /* hmac.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hmac.h; sourceTree = "<group>"; };
+		C02B838724E919C300A6E79F /* aes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = aes.h; sourceTree = "<group>"; };
+		C02B838824E919C300A6E79F /* engineerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = engineerr.h; sourceTree = "<group>"; };
+		C02B838924E919C300A6E79F /* comp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = comp.h; sourceTree = "<group>"; };
+		C02B838A24E919C300A6E79F /* pkcs12err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pkcs12err.h; sourceTree = "<group>"; };
+		C02B838B24E919C300A6E79F /* cast.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cast.h; sourceTree = "<group>"; };
+		C02B838C24E919C300A6E79F /* rc4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rc4.h; sourceTree = "<group>"; };
+		C02B838D24E919C300A6E79F /* stack.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = stack.h; sourceTree = "<group>"; };
+		C02B838E24E919C300A6E79F /* des.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = des.h; sourceTree = "<group>"; };
+		C02B838F24E919C300A6E79F /* ocsp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ocsp.h; sourceTree = "<group>"; };
+		C02B839024E919C300A6E79F /* ec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ec.h; sourceTree = "<group>"; };
+		C02B839124E919C300A6E79F /* ecdh.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ecdh.h; sourceTree = "<group>"; };
+		C02B839224E919C300A6E79F /* rand.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rand.h; sourceTree = "<group>"; };
+		C02B839324E919C300A6E79F /* ecerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ecerr.h; sourceTree = "<group>"; };
+		C02B839424E919C300A6E79F /* ts.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ts.h; sourceTree = "<group>"; };
+		C02B839524E919C300A6E79F /* cryptoerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cryptoerr.h; sourceTree = "<group>"; };
+		C02B839624E919C300A6E79F /* storeerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = storeerr.h; sourceTree = "<group>"; };
+		C02B839724E919C300A6E79F /* buffererr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = buffererr.h; sourceTree = "<group>"; };
+		C02B839824E919C300A6E79F /* seed.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = seed.h; sourceTree = "<group>"; };
+		C02B839924E919C300A6E79F /* modes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = modes.h; sourceTree = "<group>"; };
+		C02B839A24E919C300A6E79F /* ssl2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ssl2.h; sourceTree = "<group>"; };
+		C02B839B24E919C300A6E79F /* tserr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = tserr.h; sourceTree = "<group>"; };
+		C02B839C24E919C300A6E79F /* rsa.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rsa.h; sourceTree = "<group>"; };
+		C02B839D24E919C300A6E79F /* ripemd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ripemd.h; sourceTree = "<group>"; };
+		C02B839E24E919C300A6E79F /* whrlpool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = whrlpool.h; sourceTree = "<group>"; };
+		C02B839F24E919C300A6E79F /* tls1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = tls1.h; sourceTree = "<group>"; };
+		C02B83A024E919C300A6E79F /* rsaerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = rsaerr.h; sourceTree = "<group>"; };
+		C02B83A124E919C300A6E79F /* randerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = randerr.h; sourceTree = "<group>"; };
+		C02B83A224E919C300A6E79F /* mdc2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mdc2.h; sourceTree = "<group>"; };
+		C02B83A324E919C300A6E79F /* ocsperr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ocsperr.h; sourceTree = "<group>"; };
+		C02B83A424E919C300A6E79F /* x509err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = x509err.h; sourceTree = "<group>"; };
+		C02B83A524E919C300A6E79F /* pkcs7err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = pkcs7err.h; sourceTree = "<group>"; };
+		C02B83A624E919C300A6E79F /* dsa.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dsa.h; sourceTree = "<group>"; };
+		C02B83A724E919C300A6E79F /* kdferr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kdferr.h; sourceTree = "<group>"; };
+		C02B83A824E919C300A6E79F /* srtp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = srtp.h; sourceTree = "<group>"; };
+		C02B83A924E919C300A6E79F /* asn1t.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1t.h; sourceTree = "<group>"; };
+		C02B83AA24E919C300A6E79F /* dsaerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dsaerr.h; sourceTree = "<group>"; };
+		C02B83AB24E919C300A6E79F /* bnerr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bnerr.h; sourceTree = "<group>"; };
+		C02B83AC24E919C300A6E79F /* conferr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = conferr.h; sourceTree = "<group>"; };
+		C02B83AD24E919C300A6E79F /* cmac.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cmac.h; sourceTree = "<group>"; };
+		C02B83AE24E919C300A6E79F /* ebcdic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ebcdic.h; sourceTree = "<group>"; };
+		C02B83AF24E919C300A6E79F /* store.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = store.h; sourceTree = "<group>"; };
+		C02B83B024E919C300A6E79F /* idea.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = idea.h; sourceTree = "<group>"; };
+		C02B83B124E919C300A6E79F /* lhash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lhash.h; sourceTree = "<group>"; };
+		C02B83B224E919C300A6E79F /* asn1err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1err.h; sourceTree = "<group>"; };
+		C02B83B424E919C300A6E79F /* libcrypto.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libcrypto.a; sourceTree = "<group>"; };
+		C02B83B524E919C300A6E79F /* libssl.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libssl.a; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 		C0334D6918853D09006F2C0A /* MacImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = MacImages.xcassets; path = ../../SpeechTimer/MacImages.xcassets; sourceTree = "<group>"; };
@@ -1067,8 +1226,6 @@
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
 				C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */,
 				C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */,
-				C01928401D02A9B1006A94FC /* libssl.a in Frameworks */,
-				C019283E1D02A9AB006A94FC /* libcrypto.a in Frameworks */,
 				C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */,
 				C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */,
 				C0B903ED177335D6002694E4 /* Cocoa.framework in Frameworks */,
@@ -1241,6 +1398,214 @@
 				C0334D6918853D09006F2C0A /* MacImages.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		C02B830F24E919C200A6E79F /* OpenSSL-1.1.1g */ = {
+			isa = PBXGroup;
+			children = (
+				C02B831024E919C200A6E79F /* include */,
+				C02B83B324E919C300A6E79F /* lib-macOS */,
+			);
+			path = "OpenSSL-1.1.1g";
+			sourceTree = "<group>";
+		};
+		C02B831024E919C200A6E79F /* include */ = {
+			isa = PBXGroup;
+			children = (
+				C02B831124E919C200A6E79F /* crypto */,
+				C02B833224E919C200A6E79F /* internal */,
+				C02B834724E919C200A6E79F /* openssl */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		C02B831124E919C200A6E79F /* crypto */ = {
+			isa = PBXGroup;
+			children = (
+				C02B831224E919C200A6E79F /* md32_common.h */,
+				C02B831324E919C200A6E79F /* err.h */,
+				C02B831424E919C200A6E79F /* bn.h */,
+				C02B831524E919C200A6E79F /* engine.h */,
+				C02B831624E919C200A6E79F /* x509.h */,
+				C02B831724E919C200A6E79F /* bn_conf.h.in */,
+				C02B831824E919C200A6E79F /* sha.h */,
+				C02B831924E919C200A6E79F /* asn1.h */,
+				C02B831A24E919C200A6E79F /* chacha.h */,
+				C02B831B24E919C200A6E79F /* dso_conf.h.in */,
+				C02B831C24E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */,
+				C02B831D24E919C200A6E79F /* poly1305.h */,
+				C02B831E24E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */,
+				C02B831F24E919C200A6E79F /* siphash.h */,
+				C02B832024E919C200A6E79F /* bn_conf.h */,
+				C02B832124E919C200A6E79F /* dso_conf.h */,
+				C02B832224E919C200A6E79F /* sm2.h */,
+				C02B832324E919C200A6E79F /* objects.h */,
+				C02B832424E919C200A6E79F /* bn_srp.h */,
+				C02B832524E919C200A6E79F /* async.h */,
+				C02B832624E919C200A6E79F /* evp.h */,
+				C02B832724E919C200A6E79F /* ctype.h */,
+				C02B832824E919C200A6E79F /* sm2err.h */,
+				C02B832924E919C200A6E79F /* sm3.h */,
+				C02B832A24E919C200A6E79F /* cryptlib.h */,
+				C02B832B24E919C200A6E79F /* ec.h */,
+				C02B832C24E919C200A6E79F /* rand.h */,
+				C02B832D24E919C200A6E79F /* bn_dh.h */,
+				C02B832E24E919C200A6E79F /* sm4.h */,
+				C02B832F24E919C200A6E79F /* aria.h */,
+				C02B833024E919C200A6E79F /* store.h */,
+				C02B833124E919C200A6E79F /* lhash.h */,
+			);
+			path = crypto;
+			sourceTree = "<group>";
+		};
+		C02B833224E919C200A6E79F /* internal */ = {
+			isa = PBXGroup;
+			children = (
+				C02B833324E919C200A6E79F /* tsan_assist.h */,
+				C02B833424E919C200A6E79F /* err.h */,
+				C02B833524E919C200A6E79F /* numbers.h */,
+				C02B833624E919C200A6E79F /* dsoerr.h */,
+				C02B833724E919C200A6E79F /* bio.h */,
+				C02B833824E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */,
+				C02B833924E919C200A6E79F /* conf.h */,
+				C02B833A24E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */,
+				C02B833B24E919C200A6E79F /* dane.h */,
+				C02B833C24E919C200A6E79F /* constant_time.h */,
+				C02B833D24E919C200A6E79F /* sockets.h */,
+				C02B833E24E919C200A6E79F /* comp.h */,
+				C02B833F24E919C200A6E79F /* cryptlib.h */,
+				C02B834024E919C200A6E79F /* nelem.h */,
+				C02B834124E919C200A6E79F /* sslconf.h */,
+				C02B834224E919C200A6E79F /* dso.h */,
+				C02B834324E919C200A6E79F /* refcount.h */,
+				C02B834424E919C200A6E79F /* o_dir.h */,
+				C02B834524E919C200A6E79F /* thread_once.h */,
+				C02B834624E919C200A6E79F /* o_str.h */,
+			);
+			path = internal;
+			sourceTree = "<group>";
+		};
+		C02B834724E919C200A6E79F /* openssl */ = {
+			isa = PBXGroup;
+			children = (
+				C02B834824E919C200A6E79F /* pem2.h */,
+				C02B834924E919C200A6E79F /* kdf.h */,
+				C02B834A24E919C200A6E79F /* pem.h */,
+				C02B834B24E919C200A6E79F /* asyncerr.h */,
+				C02B834C24E919C200A6E79F /* md2.h */,
+				C02B834D24E919C200A6E79F /* ssl3.h */,
+				C02B834E24E919C200A6E79F /* ossl_typ.h */,
+				C02B834F24E919C200A6E79F /* dtls1.h */,
+				C02B835024E919C200A6E79F /* err.h */,
+				C02B835124E919C200A6E79F /* bn.h */,
+				C02B835224E919C200A6E79F /* blowfish.h */,
+				C02B835324E919C200A6E79F /* cms.h */,
+				C02B835424E919C200A6E79F /* engine.h */,
+				C02B835524E919C200A6E79F /* conf_api.h */,
+				C02B835624E919C200A6E79F /* x509.h */,
+				C02B835724E919C200A6E79F /* asn1_mac.h */,
+				C02B835824E919C200A6E79F /* objectserr.h */,
+				C02B835924E919C200A6E79F /* cmserr.h */,
+				C02B835A24E919C200A6E79F /* ui.h */,
+				C02B835B24E919C200A6E79F /* sha.h */,
+				C02B835C24E919C200A6E79F /* symhacks.h */,
+				C02B835D24E919C200A6E79F /* asn1.h */,
+				C02B835E24E919C200A6E79F /* bioerr.h */,
+				C02B835F24E919C200A6E79F /* opensslconf.h */,
+				C02B836024E919C200A6E79F /* bio.h */,
+				C02B836124E919C200A6E79F /* rc2.h */,
+				C02B836224E919C200A6E79F /* dh.h */,
+				C02B836324E919C200A6E79F /* __DECC_INCLUDE_PROLOGUE.H */,
+				C02B836424E919C200A6E79F /* x509v3.h */,
+				C02B836524E919C200A6E79F /* conf.h */,
+				C02B836624E919C200A6E79F /* rand_drbg.h */,
+				C02B836724E919C200A6E79F /* __DECC_INCLUDE_EPILOGUE.H */,
+				C02B836824E919C200A6E79F /* md5.h */,
+				C02B836924E919C200A6E79F /* pemerr.h */,
+				C02B836A24E919C200A6E79F /* x509_vfy.h */,
+				C02B836B24E919C200A6E79F /* txt_db.h */,
+				C02B836C24E919C200A6E79F /* comperr.h */,
+				C02B836D24E919C200A6E79F /* cterr.h */,
+				C02B836E24E919C200A6E79F /* safestack.h */,
+				C02B836F24E919C200A6E79F /* ecdsa.h */,
+				C02B837024E919C200A6E79F /* sslerr.h */,
+				C02B837124E919C200A6E79F /* rc5.h */,
+				C02B837224E919C200A6E79F /* uierr.h */,
+				C02B837324E919C200A6E79F /* x509v3err.h */,
+				C02B837424E919C200A6E79F /* objects.h */,
+				C02B837524E919C200A6E79F /* pkcs12.h */,
+				C02B837624E919C200A6E79F /* crypto.h */,
+				C02B837724E919C200A6E79F /* opensslv.h */,
+				C02B837824E919C200A6E79F /* evperr.h */,
+				C02B837924E919C200A6E79F /* pkcs7.h */,
+				C02B837A24E919C200A6E79F /* obj_mac.h */,
+				C02B837B24E919C200A6E79F /* ct.h */,
+				C02B837C24E919C200A6E79F /* async.h */,
+				C02B837D24E919C200A6E79F /* buffer.h */,
+				C02B837E24E919C200A6E79F /* ssl.h */,
+				C02B837F24E919C200A6E79F /* srp.h */,
+				C02B838024E919C200A6E79F /* camellia.h */,
+				C02B838124E919C200A6E79F /* opensslconf.h.in */,
+				C02B838224E919C200A6E79F /* dherr.h */,
+				C02B838324E919C300A6E79F /* evp.h */,
+				C02B838424E919C300A6E79F /* e_os2.h */,
+				C02B838524E919C300A6E79F /* md4.h */,
+				C02B838624E919C300A6E79F /* hmac.h */,
+				C02B838724E919C300A6E79F /* aes.h */,
+				C02B838824E919C300A6E79F /* engineerr.h */,
+				C02B838924E919C300A6E79F /* comp.h */,
+				C02B838A24E919C300A6E79F /* pkcs12err.h */,
+				C02B838B24E919C300A6E79F /* cast.h */,
+				C02B838C24E919C300A6E79F /* rc4.h */,
+				C02B838D24E919C300A6E79F /* stack.h */,
+				C02B838E24E919C300A6E79F /* des.h */,
+				C02B838F24E919C300A6E79F /* ocsp.h */,
+				C02B839024E919C300A6E79F /* ec.h */,
+				C02B839124E919C300A6E79F /* ecdh.h */,
+				C02B839224E919C300A6E79F /* rand.h */,
+				C02B839324E919C300A6E79F /* ecerr.h */,
+				C02B839424E919C300A6E79F /* ts.h */,
+				C02B839524E919C300A6E79F /* cryptoerr.h */,
+				C02B839624E919C300A6E79F /* storeerr.h */,
+				C02B839724E919C300A6E79F /* buffererr.h */,
+				C02B839824E919C300A6E79F /* seed.h */,
+				C02B839924E919C300A6E79F /* modes.h */,
+				C02B839A24E919C300A6E79F /* ssl2.h */,
+				C02B839B24E919C300A6E79F /* tserr.h */,
+				C02B839C24E919C300A6E79F /* rsa.h */,
+				C02B839D24E919C300A6E79F /* ripemd.h */,
+				C02B839E24E919C300A6E79F /* whrlpool.h */,
+				C02B839F24E919C300A6E79F /* tls1.h */,
+				C02B83A024E919C300A6E79F /* rsaerr.h */,
+				C02B83A124E919C300A6E79F /* randerr.h */,
+				C02B83A224E919C300A6E79F /* mdc2.h */,
+				C02B83A324E919C300A6E79F /* ocsperr.h */,
+				C02B83A424E919C300A6E79F /* x509err.h */,
+				C02B83A524E919C300A6E79F /* pkcs7err.h */,
+				C02B83A624E919C300A6E79F /* dsa.h */,
+				C02B83A724E919C300A6E79F /* kdferr.h */,
+				C02B83A824E919C300A6E79F /* srtp.h */,
+				C02B83A924E919C300A6E79F /* asn1t.h */,
+				C02B83AA24E919C300A6E79F /* dsaerr.h */,
+				C02B83AB24E919C300A6E79F /* bnerr.h */,
+				C02B83AC24E919C300A6E79F /* conferr.h */,
+				C02B83AD24E919C300A6E79F /* cmac.h */,
+				C02B83AE24E919C300A6E79F /* ebcdic.h */,
+				C02B83AF24E919C300A6E79F /* store.h */,
+				C02B83B024E919C300A6E79F /* idea.h */,
+				C02B83B124E919C300A6E79F /* lhash.h */,
+				C02B83B224E919C300A6E79F /* asn1err.h */,
+			);
+			path = openssl;
+			sourceTree = "<group>";
+		};
+		C02B83B324E919C300A6E79F /* lib-macOS */ = {
+			isa = PBXGroup;
+			children = (
+				C02B83B424E919C300A6E79F /* libcrypto.a */,
+				C02B83B524E919C300A6E79F /* libssl.a */,
+			);
+			path = "lib-macOS";
 			sourceTree = "<group>";
 		};
 		C0556B7D17F323D0005856A7 /* AppLogic */ = {
@@ -1872,6 +2237,7 @@
 		C0C7B44D1787B2300077043B /* Externals */ = {
 			isa = PBXGroup;
 			children = (
+				C02B830F24E919C200A6E79F /* OpenSSL-1.1.1g */,
 				C06330F518B4E77E006ABF50 /* ILTranslucentView */,
 				C0E84510187925DC0021E821 /* UIImageEffects */,
 				C0F5651E1873F825009233F7 /* FlurryAnalytics */,
@@ -3317,7 +3683,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
 				);
 				MARKETING_VERSION = 2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
@@ -3373,7 +3739,7 @@
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
 				);
 				MARKETING_VERSION = 2.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
@@ -3420,12 +3786,15 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "$(inherited)";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/include",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = "-ObjC";
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine $(SRCROOT)/Externals/openssl-1.0.1e/include";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -3462,11 +3831,14 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "$(inherited)";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/include",
+				);
 				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				OTHER_LDFLAGS = "-ObjC";
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine $(SRCROOT)/Externals/openssl-1.0.1e/include";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/Externals/MGTemplateEngine";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -3626,11 +3998,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/CrashLytics-OSX",
-					"$(PROJECT_DIR)/Externals/CrashLytics-OSX",
-				);
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
@@ -3642,23 +4010,42 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/include",
-				);
 				INFOPLIST_FILE = "OSX/SpeechTimerOSX-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				MARKETING_VERSION = 2.4;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-l\"c++\"",
+					"-l\"sqlite3\"",
+					"-l\"z\"",
+					"-framework",
+					"\"AppCenter\"",
+					"-framework",
+					"\"AppCenterAnalytics\"",
+					"-framework",
+					"\"AppCenterCrashes\"",
+					"-framework",
+					"\"AppKit\"",
+					"-framework",
+					"\"CocoaLumberjack\"",
+					"-framework",
+					"\"Foundation\"",
+					"-framework",
+					"\"SystemConfiguration\"",
+					"-lcrypto",
+					"-lssl",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)Externals/MGTemplateEngine $(inherited)";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -3683,11 +4070,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/CrashLytics-OSX",
-					"$(PROJECT_DIR)/Externals/CrashLytics-OSX",
-				);
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -3696,22 +4079,41 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/include",
-				);
 				INFOPLIST_FILE = "OSX/SpeechTimerOSX-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
 				MARKETING_VERSION = 2.4;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-l\"c++\"",
+					"-l\"sqlite3\"",
+					"-l\"z\"",
+					"-framework",
+					"\"AppCenter\"",
+					"-framework",
+					"\"AppCenterAnalytics\"",
+					"-framework",
+					"\"AppCenterCrashes\"",
+					"-framework",
+					"\"AppKit\"",
+					"-framework",
+					"\"CocoaLumberjack\"",
+					"-framework",
+					"\"Foundation\"",
+					"-framework",
+					"\"SystemConfiguration\"",
+					"-lcrypto",
+					"-lssl",
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)Externals/MGTemplateEngine $(inherited)";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -3813,7 +4215,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 221A16474ECDEC8F76551068 /* Pods-All-SpeechTimerBeta.debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -3857,9 +4258,7 @@
 				INFOPLIST_FILE = "OSX/SpeechTimerBeta-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.1e/lib",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -3874,7 +4273,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 1B2A56BC6E4BCE8A5696CD95 /* Pods-All-SpeechTimerBeta.release.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = MacAppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -3915,9 +4313,7 @@
 				INFOPLIST_FILE = "OSX/SpeechTimerBeta-Info.plist";
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/Externals/openssl-1.0.1e/lib",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.1e/lib",
-					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
+					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";

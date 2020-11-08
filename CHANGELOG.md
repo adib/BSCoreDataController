@@ -1,4 +1,11 @@
 
+# [Unreleased]
+
+## Fixed
+
+ - (iPadOS) Fix crash while clearing speech history -  [3499668227u](https://appcenter.ms/users/support-d5ot/apps/Speech-Timer-for-iOS/crashes/errors/3499668227u/overview).
+ 
+ 
 # 2020-07-18 - Speech Timer for macOS 2.4
 
 

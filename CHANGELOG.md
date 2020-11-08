@@ -1,5 +1,5 @@
 
-# [Unreleased]
+# [Unreleased] - Speech Timer for iOS 2.4.2
 
 ## Fixed
 

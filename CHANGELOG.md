@@ -1,5 +1,5 @@
 
-# [Unreleased] - Speech Timer for macOS 2.4
+# 2020-07-18 - Speech Timer for macOS 2.4
 
 
 ## Added

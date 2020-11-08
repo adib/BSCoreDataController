@@ -262,6 +262,15 @@
         [self.speechHistoryLogic deleteAllHistoryItems];
         [tableView deleteSections:[NSIndexSet indexSetWithIndexesInRange:NSMakeRange(0, sections)] withRowAnimation:UITableViewRowAnimationAutomatic];
     }]];
+    
+    UIPopoverPresentationController* alertPopover = alertCtrl.popoverPresentationController;
+    if (alertPopover) {
+        if ([sender isKindOfClass:[UIBarButtonItem class]]) {
+            alertPopover.barButtonItem = sender;
+        } else if([sender isKindOfClass:[UIView class]]) {
+            alertPopover.sourceView = sender;
+        }
+    }
     [self presentViewController:alertCtrl animated:YES completion:nil];
 }
 

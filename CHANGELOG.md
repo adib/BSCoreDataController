@@ -1,5 +1,5 @@
 
-# [Unreleased] - Speech Timer for iOS 2.4.2
+# 2020-11-9 Spech Timer for iOS 2.4.2
 
 ## Fixed
 

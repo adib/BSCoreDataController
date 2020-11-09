@@ -7,7 +7,7 @@
 //
 
 // temporarily disable App Center for ARM64
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
 #import <AppCenterAnalytics/AppCenterAnalytics.h>
 #endif
 
@@ -22,7 +22,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void)recordRetentionMessageLaunch
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch
              withProperties:@{
              }];
@@ -31,7 +31,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void)recordDataOpenFailOnLaunch
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch
              withProperties:@{
              }];
@@ -42,7 +42,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 - (void)recordStartTiming
 {
     DDLogDebug(@"Start Timing");
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTimingSession
              withProperties:@{
                  BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey: @"timing-start"
@@ -53,7 +53,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 - (void)recordStopTiming
 {
     DDLogDebug(@"Stop Timing");
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTimingSession
              withProperties:@{
                  BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey: @"timing-end"
@@ -65,14 +65,14 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordClearSpeechHistory;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconClearSpeechHistory];
 #endif
 }
 
 -(void) recordGenerateReport;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if !TARGET_CPU_ARM64
     [MSAnalytics trackEvent:BSAnalyticsBeaconExport];
 #endif
 }
@@ -82,7 +82,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconInAppPurchaseAttempt
              withProperties:@{
                  BSAnalyticsParameterProductIDKey: productID
@@ -92,7 +92,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordInAppPurchaseAttemptWithProductID:(NSString*) productID validated:(BOOL) validated;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconInAppPurchaseAttempt
              withProperties:@{
                  BSAnalyticsParameterProductIDKey: productID,
@@ -103,14 +103,14 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordDisplayTips;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconDisplayTips];
 #endif
 }
 
 -(void) recordDisplayMobileStore;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconDisplayMobileStore];
 #endif
 }
@@ -119,7 +119,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordSpeechTypeToggleEditMode:(BOOL) editing featureValid:(BOOL) validated;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeListEditMode
              withProperties:@{
                  BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false",
@@ -131,7 +131,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordSpeechTypeEditCompletedWithFeatureValid:(BOOL) validated;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeEdit
              withProperties:@{
                  BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
@@ -142,7 +142,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordSpeechTypeDeleteCompletedWithFeatureValid:(BOOL) validated;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeDelete
              withProperties:@{
                  BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"
@@ -153,7 +153,7 @@ NSString* BSAnalyticsBeaconSpeechTimingSessionEventPhaseKey = @"phase";
 
 -(void) recordSpeechTypeCreateWithFeatureValid:(BOOL) validated;
 {
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
     [MSAnalytics trackEvent:BSAnalyticsBeaconSpeechTypeCreate
              withProperties:@{
                  BSAnalyticsParameterFeatureValidated: validated ? @"true" : @"false"

@@ -7,7 +7,7 @@
 //
 #import <QuartzCore/QuartzCore.h>
 
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
 // temporarily disable App Center
 #import <AppCenter/AppCenter.h>
 #import <AppCenterAnalytics/AppCenterAnalytics.h>
@@ -185,7 +185,7 @@ enum {
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
     [self applicationDidFinishLaunching];
-#if ! (DEBUG && TARGET_CPU_ARM64)
+#if ! (TARGET_CPU_ARM64)
 // temporarily disable App Center for ARM64
     [MSAppCenter start:@"1810b372-9ac3-410d-a40f-d7e95d06b2cd" withServices:@[
       [MSAnalytics class],

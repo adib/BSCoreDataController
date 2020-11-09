@@ -80,7 +80,6 @@
 		C0289F711D1AD23E00CE52D3 /* LaunchStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */; };
 		C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC217758634001F3F23 /* QuartzCore.framework */; };
 		C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C02F8CC41775863D001F3F23 /* CoreGraphics.framework */; };
-		C0334D6A18853D09006F2C0A /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0334D6918853D09006F2C0A /* MacImages.xcassets */; };
 		C036BC00245BD91C008AA592 /* BSSpeechTimerPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */; };
 		C036BC02245BD921008AA592 /* BSSpeechTimerPresenter.m in Sources */ = {isa = PBXBuildFile; fileRef = C042747B24546A7E00453DC8 /* BSSpeechTimerPresenter.m */; };
 		C0379B4A17973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */; };
@@ -164,6 +163,8 @@
 		C07A4E4D245069D200B932E1 /* SpeechReportFactory.m in Sources */ = {isa = PBXBuildFile; fileRef = C07A4E48245069D200B932E1 /* SpeechReportFactory.m */; };
 		C07A4E4E2450F51A00B932E1 /* BSTimeIntervalFormatter.m in Sources */ = {isa = PBXBuildFile; fileRef = C03E7D9617E573D400D55C8B /* BSTimeIntervalFormatter.m */; };
 		C07C462718708D6300B0DB4F /* BSSpeechTimerMotionHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */; };
+		C07D7A432559569B005317B3 /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C07D7A3F2559569B005317B3 /* MacImages.xcassets */; };
+		C07D7A442559569B005317B3 /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C07D7A3F2559569B005317B3 /* MacImages.xcassets */; };
 		C080230D234848CB00E36A62 /* BSContentFitButton.m in Sources */ = {isa = PBXBuildFile; fileRef = C080230C234848CB00E36A62 /* BSContentFitButton.m */; };
 		C080230E234848CB00E36A62 /* BSContentFitButton.m in Sources */ = {isa = PBXBuildFile; fileRef = C080230C234848CB00E36A62 /* BSContentFitButton.m */; };
 		C0810C7517D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = C0810C7417D1D12000C837F9 /* BSSpeechTimerDisplayWindow.m */; };
@@ -484,7 +485,6 @@
 		C0DA7D95188D34A200D6FE40 /* UserDefaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = C027E60918589A3F0073C2B3 /* UserDefaults.plist */; };
 		C0DA7D97188D34A200D6FE40 /* pop.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634C179ABF8C00823647 /* pop.aif */; };
 		C0DA7D98188D34A200D6FE40 /* Preload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D3EE7A178ADDFD00F591F6 /* Preload.plist */; };
-		C0DA7D99188D34A200D6FE40 /* MacImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C0334D6918853D09006F2C0A /* MacImages.xcassets */; };
 		C0DA7D9B188D34A200D6FE40 /* alarm.aif in Resources */ = {isa = PBXBuildFile; fileRef = C09D634E179ABF8C00823647 /* alarm.aif */; };
 		C0DA7D9C188D34A200D6FE40 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C0DA7D9D188D34A200D6FE40 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0B903F5177335D6002694E4 /* InfoPlist.strings */; };
@@ -852,7 +852,6 @@
 		C02B83B524E919C300A6E79F /* libssl.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libssl.a; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
-		C0334D6918853D09006F2C0A /* MacImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = MacImages.xcassets; path = ../../SpeechTimer/MacImages.xcassets; sourceTree = "<group>"; };
 		C0379B4817973D42004F15B3 /* BSSpeechHistoryCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryCellViewIOS.h; sourceTree = "<group>"; };
 		C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryCellViewIOS.m; sourceTree = "<group>"; };
 		C0379B4B17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeSelectionViewControllerIOS.h; sourceTree = "<group>"; };
@@ -930,6 +929,7 @@
 		C07A4E48245069D200B932E1 /* SpeechReportFactory.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SpeechReportFactory.m; sourceTree = "<group>"; };
 		C07C462518708D6300B0DB4F /* BSSpeechTimerMotionHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerMotionHandler.h; sourceTree = "<group>"; };
 		C07C462618708D6300B0DB4F /* BSSpeechTimerMotionHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerMotionHandler.m; sourceTree = "<group>"; };
+		C07D7A3F2559569B005317B3 /* MacImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MacImages.xcassets; sourceTree = "<group>"; };
 		C080230B234848CB00E36A62 /* BSContentFitButton.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSContentFitButton.h; sourceTree = "<group>"; };
 		C080230C234848CB00E36A62 /* BSContentFitButton.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSContentFitButton.m; sourceTree = "<group>"; };
 		C0810C7317D1D12000C837F9 /* BSSpeechTimerDisplayWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerDisplayWindow.h; sourceTree = "<group>"; };
@@ -1392,14 +1392,6 @@
 			name = "Frameworks-OSX";
 			sourceTree = "<group>";
 		};
-		C022088E181272C800D2DEA4 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				C0334D6918853D09006F2C0A /* MacImages.xcassets */,
-			);
-			path = Resources;
-			sourceTree = "<group>";
-		};
 		C02B830F24E919C200A6E79F /* OpenSSL-1.1.1g */ = {
 			isa = PBXGroup;
 			children = (
@@ -1769,6 +1761,14 @@
 			path = Factories;
 			sourceTree = "<group>";
 		};
+		C07D7A3E2559569B005317B3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C07D7A3F2559569B005317B3 /* MacImages.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		C0810C6E17D1D10400C837F9 /* Windows */ = {
 			isa = PBXGroup;
 			children = (
@@ -1914,6 +1914,7 @@
 		C0B903BE1773347F002694E4 = {
 			isa = PBXGroup;
 			children = (
+				C07D7A3E2559569B005317B3 /* Resources */,
 				C07A4E3A244FCBEC00B932E1 /* 01_DomainEntities */,
 				C07A4E39244FCB1200B932E1 /* 02_BusinessLogic */,
 				C07A4E42244FCF5200B932E1 /* 03_ApplicationLogic */,
@@ -2044,7 +2045,6 @@
 				C0D36A831893876E00DB4BD6 /* SpeechTimerBeta.entitlements */,
 				C0FE9C7417880A1600834A15 /* SpeechTimerMac.entitlements */,
 				C06F7CCA186ABF4D0027E9BB /* Receigen */,
-				C022088E181272C800D2DEA4 /* Resources */,
 				C0556B7D17F323D0005856A7 /* AppLogic */,
 				C0810C6E17D1D10400C837F9 /* Windows */,
 				C0B904091773390C002694E4 /* WindowControllers */,
@@ -2697,12 +2697,12 @@
 				C027E60B18589A3F0073C2B3 /* UserDefaults.plist in Resources */,
 				C09D6350179ABF8C00823647 /* pop.aif in Resources */,
 				C0D3EE7C178ADDFD00F591F6 /* Preload.plist in Resources */,
-				C0334D6A18853D09006F2C0A /* MacImages.xcassets in Resources */,
 				C09D6356179ABF8C00823647 /* alarm.aif in Resources */,
 				C05843E417BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */,
 				C0B903F7177335D6002694E4 /* InfoPlist.strings in Resources */,
 				C0A677D5177EB0FC00A5AB68 /* BSUserInterfaceDefaults-OSX.plist in Resources */,
 				C0F269D117B8BADC004AE113 /* mark-yellow.wav in Resources */,
+				C07D7A432559569B005317B3 /* MacImages.xcassets in Resources */,
 				C0B903FD177335D6002694E4 /* Credits.rtf in Resources */,
 				C0F269D517B8BADC004AE113 /* mark-green.wav in Resources */,
 				C09D6353179ABF8C00823647 /* doorbell.aif in Resources */,
@@ -2739,7 +2739,7 @@
 				C0DA7D95188D34A200D6FE40 /* UserDefaults.plist in Resources */,
 				C0DA7D97188D34A200D6FE40 /* pop.aif in Resources */,
 				C0DA7D98188D34A200D6FE40 /* Preload.plist in Resources */,
-				C0DA7D99188D34A200D6FE40 /* MacImages.xcassets in Resources */,
+				C07D7A442559569B005317B3 /* MacImages.xcassets in Resources */,
 				C0DA7D9B188D34A200D6FE40 /* alarm.aif in Resources */,
 				C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */,
 				C0DA7D9C188D34A200D6FE40 /* HistoryMailTemplate.csv in Resources */,

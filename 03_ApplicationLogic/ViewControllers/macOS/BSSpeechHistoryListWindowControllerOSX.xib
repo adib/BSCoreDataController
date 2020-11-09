@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="11542" systemVersion="16B2657" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="17506" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaDFRPlugin" version="7104"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="11542"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaDFRPlugin" version="17008"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="17506"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
-        <capability name="the Touch Bar" message="Use a version of macOS with Touch Bar support." minToolsVersion="8.1" minSystemVersion="10.12.1" requiredIntegratedClassName="NSTouchBar"/>
+        <capability name="the Touch Bar" minToolsVersion="8.1" minSystemVersion="10.12.2" requiredIntegratedClassName="NSTouchBar"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="BSSpeechHistoryListWindowControllerOSX">
@@ -15,32 +15,31 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window title="Speech History" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" oneShot="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="1">
-            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES" unifiedTitleAndToolbar="YES"/>
+        <window title="Speech History" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="1">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
             <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="196" y="240" width="512" height="316"/>
-            <rect key="screenRect" x="0.0" y="0.0" width="1440" height="877"/>
-            <view key="contentView" id="2">
-                <rect key="frame" x="0.0" y="0.0" width="512" height="316"/>
-                <autoresizingMask key="autoresizingMask"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1600" height="875"/>
+            <view key="contentView" misplaced="YES" id="2">
+                <rect key="frame" x="0.0" y="0.0" width="507" height="293"/>
+                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 <subviews>
                     <scrollView autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1q3-zh-cWD">
-                        <rect key="frame" x="0.0" y="0.0" width="512" height="316"/>
+                        <rect key="frame" x="0.0" y="0.0" width="427" height="197"/>
                         <clipView key="contentView" id="Aqa-c7-p3b">
-                            <rect key="frame" x="1" y="0.0" width="510" height="315"/>
+                            <rect key="frame" x="1" y="1" width="425" height="180"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             <subviews>
                                 <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="sequential" columnSelection="YES" multipleSelection="NO" autosaveColumns="NO" rowSizeStyle="automatic" headerView="aOc-3G-5qk" viewBased="YES" id="l5Z-wE-wNf">
-                                    <rect key="frame" x="0.0" y="0.0" width="561" height="292"/>
-                                    <autoresizingMask key="autoresizingMask"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="570" height="157"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                     <size key="intercellSpacing" width="3" height="2"/>
                                     <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                     <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                     <tableColumns>
                                         <tableColumn width="90" minWidth="40" maxWidth="65535" id="kqt-ry-QCn">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Date/Time">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
                                             </tableHeaderCell>
@@ -52,12 +51,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="startTime" ascending="NO"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="iUi-cL-27U">
-                                                    <rect key="frame" x="1" y="1" width="90" height="17"/>
+                                                <tableCellView misplaced="YES" id="iUi-cL-27U">
+                                                    <rect key="frame" x="1" y="1" width="95" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1wz-jf-dhA">
-                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="99" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Pxp-yZ-bdv">
                                                                 <dateFormatter key="formatter" dateStyle="short" timeStyle="short" doesRelativeDateFormatting="YES" id="1US-8p-kQe"/>
                                                                 <font key="font" metaFont="system"/>
@@ -87,7 +86,6 @@
                                         </tableColumn>
                                         <tableColumn width="90" minWidth="40" maxWidth="65535" id="vpA-iG-PsH">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Orator">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
                                             </tableHeaderCell>
@@ -99,12 +97,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="oratorName"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="weh-x4-vJ7">
-                                                    <rect key="frame" x="94" y="1" width="90" height="17"/>
+                                                <tableCellView misplaced="YES" id="weh-x4-vJ7">
+                                                    <rect key="frame" x="99" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="ke1-S0-FwE">
-                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="94" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="YeF-pK-iSW">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -133,7 +131,6 @@
                                         </tableColumn>
                                         <tableColumn width="90" minWidth="10" maxWidth="3.4028234663852886e+38" id="EnM-Se-jMo">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Speech Type">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -145,12 +142,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="speechTypeName"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="Ch2-Kb-BXv">
-                                                    <rect key="frame" x="187" y="1" width="90" height="17"/>
+                                                <tableCellView misplaced="YES" id="Ch2-Kb-BXv">
+                                                    <rect key="frame" x="192" y="1" width="90" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="wCh-c2-SlL">
-                                                            <rect key="frame" x="-2" y="0.0" width="94" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="94" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="Table View Cell" id="Yw7-dq-Mkc">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -175,7 +172,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="23Y-j4-rrj">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Elapsed">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -187,12 +183,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="currentTime"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="NIH-O1-jp3">
-                                                    <rect key="frame" x="280" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="NIH-O1-jp3">
+                                                    <rect key="frame" x="285" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="T8b-CK-wwP">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" title="Table View Cell" id="WL5-Nd-T21">
                                                                 <font key="font" metaFont="system"/>
                                                                 <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
@@ -221,7 +217,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="2n5-V9-dZi">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Green">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -233,12 +228,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkGreen"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="MAc-70-Zeu">
-                                                    <rect key="frame" x="327" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="MAc-70-Zeu">
+                                                    <rect key="frame" x="332" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="P6L-qQ-Qcl">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="vmj-oP-HPj">
                                                                 <customFormatter key="formatter" id="LfB-7h-2be" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -265,7 +260,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="hwI-5r-i74">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Yellow">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -277,12 +271,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkYellow"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="cIT-Tm-6z9">
-                                                    <rect key="frame" x="374" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="cIT-Tm-6z9">
+                                                    <rect key="frame" x="379" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="aqw-Gh-XJk">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="CDe-hw-DEf">
                                                                 <customFormatter key="formatter" id="Lzf-ZR-GMW" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -309,7 +303,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="3jr-ry-Fqh">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Red">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -321,12 +314,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkRed"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="hXd-N2-KqC">
-                                                    <rect key="frame" x="421" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="hXd-N2-KqC">
+                                                    <rect key="frame" x="426" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="ZSE-qp-bg9">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="qOC-vs-L6X">
                                                                 <customFormatter key="formatter" id="XKb-tW-oj9" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -353,7 +346,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="OKU-9N-qNK">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Blink">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -365,12 +357,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkBlink"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="9Nh-Hi-XNp">
-                                                    <rect key="frame" x="468" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="9Nh-Hi-XNp">
+                                                    <rect key="frame" x="473" y="1" width="44" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="1PJ-9D-z18">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="48" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="Vp9-2J-b4o">
                                                                 <customFormatter key="formatter" id="l1G-2C-nSA" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -397,7 +389,6 @@
                                         </tableColumn>
                                         <tableColumn width="44" minWidth="10" maxWidth="54" id="guy-sV-6BG">
                                             <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Stop">
-                                                <font key="font" metaFont="smallSystem"/>
                                                 <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
                                                 <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                             </tableHeaderCell>
@@ -409,12 +400,12 @@
                                             <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="timeMarkStop"/>
                                             <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
                                             <prototypeCellViews>
-                                                <tableCellView id="gYT-VF-4Tu">
-                                                    <rect key="frame" x="515" y="1" width="44" height="17"/>
+                                                <tableCellView misplaced="YES" id="gYT-VF-4Tu">
+                                                    <rect key="frame" x="520" y="1" width="48" height="17"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                     <subviews>
                                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="UIz-V2-cSR">
-                                                            <rect key="frame" x="-2" y="0.0" width="48" height="17"/>
+                                                            <rect key="frame" x="-2" y="0.0" width="52" height="16"/>
                                                             <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" alignment="center" id="MFm-mp-p24">
                                                                 <customFormatter key="formatter" id="Dr1-oa-sv4" customClass="BSTimeIntervalFormatter"/>
                                                                 <font key="font" metaFont="system"/>
@@ -451,15 +442,15 @@
                             </subviews>
                         </clipView>
                         <scroller key="horizontalScroller" verticalHuggingPriority="750" horizontal="YES" id="2fr-2R-qEN">
-                            <rect key="frame" x="1" y="299" width="510" height="16"/>
+                            <rect key="frame" x="1" y="181" width="425" height="15"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
                         <scroller key="verticalScroller" hidden="YES" verticalHuggingPriority="750" horizontal="NO" id="g3G-PA-jX7">
                             <rect key="frame" x="495" y="17" width="16" height="298"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </scroller>
-                        <tableHeaderView key="headerView" id="aOc-3G-5qk">
-                            <rect key="frame" x="0.0" y="0.0" width="561" height="23"/>
+                        <tableHeaderView key="headerView" wantsLayer="YES" id="aOc-3G-5qk">
+                            <rect key="frame" x="0.0" y="0.0" width="570" height="23"/>
                             <autoresizingMask key="autoresizingMask"/>
                         </tableHeaderView>
                     </scrollView>
@@ -475,10 +466,10 @@
                         <touchBarItem id="OfK-eG-6mV">
                             <viewController key="viewController" id="iSE-Ff-fSU">
                                 <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="oCk-kv-OMN">
-                                    <rect key="frame" x="0.0" y="0.0" width="180" height="30"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="162" height="30"/>
                                     <buttonCell key="cell" type="push" title="Mail Speech History" bezelStyle="rounded" image="BSEmailTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Kci-A3-sUr">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                        <font key="font" metaFont="system"/>
+                                        <font key="font" usesAppearanceFont="YES"/>
                                     </buttonCell>
                                     <connections>
                                         <action selector="mailSpeechHistory:" target="-1" id="NbN-XR-cmg"/>
@@ -489,10 +480,10 @@
                         <touchBarItem id="Tc2-AO-ZXb">
                             <viewController key="viewController" id="hTC-ln-oYY">
                                 <button key="view" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="BZT-E6-f2o">
-                                    <rect key="frame" x="0.0" y="0.0" width="126" height="30"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="108" height="30"/>
                                     <buttonCell key="cell" type="push" title="Save As CSV" bezelStyle="rounded" image="BSExportCSVTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="F7g-UQ-Yqc">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                        <font key="font" metaFont="system"/>
+                                        <font key="font" usesAppearanceFont="YES"/>
                                     </buttonCell>
                                     <connections>
                                         <action selector="exportSpeechHistory:" target="-2" id="Iae-Sr-5BR"/>
@@ -508,7 +499,7 @@
                                     <rect key="frame" x="0.0" y="0.0" width="126" height="30"/>
                                     <buttonCell key="cell" type="push" title="Clear History" bezelStyle="rounded" image="BSRemoveAllTemplate" imagePosition="left" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="5vR-9s-RDM">
                                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                        <font key="font" metaFont="system"/>
+                                        <font key="font" usesAppearanceFont="YES"/>
                                     </buttonCell>
                                     <connections>
                                         <action selector="removeAllHistoryItems:" target="-2" id="ed6-t5-2Do"/>
@@ -521,9 +512,7 @@
             </view>
             <toolbar key="toolbar" implicitIdentifier="FE2A7E5B-C350-4865-A9A5-BB3C63C7DE2A" autosavesConfiguration="NO" displayMode="iconOnly" sizeMode="regular" id="DPs-Uu-Wx3">
                 <allowedToolbarItems>
-                    <toolbarItem implicitItemIdentifier="783E64E4-08B0-49AA-934F-90EA4ECD337D" label="Mail" paletteLabel="Mail" toolTip="Compose a new e-mail containing the speech history items" image="BSEmailTemplate" id="wlr-xP-BPl">
-                        <size key="minSize" width="28" height="28"/>
-                        <size key="maxSize" width="32" height="32"/>
+                    <toolbarItem implicitItemIdentifier="783E64E4-08B0-49AA-934F-90EA4ECD337D" label="Mail" paletteLabel="Mail" toolTip="Compose a new e-mail containing the speech history items" image="BSEmailTemplate" sizingBehavior="auto" id="wlr-xP-BPl">
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="YA2-ag-WSC">
                             <rect key="frame" x="1" y="14" width="28" height="28"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -539,9 +528,7 @@
                             <action selector="mailSpeechHistory:" target="-1" id="Ey2-d2-kom"/>
                         </connections>
                     </toolbarItem>
-                    <toolbarItem implicitItemIdentifier="902EC96B-005C-4BA3-8624-57F8D2ACB641" label="Export" paletteLabel="Export" toolTip="Saves a copy of the speech history into a file" image="BSExportCSVTemplate" id="hwQ-aN-hX2">
-                        <size key="minSize" width="28" height="28"/>
-                        <size key="maxSize" width="32" height="32"/>
+                    <toolbarItem implicitItemIdentifier="902EC96B-005C-4BA3-8624-57F8D2ACB641" label="Export" paletteLabel="Export" toolTip="Saves a copy of the speech history into a file" image="BSExportCSVTemplate" sizingBehavior="auto" id="hwQ-aN-hX2">
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="ECW-oK-lbX">
                             <rect key="frame" x="7" y="14" width="28" height="28"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -556,9 +543,7 @@
                     </toolbarItem>
                     <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="jfN-XQ-zE9"/>
                     <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="uJD-HK-fHR"/>
-                    <toolbarItem implicitItemIdentifier="3E49112B-FB64-4412-84A2-1FCC7620A754" label="Clear" paletteLabel="Clear" toolTip="Removes all speech history items" image="BSRemoveAllTemplate" id="01U-hV-J0E">
-                        <size key="minSize" width="28" height="28"/>
-                        <size key="maxSize" width="32" height="32"/>
+                    <toolbarItem implicitItemIdentifier="3E49112B-FB64-4412-84A2-1FCC7620A754" label="Clear" paletteLabel="Clear" toolTip="Removes all speech history items" image="BSRemoveAllTemplate" sizingBehavior="auto" id="01U-hV-J0E">
                         <button key="view" horizontalHuggingPriority="750" verticalHuggingPriority="750" id="j0b-J2-ZS5">
                             <rect key="frame" x="4" y="14" width="28" height="28"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
@@ -582,6 +567,7 @@
             <connections>
                 <outlet property="delegate" destination="-2" id="4"/>
             </connections>
+            <point key="canvasLocation" x="674" y="92"/>
         </window>
         <arrayController mode="entity" entityName="SpeechLog" fetchPredicateFormat="completed == YES" automaticallyPreparesContent="YES" id="jgX-1J-e4r" userLabel="History List Array Controller">
             <connections>

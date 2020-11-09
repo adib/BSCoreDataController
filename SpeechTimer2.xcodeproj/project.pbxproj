@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -117,6 +117,11 @@
 		C05BD21D23098705001B133A /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
+		C0656230255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
+		C0656231255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
+		C0656232255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
+		C0656233255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
+		C0656234255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
 		C0659A821897E9A7003F4EDA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = C0C06F511775617B004FF4B4 /* Credits.rtf */; };
 		C06A44B81D1E6B5C009B56AE /* LaunchStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */; };
 		C06BD6CB17B9EA6C004CB1F8 /* HistoryMailTemplate.html in Resources */ = {isa = PBXBuildFile; fileRef = C06BD6C917B9EA6C004CB1F8 /* HistoryMailTemplate.html */; };
@@ -848,8 +853,6 @@
 		C02B83B024E919C300A6E79F /* idea.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = idea.h; sourceTree = "<group>"; };
 		C02B83B124E919C300A6E79F /* lhash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lhash.h; sourceTree = "<group>"; };
 		C02B83B224E919C300A6E79F /* asn1err.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = asn1err.h; sourceTree = "<group>"; };
-		C02B83B424E919C300A6E79F /* libcrypto.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libcrypto.a; sourceTree = "<group>"; };
-		C02B83B524E919C300A6E79F /* libssl.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libssl.a; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
 		C0379B4817973D42004F15B3 /* BSSpeechHistoryCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryCellViewIOS.h; sourceTree = "<group>"; };
@@ -893,6 +896,7 @@
 		C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryReportTests.m; sourceTree = "<group>"; };
 		C06330FA18B4E7A6006ABF50 /* ILTranslucentView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ILTranslucentView.h; path = Source/ILTranslucentView.h; sourceTree = "<group>"; };
 		C06330FB18B4E7A6006ABF50 /* ILTranslucentView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ILTranslucentView.m; path = Source/ILTranslucentView.m; sourceTree = "<group>"; };
+		C065622F255975F300BB7588 /* openssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = openssl.xcframework; sourceTree = "<group>"; };
 		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
 		C06BD6CA17B9EA6C004CB1F8 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = id; path = id.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
 		C06BD6CD17B9EA75004CB1F8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = en; path = en.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
@@ -1186,6 +1190,7 @@
 				C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */,
 				C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */,
 				C0A8949C188D3B9A0082CE08 /* UIKit.framework in Frameworks */,
+				C0656234255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C0A8949D188D3B9A0082CE08 /* Foundation.framework in Frameworks */,
 				C0A8949E188D3B9A0082CE08 /* CoreGraphics.framework in Frameworks */,
 				839421E0DB8A4D4E9CEF5BC5 /* Pods_All_SpeechTimerHDbeta.framework in Frameworks */,
@@ -1210,6 +1215,7 @@
 				C0C7B4571787B66D0077043B /* CoreData.framework in Frameworks */,
 				C0A677C2177E89C600A5AB68 /* StoreKit.framework in Frameworks */,
 				C0B903CD1773349C002694E4 /* UIKit.framework in Frameworks */,
+				C0656230255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C0B903CF1773349C002694E4 /* Foundation.framework in Frameworks */,
 				C0B903D11773349C002694E4 /* CoreGraphics.framework in Frameworks */,
 				6CC3FE5D7C757445214CC3AE /* Pods_All_SpeechTimerHD.framework in Frameworks */,
@@ -1225,6 +1231,7 @@
 				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
 				C026976217C9ED6100DE36B7 /* CoreGraphics.framework in Frameworks */,
+				C0656231255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C026976017C9ED5900DE36B7 /* QuartzCore.framework in Frameworks */,
 				C01B9DD117C925B400F16CA7 /* AudioToolbox.framework in Frameworks */,
 				C01B9DCD17C9251000F16CA7 /* libicucore.dylib in Frameworks */,
@@ -1242,6 +1249,7 @@
 				C026975617C9E9FA00DE36B7 /* AudioToolbox.framework in Frameworks */,
 				C026975517C9E9EE00DE36B7 /* AddressBook.framework in Frameworks */,
 				C02F8CC51775863D001F3F23 /* CoreGraphics.framework in Frameworks */,
+				C0656232255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C02F8CC317758634001F3F23 /* QuartzCore.framework in Frameworks */,
 				C0C06F471775617B004FF4B4 /* Cocoa.framework in Frameworks */,
 				91C757A6EABD6D7933470FF6 /* Pods_All_SpeechTimerScaffold.framework in Frameworks */,
@@ -1260,6 +1268,7 @@
 				C01928411D02A9B3006A94FC /* libssl.a in Frameworks */,
 				C0DA7D8A188D34A200D6FE40 /* QuartzCore.framework in Frameworks */,
 				C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */,
+				C0656233255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C0DA7D8B188D34A200D6FE40 /* AudioToolbox.framework in Frameworks */,
 				C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */,
 				C0DA7D90188D34A200D6FE40 /* Cocoa.framework in Frameworks */,
@@ -1395,8 +1404,8 @@
 		C02B830F24E919C200A6E79F /* OpenSSL-1.1.1g */ = {
 			isa = PBXGroup;
 			children = (
+				C065622F255975F300BB7588 /* openssl.xcframework */,
 				C02B831024E919C200A6E79F /* include */,
-				C02B83B324E919C300A6E79F /* lib-macOS */,
 			);
 			path = "OpenSSL-1.1.1g";
 			sourceTree = "<group>";
@@ -1589,15 +1598,6 @@
 				C02B83B224E919C300A6E79F /* asn1err.h */,
 			);
 			path = openssl;
-			sourceTree = "<group>";
-		};
-		C02B83B324E919C300A6E79F /* lib-macOS */ = {
-			isa = PBXGroup;
-			children = (
-				C02B83B424E919C300A6E79F /* libcrypto.a */,
-				C02B83B524E919C300A6E79F /* libssl.a */,
-			);
-			path = "lib-macOS";
 			sourceTree = "<group>";
 		};
 		C0556B7D17F323D0005856A7 /* AppLogic */ = {
@@ -3588,7 +3588,11 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				INFOPLIST_FILE = CommonLogicTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.ios.CommonLogicTests;
@@ -3624,7 +3628,11 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				INFOPLIST_FILE = CommonLogicTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.ios.CommonLogicTests;
@@ -4038,14 +4046,15 @@
 					"\"Foundation\"",
 					"-framework",
 					"\"SystemConfiguration\"",
-					"-lcrypto",
-					"-lssl",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)Externals/MGTemplateEngine $(inherited)";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)Externals/MGTemplateEngine",
+					"$(inherited)",
+				);
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -4106,14 +4115,15 @@
 					"\"Foundation\"",
 					"-framework",
 					"\"SystemConfiguration\"",
-					"-lcrypto",
-					"-lssl",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)Externals/MGTemplateEngine $(inherited)";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)Externals/MGTemplateEngine",
+					"$(inherited)",
+				);
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

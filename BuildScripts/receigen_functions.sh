@@ -40,6 +40,6 @@ function check_generate()
     
     # Generate the header file if needed
     if [ "x$SKIP" = "x" ]; then
-        $RECEIGEN --os "$OS_TYPE" --prefix "$RECEIGEN_PREFIX" --success "$RECEIGEN_SUCCESS" --failure "$RECEIGEN_FAIL" --identifier $IDENTIFIER --version $VERSION > "$HEADER"
+        $RECEIGEN   --openssl-version 1.1  --os "$OS_TYPE" --prefix "$RECEIGEN_PREFIX" --success "$RECEIGEN_SUCCESS" --failure "$RECEIGEN_FAIL" --identifier $IDENTIFIER --version $VERSION > "$HEADER"
     fi
 }

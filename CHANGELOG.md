@@ -1,3 +1,10 @@
+# 2020-11-10 Speech Timer for macOS 2.5
+
+## Changed
+
+ - Apple Silicon support.
+ - Moved OpenSSL to use XCFrameworks.
+
 
 # 2020-11-9 Spech Timer for iOS 2.4.2
 

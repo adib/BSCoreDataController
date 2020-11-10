@@ -152,13 +152,6 @@
     CALayer* layer = view.layer;
     [layer addAnimation:blurAnimation forKey:blurAnimation.keyPath];
     [layer addAnimation:colorAnimation forKey:colorAnimation.keyPath];
-    
-    
-    [view.layer addAnimation:blurAnimation forKey:@"filters.blur.inputRadius"];
-    BSTranslucentColorFilter* colorFilter = [BSTranslucentColorFilter new];
-    [colorFilter setDefaults];
-    [colorFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
-    colorFilter.name = @"color";
 }
 
 

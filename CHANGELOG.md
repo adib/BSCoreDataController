@@ -1,3 +1,11 @@
+
+# [Unreleased] Speech Timer for macOS 2.5.1
+
+## Fixed
+
+ - Color signaling in Timer Display window. Apperently Big Sur doesn't support custom `CIFilter` subclasses any longer, which caused it to break.
+
+
 # 2020-11-10 Speech Timer for macOS 2.5
 
 ## Changed

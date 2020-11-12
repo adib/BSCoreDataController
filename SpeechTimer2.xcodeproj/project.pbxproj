@@ -204,7 +204,6 @@
 		C09D6362179AE64500823647 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C09D6361179AE64500823647 /* AudioToolbox.framework */; };
 		C09EB46E1874515F00A63485 /* BSAdvertisingManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C09EB46D1874515F00A63485 /* BSAdvertisingManager.m */; };
 		C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A13694181036DD001DB402 /* WebKit.framework */; };
-		C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */; };
 		C0A5537917BA40D700C6326E /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C0A5537817BA40D700C6326E /* MessageUI.framework */; };
 		C0A677BB177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
 		C0A677BC177E884600A5AB68 /* BSUserInterfaceDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A677BA177E884600A5AB68 /* BSUserInterfaceDefaults.m */; };
@@ -463,7 +462,6 @@
 		C0DA7D70188D34A200D6FE40 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0DA7D72188D34A200D6FE40 /* BSSpeechLogMemo.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C491788055300834A15 /* BSSpeechLogMemo.m */; };
 		C0DA7D73188D34A200D6FE40 /* BSDisplayTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */; };
-		C0DA7D74188D34A200D6FE40 /* BSTranslucentColorFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */; };
 		C0DA7D75188D34A200D6FE40 /* KSExtensibleManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0C7B4511787B2300077043B /* KSExtensibleManagedObject.m */; };
 		C0DA7D76188D34A200D6FE40 /* BSSpeechLog.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C4B1788055300834A15 /* BSSpeechLog.m */; };
 		C0DA7D77188D34A200D6FE40 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
@@ -979,8 +977,6 @@
 		C09FE32817D37319009CFC9E /* BSManagedDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSManagedDocument.h; sourceTree = "<group>"; };
 		C09FE32917D37319009CFC9E /* BSManagedDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSManagedDocument.m; sourceTree = "<group>"; };
 		C0A13694181036DD001DB402 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
-		C0A2BB5918157CE400E49816 /* BSTranslucentColorFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSTranslucentColorFilter.h; sourceTree = "<group>"; };
-		C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSTranslucentColorFilter.m; sourceTree = "<group>"; };
 		C0A3614A22957C4200FA01E8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		C0A3614B22957C4200FA01E8 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
 		C0A5537817BA40D700C6326E /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS7.0.sdk/System/Library/Frameworks/MessageUI.framework; sourceTree = DEVELOPER_DIR; };
@@ -1605,8 +1601,6 @@
 			children = (
 				C0556B8217F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.h */,
 				C0556B8317F32422005856A7 /* BSCurrentTimeAttributedStringDisplayValueTransformer.m */,
-				C0A2BB5918157CE400E49816 /* BSTranslucentColorFilter.h */,
-				C0A2BB5A18157CE400E49816 /* BSTranslucentColorFilter.m */,
 			);
 			path = AppLogic;
 			sourceTree = "<group>";
@@ -3309,7 +3303,6 @@
 				C0AC6D781DDBD21E008EDF6E /* BSTimerControlTouchBarController.m in Sources */,
 				C0FE9C5A1788055300834A15 /* BSSpeechLogMemo.m in Sources */,
 				C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */,
-				C0A2BB6018157E1B00E49816 /* BSTranslucentColorFilter.m in Sources */,
 				C0C7B4541787B4CC0077043B /* KSExtensibleManagedObject.m in Sources */,
 				C0FE9C5D1788055300834A15 /* BSSpeechLog.m in Sources */,
 				C0A8D7B024556188000C1D94 /* RouterSupport.m in Sources */,
@@ -3428,7 +3421,6 @@
 				C0A6A725246FBC74005C0DEE /* BSProductItemInteractor.m in Sources */,
 				C0DA7D72188D34A200D6FE40 /* BSSpeechLogMemo.m in Sources */,
 				C0DA7D73188D34A200D6FE40 /* BSDisplayTextField.m in Sources */,
-				C0DA7D74188D34A200D6FE40 /* BSTranslucentColorFilter.m in Sources */,
 				C0DA7D75188D34A200D6FE40 /* KSExtensibleManagedObject.m in Sources */,
 				C0DA7D76188D34A200D6FE40 /* BSSpeechLog.m in Sources */,
 				C0DA7D77188D34A200D6FE40 /* UIExtras.m in Sources */,
@@ -3782,7 +3774,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 81;
+				CURRENT_PROJECT_VERSION = 83;
 				ENABLE_BITCODE = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -3829,7 +3821,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 81;
+				CURRENT_PROJECT_VERSION = 83;
 				ENABLE_BITCODE = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -4024,7 +4016,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				MARKETING_VERSION = 2.5;
+				MARKETING_VERSION = 2.5.1;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -4094,7 +4086,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				MARKETING_VERSION = 2.5;
+				MARKETING_VERSION = 2.5.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

@@ -34,8 +34,10 @@
 
 @end
 
+NSString* const kFlagBlurFilterName = @"blur";
+
 @implementation BSSpeechTimerDisplayWindowController {
-    NSView __weak* _flagView;
+    NSBox* _flagView;
 }
 
 +(NSUInteger) defaultWindowStyleMask
@@ -104,7 +106,6 @@
         return;
     }
     
-    NSView* view = _flagView;
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     
     NSColor* flagColor;
@@ -141,15 +142,17 @@
         return animation;
     };
     
-    CABasicAnimation* blurAnimation = createAnimation(@"filters.translucent.inputRadius");
+    NSString* blurRadiusKeyPath = [NSString stringWithFormat:@"backgroundFilters.%@.%@", kFlagBlurFilterName, kCIInputRadiusKey];
+    CABasicAnimation* blurAnimation = createAnimation(blurRadiusKeyPath);
     blurAnimation.fromValue = @(0);
     blurAnimation.toValue  = @(10);
     
-    CABasicAnimation* colorAnimation = createAnimation(@"filters.translucent.inputColor");
-    colorAnimation.fromValue = [[CIColor alloc] initWithColor:[NSColor clearColor]];
-    colorAnimation.toValue = [[CIColor alloc] initWithColor:flagColor];
-    
-    CALayer* layer = view.layer;
+
+    CABasicAnimation* colorAnimation = createAnimation(@"backgroundColor");
+    colorAnimation.fromValue = (__bridge id)[[NSColor clearColor] CGColor];
+    colorAnimation.toValue = (__bridge id) [flagColor CGColor];
+
+    CALayer* layer = _flagView.layer;
     [layer addAnimation:blurAnimation forKey:blurAnimation.keyPath];
     [layer addAnimation:colorAnimation forKey:colorAnimation.keyPath];
 }
@@ -208,10 +211,48 @@
         box.borderColor = [NSColor clearColor];
         box.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
         box.contentViewMargins = NSZeroSize;
+        box.wantsLayer = YES;
+        box.layer.cornerRadius = cornerRadius;
         
         [rootWrapper addSubview:box];
         [contentView addSubview:rootWrapper];
         
+        NSBox* flagView = [[NSBox alloc] initWithFrame:bounds];
+        flagView.boxType = NSBoxCustom;
+        flagView.borderType = NSNoBorder;
+        flagView.borderWidth = 0;
+        flagView.cornerRadius = cornerRadius;
+        flagView.borderColor = [NSColor clearColor];
+        flagView.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+        flagView.contentViewMargins = NSZeroSize;
+        
+        flagView.wantsLayer = YES;
+        CALayer* flagLayer = flagView.layer;
+        flagLayer.backgroundColor = [[NSColor clearColor] CGColor];
+        flagLayer.cornerRadius = cornerRadius;
+        
+        CIFilter* softLightFilter = [CIFilter filterWithName:@"CISoftLightBlendMode"];
+        [softLightFilter setDefaults];
+        flagView.compositingFilter = softLightFilter;
+
+        CIFilter* blurFilter = [CIFilter filterWithName:@"CIGaussianBlur"];
+        [blurFilter setDefaults];
+        [blurFilter setValue:@(0) forKey:kCIInputRadiusKey];
+        blurFilter.name = kFlagBlurFilterName;
+        
+        // https://stackoverflow.com/a/18138742/199360
+        CIFilter* clampFilter = [CIFilter filterWithName:@"CIAffineClamp"];
+        [clampFilter setDefaults];
+        CGAffineTransform xform = CGAffineTransformMakeScale(1.0, 1.0);
+        [clampFilter setValue:[NSValue valueWithBytes:&xform
+                                                   objCType:@encode(CGAffineTransform)]
+                             forKey:kCIInputTransformKey];
+        flagView.backgroundFilters = @[clampFilter, blurFilter];
+
+        _flagView = flagView;
+        
+        [rootWrapper addSubview:flagView];
+
         if(NSAppKitVersionNumber >= NSAppKitVersionNumber10_10_5) {
             box.fillColor = [NSColor clearColor];
 
@@ -233,18 +274,6 @@
         
         window.opaque = NO;
         window.backgroundColor = [NSColor clearColor];
-        _flagView = box;
-        
-        if (_flagView) {
-            _flagView.wantsLayer = YES;
-            BSTranslucentColorFilter* translucentFilter = [BSTranslucentColorFilter new];
-            [translucentFilter setDefaults];
-            [translucentFilter setValue:[[CIColor alloc] initWithColor:[NSColor clearColor]] forKey:@"inputColor"];
-            [translucentFilter setValue:@(0) forKey:kCIInputRadiusKey];
-            translucentFilter.name = @"translucent";
-            
-            _flagView.layer.filters = @[translucentFilter];
-        }
         
         NSDictionary* layoutMetrics = [params layoutMetrics];
         if ([view respondsToSelector:@selector(setLayerUsesCoreImageFilters:)]) {

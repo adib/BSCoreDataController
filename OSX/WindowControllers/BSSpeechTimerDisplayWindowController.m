@@ -10,7 +10,6 @@
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"
 #import "AppKitAdditions.h"
-#import "BSTranslucentColorFilter.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechType.h"
 #import "BSSpeechLog.h"

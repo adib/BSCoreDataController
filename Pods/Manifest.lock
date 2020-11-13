@@ -1,18 +1,18 @@
 PODS:
-  - AppCenter (3.3.1):
-    - AppCenter/Analytics (= 3.3.1)
-    - AppCenter/Crashes (= 3.3.1)
-  - AppCenter/Analytics (3.3.1):
+  - AppCenter (4.0.0):
+    - AppCenter/Analytics (= 4.0.0)
+    - AppCenter/Crashes (= 4.0.0)
+  - AppCenter/Analytics (4.0.0):
     - AppCenter/Core
-  - AppCenter/Core (3.3.1)
-  - AppCenter/Crashes (3.3.1):
+  - AppCenter/Core (4.0.0)
+  - AppCenter/Crashes (4.0.0):
     - AppCenter/Core
   - CocoaLumberjack (3.6.1):
     - CocoaLumberjack/Core (= 3.6.1)
   - CocoaLumberjack/Core (3.6.1)
 
 DEPENDENCIES:
-  - AppCenter (= 3.3.1)
+  - AppCenter (= 4.0.0)
   - CocoaLumberjack (= 3.6.1)
 
 SPEC REPOS:
@@ -21,9 +21,9 @@ SPEC REPOS:
     - CocoaLumberjack
 
 SPEC CHECKSUMS:
-  AppCenter: 76ecf7e959a68e36b0fd314e8dc5897660214423
+  AppCenter: 51351e0121e40ba75e28ecb7de5c2e69d480df5e
   CocoaLumberjack: b17ae15142558d08bbacf69775fa10c4abbebcc9
 
-PODFILE CHECKSUM: 6281f7ef88242b5b25746b73090e426045af63f0
+PODFILE CHECKSUM: c264008edcb02590181f305d8595577439579da8
 
-COCOAPODS: 1.9.3
+COCOAPODS: 1.10.0

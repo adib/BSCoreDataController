@@ -7,12 +7,10 @@
 //
 #import <QuartzCore/QuartzCore.h>
 
-#if ! (TARGET_CPU_ARM64)
 // temporarily disable App Center
 #import <AppCenter/AppCenter.h>
 #import <AppCenterAnalytics/AppCenterAnalytics.h>
 #import <AppCenterCrashes/AppCenterCrashes.h>
-#endif
 
 #import "FoundationAdditions.h"
 #import "SpeechTimerConstants.h"

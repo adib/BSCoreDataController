@@ -74,7 +74,6 @@ typedef NSFont XXFont;
 
 - (void)drawRect:(CGRect)rect
 {
-    
 #if TARGET_OS_IPHONE
     const CGContextRef context = UIGraphicsGetCurrentContext();
 #else
@@ -98,6 +97,7 @@ typedef NSFont XXFont;
     NSString* standardLongTimeString = nil;
     BSTimeIntervalView_CalculateStandardStrings(&timeComponentSeparator, &standardShortTimeString, &standardLongTimeString);
     const NSTimeInterval displayedTime = self.displayedTime;
+    
     
     [self calculateMetrics];
 
@@ -184,8 +184,13 @@ typedef NSFont XXFont;
 -(void) calculateMetrics
 {
     CGRect myBounds = self.bounds;
+#if TARGET_OS_IPHONE
+    const BOOL inLiveResize = NO;
+#else
+    const BOOL inLiveResize = [self inLiveResize];
+#endif
         // measure attributes if needed
-    if (!_measuredAttributes  || !CGRectEqualToRect(myBounds, _lastMeasuredBounds)) {
+    if (!_measuredAttributes  || (!CGRectEqualToRect(myBounds, _lastMeasuredBounds) && !inLiveResize)) {
         NSString* timeComponentSeparator = nil;
         NSString* standardShortTimeString = nil;
         NSString* standardLongTimeString = nil;
@@ -256,6 +261,14 @@ typedef NSFont XXFont;
         _lastMeasuredBounds = myBounds;
     }
 }
+
+#if !TARGET_OS_IPHONE
+-(void) viewDidEndLiveResize
+{
+    [super viewDidEndLiveResize];
+    [self setNeedsDisplay:YES];
+}
+#endif
 
 
 

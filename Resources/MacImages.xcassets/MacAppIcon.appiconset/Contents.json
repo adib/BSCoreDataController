@@ -13,13 +13,13 @@
       "size" : "16x16"
     },
     {
-      "filename" : "macOS-Icons-small_32.png",
+      "filename" : "macOS-Icons-Small_32.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "32x32"
     },
     {
-      "filename" : "macOS-Icons-small_32@2x.png",
+      "filename" : "macOS-Icons-Small_32@2x.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "32x32"

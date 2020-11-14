@@ -1,5 +1,5 @@
 
-# [Unreleased] Speech Timer for macOS 2.6
+# 2020-11-14 Speech Timer for macOS 2.6
 
 ## Changed
 

@@ -1,6 +1,14 @@
 
-# [Unreleased] Speech Timer for macOS 2.5.1
+# [Unreleased] Speech Timer for macOS 2.6
 
+## Changed
+
+ - Corner radius of Timer Display window and its timer lights now matches Big Sur's larger window border radius, when run in it.
+ - Optimized Timer Display  window resizing speed – don't redraw during live-resize to make the UI more responsive.
+ - Application icon now matches Big Sur's style.
+ - Updated to App Center 4.0.0 which adds ARM64 support.
+ 
+ 
 ## Fixed
 
  - Color signaling in Timer Display window. Apperently Big Sur doesn't support custom `CIFilter` subclasses any longer, which caused it to break.

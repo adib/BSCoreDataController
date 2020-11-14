@@ -69,13 +69,19 @@
 
 -(void) calculateTextAttributes
 {
+    const BOOL inLiveResize = [self inLiveResize];
     NSRect currentBounds = self.bounds;
     NSSize currentSize = currentBounds.size;
     
-    if (!CGSizeEqualToSize(currentSize, _lastSize)) {
-        _lastSize = currentSize;
-        self.textAttributes[NSFontAttributeName] = [self fontForWidth:currentSize.width];
+    
+    if (inLiveResize || CGSizeEqualToSize(currentSize, _lastSize)) {
+        // metrics hasn't changed or in live resize, skip calculate attributes
+        return;
     }
+    
+    _lastSize = currentSize;
+    self.textAttributes[NSFontAttributeName] = [self fontForWidth:currentSize.width];
+
 }
 
 - (id)initWithFrame:(NSRect)frame
@@ -112,6 +118,11 @@
     return NSZeroSize;
 }
 
+-(void)viewDidEndLiveResize
+{
+    [super viewDidEndLiveResize];
+    [self setNeedsDisplay:YES];
+}
 
 #pragma mark Property Access
 

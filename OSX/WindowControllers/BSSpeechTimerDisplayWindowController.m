@@ -192,6 +192,12 @@ NSString* const kFlagBlurFilterName = @"blur";
         NSRect bounds = [contentView bounds];
  
         NSView* view = nil;
+        
+        BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
+        BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
+        BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
+
+        
         //              http://inessential.com/2014/10/13/mac_vibrancy_tips
         // Can't get NSVisualEffectView to work with layer-backed views
         // thus just don't use it.
@@ -201,7 +207,22 @@ NSString* const kFlagBlurFilterName = @"blur";
         NSView* rootWrapper = [[NSView alloc] initWithFrame:bounds];
         rootWrapper.wantsLayer = NO;
         rootWrapper.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
-        CGFloat cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+        CGFloat cornerRadius;
+        if (@available(macOS 11, *)) {
+            // macOS Big Sur's window borders has a 10 points corner radius. Let's match that.
+            cornerRadius = 10;
+            
+            timerIndicatorGreenLabel.layer.cornerRadius = cornerRadius;
+            timerIndicatorGreenLabel.layer.masksToBounds = YES;
+            
+            timerIndicatorYellowLabel.layer.cornerRadius = cornerRadius;
+            timerIndicatorYellowLabel.layer.masksToBounds = YES;
+
+            timerIndicatorRedLabel.layer.cornerRadius = cornerRadius;
+            timerIndicatorRedLabel.layer.masksToBounds = YES;
+        } else {
+            cornerRadius = [params[@"defaultWindowShadowRadius"] floatValue];
+        }
         NSBox* box = [[NSBox alloc] initWithFrame:bounds];
         box.boxType = NSBoxCustom;
         box.borderType = NSNoBorder;
@@ -280,9 +301,6 @@ NSString* const kFlagBlurFilterName = @"blur";
         }
         
         BSTimeIntervalView* currentTimeView = self.currentTimeView;
-        BSTimeIntervalView* timerIndicatorGreenLabel = self.timerIndicatorGreenLabel;
-        BSTimeIntervalView* timerIndicatorYellowLabel = self.timerIndicatorYellowLabel;
-        BSTimeIntervalView* timerIndicatorRedLabel = self.timerIndicatorRedLabel;
         BSLabel* oratorNameLabel = self.oratorNameLabel;
         BSLabel* speechTypeLabel = self.speechTypeLabel;
         

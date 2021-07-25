@@ -3685,7 +3685,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3741,7 +3741,7 @@
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
 				);
-				MARKETING_VERSION = 2.4;
+				MARKETING_VERSION = 2.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3897,7 +3897,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MARKETING_VERSION = 2.4.2;
+				MARKETING_VERSION = 2.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3961,7 +3961,7 @@
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-MacOSX/lib",
 				);
-				MARKETING_VERSION = 2.4.2;
+				MARKETING_VERSION = 2.4.4;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",
@@ -4016,7 +4016,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				MARKETING_VERSION = 2.6;
+				MARKETING_VERSION = 2.6.2;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -4086,7 +4086,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.10;
-				MARKETING_VERSION = 2.6;
+				MARKETING_VERSION = 2.6.2;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -4263,6 +4263,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				MARKETING_VERSION = 2.6.2;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
@@ -4318,6 +4319,7 @@
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				MARKETING_VERSION = 2.6.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;

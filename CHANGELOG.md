@@ -1,5 +1,11 @@
 
-# Unreleased
+# [Unreleased]
+
+## TODO
+
+ - Remove references to the deprecated iAd framework
+ 
+# 2021-07-25 Speech Timer for macOS 2.6.2
 
 ## Changed
 

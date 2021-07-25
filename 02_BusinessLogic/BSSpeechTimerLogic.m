@@ -204,7 +204,12 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
             timerRefreshTolerance = [params[@"timerIndicatorRefreshToleranceInterval"] doubleValue];
             break;
         case BSSpeechTimerLogicUpdateModeBackground:
+#if TARGET_OS_MAC && !TARGET_OS_IPHONE
+            // keep awake on macOS since it may be in a multiple-monitor situation.
+            keepAwake = YES;
+#else
             keepAwake = NO;
+#endif
             timerRefreshInterval = [params[@"timerIndicatorBackgroundRefreshInterval"] doubleValue];
             timerRefreshTolerance = [params[@"timerIndicatorBackgroundRefreshToleranceInterval"] doubleValue];
             break;

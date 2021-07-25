@@ -22,5 +22,9 @@
 	<integer>750</integer>
 	<key>flagBlurRadius</key>
 	<integer>60</integer>
+	<key>timerIndicatorBackgroundRefreshInterval</key>
+	<integer>1</integer>
+	<key>timerIndicatorBackgroundRefreshToleranceInterval</key>
+	<real>0.5</real>
 </dict>
 </plist>

@@ -1,4 +1,19 @@
 
+# [Unreleased]
+
+## TODO
+
+ - Remove references to the deprecated iAd framework
+ 
+# 2021-07-25 Speech Timer for macOS 2.6.2
+
+## Changed
+
+ - macOS Timer Logic – keep updating even when lost focus, due to multi-monitor situation
+    - keep device awake even in background.
+    - increase update frequency in background
+    
+    
 # 2020-11-14 Speech Timer for macOS 2.6
 
 ## Changed

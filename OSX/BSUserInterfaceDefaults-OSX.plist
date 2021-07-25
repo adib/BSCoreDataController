@@ -32,5 +32,9 @@
 	<real>0.018</real>
 	<key>timeIndicatorHorizontalInsetRatio</key>
 	<real>0.05</real>
+	<key>timerIndicatorBackgroundRefreshInterval</key>
+	<real>0.5</real>
+	<key>timerIndicatorBackgroundRefreshToleranceInterval</key>
+	<real>0.25</real>
 </dict>
 </plist>

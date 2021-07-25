@@ -199,9 +199,9 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
     [self applicationDidFinishLaunching];
     // we're using CrashLytics here
     
-    [MSAppCenter start:@"68bf1f1c-ad92-4249-911c-e1c1e992b9fc" withServices:@[
-        [MSAnalytics class],
-        [MSCrashes class]
+    [MSACAppCenter start:@"68bf1f1c-ad92-4249-911c-e1c1e992b9fc" withServices:@[
+        [MSACAnalytics class],
+        [MSACCrashes class]
     ]];
     
     const BOOL poseForLaunchImage = [[BSUserInterfaceDefaults defaultInstance][@"poseForLaunchImage"] boolValue];
@@ -233,7 +233,7 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
                 DDLogDebug(@"Retrying data open with try count: %d",(int) dataOpenTryCount);
                 [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
             } else {
-                [MSAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
+                [MSACAnalytics trackEvent:BSAnalyticsBeaconDataOpenFailOnLaunch];
                 dataControllerOpenCompletionBlock = nil;
                 UIApplication* app = [UIApplication sharedApplication];
                 [app ignoreSnapshotOnNextApplicationLaunch];
@@ -284,7 +284,7 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
 {
     NSDictionary* userInfo = notification.userInfo;
     if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-        [MSAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch];
+        [MSACAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch];
 
     }
 }

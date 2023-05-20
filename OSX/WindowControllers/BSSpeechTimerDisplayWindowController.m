@@ -6,6 +6,8 @@
 //
 //
 #import <QuartzCore/QuartzCore.h>
+#import <CoreImage/CoreImage.h>
+
 #import "FoundationAdditions.h"
 #import "BSUserInterfaceDefaults.h"
 #import "BSDisplayTextField.h"

@@ -1,0 +1,22 @@
+{
+  "name": "MGTemplateEngine",
+  "version": "1.0.2",
+  "summary": "Cocoa system to generate output based on templates and data, like Smarty etc.",
+  "homepage": "http://mattgemmell.com/mgtemplateengine-templates-with-cocoa/",
+  "license": "MIT",
+  "authors": {
+    "Matt Gemmell": "matt@mattgemmell.com",
+    "Sasmito Adibowo": "adib@basil-salad.com"
+  },
+  "source": {
+    "git": "https://github.com/adib/MGTemplateEngine.git",
+    "tag": "release/1.0.2"
+  },
+  "platforms": {
+    "ios": "11.0",
+    "osx": "10.13"
+  },
+  "requires_arc": true,
+  "public_header_files": "Sources/*.h",
+  "source_files": "Sources/*.{h,m}"
+}

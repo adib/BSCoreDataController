@@ -1,29 +1,41 @@
 PODS:
-  - AppCenter (4.0.0):
-    - AppCenter/Analytics (= 4.0.0)
-    - AppCenter/Crashes (= 4.0.0)
-  - AppCenter/Analytics (4.0.0):
+  - AppCenter (5.0.2):
+    - AppCenter/Analytics (= 5.0.2)
+    - AppCenter/Crashes (= 5.0.2)
+  - AppCenter/Analytics (5.0.2):
     - AppCenter/Core
-  - AppCenter/Core (4.0.0)
-  - AppCenter/Crashes (4.0.0):
+  - AppCenter/Core (5.0.2)
+  - AppCenter/Crashes (5.0.2):
     - AppCenter/Core
-  - CocoaLumberjack (3.6.1):
-    - CocoaLumberjack/Core (= 3.6.1)
-  - CocoaLumberjack/Core (3.6.1)
+  - CocoaLumberjack (3.8.0):
+    - CocoaLumberjack/Core (= 3.8.0)
+  - CocoaLumberjack/Core (3.8.0)
+  - MGTemplateEngine (1.0.2)
 
 DEPENDENCIES:
-  - AppCenter (= 4.0.0)
-  - CocoaLumberjack (= 3.6.1)
+  - AppCenter (= 5.0.2)
+  - CocoaLumberjack (= 3.8.0)
+  - MGTemplateEngine (from `https://github.com/adib/MGTemplateEngine.git`)
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - AppCenter
     - CocoaLumberjack
 
+EXTERNAL SOURCES:
+  MGTemplateEngine:
+    :git: https://github.com/adib/MGTemplateEngine.git
+
+CHECKOUT OPTIONS:
+  MGTemplateEngine:
+    :commit: def13bdc282b01dd066dd8e4c5752345fc276974
+    :git: https://github.com/adib/MGTemplateEngine.git
+
 SPEC CHECKSUMS:
-  AppCenter: 51351e0121e40ba75e28ecb7de5c2e69d480df5e
-  CocoaLumberjack: b17ae15142558d08bbacf69775fa10c4abbebcc9
+  AppCenter: 355ba776b273d30147c3ac385c558bec60a7d4b1
+  CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
+  MGTemplateEngine: 08d44f1630deb8fc012cef29595afdec7e51e38f
 
-PODFILE CHECKSUM: c264008edcb02590181f305d8595577439579da8
+PODFILE CHECKSUM: 07266563d68a4a50ee311e6689d319d63e140003
 
-COCOAPODS: 1.10.0
+COCOAPODS: 1.12.1

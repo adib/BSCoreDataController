@@ -1,0 +1,6 @@
+framework module MGTemplateEngine {
+  umbrella header "MGTemplateEngine-iOS-umbrella.h"
+
+  export *
+  module * { export * }
+}

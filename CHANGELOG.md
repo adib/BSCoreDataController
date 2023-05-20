@@ -1,6 +1,14 @@
 
 # [Unreleased]
 
+## Changed
+
+ - Update to AppCenter 5.0.2
+ - Update to CocoaLumberjack 3.8.0
+ - Moved MGTemplateEngine to our own fork of the library,
+ - Update deployment targets to iOS 11.0 and macOS 10.13 so that it compiles under Xcode 14.3
+
+
 ## TODO
 
  - Remove references to the deprecated iAd framework

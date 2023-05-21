@@ -8,9 +8,8 @@
 #import <iAd/iAd.h>
 #import "BSAdvertisingManager.h"
 
-@interface BSAdvertisingManager ()<ADBannerViewDelegate>
+@interface BSAdvertisingManager ()
 
-@property (nonatomic,strong,readonly) ADBannerView* iAdView;
 @property (nonatomic,strong,readonly) UIView* currentBannerView;
 @end
 
@@ -26,9 +25,7 @@
         return;
     }
     _isAdvertising = YES;
-    
-    [self iAdView];
-    
+        
     UIView* curView = self.currentBannerView;
     if (curView && !curView.superview) {
         BOOL showNow = _iAdReady;
@@ -88,23 +85,10 @@
 
 -(UIView*) currentBannerView
 {
-    // no other advertising views as of now.
-    return [self iAdView];
+    // no advertising views as of now.
+    return nil;
 }
 
-@synthesize iAdView = _iAdView;
-
--(ADBannerView *)iAdView
-{
-    if(!_iAdView) {
-        if (!_isAdvertising) {
-            return nil;
-        }
-        _iAdView = [[ADBannerView alloc] initWithAdType:ADAdTypeBanner];
-        _iAdView.delegate = self;
-    }
-    return _iAdView;
-}
 
 @synthesize delegate = _delegate;
 
@@ -117,43 +101,23 @@
 -(void)setDelegate:(id<BSAdvertisingManagerDelegate>)delegate animated:(BOOL)animated
 {
     if(_delegate != delegate) {
-        if(_delegate && _iAdView.superview) {
-            [_delegate advertisingManager:self removeBannerAdView:_iAdView animated:animated];
+        UIView* adView = self.currentBannerView;
+        if(_delegate) {
+            [_delegate advertisingManager:self removeBannerAdView:adView animated:animated];
         }
         _delegate = delegate;
-        if(_isAdvertising && self.iAdView.bannerLoaded) {
+        if(_isAdvertising) {
             BOOL showAd = YES;
             if ([delegate respondsToSelector:@selector(advertisingManagerShouldDisplayAd:)]) {
                 showAd = [delegate advertisingManagerShouldDisplayAd:self];
             }
             if (showAd) {
-                [delegate advertisingManager:self displayBannerAdView:self.iAdView animated:animated];
+                [delegate advertisingManager:self displayBannerAdView:adView animated:animated];
             }
         }
     }
 }
-#pragma mark ADBannerViewDelegate
 
-- (void)bannerViewDidLoadAd:(ADBannerView *)banner
-{
-    DDLogDebug(@"ad loaded: %@",banner);
-    _iAdReady = YES;
-    if (_isAdvertising) {
-        UIView* curView = self.currentBannerView;
-        if (curView == banner && !banner.superview) {
-            [self showAdvertisement:YES animated:YES];
-        }
-    }
-}
-
-
-- (void)bannerView:(ADBannerView *)banner didFailToReceiveAdWithError:(NSError *)error
-{
-    DDLogDebug(@"failed to receive ad: %@",error);
-    _iAdReady = NO;
-    
-    // switch to another advertisement provider if there's any
-}
 @end
 
 SYNTHESIZE_SIMPLE_SINGLETON_FOR_CLASS(BSAdvertisingManager)

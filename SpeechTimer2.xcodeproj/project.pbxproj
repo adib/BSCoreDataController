@@ -114,7 +114,6 @@
 		C05843E517BBC5A800931FA1 /* HistoryMailTemplate.csv in Resources */ = {isa = PBXBuildFile; fileRef = C05843E117BBC5A800931FA1 /* HistoryMailTemplate.csv */; };
 		C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21123096BD5001B133A /* CommonLogicTests.m */; };
 		C05BD21A23096C75001B133A /* BSSpeechHistoryReportTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C05BD21923096C75001B133A /* BSSpeechHistoryReportTests.m */; };
-		C05BD21D23098705001B133A /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */; };
 		C06330FE18B4E9D3006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C06330FF18B4E9D4006ABF50 /* BSSpeechTypeSelectionViewControllerIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0379B4C17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.m */; };
 		C0656230255975F300BB7588 /* openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C065622F255975F300BB7588 /* openssl.xcframework */; };
@@ -180,7 +179,6 @@
 		C08D9B081784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C08D9B091784689B003F6276 /* UIExtras.m in Sources */ = {isa = PBXBuildFile; fileRef = C08D9B061784689B003F6276 /* UIExtras.m */; };
 		C091227C17CE3DA100D4BE75 /* BSDisplayTextField.m in Sources */ = {isa = PBXBuildFile; fileRef = C091227B17CE3DA100D4BE75 /* BSDisplayTextField.m */; };
-		C094B5E82308FF24004D4A36 /* libiTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */; };
 		C09550BD245660F300739A6E /* BSTimerDisplayScreenWireframe.m in Sources */ = {isa = PBXBuildFile; fileRef = C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */; };
 		C09550BE245660F300739A6E /* BSTimerDisplayScreenWireframe.m in Sources */ = {isa = PBXBuildFile; fileRef = C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */; };
 		C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */ = {isa = PBXBuildFile; fileRef = C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */; };
@@ -426,7 +424,6 @@
 		C0D3EE8B178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D3EE8A178AEB5500F591F6 /* BSSpeechTypeCellViewIOS.m */; };
 		C0D41649182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
 		C0D4164A182F730C006B73BD /* BSSpeechTimerDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D41648182F730C006B73BD /* BSSpeechTimerDataController.m */; };
-		C0D4E99224C2C49D00F14FA7 /* libTemplateEngine.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C0D4E98D24C2C35A00F14FA7 /* libTemplateEngine.a */; };
 		C0D7DF4E184B35B4004E3D68 /* BSOratorNameTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = C0D7DF4D184B35B4004E3D68 /* BSOratorNameTextView.m */; };
 		C0D9259119EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
 		C0D9259219EC0FD900138C23 /* ScreenshotDataPreload.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0D9259019EC0FD900138C23 /* ScreenshotDataPreload.plist */; };
@@ -550,68 +547,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		C05BD21B230986FC001B133A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C06BD68617B9E7DA004CB1F8;
-			remoteInfo = iTemplateEngine;
-		};
 		C05BD21E2309871B001B133A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C0B903BF1773347F002694E4 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = C0A89441188D3B9A0082CE08;
 			remoteInfo = SpeechTimerHDbeta;
-		};
-		C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 8D1107320486CEB800E47090;
-			remoteInfo = MGTemplateEngine;
-		};
-		C094B5E32308FEE7004D4A36 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = C094B5D12308FEB3004D4A36;
-			remoteInfo = iTemplateEngine;
-		};
-		C094B5E62308FEFC004D4A36 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C06BD68617B9E7DA004CB1F8;
-			remoteInfo = iTemplateEngine;
-		};
-		C0D4E98A24C2C35A00F14FA7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = C06BD69517B9E7DA004CB1F8;
-			remoteInfo = iTemplateEngineTests;
-		};
-		C0D4E98C24C2C35A00F14FA7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = C01D85B617C8F6F50074C3CF;
-			remoteInfo = TemplateEngine;
-		};
-		C0D4E98E24C2C35A00F14FA7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = C01D85C317C8F6F50074C3CF;
-			remoteInfo = TemplateEngineTests;
-		};
-		C0D4E99024C2C43C00F14FA7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = C01D85B517C8F6F50074C3CF;
-			remoteInfo = TemplateEngine;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -895,7 +836,6 @@
 		C06330FA18B4E7A6006ABF50 /* ILTranslucentView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ILTranslucentView.h; path = Source/ILTranslucentView.h; sourceTree = "<group>"; };
 		C06330FB18B4E7A6006ABF50 /* ILTranslucentView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ILTranslucentView.m; path = Source/ILTranslucentView.m; sourceTree = "<group>"; };
 		C065622F255975F300BB7588 /* openssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = openssl.xcframework; sourceTree = "<group>"; };
-		C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = MGTemplateEngine.xcodeproj; sourceTree = "<group>"; };
 		C06BD6CA17B9EA6C004CB1F8 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = id; path = id.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
 		C06BD6CD17B9EA75004CB1F8 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = en; path = en.lproj/HistoryMailTemplate.html; sourceTree = "<group>"; };
 		C06BD6CE17B9FDF3004CB1F8 /* BSSpeechHistoryReport.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryReport.h; sourceTree = "<group>"; };
@@ -1172,7 +1112,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C05BD21D23098705001B133A /* libiTemplateEngine.a in Frameworks */,
 				C0A8948B188D3B9A0082CE08 /* iAd.framework in Frameworks */,
 				C01928421D02A9C0006A94FC /* libssl.a in Frameworks */,
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
@@ -1197,7 +1136,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C094B5E82308FF24004D4A36 /* libiTemplateEngine.a in Frameworks */,
 				C0F5653118743622009233F7 /* iAd.framework in Frameworks */,
 				C0F565271873F938009233F7 /* SystemConfiguration.framework in Frameworks */,
 				C01928371D02A837006A94FC /* libssl.a in Frameworks */,
@@ -1222,7 +1160,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C0D4E99224C2C49D00F14FA7 /* libTemplateEngine.a in Frameworks */,
 				C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */,
 				C0A13695181036DD001DB402 /* WebKit.framework in Frameworks */,
 				C024D9B817F069590090E664 /* IOKit.framework in Frameworks */,
@@ -1636,26 +1573,6 @@
 				C026974D17C9E19100DE36B7 /* BSSpeechConfigWindowControllerOSX.xib */,
 			);
 			path = macOS;
-			sourceTree = "<group>";
-		};
-		C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */ = {
-			isa = PBXGroup;
-			children = (
-				C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */,
-			);
-			path = MGTemplateEngine;
-			sourceTree = "<group>";
-		};
-		C06BD6B317B9E919004CB1F8 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				C06BD6B917B9E919004CB1F8 /* MGTemplateEngine.app */,
-				C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */,
-				C0D4E98B24C2C35A00F14FA7 /* iTemplateEngineTests.xctest */,
-				C0D4E98D24C2C35A00F14FA7 /* libTemplateEngine.a */,
-				C0D4E98F24C2C35A00F14FA7 /* TemplateEngineTests.xctest */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		C06F7CC1186ABD430027E9BB /* OpenSSL */ = {
@@ -2239,7 +2156,6 @@
 				C0E16949183E454500021E9F /* BSCoreDataController */,
 				C09FE32317D372D9009CFC9E /* BSManagedDocument */,
 				C0F3DADC17CF93BB00A141AE /* RSVerticallyCenteredTextFieldCell */,
-				C06BD6B117B9E8E2004CB1F8 /* MGTemplateEngine */,
 				C0C7B44E1787B2300077043B /* KSExtensibleManagedObject */,
 			);
 			path = Externals;
@@ -2391,7 +2307,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				C05BD21C230986FC001B133A /* PBXTargetDependency */,
 			);
 			name = SpeechTimerHDbeta;
 			productName = SpeechTimerHD;
@@ -2413,7 +2328,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				C094B5E72308FEFC004D4A36 /* PBXTargetDependency */,
 			);
 			name = SpeechTimerHD;
 			productName = SpeechTimerHD;
@@ -2435,7 +2349,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				C0D4E99124C2C43C00F14FA7 /* PBXTargetDependency */,
 			);
 			name = SpeechTimer;
 			productName = SpeechTimer;
@@ -2519,7 +2432,6 @@
 						};
 					};
 					C0B903EA177335D6002694E4 = {
-						DevelopmentTeam = F3VP86DSRS;
 						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
@@ -2558,12 +2470,6 @@
 			mainGroup = C0B903BE1773347F002694E4;
 			productRefGroup = C0B903CA1773349C002694E4 /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = C06BD6B317B9E919004CB1F8 /* Products */;
-					ProjectRef = C06BD6B217B9E919004CB1F8 /* MGTemplateEngine.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				C0B903C81773349C002694E4 /* SpeechTimerHD */,
@@ -2575,44 +2481,6 @@
 			);
 		};
 /* End PBXProject section */
-
-/* Begin PBXReferenceProxy section */
-		C06BD6B917B9E919004CB1F8 /* MGTemplateEngine.app */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.application;
-			path = MGTemplateEngine.app;
-			remoteRef = C06BD6B817B9E919004CB1F8 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C094B5E42308FEE7004D4A36 /* libiTemplateEngine.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libiTemplateEngine.a;
-			remoteRef = C094B5E32308FEE7004D4A36 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C0D4E98B24C2C35A00F14FA7 /* iTemplateEngineTests.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = iTemplateEngineTests.xctest;
-			remoteRef = C0D4E98A24C2C35A00F14FA7 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C0D4E98D24C2C35A00F14FA7 /* libTemplateEngine.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libTemplateEngine.a;
-			remoteRef = C0D4E98C24C2C35A00F14FA7 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		C0D4E98F24C2C35A00F14FA7 /* TemplateEngineTests.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = TemplateEngineTests.xctest;
-			remoteRef = C0D4E98E24C2C35A00F14FA7 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C05BD20D23096BD5001B133A /* Resources */ = {
@@ -2765,10 +2633,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimerScaffold/Pods-All-SpeechTimerScaffold-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack-macOS/CocoaLumberjack.framework",
+				"${BUILT_PRODUCTS_DIR}/MGTemplateEngine-macOS/MGTemplateEngine.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MGTemplateEngine.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2801,10 +2671,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimerBeta/Pods-All-SpeechTimerBeta-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack-macOS/CocoaLumberjack.framework",
+				"${BUILT_PRODUCTS_DIR}/MGTemplateEngine-macOS/MGTemplateEngine.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MGTemplateEngine.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2819,10 +2691,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimerHDbeta/Pods-All-SpeechTimerHDbeta-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack-iOS/CocoaLumberjack.framework",
+				"${BUILT_PRODUCTS_DIR}/MGTemplateEngine-iOS/MGTemplateEngine.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MGTemplateEngine.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2982,10 +2856,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimer/Pods-All-SpeechTimer-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack-macOS/CocoaLumberjack.framework",
+				"${BUILT_PRODUCTS_DIR}/MGTemplateEngine-macOS/MGTemplateEngine.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MGTemplateEngine.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -3000,10 +2876,12 @@
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimerHD/Pods-All-SpeechTimerHD-frameworks.sh",
 				"${BUILT_PRODUCTS_DIR}/CocoaLumberjack-iOS/CocoaLumberjack.framework",
+				"${BUILT_PRODUCTS_DIR}/MGTemplateEngine-iOS/MGTemplateEngine.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CocoaLumberjack.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MGTemplateEngine.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -3450,25 +3328,10 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		C05BD21C230986FC001B133A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = iTemplateEngine;
-			targetProxy = C05BD21B230986FC001B133A /* PBXContainerItemProxy */;
-		};
 		C05BD21F2309871B001B133A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = C0A89441188D3B9A0082CE08 /* SpeechTimerHDbeta */;
 			targetProxy = C05BD21E2309871B001B133A /* PBXContainerItemProxy */;
-		};
-		C094B5E72308FEFC004D4A36 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = iTemplateEngine;
-			targetProxy = C094B5E62308FEFC004D4A36 /* PBXContainerItemProxy */;
-		};
-		C0D4E99124C2C43C00F14FA7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = TemplateEngine;
-			targetProxy = C0D4E99024C2C43C00F14FA7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3679,7 +3542,7 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
@@ -3735,7 +3598,7 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 9.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
@@ -3890,6 +3753,7 @@
 					"$(SRCROOT)/Externals/openssl-1.0.2g-iOS/include",
 				);
 				INFOPLIST_FILE = "iOS/SpeechTimerIOS-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
@@ -3954,6 +3818,7 @@
 					"$(SRCROOT)/Externals/openssl-1.0.2g-iOS/include",
 				);
 				INFOPLIST_FILE = "iOS/SpeechTimerIOS-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
@@ -3996,9 +3861,8 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				ENABLE_HARDENED_RUNTIME = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
@@ -4015,38 +3879,13 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 2.6.2;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-ObjC",
-					"-l\"c++\"",
-					"-l\"sqlite3\"",
-					"-l\"z\"",
-					"-framework",
-					"\"AppCenter\"",
-					"-framework",
-					"\"AppCenterAnalytics\"",
-					"-framework",
-					"\"AppCenterCrashes\"",
-					"-framework",
-					"\"AppKit\"",
-					"-framework",
-					"\"CocoaLumberjack\"",
-					"-framework",
-					"\"Foundation\"",
-					"-framework",
-					"\"SystemConfiguration\"",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = (
-					"$(SRCROOT)Externals/MGTemplateEngine",
-					"$(inherited)",
-				);
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -4069,9 +3908,8 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Mac Developer";
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				ENABLE_HARDENED_RUNTIME = YES;
-				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -4085,37 +3923,12 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.10;
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 2.6.2;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-ObjC",
-					"-l\"c++\"",
-					"-l\"sqlite3\"",
-					"-l\"z\"",
-					"-framework",
-					"\"AppCenter\"",
-					"-framework",
-					"\"AppCenterAnalytics\"",
-					"-framework",
-					"\"AppCenterCrashes\"",
-					"-framework",
-					"\"AppKit\"",
-					"-framework",
-					"\"CocoaLumberjack\"",
-					"-framework",
-					"\"Foundation\"",
-					"-framework",
-					"\"SystemConfiguration\"",
-				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.SpeechTimer;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				USER_HEADER_SEARCH_PATHS = (
-					"$(SRCROOT)Externals/MGTemplateEngine",
-					"$(inherited)",
-				);
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -4262,7 +4075,6 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				MARKETING_VERSION = 2.6.2;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
@@ -4318,7 +4130,6 @@
 					"$(inherited)",
 					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				MARKETING_VERSION = 2.6.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;

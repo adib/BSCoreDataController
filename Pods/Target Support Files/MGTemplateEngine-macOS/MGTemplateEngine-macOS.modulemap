@@ -1,0 +1,6 @@
+framework module MGTemplateEngine {
+  umbrella header "MGTemplateEngine-macOS-umbrella.h"
+
+  export *
+  module * { export * }
+}

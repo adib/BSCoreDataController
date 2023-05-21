@@ -1,10 +1,21 @@
 
 # [Unreleased]
 
-## TODO
+## Changed
 
- - Remove references to the deprecated iAd framework
- 
+ - Update to AppCenter 5.0.2
+ - Update to CocoaLumberjack 3.8.0
+ - Moved MGTemplateEngine to our own fork of the library,
+ - Update deployment targets to iOS 11.0 and macOS 10.13 so that it compiles under Xcode 14.3
+
+# Removed
+
+ - Obsolete Submodules
+    - `Externals/MGTemplateEngine`
+    - `Externals/ILTranslucentView`
+ - References to the deprecated iAd framework.
+
+
 # 2021-07-25 Speech Timer for macOS 2.6.2
 
 ## Changed

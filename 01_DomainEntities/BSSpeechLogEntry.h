@@ -48,6 +48,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) id oratorEmailAddresses;
 
+@property (nonatomic, strong) NSNumber* completed;
+
 -(void) startTimer;
 
 -(void) pauseTimer;

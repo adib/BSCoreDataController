@@ -238,7 +238,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void) saveTimerHistory
 {
-    BSSpeechLog* model = self.speechLog;
+    id<BSSpeechLogEntry> model = self.speechLog;
     model.completed = @YES;
     
     NSDictionary* userInfo = @{BSSpeechLogKey : model};

@@ -7,10 +7,16 @@
 //
 
 #import <XCTest/XCTest.h>
+#import <OCMockito/OCMockito.h>
 
 #import "UnitTestFactories.h"
 
 #import "BSSpeechTimerDataController.h"
+
+#import "BSSpeechTimerLogic.h"
+#import "BSSpeechTimerLogicTestContactAccessor.h"
+
+
 
 @interface BSSpeechTimerLogicTests : XCTestCase
 
@@ -19,6 +25,14 @@
 @property (nonatomic, readonly) NSUUID* testRunIdentifier;
 
 @property (nonatomic, readonly) BSSpeechTimerDataController* dataController;
+
+@property (nonatomic, readonly) BSSpeechTimerLogic* speechTimerLogic;
+
+@property (nonatomic, readonly) id<BSSpeechTimerLogicAnalytics> speechTimerLogicAnalyticsMock;
+
+@property (nonatomic, readonly) id<BSSpeechTimerLogicAlerter> speechTimerLogicAlerterMock;
+
+@property (nonatomic, readonly) BSSpeechTimerLogicTestContactAccessor* speechTimerLogicContactAccessor;
 
 @end
 
@@ -31,10 +45,25 @@
     _testRunIdentifier = [NSUUID new];
     _userDefaults = BSCreateTestUserDefaults(self, self.testRunIdentifier);
     _dataController = BSCreateTestSpeechTimerDataController(self, self.testRunIdentifier);
+    _speechTimerLogicContactAccessor = [BSSpeechTimerLogicTestContactAccessor new];
+    
+    // OCMockito
+    _speechTimerLogicAnalyticsMock = mockProtocol(@protocol(BSSpeechTimerLogicAnalytics));
+    _speechTimerLogicAlerterMock = mockProtocol(@protocol(BSSpeechTimerLogicAlerter));
+    
+    _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.speechTimerLogicAnalyticsMock];
+    _speechTimerLogic.alerter = self.speechTimerLogicAlerterMock;
+    _speechTimerLogic.managedObjectContext = self.dataController.managedObjectContext;
+    _speechTimerLogic.userDefaults = self.userDefaults;
+    
 }
 
 - (void)tearDown {
     // Put teardown code here. This method is called after the invocation of each test method in the class.
+    _speechTimerLogicContactAccessor = nil;
+    _speechTimerLogicAlerterMock = nil;
+    _speechTimerLogicAnalyticsMock = nil;
+    _speechTimerLogic = nil;
     _userDefaults = nil;
     _dataController = nil;
     _testRunIdentifier = nil;

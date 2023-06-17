@@ -85,7 +85,7 @@ NS_ASSUME_NONNULL_BEGIN
 -(void)setOratorName:(NSString* _Nullable)oratorName unifiedContactIdentifier:(NSString* _Nullable)contactIdentifier;
 
 #if TARGET_OS_IPHONE
-@property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
+
 #else
 @property (nonatomic,weak,readwrite) NSWindow* speechTimerControlWindow;
 #endif // TARGET_OS_IPHONE

@@ -552,6 +552,7 @@
 		C0FE9C6E1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C6F1788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
 		C0FE9C701788055300834A15 /* _BSManagedObject.m in Sources */ = {isa = PBXBuildFile; fileRef = C0FE9C571788055300834A15 /* _BSManagedObject.m */; };
+		D26148817395692B941BDF43 /* Pods_CommonLogicTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FB39CE75977A9B1B295B052 /* Pods_CommonLogicTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -566,6 +567,7 @@
 
 /* Begin PBXFileReference section */
 		04AEBE99AF495CB928ABAD05 /* Pods-All-SpeechTimerHD.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerHD.release.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerHD/Pods-All-SpeechTimerHD.release.xcconfig"; sourceTree = "<group>"; };
+		0B47622CE8EA850C90782078 /* Pods-CommonLogicTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CommonLogicTests.debug.xcconfig"; path = "Pods/Target Support Files/Pods-CommonLogicTests/Pods-CommonLogicTests.debug.xcconfig"; sourceTree = "<group>"; };
 		18600E33614FA5AB36F5B298 /* Pods-All-SpeechTimerHDbeta.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerHDbeta.release.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerHDbeta/Pods-All-SpeechTimerHDbeta.release.xcconfig"; sourceTree = "<group>"; };
 		1B2A56BC6E4BCE8A5696CD95 /* Pods-All-SpeechTimerBeta.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerBeta.release.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerBeta/Pods-All-SpeechTimerBeta.release.xcconfig"; sourceTree = "<group>"; };
 		221A16474ECDEC8F76551068 /* Pods-All-SpeechTimerBeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerBeta.debug.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerBeta/Pods-All-SpeechTimerBeta.debug.xcconfig"; sourceTree = "<group>"; };
@@ -583,9 +585,11 @@
 		40F550F0244FF79D00C619D3 /* BSSpeechLogEntry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechLogEntry.h; sourceTree = "<group>"; };
 		40F550F1244FF79D00C619D3 /* BSSpeechLogEntry.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSSpeechLogEntry.m; sourceTree = "<group>"; };
 		436441DFA99C69C770630573 /* Pods-All-SpeechTimer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimer.debug.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimer/Pods-All-SpeechTimer.debug.xcconfig"; sourceTree = "<group>"; };
+		4FB39CE75977A9B1B295B052 /* Pods_CommonLogicTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CommonLogicTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B74030B0F75EB1CAFBDA668 /* Pods-All-SpeechTimerHDbeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerHDbeta.debug.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerHDbeta/Pods-All-SpeechTimerHDbeta.debug.xcconfig"; sourceTree = "<group>"; };
 		73DFFB082FB4883A579F96F3 /* Pods-SpeechTimerHDbeta.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerHDbeta.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SpeechTimerHDbeta/Pods-SpeechTimerHDbeta.debug.xcconfig"; sourceTree = "<group>"; };
 		822D121B46554202CE99E31A /* Pods_All_SpeechTimerScaffold.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_All_SpeechTimerScaffold.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B4C701B9892E330D423910C /* Pods-CommonLogicTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CommonLogicTests.release.xcconfig"; path = "Pods/Target Support Files/Pods-CommonLogicTests/Pods-CommonLogicTests.release.xcconfig"; sourceTree = "<group>"; };
 		8D81BE777723EAA54ABA1C24 /* Pods-SpeechTimer.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimer.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SpeechTimer/Pods-SpeechTimer.debug.xcconfig"; sourceTree = "<group>"; };
 		8EB9FDFFADE9B041EB795642 /* Pods-SpeechTimerScaffold.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SpeechTimerScaffold.debug.xcconfig"; path = "Pods/Target Support Files/Pods-SpeechTimerScaffold/Pods-SpeechTimerScaffold.debug.xcconfig"; sourceTree = "<group>"; };
 		979E77E93A894543FA336770 /* Pods-All-SpeechTimerScaffold.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-All-SpeechTimerScaffold.release.xcconfig"; path = "Pods/Target Support Files/Pods-All-SpeechTimerScaffold/Pods-All-SpeechTimerScaffold.release.xcconfig"; sourceTree = "<group>"; };
@@ -1124,6 +1128,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D26148817395692B941BDF43 /* Pods_CommonLogicTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1936,6 +1941,7 @@
 				258665B31E5700FBB7A23AA4 /* Pods_All_SpeechTimerHD.framework */,
 				DE7A1ADC6B9FCB275E110481 /* Pods_All_SpeechTimerHDbeta.framework */,
 				822D121B46554202CE99E31A /* Pods_All_SpeechTimerScaffold.framework */,
+				4FB39CE75977A9B1B295B052 /* Pods_CommonLogicTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -2301,6 +2307,8 @@
 				18600E33614FA5AB36F5B298 /* Pods-All-SpeechTimerHDbeta.release.xcconfig */,
 				C441D2B45FB238D2FC146684 /* Pods-All-SpeechTimerScaffold.debug.xcconfig */,
 				979E77E93A894543FA336770 /* Pods-All-SpeechTimerScaffold.release.xcconfig */,
+				0B47622CE8EA850C90782078 /* Pods-CommonLogicTests.debug.xcconfig */,
+				8B4C701B9892E330D423910C /* Pods-CommonLogicTests.release.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -2312,9 +2320,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C05BD21623096BD5001B133A /* Build configuration list for PBXNativeTarget "CommonLogicTests" */;
 			buildPhases = (
+				228A00193D43B3121AE35E26 /* [CP] Check Pods Manifest.lock */,
 				C05BD20B23096BD5001B133A /* Sources */,
 				C05BD20C23096BD5001B133A /* Frameworks */,
 				C05BD20D23096BD5001B133A /* Resources */,
+				67A8A9993FE05C148168725F /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -2655,6 +2665,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		228A00193D43B3121AE35E26 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-CommonLogicTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		27D6BB98ABA60360D7C3DD36 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -2731,6 +2763,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-All-SpeechTimerHDbeta/Pods-All-SpeechTimerHDbeta-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		67A8A9993FE05C148168725F /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-CommonLogicTests/Pods-CommonLogicTests-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/OCHamcrest/OCHamcrest.framework",
+				"${BUILT_PRODUCTS_DIR}/OCMockito/OCMockito.framework",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OCHamcrest.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OCMockito.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-CommonLogicTests/Pods-CommonLogicTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		6D8B811E994E2F19293A023E /* [CP] Check Pods Manifest.lock */ = {
@@ -3458,6 +3510,7 @@
 /* Begin XCBuildConfiguration section */
 		C05BD21723096BD5001B133A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0B47622CE8EA850C90782078 /* Pods-CommonLogicTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -3507,6 +3560,7 @@
 		};
 		C05BD21823096BD5001B133A /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8B4C701B9892E330D423910C /* Pods-CommonLogicTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				BUNDLE_LOADER = "$(TEST_HOST)";

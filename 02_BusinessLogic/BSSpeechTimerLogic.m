@@ -73,6 +73,8 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 -(void) commonInit
 {
     _currentProgress = -1;
+    
+    _userDefaults = [NSUserDefaults standardUserDefaults];
 
     NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
 
@@ -107,8 +109,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         }
         
         
-        NSUserDefaults* userDefaults = [NSUserDefaults standardUserDefaults];
-        BOOL alertSoundEnabled = [userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+        BOOL alertSoundEnabled = [self.userDefaults boolForKey:BSSpeechTimerPrefKeyTimeMarkAlert];
 
         // TODO: test this
         BOOL activatingLight = NO;
@@ -217,8 +218,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     self.updateTimer = updateTimer;
 #if BETA_VERSION
     {
-        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
-        if ([defaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
+        if ([self.userDefaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
             // cancel the timer in screenshot mode
             [updateTimer invalidate];
             [self keepAwake:NO];
@@ -623,8 +623,7 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
     }
 #if BETA_VERSION
     {
-        NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
-        if ([defaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
+        if ([self.userDefaults boolForKey:BSSpeechTimerPrefKeyScreenshotMode]) {
             self.memento.lastTimeMark = BSSpeechTimeMarkStarted;
 
             BSSpeechLog* speechLog = self.speechLog;

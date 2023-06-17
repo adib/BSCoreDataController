@@ -17,6 +17,7 @@
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerLogicTestContactAccessor.h"
 
+#import "SpeechTimerConstants.h"
 
 
 @interface BSSpeechTimerLogicTests : XCTestCase
@@ -92,7 +93,10 @@
 #pragma mark - Tests
 
 
--(void) testStandardSpeech
+/**
+ Tests a speech run in which the user pressed the start button once and then the stop button once for a qualifying (green flag) speech.
+ */
+-(void) testSimpleQualifyingSpeech
 {
     const NSTimeInterval greenTime = 3;
     const NSTimeInterval yellowTime = 7;
@@ -101,21 +105,91 @@
     const NSTimeInterval stopTime = 17;
     const NSTimeInterval speechTime = greenTime + 1;
     
-    // TODO: 
+    // Data Setup
+    [self.userDefaults setBool:YES forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+    BSSpeechType* speechType = [self
+        createSpeechTypeWithBaseName:@"Standard Speech"
+                                greenTime:greenTime
+                                yellowTime:yellowTime
+                                redTime:redTime
+                                blinkTime:blinkTime
+                                stopTime:stopTime
+    ];
+
+    NSRunLoop* runLoop = [NSRunLoop mainRunLoop];
+
+    [self.speechTimerLogic setSpeechType:speechType];
+    XCTAssertEqual(self.speechTimerLogic.greenButtonState, BSSpeechTimerControlButtonStateStart, @"Button should be in a ready-to-start state");
+    [self.speechTimerLogic greenButtonPressed:self];
+    NSDate* targetStopDate = [NSDate dateWithTimeIntervalSinceNow:speechTime];
+    XCTAssertEqual(self.speechTimerLogic.greenButtonState, BSSpeechTimerControlButtonStatePause, @"Green button should be in a Pause state");
+    XCTAssertEqual(self.speechTimerLogic.redButtonState, BSSpeechTimerControlButtonStateStop, @"Red button should be in a Stop state");
+    [runLoop runUntilDate:targetStopDate];
+    [self.speechTimerLogic redButtonPressed:self];
+    XCTAssertEqual(self.speechTimerLogic.redButtonState, BSSpeechTimerControlButtonStateReset, @"Red button should be in a Reset state");
+    XCTAssertEqualWithAccuracy(self.speechTimerLogic.displayedTime, speechTime, 0.5 , @"Incorrect displayed time");
     
+    id<BSSpeechLogEntry> speechLog = self.speechTimerLogic.speechLog;
+    XCTAssertNotNil(speechLog, @"Missing Speech Log");
+    XCTAssertEqual([speechLog currentTimeMark], BSSpeechTimeMarkGreen, @"Should be qualifying time");
+    
+    // alert verification
+    [verifyCount(self.speechTimerLogicAlerterMock, times(1)) playMarkGreenSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(0)) playMarkYellowSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(0)) playMarkRedSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(0)) playMarkBlinkSound];
+
 }
 
+/**
+ Tests a speech run in which the user pressed the start button once and then the stop button once for a dis-qualifying (red flag) speech.
+ */
+-(void) testSimpleDisQualifyingSpeech
+{
+    const NSTimeInterval greenTime = 2;
+    const NSTimeInterval yellowTime = 3;
+    const NSTimeInterval redTime = 7;
+    const NSTimeInterval blinkTime = 11;
+    const NSTimeInterval stopTime = 13;
+    const NSTimeInterval speechTime = redTime + 1;
+    
+    // Data Setup
+    [self.userDefaults setBool:YES forKey:BSSpeechTimerPrefKeyTimeMarkAlert];
+    BSSpeechType* speechType = [self
+        createSpeechTypeWithBaseName:@"Standard Speech"
+                                greenTime:greenTime
+                                yellowTime:yellowTime
+                                redTime:redTime
+                                blinkTime:blinkTime
+                                stopTime:stopTime
+    ];
 
-- (void)testExample {
-    // This is an example of a functional test case.
-    // Use XCTAssert and related functions to verify your tests produce the correct results.
+    NSRunLoop* runLoop = [NSRunLoop mainRunLoop];
+
+    [self.speechTimerLogic setSpeechType:speechType];
+    
+    // Start Speech
+    XCTAssertEqual(self.speechTimerLogic.greenButtonState, BSSpeechTimerControlButtonStateStart, @"Button should be in a ready-to-start state");
+    [self.speechTimerLogic greenButtonPressed:self];
+    NSDate* targetStopDate = [NSDate dateWithTimeIntervalSinceNow:speechTime];
+    XCTAssertEqual(self.speechTimerLogic.greenButtonState, BSSpeechTimerControlButtonStatePause, @"Green button should be in a Pause state");
+    XCTAssertEqual(self.speechTimerLogic.redButtonState, BSSpeechTimerControlButtonStateStop, @"Red button should be in a Stop state");
+    [runLoop runUntilDate:targetStopDate];
+    [self.speechTimerLogic redButtonPressed:self];
+    XCTAssertEqual(self.speechTimerLogic.redButtonState, BSSpeechTimerControlButtonStateReset, @"Red button should be in a Reset state");
+    XCTAssertEqualWithAccuracy(self.speechTimerLogic.displayedTime, speechTime, 0.5 , @"Incorrect displayed time");
+    // End of speech
+    
+    id<BSSpeechLogEntry> speechLog = self.speechTimerLogic.speechLog;
+    XCTAssertNotNil(speechLog, @"Missing Speech Log");
+    XCTAssertEqual([speechLog currentTimeMark], BSSpeechTimeMarkRed, @"Should be dis-qualifying time");
+    
+    // alert verification
+    [verifyCount(self.speechTimerLogicAlerterMock, times(1)) playMarkGreenSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(1)) playMarkYellowSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(1)) playMarkRedSound];
+    [verifyCount(self.speechTimerLogicAlerterMock, times(0)) playMarkBlinkSound];
 }
 
-- (void)testPerformanceExample {
-    // This is an example of a performance test case.
-    [self measureBlock:^{
-        // Put the code you want to measure the time of here.
-    }];
-}
 
 @end

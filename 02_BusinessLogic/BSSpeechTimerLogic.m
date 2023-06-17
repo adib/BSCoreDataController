@@ -5,7 +5,6 @@
 //  Created by Sasmito Adibowo on 20-07-13.
 //
 //
-#import <Contacts/Contacts.h>
 #import <UserNotifications/UserNotifications.h>
 
 #if !TARGET_OS_IPHONE
@@ -45,7 +44,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic,weak) NSTimer* updateTimer;
 
 @property (nonatomic) BOOL timeNotificationsScheduled;
-@property (nonatomic,strong,readonly) CNContactStore* contactStore;
 
 
 @property (nonatomic, strong) NSData* archivedMemento;
@@ -55,9 +53,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 //-(void) commonInit;
 
 @end
-
-
-const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 
 @implementation BSSpeechTimerLogic {
@@ -80,13 +75,7 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     _currentProgress = -1;
 
     NSNotificationCenter* defaultCenter = [NSNotificationCenter defaultCenter];
-    
-#if TARGET_OS_IPHONE
-    [defaultCenter addObserver:self selector:@selector(didReceiveMemoryWarning:) name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
-#else
-    
-#endif // TARGET_OS_IPHONE
-    
+
     [defaultCenter addObserver:self selector:@selector(coreDataControllerDidMergeFromUbiquituousContentChanges:) name:BSCoreDataControllerDidMergeFromUbiquitousContentChanges object:nil];
     [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresWillChange:) name:BSCoreDataControllerStoresWillChangeNotification object:nil];
     [defaultCenter addObserver:self selector:@selector(coreDataControllerStoresDidChange:) name:BSCoreDataControllerStoresDidChangeNotification object:nil];
@@ -471,27 +460,9 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     
     memento.lastOratorName = oratorName;
     if (contactIdentifier) {
-        NSArray* keysToFetch = @[CNContactEmailAddressesKey];
-        CNContactStore* contactStore = self.contactStore;
-        NSError* contactFetchError = nil;
-        CNContact* contact = [contactStore unifiedContactWithIdentifier:contactIdentifier keysToFetch:keysToFetch error:&contactFetchError];
-        if (contact) {
-            NSArray <CNLabeledValue<NSString *> *> *emailAddressValues = contact.emailAddresses;
-            if (emailAddressValues) {
-                NSMutableSet* emailAddresses = [NSMutableSet setWithCapacity:[emailAddressValues count]];
-                for (CNLabeledValue* value in emailAddressValues) {
-                    NSString* str = [value value];
-                    if ([str isKindOfClass:[NSString class]]) {
-                        [emailAddresses addObject:str];
-                    }
-                }
-                DDLogDebug(@"emailAddresses: %@",emailAddresses);
-                speechLog.oratorEmailAddresses = emailAddresses;
-                memento.lastOratorEmailAddresses = emailAddresses;
-            }
-        } else if (contactFetchError) {
-            DDLogWarn(@"Error fetching contact: %@",contactFetchError);
-        }
+        NSSet<NSString *> * _Nullable emailAddresses = [self.contactAccessor lookupEmailFromUnifiedContactIdentifier:contactIdentifier];
+        speechLog.oratorEmailAddresses = emailAddresses;
+        memento.lastOratorEmailAddresses = emailAddresses;
     }
     
     NSNotificationQueue* nq = [NSNotificationQueue defaultQueue];
@@ -638,11 +609,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 }
 
 
--(void) didReceiveMemoryWarning:(NSNotification*) notification
-{
-    [self cleanupAddressBook];
-}
-
 
 #pragma mark Various Logic
 
@@ -706,10 +672,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     [[NSNotificationQueue defaultQueue] enqueueNotification:[NSNotification notificationWithName:BSSpeechTimerShouldSaveNotification object:self] postingStyle:NSPostWhenIdle];
 }
 
--(void) cleanupAddressBook
-{
-    _contactStore = nil;
-}
 
 -(BOOL)timerStarted
 {
@@ -769,8 +731,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 -(void)dealloc
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
-
-    [self cleanupAddressBook];
     
     if (_timerActivityToken) {
         [[NSProcessInfo processInfo] endActivity:_timerActivityToken];
@@ -878,14 +838,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 
 
-@synthesize contactStore = _contactStore;
-
--(CNContactStore *)contactStore {
-    if (!_contactStore) {
-        _contactStore = [CNContactStore new];
-    }
-    return _contactStore;
-}
 
 @synthesize analytics = _analytics;
 

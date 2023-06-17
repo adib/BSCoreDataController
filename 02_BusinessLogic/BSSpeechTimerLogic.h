@@ -26,6 +26,23 @@ NS_ASSUME_NONNULL_BEGIN
 
 // ---
 
+
+/**
+ Provide BSSpeechTimerLogic to send alerts or other system sounds
+ */
+@protocol BSSpeechTimerLogicAlerter <NSObject>
+
+-(void) playMarkGreenSound;
+
+-(void) playMarkYellowSound;
+
+-(void) playMarkRedSound;
+
+-(void) playMarkBlinkSound;
+
+@end
+// ---
+
 @interface BSSpeechTimerLogic : NSObject
 
 -(instancetype) initWithAnalytics:(id<BSSpeechTimerLogicAnalytics>) analytics;
@@ -43,6 +60,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic,readonly) BSSpeechTimerControlButtonState redButtonState;
 
 @property (nonatomic,strong,readonly, nullable) id<BSSpeechLogEntry> speechLog;
+
+@property (nonatomic,strong,nullable) id<BSSpeechTimerLogicAlerter> alerter;
 
 @property (nonatomic,readonly) BOOL showTimeSeparator;
 @property (nonatomic,readonly) NSTimeInterval displayedTime;

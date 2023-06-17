@@ -6,7 +6,6 @@
 //
 //
 #import <Contacts/Contacts.h>
-#import <AudioToolbox/AudioToolbox.h>
 #import <UserNotifications/UserNotifications.h>
 
 #if !TARGET_OS_IPHONE
@@ -35,6 +34,10 @@ typedef enum {
 NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLogicSpeechLogAddedNotification";
 
+// ---
+
+
+// ---
 
 @interface BSSpeechTimerLogic () <BSSpeechTimerMementoDelegate>
 
@@ -44,11 +47,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 @property (nonatomic) BOOL timeNotificationsScheduled;
 @property (nonatomic,strong,readonly) CNContactStore* contactStore;
 
-
-@property (nonatomic,readonly) SystemSoundID markGreenSound;
-@property (nonatomic,readonly) SystemSoundID markYellowSound;
-@property (nonatomic,readonly) SystemSoundID markRedSound;
-@property (nonatomic,readonly) SystemSoundID markBlinkSound;
 
 @property (nonatomic, strong) NSData* archivedMemento;
 
@@ -128,25 +126,27 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
         switch (currentProgress) {
             case BSSpeechTimeMarkGreen:
                 if (alertSoundEnabled) {
-                    AudioServicesPlayAlertSound(self.markGreenSound);
+                    [self.alerter playMarkGreenSound];
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkYellow:
                 if (alertSoundEnabled) {
-                    AudioServicesPlayAlertSound(self.markYellowSound);
+                    [self.alerter playMarkYellowSound];
+                   
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkRed:
                 if (alertSoundEnabled) {
-                    AudioServicesPlayAlertSound(self.markRedSound);
+                    [self.alerter playMarkRedSound];
+                    
                 }
                 activatingLight = YES;
                 break;
             case BSSpeechTimeMarkBlink:
                 if (alertSoundEnabled) {
-                    AudioServicesPlayAlertSound(self.markBlinkSound);
+                    [self.alerter playMarkBlinkSound];
                 }
                 activatingLight = YES;
                 break;
@@ -640,7 +640,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 
 -(void) didReceiveMemoryWarning:(NSNotification*) notification
 {
-    [self cleanupSystemSounds];
     [self cleanupAddressBook];
 }
 
@@ -683,25 +682,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 #endif
 }
 
--(void) cleanupSystemSounds
-{
-    if (_markGreenSound) {
-        AudioServicesDisposeSystemSoundID(_markGreenSound);
-        _markGreenSound = 0;
-    }
-    if (_markYellowSound) {
-        AudioServicesDisposeSystemSoundID(_markYellowSound);
-        _markYellowSound = 0;
-    }
-    if (_markRedSound) {
-        AudioServicesDisposeSystemSoundID(_markRedSound);
-        _markRedSound = 0;
-    }
-    if (_markBlinkSound) {
-        AudioServicesDisposeSystemSoundID(_markBlinkSound);
-        _markBlinkSound = 0;
-    }
-}
 
 -(void) autoCreateSpeechLog
 {
@@ -790,7 +770,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 
-    [self cleanupSystemSounds];
     [self cleanupAddressBook];
     
     if (_timerActivityToken) {
@@ -800,6 +779,8 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
 }
 
 #pragma mark Property Access
+
+@synthesize alerter = _alerter;
 
 @synthesize memento = _memento;
 
@@ -895,67 +876,6 @@ const float BSSpeechTimerLogicBuzzerDuration = 0.5;
     return self.memento.speechType;
 }
 
-
-@synthesize markGreenSound = _markGreenSound;
-
--(SystemSoundID)markGreenSound
-{
-    if (!_markGreenSound) {
-        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-green" withExtension:@"wav"];
-        SystemSoundID snd = 0;
-        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
-        if (status == 0) {
-            _markGreenSound = snd;
-        }
-    }
-    return _markGreenSound;
-}
-
-@synthesize markYellowSound = _markYellowSound;
-
--(SystemSoundID)markYellowSound
-{
-    if (!_markYellowSound) {
-        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-yellow" withExtension:@"wav"];
-        SystemSoundID snd = 0;
-        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
-        if (status == 0) {
-            _markYellowSound = snd;
-        }
-    }
-    return _markYellowSound;
-}
-
-@synthesize markRedSound = _markRedSound;
-
--(SystemSoundID)markRedSound
-{
-    if (!_markRedSound) {
-        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"mark-red" withExtension:@"wav"];
-        SystemSoundID snd = 0;
-        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
-        if (status == 0) {
-            _markRedSound = snd;
-        }
-    }
-    return _markRedSound;
-}
-
-
-@synthesize markBlinkSound = _markBlinkSound;
-
--(SystemSoundID)markBlinkSound
-{
-    if (!_markBlinkSound) {
-        NSURL* sndURL = [[NSBundle mainBundle] URLForResource:@"alarm" withExtension:@"aif"];
-        SystemSoundID snd = 0;
-        OSStatus status = AudioServicesCreateSystemSoundID((__bridge CFURLRef) sndURL, &snd);
-        if (status == 0) {
-            _markBlinkSound = snd;
-        }
-    }
-    return _markBlinkSound;
-}
 
 
 @synthesize contactStore = _contactStore;

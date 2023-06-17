@@ -13,6 +13,7 @@
 
 #import "BSSpeechTimerDataController.h"
 
+#import "BSSpeechType.h"
 #import "BSSpeechTimerLogic.h"
 #import "BSSpeechTimerLogicTestContactAccessor.h"
 
@@ -35,6 +36,7 @@
 @property (nonatomic, readonly) BSSpeechTimerLogicTestContactAccessor* speechTimerLogicContactAccessor;
 
 @end
+
 
 @implementation BSSpeechTimerLogicTests
 
@@ -68,6 +70,41 @@
     _dataController = nil;
     _testRunIdentifier = nil;
 }
+
+
+-(BSSpeechType*) createSpeechTypeWithBaseName:(NSString*) baseName
+                                    greenTime:(NSTimeInterval) greenTime
+                                   yellowTime:(NSTimeInterval) yellowTime
+                                      redTime:(NSTimeInterval) redTime
+                                    blinkTime:(NSTimeInterval) blinkTime
+                                     stopTime:(NSTimeInterval) stopTime
+{
+    BSSpeechType* speechType = [BSSpeechType insertInManagedObjectContext:self.dataController.managedObjectContext];
+    speechType.speechTypeName = [NSString stringWithFormat:@"%@ test run (%@)", baseName, self.testRunIdentifier];
+    speechType.timeMarkGreen = @(greenTime);
+    speechType.timeMarkYellow = @(yellowTime);
+    speechType.timeMarkRed = @(redTime);
+    speechType.timeMarkBlink = @(blinkTime);
+    speechType.timeMarkStop = @(stopTime);
+    return speechType;
+}
+
+#pragma mark - Tests
+
+
+-(void) testStandardSpeech
+{
+    const NSTimeInterval greenTime = 3;
+    const NSTimeInterval yellowTime = 7;
+    const NSTimeInterval redTime = 11;
+    const NSTimeInterval blinkTime = 13;
+    const NSTimeInterval stopTime = 17;
+    const NSTimeInterval speechTime = greenTime + 1;
+    
+    // TODO: 
+    
+}
+
 
 - (void)testExample {
     // This is an example of a functional test case.

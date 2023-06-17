@@ -37,8 +37,6 @@
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C01928361D02A837006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01928371D02A837006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
-		C01928421D02A9C0006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
-		C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
 		C01B546D17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
 		C01B546E17D62B0B00088E8E /* NSError+BasilSaladCommons.m in Sources */ = {isa = PBXBuildFile; fileRef = C01B546C17D62B0B00088E8E /* NSError+BasilSaladCommons.m */; };
@@ -1111,14 +1109,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0A8948B188D3B9A0082CE08 /* iAd.framework in Frameworks */,
-				C01928421D02A9C0006A94FC /* libssl.a in Frameworks */,
 				C0A8948C188D3B9A0082CE08 /* SystemConfiguration.framework in Frameworks */,
 				C0A8948D188D3B9A0082CE08 /* CoreImage.framework in Frameworks */,
 				C0A8948E188D3B9A0082CE08 /* CoreMotion.framework in Frameworks */,
 				C0A8948F188D3B9A0082CE08 /* libicucore.dylib in Frameworks */,
 				C0A89490188D3B9A0082CE08 /* MessageUI.framework in Frameworks */,
 				C0A89493188D3B9A0082CE08 /* QuartzCore.framework in Frameworks */,
-				C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */,
 				C0A89497188D3B9A0082CE08 /* AudioToolbox.framework in Frameworks */,
 				C0A8949A188D3B9A0082CE08 /* CoreData.framework in Frameworks */,
 				C0A8949B188D3B9A0082CE08 /* StoreKit.framework in Frameworks */,
@@ -2414,9 +2410,6 @@
 						ProvisioningStyle = Automatic;
 						TestTargetID = C0A89441188D3B9A0082CE08;
 					};
-					C0A89441188D3B9A0082CE08 = {
-						DevelopmentTeam = F3VP86DSRS;
-					};
 					C0B903C81773349C002694E4 = {
 						DevelopmentTeam = F3VP86DSRS;
 						ProvisioningStyle = Automatic;
@@ -3519,6 +3512,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-iOS",
@@ -3548,8 +3542,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
+					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				MARKETING_VERSION = 2.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
@@ -3578,6 +3571,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Externals/CrashLytics-iOS",
@@ -3604,8 +3598,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
-					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-iOS",
+					"$(PROJECT_DIR)/Externals/openssl-1.0.2g-iOS/lib",
 				);
 				MARKETING_VERSION = 2.4.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;

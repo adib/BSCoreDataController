@@ -37,8 +37,6 @@
 		C011F6B919E570EC00E03C7C /* BSPangaturKeluwihanGladi.m in Sources */ = {isa = PBXBuildFile; fileRef = C0882F641942035000AC4076 /* BSPangaturKeluwihanGladi.m */; };
 		C01928361D02A837006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01928371D02A837006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
-		C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928381D02A93F006A94FC /* libcrypto.a */; };
-		C01928411D02A9B3006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928391D02A93F006A94FC /* libssl.a */; };
 		C01928421D02A9C0006A94FC /* libssl.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928351D02A837006A94FC /* libssl.a */; };
 		C01928431D02A9C2006A94FC /* libcrypto.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C01928341D02A837006A94FC /* libcrypto.a */; };
 		C01B546A17D62A8A00088E8E /* AppKitAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = C0F4EC0517CA3BFD0079A083 /* AppKitAdditions.m */; };
@@ -1198,9 +1196,7 @@
 				C0DA7D86188D34A200D6FE40 /* WebKit.framework in Frameworks */,
 				C0DA7D87188D34A200D6FE40 /* IOKit.framework in Frameworks */,
 				C0DA7D89188D34A200D6FE40 /* CoreGraphics.framework in Frameworks */,
-				C01928411D02A9B3006A94FC /* libssl.a in Frameworks */,
 				C0DA7D8A188D34A200D6FE40 /* QuartzCore.framework in Frameworks */,
-				C019283F1D02A9AD006A94FC /* libcrypto.a in Frameworks */,
 				C0656233255975F300BB7588 /* openssl.xcframework in Frameworks */,
 				C0DA7D8B188D34A200D6FE40 /* AudioToolbox.framework in Frameworks */,
 				C0DA7D8C188D34A200D6FE40 /* libicucore.dylib in Frameworks */,
@@ -1613,6 +1609,7 @@
 		C07A4E39244FCB1200B932E1 /* 02_BusinessLogic */ = {
 			isa = PBXGroup;
 			children = (
+				C07DB5082A3D52FF006978DD /* 02_BusinessLogic_Tests */,
 				C078656D17973631003A6D02 /* BSSpeechHistoryLogic.h */,
 				C078656E17973631003A6D02 /* BSSpeechHistoryLogic.m */,
 				C09D6358179ACB9800823647 /* BSSpeechTimerMemento.h */,
@@ -1678,6 +1675,13 @@
 				C07D7A3F2559569B005317B3 /* MacImages.xcassets */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		C07DB5082A3D52FF006978DD /* 02_BusinessLogic_Tests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = 02_BusinessLogic_Tests;
 			sourceTree = "<group>";
 		};
 		C0810C6E17D1D10400C837F9 /* Windows */ = {
@@ -2449,7 +2453,6 @@
 						};
 					};
 					C0DA7D4B188D34A200D6FE40 = {
-						ProvisioningStyle = Manual;
 						SystemCapabilities = {
 							com.apple.InAppPurchase = {
 								enabled = 0;
@@ -4040,15 +4043,12 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/CrashLytics-OSX",
-					"$(PROJECT_DIR)/Externals/CrashLytics-OSX",
-				);
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
@@ -4071,14 +4071,13 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "OSX/SpeechTimerBeta-Info.plist";
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
-				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS";
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 2.6.2;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};
@@ -4098,15 +4097,12 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_ENTITLEMENTS = SpeechTimerBeta.entitlements;
-				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/CrashLytics-OSX",
-					"$(PROJECT_DIR)/Externals/CrashLytics-OSX",
-				);
+				DEVELOPMENT_TEAM = F3VP86DSRS;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -4126,13 +4122,12 @@
 					"\"${PODS_ROOT}/Headers/Public/CocoaLumberjack\"",
 				);
 				INFOPLIST_FILE = "OSX/SpeechTimerBeta-Info.plist";
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS",
-				);
+				LIBRARY_SEARCH_PATHS = "$(SRCROOT)/Externals/OpenSSL-1.1.1g/lib-macOS";
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				MARKETING_VERSION = 2.6.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.basilsalad.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = SpeechTimerBeta;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				USER_HEADER_SEARCH_PATHS = Externals/MGTemplateEngine;
 				WRAPPER_EXTENSION = app;
 			};

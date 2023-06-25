@@ -32,4 +32,11 @@ abstract_target 'All' do
 	end
 end
 
+target 'CommonLogicTests' do
+  inherit! :search_paths
+  use_frameworks!
+  platform :ios, "12.0"
+  pod 'OCMockito', '~> 7.0.1'
+end
+
 

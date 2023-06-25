@@ -1,6 +1,12 @@
 
 # [Unreleased]
 
+## Added
+
+ - Unit tests for BSSpeechTimerLogic.
+ - Protocol implementations for BSSpeechTimerLogic.
+ 
+ 
 ## Changed
 
  - Update to AppCenter 5.0.2

@@ -1,0 +1,6 @@
+framework module Pods_CommonLogicTests {
+  umbrella header "Pods-CommonLogicTests-umbrella.h"
+
+  export *
+  module * { export * }
+}

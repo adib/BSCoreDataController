@@ -26,6 +26,33 @@ NS_ASSUME_NONNULL_BEGIN
 
 // ---
 
+/**
+ Provide BSSpeechTimerLogic a way to lookup contact information.
+ */
+
+@protocol BSSpeechTimerLogicContactAccessor<NSObject>
+
+-(NSSet<NSString *>* _Nullable) lookupEmailFromUnifiedContactIdentifier:(NSString* _Nullable) contactIdentifier;
+
+@end
+
+/**
+ Provide BSSpeechTimerLogic to send alerts or other system sounds
+ */
+@protocol BSSpeechTimerLogicAlerter <NSObject>
+
+-(void) playMarkGreenSound;
+
+-(void) playMarkYellowSound;
+
+-(void) playMarkRedSound;
+
+-(void) playMarkBlinkSound;
+
+@end
+
+// ---
+
 @interface BSSpeechTimerLogic : NSObject
 
 -(instancetype) initWithAnalytics:(id<BSSpeechTimerLogicAnalytics>) analytics;
@@ -44,16 +71,21 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic,strong,readonly, nullable) id<BSSpeechLogEntry> speechLog;
 
+@property (nonatomic,strong,nullable) id<BSSpeechTimerLogicAlerter> alerter;
+@property (nonatomic,strong,nullable) id<BSSpeechTimerLogicContactAccessor> contactAccessor;
+
 @property (nonatomic,readonly) BOOL showTimeSeparator;
 @property (nonatomic,readonly) NSTimeInterval displayedTime;
 @property (nonatomic,readonly) float currentProgress;
+
+@property (nonatomic, strong) NSUserDefaults* userDefaults;
 
 -(NSURL* _Nullable) currentSpeechLogIdentifier;
 
 -(void)setOratorName:(NSString* _Nullable)oratorName unifiedContactIdentifier:(NSString* _Nullable)contactIdentifier;
 
 #if TARGET_OS_IPHONE
-@property (nonatomic,weak,readwrite) id<UIStateRestoring> restorationParent;
+
 #else
 @property (nonatomic,weak,readwrite) NSWindow* speechTimerControlWindow;
 #endif // TARGET_OS_IPHONE

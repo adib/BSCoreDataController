@@ -11,16 +11,22 @@ PODS:
     - CocoaLumberjack/Core (= 3.8.0)
   - CocoaLumberjack/Core (3.8.0)
   - MGTemplateEngine (1.0.2)
+  - OCHamcrest (8.0.0)
+  - OCMockito (7.0.1):
+    - OCHamcrest (~> 8.0)
 
 DEPENDENCIES:
   - AppCenter (= 5.0.2)
   - CocoaLumberjack (= 3.8.0)
   - MGTemplateEngine (from `https://github.com/adib/MGTemplateEngine.git`)
+  - OCMockito (~> 7.0.1)
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
     - AppCenter
     - CocoaLumberjack
+    - OCHamcrest
+    - OCMockito
 
 EXTERNAL SOURCES:
   MGTemplateEngine:
@@ -35,7 +41,9 @@ SPEC CHECKSUMS:
   AppCenter: 355ba776b273d30147c3ac385c558bec60a7d4b1
   CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
   MGTemplateEngine: 08d44f1630deb8fc012cef29595afdec7e51e38f
+  OCHamcrest: a613690381f1dac7637c18962c10dbe8feca4bb5
+  OCMockito: 2c9acfc293609bf2ded4c4de4ac10a8629303976
 
-PODFILE CHECKSUM: 07266563d68a4a50ee311e6689d319d63e140003
+PODFILE CHECKSUM: 4aa5b66d3ae565f16b0644e774e520b17c26af03
 
 COCOAPODS: 1.12.1

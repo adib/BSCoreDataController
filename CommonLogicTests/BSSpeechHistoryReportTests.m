@@ -13,7 +13,10 @@
 #import "BSSpeechLog.h"
 #import "BSSpeechHistoryLogic_Protected.h"
 
+#import "UnitTestFactories.h"
+
 #import "SpeechReportFactory.h"
+
 
 @interface BSSpeechHistoryReportTests : XCTestCase
 
@@ -33,24 +36,7 @@
 @implementation BSSpeechHistoryReportTests
 
 -(BSSpeechTimerDataController*) newDataController {
-    NSFileManager* fm = [NSFileManager defaultManager];
-
-    NSString* tempDir = NSTemporaryDirectory();
-    NSURL* tempURL = [NSURL fileURLWithPath:tempDir];
-    NSURL* dataDir = [tempURL URLByAppendingPathComponent:[_currentTestIdentifier UUIDString]];
-    NSError* dirCreateError = nil;
-    [fm createDirectoryAtURL:dataDir withIntermediateDirectories:YES attributes:nil error:&dirCreateError];
-    XCTAssertNil(dirCreateError);
-    NSURL* filePackageURL = [dataDir URLByAppendingPathComponent:@"Test.data"];
-    BSSpeechTimerDataController* dataCtrl = [[BSSpeechTimerDataController alloc] initWithFilePackageURL:filePackageURL];
-    XCTestExpectation* openCompleted = [self expectationWithDescription:@"Data file open completed"];
-    
-    [dataCtrl openWithCompletionHandler:^(BOOL success) {
-        XCTAssertTrue(success);
-        [openCompleted fulfill];
-    }];
-    [self waitForExpectations:@[openCompleted] timeout:3];
-    return dataCtrl;
+    return BSCreateTestSpeechTimerDataController(self, self.currentTestIdentifier);
 }
 
 - (void)setUp {
@@ -62,17 +48,6 @@
     // Put teardown code here. This method is called after the invocation of each test method in the class.
 }
 
-- (void)testExample {
-    // This is an example of a functional test case.
-    // Use XCTAssert and related functions to verify your tests produce the correct results.
-}
-
-- (void)testPerformanceExample {
-    // This is an example of a performance test case.
-    [self measureBlock:^{
-        // Put the code you want to measure the time of here.
-    }];
-}
 
 -(void) testGenerateSpeechHistoryReport {
     BSSpeechTimerDataController* ctrl = [self newDataController];

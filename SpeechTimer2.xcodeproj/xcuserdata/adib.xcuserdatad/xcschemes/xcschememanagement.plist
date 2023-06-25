@@ -4,6 +4,11 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
+		<key>CommonLogicTests.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>15</integer>
+		</dict>
 		<key>SpeechTimer.xcscheme</key>
 		<dict>
 			<key>orderHint</key>
@@ -12,7 +17,7 @@
 		<key>SpeechTimer.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>6</integer>
+			<integer>3</integer>
 		</dict>
 		<key>SpeechTimerBeta.xcscheme</key>
 		<dict>
@@ -22,7 +27,7 @@
 		<key>SpeechTimerBeta.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>3</integer>
+			<integer>1</integer>
 		</dict>
 		<key>SpeechTimerHD.xcscheme</key>
 		<dict>
@@ -32,7 +37,7 @@
 		<key>SpeechTimerHD.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>4</integer>
+			<integer>2</integer>
 		</dict>
 		<key>SpeechTimerHDbeta.xcscheme</key>
 		<dict>
@@ -42,7 +47,7 @@
 		<key>SpeechTimerHDbeta.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
-			<integer>2</integer>
+			<integer>0</integer>
 		</dict>
 		<key>SpeechTimerScaffold.xcscheme</key>
 		<dict>

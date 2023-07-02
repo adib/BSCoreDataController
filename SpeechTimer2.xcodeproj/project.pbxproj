@@ -190,6 +190,7 @@
 		C09550BD245660F300739A6E /* BSTimerDisplayScreenWireframe.m in Sources */ = {isa = PBXBuildFile; fileRef = C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */; };
 		C09550BE245660F300739A6E /* BSTimerDisplayScreenWireframe.m in Sources */ = {isa = PBXBuildFile; fileRef = C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */; };
 		C095615717A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m in Sources */ = {isa = PBXBuildFile; fileRef = C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */; };
+		C095D9352A51619E00534F86 /* HCIsDateCloseTo.m in Sources */ = {isa = PBXBuildFile; fileRef = C095D9342A51619E00534F86 /* HCIsDateCloseTo.m */; };
 		C09A2B6B18A62B710071C9FD /* BSLabel.m in Sources */ = {isa = PBXBuildFile; fileRef = C09A2B6A18A62B710071C9FD /* BSLabel.m */; };
 		C09A2F90189B6B2D0087B679 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00232FD189929600073766D /* StoreKit.framework */; };
 		C09C418E1D1B6E96005F9A7F /* BSCoreDataController.m in Sources */ = {isa = PBXBuildFile; fileRef = C07370691CFDF857008C42B2 /* BSCoreDataController.m */; };
@@ -922,6 +923,8 @@
 		C09550BC245660F300739A6E /* BSTimerDisplayScreenWireframe.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BSTimerDisplayScreenWireframe.m; sourceTree = "<group>"; };
 		C095615517A69EF3006C8491 /* BSSpeechTimerViewController_Ext.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTimerViewController_Ext.h; sourceTree = "<group>"; };
 		C095615617A69EF3006C8491 /* BSSpeechTimerViewController_Ext.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechTimerViewController_Ext.m; sourceTree = "<group>"; };
+		C095D9332A51619E00534F86 /* HCIsDateCloseTo.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HCIsDateCloseTo.h; sourceTree = "<group>"; };
+		C095D9342A51619E00534F86 /* HCIsDateCloseTo.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HCIsDateCloseTo.m; sourceTree = "<group>"; };
 		C09A2B6918A62B710071C9FD /* BSLabel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSLabel.h; sourceTree = "<group>"; };
 		C09A2B6A18A62B710071C9FD /* BSLabel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSLabel.m; sourceTree = "<group>"; };
 		C09CED3C230ECB6700B5C612 /* BSSpeechHistoryLogic_Protected.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryLogic_Protected.h; sourceTree = "<group>"; };
@@ -1583,6 +1586,8 @@
 				C0A6A72E24701B58005C0DEE /* ProductInfo.plist */,
 				C07DB51A2A3D9FEF006978DD /* UnitTestFactories.m */,
 				C07DB51C2A3DA004006978DD /* UnitTestFactories.h */,
+				C095D9332A51619E00534F86 /* HCIsDateCloseTo.h */,
+				C095D9342A51619E00534F86 /* HCIsDateCloseTo.m */,
 			);
 			path = CommonLogicTests;
 			sourceTree = "<group>";
@@ -3003,6 +3008,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C095D9352A51619E00534F86 /* HCIsDateCloseTo.m in Sources */,
 				C07DB51B2A3D9FEF006978DD /* UnitTestFactories.m in Sources */,
 				C07DB51F2A3DAFD7006978DD /* BSSpeechTimerLogicTestContactAccessor.m in Sources */,
 				C05BD21223096BD5001B133A /* CommonLogicTests.m in Sources */,

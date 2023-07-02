@@ -30,7 +30,6 @@ typedef enum {
 
 // the timer display doesn't need to know about import events because timers are not supposed to be shared.
 
-NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNotificationKey";
 NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLogicSpeechLogAddedNotification";
 
 // ---
@@ -295,7 +294,6 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
 
 -(void) setupTimerNotifications
 {
-    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
     BSSpeechLog* model = self.memento.speechLog;
     if (model && model.timerState == BSSpeechTimerStateRunning) {
         NSString* notificationBody;
@@ -304,68 +302,27 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
         } else {
             notificationBody = [NSString stringWithFormat:@"%@", model.speechTypeName];
         }
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-        NSMutableArray __block* localNotifications = nil;
-#endif
+        
         void (^scheduleLocalNotification)(NSDate* fireDate,NSString* alertBody) = ^(NSDate* fireDate,NSString* alertTitle){
-            if (@available(iOS 10.0, macOS 10.14, *)) {
-                id<NSObject> notificationRequestActivity = [processInfo beginActivityWithOptions:NSActivityBackground reason:[NSString stringWithFormat:@"Scheduling Notification at %@", fireDate]];
-
-                UNUserNotificationCenter* notificationCenter = [UNUserNotificationCenter currentNotificationCenter];
-                UNMutableNotificationContent* notificationContent = [UNMutableNotificationContent new];
-                notificationContent.title = alertTitle;
-                notificationContent.body = notificationBody;
-                notificationContent.sound = [UNNotificationSound soundNamed:@"pop.aif"];
-                if (@available(iOS 13.0, *)) {
-                    NSURL* speechLogID = [self currentSpeechLogIdentifier];
-                    if (speechLogID) {
-                        notificationContent.targetContentIdentifier = [speechLogID absoluteString];
-                    }
-                } else {
-                    // Fallback on earlier versions
+            NSString* targetContentIdentifier = nil;
+            if (@available(iOS 13.0, *)) {
+                NSURL* speechLogID = [self currentSpeechLogIdentifier];
+                if (speechLogID) {
+                    targetContentIdentifier = [speechLogID absoluteString];
                 }
-                NSString* notificationIdentifier = [NSString stringWithFormat:@"com.basilsalad.speechtimer.notification.time-mark.%d", (int)round([fireDate timeIntervalSinceReferenceDate])];
-
-                NSDate* now = [NSDate date];
-                NSTimeInterval fireTime = [fireDate timeIntervalSinceDate:now];
-                UNTimeIntervalNotificationTrigger* notificationTrigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:fireTime repeats:NO];
-                UNNotificationRequest* notificationRequest = [UNNotificationRequest requestWithIdentifier:notificationIdentifier content:notificationContent trigger:notificationTrigger];
-                [notificationCenter addNotificationRequest:notificationRequest withCompletionHandler:^(NSError * _Nullable notificationError) {
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        if (notificationError) {
-                            DDLogError(@"Could not schedule notification at %@ error: %@", fireDate, notificationError);
-                        } else {
-                            [self.memento.pendingNotificationRequestIdentifiers addObject:notificationIdentifier];
-                        }
-                        [processInfo endActivity:notificationRequestActivity];
-                    });
-                }];
-            } else {
-#if TARGET_OS_IPHONE
-                UILocalNotification* alarm = [UILocalNotification new];
-                alarm.soundName = @"pop.aif";
-                alarm.applicationIconBadgeNumber = 1;
-                alarm.fireDate = fireDate;
-                alarm.alertTitle = alertTitle;
-                alarm.alertBody = notificationBody;
-                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
-                [[UIApplication sharedApplication] scheduleLocalNotification:alarm];
-#else
-                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-                NSUserNotification* alarm = [NSUserNotification new];
-                alarm.soundName = @"pop.aif";
-                alarm.deliveryDate = fireDate;
-                alarm.title = alertTitle;
-                alarm.subtitle = notificationBody;
-                alarm.userInfo = @{BSSpeechTimeFlagLocalNotificationKey: @YES};
-                
-                if (!localNotifications) {
-                    localNotifications = [NSMutableArray arrayWithArray:userNotificationCenter.scheduledNotifications];
-                }
-                [localNotifications addObject:alarm];
-#endif
-                self.timeNotificationsScheduled = YES;
             }
+
+            [self.notificationEmitter presentNotificationAt:fireDate
+                                                      title:alertTitle
+                                                       body:notificationBody
+                                    targetContentIdentifier:targetContentIdentifier
+                             notificationIdentifierReceiver:
+             ^(NSString * _Nullable notificationIdentifier) {
+                if(notificationIdentifier) {
+                    [self.memento.pendingNotificationRequestIdentifiers addObject:notificationIdentifier];
+                }
+            }];
+            self.timeNotificationsScheduled = YES;
         };
         if (!self.timeNotificationsScheduled) {
             DDLogDebug(@"Scheduling timer notification.");
@@ -393,53 +350,14 @@ NSString* const BSSpeechTimerLogicSpeechLogAddedNotification = @"BSSpeechTimerLo
             if (stopTime) {
                 scheduleLocalNotification(stopTime,NSLocalizedString(@"Maximum timer value exceeded", @"Speech time flag notification"));
             }
-            
-#if TARGET_OS_MAC && !TARGET_OS_IPHONE
-            if (localNotifications) {
-                NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-                userNotificationCenter.scheduledNotifications = localNotifications;
-            }
-#endif
         }
     }
 }
 
 -(void) clearTimerNotifications
 {
-    if (@available(iOS 10.0, macOS 10.14, *)) {
-        BSSpeechTimerMemento* memento = self.memento;
-        UNUserNotificationCenter* notificationCenter = [UNUserNotificationCenter currentNotificationCenter];
-        [notificationCenter removePendingNotificationRequestsWithIdentifiers:[memento.pendingNotificationRequestIdentifiers allObjects]];
-        [memento.pendingNotificationRequestIdentifiers removeAllObjects];
-    } else {
-#if TARGET_OS_IPHONE
-        UIApplication* app = [UIApplication sharedApplication];
-        NSArray* scheduled = [app scheduledLocalNotifications];
-        NSMutableArray* toBeRemoved = [NSMutableArray arrayWithCapacity:scheduled.count];
-        
-        // collect all notifications to be removed so we don't modify the array while iterating it
-        for (UILocalNotification* obj in scheduled) {
-            NSDictionary* userInfo = obj.userInfo;
-            if ([[userInfo objectForKey:BSSpeechTimeFlagLocalNotificationKey] boolValue]) {
-                [toBeRemoved addObject:obj];
-            }
-        }
-        
-        for (UILocalNotification* obj in toBeRemoved) {
-            [app cancelLocalNotification:obj];
-        }
-#else
-        NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-        NSMutableArray* scheduledNotifications = [userNotificationCenter.scheduledNotifications mutableCopy];
-        NSMutableIndexSet* toBeRemoved = [NSMutableIndexSet new];
-        [scheduledNotifications enumerateObjectsUsingBlock:^(NSUserNotification*  notification, NSUInteger idx, BOOL *stop) {
-            if ([notification.userInfo[BSSpeechTimeFlagLocalNotificationKey] boolValue]) {
-                [toBeRemoved addIndex:idx];
-            }
-        }];
-        [scheduledNotifications removeObjectsAtIndexes:toBeRemoved];
-        userNotificationCenter.scheduledNotifications = scheduledNotifications;
-#endif
+    if([self.notificationEmitter removePendingNotificationWithIdentifiers:self.memento.pendingNotificationRequestIdentifiers]) {
+        [self.memento.pendingNotificationRequestIdentifiers removeAllObjects];
     }
     self.timeNotificationsScheduled = NO;
 }

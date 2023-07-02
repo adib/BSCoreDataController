@@ -58,10 +58,17 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @protocol BSSpeechTimerLogicNotificationEmitter <NSObject>
 
--(void) presentUserNotificationForTimeMark:(BSSpeechTimeMark) mark ofSpeechTypeName:(NSString*) speechTypeName;
+/**
+ Post a user notification request and return its identifier when successful.
+ */
+-(void) presentNotificationAt:(NSDate*) fireDate
+                        title:(NSString*) notificationTitle
+                         body:(NSString*) notificationBody
+      targetContentIdentifier:(NSString* _Nullable) contentIdentifier
+notificationIdentifierReceiver:(void( ^)(NSString* _Nullable)) receiver;
 
 
--(void) removePendingNotifications;
+-(BOOL) removePendingNotificationWithIdentifiers:(NSSet<NSString*>*) notificationIdentifiers;
 
 @end
 

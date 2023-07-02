@@ -47,19 +47,8 @@
             });
         }];
     } else {
-#if TARGET_OS_IPHONE
-        // TODO: test this on iOS 9 devices
-        UIUserNotificationSettings* notificationSettings = [UIUserNotificationSettings settingsForTypes:UIUserNotificationTypeAlert|UIUserNotificationTypeSound categories:nil];
-        UIApplication* app = [UIApplication sharedApplication];
-        [app registerUserNotificationSettings:notificationSettings];
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            UIUserNotificationType enabledTypes = app.currentUserNotificationSettings.types;
-            BOOL notificationEnabled = (enabledTypes & UIUserNotificationTypeBadge) != 0;
-            [self updateNotificationEnabled:notificationEnabled];
-        });
-#else
-        // TODO: register notification for macOS prior to 10.14
-#endif
+        // TODO: raise dialog for no notification support?
+        [self updateNotificationEnabled:NO];
     }
 }
 

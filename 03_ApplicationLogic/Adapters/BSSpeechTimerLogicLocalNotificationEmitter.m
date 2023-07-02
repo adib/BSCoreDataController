@@ -6,6 +6,8 @@
 //  Copyright © 2023 Basil Salad Software. All rights reserved.
 //
 
+#import <UserNotifications/UserNotifications.h>
+
 #import "BSSpeechTimerLogicLocalNotificationEmitter.h"
 
 @interface BSSpeechTimerLogicLocalNotificationEmitter ()
@@ -98,7 +100,7 @@ NSString* const BSSpeechTimeFlagLocalNotificationKey = @"BSSpeechTimeFlagLocalNo
 
     } else {
 #if !TARGET_OS_IPHONE
-        // Alternarive path for macOS 10.13
+        // Alternative path for macOS 10.13
         NSUserNotificationCenter* userNotificationCenter = self.oldUserNotificationCenter;
         NSUserNotification* alarm = [NSUserNotification new];
         alarm.soundName = notificationSoundFile;

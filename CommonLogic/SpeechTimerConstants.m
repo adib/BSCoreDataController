@@ -90,6 +90,15 @@ NSString* const BSSpeechTimerInAppCustomSpeechTypesPromotionProductID = @"com.ba
 
 #endif
 
+NSString* BSSpeechTimerFullAppName(void)
+{
+#if !TARGET_OS_IPHONE
+    NSString* systemName = @"macOS";
+#else
+    NSString* systemName = [[UIDevice currentDevice] systemName];
+#endif
+    return [NSString localizedStringWithFormat:NSLocalizedString(@"Speech Timer for %@", @"App Full Name"), systemName];
+}
 
 NSString* BSAppTipsURLString()
 {

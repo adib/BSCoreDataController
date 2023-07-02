@@ -7,7 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import <UserNotifications/UserNotifications.h>
+
+@class UNUserNotificationCenter;
+@class NSUserNotificationCenter;
 
 #import "BSSpeechTimerLogic.h"
 

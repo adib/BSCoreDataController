@@ -21,6 +21,9 @@ NSString* BSAppTipsURLString(void);
 NSString* BSMobileStoreURLString(void);
 NSString* BSAppMailReferralURLString(void);
 
+NSString* BSSpeechTimerFullAppName(void);
+
+
 extern NSString* const BSAppStoreURLString;
 
 

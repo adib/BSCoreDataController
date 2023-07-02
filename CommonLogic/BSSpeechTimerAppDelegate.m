@@ -5,6 +5,7 @@
 //  Created by Sasmito Adibowo on 20-01-14.
 //  Copyright (c) 2014 Basil Salad Software. All rights reserved.
 //
+#import <UserNotifications/UserNotifications.h>
 
 #import <CocoaLumberjack/CocoaLumberjack.h>
 
@@ -25,75 +26,83 @@
 -(void) setupRetentionNotification
 {
     const NSTimeInterval RETENTION_TIME = 14 * 24 * 60 * 60;
-#if TARGET_OS_IPHONE
-    dispatch_queue_t setupQueue = dispatch_get_main_queue();
-#else
+    NSString* const notificationRequestIdentifier = @"com.basilsalad.speechtimer.retention";
+    
     // OS X local notifications rely on talking to a server process, so it's a good idea to put it in background.
     dispatch_queue_t setupQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
-#endif
     
-    dispatch_async(setupQueue, ^{
-#if TARGET_OS_IPHONE
-        UIApplication* application = [UIApplication sharedApplication];
-        NSArray* localNotifications = application.scheduledLocalNotifications;
-#else
-        NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
-        NSArray* scheduledNotifications = userNotificationCenter.scheduledNotifications;
-        NSMutableArray* localNotifications = [NSMutableArray arrayWithCapacity:scheduledNotifications.count * 2];
-        [localNotifications addObjectsFromArray:scheduledNotifications];
-        [localNotifications addObjectsFromArray:userNotificationCenter.deliveredNotifications];
-#endif
-        NSMutableArray* localNotificationsToRemove = [NSMutableArray arrayWithCapacity:localNotifications.count];
-        for (id notification in localNotifications) {
-            NSDictionary* userInfo = [notification userInfo];
-            if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-                [localNotificationsToRemove addObject:notification];
-            }
-        }
-        
-#if TARGET_OS_IPHONE
-        for (UILocalNotification* notificationToRemove in localNotificationsToRemove) {
-            [application cancelLocalNotification:notificationToRemove];
-        }
-#else
-        for (NSUserNotification* notificationToRemove in localNotificationsToRemove) {
-            if (notificationToRemove.presented || (notificationToRemove.actualDeliveryDate && [notificationToRemove.actualDeliveryDate timeIntervalSinceNow] <= 0) ) {
-                [userNotificationCenter removeDeliveredNotification:notificationToRemove];
-            } else {
-                [userNotificationCenter removeScheduledNotification:notificationToRemove];
-            }
-        }
-#endif
-        
-        NSString* (^retentionMessage)(void) = ^() {
-            NSArray* messages = @[
-                             NSLocalizedString(@"Have you been practicing your speeches lately?", @"Retention Message"),
-                             NSLocalizedString(@"How's your speech club doing?", @"Retention message"),
-                             NSLocalizedString(@"Why don't you be a grammarian & timekeeper in the next meetup?", @"Retention message")
-                             ];
-            NSUInteger messagesCount = messages.count;
-            NSUInteger messagesIndex = random() % messagesCount;
-            return messages[messagesIndex];
-        };
-        
-        
-#if TARGET_OS_IPHONE
-        UILocalNotification* retentionNotification = [UILocalNotification new];
-        retentionNotification.alertBody = retentionMessage();
-        retentionNotification.fireDate = [NSDate dateWithTimeIntervalSinceNow:RETENTION_TIME];
-#else
-        NSUserNotification* retentionNotification = [NSUserNotification new];
-        retentionNotification.title = retentionMessage();
-        retentionNotification.deliveryDate = [NSDate dateWithTimeIntervalSinceNow:RETENTION_TIME];
-#endif // TARGET_OS_IPHONE
-        
-        retentionNotification.userInfo = @{ BSSpeechTimerRetentionMessageKey: @(YES)};
+    NSString* (^retentionMessage)(void) = ^() {
+        NSArray* messages = @[
+                         NSLocalizedString(@"Have you been practicing your speeches lately?", @"Retention Message"),
+                         NSLocalizedString(@"How's your speech club doing?", @"Retention message"),
+                         NSLocalizedString(@"Why don't you be a grammarian & timekeeper in the next meetup?", @"Retention message")
+                         ];
+        NSUInteger messagesCount = messages.count;
+        NSUInteger messagesIndex = random() % messagesCount;
+        return messages[messagesIndex];
+    };
 
-#if TARGET_OS_IPHONE
-        [application scheduleLocalNotification:retentionNotification];
-#else
-        [userNotificationCenter scheduleNotification:retentionNotification];
-#endif // TARGET_OS_IPHONE
+
+    NSProcessInfo* processInfo = [NSProcessInfo processInfo];
+    id<NSObject> notificationRequestActivity = [processInfo beginActivityWithOptions:NSActivityBackground reason:[NSString stringWithFormat:@"Scheduling retention notification"]];
+    dispatch_async(setupQueue, ^{
+        if (@available(iOS 10.0, macOS 10.14, *)) {
+            UNMutableNotificationContent* notificationContent = [UNMutableNotificationContent new];
+            notificationContent.title = BSSpeechTimerFullAppName();
+            notificationContent.body = retentionMessage();
+            if(@available(ios 15.0, macos 12.0, tvOS 15.0, watchOS 8.0, *)) {
+                notificationContent.interruptionLevel = UNNotificationInterruptionLevelPassive;
+            }
+            
+            UNTimeIntervalNotificationTrigger* notificationTrigger = [UNTimeIntervalNotificationTrigger triggerWithTimeInterval:RETENTION_TIME repeats:NO];
+            
+            UNNotificationRequest* notificationRequest = [UNNotificationRequest requestWithIdentifier:notificationRequestIdentifier content:notificationContent trigger:notificationTrigger];
+            
+            
+            UNUserNotificationCenter* notificationCenter = [UNUserNotificationCenter currentNotificationCenter];
+            [notificationCenter addNotificationRequest:notificationRequest withCompletionHandler:^(NSError * _Nullable notificationError) {
+                if (notificationError) {
+                    DDLogError(@"Could not schedule retention notification  - error: %@", notificationError);
+                }
+                [processInfo endActivity:notificationRequestActivity];
+            }];
+        } else {
+#if !TARGET_OS_IPHONE
+            // macOS 10.13
+            NSUserNotificationCenter* userNotificationCenter = [NSUserNotificationCenter defaultUserNotificationCenter];
+            NSArray* scheduledNotifications = userNotificationCenter.scheduledNotifications;
+            NSMutableArray* localNotifications = [NSMutableArray arrayWithCapacity:scheduledNotifications.count * 2];
+            [localNotifications addObjectsFromArray:scheduledNotifications];
+            [localNotifications addObjectsFromArray:userNotificationCenter.deliveredNotifications];
+            
+            NSMutableArray* localNotificationsToRemove = [NSMutableArray arrayWithCapacity:localNotifications.count];
+            for (id notification in localNotifications) {
+                NSDictionary* userInfo = [notification userInfo];
+                NSString* messageIdentifier = userInfo[BSSpeechTimerRetentionMessageKey];
+                if (messageIdentifier && [notificationRequestIdentifier isEqual:messageIdentifier]) {
+                    [localNotificationsToRemove addObject:notification];
+                }
+            }
+            
+            for (NSUserNotification* notificationToRemove in localNotificationsToRemove) {
+                if (notificationToRemove.presented || (notificationToRemove.actualDeliveryDate && [notificationToRemove.actualDeliveryDate timeIntervalSinceNow] <= 0) ) {
+                    [userNotificationCenter removeDeliveredNotification:notificationToRemove];
+                } else {
+                    [userNotificationCenter removeScheduledNotification:notificationToRemove];
+                }
+            }
+            
+            NSUserNotification* retentionNotification = [NSUserNotification new];
+            retentionNotification.title = retentionMessage();
+            retentionNotification.deliveryDate = [NSDate dateWithTimeIntervalSinceNow:RETENTION_TIME];
+            retentionNotification.userInfo = @{
+                BSSpeechTimerRetentionMessageKey : notificationRequestIdentifier
+            };
+            
+            [userNotificationCenter scheduleNotification:retentionNotification];
+#endif
+            [processInfo endActivity:notificationRequestActivity];
+        }
     });
 }
 

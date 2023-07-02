@@ -56,6 +56,8 @@
 
 #import "BSSpeechTimerLogicSystemSoundAlerter.h"
 #import "BSSpeechTimerLogicContactStoreAccessor.h"
+#import "BSSpeechTimerLogicLocalNotificationEmitter.h"
+
 
 typedef enum {
     BSSpeechTimerMainScreenModePhone = 1,
@@ -642,6 +644,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             _speechTimerLogic.managedObjectContext = dataController.managedObjectContext;
             _speechTimerLogic.alerter = [BSSpeechTimerLogicSystemSoundAlerter new];
             _speechTimerLogic.contactAccessor = [BSSpeechTimerLogicContactStoreAccessor new];
+            _speechTimerLogic.notificationEmitter = [BSSpeechTimerLogicLocalNotificationEmitter new];
             NSNotificationCenter* nc = [NSNotificationCenter defaultCenter];
             [nc addObserver:self selector:@selector(updateTimeMark:) name:BSSpeechTimerLogicUpdateTimeMarkNotification object:_speechTimerLogic];
             [nc addObserver:self selector:@selector(updateTimerDisplay:) name:BSSpeechTimerLogicUpdateTimerDisplayNotification object:_speechTimerLogic];

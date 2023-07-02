@@ -37,6 +37,7 @@
 #import "BSAppCenterAnalyticsAdapter.h"
 #import "BSSpeechTimerLogicSystemSoundAlerter.h"
 #import "BSSpeechTimerLogicContactStoreAccessor.h"
+#import "BSSpeechTimerLogicLocalNotificationEmitter.h"
 
 @interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations>
 
@@ -486,6 +487,7 @@ enum {
             _speechTimerLogic = [[BSSpeechTimerLogic alloc] initWithAnalytics:self.appCenterAnalyticsAdapter];
             _speechTimerLogic.alerter = [BSSpeechTimerLogicSystemSoundAlerter new];
             _speechTimerLogic.contactAccessor = [BSSpeechTimerLogicContactStoreAccessor new];
+            _speechTimerLogic.notificationEmitter = [BSSpeechTimerLogicLocalNotificationEmitter new];
             _speechTimerLogic.managedObjectContext = _speechTimerDataController.managedObjectContext;
         }
     }

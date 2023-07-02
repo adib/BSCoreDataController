@@ -53,6 +53,26 @@ NS_ASSUME_NONNULL_BEGIN
 
 // ---
 
+/**
+ Provide BSSpeechTimerLogic a way to present notifications.
+ */
+@protocol BSSpeechTimerLogicNotificationEmitter <NSObject>
+
+/**
+ Post a user notification request and return its identifier when successful.
+ */
+-(void) presentNotificationAt:(NSDate*) fireDate
+                        title:(NSString*) notificationTitle
+                         body:(NSString*) notificationBody
+      targetContentIdentifier:(NSString* _Nullable) contentIdentifier
+notificationIdentifierReceiver:(void( ^)(NSString* _Nullable)) receiver;
+
+
+-(BOOL) removePendingNotificationWithIdentifiers:(NSSet<NSString*>*) notificationIdentifiers;
+
+@end
+
+// ---
 @interface BSSpeechTimerLogic : NSObject
 
 -(instancetype) initWithAnalytics:(id<BSSpeechTimerLogicAnalytics>) analytics;
@@ -73,6 +93,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic,strong,nullable) id<BSSpeechTimerLogicAlerter> alerter;
 @property (nonatomic,strong,nullable) id<BSSpeechTimerLogicContactAccessor> contactAccessor;
+
+@property (nonatomic, strong, nullable) id<BSSpeechTimerLogicNotificationEmitter> notificationEmitter;
 
 @property (nonatomic,readonly) BOOL showTimeSeparator;
 @property (nonatomic,readonly) NSTimeInterval displayedTime;

@@ -13,10 +13,10 @@
 #endif
 
 #import <UserNotifications/UserNotifications.h>
-#import "BSNotificationSetupPresenter.h"
+#import "BSUserPermissionSetupPresenter.h"
 #import "SpeechTimerConstants.h"
 
-@implementation BSNotificationSetupPresenter
+@implementation BSUserPermissionSetupPresenter
 
 
 -(void)configureOutput

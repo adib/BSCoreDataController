@@ -8,14 +8,14 @@
 
 #import <Foundation/Foundation.h>
 
-@protocol BSNotificationSetupPresenterOutput;
+@protocol BSUserPermissionSetupPresenterOutput;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSNotificationSetupPresenter : NSObject
+@interface BSUserPermissionSetupPresenter : NSObject
 
 
-@property (nonatomic, weak) id<BSNotificationSetupPresenterOutput> output;
+@property (nonatomic, weak) id<BSUserPermissionSetupPresenterOutput> output;
 
 -(void) configureOutput;
 
@@ -27,7 +27,7 @@ NS_ASSUME_NONNULL_BEGIN
 @end
 
 
-@protocol BSNotificationSetupPresenterOutput
+@protocol BSUserPermissionSetupPresenterOutput
 
 -(void) setEnableNotificationButtonText:(NSString*) text enabled:(BOOL) enabled;
 

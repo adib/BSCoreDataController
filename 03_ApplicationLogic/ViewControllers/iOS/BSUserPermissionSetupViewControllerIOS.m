@@ -8,10 +8,10 @@
 
 #import <QuartzCore/QuartzCore.h>
 
-#import "BSNotificationSetupViewControllerIOS.h"
-#import "BSNotificationSetupPresenter.h"
+#import "BSUserPermissionSetupViewControllerIOS.h"
+#import "BSUserPermissionSetupPresenter.h"
 
-@interface BSNotificationSetupViewControllerIOS ()<BSNotificationSetupPresenterOutput>
+@interface BSUserPermissionSetupViewControllerIOS ()<BSUserPermissionSetupPresenterOutput>
 
 @property (weak, nonatomic) IBOutlet UILabel *notificationInfoLabel;
 
@@ -19,7 +19,7 @@
 
 @end
 
-@implementation BSNotificationSetupViewControllerIOS
+@implementation BSUserPermissionSetupViewControllerIOS
 
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -65,7 +65,7 @@
 
 // MARK: - Properties
 
--(void)setPresenter:(BSNotificationSetupPresenter *)presenter
+-(void)setPresenter:(BSUserPermissionSetupPresenter *)presenter
 {
     if (_presenter != presenter) {
         _presenter = presenter;

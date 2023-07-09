@@ -8,13 +8,13 @@
 
 #import <UIKit/UIKit.h>
 
-@class BSNotificationSetupPresenter;
+@class BSUserPermissionSetupPresenter;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSNotificationSetupViewControllerIOS : UIViewController
+@interface BSUserPermissionSetupViewControllerIOS : UIViewController
 
-@property (nonatomic, strong) BSNotificationSetupPresenter* presenter;
+@property (nonatomic, strong) BSUserPermissionSetupPresenter* presenter;
 
 @end
 

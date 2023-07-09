@@ -8,8 +8,8 @@
 
 #import "BSWelcomeViewControllerIOS.h"
 #import "BSWelcomePresenter.h"
-#import "BSNotificationSetupViewControllerIOS.h"
-#import "BSNotificationSetupPresenter.h"
+#import "BSUserPermissionSetupViewControllerIOS.h"
+#import "BSUserPermissionSetupPresenter.h"
 
 @interface BSWelcomeViewControllerIOS ()<BSWelcomePresenterOutput>
 
@@ -41,9 +41,9 @@
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
     UIViewController* destCtrl = segue.destinationViewController;
-    if ([destCtrl isKindOfClass:[BSNotificationSetupViewControllerIOS class]]) {
-        BSNotificationSetupViewControllerIOS* notificationCtrl = (BSNotificationSetupViewControllerIOS*) destCtrl;
-        notificationCtrl.presenter = [BSNotificationSetupPresenter new];
+    if ([destCtrl isKindOfClass:[BSUserPermissionSetupViewControllerIOS class]]) {
+        BSUserPermissionSetupViewControllerIOS* notificationCtrl = (BSUserPermissionSetupViewControllerIOS*) destCtrl;
+        notificationCtrl.presenter = [BSUserPermissionSetupPresenter new];
     }
 }
 

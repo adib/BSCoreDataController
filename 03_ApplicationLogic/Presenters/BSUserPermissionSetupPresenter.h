@@ -12,6 +12,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+typedef enum {
+    BSUserPermissionStatusUnknown,
+    BSUserPermissionStatusRequesting,
+    BSUserPermissionStatusGranted,
+    BSUserPermissionStatusRejected
+} BSUserPermissionStatus;
+
+
 @interface BSUserPermissionSetupPresenter : NSObject
 
 
@@ -22,6 +30,21 @@ NS_ASSUME_NONNULL_BEGIN
 -(void) commandEnableNotification;
 
 -(void) commandOnboardingCompleted;
+
+@property (nonatomic, readonly) NSString* dialogTitleLabel;
+
+@property (nonatomic, readonly) NSString* contactPermissionHeadingLabel;
+
+@property (nonatomic, readonly) NSString* contactPermissionDetailLabel;
+
+@property (nonatomic, readonly) NSString* notificationPermissionHeadingLabel;
+
+@property (nonatomic, readonly) NSString* notificationPermissionDetailLabel;
+
+
+@property (nonatomic, readonly) BSUserPermissionStatus contactPermissionStatus;
+
+@property (nonatomic, readonly) BSUserPermissionStatus notificationPermissionStatus;
 
 
 @end
@@ -36,6 +59,10 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setNavigationTitle:(nonnull NSString *)title;
 
 -(void) dismiss;
+
+-(void) didUpdateContactPermissionStatus;
+
+-(void) didUpdateNotificationPermissionStatus;
 
 @end
 

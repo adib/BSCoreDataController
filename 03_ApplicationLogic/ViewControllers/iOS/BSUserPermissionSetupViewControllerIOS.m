@@ -19,6 +19,17 @@
 
 @end
 
+typedef enum {
+    BSPermissionRowNotifications,
+    BSPermissionRowContacts,
+    BSPermissionRowEnd
+} BSPermissionRow;
+
+
+NSString* const BSUserPermissionSetupCellIdentifierNotifications = @"BSUserPermissionSetupViewControllerIOS.Notifications";
+
+NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermissionSetupViewControllerIOS.Contacts";
+
 @implementation BSUserPermissionSetupViewControllerIOS
 
 - (void)viewDidLoad {
@@ -38,6 +49,83 @@
     notificationButtonLayer.borderColor = [self.navigationController.view.window.tintColor CGColor];
     notificationButtonLayer.borderWidth = 1;
     notificationButtonLayer.masksToBounds = YES;
+}
+
+
+// MARK: - UITableViewController
+
+// MARK: UITableViewDataSource
+
+-(NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    if(tableView == self.tableView) {
+        if (section == 0) {
+            return BSPermissionRowEnd;
+        }
+    }
+    
+    return 0;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if(tableView == self.tableView) {
+        const NSInteger section = [indexPath section];
+        const NSInteger row = [indexPath row];
+        
+        BSUserPermissionSetupPresenter* const presenter = self.presenter;
+
+        if(section == 0) {
+            if(row == BSPermissionRowNotifications) {
+                UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
+                if(!cell) {
+                    cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
+                    // TODO: reload cell
+                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
+                }
+                if (@available(iOS 14.0, *)) {
+                    UIListContentConfiguration* config = cell.defaultContentConfiguration;
+                    config.text = presenter.notificationPermissionHeadingLabel;
+                    config.secondaryText = presenter.notificationPermissionDetailLabel;
+                    cell.contentConfiguration = config;
+                } else {
+                    cell.textLabel.text = presenter.notificationPermissionHeadingLabel;
+                    cell.detailTextLabel.text = presenter.notificationPermissionDetailLabel;
+                }
+                return cell;
+            } else if(row == BSPermissionRowContacts) {
+                UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:BSUserPermissionSetupCellIdentifierContacts];
+                if(!cell) {
+                    cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
+                    // TODO: reload cell
+                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
+                }
+                if (@available(iOS 14.0, *)) {
+                    UIListContentConfiguration* config = cell.defaultContentConfiguration;
+                    config.text = presenter.contactPermissionHeadingLabel;
+                    config.secondaryText = presenter.contactPermissionDetailLabel;
+                    cell.contentConfiguration = config;
+                } else {
+                    cell.textLabel.text = presenter.contactPermissionHeadingLabel;
+                    cell.detailTextLabel.text = presenter.contactPermissionDetailLabel;
+                }
+                return cell;
+            }
+        }
+    }
+    return nil;
+}
+
+
+
+// MARK: UITableViewDelegate
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    if(tableView == self.tableView) {
+        // TODO: Perform action
+        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    }
 }
 
 /*
@@ -99,5 +187,16 @@
 {
     self.navigationItem.title = title;
 }
+
+- (void)didUpdateContactPermissionStatus {
+   //  <#code#>
+}
+
+
+- (void)didUpdateNotificationPermissionStatus {
+   //  <#code#>
+}
+
+
 
 @end

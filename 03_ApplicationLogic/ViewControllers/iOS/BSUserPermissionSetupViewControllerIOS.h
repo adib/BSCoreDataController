@@ -12,7 +12,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSUserPermissionSetupViewControllerIOS : UIViewController
+@interface BSUserPermissionSetupViewControllerIOS : UITableViewController
 
 @property (nonatomic, strong) BSUserPermissionSetupPresenter* presenter;
 

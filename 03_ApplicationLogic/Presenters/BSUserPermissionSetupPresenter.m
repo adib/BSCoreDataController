@@ -34,18 +34,7 @@
 
 -(void)configureOutput
 {
-    [self.output setNotificationInfoText:NSLocalizedString(@"Please enable notifications so that Speech Timer can notify you when it is time to alert the speaker when the application is running in the background.", @"Notification Info Label")];
-    [self.output setNavigationTitle:NSLocalizedString(@"Notification Setup", @"Onboarding notification setup - navigation title")];
-    [self updateNotificationEnabled:NO];
-}
-
--(void) updateNotificationEnabled:(BOOL) enabled
-{
-    if (enabled) {
-        [self.output setEnableNotificationButtonText:NSLocalizedString(@"Notifications Enabled",@"Enable Notification Button") enabled:NO];
-    } else {
-        [self.output setEnableNotificationButtonText:NSLocalizedString(@"Enable Notifications", @"Enable Notification Button") enabled:YES];
-    }
+    [self.output setNavigationTitle:NSLocalizedString(@"Grant Permissions", @"User Permission Dialog - navigation title")];
 }
 
 

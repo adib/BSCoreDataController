@@ -8,13 +8,15 @@
 
 #import <UIKit/UIKit.h>
 
-@class BSNotificationSetupPresenter;
+@class BSUserPermissionSetupPresenter;
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BSNotificationSetupViewControllerIOS : UIViewController
+@interface BSUserPermissionSetupViewControllerIOS : UITableViewController
 
-@property (nonatomic, strong) BSNotificationSetupPresenter* presenter;
+@property (nonatomic, strong) BSUserPermissionSetupPresenter* presenter;
+
+@property (nonatomic, strong) IBOutlet UIBarButtonItem* doneButton;
 
 @end
 

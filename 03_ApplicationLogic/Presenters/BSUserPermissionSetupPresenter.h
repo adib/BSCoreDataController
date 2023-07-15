@@ -29,6 +29,8 @@ typedef enum {
 
 -(void) commandEnableNotification;
 
+-(void) commandEnableContactAccess;
+
 -(void) commandOnboardingCompleted;
 
 @property (nonatomic, readonly) NSString* dialogTitleLabel;
@@ -46,6 +48,7 @@ typedef enum {
 
 @property (nonatomic, readonly) BSUserPermissionStatus notificationPermissionStatus;
 
+@property (nonatomic, readonly) BOOL canDismissDialog;
 
 @end
 
@@ -63,6 +66,8 @@ typedef enum {
 -(void) didUpdateContactPermissionStatus;
 
 -(void) didUpdateNotificationPermissionStatus;
+
+-(void) didUpdateCanDismissDialog;
 
 @end
 

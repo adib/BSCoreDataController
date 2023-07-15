@@ -16,6 +16,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong) BSUserPermissionSetupPresenter* presenter;
 
+@property (nonatomic, strong) IBOutlet UIBarButtonItem* doneButton;
+
 @end
 
 NS_ASSUME_NONNULL_END

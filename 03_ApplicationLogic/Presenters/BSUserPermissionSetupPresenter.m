@@ -26,6 +26,8 @@
 
 @property (nonatomic, readwrite) BSUserPermissionStatus notificationPermissionStatus;
 
+@property (nonatomic, readwrite) BOOL canDismissDialog;
+
 @end
 
 
@@ -38,6 +40,17 @@
 }
 
 
+-(void) updateCanDismissDialog
+{
+    BOOL newCanDismissDialog
+        =  self.contactPermissionStatus != BSUserPermissionStatusUnknown
+        && self.notificationPermissionStatus != BSUserPermissionStatusUnknown;
+    if(self.canDismissDialog != newCanDismissDialog) {
+        self.canDismissDialog = newCanDismissDialog;
+        [self.output didUpdateCanDismissDialog];
+    }
+}
+
 // MARK: - Title Labels
 
 -(NSString*) dialogTitleLabel
@@ -47,22 +60,22 @@
 
 -(NSString*) contactPermissionHeadingLabel
 {
-    return NSLocalizedString(@"Contacts", @"User Permission Dialog - Contacts access permission title label");
+    return NSLocalizedString(@"Contacts Access", @"User Permission Dialog - Contacts access permission title label");
 }
 
 -(NSString*) contactPermissionDetailLabel
 {
-    return NSLocalizedString(@"Auto-complete orator names and e-mail addresses from your contacts", @"User Permission Dialog - Contacts access permission detail label");
+    return NSLocalizedString(@"Allow Speech Timer to auto-complete speaker names and e-mail addresses from your contacts.", @"User Permission Dialog - Contacts access permission detail label");
 }
 
 -(NSString*) notificationPermissionHeadingLabel
 {
-    return NSLocalizedString(@"Notification", @"User Permission Dialog - Notifications access permission title label");
+    return NSLocalizedString(@"Notifications Access", @"User Permission Dialog - Notifications access permission title label");
 }
 
 -(NSString*) notificationPermissionDetailLabel
 {
-    return NSLocalizedString(@"Notifies you when it is time to alert the speaker.", @"User Permission Dialog - Notifications access permission detail label");
+    return NSLocalizedString(@"Allow Speech Timer to notify you to alert the speaker.", @"User Permission Dialog - Notifications access permission detail label");
 }
 
 // MARK: - Status
@@ -72,6 +85,7 @@
     if(notificationPermissionStatus != _notificationPermissionStatus) {
         _notificationPermissionStatus = notificationPermissionStatus;
         [self.output didUpdateNotificationPermissionStatus];
+        [self updateCanDismissDialog];
     }
 }
 
@@ -80,6 +94,7 @@
     if(contactPermissionStatus != _contactPermissionStatus) {
         _contactPermissionStatus = contactPermissionStatus;
         [self.output didUpdateContactPermissionStatus];
+        [self updateCanDismissDialog];
     }
 }
 

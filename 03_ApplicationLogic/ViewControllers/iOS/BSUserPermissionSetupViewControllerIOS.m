@@ -49,6 +49,8 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
     notificationButtonLayer.borderColor = [self.navigationController.view.window.tintColor CGColor];
     notificationButtonLayer.borderWidth = 1;
     notificationButtonLayer.masksToBounds = YES;
+    
+    self.doneButton.enabled = self.presenter.canDismissDialog;
 }
 
 
@@ -69,6 +71,60 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    UITableViewCell* (^dequeueSubtitleCell)(NSString*) = ^UITableViewCell*(NSString* reuseIdentifier){
+        UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:reuseIdentifier];
+        if(!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:reuseIdentifier];
+            // TODO: reload cell
+            UILabel* accessoryLabel = [UILabel new];
+            accessoryLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleCallout];
+            accessoryLabel.text = @"🐶";
+            [accessoryLabel sizeToFit];
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            cell.accessoryView = accessoryLabel;
+        }
+        return cell;
+    };
+    
+    void (^populateSubtitleCell)(UITableViewCell* cell, NSString* titleText, NSString* detailText, NSString* accessoryText)
+    = ^void(UITableViewCell* cell, NSString* titleText, NSString* detailText, NSString* accessoryText) {
+        if (@available(iOS 14.0, *)) {
+            UIListContentConfiguration* config = cell.defaultContentConfiguration;
+            config.text = titleText;
+            config.secondaryText = detailText;
+            cell.contentConfiguration = config;
+        } else {
+            cell.textLabel.text = titleText;
+            cell.detailTextLabel.text = detailText;
+        }
+        UIView* accessoryView = cell.accessoryView;
+        if([accessoryView isKindOfClass:[UILabel class]]) {
+            UILabel* accessoryLabel = (UILabel*) accessoryView;
+            accessoryLabel.text = accessoryText;
+            [accessoryLabel sizeToFit];
+        }
+    };
+    
+    NSString* (^premisssionStatusSymbol)(BSUserPermissionStatus status) = ^NSString*(BSUserPermissionStatus status) {
+        NSString* accessoryLabelValue;
+        switch(status) {
+            case BSUserPermissionStatusRequesting:
+                accessoryLabelValue = @"⏳";
+                break;
+            case BSUserPermissionStatusGranted:
+                accessoryLabelValue = @"✔️";
+                break;
+            case BSUserPermissionStatusRejected:
+                accessoryLabelValue = @"❌";
+                break;;
+            default:
+                accessoryLabelValue = @"⭕️";
+                break;
+                
+        }
+        return accessoryLabelValue;
+    };
+    
     if(tableView == self.tableView) {
         const NSInteger section = [indexPath section];
         const NSInteger row = [indexPath row];
@@ -77,38 +133,23 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
 
         if(section == 0) {
             if(row == BSPermissionRowNotifications) {
-                UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
-                if(!cell) {
-                    cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
-                    // TODO: reload cell
-                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
-                }
-                if (@available(iOS 14.0, *)) {
-                    UIListContentConfiguration* config = cell.defaultContentConfiguration;
-                    config.text = presenter.notificationPermissionHeadingLabel;
-                    config.secondaryText = presenter.notificationPermissionDetailLabel;
-                    cell.contentConfiguration = config;
-                } else {
-                    cell.textLabel.text = presenter.notificationPermissionHeadingLabel;
-                    cell.detailTextLabel.text = presenter.notificationPermissionDetailLabel;
-                }
+                UITableViewCell* cell = dequeueSubtitleCell(BSUserPermissionSetupCellIdentifierNotifications);
+                
+                populateSubtitleCell(
+                    cell,
+                    presenter.notificationPermissionHeadingLabel,
+                    presenter.notificationPermissionDetailLabel,
+                    premisssionStatusSymbol(presenter.notificationPermissionStatus)
+                );
                 return cell;
             } else if(row == BSPermissionRowContacts) {
-                UITableViewCell* cell = [tableView dequeueReusableCellWithIdentifier:BSUserPermissionSetupCellIdentifierContacts];
-                if(!cell) {
-                    cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:BSUserPermissionSetupCellIdentifierNotifications];
-                    // TODO: reload cell
-                    cell.accessoryType = UITableViewCellAccessoryCheckmark;
-                }
-                if (@available(iOS 14.0, *)) {
-                    UIListContentConfiguration* config = cell.defaultContentConfiguration;
-                    config.text = presenter.contactPermissionHeadingLabel;
-                    config.secondaryText = presenter.contactPermissionDetailLabel;
-                    cell.contentConfiguration = config;
-                } else {
-                    cell.textLabel.text = presenter.contactPermissionHeadingLabel;
-                    cell.detailTextLabel.text = presenter.contactPermissionDetailLabel;
-                }
+                UITableViewCell* cell = dequeueSubtitleCell(BSUserPermissionSetupCellIdentifierContacts);
+                populateSubtitleCell(
+                    cell,
+                    presenter.contactPermissionHeadingLabel,
+                    presenter.contactPermissionDetailLabel,
+                    premisssionStatusSymbol(presenter.contactPermissionStatus)
+                );
                 return cell;
             }
         }
@@ -123,8 +164,16 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if(tableView == self.tableView) {
-        // TODO: Perform action
-        [tableView deselectRowAtIndexPath:indexPath animated:YES];
+        const NSInteger section = [indexPath section];
+        const NSInteger row = [indexPath row];
+        if(section == 0) {
+            [tableView deselectRowAtIndexPath:indexPath animated:YES];
+            if(row == BSPermissionRowNotifications) {
+                [self.presenter commandEnableNotification];
+            } else if(row == BSPermissionRowContacts) {
+                [self.presenter commandEnableContactAccess];
+            }
+        }
     }
 }
 
@@ -188,15 +237,21 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
     self.navigationItem.title = title;
 }
 
-- (void)didUpdateContactPermissionStatus {
-   //  <#code#>
+- (void)didUpdateContactPermissionStatus
+{
+
+    [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSPermissionRowContacts inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
 
-- (void)didUpdateNotificationPermissionStatus {
-   //  <#code#>
+- (void)didUpdateNotificationPermissionStatus
+{
+    [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSPermissionRowNotifications inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
-
+-(void)didUpdateCanDismissDialog
+{
+    self.doneButton.enabled = self.presenter.canDismissDialog;
+}
 
 @end

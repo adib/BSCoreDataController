@@ -227,8 +227,15 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Malesuada Amet" id="RgB-nd-gaa">
-                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="elC-pq-jfK"/>
+                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="elC-pq-jfK">
+                            <connections>
+                                <action selector="dismiss:" destination="WyN-Zw-7rh" id="CsA-c8-jEf"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="doneButton" destination="elC-pq-jfK" id="seC-dK-THh"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="yOW-dy-deF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

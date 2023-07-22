@@ -13,9 +13,10 @@
  - Update to CocoaLumberjack 3.8.0
  - Moved MGTemplateEngine to our own fork of the library,
  - Update deployment targets to iOS 11.0 and macOS 10.13 so that it compiles under Xcode 14.3
-- Since Xcode 14.3, the minimum iOS version is iOS 11 (also iPadOS 11).
+ - Since Xcode 14.3, the minimum iOS version is iOS 11 (also iPadOS 11).
  - Refactor local notifications and remove notification support below iOS 11.
  - User permissions dialog (iOS) now asks for both Notifications and Contacts permissions.
+ - Moved away from deprecated iOS local notification handler for retention message.
  
 
 # Removed

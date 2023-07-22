@@ -71,6 +71,8 @@ NSString* const BSAnalyticsParameterProductIDKey = @"Product ID";
 NSString* const BSAnalyticsParameterTimeLightEnabled = @"Time-a-light enabled";
 
 
+NSString* const BSUserNotificationIdentifierRetentionMessage = @"com.basilsalad.speechtimer.retention";
+
 // TODO: update this URL to Speech Timer Free and change for the mac version
 #if TARGET_OS_IPHONE
 NSString* const BSAppStoreURLString = @"https://itunes.apple.com/app/speech-timer-hd/id303623657?at=10lvzo&ct=AppLink";
@@ -100,7 +102,7 @@ NSString* BSSpeechTimerFullAppName(void)
     return [NSString localizedStringWithFormat:NSLocalizedString(@"Speech Timer for %@", @"App Full Name"), systemName];
 }
 
-NSString* BSAppTipsURLString()
+NSString* BSAppTipsURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;
@@ -110,7 +112,7 @@ NSString* BSAppTipsURLString()
     return str;
 }
 
-NSString* BSMobileStoreURLString()
+NSString* BSMobileStoreURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;
@@ -120,7 +122,7 @@ NSString* BSMobileStoreURLString()
     return str;
 }
 
-NSString* BSAppMailReferralURLString()
+NSString* BSAppMailReferralURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;

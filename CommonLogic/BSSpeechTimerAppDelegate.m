@@ -15,7 +15,11 @@
 #import "BSPangaturKeluwihan.h"
 #import "BSLineNumberLogFormatter.h"
 
+#import "BSSpeechTimerUserNotificationHandler.h"
+
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
+
+@property (nonatomic, strong) BSSpeechTimerUserNotificationHandler* notificationHandler;
 
 @end
 
@@ -23,10 +27,21 @@
     DDFileLogger* _fileLogger;
 }
 
+
+-(void) openSystemBrowserAtURL:(NSURL*) url
+{
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
+#else
+    // TODO: use NSWorkspaceOpenConfiguration to open the browser and activate it.
+    [[NSWorkspace sharedWorkspace] openURL:url];
+#endif
+
+}
 -(void) setupRetentionNotification
 {
     const NSTimeInterval RETENTION_TIME = 14 * 24 * 60 * 60;
-    NSString* const notificationRequestIdentifier = @"com.basilsalad.speechtimer.retention";
+    NSString* const notificationRequestIdentifier = BSUserNotificationIdentifierRetentionMessage;
     
     // OS X local notifications rely on talking to a server process, so it's a good idea to put it in background.
     dispatch_queue_t setupQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
@@ -125,6 +140,9 @@
 
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
+    
+    self.notificationHandler = [BSSpeechTimerUserNotificationHandler new];
+    [UNUserNotificationCenter currentNotificationCenter].delegate = self.notificationHandler;
 
     BSFMStartupVerify(@[BSSpeechTimerInAppCustomSpeechTypesProductID, BSSpeechTimerInAppCustomSpeechTypesPromotionProductID]);
     
@@ -168,11 +186,7 @@
 -(IBAction) showAppPurchaseScreen:(id)sender
 {
     NSURL* appStoreURL = [NSURL URLWithString:BSAppStoreURLString];
-#if TARGET_OS_IPHONE
-    [[UIApplication sharedApplication] openURL:appStoreURL];
-#else
-    [[NSWorkspace sharedWorkspace] openURL:appStoreURL];
-#endif
+    [self openSystemBrowserAtURL:appStoreURL];
 }
 
 
@@ -187,7 +201,7 @@
     
 #if TARGET_OS_IPHONE
     NSString* mailURLString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet alphanumericCharacterSet]]];
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:mailURLString]];
+    [self openSystemBrowserAtURL:[NSURL URLWithString:mailURLString]];
 #else
     BOOL archiveTaskLaunched = NO;
     if ([NSSharingService instancesRespondToSelector:@selector(recipients)]) {

@@ -63,6 +63,7 @@ extern NSString* const BSAnalyticsParameterProductIDKey;
 
 extern NSString* const BSAnalyticsParameterTimeLightEnabled;
 
+extern NSString* const BSUserNotificationIdentifierRetentionMessage;
 
 #if !TARGET_OS_IPHONE
 

@@ -50,15 +50,16 @@
     self.view = view;
 }
 
-
-- (void)willAnimateRotationToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation duration:(NSTimeInterval)duration
+- (void)viewWillTransitionToSize:(CGSize)size
+       withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator;
 {
-    [super willAnimateRotationToInterfaceOrientation:interfaceOrientation duration:duration];
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    const BOOL isLandscape = size.width > size.height;
     UIView* adView = self.adView;
     if (adView) {
         CGRect adViewFrame = adView.frame;
         NSLayoutConstraint* adViewBottomConstraint = self.adViewBottomConstraint;
-        if (UIInterfaceOrientationIsLandscape(interfaceOrientation)) {
+        if (isLandscape) {
             // apparently when landscape the iAd view halved itself and leave an empty hole.
             adViewBottomConstraint.constant = ceilf(adViewFrame.size.height / 2);
         } else {
@@ -67,6 +68,7 @@
         [adView.superview layoutIfNeeded];
     }
 }
+
 
 
 #pragma mark Property Access

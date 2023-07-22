@@ -5,6 +5,12 @@
 //  Created by Sasmito Adibowo on 10/5/20.
 //  Copyright © 2020 Basil Salad Software. All rights reserved.
 //
+#if TARGET_OS_IPHONE
+#import <UIKit/UIKit.h>
+#else
+#import <Cocoa/Cocoa.h>
+#endif
+
 
 #import "SpeechTimerConstants.h"
 #import "BSPangaturKeluwihan.h"
@@ -129,6 +135,17 @@
     return insertIndex;
 }
 
+-(void) openSystemBrowserAtURL:(NSURL*) url
+{
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
+#else
+    // TODO: use NSWorkspaceOpenConfiguration to open the browser and activate it.
+    [[NSWorkspace sharedWorkspace] openURL:url];
+#endif
+
+}
+
 // MARK: - Properties
 
 @synthesize productItems = _productItems;
@@ -187,18 +204,14 @@
 -(void) commandShowTips
 {
     [self.analytics recordDisplayTips];
-#if TARGET_OS_IPHONE
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSAppTipsURLString()]];
-#endif
+    [self openSystemBrowserAtURL:[NSURL URLWithString:BSAppTipsURLString()]];
 
 }
 
 -(void) commandShowAppStore
 {
     [self.analytics recordDisplayMobileStore];
-#if TARGET_OS_IPHONE
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:BSMobileStoreURLString()]];
-#endif
+    [self openSystemBrowserAtURL:[NSURL URLWithString:BSMobileStoreURLString()]];
 }
 
 -(void) commandUpdateTimeMarkAlertEnabled:(BOOL) enabled;

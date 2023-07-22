@@ -23,6 +23,17 @@
     DDFileLogger* _fileLogger;
 }
 
+
+-(void) openSystemBrowserAtURL:(NSURL*) url
+{
+#if TARGET_OS_IPHONE
+    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
+#else
+    // TODO: use NSWorkspaceOpenConfiguration to open the browser and activate it.
+    [[NSWorkspace sharedWorkspace] openURL:url];
+#endif
+
+}
 -(void) setupRetentionNotification
 {
     const NSTimeInterval RETENTION_TIME = 14 * 24 * 60 * 60;
@@ -168,11 +179,7 @@
 -(IBAction) showAppPurchaseScreen:(id)sender
 {
     NSURL* appStoreURL = [NSURL URLWithString:BSAppStoreURLString];
-#if TARGET_OS_IPHONE
-    [[UIApplication sharedApplication] openURL:appStoreURL];
-#else
-    [[NSWorkspace sharedWorkspace] openURL:appStoreURL];
-#endif
+    [self openSystemBrowserAtURL:appStoreURL];
 }
 
 
@@ -187,7 +194,7 @@
     
 #if TARGET_OS_IPHONE
     NSString* mailURLString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet alphanumericCharacterSet]]];
-    [[UIApplication sharedApplication] openURL:[NSURL URLWithString:mailURLString]];
+    [self openSystemBrowserAtURL:[NSURL URLWithString:mailURLString]];
 #else
     BOOL archiveTaskLaunched = NO;
     if ([NSSharingService instancesRespondToSelector:@selector(recipients)]) {

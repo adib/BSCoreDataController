@@ -100,7 +100,7 @@ NSString* BSSpeechTimerFullAppName(void)
     return [NSString localizedStringWithFormat:NSLocalizedString(@"Speech Timer for %@", @"App Full Name"), systemName];
 }
 
-NSString* BSAppTipsURLString()
+NSString* BSAppTipsURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;
@@ -110,7 +110,7 @@ NSString* BSAppTipsURLString()
     return str;
 }
 
-NSString* BSMobileStoreURLString()
+NSString* BSMobileStoreURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;
@@ -120,7 +120,7 @@ NSString* BSMobileStoreURLString()
     return str;
 }
 
-NSString* BSAppMailReferralURLString()
+NSString* BSAppMailReferralURLString(void)
 {
     static NSString* str;
     static dispatch_once_t onceToken;

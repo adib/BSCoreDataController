@@ -73,7 +73,7 @@ NSString* const BSFMBasicLicenseProductID = @"A_GlvM48RuWMfjs-g9wOMw";
 
 #pragma mark Static internal functions
 
-static dispatch_queue_t BSFMGetBackgroundQueue()
+static dispatch_queue_t BSFMGetBackgroundQueue(void)
 {
     static dispatch_queue_t queue;
     static dispatch_once_t onceToken;
@@ -83,7 +83,7 @@ static dispatch_queue_t BSFMGetBackgroundQueue()
     return queue;
 }
 
-static NSMutableSet* BSFMGetEnabledFeatures()
+static NSMutableSet* BSFMGetEnabledFeatures(void)
 {
     static NSMutableSet* set;
     static dispatch_once_t onceToken;

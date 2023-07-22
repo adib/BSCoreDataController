@@ -531,7 +531,7 @@ NSString* BSTrackingURLString(NSString* baseString, NSString* term)
     return url;
 }
 
-NSString* BSGetAppDisplayName()
+NSString* BSGetAppDisplayName(void)
 {
     static NSString* displayName = nil;
     static dispatch_once_t onceToken;

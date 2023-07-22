@@ -57,14 +57,14 @@ static NSMutableDictionary* BSFMGetAvailableProductByProductID(void);
 const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProductByProductID;
 
 #if !TARGET_OS_IPHONE
-static NSString* BSFeatureManagerStashedAppStoreLicenseFileName();
+static NSString* BSFeatureManagerStashedAppStoreLicenseFileName(void);
 #else 
 
 
 #endif
 // ---
 
-static NSMutableDictionary* BSFMGetAvailableProductByProductID()
+static NSMutableDictionary* BSFMGetAvailableProductByProductID(void)
 {
     static NSMutableDictionary* dict;
     static dispatch_once_t onceToken;
@@ -77,7 +77,7 @@ static NSMutableDictionary* BSFMGetAvailableProductByProductID()
 /**
  Returns the dictionary of request completion blocks keyed by product ID
  */
-static NSMutableDictionary* BSFMGetRequestCompletionBlocksByProductID()
+static NSMutableDictionary* BSFMGetRequestCompletionBlocksByProductID(void)
 {
     static NSMutableDictionary* dict;
     static dispatch_once_t onceToken;
@@ -90,7 +90,7 @@ static NSMutableDictionary* BSFMGetRequestCompletionBlocksByProductID()
 /**
  Returns the set of SKProductRequest objects that are in-flight.
  */
-static NSMutableSet* BSFMGetPendingProductRequests()
+static NSMutableSet* BSFMGetPendingProductRequests(void)
 {
     static NSMutableSet* set;
     static dispatch_once_t onceToken;

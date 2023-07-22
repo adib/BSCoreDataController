@@ -109,7 +109,8 @@
     
     UITableView* tableView = self.tableView;
     UIView* view = self.view;
-    id<UILayoutSupport> bottomLayoutGuide = self.bottomLayoutGuide;
+    UILayoutGuide* const safeAreaLayoutGuide = view.safeAreaLayoutGuide;
+    NSLayoutYAxisAnchor* const viewBottomAnchor = safeAreaLayoutGuide.bottomAnchor;
 
     [view insertSubview:adView aboveSubview:tableView];
     
@@ -118,7 +119,8 @@
     NSDictionary* viewBindings = NSDictionaryOfVariableBindings(view,adView,tableView);
     [layoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[adView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [layoutConstraints addObject:[NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:adViewHeightMetric]];
-    NSLayoutConstraint* adViewBottomConstraint = [NSLayoutConstraint constraintWithItem:adView attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:bottomLayoutGuide attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+    NSLayoutConstraint* adViewBottomConstraint = [viewBottomAnchor constraintEqualToSystemSpacingBelowAnchor:adView.bottomAnchor multiplier:1];
+    adViewBottomConstraint.active = YES;
     [layoutConstraints addObject:adViewBottomConstraint];
     [view addConstraints:layoutConstraints];
     self.bannerModeLayoutConstraints = layoutConstraints;
@@ -127,7 +129,11 @@
     DDLogDebug(@"Added constraints: %@",layoutConstraints);
     
     void(^positionInitialLocation)(void) =  ^{
-        adViewBottomConstraint.constant = [bottomLayoutGuide length];
+        // BEFORE iOS 11: bottomLayoutGuide.length
+        // SINCE iOS 11: view.safeAreaInsets.bottom
+        // https://stackoverflow.com/a/57878897/199360
+        const UIEdgeInsets viewSafeAreaInsets = view.safeAreaInsets;
+        adViewBottomConstraint.constant = viewSafeAreaInsets.bottom;
         [view layoutIfNeeded];
     };
     
@@ -140,7 +146,10 @@
         if (finished) {
             UIEdgeInsets contentInset = tableView.contentInset;
             UIEdgeInsets scrollIndicatorInsets = tableView.scrollIndicatorInsets;
-            CGFloat bottomOffset = [bottomLayoutGuide length] + adViewHeightMetric;
+            // BEFORE iOS 11: bottomLayoutGuide.length
+            // SINCE iOS 11: view.safeAreaInsets.bottom
+            // https://stackoverflow.com/a/57878897/199360
+            CGFloat bottomOffset = view.safeAreaInsets.bottom + adViewHeightMetric;
             contentInset.bottom = bottomOffset;
             scrollIndicatorInsets.bottom = bottomOffset;
             tableView.contentInset = contentInset;
@@ -167,16 +176,16 @@
         return NO;
     }
     UITableView* tableView = self.tableView;
-    id<UILayoutSupport> bottomLayoutGuide = self.bottomLayoutGuide;
 
     void(^positionFinalLocation)(void) = ^{
-        self.adViewBottomConstraint.constant = [bottomLayoutGuide length];
+        // BEFORE iOS 11: bottomLayoutGuide.length
+        // SINCE iOS 11: view.safeAreaInsets.bottom
+        UIView* const myView = self.view;
+        self.adViewBottomConstraint.constant = myView.safeAreaInsets.bottom;
         [view layoutIfNeeded];
     };
     
-    void(^completeSetup)(BOOL)  = ^(BOOL finished){
-        //tableView.contentInset = tableViewInsets;
-        
+    void(^completeSetup)(BOOL)  = ^(BOOL finished){        
         NSArray* layoutConstraints = self.bannerModeLayoutConstraints;
         if (layoutConstraints) {
             [view removeConstraints:layoutConstraints];
@@ -185,7 +194,10 @@
         [adView removeFromSuperview];
         UIEdgeInsets contentInset = tableView.contentInset;
         UIEdgeInsets scrollIndicatorInsets = tableView.scrollIndicatorInsets;
-        CGFloat bottomOffset = [bottomLayoutGuide length];
+        // BEFORE iOS 11: bottomLayoutGuide.length
+        // SINCE iOS 11: view.safeAreaInsets.bottom
+        UIView* const myView = self.view;
+        CGFloat bottomOffset = myView.safeAreaInsets.bottom;
         contentInset.bottom = bottomOffset;
         scrollIndicatorInsets.bottom = bottomOffset;
         tableView.contentInset = contentInset;

@@ -15,7 +15,11 @@
 #import "BSPangaturKeluwihan.h"
 #import "BSLineNumberLogFormatter.h"
 
+#import "BSSpeechTimerUserNotificationHandler.h"
+
 @interface BSSpeechTimerAppDelegate ()<BSAppDelegate>
+
+@property (nonatomic, strong) BSSpeechTimerUserNotificationHandler* notificationHandler;
 
 @end
 
@@ -37,7 +41,7 @@
 -(void) setupRetentionNotification
 {
     const NSTimeInterval RETENTION_TIME = 14 * 24 * 60 * 60;
-    NSString* const notificationRequestIdentifier = @"com.basilsalad.speechtimer.retention";
+    NSString* const notificationRequestIdentifier = BSUserNotificationIdentifierRetentionMessage;
     
     // OS X local notifications rely on talking to a server process, so it's a good idea to put it in background.
     dispatch_queue_t setupQueue = dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_LOW, 0);
@@ -136,6 +140,9 @@
 
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
+    
+    self.notificationHandler = [BSSpeechTimerUserNotificationHandler new];
+    [UNUserNotificationCenter currentNotificationCenter].delegate = self.notificationHandler;
 
     BSFMStartupVerify(@[BSSpeechTimerInAppCustomSpeechTypesProductID, BSSpeechTimerInAppCustomSpeechTypesPromotionProductID]);
     

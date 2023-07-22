@@ -280,16 +280,6 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
     return YES;
 }
 
-- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
-{
-    NSDictionary* userInfo = notification.userInfo;
-    if ([userInfo[BSSpeechTimerRetentionMessageKey] boolValue]) {
-        [MSACAnalytics trackEvent:BSAnalyticsBeaconRetentionMessageLaunch];
-
-    }
-}
-
-
 - (void)applicationWillResignActive:(UIApplication *)application
 {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.

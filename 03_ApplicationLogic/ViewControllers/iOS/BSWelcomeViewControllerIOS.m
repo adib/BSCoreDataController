@@ -60,42 +60,57 @@
 }
 
 
-- (void)setContinueButtonTitle:(nonnull NSString *)title
+-(void) welcomePresenterDidUpdateContinueButton:(BSWelcomePresenter*) presenter;
 {
-    self.continueBarButtonItem.title = title;
+    self.continueBarButtonItem.title = presenter.continueButtonTitle;
 }
 
 
-- (void)setNavigationTitle:(nonnull NSString *)title
+-(void) welcomePresenterDidUpdateNavigationTitle:(BSWelcomePresenter*) presenter;
 {
-    self.navigationItem.title = title;
+    self.navigationItem.title = presenter.navigationTitle;
 }
 
-- (void)setOpeningSentence:(nonnull NSString *)openingSentence paragraph:(nonnull NSString *)paragraph
+-(void) welcomePresenterDidUpdateOpeningSentence:(BSWelcomePresenter*) presenter;
 {
-    self.introTitleLabel.text = openingSentence;
-    self.introDetailLabel.text = paragraph;
-}
-
-
-- (void)setSpeakerFlagTitle:(nonnull NSString *)title description:(nonnull NSString *)description
-{
-    self.flagSpeakerTitleLabel.text = title;
-    self.flagSpeakerDetailLabel.text = description;
+    self.introTitleLabel.text = presenter.openingSentence;
 }
 
 
-- (void)setTimeSignalTitle:(nonnull NSString *)title description:(nonnull NSString *)description
+-(void) welcomePresenterDidUpdateOpeningParagraph:(BSWelcomePresenter*) presenter;
 {
-    self.timeSignalTitleLabel.text = title;
-    self.timeSignalDetailLabel.text = description;
+    self.introDetailLabel.text = presenter.openingParagraph;
 }
 
 
-- (void)setTimerReportTitle:(nonnull NSString *)title description:(nonnull NSString *)description
+-(void) welcomePresenterDidUpdateSpeakerFlagTitle:(BSWelcomePresenter*) presenter;
 {
-    self.timerReportTitleLabel.text = title;
-    self.timerReportDetailLabel.text = description;
+    self.flagSpeakerTitleLabel.text = presenter.speakerFlagTitle;
+}
+
+-(void) welcomePresenterDidUpdateSpeakerFlagDescription:(BSWelcomePresenter*) presenter;
+{
+    self.flagSpeakerDetailLabel.text = presenter.speakerFlagDescription;
+}
+
+-(void) welcomePresenterDidUpdateTimeSignalTitle:(BSWelcomePresenter*) presenter;
+{
+    self.timeSignalTitleLabel.text = presenter.timeSignalTitle;
+}
+
+-(void) welcomePresenterDidUpdateTimeSignalDescription:(BSWelcomePresenter*) presenter;
+{
+    self.timeSignalDetailLabel.text = presenter.timeSignalDescription;
+}
+
+-(void) welcomePresenterDidUpdateTimerReportTitle:(BSWelcomePresenter*) presenter;
+{
+    self.timerReportTitleLabel.text = presenter.timerReportTitle;
+}
+
+-(void) welcomePresenterDidUpdateTimerReportDescription:(BSWelcomePresenter*) presenter;
+{
+    self.timerReportDetailLabel.text = presenter.timerReportDescription;
 }
 
 @end

@@ -141,8 +141,10 @@
     NSDictionary* userDefaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"UserDefaults" withExtension:@"plist"]];
     [[NSUserDefaults standardUserDefaults] registerDefaults:userDefaults];
     
-    self.notificationHandler = [BSSpeechTimerUserNotificationHandler new];
-    [UNUserNotificationCenter currentNotificationCenter].delegate = self.notificationHandler;
+    if (@available(macOS 10.14, *)) {
+        self.notificationHandler = [BSSpeechTimerUserNotificationHandler new];
+        [UNUserNotificationCenter currentNotificationCenter].delegate = self.notificationHandler;
+    }
 
     BSFMStartupVerify(@[BSSpeechTimerInAppCustomSpeechTypesProductID, BSSpeechTimerInAppCustomSpeechTypesPromotionProductID]);
     
@@ -199,8 +201,12 @@
     NSString* subject = [NSString stringWithFormat:NSLocalizedString(@"Feedback: %@ %@ (%@)",@"Feedback Subject"),appDisplayName, appVersion,appBuild];
     NSString* defaultRecipient = @"support@basil-salad.com";
     
+    NSMutableCharacterSet* urlArgumentAllowedCharacterSet = [[NSCharacterSet URLFragmentAllowedCharacterSet] mutableCopy];
+    [urlArgumentAllowedCharacterSet removeCharactersInString:@"=?&"];
+
+    
 #if TARGET_OS_IPHONE
-    NSString* mailURLString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEncodingWithAllowedCharacters:[NSCharacterSet alphanumericCharacterSet]]];
+    NSString* mailURLString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEncodingWithAllowedCharacters:urlArgumentAllowedCharacterSet]];
     [self openSystemBrowserAtURL:[NSURL URLWithString:mailURLString]];
 #else
     BOOL archiveTaskLaunched = NO;
@@ -246,7 +252,9 @@
     
     // if 'tar' failed to launch or not on 10.9
     if (!archiveTaskLaunched) {
-        NSString* urlString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,[subject stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+        NSString* subjectArgument = [subject stringByAddingPercentEncodingWithAllowedCharacters:urlArgumentAllowedCharacterSet];
+        NSString* urlString = [NSString stringWithFormat:@"mailto:%@?Subject=%@",defaultRecipient,subjectArgument];
+
         NSURL* mailURL = [NSURL URLWithString:urlString];
         [[NSWorkspace sharedWorkspace] openURL:mailURL];
     }

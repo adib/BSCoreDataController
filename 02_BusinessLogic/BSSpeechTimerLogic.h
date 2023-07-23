@@ -112,7 +112,7 @@ notificationIdentifierReceiver:(void( ^)(NSString* _Nullable)) receiver;
 @property (nonatomic,weak,readwrite) NSWindow* speechTimerControlWindow;
 #endif // TARGET_OS_IPHONE
 
-@property (nonatomic,strong) BSSpeechTimerMemento* memento;
+@property (nonatomic,strong, nullable) BSSpeechTimerMemento* memento;
 
 -(void) didBecomeActive;
 -(void) willResignActive;

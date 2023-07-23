@@ -694,7 +694,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
 
 
 #if !TARGET_OS_IPHONE
-static NSString* BSFeatureManagerStashedAppStoreLicenseFileName()
+static NSString* BSFeatureManagerStashedAppStoreLicenseFileName(void)
 {
     NSBundle* const mainBundle = [NSBundle mainBundle];
 	NSDictionary* const infoDictionary = [mainBundle infoDictionary];

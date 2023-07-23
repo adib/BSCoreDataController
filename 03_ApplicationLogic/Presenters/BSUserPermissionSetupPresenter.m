@@ -42,9 +42,12 @@
 
 -(void) updateCanDismissDialog
 {
+    BOOL (^isTerminalStatus)(BSUserPermissionStatus) =  ^(BSUserPermissionStatus status) {
+        return (BOOL) (status == BSUserPermissionStatusGranted || status == BSUserPermissionStatusRejected);
+    };
     BOOL newCanDismissDialog
-        =  self.contactPermissionStatus != BSUserPermissionStatusUnknown
-        && self.notificationPermissionStatus != BSUserPermissionStatusUnknown;
+        =  isTerminalStatus(self.contactPermissionStatus)
+        && isTerminalStatus(self.notificationPermissionStatus);
     if(self.canDismissDialog != newCanDismissDialog) {
         self.canDismissDialog = newCanDismissDialog;
         [self.output userPermissionSetupPresenterDidUpdateCanDismissDialog:self];

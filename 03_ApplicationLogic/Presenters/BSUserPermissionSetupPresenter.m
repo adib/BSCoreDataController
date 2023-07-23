@@ -36,22 +36,30 @@
 
 -(void)configureOutput
 {
-    [self.output setNavigationTitle:NSLocalizedString(@"Grant Permissions", @"User Permission Dialog - navigation title")];
+    [self.output userPermissionSetupPresenterDidUpdateNavigationTitle:self];
 }
 
 
 -(void) updateCanDismissDialog
 {
+    BOOL (^isTerminalStatus)(BSUserPermissionStatus) =  ^(BSUserPermissionStatus status) {
+        return (BOOL) (status == BSUserPermissionStatusGranted || status == BSUserPermissionStatusRejected);
+    };
     BOOL newCanDismissDialog
-        =  self.contactPermissionStatus != BSUserPermissionStatusUnknown
-        && self.notificationPermissionStatus != BSUserPermissionStatusUnknown;
+        =  isTerminalStatus(self.contactPermissionStatus)
+        && isTerminalStatus(self.notificationPermissionStatus);
     if(self.canDismissDialog != newCanDismissDialog) {
         self.canDismissDialog = newCanDismissDialog;
-        [self.output didUpdateCanDismissDialog];
+        [self.output userPermissionSetupPresenterDidUpdateCanDismissDialog:self];
     }
 }
 
 // MARK: - Title Labels
+
+-(NSString*) navigationTitle
+{
+    return NSLocalizedString(@"Grant Permissions", @"User Permission Dialog - navigation title");
+}
 
 -(NSString*) dialogTitleLabel
 {
@@ -84,7 +92,7 @@
 {
     if(notificationPermissionStatus != _notificationPermissionStatus) {
         _notificationPermissionStatus = notificationPermissionStatus;
-        [self.output didUpdateNotificationPermissionStatus];
+        [self.output userPermissionSetupPresenterDidUpdateNotificationPermissionStatus:self];
         [self updateCanDismissDialog];
     }
 }
@@ -93,7 +101,7 @@
 {
     if(contactPermissionStatus != _contactPermissionStatus) {
         _contactPermissionStatus = contactPermissionStatus;
-        [self.output didUpdateContactPermissionStatus];
+        [self.output userPermissionSetupPresenterDidUpdateContactPermissionStatus:self];
         [self updateCanDismissDialog];
     }
 }
@@ -136,7 +144,7 @@
 {
     NSUserDefaults* defaults = [NSUserDefaults standardUserDefaults];
     [defaults setBool:YES forKey:BSSpeechTimerPrefKeyOnboardingCompleted];
-    [self.output dismiss];
+    [self.output userPermissionSetupPresenterRequestDismiss:self];
 }
 
 @end

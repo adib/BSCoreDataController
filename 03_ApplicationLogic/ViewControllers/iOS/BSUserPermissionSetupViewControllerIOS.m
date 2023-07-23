@@ -212,46 +212,34 @@ NSString* const BSUserPermissionSetupCellIdentifierContacts = @"BSUserPermission
     }
 }
 
-// MARK: - BSNotificationSetupPresenterOutput
+// MARK: - BSUserPermissionSetupPresenterOutput
 
--(void) setEnableNotificationButtonText:(NSString*) text enabled:(BOOL)enabled;
-{
-    [self.notificationButton setTitle:text forState:UIControlStateNormal];
-    [self.notificationButton setTitle:text forState:UIControlStateHighlighted];
-    [self.notificationButton setEnabled:enabled];
-}
 
--(void) setNotificationInfoText:(NSString*) text;
-{
-    self.notificationInfoLabel.text = text;
-}
-
--(void) dismiss;
+-(void) userPermissionSetupPresenterRequestDismiss:(BSUserPermissionSetupPresenter*) presenter
 {
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 
-- (void)setNavigationTitle:(nonnull NSString *)title
+-(void) userPermissionSetupPresenterDidUpdateNavigationTitle:(BSUserPermissionSetupPresenter*) presenter;
 {
-    self.navigationItem.title = title;
+    self.navigationItem.title = presenter.navigationTitle;
 }
 
-- (void)didUpdateContactPermissionStatus
+-(void) userPermissionSetupPresenterDidUpdateContactPermissionStatus:(BSUserPermissionSetupPresenter*) presenter;
 {
-
     [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSPermissionRowContacts inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
 
-- (void)didUpdateNotificationPermissionStatus
+-(void) userPermissionSetupPresenterDidUpdateNotificationPermissionStatus:(BSUserPermissionSetupPresenter*) presenter;
 {
     [self.tableView reloadRowsAtIndexPaths:@[[NSIndexPath indexPathForRow:BSPermissionRowNotifications inSection:0]] withRowAnimation:UITableViewRowAnimationAutomatic];
 }
 
--(void)didUpdateCanDismissDialog
+-(void) userPermissionSetupPresenterDidUpdateCanDismissDialog:(BSUserPermissionSetupPresenter*) presenter;
 {
-    self.doneButton.enabled = self.presenter.canDismissDialog;
+    self.doneButton.enabled = presenter.canDismissDialog;
 }
 
 @end

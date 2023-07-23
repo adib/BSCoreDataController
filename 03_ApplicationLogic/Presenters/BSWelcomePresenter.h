@@ -18,26 +18,48 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, weak) id<BSWelcomePresenterOutput> output;
 
+@property (nonatomic, readonly) NSString* navigationTitle;
+
+@property (nonatomic, readonly) NSString* continueButtonTitle;
+
+@property (nonatomic, readonly) NSString* openingSentence;
+
+@property (nonatomic, readonly) NSString* openingParagraph;
+
+@property (nonatomic, readonly) NSString* timeSignalTitle;
+
+@property (nonatomic, readonly) NSString* timeSignalDescription;
+
+@property (nonatomic, readonly) NSString* speakerFlagTitle;
+
+@property (nonatomic, readonly) NSString* speakerFlagDescription;
+
+@property (nonatomic, readonly) NSString* timerReportTitle;
+
+@property (nonatomic, readonly) NSString* timerReportDescription;
+
+
 @end
 
 
 @protocol BSWelcomePresenterOutput
 
+-(void) welcomePresenterDidUpdateNavigationTitle:(BSWelcomePresenter*) presenter;
 
--(void) setNavigationTitle:(NSString*) title;
+-(void) welcomePresenterDidUpdateContinueButton:(BSWelcomePresenter*) presenter;
 
--(void) setContinueButtonTitle:(NSString*) title;
+-(void) welcomePresenterDidUpdateOpeningSentence:(BSWelcomePresenter*) presenter;
 
--(void) setOpeningSentence:(NSString*) openingSentence paragraph:(NSString*) paragraph;
+-(void) welcomePresenterDidUpdateOpeningParagraph:(BSWelcomePresenter*) presenter;
 
+-(void) welcomePresenterDidUpdateTimeSignalTitle:(BSWelcomePresenter*) presenter;
+-(void) welcomePresenterDidUpdateTimeSignalDescription:(BSWelcomePresenter*) presenter;
 
--(void) setTimeSignalTitle:(NSString*) title description:(NSString*) description;
+-(void) welcomePresenterDidUpdateSpeakerFlagTitle:(BSWelcomePresenter*) presenter;
+-(void) welcomePresenterDidUpdateSpeakerFlagDescription:(BSWelcomePresenter*) presenter;
 
--(void) setSpeakerFlagTitle:(NSString*) title description:(NSString*) description;
-
--(void) setTimerReportTitle:(NSString*) title description:(NSString*) description;
-
-//-(void) setTimer
+-(void) welcomePresenterDidUpdateTimerReportTitle:(BSWelcomePresenter*) presenter;
+-(void) welcomePresenterDidUpdateTimerReportDescription:(BSWelcomePresenter*) presenter;
 
 @end
 

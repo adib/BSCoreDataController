@@ -33,6 +33,8 @@ typedef enum {
 
 -(void) commandOnboardingCompleted;
 
+@property (nonatomic, readonly) NSString* navigationTitle;
+
 @property (nonatomic, readonly) NSString* dialogTitleLabel;
 
 @property (nonatomic, readonly) NSString* contactPermissionHeadingLabel;
@@ -55,19 +57,16 @@ typedef enum {
 
 @protocol BSUserPermissionSetupPresenterOutput
 
--(void) setEnableNotificationButtonText:(NSString*) text enabled:(BOOL) enabled;
 
--(void) setNotificationInfoText:(NSString*) text;
+-(void) userPermissionSetupPresenterDidUpdateNavigationTitle:(BSUserPermissionSetupPresenter*) presenter;
 
-- (void)setNavigationTitle:(nonnull NSString *)title;
+-(void) userPermissionSetupPresenterRequestDismiss:(BSUserPermissionSetupPresenter*) presenter;
 
--(void) dismiss;
+-(void) userPermissionSetupPresenterDidUpdateContactPermissionStatus:(BSUserPermissionSetupPresenter*) presenter;
 
--(void) didUpdateContactPermissionStatus;
+-(void) userPermissionSetupPresenterDidUpdateNotificationPermissionStatus:(BSUserPermissionSetupPresenter*) presenter;
 
--(void) didUpdateNotificationPermissionStatus;
-
--(void) didUpdateCanDismissDialog;
+-(void) userPermissionSetupPresenterDidUpdateCanDismissDialog:(BSUserPermissionSetupPresenter*) presenter;
 
 @end
 

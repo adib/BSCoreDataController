@@ -17,6 +17,8 @@
  - Refactor local notifications and remove notification support below iOS 11.
  - User permissions dialog (iOS) now asks for both Notifications and Contacts permissions.
  - Moved away from deprecated iOS local notification handler for retention message.
+ - The minimum macOS version is now 10.13.
+ 
  
 
 # Removed

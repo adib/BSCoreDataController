@@ -21,7 +21,7 @@
 
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center
 didReceiveNotificationResponse:(UNNotificationResponse *)response
-         withCompletionHandler:(void (^)(void))completionHandler;
+         withCompletionHandler:(void (^)(void))completionHandler API_AVAILABLE(macos(10.14)) API_AVAILABLE(macos(10.14));
 {
     NSString* const notificationRequestIdentifier = response.notification.request.identifier;
     if([BSUserNotificationIdentifierRetentionMessage isEqual:notificationRequestIdentifier]) {

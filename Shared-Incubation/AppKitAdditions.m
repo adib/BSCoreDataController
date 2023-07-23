@@ -228,7 +228,7 @@ NSString* BSStringFromSaveOperationType(NSSaveOperationType saveOperationType)
 {
     NSScreen* screen = nil;
     NSEvent* currentEvent = [[NSApplication sharedApplication] currentEvent];
-    if (currentEvent.type != NSPeriodic) {
+    if (currentEvent.type != NSEventTypePeriodic) {
         screen = currentEvent.window.screen;
     }
     if (!screen) {

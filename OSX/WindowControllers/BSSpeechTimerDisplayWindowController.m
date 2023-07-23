@@ -532,7 +532,7 @@ NSString* const kFlagBlurFilterName = @"blur";
     SEL action = [anItem action];
     if (action == @selector(fullScreenInLargestScreen:)) {
         NSWindow* window = self.window;
-        BOOL isFullScreen = (([window styleMask] & NSFullScreenWindowMask) == NSFullScreenWindowMask);
+        BOOL isFullScreen = (([window styleMask] & NSWindowStyleMaskFullScreen) == NSWindowStyleMaskFullScreen);
         if (isFullScreen) {
             return NO;
         }
@@ -554,7 +554,7 @@ NSString* const kFlagBlurFilterName = @"blur";
 -(IBAction)fullScreenInLargestScreen:(id)sender
 {
     NSWindow* window = self.window;
-    BOOL isFullScreen = (([window styleMask] & NSFullScreenWindowMask) == NSFullScreenWindowMask);
+    BOOL isFullScreen = (([window styleMask] & NSWindowStyleMaskFullScreen) == NSWindowStyleMaskFullScreen);
     if (isFullScreen) {
         return;
     }

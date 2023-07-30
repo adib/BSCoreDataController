@@ -56,7 +56,7 @@ static NSMutableDictionary* BSFMGetAvailableProductByProductID(void);
 // kunci kotak pamungkasan panjalukan
 const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProductByProductID;
 
-const void* const BSFMInteractionContexProviderKey = (void*) &BSFMFirstRefreshReceiptCheckDone;
+const void* const BSFMInteractionContextProviderKey = (void*) &BSFMFirstRefreshReceiptCheckDone;
 
 
 #if !TARGET_OS_IPHONE
@@ -183,8 +183,8 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
     dispatch_async(backgroundQueue, ^{
         NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
 #if TARGET_OS_IOS && TARGET_OS_SIMULATOR
-        DDLogVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
-        [enabledFeatures addObject:featureID];
+//        DDLogVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
+//        [enabledFeatures addObject:featureID];
 #endif
         if([enabledFeatures containsObject:featureID]) {
             // already enabled
@@ -418,11 +418,11 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                     break;
                 case BSFMPurchaseInteractionOptionPromptToPurchase:
                     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                    objc_setAssociatedObject(request, BSFMInteractionContexProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                    objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
                 case BSFMPurchaseInteractionOptionPurchaseImmediate:
                     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-                    objc_setAssociatedObject(request, BSFMInteractionContexProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                    objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
                 default:
                     break;
@@ -709,7 +709,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 BSFMFirstRefreshReceiptCheckDone = YES;
             }
         }
-        objc_setAssociatedObject(request, BSFMInteractionContexProviderKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+        objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     });
 }
 

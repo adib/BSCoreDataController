@@ -154,7 +154,7 @@
     savePanel.message = NSLocalizedString(@"Save the speech history as a CSV file", @"Export CSV panel");
     savePanel.nameFieldStringValue = @"speech-history.csv";
     [savePanel beginSheetModalForWindow:self.window completionHandler:^(NSInteger result) {
-        if (result == NSModalResponseOK) {
+        if (result == NSFileHandlingPanelOKButton) {
             [self.speechHistoryLogic.analytics recordGenerateReport];
             NSURL* saveURL = savePanel.URL;
             

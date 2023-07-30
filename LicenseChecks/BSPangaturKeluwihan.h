@@ -15,6 +15,14 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+NS_ASSUME_NONNULL_BEGIN
+
+@protocol BSFMUserInteractionContextProvider
+
+-(UIWindowScene* _Nullable) sceneInvokingFeatureValidation API_AVAILABLE(ios(13.0));
+
+@end
+
 
     
 /**
@@ -36,7 +44,7 @@ typedef enum {
  @param interactionOption what to do if the feature is not present.
  @param completionHandler will be called after the feature check is completed.
 */
-extern void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption,void(^completionHandler)(BOOL enabled) );
+extern void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption, _Nullable id<BSFMUserInteractionContextProvider> contextProvider, void(^completionHandler)(BOOL enabled) );
     
 /**
  Startup Validation. 
@@ -64,10 +72,11 @@ extern NSString* const BSFMFeatureEnabledKey;
 */
 extern NSString* const BSFMBasicLicenseProductID;
 
-
+NS_ASSUME_NONNULL_END
     
 #ifdef __cplusplus
-//} // extern "C"
+} // extern "C"
 #endif
+
 
 #endif // Scuttlebutt_BSPangaturKeluwihan_h

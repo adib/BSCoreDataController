@@ -19,6 +19,9 @@
 #import "BSSpeechConfigViewControllerIOS_Protected.h"
 
 
+@interface BSSpeechConfigViewControllerIOS()<BSFMUserInteractionContextProvider>
+
+@end
 
 
 @implementation BSSpeechConfigViewControllerIOS {
@@ -171,11 +174,11 @@
 #ifdef BETA_VERSION
     editingHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID, BSFMPurchaseInteractionOptionNone, self ,^(BOOL featureValid) {
         if (featureValid) {
             editingHandler(YES);
         } else {
-            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,editingHandler);
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID, BSFMPurchaseInteractionOptionPromptToPurchase, nil, editingHandler);
         }
     });
 #endif
@@ -355,11 +358,11 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone, self ,^(BOOL featureValid) {
         if (featureValid) {
             validHandler(YES);
         } else {
-            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID, BSFMPurchaseInteractionOptionPromptToPurchase, self, validHandler);
         }
     });
 #endif
@@ -430,6 +433,14 @@
 }
 
 
+#pragma mark - BSFMUserInteractionContextProvider
+
+
+-(UIWindowScene* _Nullable) sceneInvokingFeatureValidation API_AVAILABLE(ios(13.0));
+{
+    return self.view.window.windowScene;
+}
+
 
 /*
 #pragma mark - Navigation
@@ -457,11 +468,11 @@
 #ifdef BETA_VERSION
     validHandler(YES);
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesPromotionProductID,BSFMPurchaseInteractionOptionNone, self, ^(BOOL featureValid) {
         if (featureValid) {
             validHandler(YES);
         } else {
-            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase,validHandler);
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPromptToPurchase, self, validHandler);
         }
     });
 #endif

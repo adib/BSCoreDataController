@@ -262,7 +262,7 @@ NSString* const BSSpeechTimerAppDelegateRestorationMainSceneActivityUserInfoKey 
 
     if (!poseForLaunchImage) {
         dispatch_async(dispatch_get_main_queue(), ^{
-            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid){
+            BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone, nil, ^(BOOL featureValid){
 #ifndef BETA_VERSION
                 dispatch_async(dispatch_get_main_queue(), ^{
                     BSAdvertisingManager* mgr = [BSAdvertisingManager defaultInstance];

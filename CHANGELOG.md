@@ -19,6 +19,12 @@
  - Moved away from deprecated iOS local notification handler for retention message.
  - The minimum macOS version is now 10.13.
  
+ ## Fixed
+ 
+  - Error while restoring transactions due to window scene issues.
+  
+  
+ 
  
 
 # Removed

@@ -105,6 +105,9 @@
 
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
 {
+    if(!adView) {
+        return NO;
+    }
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
     CGFloat adViewHeightMetric = [layoutMetrics[@"adViewHeightMetric"] floatValue];

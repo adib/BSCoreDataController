@@ -49,7 +49,7 @@ const char* const ProductReceiverHandler = "BSStoreKitProductItemDataStore.recei
     for (NSString* productID in productIdentifiers) {
         dispatch_async(serialQueue, ^{
             pendingCallbackCount++;
-            BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+            BSFMValidateFeature(productID,BSFMPurchaseInteractionOptionNone, nil, ^(BOOL featureValid) {
                 dispatch_async(serialQueue, ^{
                     pendingCallbackCount--;
                     if (featureValid) {
@@ -70,7 +70,7 @@ const char* const ProductReceiverHandler = "BSStoreKitProductItemDataStore.recei
 
 -(void) purchaseProductItemIdentifier:(NSString*) productIdentifier purchaseResult:(void(^)(BOOL isPyrch)) resultHandler;
 {
-    BSFMValidateFeature(productIdentifier,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
+    BSFMValidateFeature(productIdentifier,BSFMPurchaseInteractionOptionPurchaseImmediate, nil, ^(BOOL featureValid) {
         dispatch_async(dispatch_get_main_queue(), ^{
             resultHandler(featureValid);
         });

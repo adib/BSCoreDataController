@@ -56,6 +56,9 @@ static NSMutableDictionary* BSFMGetAvailableProductByProductID(void);
 // kunci kotak pamungkasan panjalukan
 const void* const BSFMRequestCompletionBlockKey = (void*) BSFMGetAvailableProductByProductID;
 
+const void* const BSFMInteractionContextProviderKey = (void*) &BSFMFirstRefreshReceiptCheckDone;
+
+
 #if !TARGET_OS_IPHONE
 static NSString* BSFeatureManagerStashedAppStoreLicenseFileName(void);
 #else 
@@ -171,7 +174,7 @@ void BSFMStartupVerify(NSArray* allOptionalFeatureIdentifiers)
 #endif // !TARGET_OS_IPHONE
 }
 
-void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption,void(^completionHandler)(BOOL enabled) )
+void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption,id<BSFMUserInteractionContextProvider> contextProvider,  void(^completionHandler)(BOOL enabled) )
 {    
     BSFMFeatureManager* featureManager = [BSFMFeatureManager defaultInstance];
     const dispatch_queue_t backgroundQueue = BSFMGetBackgroundQueue();
@@ -180,8 +183,8 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
     dispatch_async(backgroundQueue, ^{
         NSMutableSet* enabledFeatures = BSFMGetEnabledFeatures();
 #if TARGET_OS_IOS && TARGET_OS_SIMULATOR
-        DDLogVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
-        [enabledFeatures addObject:featureID];
+//        DDLogVerbose(@"Force enabling feature \"%@\" due to no support for in-app purchases in the simulator.",featureID);
+//        [enabledFeatures addObject:featureID];
 #endif
         if([enabledFeatures containsObject:featureID]) {
             // already enabled
@@ -263,7 +266,13 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         });
 #else
                         dispatch_async(dispatch_get_main_queue(), ^{
-                            UIWindow __block* alertWindow = BSNewAlertWindow();
+                            UIWindow __block* alertWindow;
+                            if (@available(iOS 13.0, *)) {
+                                UIWindowScene* windowScene = [contextProvider sceneInvokingFeatureValidation];
+                                alertWindow = BSNewAlertWindow(windowScene);
+                            } else {
+                                alertWindow = BSNewAlertWindow_old();
+                            }
                             dispatch_block_t alertCleanup = ^{
                                 alertWindow.hidden = YES;
                                 alertWindow = nil;
@@ -314,7 +323,14 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                                 };
                         }
 #else
-                        UIWindow __block* alertWindow = BSNewAlertWindow();
+                        UIWindow __block* alertWindow;
+                        if (@available(iOS 13.0, *)) {
+                            UIWindowScene* windowScene = [contextProvider sceneInvokingFeatureValidation];
+                            alertWindow = BSNewAlertWindow(windowScene);
+                        } else {
+                            alertWindow = BSNewAlertWindow_old();
+                        }
+
                         dispatch_block_t alertCleanup = ^{
                             alertWindow.hidden = YES;
                             alertWindow = nil;
@@ -358,7 +374,14 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 dispatch_async(dispatch_get_main_queue(), ^{
                     // TODO: test iOS case
                     
-                    UIWindow __block* alertWindow = BSNewAlertWindow();
+                    UIWindow __block* alertWindow;
+                    if (@available(iOS 13.0, *)) {
+                        UIWindowScene* windowScene = [contextProvider sceneInvokingFeatureValidation];
+                        alertWindow = BSNewAlertWindow(windowScene);
+                    } else {
+                        alertWindow = BSNewAlertWindow_old();
+                    }
+
                     dispatch_block_t alertCleanup = ^{
                         alertWindow.hidden = YES;
                         alertWindow = nil;
@@ -395,9 +418,11 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                     break;
                 case BSFMPurchaseInteractionOptionPromptToPurchase:
                     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                    objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
                 case BSFMPurchaseInteractionOptionPurchaseImmediate:
                     objc_setAssociatedObject(request, BSFMRequestCompletionBlockKey, requestCompletionBlock, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+                    objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, contextProvider, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
                     break;
                 default:
                     break;
@@ -549,7 +574,13 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                         });
 #else
                         
-                        UIWindow __block* alertWindow = BSNewAlertWindow();
+                        UIWindow __block* alertWindow;
+                        if (@available(iOS 13.0, *)) {
+                            alertWindow = BSNewAlertWindow(nil);
+                        } else {
+                            alertWindow = BSNewAlertWindow_old();
+                        }
+
                         dispatch_block_t alertCleanup = ^{
                             alertWindow.hidden = YES;
                             alertWindow = nil;
@@ -604,7 +635,12 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 [self postPaymentQueueRestoreCompletedTransactions];
         }
 #else
-        UIWindow __block* alertWindow = BSNewAlertWindow();
+        UIWindow __block* alertWindow;
+        if (@available(iOS 13.0, *)) {
+            alertWindow = BSNewAlertWindow(nil);
+        } else {
+            alertWindow = BSNewAlertWindow_old();
+        }
         dispatch_block_t alertCleanup = ^{
             alertWindow.hidden = YES;
             alertWindow = nil;
@@ -673,6 +709,7 @@ void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption inter
                 BSFMFirstRefreshReceiptCheckDone = YES;
             }
         }
+        objc_setAssociatedObject(request, BSFMInteractionContextProviderKey, nil, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     });
 }
 

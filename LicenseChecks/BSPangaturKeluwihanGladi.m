@@ -17,7 +17,7 @@ void BSFMStartupVerify(NSArray* allOptionalFeatureIdentifiers)
 }
 
 
-void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption,void(^completionHandler)(BOOL enabled) )
+void BSFMValidateFeature(NSString* featureID,BSFMPurchaseInteractionOption interactionOption, id<BSFMUserInteractionContextProvider> contextProvider, void(^completionHandler)(BOOL enabled) )
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         if (completionHandler) {

@@ -9,7 +9,7 @@
 #import <UserNotifications/UserNotifications.h>
 
 #import "BSSpeechTimerMainScreenWireframe.h"
-
+#import "BSUserInterfaceDefaults.h"
 #import "BSSpeechTimerDataController.h"
 
 #import "BSSpeechTimerMainScreenViewController.h"
@@ -135,15 +135,20 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
             
         }];
     };
+    
+    BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
+
 
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:presentedCtrl];
-    navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
+    // dark mode tend to show hole through dialogs – let's be opaque now.
+ 
 
     UIBarButtonItem* dismissButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(handleDone:)];
     [self.doneHandlers setObject:doneHandler forKey:dismissButton];
     presentedCtrl.navigationItem.rightBarButtonItem = dismissButton;
     BOOL shouldAnimate = sourceViewController.viewIfLoaded.window != nil;
-    
+    // prevent "speech type" dialogs to have show-through background colors.
+    navCtrl.view.backgroundColor = params[@"defaultBackgroundColor"];
     [sourceViewController presentViewController:navCtrl animated:shouldAnimate completion:^{
 
     }];

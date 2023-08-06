@@ -39,7 +39,7 @@
 #import "BSSpeechTimerLogicContactStoreAccessor.h"
 #import "BSSpeechTimerLogicLocalNotificationEmitter.h"
 
-@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations>
+@interface BSSpeechTimerAppDelegateOSX() <NSWindowRestoration,NSMenuDelegate,NSUserInterfaceValidations, BSFMUserInteractionContextProvider>
 
 @property (weak) IBOutlet NSMenu *windowMenu;
 @property (weak) IBOutlet NSMenuItem *timerControlsMenuItem;
@@ -246,7 +246,7 @@ enum {
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
 #ifndef BETA_VERSION
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone, self, ^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     });
 #endif

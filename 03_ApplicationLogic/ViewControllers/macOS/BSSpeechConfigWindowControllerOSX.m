@@ -18,7 +18,7 @@
 
 // TODO: use NSFormatter to convert time interval to string values.
 
-@interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate,NSUserInterfaceValidations>
+@interface BSSpeechConfigWindowControllerOSX () <NSTextFieldDelegate,NSTableViewDelegate,NSUserInterfaceValidations,BSFMUserInteractionContextProvider>
 @property (strong) IBOutlet NSArrayController *speechTypeListArrayController;
 
 @property (weak) IBOutlet NSToolbarItem *addSpeechTypeToolbarItem;
@@ -121,7 +121,7 @@
 #ifdef BETA_VERSION
     [self customSpeechTypesFeatureEnabled:YES];
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone, self,^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     });
 #endif // BETA_VERSION
@@ -207,7 +207,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,self,handler);
 #endif
 }
 
@@ -226,7 +226,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,self,handler);
 
 #endif
 }
@@ -255,7 +255,7 @@
 #ifdef BETA_VERSION
     handler(YES);
 #else
-    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,handler);
+    BSFMValidateFeature(feature,BSFMPurchaseInteractionOptionPromptToPurchase,self,handler);
 #endif
 }
 @end

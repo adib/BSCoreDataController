@@ -13,7 +13,7 @@
 #import "BSUserInterfaceDefaults.h"
 
 
-@interface BSSpeechTimerSettingsWindowControllerOSX ()
+@interface BSSpeechTimerSettingsWindowControllerOSX ()<BSFMUserInteractionContextProvider>
 @property (weak) IBOutlet NSButton *purchaseCustomSpeechTypesButton;
 @property (weak) IBOutlet NSButton *restorePurchasesButton;
 
@@ -49,7 +49,7 @@
     [self.purchaseCustomSpeechTypesButton setEnabled:NO];
     [self.restorePurchasesButton setEnabled:NO];
 #else
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone, self, ^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
     });
 #endif //BETA_VERSION
@@ -79,7 +79,7 @@
 - (IBAction)purchaseCustomSpeechTypes:(id)sender
 {
 #ifndef BETA_VERSION
-    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
+    BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate, self, ^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
     });
 #endif

@@ -12,23 +12,32 @@ abstract_target 'All' do
 
 	target "SpeechTimerHD" do
 		platform :ios, "11.0"
+		pod 'OpenSSL-Universal',  '1.1.2100'
 	end
 
 
 	target "SpeechTimerHDbeta" do
 		platform :ios, "11.0"
+		pod 'OpenSSL-Universal',  '1.1.2100'
+
 	end
 
 	target "SpeechTimer" do
 		platform :osx, "10.13"
+		pod 'OpenSSL-Universal',  '1.1.2100'
+
 	end
 
 	target "SpeechTimerScaffold" do
 		platform :osx, "10.13"
+		pod 'OpenSSL-Universal',  '1.1.2100'
+
 	end
 
 	target "SpeechTimerBeta" do
 		platform :osx, "10.13"
+		pod 'OpenSSL-Universal',  '1.1.2100'
+
 	end
 end
 

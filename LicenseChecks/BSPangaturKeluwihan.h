@@ -19,7 +19,11 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol BSFMUserInteractionContextProvider
 
+#if TARGET_OS_IPHONE
+
 -(UIWindowScene* _Nullable) sceneInvokingFeatureValidation API_AVAILABLE(ios(13.0));
+#endif // TARGET_OS_IPHONE
+
 
 @end
 

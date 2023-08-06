@@ -245,10 +245,11 @@ enum {
     };
     dataControllerOpenCompletionBlock = dataControllerOpenCompletionHandler;
     [ctrl openWithCompletionHandler:dataControllerOpenCompletionBlock];
-    
+#ifndef BETA_VERSION
     BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionNone,^(BOOL featureValid) {
         [self customSpeechTypesFeatureEnabled:featureValid];
     });
+#endif
     
     NSUserNotification* launchNotification = userInfo[NSApplicationLaunchUserNotificationKey];
     if (launchNotification) {

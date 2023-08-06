@@ -14,12 +14,14 @@ PODS:
   - OCHamcrest (8.0.0)
   - OCMockito (7.0.1):
     - OCHamcrest (~> 8.0)
+  - OpenSSL-Universal (1.1.2100)
 
 DEPENDENCIES:
   - AppCenter (= 5.0.2)
   - CocoaLumberjack (= 3.8.0)
   - MGTemplateEngine (from `https://github.com/adib/MGTemplateEngine.git`)
   - OCMockito (~> 7.0.1)
+  - OpenSSL-Universal (= 1.1.2100)
 
 SPEC REPOS:
   https://github.com/CocoaPods/Specs.git:
@@ -27,6 +29,7 @@ SPEC REPOS:
     - CocoaLumberjack
     - OCHamcrest
     - OCMockito
+    - OpenSSL-Universal
 
 EXTERNAL SOURCES:
   MGTemplateEngine:
@@ -43,7 +46,8 @@ SPEC CHECKSUMS:
   MGTemplateEngine: 08d44f1630deb8fc012cef29595afdec7e51e38f
   OCHamcrest: a613690381f1dac7637c18962c10dbe8feca4bb5
   OCMockito: 2c9acfc293609bf2ded4c4de4ac10a8629303976
+  OpenSSL-Universal: 96db2ea04174c0e3d50d93b74f0e198f980e2aa9
 
-PODFILE CHECKSUM: 4aa5b66d3ae565f16b0644e774e520b17c26af03
+PODFILE CHECKSUM: 3ec444ff30282097097b7f508fa5aa1b2601eac0
 
 COCOAPODS: 1.12.1

@@ -78,9 +78,11 @@
 
 - (IBAction)purchaseCustomSpeechTypes:(id)sender
 {
+#ifndef BETA_VERSION
     BSFMValidateFeature(BSSpeechTimerInAppCustomSpeechTypesProductID,BSFMPurchaseInteractionOptionPurchaseImmediate,^(BOOL featureValid) {
         [self enableCustomSpeechTypesButton:!featureValid];
     });
+#endif
 }
 
 

@@ -1,5 +1,5 @@
 
-# [Unreleased]
+# Release 2.5 iOS - 2023-08-09
 
 ## Added
 

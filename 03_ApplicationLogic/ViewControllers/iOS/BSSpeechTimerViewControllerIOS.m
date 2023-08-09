@@ -209,7 +209,7 @@
     }
     
     
-    // add insets    
+    // add insets
     CGFloat leftInset = 1;
     CGFloat rightInset = 1;
     CGFloat topInset = 1;
@@ -218,7 +218,7 @@
     if (@available(iOS 15.0, *)) {
         UIButtonConfiguration* buttonConfig = button.configuration;
         if(!buttonConfig) {
-            buttonConfig = [UIButtonConfiguration plainButtonConfiguration];
+            buttonConfig = [UIButtonConfiguration filledButtonConfiguration];
         }
         NSDirectionalEdgeInsets edgeInsets = buttonConfig.contentInsets;
         leftInset = MAX(edgeInsets.leading, leftInset);

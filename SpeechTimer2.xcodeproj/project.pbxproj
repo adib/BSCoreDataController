@@ -649,6 +649,7 @@
 		C0289F701D1AD23E00CE52D3 /* LaunchStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchStoryboard.storyboard; sourceTree = "<group>"; };
 		C02F8CC217758634001F3F23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/QuartzCore.framework; sourceTree = DEVELOPER_DIR; };
 		C02F8CC41775863D001F3F23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/System/Library/Frameworks/CoreGraphics.framework; sourceTree = DEVELOPER_DIR; };
+		C030FAFE2A83844600461B46 /* SpeechTimerIOS.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = SpeechTimerIOS.storekit; sourceTree = "<group>"; };
 		C0379B4817973D42004F15B3 /* BSSpeechHistoryCellViewIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechHistoryCellViewIOS.h; sourceTree = "<group>"; };
 		C0379B4917973D42004F15B3 /* BSSpeechHistoryCellViewIOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSSpeechHistoryCellViewIOS.m; sourceTree = "<group>"; };
 		C0379B4B17981DB8004F15B3 /* BSSpeechTypeSelectionViewControllerIOS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSSpeechTypeSelectionViewControllerIOS.h; sourceTree = "<group>"; };
@@ -1610,6 +1611,7 @@
 				C0B903E21773349D002694E4 /* Default-568h@2x.png */,
 				C0A677CC177E8FDB00A5AB68 /* BSUserInterfaceDefaults-iOS.plist */,
 				C0A677CD177EB07D00A5AB68 /* BSUserInterfaceDefaults-iPad.plist */,
+				C030FAFE2A83844600461B46 /* SpeechTimerIOS.storekit */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -2519,7 +2521,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c";
+			shellScript = "#./Crashlytics.framework/run 7d4879a85a7c0641f192d541cf263f0337c3b02c\n";
 		};
 		C0DA7DB3188D34A200D6FE40 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -3303,7 +3305,7 @@
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3356,7 +3358,7 @@
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3389,7 +3391,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 88;
+				CURRENT_PROJECT_VERSION = 89;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -3432,7 +3434,7 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CURRENT_PROJECT_VERSION = 88;
+				CURRENT_PROJECT_VERSION = 89;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -3502,7 +3504,7 @@
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3564,7 +3566,7 @@
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",

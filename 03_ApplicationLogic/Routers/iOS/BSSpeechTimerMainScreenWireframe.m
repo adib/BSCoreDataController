@@ -140,6 +140,7 @@ extern NSString* const BSSpeechTimerMainScreenActivityKey;
 
 
     UINavigationController* navCtrl = [[UINavigationController alloc] initWithRootViewController:presentedCtrl];
+    navCtrl.modalPresentationStyle = presentedCtrl.modalPresentationStyle;
     // dark mode tend to show hole through dialogs – let's be opaque now.
  
 

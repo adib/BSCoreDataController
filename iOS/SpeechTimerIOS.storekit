@@ -1,0 +1,50 @@
+{
+  "identifier" : "269083CB",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "824787244",
+      "localizations" : [
+        {
+          "description" : "Allows you to define your own speech types and customize their time mark values.",
+          "displayName" : "Custom Speech Types",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.basilsalad.speechtimer.inapp.speech.types.ios",
+      "referenceName" : "Custom Speech Types",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "1512656184",
+      "localizations" : [
+        {
+          "description" : "Define your own speech types (promo discount)",
+          "displayName" : "Promo Custom Speech Types",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.basilsalad.speechtimer.inapp.speech.types.ios.promo",
+      "referenceName" : "Promo Custom Speech Types (iOS)",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "303623657",
+    "_developerTeamID" : "F3VP86DSRS",
+    "_lastSynchronizedDate" : 713262155.77685404
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 2,
+    "minor" : 0
+  }
+}

@@ -48,6 +48,7 @@
 
 @property (nonatomic,weak) UILabel* overlayViewSubtitleLabel;
 
+
 @end
 
 @implementation BSSpeechTimerViewControllerIOS {
@@ -68,25 +69,11 @@
 
 -(void) button:(UIButton*) button setSpeechTimerControlState:(BSSpeechTimerControlButtonState) state
 {
-    switch (state) {
-        case BSSpeechTimerControlButtonStateStart:
-            [button setTitle:NSLocalizedString(@"Start",@"Button Label") forState:UIControlStateNormal];
-            break;
-        case BSSpeechTimerControlButtonStateStop:
-            [button setTitle:NSLocalizedString(@"Stop",@"Button Label") forState:UIControlStateNormal];
-            break;
-        case BSSpeechTimerControlButtonStatePause:
-            [button setTitle:NSLocalizedString(@"Pause",@"Button Label") forState:UIControlStateNormal];
-            break;
-        case BSSpeechTimerControlButtonStateResume:
-            [button setTitle:NSLocalizedString(@"Resume",@"Button Label") forState:UIControlStateNormal];
-            break;
-        case BSSpeechTimerControlButtonStateReset:
-            [button setTitle:NSLocalizedString(@"Reset",@"Button Label") forState:UIControlStateNormal];
-            break;
-        default:
-            [button setTitle:@"" forState:UIControlStateNormal];
-            break;
+    NSString* title = self.timerControlButtonTitles[@(state)];
+    if(title) {
+        [button setTitle:title forState:UIControlStateNormal];
+    } else {
+        [button setTitle:@"" forState:UIControlStateNormal];
     }
 }
 
@@ -204,6 +191,58 @@
 //    label.font = [[UIFont preferredFontForTextStyle:UIFontTextStyleSubheadline] fontWithSize:[params[@"timerIndicatorFontHeight"] floatValue]];
 //    return label;
 //}
+
+-(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button
+{
+    const CGSize boundingSize = CGSizeMake(320, 132);
+    CGSize controlSize = CGSizeMake(20, 20);
+    UIFont* font = self.timerControlFont;
+    NSEnumerator *titleEnum = [self.timerControlButtonTitles objectEnumerator];
+    NSString* title = nil;
+    NSDictionary* attributes = @{
+        NSFontAttributeName: font
+    };
+    while((title = [titleEnum nextObject])) {
+        CGRect titleRect = [title boundingRectWithSize:boundingSize options: NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
+        controlSize.width = MAX(controlSize.width, titleRect.size.width);
+        controlSize.height = MAX(controlSize.height, titleRect.size.height);
+    }
+    
+    
+    // add insets    
+    CGFloat leftInset = 1;
+    CGFloat rightInset = 1;
+    CGFloat topInset = 1;
+    CGFloat bottomInset = 1;
+    
+    if (@available(iOS 15.0, *)) {
+        UIButtonConfiguration* buttonConfig = button.configuration;
+        if(!buttonConfig) {
+            buttonConfig = [UIButtonConfiguration plainButtonConfiguration];
+        }
+        NSDirectionalEdgeInsets edgeInsets = buttonConfig.contentInsets;
+        leftInset = MAX(edgeInsets.leading, leftInset);
+        rightInset = MAX(edgeInsets.trailing, rightInset);
+        topInset = MAX(edgeInsets.top, topInset);
+        bottomInset = MAX(edgeInsets.bottom, bottomInset);
+    } else {
+        // Fallback on earlier versions
+        UIEdgeInsets contentEdgeInsets = button.contentEdgeInsets;
+        leftInset = MAX(contentEdgeInsets.left, leftInset);
+        rightInset = MAX(contentEdgeInsets.right, rightInset);
+        topInset = MAX(contentEdgeInsets.top, topInset);
+        bottomInset = MAX(contentEdgeInsets.bottom, bottomInset);
+    }
+    
+    controlSize.width += leftInset + rightInset;
+    controlSize.height += topInset + bottomInset;
+    
+    // round up to even
+    controlSize.width = ceilf(controlSize.width / 2) * 2;
+    controlSize.height = ceilf(controlSize.height / 2) * 2;
+    
+    return controlSize;
+}
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel
 {
@@ -912,6 +951,21 @@
     }
 }
 
+@synthesize timerControlButtonTitles = _timerControlButtonTitles;
+
+-(NSDictionary*) timerControlButtonTitles
+{
+    if(!_timerControlButtonTitles) {
+        _timerControlButtonTitles = @{
+            @(BSSpeechTimerControlButtonStateStart) : NSLocalizedString(@"Start",@"Button Label"),
+            @(BSSpeechTimerControlButtonStateStop)  : NSLocalizedString(@"Stop",@"Button Label"),
+            @(BSSpeechTimerControlButtonStatePause) : NSLocalizedString(@"Pause",@"Button Label"),
+            @(BSSpeechTimerControlButtonStateResume): NSLocalizedString(@"Resume",@"Button Label"),
+            @(BSSpeechTimerControlButtonStateReset) : NSLocalizedString(@"Reset",@"Button Label")
+        };
+    }
+    return _timerControlButtonTitles;
+}
 
 #pragma mark Action Handlers
 

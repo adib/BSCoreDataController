@@ -31,5 +31,15 @@
 
 -(BSTimeIntervalView*) newTimerIndicatorLabel;
 
+/**
+ Maps `BSSpeechTimerControlButtonState` to `NSString` of button labels.
+ */
+
+@property (nonatomic, readonly) NSDictionary* timerControlButtonTitles;
+
+-(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button;
+
+
+
 
 @end

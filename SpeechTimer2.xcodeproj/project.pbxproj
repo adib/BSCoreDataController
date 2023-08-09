@@ -3305,7 +3305,7 @@
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3358,7 +3358,7 @@
 				INFOPLIST_FILE = "SpeechTimerHDbeta-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
 				LIBRARY_SEARCH_PATHS = "$(inherited)";
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.basilsalad.speechtimer.beta;
 				PRODUCT_NAME = SpeechTimerHDbeta;
 				PROVISIONING_PROFILE = "";
@@ -3504,7 +3504,7 @@
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.arcle.iphone.speechtimer.free;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -3566,7 +3566,7 @@
 					"$(SRCROOT)/Externals/Flurry-iOS-4.3.0/Flurry",
 					"$(PROJECT_DIR)/Externals/Flurry-iOS-7.6.3/Flurry",
 				);
-				MARKETING_VERSION = 2.4.4;
+				MARKETING_VERSION = 2.5;
 				OTHER_CFLAGS = (
 					"$(inherited)",
 					"-DNS_BLOCK_ASSERTIONS=1",

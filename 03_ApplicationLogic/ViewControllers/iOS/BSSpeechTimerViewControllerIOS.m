@@ -194,7 +194,8 @@
 
 -(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button
 {
-    const CGSize boundingSize = CGSizeMake(320, 132);
+    const CGRect viewFrame = self.view.frame;
+    const CGSize boundingSize = CGSizeMake(MAX(160, viewFrame.size.width), MAX(160, viewFrame.size.height));
     CGSize controlSize = CGSizeMake(20, 20);
     UIFont* font = self.timerControlFont;
     NSEnumerator *titleEnum = [self.timerControlButtonTitles objectEnumerator];
@@ -648,7 +649,9 @@
 {
     if (!_timerControlFont) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        _timerControlFont = [self.buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
+        const CGFloat fontHeight = [params[@"timerControlFontHeight"] floatValue];
+        UIFont* buttonFont = self.buttonFont;
+        _timerControlFont = [buttonFont fontWithSize:MAX(fontHeight, buttonFont.pointSize)];
     }
     return _timerControlFont;
 }

@@ -41,5 +41,6 @@
 
 -(CGSize) calculateMinimumButtonSizeForLabel:(NSString*) label;
 
+@property (nonatomic, readonly) NSString* speechTypeSelectionButtonTitle;
 
 @end

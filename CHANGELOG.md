@@ -7,7 +7,8 @@
 
 ## Changed
 
- - Increase button height on iPhone?
+ - Improve support for larger accessibility sizes in Speech Timer Controls
+    - TODO: accessibility size for button size in iPhone
  
  
 # 2023-08-09 - Release 2.5 iOS

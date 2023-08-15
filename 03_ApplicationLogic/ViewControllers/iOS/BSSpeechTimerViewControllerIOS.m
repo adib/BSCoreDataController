@@ -832,6 +832,10 @@
     return _timerIndicatorRedLabel;
 }
 
+-(NSString *)speechTypeSelectionButtonTitle
+{
+    return NSLocalizedString(@"Speech Type",@"Speech type button label");
+}
 
 -(UIButton *)speechTypeSelectionButton
 {
@@ -839,7 +843,7 @@
 
         _speechTypeSelectionButton = [self newButton];
         // TODO: add orator name and load from the memento.
-        [_speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
+        [_speechTypeSelectionButton setTitle:self.speechTypeSelectionButtonTitle forState:UIControlStateNormal];
         [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
         _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
         _speechTypeSelectionButton.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];

@@ -4,6 +4,11 @@
 ## Fixed
 
  - Crash on Ad Banner View - [3871960979u](https://appcenter.ms/users/support-d5ot/apps/Speech-Timer-for-iOS/crashes/errors/3871960979u/overview)
+
+## Changed
+
+ - Improve support for larger accessibility sizes in Speech Timer Controls
+ 
  
 # 2023-08-09 - Release 2.5 iOS
 

@@ -192,22 +192,32 @@
 //    return label;
 //}
 
+-(CGSize) defaultBoundingSizeForButtonText
+{
+    const CGRect viewFrame = self.view.frame;
+    const CGSize boundingSize = CGSizeMake(MAX(160, viewFrame.size.width), MAX(160, viewFrame.size.height));
+    return boundingSize;
+}
+
+
 -(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button
 {
-    const CGSize boundingSize = CGSizeMake(320, 132);
+    const CGSize boundingSize = [self defaultBoundingSizeForButtonText];
     CGSize controlSize = CGSizeMake(20, 20);
     UIFont* font = self.timerControlFont;
     NSEnumerator *titleEnum = [self.timerControlButtonTitles objectEnumerator];
     NSString* title = nil;
+    NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+    [paragraphStyle setLineBreakMode:NSLineBreakByWordWrapping];
     NSDictionary* attributes = @{
-        NSFontAttributeName: font
+        NSFontAttributeName: font,
+        NSParagraphStyleAttributeName: paragraphStyle
     };
     while((title = [titleEnum nextObject])) {
-        CGRect titleRect = [title boundingRectWithSize:boundingSize options: NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
+        CGRect titleRect = [title boundingRectWithSize:boundingSize options:NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
         controlSize.width = MAX(controlSize.width, titleRect.size.width);
         controlSize.height = MAX(controlSize.height, titleRect.size.height);
     }
-    
     
     // add insets
     CGFloat leftInset = 1;
@@ -232,6 +242,48 @@
         rightInset = MAX(contentEdgeInsets.right, rightInset);
         topInset = MAX(contentEdgeInsets.top, topInset);
         bottomInset = MAX(contentEdgeInsets.bottom, bottomInset);
+    }
+    
+    controlSize.width += leftInset + rightInset;
+    controlSize.height += topInset + bottomInset;
+    
+    // round up to even
+    controlSize.width = ceilf(controlSize.width / 2) * 2;
+    controlSize.height = ceilf(controlSize.height / 2) * 2;
+    
+    return controlSize;
+}
+
+
+-(CGSize) calculateMinimumButtonSizeForLabel:(NSString*) buttonLabel
+{
+    const CGSize boundingSize = [self defaultBoundingSizeForButtonText];
+    CGSize controlSize = CGSizeMake(4, 4);
+    UIFont* font = self.buttonFont;
+    NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+    [paragraphStyle setLineBreakMode:NSLineBreakByWordWrapping];
+    NSDictionary* attributes = @{
+        NSFontAttributeName: font,
+        NSParagraphStyleAttributeName: paragraphStyle
+    };
+    
+    CGRect titleRect = [buttonLabel boundingRectWithSize:boundingSize options: NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
+    controlSize.width = MAX(controlSize.width, titleRect.size.width);
+    controlSize.height = MAX(controlSize.height, titleRect.size.height);
+        
+    // add insets
+    CGFloat leftInset = 1;
+    CGFloat rightInset = 1;
+    CGFloat topInset = 1;
+    CGFloat bottomInset = 1;
+    
+    if (@available(iOS 15.0, *)) {
+        UIButtonConfiguration* buttonConfig = [UIButtonConfiguration filledButtonConfiguration];
+        NSDirectionalEdgeInsets edgeInsets = buttonConfig.contentInsets;
+        leftInset = MAX(edgeInsets.leading, leftInset);
+        rightInset = MAX(edgeInsets.trailing, rightInset);
+        topInset = MAX(edgeInsets.top, topInset);
+        bottomInset = MAX(edgeInsets.bottom, bottomInset);
     }
     
     controlSize.width += leftInset + rightInset;
@@ -648,7 +700,9 @@
 {
     if (!_timerControlFont) {
         BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
-        _timerControlFont = [self.buttonFont fontWithSize:[params[@"timerControlFontHeight"] floatValue]];
+        const CGFloat fontHeight = [params[@"timerControlFontHeight"] floatValue];
+        UIFont* buttonFont = self.buttonFont;
+        _timerControlFont = [buttonFont fontWithSize:MAX(fontHeight, buttonFont.pointSize)];
     }
     return _timerControlFont;
 }
@@ -778,6 +832,10 @@
     return _timerIndicatorRedLabel;
 }
 
+-(NSString *)speechTypeSelectionButtonTitle
+{
+    return NSLocalizedString(@"Speech Type",@"Speech type button label");
+}
 
 -(UIButton *)speechTypeSelectionButton
 {
@@ -785,21 +843,29 @@
 
         _speechTypeSelectionButton = [self newButton];
         // TODO: add orator name and load from the memento.
-        [_speechTypeSelectionButton setTitle:NSLocalizedString(@"Speech Type",@"Speech type button label") forState:UIControlStateNormal];
+        [_speechTypeSelectionButton setTitle:self.speechTypeSelectionButtonTitle forState:UIControlStateNormal];
         [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
         _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
         _speechTypeSelectionButton.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     }
     return _speechTypeSelectionButton;
 }
 
 
+-(NSString *)flagTriggerButtonTitle
+{
+    return NSLocalizedString(@"Flag", @"Timer Button");
+}
+
 -(UIButton *)flagTriggerButton
 {
     if (!_flagTriggerButton) {
         _flagTriggerButton = [self newButton];
-        [_flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
+        [_flagTriggerButton setTitle:self.flagTriggerButtonTitle forState:UIControlStateNormal];
         [_flagTriggerButton addTarget:self action:@selector(toggleFlag:) forControlEvents:UIControlEventTouchUpInside];
+        _flagTriggerButton.titleLabel.adjustsFontSizeToFitWidth = YES;
+        _flagTriggerButton.titleLabel.minimumScaleFactor = 0.4;
     }
     return _flagTriggerButton;
 }

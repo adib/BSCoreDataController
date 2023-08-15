@@ -39,7 +39,10 @@
 
 -(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button;
 
+-(CGSize) calculateMinimumButtonSizeForLabel:(NSString*) label;
 
+@property (nonatomic, readonly) NSString* speechTypeSelectionButtonTitle;
 
+@property (nonatomic, readonly) NSString* flagTriggerButtonTitle;
 
 @end

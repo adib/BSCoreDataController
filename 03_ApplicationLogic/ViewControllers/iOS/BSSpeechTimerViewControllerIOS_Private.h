@@ -43,4 +43,6 @@
 
 @property (nonatomic, readonly) NSString* speechTypeSelectionButtonTitle;
 
+@property (nonatomic, readonly) NSString* flagTriggerButtonTitle;
+
 @end

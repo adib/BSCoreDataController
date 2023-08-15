@@ -846,18 +846,26 @@
         [_speechTypeSelectionButton setTitle:self.speechTypeSelectionButtonTitle forState:UIControlStateNormal];
         [_speechTypeSelectionButton addTarget:self action:@selector(selectSpeechType:) forControlEvents:UIControlEventTouchUpInside];
         _speechTypeSelectionButton.titleLabel.lineBreakMode = NSLineBreakByWordWrapping;
+        _speechTypeSelectionButton.titleLabel.numberOfLines = 0;
         _speechTypeSelectionButton.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleHeadline];
     }
     return _speechTypeSelectionButton;
 }
 
 
+-(NSString *)flagTriggerButtonTitle
+{
+    return NSLocalizedString(@"Flag", @"Timer Button");
+}
+
 -(UIButton *)flagTriggerButton
 {
     if (!_flagTriggerButton) {
         _flagTriggerButton = [self newButton];
-        [_flagTriggerButton setTitle:NSLocalizedString(@"Flag", @"Timer Button") forState:UIControlStateNormal];
+        [_flagTriggerButton setTitle:self.flagTriggerButtonTitle forState:UIControlStateNormal];
         [_flagTriggerButton addTarget:self action:@selector(toggleFlag:) forControlEvents:UIControlEventTouchUpInside];
+        _flagTriggerButton.titleLabel.adjustsFontSizeToFitWidth = YES;
+        _flagTriggerButton.titleLabel.minimumScaleFactor = 0.4;
     }
     return _flagTriggerButton;
 }

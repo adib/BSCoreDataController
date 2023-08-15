@@ -312,6 +312,10 @@
 -(BOOL) advertisingManager:(BSAdvertisingManager*) mgr displayBannerAdView:(UIView*) adView animated:(BOOL) animated
 
 {
+    if(!adView) {
+        DDLogDebug(@"Will not display a nil ad view");
+        return NO;
+    }
     BSUserInterfaceDefaults* params = [BSUserInterfaceDefaults defaultInstance];
     NSDictionary* layoutMetrics = [params layoutMetrics];
     UIView* timeIntervalView = self.timeIntervalView;

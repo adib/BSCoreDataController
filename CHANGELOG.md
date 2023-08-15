@@ -1,5 +1,11 @@
 
-# Release 2.5 iOS - 2023-08-09
+# Unreleased
+
+## Fixed
+
+ - Crash on Ad Banner View - [3871960979u](https://appcenter.ms/users/support-d5ot/apps/Speech-Timer-for-iOS/crashes/errors/3871960979u/overview)
+ 
+# 2023-08-09 - Release 2.5 iOS
 
 ## Added
 

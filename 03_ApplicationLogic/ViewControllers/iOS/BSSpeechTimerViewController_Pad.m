@@ -85,17 +85,7 @@
     UIButton* speechTypeListButton = [self newButton];
     UIButton* speechHistoryListButton = [self newButton];
     UIButton* settingsButton = [self newButton];
-    
-    UIFont* controlButtonFont;
-    if (@available(iOS 9, *)) {
-        controlButtonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleTitle2];
-    } else {
-        controlButtonFont = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
-    }
-    
-    speechTypeListButton.titleLabel.font = controlButtonFont;
-    speechHistoryListButton.titleLabel.font = controlButtonFont;
-    settingsButton.titleLabel.font = controlButtonFont;
+ 
 
     [speechHistoryListButton addTarget:self action:@selector(onSpeechHistoryButton:) forControlEvents:UIControlEventTouchUpInside];
     [speechTypeListButton addTarget:self action:@selector(onSpeechTypeListButton:) forControlEvents:UIControlEventTouchUpInside];
@@ -116,20 +106,31 @@
     [speechTypeListButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     [settingsButton setTitleColor:defaultTextColor forState:UIControlStateNormal];
     
-    [speechHistoryListButton setTitle:NSLocalizedString(@"History", @"Timer Control") forState:UIControlStateNormal];
-    [speechTypeListButton setTitle:NSLocalizedString(@"Speech Types", @"Timer Control") forState:UIControlStateNormal];
-    [settingsButton setTitle:NSLocalizedString(@"Settings",@"Timer Control") forState:UIControlStateNormal];
+    NSString* const speechHistoryListButtonTitle = NSLocalizedString(@"History", @"Timer Control");
+    NSString* const speechTypeListButtonTitle = NSLocalizedString(@"Speech Types", @"Timer Control");
+    NSString* const settingsButtonTitle = NSLocalizedString(@"Settings",@"Timer Control");
     
+    [speechHistoryListButton setTitle:speechHistoryListButtonTitle forState:UIControlStateNormal];
+    [speechTypeListButton setTitle:speechTypeListButtonTitle forState:UIControlStateNormal];
+    [settingsButton setTitle:settingsButtonTitle forState:UIControlStateNormal];
+    
+    const CGSize speechHistoryListButtonSize = [self calculateMinimumButtonSizeForLabel:speechHistoryListButtonTitle];
+    const CGSize speechTypeListButtonSize = [self calculateMinimumButtonSizeForLabel:speechTypeListButtonTitle];
+    const CGSize settingsButtonSize = [self calculateMinimumButtonSizeForLabel:settingsButtonTitle];
+
     [view addSubview:speechTypeListButton];
     [view addSubview:speechHistoryListButton];
     [view addSubview:settingsButton];
     
     self.edgesForExtendedLayout = UIRectEdgeNone;
     NSMutableDictionary* layoutMetrics = [[params layoutMetrics] mutableCopy];
-    
+    layoutMetrics[@"controlButtonWidthPriority"] = @(UILayoutPriorityFittingSizeLevel);
+    layoutMetrics[@"controlButtonHeightPriority"] = @(UILayoutPriorityFittingSizeLevel);
+
     const CGSize timerControlSize = [self calculateMinimumTimerControlSizeForButton:stopButton];
     layoutMetrics[@"minimumTimerControlWidthMetric"] = @(timerControlSize.width);
     layoutMetrics[@"minimumTimerControlHeightMetric"] = @(timerControlSize.height);
+    
     
     timeIndicatorContainerView.distribution = UIStackViewDistributionFillEqually;
     timeIndicatorContainerView.spacing = [layoutMetrics[@"timerIndicatorHorizontalGapMetric"] floatValue];
@@ -146,7 +147,8 @@
         }
     }];
     
-    // horizontal constraints
+    //
+    // --- horizontal constraints
     [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[timeIndicatorContainerView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIntervalView]|" options:0 metrics:layoutMetrics views:viewBindings]];
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"H:|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[timeIntervalView]|" options:0 metrics:layoutMetrics views:viewBindings]];
@@ -156,7 +158,21 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeLeading multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:timeIntervalView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0]];
     
-    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[flagTriggerButton(timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+    [portraitSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[flagTriggerButton(>=timerFlagTriggerButtonWidthMetric)]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
+
+    [flagTriggerButton setContentHuggingPriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
+    
+    NSLayoutConstraint* const speechTypeListButtonWidthConstraint = [NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:speechTypeListButtonSize.width];
+    speechTypeListButtonWidthConstraint.priority = UILayoutPriorityFittingSizeLevel;
+    [view addConstraint:speechTypeListButtonWidthConstraint];
+    
+    NSLayoutConstraint* const speechHistoryListButtonWidthConstraint = [NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:speechHistoryListButtonSize.width];
+    speechHistoryListButtonWidthConstraint.priority = UILayoutPriorityFittingSizeLevel;
+    [view addConstraint:speechHistoryListButtonWidthConstraint];
+    
+    NSLayoutConstraint* const settingsButtonWidthConstraint = [NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:settingsButtonSize.width];
+    settingsButtonWidthConstraint.priority = UILayoutPriorityFittingSizeLevel;
+    [view addConstraint:settingsButtonWidthConstraint];
 
     [landscapeSpecificLayoutConstraints addObjectsFromArray:[NSLayoutConstraint constraintsWithVisualFormat:@"|[timeIndicatorContainerView]-separatorHorizontalGapMetric@separatorHorizontalGapPriority-[speechTypeSelectionButton]|" options:0 metrics:layoutMetrics views:viewBindings]];
     
@@ -177,7 +193,8 @@
     [stopButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
     [startButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisHorizontal];
     
-    // vertical constraints
+    //
+    // --- vertical constraints
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressView  attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:timerProgressStopLabel attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:timerProgressStopLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:timerProgressView  attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     
@@ -203,12 +220,26 @@
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:stopButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     
+    [startButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh+1 forAxis:UILayoutConstraintAxisVertical];
+    [stopButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh+1 forAxis:UILayoutConstraintAxisVertical];
+
+    [startButton setContentHuggingPriority:UILayoutPriorityDefaultLow-2 forAxis:UILayoutConstraintAxisVertical];
+    [stopButton setContentHuggingPriority:UILayoutPriorityDefaultLow-2 forAxis:UILayoutConstraintAxisVertical];
+
     [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [landscapeSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+    
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:speechTypeListButtonSize.height]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:speechHistoryListButtonSize.height]];
+    [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationGreaterThanOrEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:settingsButtonSize.height]];
 
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechTypeListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:speechHistoryListButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
     [view addConstraint:[NSLayoutConstraint constraintWithItem:settingsButton attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:startButton attribute:NSLayoutAttributeHeight multiplier:1 constant:0]];
+
+    [speechTypeListButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh+2 forAxis:UILayoutConstraintAxisVertical];
+    [flagTriggerButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh+2 forAxis:UILayoutConstraintAxisVertical];
+    [speechHistoryListButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh+2 forAxis:UILayoutConstraintAxisVertical];
 
     [portraitSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:speechTypeSelectionButton attribute:NSLayoutAttributeCenterY multiplier:1 constant:0]];
     [landscapeSpecificLayoutConstraints addObject:[NSLayoutConstraint constraintWithItem:flagTriggerButton attribute:NSLayoutAttributeBottom relatedBy:NSLayoutRelationEqual toItem:view attribute:NSLayoutAttributeBottom multiplier:1 constant:0]];
@@ -220,7 +251,8 @@
     [stopButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
     [startButton setContentCompressionResistancePriority:UILayoutPriorityDefaultHigh forAxis:UILayoutConstraintAxisVertical];
 
-    // layout end
+    //
+    // --- layout end
     
     BOOL isLandscape = [self isLandscape];
     if (!isLandscape) {

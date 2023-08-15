@@ -192,23 +192,32 @@
 //    return label;
 //}
 
--(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button
+-(CGSize) defaultBoundingSizeForButtonText
 {
     const CGRect viewFrame = self.view.frame;
     const CGSize boundingSize = CGSizeMake(MAX(160, viewFrame.size.width), MAX(160, viewFrame.size.height));
+    return boundingSize;
+}
+
+
+-(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button
+{
+    const CGSize boundingSize = [self defaultBoundingSizeForButtonText];
     CGSize controlSize = CGSizeMake(20, 20);
     UIFont* font = self.timerControlFont;
     NSEnumerator *titleEnum = [self.timerControlButtonTitles objectEnumerator];
     NSString* title = nil;
+    NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+    [paragraphStyle setLineBreakMode:NSLineBreakByWordWrapping];
     NSDictionary* attributes = @{
-        NSFontAttributeName: font
+        NSFontAttributeName: font,
+        NSParagraphStyleAttributeName: paragraphStyle
     };
     while((title = [titleEnum nextObject])) {
-        CGRect titleRect = [title boundingRectWithSize:boundingSize options: NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
+        CGRect titleRect = [title boundingRectWithSize:boundingSize options:NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
         controlSize.width = MAX(controlSize.width, titleRect.size.width);
         controlSize.height = MAX(controlSize.height, titleRect.size.height);
     }
-    
     
     // add insets
     CGFloat leftInset = 1;
@@ -233,6 +242,48 @@
         rightInset = MAX(contentEdgeInsets.right, rightInset);
         topInset = MAX(contentEdgeInsets.top, topInset);
         bottomInset = MAX(contentEdgeInsets.bottom, bottomInset);
+    }
+    
+    controlSize.width += leftInset + rightInset;
+    controlSize.height += topInset + bottomInset;
+    
+    // round up to even
+    controlSize.width = ceilf(controlSize.width / 2) * 2;
+    controlSize.height = ceilf(controlSize.height / 2) * 2;
+    
+    return controlSize;
+}
+
+
+-(CGSize) calculateMinimumButtonSizeForLabel:(NSString*) buttonLabel
+{
+    const CGSize boundingSize = [self defaultBoundingSizeForButtonText];
+    CGSize controlSize = CGSizeMake(4, 4);
+    UIFont* font = self.buttonFont;
+    NSMutableParagraphStyle *paragraphStyle = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
+    [paragraphStyle setLineBreakMode:NSLineBreakByWordWrapping];
+    NSDictionary* attributes = @{
+        NSFontAttributeName: font,
+        NSParagraphStyleAttributeName: paragraphStyle
+    };
+    
+    CGRect titleRect = [buttonLabel boundingRectWithSize:boundingSize options: NSStringDrawingUsesLineFragmentOrigin attributes:attributes context:nil];
+    controlSize.width = MAX(controlSize.width, titleRect.size.width);
+    controlSize.height = MAX(controlSize.height, titleRect.size.height);
+        
+    // add insets
+    CGFloat leftInset = 1;
+    CGFloat rightInset = 1;
+    CGFloat topInset = 1;
+    CGFloat bottomInset = 1;
+    
+    if (@available(iOS 15.0, *)) {
+        UIButtonConfiguration* buttonConfig = [UIButtonConfiguration filledButtonConfiguration];
+        NSDirectionalEdgeInsets edgeInsets = buttonConfig.contentInsets;
+        leftInset = MAX(edgeInsets.leading, leftInset);
+        rightInset = MAX(edgeInsets.trailing, rightInset);
+        topInset = MAX(edgeInsets.top, topInset);
+        bottomInset = MAX(edgeInsets.bottom, bottomInset);
     }
     
     controlSize.width += leftInset + rightInset;

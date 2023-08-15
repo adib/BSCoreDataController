@@ -39,7 +39,7 @@
 
 -(CGSize) calculateMinimumTimerControlSizeForButton:(UIButton*) button;
 
-
+-(CGSize) calculateMinimumButtonSizeForLabel:(NSString*) label;
 
 
 @end
